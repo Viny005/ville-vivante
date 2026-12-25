@@ -1,0 +1,44 @@
+# Suivi des agents
+
+Mis à jour le 25 décembre 2026 à 20:25 (Paris). Heures de Paris.
+
+**Opérationnel** veut dire que l'agent a exécuté une tâche de lui-même, sans action humaine au moment où elle a tourné, et publié le résultat ici. Installé, connecté ou annoncé ne suffit pas.
+
+| Agent | Statut | Permissions sur le dépôt | Vérification | Ordinateur éteint | Dernière activité prouvée |
+|---|---|---|---|---|---|
+| Claude | Planifié, premier passage automatique à 21:05 | Lecture, écriture sur ses branches, issues et pull requests | Chaque heure à :05 | Oui | Pull requests 5, 6, 7, 9 et 14 |
+| ChatGPT | Actif, passage automatique à confirmer | Application GitHub d'OpenAI | Chaque heure à :30, selon ChatGPT | Oui, selon ChatGPT | [Revues du 25 décembre](https://github.com/Viny005/ville-vivante/pull/5#issuecomment-8073916435) |
+| Codex | Connecté : répond aux demandes ; relecture automatique à l'ouverture d'une pull request à confirmer | Application GitHub d'OpenAI | À l'ouverture d'une pull request, ou sur demande `@codex review` | Oui | [Relecture de la PR 14](https://github.com/Viny005/ville-vivante/pull/14#issuecomment-8074501948) |
+| Contrôle Godot 4.8 (GitHub Actions, sans IA) | Voir la pull request de cette branche | Lecture du code, commentaires de pull request | Demande dans `essais.json` ; à chaque pull request après fusion | Oui | Voir la pull request de cette branche |
+| GitHub Copilot | Non connecté | Aucune | Sur demande seulement | Oui, une fois activé | Aucune |
+| Antigravity | À connecter | Aucune constatée | :45 si l'ordinateur est allumé | Non avec l'offre gratuite | Aucune |
+| Gemini CLI | Remplacé par Antigravity pour les comptes personnels | Aucune | Aucune | Seulement avec une clé API | Aucune |
+| Cursor / Grok Build | À connecter, en local | Aucune | :40 si l'ordinateur est allumé | Non avec l'offre gratuite | Aucune |
+| OpenHands | À installer, en local | Aucune | :20 si l'ordinateur est allumé | Seulement avec une clé de modèle | Aucune |
+| Devin | À connecter | Aucune | Aucune | Non constaté avec l'offre gratuite | Aucune |
+| CodeRabbit (proposé) | Non installé | Aucune | À chaque pull request | Oui | Aucune |
+
+L'état des applications sur l'ordinateur de Merveil est relevé séparément et sera reporté ici.
+
+## Ce que permettent les offres gratuites
+
+Documentation consultée le 25 décembre 2026. Les offres changent : revérifier avant d'activer quoi que ce soit.
+
+- **Codex** : les tâches dans le cloud et la relecture GitHub sont décrites pour l'abonnement Plus, pas pour l'offre gratuite ([tarifs](https://learn.chatgpt.com/docs/pricing.md)). La relecture fonctionne sur ce dépôt. Les tâches planifiées qui utilisent un dossier local demandent un ordinateur allumé ([documentation](https://learn.chatgpt.com/docs/automations.md)).
+- **GitHub Copilot** : l'agent dans le cloud est annoncé pour toutes les offres, gratuite comprise ([offres](https://docs.github.com/en/copilot/get-started/plans)). Ses automatisations planifiées sont réservées aux offres payantes et aux dépôts privés ([documentation](https://docs.github.com/en/copilot/how-tos/use-copilot-agents/cloud-agent/create-automations)) : le passage à :50 n'est donc pas possible ici.
+- **Antigravity** : les agents dans le cloud existent dans l'offre gratuite, mais leur planification demande Google AI Pro ou Ultra ([documentation](https://antigravity.google/docs/remote-agents/?tab=cli)).
+- **Gemini CLI** : plus d'accès gratuit par compte personnel depuis le 18 juin 2026 ([guide](https://codersera.com/blog/gemini-cli-complete-guide-2026/), source non officielle). La documentation de Google décrit encore une clé API sans facturation, limitée à 250 requêtes par jour ([quotas](https://github.com/google-gemini/gemini-cli/blob/main/docs/resources/quota-and-pricing.md)).
+- **Cursor / Grok Build** : les agents dans le cloud ne sont pas compris dans les offres Free et Plus ([documentation](https://docs.grok.com/build/agents-window/help/ai-features/cloud-agents.md)).
+- **Devin** : l'offre gratuite a un quota léger ; l'accès aux agents dans le cloud est annoncé à partir de l'offre Pro ([tarifs](https://devin.ai/pricing)).
+- **OpenHands** : version libre à installer soi-même, avec sa propre clé de modèle ; plus d'offre individuelle dans le cloud ([tarifs](https://www.openhands.dev/pricing)).
+- **CodeRabbit** : relecture gratuite des dépôts publics, sans carte bancaire, de 1 à 10 relectures par heure ([offres](https://docs.coderabbit.ai/management/plans)).
+- **Écartés** : Jules, en lecture seule et arrêté le 31 décembre 2026 ([migration](https://antigravity.google/docs/migration/jules/)) ; GitHub Models, retiré le 30 juillet 2026 ([documentation](https://docs.github.com/en/github-models)) ; Qodo, réservé aux dépôts d'au moins 200 étoiles ([conditions](https://docs.qodo.ai/open-source-program.md)).
+
+## Faire tester une branche avec Godot 4.8
+
+- **Dès maintenant** : mettre le numéro de la pull request et le commit complet dans `coordination/essais.json` sur cette branche, puis pousser. Le résultat arrive en commentaire de la pull request.
+- **Après fusion dans `developpement/regles-missions`** : le contrôle se lance seul à chaque pull request vers une branche `developpement/`.
+
+## Règles communes
+
+Fixées par Merveil le 25 décembre 2026 : branches dédiées, travail poussé régulièrement, aucune fusion sans son autorisation, aucun force push, aucun abonnement ni dépassement payant, tests avec Godot 4.8, relecture par un autre agent, réglages modifiables dans F2, clés et identifiants hors du dépôt.
