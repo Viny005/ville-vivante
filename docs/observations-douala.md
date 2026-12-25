@@ -76,3 +76,26 @@ Cinq nouvelles fiches YouTube en français et en anglais. Titres et descriptions
 **DLA-011 · P1 · VV-06, VV-08, VV-11 · T7, Y12 — Après le coup de sifflet.** À Ndobo, un bénévole adulte doit convertir la table de marque en point de retrait de cartons de rentrée. Le calendrier distingue demi-finale et finale. Test proposé — terminer une demi-finale sans activer la distribution, puis sauvegarder après le premier carton de la finale et reprendre. Le décor reste converti et seuls les cartons restants peuvent être retirés. Mission fictive, sans bénéficiaire identifiable.
 
 **DLA-012 · P2 · VV-04, VV-09, VV-10 · Y14, T8 — Le calme a changé d’heure.** Une publication fictive vantant une terrasse tranquille attire des visiteurs autonomes. Le journal distingue l’heure de la visite initiale de l’affluence actuelle. Un partenaire propose de décaler les réservations. Test proposé — comparer une publication peu diffusée et une publication virale à capacité identique. Dans le second cas, les visiteurs excédentaires choisissent un autre créneau ou repartent. Seules les commandes servies génèrent des recettes. Aucun effet réel sur un établissement n’est établi.
+
+## 25 décembre 2026 — Étudier à Akwa et à Logbessou, se repérer de PK14 à PK21
+
+### Sources consultées
+
+Cinq fiches YouTube indexées. Seuls les titres et descriptions ont été lus. Aucune séquence vue, photo, transcription, réaction ou minute de lecture vérifiée. Les dates sont celles des publications.
+
+- Y17 · [IUC Douala, 04/10/2023](https://www.youtube.com/watch?v=Tpt3J7cm3ws) annonce le début des cours à Akwa alors que les candidatures restent ouvertes sur plusieurs campus.
+- Y18 · [IUC Douala, 20/04/2021](https://www.youtube.com/watch?v=bqBq5cGl8Oo) situe les soutenances de rapports de stage BTS et HND des 10 et 11 avril au siège de Logbessou.
+- Y19 · [Trajet Cameroun, 07/07/2022](https://www.youtube.com/watch?v=n7ZdgwepAjk) décrit le trajet du rond-point de Bonamoussadi au carrefour Logbessou par Kotto et Logpom.
+- Y20 · [Metoms Design, 18/08/2026](https://www.youtube.com/watch?v=1zLrehgERMI) annonce un parcours de l’entrée de l’IUC au carrefour PK14 et le rattache à Douala V.
+- Y21 · [Trajet Cameroun, 12/08/2022](https://www.youtube.com/watch?v=jYHnQYaU0yw) décrit Logbessou vers PK21 par PK14. PK17 figure dans le titre.
+- T9 · [Ministère de l’Enseignement supérieur](https://www.minesup.gov.cm/index.php/region-du-littoral/institut-universitaire-de-la-cote-iuc/) et [profil public IUC sur X](https://x.com/iuccameroun/with_replies), textes. Les deux situent l’établissement à Logbessou, avec une variante orthographique. Aucun échange visible.
+- T10 · [Mapcarta](https://mapcarta.com/fr/N9425491617), fiche cartographique textuelle. Un repère porte explicitement la mention « annexe ». Rien ne permet de l’assimiler à l’entrée citée en Y20.
+- T11 · [BusMaps, arrêt universitaire de PK17](https://busmaps.com/fr/cameroon/public_transit-stop-Pk-17-Universit%C3%A9-de-Doula-Campus-de-logbessou-16845670690207868709), texte. Une liaison PK17 vers PK14 est référencée dans le jeu de données douala-yellow-taxis. Le nom de l’arrêt renvoie à l’Université de Douala. La fiche ne confirme ni desserte directe de l’IUC, ni fréquence matinale, ni trajet retour.
+
+### Hypothèses et tests proposés
+
+**DLA-013 · P1 · VV-06, VV-08, VV-10 · Y17–Y20, T9–T11 — « Quel campus ? »** Un étudiant adulte demande au joueur d’apporter un exemplaire relié à sa soutenance. Le carnet affiche établissement, site et motif. Si le joueur dit seulement « Logbessou », le chauffeur demande « Tu descends au carrefour ou tu vas à la soutenance ? ». Test proposé — choisir successivement le carrefour, l’arrêt PK17 et le siège indiqué sur la convocation. Seule la remise au siège valide la mission. Les deux premières erreurs permettent de demander son chemin sans recommencer. Dialogue et livraison inventés, emplacement précis à vérifier.
+
+**DLA-014 · P1 · VV-03, VV-04, VV-10 · Y20, Y21, T11 — Le taxi s’arrête à PK14.** Lors d’un départ matinal fictif à PK17, le chauffeur annonce son terminus avant que le joueur monte. Le journal sépare la destination du taxi de celle du passager. Test proposé — viser un lieu au-delà de PK14, descendre au terminus puis rouvrir le journal. Le premier tronçon reste acquis, la suite reste à confirmer et aucun retour automatique n’apparaît. Les descriptions ne prouvent ni continuité jusqu’à PK30 ni limites administratives.
+
+**DLA-015 · P2 · VV-04, VV-05, VV-06 · Y17, Y18 — Une rentrée à deux rythmes.** Dans un campus fictif, les étudiants déjà inscrits rejoignent les salles pendant que les candidats suivent des panneaux mobiles vers un guichet. Test proposé — avancer jusqu’à la fermeture des candidatures pendant un cours. Le dernier dossier en cours est traité, le panneau est retiré et les cours continuent. Rejouer un jour de soutenance sans faire apparaître la file d’inscription. Calendrier, mobilier et files imaginés à partir d’événements d’années différentes.
