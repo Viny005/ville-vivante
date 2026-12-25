@@ -1,5 +1,5 @@
 {
-  "version": 27,
+  "version": 28,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -679,6 +679,23 @@
       "sha": "c57b64872b35d5fdd90ecf1f90f5da96e2a604d2",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/20",
       "relecteur": "chatgpt"
+    },
+    "T-123": {
+      "titre": "Écran Crédits et licences dans le jeu",
+      "domaine": "interface",
+      "priorite": 1,
+      "etat": "PRETE",
+      "fichiers": [
+        "prototypes/ville_3d/interface/ecrans/credits.gd"
+      ],
+      "dependances": [
+        "T-015",
+        "T-122"
+      ],
+      "criteres": "Copyright, crédit de la carte, notices MIT, OFL et Godot lisibles en jeu, d'après RESSOURCES_TIERCES.md, avec test",
+      "issue": "https://github.com/Viny005/ville-vivante/pull/20",
+      "propose_par": "claude",
+      "generation": 0
     }
   }
 }
