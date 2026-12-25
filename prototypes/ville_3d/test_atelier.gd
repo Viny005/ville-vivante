@@ -122,7 +122,7 @@ func workshop() -> void:
     await edit(func(d):
         d.modules.vehicules.flotte.append({"id":"ligne_7","plaque":"VV 0077","couleur":"#22aa66","taxi":true,"sens":"nord","vitesse":25.0,"reprise":2.0,"freinage":5.0,"solidite":100})
         d.modules.vehicules.flotte.remove_at(5))
-    check(world.traffic.vehicles.size()==6 and world.traffic.vehicles[5].plate_id=="VV 0077","véhicule ajouté, véhicule retiré")
+    check(world.traffic.vehicles.size()==world.traffic.reglages.flotte.size() and world.traffic.vehicles[-1].plate_id=="VV 0077","véhicule ajouté, véhicule retiré")
     await frames(60)
     check(world.traffic.vehicles.all(func(v): return absf(v.position.z)<=83.0),"nouvelle flotte en circulation")
     # Les tests tournent sans profil : rien n'a été écrit chez le joueur.

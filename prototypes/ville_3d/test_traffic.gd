@@ -28,6 +28,8 @@ func advance(count: int, camera_pos := Vector3(15,0,0), people: Array = [], minu
 func run() -> void:
     traffic = Traffic.new()
     root.add_child(traffic)
+    # Règles de base sur six voitures ; les autres genres sont contrôlés ensuite.
+    traffic.reglages.flotte = traffic.reglages.flotte.slice(0,6)
     traffic.setup()
     check(traffic.vehicles.size()==6,"six véhicules, flotte bornée")
     var ids := {}
@@ -88,5 +90,35 @@ func run() -> void:
     traffic.vehicles[2].position.z = 35
     await advance(180,Vector3(15,0,0),[],720)
     check(first.speed <= Traffic.MAX_SPEED*.48+.02,"réduction de vitesse dans le secteur perturbé")
+    await autres_genres()
     print("BILAN CIRCULATION ",passed," réussis / ",failed," échecs")
     quit(1 if failed>0 else 0)
+
+func autres_genres() -> void:
+    traffic.regler(preload("res://reglages/vehicules.gd").defaults())
+    var par_genre := {}
+    for car in traffic.vehicles:
+        par_genre[car.genre] = car
+    check(par_genre.size()==5 and traffic.vehicles.size()==11,"voitures, 4x4, camion, motos et vélo ensemble")
+    var camion = par_genre.camion
+    var velo = par_genre.velo
+    check(velo.wheels.size()==2 and camion.wheels.size()==4 and not velo.is_taxi,"roues propres à chaque genre")
+    for car in traffic.vehicles:
+        car.speed = 0.0
+        car.position.z = -80.0*car.direction
+    # Un vélo lent au bord ne retient pas la voiture ; un camion dans la voie, si.
+    var voiture = traffic.vehicles[3]
+    voiture.position.z = 40.0
+    velo.position.z = 32.0
+    camion.position.z = -70.0
+    check(traffic.gap_ahead(voiture,[])>60.0,"vélo au bord : la voie reste libre")
+    camion.position.z = 25.0
+    check(is_equal_approx(traffic.gap_ahead(voiture,[]),15.0-camion.demi_longueur-voiture.demi_longueur),"distance calculée sur la vraie longueur du camion")
+    var depart: float = velo.position.z
+    await advance(120)
+    check(depart-velo.position.z>2.0 and velo.speed<=14.4/3.6+.01,"vélo en mouvement à sa vitesse propre")
+    check(absf(velo.position.x-velo.lane)<.01,"vélo maintenu au bord de la chaussée")
+    camion.repair_damage()
+    camion.solidite = 1.0
+    camion.apply_impact(Vector3(1.05,1.0,2.0),1.0)
+    check(camion.damage.level(&"right")>.5 and camion.damage.level(&"front")==0.0,"choc latéral du camion bien localisé")

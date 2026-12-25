@@ -153,6 +153,26 @@ func update_detail() -> void:
             continue
         var distance: float = body.global_position.distance_to(actor().global_position)
         body.montrer_detail(distance<limit+(3.0 if body.realiste.visible else 0.0))
+    croiser_regards()
+
+const PORTEE_REGARD := 3.6
+
+## Chaque personne proche regarde la plus proche des autres : le protagoniste
+## croise ainsi le regard des passants. Aucune décision sociale n'en dépend.
+func croiser_regards() -> void:
+    var presents: Array = []
+    for body in characters+pedestrians.people+residents.people:
+        if body.realiste!=null and body.realiste.visible and body.visible:
+            presents.append(body)
+    for body in presents:
+        var proche: Node3D = null
+        var portee := PORTEE_REGARD
+        for autre in presents:
+            var ecart: float = body.global_position.distance_to(autre.global_position)
+            if autre!=body and ecart<portee:
+                portee = ecart
+                proche = autre
+        body.realiste.regarder(proche.realiste.hauteur_yeux() if proche!=null else null)
 
 func setup_inputs() -> void:
     var bindings := {

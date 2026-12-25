@@ -1,26 +1,38 @@
 extends RefCounted
 const Visuels = preload("res://reglages_visuels.gd")
+const Gabarits = preload("res://gabarits.gd")
+const PAR_SENS := 8
 ## Circulation de la rue d'essai et caractéristiques de chaque véhicule.
 const CLE := "vehicules"
 const TITRE := "Véhicules et circulation"
 
 static func _v(n: int, couleur: String, taxi: bool, sens: String) -> Dictionary:
-    return {"id":"vehicule_%d" % n,"plaque":"VV %04d" % n,"couleur":couleur,"taxi":taxi,"sens":sens,"vitesse":30.6,"reprise":2.2,"freinage":5.0,"solidite":100}
+    return {"id":"vehicule_%d" % n,"plaque":"VV %04d" % n,"modele":Gabarits.DEFAUT,"couleur":couleur,"taxi":taxi,"sens":sens,"vitesse":30.6,"reprise":2.2,"freinage":5.0,"solidite":100}
+
+## Autres genres : vitesse et solidité propres.
+static func _autre(n: int, modele: String, couleur: String, sens: String, vitesse: float, reprise: float, solidite: int) -> Dictionary:
+    var ligne := _v(n,couleur,false,sens)
+    ligne.merge({"modele":modele,"vitesse":vitesse,"reprise":reprise,"solidite":solidite},true)
+    return ligne
 
 static func defaults() -> Dictionary:
     return {"distance_securite":2.0,"facteur_pointe":.72,"facteur_travaux":.48,"flotte":[
         _v(1,"#d6b43b",true,"nord"),_v(2,"#84969d",false,"nord"),_v(3,"#dedbd0",false,"nord"),
-        _v(4,"#375d68",false,"sud"),_v(5,"#d6b43b",true,"sud"),_v(6,"#575f63",false,"sud")]}
+        _v(4,"#375d68",false,"sud"),_v(5,"#d6b43b",true,"sud"),_v(6,"#575f63",false,"sud"),
+        _autre(7,"moto_taxi","#a3231f","nord",30.6,2.8,80),_autre(8,"tout_terrain","#2f3a36","nord",30.6,2.4,140),
+        _autre(9,"camion","#e4e1d6","sud",25.2,1.3,220),_autre(10,"moto_taxi","#1f4f8f","sud",30.6,2.8,80),
+        _autre(11,"velo","#2e6b4f","sud",14.4,1.0,60)]}
 
 static func schema() -> Array:
     return [
         {"id":"distance_securite","titre":"Distance entre véhicules (m)","type":"nombre","min":1.0,"max":8.0,"pas":.1,"entier":false},
         {"id":"facteur_pointe","titre":"Vitesse restante à l'heure de pointe","type":"pourcent"},
         {"id":"facteur_travaux","titre":"Vitesse restante si la route est gênée","type":"pourcent"},
-        {"id":"flotte","titre":"Véhicules en circulation","type":"liste","nom":"plaque","ajout":true,"min_lignes":1,"max_lignes":10,"champs":[
+        {"id":"flotte","titre":"Véhicules en circulation","type":"liste","nom":"plaque","ajout":true,"min_lignes":1,"max_lignes":16,"champs":[
             {"id":"plaque","titre":"Plaque fictive","type":"texte","max":10,"defaut":"VV 0000","aide":"Lettres sans accent, chiffres et espaces"},
+            {"id":"modele","titre":"Genre de véhicule","type":"choix","choix":Gabarits.titres(),"defaut":Gabarits.DEFAUT},
             {"id":"couleur","titre":"Peinture","type":"couleur","defaut":"#8a8f8c","aide":"Le taxi détaillé reste jaune"},
-            {"id":"taxi","titre":"Taxi","type":"bool"},
+            {"id":"taxi","titre":"Taxi","type":"bool","aide":"Seulement pour une voiture"},
             {"id":"sens","titre":"Sens de circulation","type":"choix","choix":{"nord":"Aller","sud":"Retour"}},
             {"id":"vitesse","titre":"Vitesse maximale (km/h)","type":"nombre","min":5.0,"max":60.0,"pas":.1,"entier":false,"defaut":30.6},
             {"id":"reprise","titre":"Accélération (m/s²)","type":"nombre","min":.5,"max":6.0,"pas":.1,"entier":false,"defaut":2.2},
@@ -38,6 +50,6 @@ static func coherence(v: Dictionary) -> String:
             return "Deux véhicules portent la plaque %s." % l.plaque
         plaques[l.get("plaque")] = true
         par_sens[l.get("sens","nord")] += 1
-    if par_sens.nord>6 or par_sens.sud>6:
-        return "Au plus 6 véhicules par sens dans la rue d'essai."
+    if par_sens.nord>PAR_SENS or par_sens.sud>PAR_SENS:
+        return "Au plus %d véhicules par sens dans la rue d'essai." % PAR_SENS
     return ""

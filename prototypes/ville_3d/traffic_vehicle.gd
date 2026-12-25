@@ -3,6 +3,11 @@ extends CharacterBody3D
 ## Les volumes profilés sont des maillages réels ; pas de texture de voiture externe.
 const Damage = preload("res://vehicle_damage.gd")
 const Realiste = preload("res://vehicule_realiste.gd")
+const Gabarits = preload("res://gabarits.gd")
+var genre := Gabarits.DEFAUT
+var demi_longueur := HALF_LENGTH
+var demi_largeur := HALF_WIDTH
+var rayon_roue := WHEEL_RADIUS
 var damage = Damage.new()
 var realiste: Node3D
 var aspect: Dictionary = {}
@@ -93,9 +98,14 @@ func triangle(surface: SurfaceTool, a: Vector3, b: Vector3, c: Vector3) -> void:
     surface.add_vertex(damage.deform(b))
     surface.add_vertex(damage.deform(c))
 
-func configure(id: String, paint: Color, taxi: bool, lane_x: float, travel_direction: float) -> void:
+func configure(id: String, paint: Color, taxi: bool, lane_x: float, travel_direction: float,
+        genre_voulu: String = Gabarits.DEFAUT) -> void:
     plate_id = id
-    is_taxi = taxi
+    genre = genre_voulu
+    var gabarit := Gabarits.de(genre)
+    demi_longueur = gabarit.long
+    demi_largeur = gabarit.large
+    is_taxi = taxi and genre==Gabarits.DEFAUT
     lane = lane_x
     direction = travel_direction
     name = id.replace(" ","_")
@@ -105,12 +115,16 @@ func configure(id: String, paint: Color, taxi: bool, lane_x: float, travel_direc
     collision_mask = 3
     motion_mode = CharacterBody3D.MOTION_MODE_FLOATING
     var shape := BoxShape3D.new()
-    shape.size = Vector3(1.84,1.42,4.36)
+    shape.size = Vector3(2.0*demi_largeur,gabarit.haut,2.0*demi_longueur)
     var collider := CollisionShape3D.new()
     collider.shape = shape
-    collider.position.y = .84
+    collider.position.y = .13+float(gabarit.haut)*.5
     add_child(collider)
     coat = material(paint,.34,.28)
+    if genre!=Gabarits.DEFAUT:
+        rayon_roue = gabarit.rayon
+        _silhouette_simple(gabarit)
+        return
     var dark := material(Color("#242a2c"),.79)
     var rubber := material(Color("#202020"),.94)
     var glass := material(Color("#293c45"),.19,.25)
@@ -189,6 +203,75 @@ func configure(id: String, paint: Color, taxi: bool, lane_x: float, travel_direc
         if (child is MeshInstance3D or child is Label3D) and child not in shells:
             trim_positions[child] = child.position
 
+## Volumes simples des autres genres : vus de loin, ou si le modèle détaillé est
+## désactivé. Mêmes tableaux de roues et de feux que la voiture.
+func _silhouette_simple(gabarit: Dictionary) -> void:
+    var sombre := material(Color("#23282a"),.8)
+    var gomme := material(Color("#202020"),.94)
+    var clair := material(Color("#e9e9dc"),.21)
+    var verre := material(Color("#293c45"),.19,.25)
+    brake_material = material(Color("#7d2525"),.35)
+    brake_material.emission_enabled = true
+    brake_material.emission = Color("#d63026")
+    brake_material.emission_energy_multiplier = .12
+    var bout := demi_longueur
+    if Gabarits.deux_roues(genre):
+        var moto := genre=="moto_taxi"
+        for z in ([-.62,.64] if moto else [-.50,.55]):
+            _roue_simple(Vector3(0,rayon_roue,z),.10 if moto else .04,gomme)
+        box(self,Vector3(0,.62,0),Vector3(.24 if moto else .05,.34 if moto else .10,.95),coat)
+        box(self,Vector3(0,.84,-.28),Vector3(.24,.08,.62 if moto else .24),sombre)
+        box(self,Vector3(0,1.04,.38),Vector3(.62,.05,.05),sombre)
+        # Conducteur réduit à trois volumes.
+        var tenue := material(Color("#5b6148"),.9)
+        box(self,Vector3(0,1.16,-.20),Vector3(.38,.56,.24),tenue)
+        box(self,Vector3(0,.80,.05),Vector3(.34,.18,.50),sombre)
+        var tete := SphereMesh.new()
+        tete.radius = .12
+        tete.height = .25
+        part(self,tete,Vector3(0,1.60,-.13),material(Color("#4a2f22"),.7))
+        if moto:
+            front_lights.append(box(self,Vector3(0,.92,.55),Vector3(.18,.18,.05),clair))
+        rear_lights.append(box(self,Vector3(0,.72,-.80 if moto else -.86),Vector3(.12,.07,.04),brake_material))
+    else:
+        var camion := genre=="camion"
+        for cote in [-1.0,1.0]:
+            for z in ([-1.95,2.36] if camion else [-1.41,1.41]):
+                _roue_simple(Vector3(cote*.82,rayon_roue,z),.25,gomme)
+            front_lights.append(box(self,Vector3(cote*.68,.82,bout-.03),Vector3(.30,.18,.05),clair))
+            rear_lights.append(box(self,Vector3(cote*.72,.84,-bout+.03),Vector3(.22,.18,.05),brake_material))
+        if camion:
+            box(self,Vector3(0,1.42,2.24),Vector3(2.0,1.78,1.66),coat)
+            box(self,Vector3(0,1.78,2.30),Vector3(2.03,.62,1.60),verre)
+            box(self,Vector3(0,.72,-.85),Vector3(.95,.22,4.4),sombre)
+            box(self,Vector3(0,1.42,-.86),Vector3(2.06,.98,4.40),material(Color("#6b4a30"),.9))
+        else:
+            box(self,Vector3(0,.80,0),Vector3(1.90,.66,4.56),coat)
+            box(self,Vector3(0,1.36,-.42),Vector3(1.60,.50,3.20),verre)
+            box(self,Vector3(0,1.66,-.48),Vector3(1.50,.10,2.90),coat)
+    if genre=="velo":
+        return
+    for sens in [-1.0,1.0]:
+        if genre=="moto_taxi" and sens>0:
+            continue
+        var label := Label3D.new()
+        label.text = plate_id
+        label.font_size = 32
+        label.pixel_size = .0012 if genre=="moto_taxi" else .002
+        label.outline_size = 0
+        label.modulate = Color("#182021")
+        label.position = Vector3(0,.55,(bout+.02)*sens)
+        label.rotation.y = 0.0 if sens>0 else PI
+        add_child(label)
+        plate_labels.append(label)
+
+func _roue_simple(ou: Vector3, largeur: float, gomme: Material) -> void:
+    var roue := Node3D.new()
+    roue.position = ou
+    add_child(roue)
+    tire(roue,rayon_roue,largeur,gomme)
+    wheels.append(roue)
+
 ## Aspect choisi dans l'atelier : modèle, couleur, plaque affichée, conducteur.
 ## plate_id reste l'identifiant stable du véhicule.
 func habiller(modele: String, peinture: Color, plaque: String, conducteur: String, detaille: bool) -> void:
@@ -251,7 +334,9 @@ func refresh_damage() -> void:
             realiste.appliquer_degats(zone,damage.level(zone))
 
 func apply_impact(local_point: Vector3, intensity: float) -> bool:
-    if not damage.apply_impact(local_point,intensity/solidite):
+    # Ramener le point aux proportions de la voiture, repère des zones de dégâts.
+    var repere := Vector3(local_point.x*HALF_WIDTH/demi_largeur,local_point.y,local_point.z*HALF_LENGTH/demi_longueur)
+    if not damage.apply_impact(repere,intensity/solidite):
         return false
     refresh_damage()
     return true
@@ -276,7 +361,7 @@ func restore_damage(state: Dictionary) -> bool:
 
 func animate(distance: float, braking: bool) -> void:
     for wheel in wheels:
-        wheel.rotate_x(distance/WHEEL_RADIUS)
+        wheel.rotate_x(distance/rayon_roue)
     brake_material.emission_energy_multiplier = 1.8 if braking else .12
     if realiste!=null and realiste.visible:
         realiste.rouler(distance)

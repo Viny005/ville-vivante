@@ -47,7 +47,9 @@ class Rig:
         up=q(X,swing)@q(Y,-sg*out)
         U=up@q(Z,sg*twist)@d; F=up@q(Z,sg*twist)@q(X,elbow)@f
         F=F
-        p['upperarm_'+sd]=U; p['lowerarm_'+sd]=U.inverted()@F
+        # l'épaule suit le bras : elle s'abaisse le long du corps, elle remonte bras levé
+        cl=q(Y,sg*(9-.16*abs(swing)-.12*out)); p['clavicle_'+sd]=cl
+        p['upperarm_'+sd]=cl.inverted()@U; p['lowerarm_'+sd]=U.inverted()@F
         p['hand_'+sd]=F.inverted()@(up@q(Z,sg*twist)@q(X,elbow+hand)@q(Z,sg*(70 if wrist is None else wrist))@f)
     def reach(s,p,loc,sd,target,pole=(.5,-.3,-1),hand=(0,.75,-.55)):
         """IK du bras : poignet au point cible (repère du personnage)"""
@@ -75,7 +77,7 @@ def lerpk(ks,t):
     for (a,u),(b,v) in zip(ks,ks[1:]):
         if a<=t<=b: w=(t-a)/(b-a); w=w*w*(3-2*w); return u+(v-u)*w
     return ks[-1][1]
-def gait(r,name,speed,T,st,lift,bob,lean,arm_sw,elb,tw,crouch,limp=0,fem=0,toe=22):
+def gait(r,name,speed,T,st,lift,bob,lean,arm_sw,elb,tw,crouch,limp=0,fem=0,toe=22,apres=None):
     n=round(T*FPS); T=n/FPS; r.start(name,n,True); D=speed*T*st
     for f in range(n+1):
         t=f/n; p={}
@@ -97,6 +99,7 @@ def gait(r,name,speed,T,st,lift,bob,lean,arm_sw,elb,tw,crouch,limp=0,fem=0,toe=2
             a=arm_sw*C(2*PI*t)*sg
             r.arm(p,sd,a+(4 if speed<2.5 else 8),elb+max(0,a)*.45,3,0 if speed<2.5 else 12); r.fingers(p,sd,22 if speed<2.5 else 55)
         if limp: r.arm(p,'l',18,52,-4,35); r.fingers(p,'l',30)
+        if apres: apres(p,loc,t)
         r.key(f,p,loc)
 def stand(r,p,t,w=1):
     b=S(2*PI*t); loc=(.012*S(2*PI*t)*w,0,-.012); pel=q(Y,1.2*S(2*PI*t)*w)
@@ -109,6 +112,11 @@ def make(arm,fem=0):
     gait(r,'Trot_3m20',3.2,.74,.37,.20,.030,8,34,75,8,.055,fem=fem*.4,toe=30)
     gait(r,'Course_5m60',5.6,.62,.26,.34,.036,13,52,88,11,.07,fem=fem*.3,toe=34)
     gait(r,'Marche_blesse',.55,1.35,.70,.03,.010,8,8,20,2,.035,limp=1)
+    # Charge portée sur la tête : buste droit, tête immobile, une main la tient
+    ht=r.H('head').z
+    def charge(p,loc,t):
+        r.torso(p,p['pelvis'],-1.5,-2*C(2*PI*t),-1.4*S(2*PI*t),1.5,0,0); r.reach(p,loc,'r',(.235,.03,ht+.235),pole=(1,-.25,-.35),hand=(-.55,.15,.6)); r.fingers(p,'r',18)
+    gait(r,'Marche_charge_tete',1.05,1.12,.63,.05,.008,0,17,14,2,.020,fem=max(fem,.5),apres=charge)
     # Repos : respiration, transfert de poids, regard
     n=180; r.start('Repos',n,True)
     for f in range(0,n+1,3):
@@ -131,6 +139,40 @@ def make(arm,fem=0):
     for f in range(0,n+1,3):
         t=f/n; p={}; loc,pel,_=stand(r,p,t); b=S(2*PI*t)
         r.torso(p,pel,3,0,0,-20+b,-5,0); r.arm(p,'r',24,82+b,2,24,wrist=-60); r.fingers(p,'r',38); r.arm(p,'l',3,16,3,6); r.fingers(p,'l',24); r.key(f,p,loc)
+    # Appel : téléphone à l'oreille, l'autre main accompagne
+    n=180; r.start('Appel_telephone',n,True)
+    for f in range(0,n+1,3):
+        t=f/n; p={}; loc,pel,_=stand(r,p,t); g=max(0,S(2*PI*t*2))**.7*(1 if t<.5 else .4); b=S(2*PI*t*7)
+        r.torso(p,pel,1,5*S(2*PI*t),0,3+1.5*b*g,-6+7*S(2*PI*t),7); r.reach(p,loc,'r',(.150,.045,ht-.050),pole=(.8,-.05,-1),hand=(-.30,-.12,.95)); r.fingers(p,'r',44)
+        r.arm(p,'l',4+24*g,18+62*g+7*b*g,4+6*g,6-8*g,wrist=70-80*g); r.fingers(p,'l',24-14*g); r.key(f,p,loc)
+    # Négociation : refus de la tête, paumes ouvertes, puis main tendue vers la marchandise
+    n=180; r.start('Negociation',n,True)
+    for f in range(0,n+1,2):
+        t=f/n; p={}; loc,pel,_=stand(r,p,t); e=lambda a,b_:S(PI*min(1,max(0,(t-a)/(b_-a))))**.6 if a<t<b_ else 0
+        g=e(.03,.38); k=e(.45,.92); b=S(2*PI*t*9)
+        r.torso(p,pel,1+5*k,6*k,2*g,-2+9*k,13*S(2*PI*(t-.03)/.35*2.5)*g-9*k,4*g)
+        r.arm(p,'r',4+26*g+46*k,18+74*g+22*k+6*b*k,4+17*g,6-26*g+4*k,wrist=70-112*g-70*k); r.arm(p,'l',4+26*g,18+74*g,4+17*g,6-26*g,wrist=70-112*g)
+        r.fingers(p,'r',24-20*max(g,k)); r.fingers(p,'l',24-20*g); r.key(f,p,loc)
+    n=96; r.start('Rire',n,True)
+    for f in range(0,n+1,2):
+        t=f/n; p={}; loc,pel,_=stand(r,p,t); g=.55+.45*S(2*PI*t-.6); b=S(2*PI*t*9)*g
+        r.torso(p,pel,3+9*g+1.6*b,4*S(2*PI*t),0,12*g-10-2*b,6*S(2*PI*t),4); r.arm(p,'r',16+10*g,86+14*g,2,30,wrist=20); r.arm(p,'l',4+4*g,20+8*g,5,6); r.fingers(p,'r',26); r.fingers(p,'l',22); r.key(f,p,loc)
+    # Assis sur un banc de 45 cm, et passage debout / assis
+    def assise(g,b=0,t=0):
+        p={}; e=g*g*(3-2*g); loc=(0,-.36*r.k*e,-(r.hipz-(.45+.085)*1.0)*e-.012); pen=30*S(PI*g); pel=q(X,-pen*.5+6*e)
+        for sd,sg in(('r',1),('l',-1)): r.leg(p,sd,.045*sg+.02*e,0,0,loc,pel,abd=1+6*e)
+        r.torso(p,pel,pen*.5+4*e+b,2*b,0,-pen*.4+3*b,12*S(2*PI*t),0)
+        for sd in('r','l'):   # mains posées sur les cuisses
+            r.arm(p,sd,3+14*S(PI*g),16+20*S(PI*g),3,6); u={k:p[k+'_'+sd].copy() for k in('upperarm','lowerarm','hand')}
+            if e>0:
+                r.reach(p,loc,sd,(.135,-.045*r.k,.045+.535+.085),pole=(.9,-.8,-.5),hand=(-.12,.85,-.22))
+                for k in u: p[k+'_'+sd]=u[k].slerp(p[k+'_'+sd],e)
+            r.fingers(p,sd,20)
+        return p,loc
+    n=150; r.start('Assis',n,True)
+    for f in range(0,n+1,3): t=f/n; p,loc=assise(1,S(2*PI*t*2)*.8,t); r.key(f,p,loc)
+    n=42; r.start('S_asseoir',n,False)
+    for f in range(n+1): p,loc=assise(f/n); r.key(f,p,loc)
     n=64; r.start('Danse',n,True)
     for f in range(n+1):
         t=f/n; b=2*PI*t*2; p={}; loc=(.055*S(b),0,-.075-.025*C(2*b)); pel=q(Z,10*S(b))@q(Y,9*S(b))
@@ -151,6 +193,15 @@ def make(arm,fem=0):
         for sd in('r','l'): r.leg(p,sd,.27,.215,2,loc,pel,abd=11); r.fingers(p,sd,62)
         r.torso(p,pel,9,0,2*b,9,8*b,0)
         for sd in('r','l'): r.reach(p,loc,sd,(.315,.385,1.135),pole=(.9,-.5,-.6),hand=(-.05,.85,-.35))
+        r.key(f,p,loc)
+    # Vélo : les chevilles suivent les pédales, un tour de manivelle par boucle
+    n=36; r.start('Conduite_velo',n,True); zs=-(r.hipz-1.02)
+    for f in range(n+1):
+        t=f/n; b=S(2*PI*t); p={}; loc=(.012*b,0,zs+.004*C(4*PI*t)); pel=q(X,-10)@q(Y,2.5*b)
+        for sd,sg in(('r',0),('l',PI)):
+            a=2*PI*t+sg; r.leg(p,sd,.195+.17*S(a)-.125-(r.H('foot_'+sd).y-r.H('thigh_'+sd).y)*0,.297+.17*C(a),-6-12*S(a+.6),loc,pel,abd=1); r.fingers(p,sd,60)
+        r.torso(p,pel,13,-1.5*b,-2*b,14,5*S(2*PI*t),0)
+        for sd in('r','l'): r.reach(p,loc,sd,(.262,.425,1.065),pole=(.8,-.5,-.6),hand=(-.05,.85,-.35))
         r.key(f,p,loc)
     n=48; r.start('Nage_crawl',n,True)
     for f in range(n+1):

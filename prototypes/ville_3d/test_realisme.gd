@@ -6,7 +6,8 @@ const Visuels = preload("res://reglages_visuels.gd")
 const Config = preload("res://game_config.gd")
 const ANIMATIONS := ["Marche_1m05","Marche_1m40","Trot_3m20","Course_5m60","Marche_blesse","Repos","Conversation",
     "Salut","Telephone_main_droite","Danse","Conduite_voiture","Conduite_moto","Nage_crawl","Escalade",
-    "Chute_arriere","Se_relever","Besoin_de_secours","Impact_leger"]
+    "Chute_arriere","Se_relever","Besoin_de_secours","Impact_leger","Conduite_velo","Marche_charge_tete",
+    "Appel_telephone","Negociation","Rire","Assis","S_asseoir"]
 var passed := 0
 var failed := 0
 
@@ -47,15 +48,25 @@ func test_vehicules() -> void:
         var essai: Node3D = Vehicule.new()
         root.add_child(essai)
         check(essai.installer(modele,Color("#7a1f2b"),"VV 0007"),"véhicule détaillé : "+modele)
-        check(essai._roues.size()==4 and essai._stop!=null and essai._phare!=null,"roues et feux : "+modele)
-        essai.appliquer_degats(&"front",.4)
-        check(not essai.vitre_cassee(&"front") and essai.piece("parebrise").material_override==null,"pare-brise intact sous le seuil : "+modele)
-        essai.appliquer_degats(&"front",.9)
-        check(essai.piece("parebrise").material_override!=null and essai.piece("lunette").material_override==null,"bris localisé : "+modele)
-        essai.regler_feux(false,true)
-        check(essai._phare.emission_energy_multiplier==0.0,"phares éteints après un choc avant : "+modele)
-        essai.appliquer_degats(&"front",0.0)
-        check(essai.piece("parebrise").material_override==null,"réparation visible : "+modele)
+        var deux_roues: bool = essai.genre in ["moto_taxi","velo"]
+        check(essai._roues.size()==(2 if deux_roues else 4) and essai._stop!=null and (essai._phare!=null or modele=="velo"),"roues et feux : "+modele)
+        check(essai.asseoir("passant_joel") and essai.conducteur.lecteur.current_animation==essai.gabarit.pose,"conducteur dans la bonne pose : "+modele)
+        if modele=="velo":
+            essai.rouler(Vehicule.Gabarits.DEVELOPPEMENT_VELO*.25)
+            check(is_equal_approx(essai.piece("pedalier").rotation.x,TAU*.25) and absf(essai.conducteur.lecteur.current_animation_position-.3)<.01,"jambes et pédalier synchronisés")
+        if not deux_roues:
+            var arriere: bool = essai.piece("lunette")!=null
+            essai.appliquer_degats(&"front",.4)
+            check(not essai.vitre_cassee(&"front") and essai.piece("parebrise").material_override==null,"pare-brise intact sous le seuil : "+modele)
+            essai.appliquer_degats(&"front",.9)
+            check(essai.piece("parebrise").material_override!=null and (not arriere or essai.piece("lunette").material_override==null),"bris localisé : "+modele)
+            essai.regler_feux(false,true)
+            check(essai._phare.emission_energy_multiplier==0.0 and not essai._faisceau.visible,"phares éteints après un choc avant : "+modele)
+            essai.appliquer_degats(&"front",0.0)
+            check(essai.piece("parebrise").material_override==null,"réparation visible : "+modele)
+        if modele!="velo":
+            essai.regler_feux(false,true)
+            check(essai._faisceau.visible,"faisceau de nuit : "+modele)
         essai.free()
 
 func test_reglages() -> void:
@@ -66,6 +77,11 @@ func test_reglages() -> void:
     var brouillon := config.data.duplicate(true)
     brouillon.modules.vehicules.flotte[1].plaque = "DLA 12 A"
     check(config.apply(brouillon) and config.data.modules.vehicules.flotte[1].plaque=="DLA 12 A","plaque fictive modifiable")
+    brouillon = config.data.duplicate(true)
+    brouillon.modules.vehicules.flotte[1].erase("modele")
+    check(config.apply(brouillon) and config.data.modules.vehicules.flotte[1].modele=="voiture","ancienne flotte sans genre acceptée")
+    brouillon.modules.vehicules.flotte[1].modele = "avion"
+    check(not config.apply(brouillon),"genre de véhicule inconnu refusé")
     var valide := config.data.duplicate(true)
     for cas in [["distance",-1],["glass_threshold",2],["protagonists",["maya","idriss","junior_ecolier"]],["people","oui"]]:
         brouillon = valide.duplicate(true)
@@ -105,6 +121,11 @@ func test_monde() -> void:
     car.position = maya.position+Vector3(0,0,70)
     world.update_detail()
     check(not car.realiste.visible,"silhouette simple au loin")
+    var passant = world.pedestrians.people[0]
+    passant.global_position = maya.global_position+Vector3(0,0,-1.8)
+    passant.montrer_detail(true)
+    world.croiser_regards()
+    check(maya.realiste.regard.cible!=null and passant.realiste.regard.cible!=null,"regards croisés entre personnes proches")
     world.toggle_config_editor()
     world.config_editor.visual_fields.people.button_pressed = false
     var choix: Dictionary = world.config_editor.collect()
@@ -114,6 +135,6 @@ func test_monde() -> void:
     check(maya.realiste==null and maya.hips.visible,"retour aux silhouettes depuis l'atelier F2")
     var voiture = world.traffic.vehicles[1]
     check(is_equal_approx(world.traffic.reglages.flotte[1].vitesse,36.0) and voiture.plate_labels[0].text=="VV 777","vitesse et plaque modifiées depuis l'atelier")
-    check(voiture.realiste!=null and world.traffic.vehicles.size()==6,"nouvelle flotte habillée avec les modèles détaillés")
+    check(voiture.realiste!=null and world.traffic.vehicles.size()==world.traffic.reglages.flotte.size(),"nouvelle flotte habillée avec les modèles détaillés")
     world.queue_free()
     await frames(2)

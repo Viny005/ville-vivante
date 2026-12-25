@@ -43,6 +43,9 @@ def skin_maps(jpg, name, age):
     nrm(det*(.55+age/90)+pores, 1.5).save(p, quality=93)
     rough = np.clip(.57+n2*.035+np.clip(-n1-.6, 0, 2)*.05-det*.25, .3, .8)
     Image.fromarray((np.stack([np.ones_like(rough), rough, rough*0], 2)*255).astype(np.uint8)).save(q, quality=92)
+    c_ = np.asarray(Image.open(jpg).convert('RGB')).astype(np.float32); S_ = c_.shape[0]; g1, g2, g3 = noise(38), noise(11), noise(2.2); g1, g2, g3 = [(g-g.mean())/g.std() for g in (g1, g2, g3)]
+    t_ = np.stack([1+.030*g1+.016*g2, 1+.018*g1+.020*g2, 1+.006*g1+.022*g2], 2)*(1-np.clip(g3-2.1, 0, 1)*.16*(.4+age/60))[..., None]*(1+pores*1.1)[..., None]
+    if t_.shape[0] == S_: Image.fromarray(np.clip(c_*t_, 0, 255).astype(np.uint8)).save(jpg, quality=93)
     return p, q
 def mat(name, img, rough=.6, normal=None, orm=None, alpha=False, sss=0, coat=0, two=False, nstr=1., spec=.5):
     m = bpy.data.materials.new(name); m.use_nodes = True; nt = m.node_tree; b = nt.nodes['Principled BSDF']
@@ -174,6 +177,10 @@ def build(d):
             nmf = k.replace('shoes_', 'outfit_').replace('hat_', 'outfit_')+'_normal.jpg'; nmf = TEX+nmf if os.path.exists(TEX+nmf) else None
             if t is None:
                 b = k.replace('shoes_', 'outfit_').replace('hat_', 'outfit_'); t = TEX+b+('.jpg' if os.path.exists(TEX+b+'.jpg') else '.png')
+            if k.startswith('outfit'):
+                import plis
+                p_, r_, w_ = P0[k]; Wk = (WW[r_]*np.abs(w_)[..., None]).sum(1); Wk /= np.maximum(Wk.sum(1, keepdims=True), 1e-6)
+                t, nmf = plis.appliquer(p_, Wk, WN, fitp[k][1], t, nmf, OUT+n+'_tissu', .45 if 'suit' in k and 'toigo' in k else .8 if 'tunic' in k else 1., uni='tunic' not in k)
             return mat(n+'_'+k.split('_', 1)[1], t, d.get('rug', {}).get(k, .85 if k.startswith('outfit') else .5), nmf, two=True, spec=.3 if k.startswith('outfit') else .5)
         MAT[k] = f
     for k, (m, a) in fitp.items():

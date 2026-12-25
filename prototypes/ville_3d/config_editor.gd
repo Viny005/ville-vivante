@@ -303,7 +303,7 @@ func _champ(parent: Control, c: Dictionary, valeur: Variant) -> Callable:
 func _champs(parent: Control, champs: Array, valeurs: Dictionary) -> Callable:
     var lire := {}
     for c in champs:
-        lire[c.id] = _champ(parent,c,valeurs[c.id])
+        lire[c.id] = _champ(parent,c,valeurs.get(c.id,c.get("defaut")))
     return func():
         var res := {}
         for id in lire:

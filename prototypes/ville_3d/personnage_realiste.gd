@@ -4,6 +4,7 @@ extends Node3D
 ## physique, l'état et les vitesses, ce script choisit seulement ce qu'on voit.
 const DOSSIER := "res://modeles/personnages/%s.glb"
 const Telephone = preload("res://geste_telephone.gd")
+const Regard = preload("res://regard.gd")
 const EXPRESSIONS: Array[StringName] = [&"sourire",&"surprise",&"colere",&"tristesse",&"douleur",&"peur",
     &"parle_A",&"parle_O",&"parle_E",&"parle_M"]
 ## Vitesse nominale (m/s) de chaque allure. La cadence suit la vitesse réelle,
@@ -11,10 +12,13 @@ const EXPRESSIONS: Array[StringName] = [&"sourire",&"surprise",&"colere",&"trist
 const ALLURES := {&"Marche_1m05":1.05,&"Marche_1m40":1.40,&"Trot_3m20":3.2,&"Course_5m60":5.6}
 const VITESSE_BLESSE := .55
 const DUREE_CLIN := .14
+## Au repos les paupières sont déjà un peu baissées : un clin complet demande moins.
+const AMPLITUDE_CLIN := .84
 var lecteur: AnimationPlayer
 var squelette: Skeleton3D
 var bras_telephone: SkeletonModifier3D
 var telephone: Node3D
+var regard: SkeletonModifier3D
 var _visages: Array[MeshInstance3D] = []
 var _clin := 2.0
 var _expression: StringName
@@ -33,17 +37,25 @@ func installer(modele: String) -> bool:
     add_child(racine)
     lecteur = racine.find_children("*","AnimationPlayer",true,false)[0]
     squelette = racine.find_children("*","Skeleton3D",true,false)[0]
+    var diffusion := RenderingServer.get_current_rendering_method()=="forward_plus"
     for maille: MeshInstance3D in racine.find_children("*","MeshInstance3D",true,false):
         if maille.find_blend_shape_by_name(&"clignement")>=0:
             _visages.append(maille)
         for i in maille.mesh.get_surface_count():
             var matiere := maille.mesh.surface_get_material(i) as BaseMaterial3D
+            if diffusion and matiere!=null and matiere.resource_name.ends_with("_peau"):
+                # Lumière qui diffuse sous la peau, propre à Forward+.
+                matiere.subsurf_scatter_enabled = true
+                matiere.subsurf_scatter_skin_mode = true
+                matiere.subsurf_scatter_strength = .05
             if matiere!=null and matiere.transparency==BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR:
                 # Bords des cheveux et cils adoucis avec l'anticrénelage MSAA.
                 matiere.alpha_antialiasing_mode = BaseMaterial3D.ALPHA_ANTIALIASING_ALPHA_TO_COVERAGE
     bras_telephone = Telephone.new()
     bras_telephone.source = lecteur.get_animation(&"Telephone_main_droite")
     squelette.add_child(bras_telephone)
+    regard = Regard.new()
+    squelette.add_child(regard)
     _creer_telephone()
     # Décaler les cycles pour que deux passants ne marchent pas au même pas.
     jouer(&"Repos",0.0)
@@ -100,6 +112,13 @@ func suivre(vitesse: float, geste: StringName, blesse: bool, secours: bool, au_t
     else:
         exprimer(&"",0.0)
 
+## Point du monde à regarder, ou null pour laisser l'animation seule.
+func regarder(point: Variant) -> void:
+    regard.cible = point
+
+func hauteur_yeux() -> Vector3:
+    return squelette.global_transform*squelette.get_bone_global_pose(squelette.find_bone("head")).origin+Vector3(0,.06,0)
+
 func exprimer(nom: StringName, force: float = 1.0) -> void:
     _expression = nom
     _force = clampf(force,0.0,1.0)
@@ -110,7 +129,7 @@ func _process(delta: float) -> void:
     _clin -= delta
     if _clin<-DUREE_CLIN:
         _clin = randf_range(2.0,6.0)
-    var paupiere := sin(clampf(-_clin/DUREE_CLIN,0.0,1.0)*PI)
+    var paupiere := sin(clampf(-_clin/DUREE_CLIN,0.0,1.0)*PI)*AMPLITUDE_CLIN
     var parle := lecteur.current_animation==&"Conversation"
     _syllabe += delta*7.0
     for visage in _visages:
