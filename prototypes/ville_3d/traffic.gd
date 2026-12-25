@@ -6,22 +6,75 @@ const EDGE := 82.0
 const MIN_GAP := 2.0
 const RECYCLE_DISTANCE := 48.0
 const MAX_SPEED := 8.5
+const Reglages = preload("res://reglages/vehicules.gd")
+var reglages: Dictionary = Reglages.defaults()
 var vehicles: Array[CharacterBody3D] = []
+## Un conducteur différent par véhicule, dans l'ordre des identifiants.
+const CONDUCTEURS := ["barthelemy_taximan","tchoumi_affaires","passante_sandrine","passant_armand","barthelemy_taximan","passant_joel"]
 
 func setup() -> void:
-    var colors := [Color("#d6b43b"),Color("#84969d"),Color("#dedbd0"),Color("#375d68"),Color("#ad4939"),Color("#575f63")]
-    for i in colors.size():
-        var direction := 1.0 if i<3 else -1.0
+    for vehicle in vehicles:
+        vehicle.queue_free()
+        remove_child(vehicle)
+    vehicles.clear()
+    var rang := {"nord":0,"sud":0}
+    var par_sens := {"nord":0,"sud":0}
+    for v in reglages.flotte:
+        par_sens[v.sens] += 1
+    for v in reglages.flotte:
+        var direction := 1.0 if v.sens=="nord" else -1.0
         var body := Vehicle.new()
-        body.configure("VV %04d" % (i+1),colors[i],i==0 or i==4,-direction*2.15,direction)
+        body.configure(v.plaque,Color(v.couleur),v.taxi,-direction*2.15,direction)
+        body.solidite = v.solidite/100.0
         add_child(body)
-        body.position = Vector3(body.lane,.035,(-61.0+49.0*(i%3))*direction)
+        # Jusqu'à trois véhicules par sens : positions d'origine. Au-delà, on resserre.
+        var ecart := 49.0*3.0/maxf(3.0,par_sens[v.sens])
+        body.position = Vector3(body.lane,.035,(-61.0+ecart*rang[v.sens])*direction)
+        rang[v.sens] += 1
         vehicles.append(body)
+
+## Modèles détaillés. Plaque, peinture et genre viennent de la flotte réglée.
+func configurer(visuels: Dictionary) -> void:
+    for i in vehicles.size():
+        var fiche: Dictionary = reglages.flotte[i]
+        vehicles[i].habiller("taxi" if fiche.taxi else "berline",Color(fiche.couleur),fiche.plaque,
+            CONDUCTEURS[i%CONDUCTEURS.size()] if visuels.drivers else "",visuels.vehicles)
+        if vehicles[i].realiste!=null:
+            vehicles[i].realiste.seuil_vitre = visuels.glass_threshold
+            vehicles[i].refresh_damage()
+
+func regler_nuit(nuit: bool) -> void:
+    for car in vehicles:
+        if car.realiste!=null:
+            car.realiste.regler_feux(false,nuit)
+
+## Réglages F2. La flotte n'est refaite que si sa composition change ; sinon les
+## véhicules gardent leur position et leurs dégâts.
+func regler(donnees: Dictionary, personnes: Array = []) -> void:
+    var nature := func(l): return [l.plaque,l.couleur,l.taxi,l.sens]
+    var refaire: bool = reglages.flotte.map(nature)!=donnees.flotte.map(nature)
+    reglages = donnees.duplicate(true)
+    if not refaire:
+        for i in vehicles.size():
+            vehicles[i].solidite = reglages.flotte[i].solidite/100.0
+        return
+    setup()
+    for car in vehicles:
+        # Jamais de véhicule qui apparaît sur quelqu'un : on cherche une place libre.
+        # Rue pleine : le véhicule attend et entre au bout de la rue dès que possible.
+        car.attendre(not _trouver_place(car,personnes))
+
+func _trouver_place(car: CharacterBody3D, personnes: Array) -> bool:
+    for essai in 33:   # 33 pas de 5 m couvrent toute la rue
+        if entry_clear(car.position,car,personnes):
+            return true
+        car.position.z = wrapf(car.position.z+5.0*car.direction,-EDGE+1.0,EDGE-1.0)
+    return false
 
 func gap_ahead(car: CharacterBody3D, people: Array) -> float:
     var gap: float = EDGE-car.position.z*car.direction
     for other in vehicles:
-        if other==car or other.direction!=car.direction:
+        if other==car or other.en_attente or other.direction!=car.direction:
             continue
         var ahead: float = (other.position.z-car.position.z)*car.direction
         if ahead>0:
@@ -52,6 +105,12 @@ func tick(delta: float, player: Vector3, people: Array, conditions, minute: int)
     for i in vehicles.size():
         var car := vehicles[i]
         var at_end: bool = car.position.z*car.direction >= EDGE-.12
+        if car.en_attente:
+            var place := Vector3(car.lane,.035,-EDGE*car.direction)
+            if place.distance_to(player)>RECYCLE_DISTANCE and entry_clear(place,car,people):
+                car.position = place
+                car.attendre(false)
+            continue
         if car.damage.speed_factor()==0.0:
             car.speed = 0.0
             car.animate(0,true)
@@ -64,17 +123,18 @@ func tick(delta: float, player: Vector3, people: Array, conditions, minute: int)
             car.animate(0,true)
             continue
         var local: Dictionary = conditions.conditions(conditions.sector(car.position),minute)
-        var limit: float = MAX_SPEED*(.72 if local.get("rush",false) else 1.0)*car.damage.speed_factor()*float(local.get("weather_speed",1.0))
+        var fiche: Dictionary = reglages.flotte[i]
+        var limit: float = (fiche.vitesse/3.6)*(reglages.facteur_pointe if local.get("rush",false) else 1.0)*car.damage.speed_factor()*float(local.get("weather_speed",1.0))
         if local.get("road_event",false):
-            limit *= .48
+            limit *= reglages.facteur_travaux
         var gap := gaps[i]
         # Freinage progressif puis immobilisation ; la distance restante est
         # une borne dure même pour un grand delta ou un obstacle soudain.
-        var stop_gap := 0.0 if gap >= EDGE-car.position.z*car.direction-.001 else MIN_GAP
+        var stop_gap := 0.0 if gap >= EDGE-car.position.z*car.direction-.001 else float(reglages.distance_securite)
         var allowed := maxf(0.0,gap-stop_gap)
-        var desired := minf(limit,sqrt(2.0*3.5*allowed))
+        var desired := minf(limit,sqrt(2.0*.7*float(fiche.freinage)*allowed))
         var before: float = car.speed
-        car.speed = move_toward(car.speed,desired,delta*(2.2 if desired>car.speed else 5.0))
+        car.speed = move_toward(car.speed,desired,delta*(float(fiche.reprise) if desired>car.speed else float(fiche.freinage)))
         var distance := minf(car.speed*delta,allowed)
         var prior: Vector3 = car.position
         var collision := car.move_and_collide(Vector3(0,0,distance*car.direction))
@@ -100,7 +160,7 @@ func tick(delta: float, player: Vector3, people: Array, conditions, minute: int)
 
 func entry_clear(entry: Vector3, car: CharacterBody3D, people: Array) -> bool:
     for other in vehicles:
-        if other!=car and absf(other.position.x-entry.x)<1.9 and absf(other.position.z-entry.z)<Vehicle.HALF_LENGTH*2+MIN_GAP:
+        if other!=car and not other.en_attente and absf(other.position.x-entry.x)<1.9 and absf(other.position.z-entry.z)<Vehicle.HALF_LENGTH*2+MIN_GAP:
             return false
     for person in people:
         if is_instance_valid(person) and absf(person.global_position.x-entry.x)<1.6 and absf(person.global_position.z-entry.z)<5.0:

@@ -5,3 +5,7 @@ __pycache__/
 
 *.py[cod]
 /Akwa.html
+
+# Ressources tierces téléchargées : reproductibles par tools/telecharger_ressources.py
+/prototypes/banc_rendu/tiers/
+prototypes/ville_3d/interface/decor/
