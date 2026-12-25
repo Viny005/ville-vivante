@@ -4,7 +4,7 @@
 
 ## 1. Installer
 
-Le paquet contient `version-commune.bundle` (l'historique Git) et `jeu-ville-3d.zip` (les fichiers seuls, pour essayer).
+Le paquet contient `version-commune.bundle` (l'historique Git) et `jeu-ville-3d.zip` (le jeu seul, pour essayer : décompresser et ouvrir `prototypes/ville_3d/project.godot`).
 
 ```sh
 git switch developpement/regles-missions
@@ -77,7 +77,11 @@ Doublons supprimés pendant la réunion :
 - Lancer les tests avec `-- --verify` comme dans le script, sinon le profil F2 du joueur peut être écrasé.
 - Garder à l'écran « © contributeurs OpenStreetMap » sur la carte. Licences : `ressources/registre.json` et `interface/README.md`.
 
-## 6. Ce qui n'est pas prouvé ou pas fait
+## 6. Contrôles
+
+`scripts/verifier-ville.sh` : 53 Python, 17 JavaScript, 490 Godot, aucun échec le 25 décembre 2026. Deux tests ont suivi la suppression des doublons : `test_realisme.gd` lit la flotte dans `modules.vehicules`, `test_rendu.gd` ne compte plus les lumières propres au téléphone.
+
+## 7. Ce qui n'est pas prouvé ou pas fait
 
 - **Images par seconde non mesurées** : aucun essai sur une carte graphique. Commencer avec la qualité « moyenne » ; si le jeu ralentit, réduire la distance des modèles détaillés.
 - Version web non testée avec le nouveau rendu.
