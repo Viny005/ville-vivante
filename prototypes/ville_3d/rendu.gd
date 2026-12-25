@@ -196,7 +196,7 @@ func matiere(couleur: Color, surface: String) -> ShaderMaterial:
     var valeurs: Dictionary = {
         "bitume":{"echelle":.5,"contraste":.6,"relief":.7,"chaussee":1.0,"arrondi":0.0,"porosite":.8},
         "marquage":{"echelle":.5,"chaussee":1.0,"arrondi":0.0,"marquage":1.0},
-        "beton":{"echelle":.42,"chaussee":.7 if surface=="concrete" else 0.0,"arrondi":.02,"porosite":.85},
+        "beton":{"echelle":.42,"contraste":.65,"chaussee":.7 if surface=="concrete" else 0.0,"arrondi":.02,"porosite":.85},
         "enduit":{"echelle":.36,"peint":1.0,"usure":.55,"facade":1.0 if surface=="plaster" else 0.0,"arrondi":.02,"porosite":.5},
         "metal_peint":{"echelle":.8,"peint":1.0,"usure":.7,"arrondi":.008,"porosite":.2,"metal":0.0},
         "terre_battue":{"echelle":.4,"porosite":.7,"chaussee":.6,"arrondi":0.0},
@@ -455,7 +455,7 @@ func actualiser(minute: int) -> void:
     ciel.set_shader_parameter("dore",dore)
     ciel.set_shader_parameter("vent",Vector2(.003,.0015)*(1.0+3.0*float(meteo.wind)))
     env.background_energy_multiplier = lerpf(1.35,1.2,pluie)
-    env.tonemap_exposure = reglages.exposition*lerpf(1.05,1.5,nuit)*lerpf(1.0,1.15,pluie)
+    env.tonemap_exposure = reglages.exposition*lerpf(1.2,1.5,nuit)*lerpf(1.0,1.15,pluie)
     # L'air de Douala est humide : voile léger même par temps clair.
     env.fog_light_color = Color(.66,.70,.72).lerp(Color(.92,.62,.40),dore).lerp(Color(.045,.036,.030),nuit)
     var supplement: float = world.configuration.data.weather.fog*pluie

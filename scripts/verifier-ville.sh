@@ -32,3 +32,4 @@ run_godot --headless --path prototypes/ville_3d --script test_weather.gd -- --ve
 run_godot --headless --path prototypes/ville_3d --script test_rendu.gd -- --verify
 run_godot --headless --editor --path prototypes/banc_rendu --import --quit
 run_godot --headless --path prototypes/banc_rendu --script test_banc.gd
+run_godot --headless --path prototypes/ville_3d --script test_architecture.gd -- --verify

@@ -7,11 +7,16 @@ var _materials: Dictionary = {}
 var _rng := RandomNumberGenerator.new()
 var _solids: StaticBody3D
 var _built := false
+var _lot_count := 0
 var street_lights: Array[OmniLight3D] = []
 var wet_materials: Dictionary = {}
 var puddles: Array[MeshInstance3D] = []
 var puddle_material: StandardMaterial3D
 var wetness := 0.0
+const Architecture = preload("res://architecture/architecture.gd")
+## Renseigné par world.gd depuis la configuration F2, avant build().
+var decor: Dictionary = {}
+var architecture: Node3D
 
 const ROAD := Color("#3d4244")
 const PAVEMENT := Color("#b5ada0")
@@ -30,6 +35,10 @@ func build() -> void:
 		return
 	_built = true
 	_rng.seed = 92811
+	if bool(decor.get("detailed",false)):
+		architecture = Architecture.new()
+		add_child(architecture)
+		architecture.regler(decor)
 	_solids = StaticBody3D.new()
 	_solids.name = "CollisionsVille"
 	add_child(_solids)
@@ -227,6 +236,8 @@ func set_wetness(value: float, show_puddles: bool = true) -> void:
 	for puddle in puddles:
 		puddle.visible = show_puddles and wetness>.40
 		puddle.scale = Vector3.ONE*lerpf(.52,1.0,wetness)
+	if architecture != null:
+		architecture.mouiller(wetness)
 
 
 func _grate(s: float, z: float) -> void:
@@ -266,6 +277,9 @@ func _building(s: float, z: float, width: float, floors: int, wall: Color, accen
 	var depth := 9.0 + _rng.randf_range(0, 3)
 	var height := 3.6 + floors * 2.75
 	var centre := s * (front + depth * 0.5)
+	if architecture != null:
+		_detailed_building(s, z, width, wall, sign_text)
+		return
 	_box(Vector3(centre, height * 0.5, z), Vector3(depth, height, width), wall, true)
 	_box(Vector3(centre, 3.52, z), Vector3(depth + 0.25, 0.24, width + 0.3), accent)
 	_box(Vector3(s * (front - 0.09), 1.92, z), Vector3(0.22, 3.2, width - 0.6), wall.darkened(0.1))
@@ -328,6 +342,22 @@ func _building(s: float, z: float, width: float, floors: int, wall: Color, accen
 		_awning(s, front, z, sign_width, accent)
 
 
+# Modèles du kit de Douala, ajustés à chaque lot. Mêmes emprises et collisions.
+func _detailed_building(s: float, z: float, width: float, wall: Color, sign_text: String) -> void:
+	var narrow := ["immeuble_a_3t_r2", "immeuble_e_3t_r1"]
+	var medium := ["immeuble_b_4t_r3", "immeuble_c_4t_r4_carrele", "immeuble_f_4t_chantier"]
+	var wide := ["immeuble_g_5t_r3", "commerce_galerie_ancien", "immeuble_d_5t_r5"]
+	var family: Array = narrow if width < 12.0 else medium if width < 15.5 else wide
+	var paints := [Color("#d8b878"), Color("#a9bdb4"), Color("#c98a62"), Color("#dcd2bb"),
+		Color("#8fa9b3"), Color("#c7b48f"), Color("#b9705a"), Color("#a8b08c")]
+	var rank: int = decor.get("default_signs", []).find(sign_text)
+	var pick: int = _lot_count
+	_lot_count += 1
+	var zone := "bureaux" if z < -28.0 else "cour" if z > 27.0 else "commerces"
+	architecture.lot(family[pick % family.size()], s, 9.55, z, width, paints[(pick * 3) % paints.size()] if pick % 4 != 3 else wall, zone, rank)
+	_solid(Vector3(s * 14.6, 8.0, z), Vector3(10.1, 16.0, width))
+
+
 func _window(s: float, front: float, y: float, z: float, width: float, height: float, variant: int) -> void:
 	_box(Vector3(s * (front - 0.035), y, z), Vector3(0.12, height + 0.16, width + 0.16), FRAME.darkened(0.11))
 	var pane := GLASS.lerp(Color("#82989e"), float(variant % 5) * 0.13)
@@ -378,11 +408,11 @@ func _label(s: float, at: Vector3, words: String, pixel: float, color: Color) ->
 func _gate(s: float, z: float) -> void:
 	var front := 9.8
 	var end_y := 2.5
-	_box(Vector3(s * (front + 0.4), 1.16, z - 7.1), Vector3(0.7, 2.32, 4.9), Color("#c8c0ab"), true)
-	_box(Vector3(s * (front + 0.4), 1.16, z + 6.8), Vector3(0.7, 2.32, 3.7), Color("#c8c0ab"), true)
+	_box(Vector3(s * (front + 0.4), 1.16, z - 7.1), Vector3(0.7, 2.32, 4.9), Color("#8f8772"), true)
+	_box(Vector3(s * (front + 0.4), 1.16, z + 6.8), Vector3(0.7, 2.32, 3.7), Color("#8f8772"), true)
 	for zz in [z - 4.3, z + 4.3]:
-		_box(Vector3(s * front, end_y * 0.5, zz), Vector3(0.8, end_y, 0.8), Color("#c1bba8"), true)
-		_round(Vector3(s * front, end_y + 0.23, zz), Vector3(0.5, 0.5, 0.5), Color("#ebe3c8"))
+		_box(Vector3(s * front, end_y * 0.5, zz), Vector3(0.8, end_y, 0.8), Color("#857d69"), true)
+		_box(Vector3(s * front, end_y + 0.06, zz), Vector3(1.0, 0.12, 1.0), Color("#78705d"))
 	var iron := Color("#35443d")
 	_box(Vector3(s * front, 1.12, z), Vector3(0.18, 2.1, 7.8), iron.darkened(0.10), true)
 	for i in 17:
@@ -400,6 +430,10 @@ func _tower(s: float, z: float) -> void:
 	var width := 13.5
 	var height := 25.0
 	var blue := Color("#5d8799")
+	if architecture != null:
+		architecture.lot("tour_bureaux_vitree", s, 19.5, z, width, Color.WHITE, "bureaux", -1)
+		_solid(Vector3(x, height * 0.5, z), Vector3(depth, height, width))
+		return
 	_box(Vector3(x, height * 0.5, z), Vector3(depth, height, width), blue, true)
 	_box(Vector3(x, height + 0.23, z), Vector3(depth + 0.45, 0.46, width + 0.45), Color("#7d8f91"))
 	_box(Vector3(x, height + 1.4, z), Vector3(6.5, 2.8, 6.0), Color("#adb6b1"))
@@ -455,6 +489,8 @@ func update_street_lighting(night: bool, conditions, minute: int) -> void:
 	for light in street_lights:
 		var local: Dictionary = conditions.conditions(conditions.sector(light.position),minute)
 		light.visible = night and bool(local.get("power",false))
+	if architecture != null:
+		architecture.eclairer(night,conditions,minute)
 
 
 func lit_at(position_world: Vector3) -> bool:
@@ -485,6 +521,13 @@ func _utility_pole(s: float, z: float) -> void:
 
 
 func _tree(x: float, z: float, height_factor: float) -> void:
+	if architecture != null:
+		_box(Vector3(x, 0.13, z), Vector3(1.15, 0.26, 1.15), Color("#9a9485"), true)
+		_solid(Vector3(x, 1.6, z), Vector3(0.32, 3.2, 0.32))
+		var kinds := ["manguier_a", "badamier", "manguier_b"]
+		architecture.poser(kinds[absi(int(z)) % 3], Vector3(x - signf(x) * 0.25, 0.2, z), z,
+			Color.WHITE, "commerces", Vector3.ONE * 0.60 * height_factor)
+		return
 	_box(Vector3(x, 0.13, z), Vector3(1.15, 0.26, 1.15), Color("#9a9485"), true)
 	_box(Vector3(x, 0.28, z), Vector3(0.91, 0.05, 0.91), Color("#6e6146"))
 	_box(Vector3(x, 1.59 * height_factor, z), Vector3(0.3, 3.1 * height_factor, 0.32), TRUNK, true)
@@ -501,6 +544,11 @@ func _tree(x: float, z: float, height_factor: float) -> void:
 
 func _palm(x: float, z: float, scale_factor: float) -> void:
 	var top := 4.9 * scale_factor
+	if architecture != null:
+		_solid(Vector3(x, top * 0.5, z), Vector3(0.32, top, 0.33))
+		architecture.poser("palmier_a" if x > 0.0 else "palmier_b", Vector3(x, 0, z), z * 1.7,
+			Color.WHITE, "commerces", Vector3.ONE * 0.85 * scale_factor)
+		return
 	_box(Vector3(x, top * 0.5, z), Vector3(0.32, top, 0.33), TRUNK, true)
 	for i in 6:
 		_box(Vector3(x, 0.5 + (i + 1) * top / 8.0, z), Vector3(0.34, 0.055, 0.35), TRUNK.darkened(0.16))

@@ -9,6 +9,8 @@ var name_fields: Array[LineEdit] = []
 var duration_fields: Dictionary = {}
 var weather_fields: Dictionary = {}
 var graphics_fields: Dictionary = {}
+var architecture_fields: Dictionary = {}
+var sign_fields: Array[LineEdit] = []
 var event_fields: Array[Dictionary] = []
 var form: VBoxContainer
 var feedback: Label
@@ -121,6 +123,8 @@ func populate(data: Dictionary) -> void:
     duration_fields.clear()
     weather_fields.clear()
     graphics_fields.clear()
+    architecture_fields.clear()
+    sign_fields.clear()
     event_fields.clear()
     feedback.text = ""
     _label(form,"Personnages principaux",20)
@@ -157,6 +161,13 @@ func populate(data: Dictionary) -> void:
         var champ: Dictionary = Rendu.CHAMPS[key]
         var facteur: float = champ.get("affichage",1.0)
         graphics_fields[key] = _number(form,champ.titre,draft.graphics[key]*facteur,champ.min*facteur,champ.max*facteur,champ.pas)
+    weather_fields["start_day"] = _number(form,"Jour de l'année au départ (1 à 365)",draft.weather.start_day,1,365)
+    weather_fields["season"] = _flag(form,"Pluies selon les saisons de Douala (remplace la chance de pluie)",draft.weather.season)
+    _label(form,"Rue et architecture",20)
+    architecture_fields["detailed"] = _flag(form,"Bâtiments et arbres détaillés (au prochain lancement)",draft.architecture.detailed)
+    architecture_fields["grime"] = _number(form,"Usure des façades (%)",draft.architecture.grime*100.0,0,100,1)
+    for i in draft.architecture.signs.size():
+        sign_fields.append(_field(form,"Enseigne %d" % (i+1),draft.architecture.signs[i],32))
     _label(form,"Rencontres spontanées",20)
     _label(form,"Jours : 0 = lundi, 6 = dimanche. Des heures identiques signifient toute la journée. Les probabilités s'appliquent uniquement aux tirages éligibles.")
     for i in draft.events.size():
@@ -199,7 +210,12 @@ func collect() -> Dictionary:
     for field in ["rain_chance","storm_chance","intensity","wetness","wind","traffic_factor"]:
         result.weather[field] = weather_fields[field].value/100.0
     result.weather.fog = weather_fields.fog.value/1000.0
-    for field in ["rain_visible","puddles"]:
+    result.weather.start_day = int(weather_fields.start_day.value)
+    result.architecture.detailed = architecture_fields.detailed.button_pressed
+    result.architecture.grime = architecture_fields.grime.value/100.0
+    for i in sign_fields.size():
+        result.architecture.signs[i] = sign_fields[i].text
+    for field in ["rain_visible","puddles","season"]:
         result.weather[field] = weather_fields[field].button_pressed
     for key in Rendu.OPTIONS:
         result.graphics[key] = graphics_fields[key].button_pressed

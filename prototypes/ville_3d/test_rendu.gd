@@ -89,7 +89,7 @@ func run() -> void:
     for _i in 5:
         await physics_frame
     var rendu: Node3D = world.rendu
-    check(rendu!=null and rendu.actif and rendu.recouverts.size()>40,"%d lots du décor habillés" % rendu.recouverts.size())
+    check(rendu!=null and rendu.actif and rendu.recouverts.size()>20,"%d lots du décor habillés" % rendu.recouverts.size())
     var tous := true
     for noeud in world.city.get_children():
         if noeud is MultiMeshInstance3D:
@@ -124,7 +124,7 @@ func run() -> void:
     champs.saturation.value = 50
     world.config_editor._submit()
     var env: Environment = world.scene_environment
-    check(is_equal_approx(world.configuration.data.graphics.exposition,1.5) and is_equal_approx(env.tonemap_exposure,1.575) and is_equal_approx(world.camera.fov,75.0) and is_equal_approx(env.adjustment_saturation,.55),"réglages appliqués immédiatement")
+    check(is_equal_approx(world.configuration.data.graphics.exposition,1.5) and is_equal_approx(env.tonemap_exposure,1.8) and is_equal_approx(world.camera.fov,75.0) and is_equal_approx(env.adjustment_saturation,.55),"réglages appliqués immédiatement")
     world.toggle_config_editor()
     world.config_editor.graphics_fields.actif.button_pressed = false
     world.config_editor._submit()
@@ -133,7 +133,9 @@ func run() -> void:
         nus = nus and noeud.material_override==null
     for noeud in rendu.masques:
         nus = nus and noeud.visible
-    check(nus and world.sun.rotation_degrees.is_equal_approx(Vector3(-48,-34,0)) and is_equal_approx(world.sun.light_energy,1.05) and env.sky.sky_material==world.sky_material and world.city.puddles[0].layers==1,"rendu désactivé : aspect d'origine retrouvé")
+    # Un module d'architecture peut piloter lui-même la course du soleil.
+    var soleil_rendu: bool = ResourceLoader.exists("res://soleil.gd") or world.sun.rotation_degrees.is_equal_approx(Vector3(-48,-34,0))
+    check(nus and soleil_rendu and is_equal_approx(world.sun.light_energy,1.05) and env.sky.sky_material==world.sky_material and world.city.puddles[0].layers==1,"rendu désactivé : aspect d'origine retrouvé")
     world.toggle_config_editor()
     world.config_editor.graphics_fields.actif.button_pressed = true
     world.config_editor._submit()

@@ -8,6 +8,7 @@ const Conditions = preload("res://city_conditions.gd")
 const Traffic = preload("res://traffic.gd")
 const Encounters = preload("res://encounters.gd")
 const Weather = preload("res://weather.gd")
+const Soleil = preload("res://soleil.gd")
 const RainVisual = preload("res://rain_visual.gd")
 const Rendu = preload("res://rendu.gd")
 var rendu: Node3D
@@ -66,6 +67,8 @@ func _ready() -> void:
     var city_script = load("res://city.gd")
     city = city_script.new()
     add_child(city)
+    city.decor = configuration.data.architecture.duplicate(true)
+    city.decor["default_signs"] = Config.DEFAULT_SIGNS
     city.build()
     rain_visual = RainVisual.new()
     add_child(rain_visual)
@@ -147,6 +150,9 @@ func environment() -> void:
     env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
     env.ambient_light_color = Color("#d5d9d3")
     env.ambient_light_energy = .66
+    # Évite les blancs brûlés sur les façades en plein soleil.
+    env.tonemap_mode = Environment.TONE_MAPPER_AGX
+    env.tonemap_exposure = 1.12
     env.fog_enabled = true
     env.fog_light_color = Color("#b6c1bd")
     env.fog_density = .0025
@@ -159,6 +165,9 @@ func environment() -> void:
     sun.light_energy = 1.05
     sun.shadow_enabled = true
     sun.directional_shadow_max_distance = 90
+    sun.directional_shadow_blend_splits = true
+    sun.shadow_bias = .06
+    sun.shadow_blur = 1.6
     add_child(sun)
 
 func setup_marker() -> void:
@@ -264,12 +273,22 @@ func update_daylight() -> void:
     weather_state = weather_model.sample(minute,configuration.data.weather)
     var cloud: float = weather_state.cloud
     var rain: float = weather_state.rain
+    # Direction et teinte réelles du soleil ; l'intensité suit toujours la météo.
+    var astre := Soleil.position((int(configuration.data.weather.start_day)-1+int(minute/1440.0))%365+1,t)
+    var dore: float = Soleil.crepuscule(astre.hauteur)*(1.0-cloud)
+    sun.rotation_degrees = Soleil.rotation(astre)
+    sun.light_color = Soleil.couleur(astre.hauteur)
     sun.light_energy = lerpf(.04,1.05,daylight)*(1.0-.70*cloud)
     scene_environment.ambient_light_energy = lerpf(.20,.66,daylight)*(1.0-.30*cloud)
     sky_material.sky_top_color = Color("#111c30").lerp(Color("#98aeba").lerp(Color("#535f69"),cloud),daylight)
     sky_material.sky_horizon_color = Color("#303847").lerp(Color("#d6d7ce").lerp(Color("#818c91"),cloud),daylight)
+    # Matin et soir : horizon chaud et zénith plus profond, sauf par temps couvert.
+    sky_material.sky_horizon_color = sky_material.sky_horizon_color.lerp(Color("#eea468"),dore*.8)
+    sky_material.sky_top_color = sky_material.sky_top_color.lerp(Color("#3f5f8c"),dore*.7)
     sky_material.ground_horizon_color = Color("#252b32").lerp(Color("#b0ada2").lerp(Color("#697478"),cloud),daylight)
     scene_environment.fog_light_color = Color("#262f3e").lerp(Color("#b6c1bd").lerp(Color("#85949c"),cloud),daylight)
+    scene_environment.fog_light_color = scene_environment.fog_light_color.lerp(Color("#d9a27a"),dore*.5)
+    scene_environment.fog_sky_affect = .25
     scene_environment.fog_density = .0025+float(configuration.data.weather.fog)*rain
     city.update_street_lighting(t>=1080 or t<420,conditions,minute)
     city.set_wetness(weather_state.wetness,configuration.data.weather.puddles)
@@ -492,6 +511,8 @@ func apply_configuration(candidate: Dictionary) -> void:
     configure_encounters()
     if rendu!=null:
         rendu.regler(configuration.data.graphics)
+    if city.architecture!=null:
+        city.architecture.regler(configuration.data.architecture)
     lighting_minute = -1
     update_daylight()
     update_rain(0.0)

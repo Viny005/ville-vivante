@@ -7,6 +7,8 @@ const Conditions = preload("res://city_conditions.gd")
 const Weather = preload("res://weather.gd")
 const Rendu = preload("res://rendu.gd")
 const FILE := "user://ville_vivante_config.json"
+## Enseignes fictives de la rue, dans l'ordre des lots. Chacune est modifiable.
+const DEFAULT_SIGNS := ["IMMEUBLE K.", "SNACK DU COIN", "SERVICES", "TÉLÉPHONIE", "PAPETERIE", "AUDIO PHOTO", "ATELIER BÉA", "LIBRAIRIE", "CAFÉ", "PRESSING", "BUREAUX", "TOUR BLEUE", "BOULANGERIE", "PIÈCES ET SERVICES", "CHEZ LOUISE", "OPTICIEN", "ALIMENTATION"]
 const DEFAULT_NAMES := ["Maya","Idriss","Nadia"]
 var data: Dictionary
 var last_error := ""
@@ -24,7 +26,8 @@ static func defaults() -> Dictionary:
     return {"version":2,"names":DEFAULT_NAMES.duplicate(),"day_minutes":60,
         "probe_gap":Director.PROBE_GAP,"global_gap":Director.GLOBAL_GAP,
         "speaker_gap":Director.SPEAKER_GAP,"events":events,"weather":Weather.defaults(),
-        "graphics":Rendu.defaults()}
+        "graphics":Rendu.defaults(),
+        "architecture":{"detailed":true,"grime":.55,"signs":DEFAULT_SIGNS.duplicate()}}
 
 func _number(value: Variant, lo: float, hi: float, integer: bool = true) -> bool:
     return (value is int or value is float) and is_finite(float(value)) and float(value)>=lo and float(value)<=hi and (not integer or float(value)==floorf(float(value)))
@@ -48,6 +51,13 @@ func _upgrade(candidate: Dictionary) -> Dictionary:
         upgraded["graphics"] = {}
     if upgraded.graphics is Dictionary:
         upgraded.graphics.merge(Rendu.defaults())
+    # Ajouts compatibles : un profil v2 plus ancien reçoit les valeurs par défaut.
+    if not upgraded.has("architecture"):
+        upgraded["architecture"] = defaults().architecture
+    if upgraded.get("weather") is Dictionary:
+        for key in ["start_day","season"]:
+            if not upgraded.weather.has(key):
+                upgraded.weather[key] = Weather.defaults()[key]
     return upgraded
 
 func validate(candidate: Dictionary) -> String:
@@ -72,12 +82,23 @@ func validate(candidate: Dictionary) -> String:
             return "Les intensités météo doivent être comprises entre 0 et 100 %."
     if not _number(weather.get("fog"),0,.03,false) or not _number(weather.get("traffic_factor"),.4,1,false):
         return "Le brouillard ou le ralentissement est hors limites."
-    for flag in ["rain_visible","puddles"]:
+    if not _number(weather.get("start_day"),1,365):
+        return "Le jour de départ doit être compris entre 1 et 365."
+    for flag in ["rain_visible","puddles","season"]:
         if not (weather.get(flag) is bool):
             return "Option visuelle météo invalide."
     var erreur_graphique := Rendu.valider(candidate.get("graphics"))
     if not erreur_graphique.is_empty():
         return erreur_graphique
+    var architecture: Variant = candidate.get("architecture")
+    if not (architecture is Dictionary) or not (architecture.get("detailed") is bool) or not _number(architecture.get("grime"),0,1,false):
+        return "Réglages d'architecture invalides."
+    var signs: Variant = architecture.get("signs")
+    if not (signs is Array) or signs.size()!=DEFAULT_SIGNS.size():
+        return "Une enseigne est requise pour chaque immeuble."
+    for sign_text in signs:
+        if not _word(sign_text,32):
+            return "Chaque enseigne doit contenir 1 à 32 caractères."
     var events: Variant = candidate.get("events")
     if not (events is Array) or events.size()!=Director.CATALOG.size():
         return "Le catalogue des rencontres doit conserver ses identifiants."
@@ -122,11 +143,13 @@ func apply(candidate: Dictionary) -> bool:
         normalized.events[i].chance = float(normalized.events[i].chance)
     for key in normalized.weather:
         normalized.weather[key] = candidate.weather[key]
-        if key in ["seed","episode_minutes","max_drops"]:
+        if key in ["seed","episode_minutes","max_drops","start_day"]:
             normalized.weather[key] = int(normalized.weather[key])
         elif key in ["rain_chance","storm_chance","intensity","wetness","wind","fog","traffic_factor"]:
             normalized.weather[key] = float(normalized.weather[key])
     normalized.graphics = Rendu.normaliser(candidate.graphics)
+    normalized.architecture = {"detailed":candidate.architecture.detailed,"grime":float(candidate.architecture.grime),
+        "signs":candidate.architecture.signs.map(func(value): return value.strip_edges())}
     data = normalized.duplicate(true)
     return true
 
