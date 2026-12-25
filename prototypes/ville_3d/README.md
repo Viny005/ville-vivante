@@ -34,6 +34,11 @@ Pour obtenir la géométrie de la scène sous forme de données pour un rendu ho
 
 ```sh
 godot --headless --path prototypes/ville_3d --script export_preview.gd -- --verify --export-geometry /tmp/ville-scene.json
+blender -b --python prototypes/ville_3d/render_preview.py -- /tmp/ville-scene.json /tmp/ville-rendus
 ```
 
+Les rendus utilisent la géométrie effective de la scène Godot, avec un éclairage et une caméra Blender. Ils ne constituent pas des captures du jeu en exécution.
+
 La documentation de recherche est disponible dans [la veille de Douala](../../docs/VEILLE_DOUALA.md).
+
+[Vue à hauteur du joueur](../../docs/visuels/akwa-3d-rue.jpg) · [Vue générale de l'îlot](../../docs/visuels/akwa-3d-ilot.jpg).
