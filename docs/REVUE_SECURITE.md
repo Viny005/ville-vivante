@@ -17,7 +17,7 @@ Chaque constat porte son repère, son fichier et sa ligne. Les lignes citées on
 
 - **Rien de grave dans le code.** Ni secret, ni injection de commande, ni déclencheur dangereux. Toutes les actions de C et de W sont épinglées par empreinte complète.
 - **Les faiblesses sont de gouvernance.** Aucune branche n'est protégée, la séparation entre auteur, relecteur et fusionneur repose sur un nom déclaré, et une partie des contrôles ne tourne pas encore parce que `.github/` n'est pas sur la branche par défaut.
-- **19 constats** : 1 élevé, 5 moyens, 10 faibles, 3 pour information.
+- **20 constats** : 1 élevé, 6 moyens, 10 faibles, 3 pour information.
 
 ## Constats
 
@@ -29,10 +29,10 @@ Gravité : **élevée** = à corriger avant de s'appuyer sur les contrôles ; **
 |---:|---|---|---|---|
 | 1 | Élevée | Réglages du dépôt | Ni `main` ni `developpement/regles-missions` n'est protégée ; aucune règle de branche n'est déclarée. Tout compte ou jeton ayant le droit d'écrire peut pousser directement : les contrôles restent consultatifs. | Protéger les deux branches : pull request obligatoire, contrôles obligatoires, pas d'envoi forcé, pas de suppression. Décision de Merveil. |
 | 2 | Moyenne | C `tools/studio/regles.py:446` | « L'auteur ne fusionne pas son propre travail » compare des noms d'agent passés en argument. Rien ne prouve qu'un agent est celui qu'il dit être. | Faire reposer la règle sur une approbation GitHub venant d'un autre compte, exigée par la protection de branche. |
-| 3 | Moyenne | C `tools/studio/regles.py:460` | La suite complète est reconnue à son seul nom, « Suite complète ». Une pull request qui modifie un contrôle ou `scripts/verifier-ville.sh` modifie aussi ce qui la juge. | Exiger le contrôle par son nom exact dans la protection de branche, et une relecture humaine pour `.github/`, `scripts/` et `tools/studio/` (fichier CODEOWNERS). |
-| 4 | Moyenne | C `.github/workflows/studio.yml:3`, C `.github/dependabot.yml:1`, C `.github/workflows/securite.yml:41` | Ces trois fichiers ne s'exécutent que depuis la branche par défaut. Or ni `main` ni T ne contiennent `.github/`. La surveillance horaire, Dependabot, l'analyse hebdomadaire et la note de sécurité du dépôt sont donc inactives. | Les présenter comme « prêtes, pas encore actives » jusqu'au changement de branche par défaut. |
+| 3 | Moyenne | C `tools/studio/regles.py:460` | La suite complète est reconnue à son nom, « Suite complète », parmi les contrôles publiés sur le commit : n'importe quel contrôle du dépôt ou de la pull request portant ce nom suffit. Une pull request qui modifie un contrôle ou `scripts/verifier-ville.sh` modifie aussi ce qui la juge. | Exiger le contrôle par son nom exact dans la protection de branche, et une relecture humaine pour `.github/`, `scripts/` et `tools/studio/` (fichier CODEOWNERS). |
+| 4 | Moyenne | C `.github/workflows/studio.yml:3`, C `.github/dependabot.yml:1`, C `.github/workflows/securite.yml:41` | La surveillance horaire, Dependabot, l'horaire hebdomadaire et la note de sécurité ne s'exécutent que depuis la branche par défaut ; l'analyse de code, elle, tourne déjà sur les pull requests qui contiennent le fichier. Or ni `main` ni T ne contiennent `.github/`. Ces quatre éléments sont donc inactifs. | Les présenter comme « prêtes, pas encore actives » jusqu'au changement de branche par défaut. |
 | 5 | Moyenne | Historique des commits | 33 commits sur 158, dans les 28 branches publiées, montrent une adresse e-mail personnelle ou d'établissement (deux adresses distinctes). L'outil le signale, C `tools/studio/trace.py:167`, mais ne l'empêche pas. | Activer chez GitHub le blocage des envois qui exposent une adresse. L'historique déjà publié est une décision à part : le réécrire casserait toutes les branches. |
-| 6 | Moyenne | I `.github/workflows/actualiser-contexte-ia.yml:14`, `:26`, `:9` | Ce contrôle donne le droit d'écrire à tout le fichier, utilise une action non épinglée (`@v4`) et se déclenche aussi sur les pull requests. Il extrait une branche fixe, pas le code d'une pull request quelconque. | Épingler par empreinte, limiter l'écriture à l'étape qui en a besoin, retirer le déclencheur `pull_request`. À faire avant de fusionner la pull request 8. |
+| 6 | Moyenne | I `.github/workflows/actualiser-contexte-ia.yml:14`, `:26`, `:9` | Ce contrôle donne le droit d'écrire à tout le fichier, utilise une action non épinglée (`@v4`) et se déclenche aussi sur les pull requests. Il extrait une branche fixe, pas le code d'une pull request quelconque. Ligne 35, le nom du dépôt est écrit par une expression directement dans la commande : sans danger ici, mais c'est la forme à éviter. | Passer le nom du dépôt par une variable d'environnement, épingler par empreinte, limiter l'écriture à l'étape qui en a besoin, retirer le déclencheur `pull_request`. À faire avant de fusionner la pull request 8. |
 
 ### Contrôles GitHub
 
@@ -47,9 +47,10 @@ Gravité : **élevée** = à corriger avant de s'appuyer sur les contrôles ; **
 
 | N° | Gravité | Où | Constat | Correction proposée |
 |---:|---|---|---|---|
-| 11 | Faible | C `tools/studio/__main__.py:159`, `:190` | Les titres de tâches et de pull requests, écrits par d'autres agents, entrent dans le tableau publié sans être neutralisés. Le tableau peut être déformé ou mentionner quelqu'un. | Réutiliser la fonction `net` de C `tools/studio/trace.py:98` et borner la longueur. |
+| 11 | Faible | C `tools/studio/__main__.py:159`, `:190`, `:88`, `:195` | Les titres de tâches et de pull requests, écrits par d'autres agents, entrent dans le tableau publié sans être neutralisés. Il en va de même du nom du contrôle et du nom de branche de toute exécution en échec, y compris celle d'une pull request venue d'un autre dépôt : cette boucle n'a pas le filtre de la ligne 75. Le tableau peut être déformé ou mentionner quelqu'un. | Ignorer les exécutions venues d'un autre dépôt, passer tous les textes par la fonction `net` de C `tools/studio/trace.py:98` et borner la longueur. |
 | 12 | Faible | C `.github/workflows/studio.yml:33`, C `tools/studio/__main__.py:201` | L'identifiant du commentaire à mettre à jour est lu dans un fichier JSON et placé dans une adresse d'API sans vérifier que c'est un nombre. Il est entre guillemets : pas d'injection dans le shell. | Imposer un entier à la lecture de l'argument. |
 | 13 | Faible | C `tools/studio/__main__.py:38`, `:44`, `:122` | Des noms de branche sont placés dans une adresse ou passés à git tels quels. Lecture seule, sans shell. | Encoder les noms, et préfixer `refs/heads/` comme le fait déjà C `tools/studio/stockage.py:71`. |
+| 20 | Moyenne | C `tools/studio/trace.py:74`, `:162`, `:130` | Le contrôle de traçabilité dispense de signature sur deux champs que l'auteur d'un commit écrit librement : le nom d'auteur (commits au nom de l'automate de mises à jour qui ne touchent que `.github/workflows/`, c'est-à-dire les fichiers qui jugent les pull requests) et la date du commit (dispense avant la date de départ ; le journal ne lit que les commits datés d'après). | Reconnaître l'automate au compte GitHub qui a ouvert la pull request ou poussé, pas au nom d'auteur ; se fier à la date de l'envoi, que GitHub fournit, pas à celle du commit. |
 
 ### Scripts du tronc
 
@@ -88,10 +89,10 @@ Toutes les actions de C et de W sont épinglées par empreinte complète de 40 c
 
 - Aucun `pull_request_target`, `workflow_run` ni `issue_comment` dans C ni dans W.
 - Aucune étape qui peut écrire n'exécute le code d'une pull request. L'analyse de code lit sans compiler : C `.github/workflows/securite.yml:33`.
-- Aucune expression `${{ }}` dans une commande : les valeurs venant d'une pull request passent par des variables d'environnement, entre guillemets.
+- Aucune expression `${{ }}` dans une commande, dans C ni dans W (I en a une, constat 6) : les valeurs venant d'une pull request passent par des variables d'environnement, entre guillemets.
 - Le fichier d'essais est validé avant usage : C `.github/workflows/essais-demandes.yml:25`.
 - Le journal de traçabilité neutralise la mise en forme et les mentions : C `tools/studio/trace.py:98`.
-- Les pull requests venant d'un autre dépôt sont écartées du suivi : C `tools/studio/__main__.py:75`.
+- Les pull requests venant d'un autre dépôt sont écartées du suivi des pull requests : C `tools/studio/__main__.py:75` (pas encore du relevé des contrôles en échec, constat 11).
 
 ### Téléchargements
 
@@ -129,6 +130,6 @@ Toutes les actions de C et de W sont épinglées par empreinte complète de 40 c
 
 1. Avant de changer la branche par défaut : corriger le constat 6 dans la pull request 8, puis protéger le tronc (constat 1) en exigeant le contrôle exact (constat 3).
 2. Avec la protection : exiger une approbation d'un autre compte (constat 2) et bloquer les envois qui exposent une adresse (constat 5).
-3. Ensuite, par petites pull requests, chacune par le porteur du fichier : constats 7 à 16.
+3. Ensuite, par petites pull requests, chacune par le porteur du fichier : constats 7 à 16 et 20.
 
-Les constats 2, 3, 7 à 13 touchent `tools/studio/` et `.github/` : ils reviennent au porteur de la pull request 16. Les constats 14 à 19 touchent le tronc et peuvent devenir des tâches libres.
+Les constats 2, 3, 7 à 13 et 20 touchent `tools/studio/` et `.github/` : ils reviennent au porteur de la pull request 16. Les constats 14 à 19 touchent le tronc et peuvent devenir des tâches libres.
