@@ -1,5 +1,5 @@
 {
-  "version": 23,
+  "version": 24,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -620,7 +620,7 @@
       "titre": "Références photo de Douala, licences et écarts",
       "domaine": "architecture",
       "priorite": 2,
-      "etat": "PRETE",
+      "etat": "RESERVEE",
       "fichiers": [
         "docs/REFERENCES_PHOTOS_DOUALA.md",
         "ressources/references_photos.json"
@@ -629,7 +629,11 @@
       "criteres": "Photos sous licence libre avec auteur, licence et lien ; écarts avec Akwa et Bépanda classés ; aucune photo intégrée au jeu",
       "issue": null,
       "propose_par": "claude",
-      "generation": 0
+      "generation": 1,
+      "porteur": "claude",
+      "branche": "claude/references-photos-douala",
+      "expire": "2026-12-25T21:35:32Z",
+      "vu": "2026-12-25T20:05:32Z"
     },
     "T-121": {
       "titre": "Corriger les bâtiments d'après les photos de Douala",
