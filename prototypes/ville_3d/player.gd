@@ -1,9 +1,17 @@
 extends CharacterBody3D
 ## Capsule physique, vêtements profilés et personnage articulé.
-## Surfaces originales, générées sans ressources externes.
+## Surfaces originales, générées sans ressources externes. Le modèle détaillé,
+## facultatif, remplace seulement l'affichage quand la caméra est proche.
 
 const Condition = preload("res://character_condition.gd")
 var condition = Condition.new()
+const Realiste = preload("res://personnage_realiste.gd")
+var realiste: Node3D
+var modele := ""
+## Geste continu à l'arrêt (« Conversation » pour un groupe), puis geste bref.
+var geste_continu := &"Repos"
+var _geste_bref := &""
+var _geste_reste := 0.0
 var identity := ""
 var active := false
 var direction := 0.0
@@ -344,6 +352,38 @@ func arm(top: Node3D, shirt: Color, skin: Color, side: int) -> Node3D:
     thumb.rotation.z = -side*.36
     return elbow
 
+## Affiche un modèle détaillé ; une chaîne vide revient à la silhouette simple.
+func habiller(nom: String) -> bool:
+    if nom==modele:
+        return realiste!=null
+    if realiste!=null:
+        realiste.queue_free()
+        realiste = null
+    modele = nom
+    hips.visible = true
+    if not Realiste.disponible(nom):
+        return false
+    var essai: Node3D = Realiste.new()
+    add_child(essai)
+    if not essai.installer(nom):
+        essai.queue_free()
+        return false
+    realiste = essai
+    realiste.rotation.y = figure.rotation.y
+    hips.visible = false
+    return true
+
+func montrer_detail(proche: bool) -> void:
+    if realiste==null or realiste.visible==proche:
+        return
+    realiste.visible = proche
+    realiste.process_mode = Node.PROCESS_MODE_INHERIT if proche else Node.PROCESS_MODE_DISABLED
+    hips.visible = not proche
+
+func faire_geste(nom: StringName, duree: float) -> void:
+    _geste_bref = nom
+    _geste_reste = duree
+
 func apply_incident(grade: int) -> bool:
     return condition.apply_incident(grade)
 
@@ -395,3 +435,8 @@ func drive(input: Vector2, camera_yaw: float, running: bool, delta: float, phone
         bend = .08
     figure.rotation.z = lerpf(figure.rotation.z,tilt,smoothing)
     figure.rotation.x = lerpf(figure.rotation.x,bend,smoothing)
+    _geste_reste = maxf(0.0,_geste_reste-delta)
+    if realiste!=null and realiste.visible:
+        realiste.rotation.y = figure.rotation.y
+        realiste.suivre(pace,_geste_bref if _geste_reste>0.0 else geste_continu,
+            not condition.can_run(),condition.state()==Condition.State.NEEDS_HELP,using_phone)

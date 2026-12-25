@@ -6,10 +6,14 @@ const EDGE := 82.0
 const MIN_GAP := 2.0
 const RECYCLE_DISTANCE := 48.0
 const MAX_SPEED := 8.5
+var max_speed := MAX_SPEED
+var damage_factor := 1.0
 var vehicles: Array[CharacterBody3D] = []
+## Un conducteur différent par véhicule, dans l'ordre des identifiants.
+const CONDUCTEURS := ["barthelemy_taximan","tchoumi_affaires","passante_sandrine","passant_armand","barthelemy_taximan","passant_joel"]
 
 func setup() -> void:
-    var colors := [Color("#d6b43b"),Color("#84969d"),Color("#dedbd0"),Color("#375d68"),Color("#ad4939"),Color("#575f63")]
+    var colors := [Color("#d6b43b"),Color("#84969d"),Color("#dedbd0"),Color("#375d68"),Color("#d6b43b"),Color("#575f63")]
     for i in colors.size():
         var direction := 1.0 if i<3 else -1.0
         var body := Vehicle.new()
@@ -17,6 +21,23 @@ func setup() -> void:
         add_child(body)
         body.position = Vector3(body.lane,.035,(-61.0+49.0*(i%3))*direction)
         vehicles.append(body)
+
+func configurer(reglages: Dictionary) -> void:
+    max_speed = reglages.max_speed
+    damage_factor = reglages.damage_factor
+    for i in vehicles.size():
+        var voiture: Dictionary = reglages.cars[i]
+        var detaille: bool = reglages.vehicles
+        vehicles[i].habiller(voiture.model,Color(voiture.color),voiture.plate,
+            CONDUCTEURS[i] if reglages.drivers else "",detaille)
+        if vehicles[i].realiste!=null:
+            vehicles[i].realiste.seuil_vitre = reglages.glass_threshold
+            vehicles[i].refresh_damage()
+
+func regler_nuit(nuit: bool) -> void:
+    for car in vehicles:
+        if car.realiste!=null:
+            car.realiste.regler_feux(false,nuit)
 
 func gap_ahead(car: CharacterBody3D, people: Array) -> float:
     var gap: float = EDGE-car.position.z*car.direction
@@ -64,7 +85,7 @@ func tick(delta: float, player: Vector3, people: Array, conditions, minute: int)
             car.animate(0,true)
             continue
         var local: Dictionary = conditions.conditions(conditions.sector(car.position),minute)
-        var limit: float = MAX_SPEED*(.72 if local.get("rush",false) else 1.0)*car.damage.speed_factor()*float(local.get("weather_speed",1.0))
+        var limit: float = max_speed*(.72 if local.get("rush",false) else 1.0)*car.damage.speed_factor()*float(local.get("weather_speed",1.0))
         if local.get("road_event",false):
             limit *= .48
         var gap := gaps[i]
@@ -86,9 +107,10 @@ func tick(delta: float, player: Vector3, people: Array, conditions, minute: int)
             if other is Vehicle:
                 relative = Vector3(0,0,car.direction*car.speed-other.direction*other.speed)
             var intensity := clampf(-relative.dot(collision.get_normal())/MAX_SPEED,0.0,1.0)
-            if car.register_contact(car.to_local(collision.get_position()),intensity):
+            var force := intensity*damage_factor
+            if car.register_contact(car.to_local(collision.get_position()),force):
                 if other is Vehicle:
-                    other.register_contact(other.to_local(collision.get_position()),intensity)
+                    other.register_contact(other.to_local(collision.get_position()),force)
                 elif is_instance_valid(other) and other.has_method("apply_incident") and intensity>.26:
                     # Evenement abstrait, uniquement sur les adultes du prototype.
                     other.apply_incident(1 if intensity<.55 else 2 if intensity<.85 else 3)

@@ -13,6 +13,8 @@ godot --path prototypes/ville_3d
 
 Marcher librement, changer de protagoniste, saluer les passants avec G, accepter ou reporter les appels sur le téléphone. Suivre la mission et ses choix sans arrêter les déplacements. [Commandes, tests et limites](prototypes/ville_3d/README.md) · [Veille documentée sur Douala](docs/VEILLE_DOUALA.md) · [Conception de la vie urbaine](docs/VIE_URBAINE.md).
 
+[Personnages et véhicules détaillés, galerie et réglages](docs/PERSONNAGES_ET_VEHICULES.md).
+
 [Rendu de la géométrie réelle à hauteur du joueur](docs/visuels/akwa-3d-rue-amelioree.jpg) · [Vue de l’îlot](docs/visuels/akwa-3d-ilot-ameliore.jpg). Ces rendus utilisent Blender ; ce ne sont pas des captures temps réel.
 
 ## Ancien essai illustré « Je suis devant. »

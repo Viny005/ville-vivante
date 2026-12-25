@@ -94,6 +94,7 @@ func _ready() -> void:
         add_child(body)
         body.position = Vector3(6.5,.12,0) if i == 0 else Vector3(-6.5,.12,(-9 if i==1 else 28))
         characters.append(body)
+    apply_visuals()
     characters[0].active = true
     camera = Camera3D.new()
     camera.fov = 70
@@ -115,6 +116,24 @@ func _ready() -> void:
     if not test_mode:
         Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
     update_hud()
+
+## Modèles détaillés et caractéristiques des véhicules, réglables avec F2.
+func apply_visuals() -> void:
+    var visuals: Dictionary = configuration.data.visuals
+    for i in characters.size():
+        characters[i].habiller(visuals.protagonists[i] if visuals.people else "")
+    pedestrians.habiller(visuals.people)
+    traffic.configurer(visuals)
+
+## Au-delà de la distance choisie, revenir aux silhouettes simples. La marge
+## évite un va-et-vient à la limite.
+func update_detail() -> void:
+    var limit: float = configuration.data.visuals.distance
+    for body in characters+pedestrians.people+traffic.vehicles:
+        if body.realiste==null:
+            continue
+        var distance: float = body.global_position.distance_to(actor().global_position)
+        body.montrer_detail(distance<limit+(3.0 if body.realiste.visible else 0.0))
 
 func setup_inputs() -> void:
     var bindings := {
@@ -239,6 +258,7 @@ func _physics_process(delta: float) -> void:
         if not reply.is_empty():
             social_reply = reply
             social_time = 4.0
+            actor().faire_geste(&"Salut",2.6)
     if Input.is_action_just_pressed("later"):
         if mission.stage == "incoming" and phone_open:
             mission.later()
@@ -252,6 +272,7 @@ func _physics_process(delta: float) -> void:
     var movement := Input.get_vector("walk_left","walk_right","walk_forward","walk_back")
     for body in characters:
         body.drive(movement,heading,Input.is_action_pressed("run"),delta,phone_open)
+    update_detail()
     pedestrians.tick(delta)
     traffic.tick(delta,actor().global_position,characters+pedestrians.people,conditions,game_minute())
     social_time = maxf(0.0,social_time-delta)
@@ -291,6 +312,7 @@ func update_daylight() -> void:
     scene_environment.fog_sky_affect = .25
     scene_environment.fog_density = .0025+float(configuration.data.weather.fog)*rain
     city.update_street_lighting(t>=1080 or t<420,conditions,minute)
+    traffic.regler_nuit(t>=1080 or t<420)
     city.set_wetness(weather_state.wetness,configuration.data.weather.puddles)
     conditions.weather = weather_state
     if rendu!=null:
@@ -505,6 +527,7 @@ func apply_configuration(candidate: Dictionary) -> void:
     configuration = proposed
     for i in characters.size():
         characters[i].identity = configuration.data.names[i]
+    apply_visuals()
     if not encounters.pending.is_empty():
         encounters.settle("ignored")
         end_encounter()

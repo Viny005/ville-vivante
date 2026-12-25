@@ -6,6 +6,7 @@ const Director = preload("res://encounters.gd")
 const Conditions = preload("res://city_conditions.gd")
 const Weather = preload("res://weather.gd")
 const Rendu = preload("res://rendu.gd")
+const Visuels = preload("res://reglages_visuels.gd")
 const FILE := "user://ville_vivante_config.json"
 ## Enseignes fictives de la rue, dans l'ordre des lots. Chacune est modifiable.
 const DEFAULT_SIGNS := ["IMMEUBLE K.", "SNACK DU COIN", "SERVICES", "TÉLÉPHONIE", "PAPETERIE", "AUDIO PHOTO", "ATELIER BÉA", "LIBRAIRIE", "CAFÉ", "PRESSING", "BUREAUX", "TOUR BLEUE", "BOULANGERIE", "PIÈCES ET SERVICES", "CHEZ LOUISE", "OPTICIEN", "ALIMENTATION"]
@@ -27,7 +28,8 @@ static func defaults() -> Dictionary:
         "probe_gap":Director.PROBE_GAP,"global_gap":Director.GLOBAL_GAP,
         "speaker_gap":Director.SPEAKER_GAP,"events":events,"weather":Weather.defaults(),
         "graphics":Rendu.defaults(),
-        "architecture":{"detailed":true,"grime":.55,"signs":DEFAULT_SIGNS.duplicate()}}
+        "architecture":{"detailed":true,"grime":.55,"signs":DEFAULT_SIGNS.duplicate()},
+        "visuals":Visuels.defaults()}
 
 func _number(value: Variant, lo: float, hi: float, integer: bool = true) -> bool:
     return (value is int or value is float) and is_finite(float(value)) and float(value)>=lo and float(value)<=hi and (not integer or float(value)==floorf(float(value)))
@@ -58,6 +60,9 @@ func _upgrade(candidate: Dictionary) -> Dictionary:
         for key in ["start_day","season"]:
             if not upgraded.weather.has(key):
                 upgraded.weather[key] = Weather.defaults()[key]
+    # Ajout compatible : un profil antérieur reçoit les valeurs par défaut.
+    if not upgraded.has("visuals"):
+        upgraded["visuals"] = Visuels.defaults()
     return upgraded
 
 func validate(candidate: Dictionary) -> String:
@@ -99,6 +104,9 @@ func validate(candidate: Dictionary) -> String:
     for sign_text in signs:
         if not _word(sign_text,32):
             return "Chaque enseigne doit contenir 1 à 32 caractères."
+    var visual_error := Visuels.validate(candidate.get("visuals"))
+    if not visual_error.is_empty():
+        return visual_error
     var events: Variant = candidate.get("events")
     if not (events is Array) or events.size()!=Director.CATALOG.size():
         return "Le catalogue des rencontres doit conserver ses identifiants."
@@ -150,6 +158,7 @@ func apply(candidate: Dictionary) -> bool:
     normalized.graphics = Rendu.normaliser(candidate.graphics)
     normalized.architecture = {"detailed":candidate.architecture.detailed,"grime":float(candidate.architecture.grime),
         "signs":candidate.architecture.signs.map(func(value): return value.strip_edges())}
+    normalized.visuals = Visuels.normalize(candidate.visuals)
     data = normalized.duplicate(true)
     return true
 

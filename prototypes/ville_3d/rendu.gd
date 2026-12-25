@@ -401,7 +401,8 @@ func _qualite(env: Environment) -> void:
         # FSR 2 agrandit et supprime le crénelage en même temps.
         vue.scaling_3d_mode = Viewport.SCALING_3D_MODE_FSR2
         vue.scaling_3d_scale = reglages.echelle
-        vue.msaa_3d = Viewport.MSAA_DISABLED
+        # Cheveux, cils et feuilles découpés gardent des bords doux avec MSAA.
+        vue.msaa_3d = Viewport.MSAA_2X if niveau>=1 else Viewport.MSAA_DISABLED
     else:
         vue.scaling_3d_mode = Viewport.SCALING_3D_MODE_BILINEAR
         vue.scaling_3d_scale = reglages.echelle if actif else 1.0
