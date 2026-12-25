@@ -41,7 +41,7 @@ def _tache(etat, code):
 def _porteur(tache, code, agent, generation):
     if tache.get("porteur") != agent:
         raise Refus(f"{code} appartient à {tache.get('porteur') or 'personne'}")
-    if generation is not None and tache.get("generation") != generation:
+    if tache.get("generation") != generation:
         raise Refus(f"{code} : réservation dépassée, relire l'état avant d'écrire")
 
 
@@ -178,6 +178,8 @@ def reserver(etat, maintenant, agent, code, branche):
         raise Refus(f"{agent} n'est pas disponible")
     if t["etat"] != "PRETE":
         raise Refus(f"{code} n'est pas libre ({t['etat']}, {t.get('porteur') or 'sans porteur'})")
+    if agent in t.get("ecartes", []):
+        raise Refus(f"{agent} a déjà signalé un blocage sur {code}, un autre agent doit la prendre")
     if charge(etat, agent) >= a.get("simultanees", 1):
         raise Refus(f"{agent} a déjà atteint son nombre de tâches")
     if attente(etat, code):
@@ -191,7 +193,7 @@ def reserver(etat, maintenant, agent, code, branche):
     t.pop("a_confirmer", None)
 
 
-def renouveler(etat, maintenant, agent, code, generation=None, reprise=None):
+def renouveler(etat, maintenant, agent, code, generation, reprise=None):
     t = _tache(etat, code)
     _porteur(t, code, agent, generation)
     if t["etat"] != "RESERVEE":
@@ -202,7 +204,7 @@ def renouveler(etat, maintenant, agent, code, generation=None, reprise=None):
         t["reprise"] = reprise
 
 
-def liberer(etat, maintenant, agent, code, generation=None, reprise=None, bloque=None):
+def liberer(etat, maintenant, agent, code, generation, reprise=None, bloque=None):
     """Rend la tâche. Avec `bloque`, un autre agent devra la prendre."""
     t = _tache(etat, code)
     _porteur(t, code, agent, generation)
@@ -224,7 +226,7 @@ def _rendre(t, reprise=None):
         t.pop(cle, None)
 
 
-def terminer(etat, maintenant, agent, code, sha, preuve, generation=None):
+def terminer(etat, maintenant, agent, code, sha, preuve, generation):
     t = _tache(etat, code)
     _porteur(t, code, agent, generation)
     if t["etat"] != "RESERVEE":
@@ -272,6 +274,14 @@ def battement(etat, maintenant, agent, lien, automatique=False):
     a.update(vu=ecrire_date(maintenant), preuve=lien)
     if automatique:
         a.update(automatique=ecrire_date(maintenant), preuve_automatique=lien)
+
+
+def presence(etat, maintenant, agent, connecte=None, pause=None):
+    """Connexion constatée ou pause demandée par Merveil."""
+    a = _agent(etat, agent)
+    for cle, valeur in (("connecte", connecte), ("pause", pause)):
+        if valeur is not None:
+            a[cle] = valeur == "oui"
 
 
 def quota(etat, maintenant, agent, jusqua):

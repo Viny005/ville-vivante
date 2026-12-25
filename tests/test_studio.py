@@ -87,7 +87,7 @@ class ReservationTests(unittest.TestCase):
         e = etat()
         r.reserver(e, T0, "a", "T-1", "a/x")
         ancienne = e["taches"]["T-1"]["generation"]
-        r.liberer(e, T0, "a", "T-1", reprise="commit abc")
+        r.liberer(e, T0, "a", "T-1", 1, reprise="commit abc")
         r.reserver(e, T0, "a", "T-1", "a/x")
         with self.assertRaisesRegex(r.Refus, "dépassée"):
             r.terminer(e, T0, "a", "T-1", "abc", "lien", generation=ancienne)
@@ -117,7 +117,9 @@ class ChoixTests(unittest.TestCase):
     def test_blocage_transmis_a_un_autre(self):
         e = etat()
         r.reserver(e, T0, "a", "T-1", "a/x")
-        r.liberer(e, T0, "a", "T-1", bloque="outil absent")
+        r.liberer(e, T0, "a", "T-1", 1, bloque="outil absent")
+        with self.assertRaisesRegex(r.Refus, "blocage"):
+            r.reserver(e, T0, "a", "T-1", "a/x")
         self.assertNotIn("T-1", r.candidates(e, "a", T0))
         self.assertIn("T-1", r.candidates(e, "b", T0))
 
@@ -137,7 +139,7 @@ class RelectureTests(unittest.TestCase):
     def setUp(self):
         self.e = etat()
         r.reserver(self.e, T0, "a", "T-1", "a/x")
-        r.terminer(self.e, T0, "a", "T-1", "abc1234", "lien")
+        r.terminer(self.e, T0, "a", "T-1", "abc1234", "lien", 1)
 
     def test_jamais_par_soi_meme_ni_sur_un_autre_commit(self):
         self.assertIn(self.e["taches"]["T-1"]["relecteur"], ("b", "c"))
@@ -149,7 +151,7 @@ class RelectureTests(unittest.TestCase):
     def test_accord_et_refus(self):
         r.relire(self.e, T0, "b", "T-1", "abc1234", False, "lien")
         self.assertEqual(self.e["taches"]["T-1"]["etat"], "RESERVEE")
-        r.terminer(self.e, T0, "a", "T-1", "def5678", "lien")
+        r.terminer(self.e, T0, "a", "T-1", "def5678", "lien", 1)
         r.relire(self.e, T0, "b", "T-1", "def5678", True, "lien")
         self.assertEqual(self.e["taches"]["T-1"]["etat"], "VALIDEE")
         self.assertEqual(self.e["agents"]["a"]["resultats"]["jeu"], {"valides": 1, "refuses": 1})
@@ -180,7 +182,7 @@ class SurveillanceTests(unittest.TestCase):
     def test_un_commit_ou_un_message_prolonge(self):
         self.assertEqual(self.genres(95, {"a/x": "2026-12-25T21:20:00Z"}), [])
         self.assertEqual(self.genres(175), ["confirmer"])
-        r.renouveler(self.e, T0 + timedelta(minutes=180), "a", "T-1", reprise="étape 2")
+        r.renouveler(self.e, T0 + timedelta(minutes=180), "a", "T-1", 1, reprise="étape 2")
         self.assertEqual(self.genres(200), [])
 
     def test_automatisation_muette(self):
@@ -192,7 +194,7 @@ class SurveillanceTests(unittest.TestCase):
         self.assertEqual(genre(140), ["automatisation"])
 
     def test_relecteur_indisponible_remplace(self):
-        r.terminer(self.e, T0, "a", "T-1", "abc", "lien")
+        r.terminer(self.e, T0, "a", "T-1", "abc", "lien", 1)
         premier = self.e["taches"]["T-1"]["relecteur"]
         self.e["agents"][premier]["pause"] = True
         r.surveiller(self.e, T0)
@@ -209,6 +211,22 @@ class StockageTests(unittest.TestCase):
             self.assertEqual((relu["taches"]["T-1"]["porteur"], version), ("a", 2))
             appliquer(f, lambda e: None, "")
             self.assertEqual(f.lire()[1], 2)
+
+    def test_fichier_ecritures_simultanees(self):
+        with tempfile.TemporaryDirectory() as d:
+            chemin, gagnants = Path(d) / "etat.json", []
+            chemin.write_text(json.dumps(etat()), encoding="utf-8")
+            def tenter(nom):
+                try:
+                    appliquer(Fichier(chemin), lambda e: r.reserver(e, T0, nom, "T-1", nom + "/x"), "", essais=50)
+                    gagnants.append(nom)
+                except r.Refus:
+                    pass
+            fils = [threading.Thread(target=tenter, args=(n,)) for n in "abc"]
+            [f.start() for f in fils]
+            [f.join() for f in fils]
+            self.assertEqual(len(gagnants), 1)
+            self.assertEqual([x.name for x in Path(d).iterdir()], ["etat.json"])
 
     def test_deux_clones_git(self):
         env = {**os.environ, "GIT_CONFIG_GLOBAL": os.devnull, "GIT_CONFIG_NOSYSTEM": "1"}

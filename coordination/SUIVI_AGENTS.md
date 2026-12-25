@@ -7,16 +7,16 @@ Mis à jour le 25 décembre 2026 à 20:50 (Paris). Heures de Paris.
 | Agent | Statut | Permissions sur le dépôt | Vérification | Ordinateur éteint | Dernière activité prouvée |
 |---|---|---|---|---|---|
 | Claude, dans le cloud | Planifié, premier passage automatique à 21:05 | Lecture, écriture sur ses branches, issues et pull requests | Chaque heure à :05 | Oui | Pull requests 5, 7, 9, 14, 15, 16 et 18 |
-| Claude Code, sur l'ordinateur | À automatiser | Celles du compte connecté sur l'ordinateur | :35 si l'ordinateur est allumé | Non | Aucune constatée |
+| Claude Code, sur l'ordinateur | Installé, connexion de Merveil attendue | Aucune encore | :35 si l'ordinateur est allumé | Non | Aucune |
 | ChatGPT | Actif, passage automatique à confirmer | Application GitHub d'OpenAI | Chaque heure à :30, selon ChatGPT | Oui, selon ChatGPT | [Revues du 25 décembre](https://github.com/Viny005/ville-vivante/pull/5#issuecomment-8073916435) |
-| Codex | Répond aux demandes ; passage automatique pas encore constaté. Les tâches lancées depuis une issue sont refusées | Application GitHub d'OpenAI | Sur demande `@codex review` ; à l'ouverture d'une pull request selon son réglage, à confirmer | Oui | [Défaut signalé sur la PR 7](https://github.com/Viny005/ville-vivante/pull/7#discussion_r5056755685), PR 9 et 14 relues |
+| Codex | Connecté. Relit à la demande ; premier passage horaire prévu à 21:15, pas encore constaté | Application GitHub d'OpenAI, et compte de l'ordinateur | Chaque heure à :15 si l'ordinateur est allumé ; `@codex review` à tout moment | Relectures : oui. Passage horaire : non | [Trois défauts trouvés dans la PR 16](https://github.com/Viny005/ville-vivante/pull/16), un dans la [PR 7](https://github.com/Viny005/ville-vivante/pull/7#discussion_r5056755685) |
 | Contrôle Godot 4.8 (GitHub Actions, sans IA) | **Opérationnel** | Lecture du code, commentaires de pull request | Demande dans `essais.json` ; à chaque pull request après fusion de la PR 16 | Oui | [PR 5](https://github.com/Viny005/ville-vivante/pull/5#issuecomment-8074648480), [7](https://github.com/Viny005/ville-vivante/pull/7#issuecomment-8074648677), [9](https://github.com/Viny005/ville-vivante/pull/9#issuecomment-8074648842) et [14](https://github.com/Viny005/ville-vivante/pull/14#issuecomment-8074648269) : suites réussies |
-| GitHub Copilot | Non connecté : affectation d'une issue refusée le 25 décembre | Aucune | Sur demande seulement | Oui, une fois activé | Aucune |
-| Antigravity | À connecter | Aucune constatée | :45 si l'ordinateur est allumé | Non avec l'offre gratuite | Aucune |
-| Gemini CLI | Remplacé par Antigravity pour les comptes personnels | Aucune | Aucune | Seulement avec une clé API | Aucune |
-| Cursor / Grok Build | À connecter, en local | Aucune | :40 si l'ordinateur est allumé | Non avec l'offre gratuite | Aucune |
-| OpenHands | À installer, en local | Aucune | :20 si l'ordinateur est allumé | Seulement avec une clé de modèle | Aucune |
-| Devin | À connecter | Aucune | Aucune | Non constaté avec l'offre gratuite | Aucune |
+| GitHub Copilot | Installé, connexion de Merveil attendue | Aucune | Sur demande seulement | Oui, une fois activé | Aucune |
+| Antigravity | Connecté, premier passage horaire prévu à 20:45, pas encore constaté | Celles du compte connecté sur l'ordinateur | :45 si l'ordinateur est allumé | Non avec l'offre gratuite | Aucune |
+| Gemini CLI | Installé, inutilisable avec un compte personnel ; remplacé par Antigravity | Aucune | Aucune | Seulement avec une clé API | Aucune |
+| Cursor / Grok Build | Installé, connexion de Merveil attendue | Aucune | :40 si l'ordinateur est allumé | Non avec l'offre gratuite | Aucune |
+| OpenHands | Installé, clé de modèle manquante | Aucune | :20 si l'ordinateur est allumé | Non | Aucune |
+| Devin | Installé, connexion de Merveil attendue | Aucune | Aucune | Non constaté avec l'offre gratuite | Aucune |
 | CodeRabbit (proposé) | Non installé | Aucune | À chaque pull request | Oui | Aucune |
 
 L'état des applications sur l'ordinateur de Merveil est relevé séparément et sera reporté ici.

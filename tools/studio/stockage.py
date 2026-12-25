@@ -4,8 +4,10 @@ from __future__ import annotations
 import copy
 import json
 import os
+import random
 import subprocess
 import tempfile
+import time
 from pathlib import Path
 
 
@@ -28,9 +30,18 @@ class Fichier:
         return etat, etat["version"]
 
     def ecrire(self, etat, repere, message):
-        if self.lire()[1] != repere:
-            raise Conflit
-        self.chemin.write_text(texte(etat), encoding="utf-8")
+        verrou, neuf = (self.chemin.with_name(self.chemin.name + s) for s in (".verrou", ".neuf"))
+        try:
+            os.close(os.open(verrou, os.O_CREAT | os.O_EXCL))
+        except FileExistsError:
+            raise Conflit from None
+        try:
+            if self.lire()[1] != repere:
+                raise Conflit
+            neuf.write_text(texte(etat), encoding="utf-8")
+            os.replace(neuf, self.chemin)
+        finally:
+            verrou.unlink()
 
 
 def api(*arguments, entree=None):
@@ -95,5 +106,5 @@ def appliquer(stockage, regle, message, essais=5):
             stockage.ecrire(etat, repere, message)
             return etat, resultat
         except Conflit:
-            continue
+            time.sleep(random.uniform(0.01, 0.1))
     raise RuntimeError("trop d'écritures simultanées, réessayer plus tard")

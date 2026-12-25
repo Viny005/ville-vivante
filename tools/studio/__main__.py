@@ -112,7 +112,7 @@ def lecteur():
             c.add_argument("--" + o, required=True)
         for o, reglage in options.items():
             c.add_argument("--" + o, **reglage)
-    gen, rep = {"type": int}, {}
+    gen, rep = {"type": int, "required": True}, {}
     cmd("etat")
     cmd("suivante", "agent")
     cmd("reserver", "agent", "tache", "branche")
@@ -124,6 +124,7 @@ def lecteur():
     cmd("proposer", "agent", "tache", "titre", "domaine", "criteres", fichiers={"nargs": "+", "required": True},
         priorite={"type": int, "default": 2}, dependances={"nargs": "*", "default": []}, issue=rep)
     cmd("battement", "agent", "lien", automatique={"action": "store_true"})
+    cmd("presence", "agent", connecte={"choices": ["oui", "non"]}, pause={"choices": ["oui", "non"]})
     cmd("quota", "agent", "jusqua")
     cmd("surveiller", essai={"action": "store_true", "help": "n'écrit rien"},
         commentaire={"help": "numéro du commentaire GitHub à remplacer par le tableau"})

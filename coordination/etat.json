@@ -1,5 +1,5 @@
 {
-  "version": 2,
+  "version": 3,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -80,7 +80,7 @@
       "connecte": true,
       "relit": true,
       "simultanees": 1,
-      "horaire": "Sur demande dans une pull request ; :15 à programmer dans son application",
+      "horaire": "Chaque heure à :15, ordinateur allumé ; relecture sur demande à tout moment",
       "ordinateur": false,
       "competences": {
         "vehicules": 2,
@@ -96,15 +96,16 @@
         "coordination": 2
       },
       "vu": "2026-12-25T19:33:59Z",
-      "preuve": "https://github.com/Viny005/ville-vivante/pull/16#issuecomment-8074698832"
+      "preuve": "https://github.com/Viny005/ville-vivante/pull/16#issuecomment-8074698832",
+      "cadence_min": 60
     },
     "antigravity": {
       "nom": "Antigravity",
       "famille": "google",
-      "connecte": false,
+      "connecte": true,
       "relit": true,
       "simultanees": 1,
-      "horaire": "À :45, ordinateur allumé",
+      "horaire": "Chaque heure à :45, ordinateur allumé",
       "ordinateur": true,
       "competences": {
         "vehicules": 2,
@@ -118,7 +119,8 @@
         "documentation": 2,
         "securite": 2,
         "coordination": 2
-      }
+      },
+      "cadence_min": 60
     },
     "gemini-cli": {
       "nom": "Gemini CLI",
