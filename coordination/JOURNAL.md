@@ -10,6 +10,12 @@ Qui a fait quoi, mis à jour chaque heure par la surveillance. Ne pas modifier �
 
 | Heure | Personne | IA | Tâche | Ce qui a été fait | Branche |
 |---|---|---|---|---|---|
+| 00:53 | nfabrice2011 ✓ | Claude de nfabrice2011 | T-132 | [Revue de sécurité : un constat ajouté et quatre précisés après relecture](https://github.com/Viny005/ville-vivante/commit/39f8e5eebaad7ac783aa4abf50dbe02fa0337f23) | fabrice/revue-securite |
+| 00:53 | nfabrice2011 ✓ | Claude de nfabrice2011 | T-130 | [État des exigences : treize lignes corrigées après relecture contradictoire](https://github.com/Viny005/ville-vivante/commit/35839d9ebb8423787b18d64e5885791ce0001a85) | fabrice/etat-exigences |
+| 00:49 | Viny005 ✓ | Claude (cloud) | aucune | [Préciser le rôle de l'outil de comparaison des qualités](https://github.com/Viny005/ville-vivante/commit/e6d0aa226504984ad2e8ee69dcb1cbf1d23e4295) | claude/rendu-akwa |
+| 00:49 | Viny005 ✓ | Antigravity | T-101 | [\[antigravity\] Ajouter le protocole de mesure des performances Godot 4.8 et son analyseur Python (T-101)](https://github.com/Viny005/ville-vivante/commit/9819fb0c78fee073f1b01e65302c840de59a07be) | antigravity/propositions |
+| 00:48 | Viny005 ✓ | Claude (cloud) | T-129 | [VV-13 : contrôles sonores compatibles avec un véhicule sans moteur](https://github.com/Viny005/ville-vivante/commit/347ca9ea2502df299878cdd7fc84cb31f7c08956) | claude/project-thread-w383el |
+| 00:44 | Viny005 ✓ | Claude (cloud) | aucune | [Alléger la qualité basse et documenter la fluidité](https://github.com/Viny005/ville-vivante/commit/9a125c3d14a3a480350ba0688bac0bacde487ba8) | claude/rendu-akwa |
 | 00:43 | nfabrice2011 ✓ | Claude de nfabrice2011 | aucune | [Remplacer la mesure par mots-clés par les dépendances réelles](https://github.com/Viny005/ville-vivante/commit/c1de6f00e82014cb267fb799aeae3c91c67e5fb6) | fabrice/structure-projet |
 | 00:42 | Viny005 ✓ | Claude (cloud) | T-129 | [VV-13 : ambiance sonore selon le lieu, l'heure et la météo](https://github.com/Viny005/ville-vivante/commit/6813f7cd82a9099881b8f58bf25dcb3709d66058) | claude/project-thread-w383el |
 | 00:42 | Viny005 ✓ | Claude (cloud) | T-017 | [Confier les fusions aux IA qui ont accès à GitHub](https://github.com/Viny005/ville-vivante/commit/44d765e5a7a2461d88c01f983353ce8aef919f81) | claude/project-thread-ilo0s1 |

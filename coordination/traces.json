@@ -1048,5 +1048,65 @@
   "tache": "T-ECO",
   "titre": "T-ECO — Tester les contrats v1 et le paiement après reprise",
   "branche": "chatgpt/economie"
+ },
+ "39f8e5eebaad7ac783aa4abf50dbe02fa0337f23": {
+  "date": "2026-12-25T23:53:42Z",
+  "personne": "nfabrice2011",
+  "verifie": true,
+  "agent": "claude-fabrice",
+  "deduit": false,
+  "tache": "T-132",
+  "titre": "Revue de sécurité : un constat ajouté et quatre précisés après relecture",
+  "branche": "fabrice/revue-securite"
+ },
+ "35839d9ebb8423787b18d64e5885791ce0001a85": {
+  "date": "2026-12-25T23:53:03Z",
+  "personne": "nfabrice2011",
+  "verifie": true,
+  "agent": "claude-fabrice",
+  "deduit": false,
+  "tache": "T-130",
+  "titre": "État des exigences : treize lignes corrigées après relecture contradictoire",
+  "branche": "fabrice/etat-exigences"
+ },
+ "e6d0aa226504984ad2e8ee69dcb1cbf1d23e4295": {
+  "date": "2026-12-25T23:49:46Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "aucune",
+  "titre": "Préciser le rôle de l'outil de comparaison des qualités",
+  "branche": "claude/rendu-akwa"
+ },
+ "9819fb0c78fee073f1b01e65302c840de59a07be": {
+  "date": "2026-12-25T23:49:06Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "antigravity",
+  "deduit": false,
+  "tache": "T-101",
+  "titre": "[antigravity] Ajouter le protocole de mesure des performances Godot 4.8 et son analyseur Python (T-101)",
+  "branche": "antigravity/propositions"
+ },
+ "347ca9ea2502df299878cdd7fc84cb31f7c08956": {
+  "date": "2026-12-25T23:48:45Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-129",
+  "titre": "VV-13 : contrôles sonores compatibles avec un véhicule sans moteur",
+  "branche": "claude/project-thread-w383el"
+ },
+ "9a125c3d14a3a480350ba0688bac0bacde487ba8": {
+  "date": "2026-12-25T23:44:36Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "aucune",
+  "titre": "Alléger la qualité basse et documenter la fluidité",
+  "branche": "claude/rendu-akwa"
  }
 }
