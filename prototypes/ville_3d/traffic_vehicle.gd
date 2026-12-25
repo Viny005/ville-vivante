@@ -2,7 +2,13 @@ extends CharacterBody3D
 ## Véhicule générique original, sans marque. Avant local +Z.
 ## Les volumes profilés sont des maillages réels ; pas de texture de voiture externe.
 const Damage = preload("res://vehicle_damage.gd")
+const Realiste = preload("res://vehicule_realiste.gd")
 var damage = Damage.new()
+var realiste: Node3D
+var aspect: Dictionary = {}
+var coat: StandardMaterial3D
+var plate_labels: Array[Label3D] = []
+var taxi_sign: Array[Node3D] = []
 var contact_latched := false
 var shell_parts: Array[Dictionary] = []
 var trim_positions: Dictionary = {}
@@ -103,7 +109,7 @@ func configure(id: String, paint: Color, taxi: bool, lane_x: float, travel_direc
     collider.shape = shape
     collider.position.y = .84
     add_child(collider)
-    var coat := material(paint,.34,.28)
+    coat = material(paint,.34,.28)
     var dark := material(Color("#242a2c"),.79)
     var rubber := material(Color("#202020"),.94)
     var glass := material(Color("#293c45"),.19,.25)
@@ -160,24 +166,75 @@ func configure(id: String, paint: Color, taxi: bool, lane_x: float, travel_direc
         plate.position = Vector3(0,.51,2.208*facing)
         plate.rotation.y = 0 if facing>0 else PI
         add_child(plate)
-    if is_taxi:
-        box(self,Vector3(0,1.59,0),Vector3(.45,.14,.26),material(Color("#e9d57d"),.5))
-        for facing in [-1.0,1.0]:
-            var sign_label := Label3D.new()
-            sign_label.text = "TAXI"
-            sign_label.font_size = 40
-            sign_label.pixel_size = .0025
-            sign_label.outline_size = 0
-            sign_label.modulate = Color("#242b29")
-            sign_label.position = Vector3(0,1.59,.135*facing)
-            sign_label.rotation.y = 0 if facing>0 else PI
-            add_child(sign_label)
+        plate_labels.append(plate)
+    taxi_sign.append(box(self,Vector3(0,1.59,0),Vector3(.45,.14,.26),material(Color("#e9d57d"),.5)))
+    for facing in [-1.0,1.0]:
+        var sign_label := Label3D.new()
+        sign_label.text = "TAXI"
+        sign_label.font_size = 40
+        sign_label.pixel_size = .0025
+        sign_label.outline_size = 0
+        sign_label.modulate = Color("#242b29")
+        sign_label.position = Vector3(0,1.59,.135*facing)
+        sign_label.rotation.y = 0 if facing>0 else PI
+        add_child(sign_label)
+        taxi_sign.append(sign_label)
+    for node in taxi_sign:
+        node.visible = is_taxi
     # Fixations visuelles : ne pas déformer les roues, la capsule ou les nœuds
     # contenant un maillage de carrosserie déjà modifié par ses sommets.
     var shells: Array = shell_parts.map(func(entry): return entry.node)
     for child in get_children():
         if (child is MeshInstance3D or child is Label3D) and child not in shells:
             trim_positions[child] = child.position
+
+## Aspect choisi dans l'atelier : modèle, couleur, plaque affichée, conducteur.
+## plate_id reste l'identifiant stable du véhicule.
+func habiller(modele: String, peinture: Color, plaque: String, conducteur: String, detaille: bool) -> void:
+    is_taxi = modele=="taxi"
+    coat.albedo_color = peinture
+    for label in plate_labels:
+        label.text = plaque
+    for node in taxi_sign:
+        node.visible = is_taxi
+    var voulu := {"modele":modele,"peinture":peinture,"plaque":plaque,"conducteur":conducteur} if detaille else {}
+    if voulu==aspect:
+        return
+    aspect = voulu
+    if realiste!=null:
+        realiste.queue_free()
+        realiste = null
+    _montrer_simple(true)
+    if voulu.is_empty() or not Realiste.disponible(modele):
+        return
+    var essai: Node3D = Realiste.new()
+    add_child(essai)
+    if not essai.installer(modele,peinture,plaque):
+        essai.queue_free()
+        return
+    realiste = essai
+    if not conducteur.is_empty():
+        realiste.asseoir(conducteur)
+    _montrer_simple(false)
+    refresh_damage()
+
+func _montrer_simple(montre: bool) -> void:
+    # Par couche de rendu : « visible » garde son sens (phares cassés, enseigne).
+    for child in get_children():
+        if child==realiste:
+            continue
+        var noeuds := child.find_children("*","GeometryInstance3D",true,false)
+        noeuds.append(child)
+        for node in noeuds:
+            if node is GeometryInstance3D:
+                node.layers = 1 if montre else 0
+
+func montrer_detail(proche: bool) -> void:
+    if realiste==null or realiste.visible==proche:
+        return
+    realiste.visible = proche
+    realiste.process_mode = Node.PROCESS_MODE_INHERIT if proche else Node.PROCESS_MODE_DISABLED
+    _montrer_simple(not proche)
 
 func refresh_damage() -> void:
     for entry in shell_parts:
@@ -188,6 +245,9 @@ func refresh_damage() -> void:
         lamp.visible = damage.level(&"front")<.72
     for lamp in rear_lights:
         lamp.visible = damage.level(&"rear")<.72
+    if realiste!=null:
+        for zone in Damage.ZONES:
+            realiste.appliquer_degats(zone,damage.level(zone))
 
 func apply_impact(local_point: Vector3, intensity: float) -> bool:
     if not damage.apply_impact(local_point,intensity):
@@ -217,3 +277,6 @@ func animate(distance: float, braking: bool) -> void:
     for wheel in wheels:
         wheel.rotate_x(distance/WHEEL_RADIUS)
     brake_material.emission_energy_multiplier = 1.8 if braking else .12
+    if realiste!=null and realiste.visible:
+        realiste.rouler(distance)
+        realiste.freiner(braking)

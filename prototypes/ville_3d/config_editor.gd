@@ -3,11 +3,13 @@ extends PanelContainer
 signal apply_requested(draft: Dictionary)
 signal close_requested
 const Config = preload("res://game_config.gd")
+const Visuels = preload("res://reglages_visuels.gd")
 const EVENT_TITLES := ["Indication dans le quartier d'affaires","Service de jour","Invitation en soirée","Retour de nuit","Rue sombre","Livraison du week-end","Rencontre unique"]
 var name_fields: Array[LineEdit] = []
 var duration_fields: Dictionary = {}
 var weather_fields: Dictionary = {}
 var event_fields: Array[Dictionary] = []
+var visual_fields: Dictionary = {}
 var form: VBoxContainer
 var feedback: Label
 var draft: Dictionary
@@ -119,6 +121,7 @@ func populate(data: Dictionary) -> void:
     duration_fields.clear()
     weather_fields.clear()
     event_fields.clear()
+    visual_fields.clear()
     feedback.text = ""
     _label(form,"Personnages principaux",20)
     for i in draft.names.size():
@@ -147,6 +150,7 @@ func populate(data: Dictionary) -> void:
     weather_fields["max_drops"] = _number(form,"Budget maximal de gouttes",draft.weather.max_drops,0,800)
     weather_fields["rain_visible"] = _flag(form,"Afficher les gouttes",draft.weather.rain_visible)
     weather_fields["puddles"] = _flag(form,"Afficher les flaques",draft.weather.puddles)
+    _populate_visuals()
     _label(form,"Rencontres spontanées",20)
     _label(form,"Jours : 0 = lundi, 6 = dimanche. Des heures identiques signifient toute la journée. Les probabilités s'appliquent uniquement aux tirages éligibles.")
     for i in draft.events.size():
@@ -177,6 +181,55 @@ func populate(data: Dictionary) -> void:
         controls["decline"] = _field(form,"Réponse après refus",event.decline)
         event_fields.append(controls)
 
+func _choice(parent: Control, title: String, options: Dictionary, selected: String) -> OptionButton:
+    _label(parent,title)
+    var control := OptionButton.new()
+    for key in options:
+        control.add_item(options[key])
+        control.set_item_metadata(control.item_count-1,key)
+        if key==selected:
+            control.select(control.item_count-1)
+    parent.add_child(control)
+    return control
+
+func _populate_visuals() -> void:
+    var visuals: Dictionary = draft.visuals
+    _label(form,"Personnages et véhicules",20)
+    visual_fields["people"] = _flag(form,"Personnages détaillés",visuals.people)
+    visual_fields["vehicles"] = _flag(form,"Véhicules détaillés",visuals.vehicles)
+    visual_fields["drivers"] = _flag(form,"Conducteurs visibles",visuals.drivers)
+    visual_fields["distance"] = _number(form,"Distance d'affichage des modèles détaillés (mètres)",visuals.distance,0,150)
+    visual_fields["max_speed"] = _number(form,"Vitesse maximale des véhicules (km/h)",visuals.max_speed*3.6,7.2,72,.1)
+    visual_fields["damage_factor"] = _number(form,"Fragilité des véhicules (%)",visuals.damage_factor*100.0,0,300)
+    visual_fields["glass_threshold"] = _number(form,"Dégâts avant bris des vitres (%)",visuals.glass_threshold*100.0,10,100)
+    var people := []
+    for i in visuals.protagonists.size():
+        people.append(_choice(form,"Apparence du protagoniste %d" % (i+1),Visuels.ADULTES,visuals.protagonists[i]))
+    visual_fields["protagonists"] = people
+    var cars := []
+    for i in visuals.cars.size():
+        var car: Dictionary = visuals.cars[i]
+        _label(form,"Véhicule %d" % (i+1),18)
+        var controls := {"plate":_field(form,"Plaque fictive",car.plate,10),"model":_choice(form,"Modèle",Visuels.VEHICULES,car.model)}
+        _label(form,"Couleur de la carrosserie (le taxi détaillé reste jaune)")
+        var picker := ColorPickerButton.new()
+        picker.color = Color(car.color)
+        picker.edit_alpha = false
+        picker.custom_minimum_size = Vector2(120,32)
+        form.add_child(picker)
+        controls["color"] = picker
+        cars.append(controls)
+    visual_fields["cars"] = cars
+
+func _collect_visuals() -> Dictionary:
+    return {"people":visual_fields.people.button_pressed,"vehicles":visual_fields.vehicles.button_pressed,
+        "drivers":visual_fields.drivers.button_pressed,"distance":visual_fields.distance.value,
+        "max_speed":visual_fields.max_speed.value/3.6,"damage_factor":visual_fields.damage_factor.value/100.0,
+        "glass_threshold":visual_fields.glass_threshold.value/100.0,
+        "protagonists":visual_fields.protagonists.map(func(control): return control.get_selected_metadata()),
+        "cars":visual_fields.cars.map(func(controls): return {"plate":controls.plate.text,
+            "model":controls.model.get_selected_metadata(),"color":controls.color.color.to_html(false)})}
+
 func collect() -> Dictionary:
     var result := draft.duplicate(true)
     for i in name_fields.size():
@@ -191,6 +244,7 @@ func collect() -> Dictionary:
     result.weather.fog = weather_fields.fog.value/1000.0
     for field in ["rain_visible","puddles"]:
         result.weather[field] = weather_fields[field].button_pressed
+    result.visuals = _collect_visuals()
     for i in event_fields.size():
         var controls: Dictionary = event_fields[i]
         var event: Dictionary = result.events[i]

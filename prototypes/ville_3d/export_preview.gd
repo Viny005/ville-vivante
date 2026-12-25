@@ -74,6 +74,11 @@ func collect() -> void:
         return
     world = load("res://main.tscn").instantiate()
     root.add_child(world)
+    # Cet export illustre la géométrie procédurale ; les modèles GLB, articulés
+    # et très denses, se rendent directement depuis leurs fichiers.
+    world.configuration.data.visuals.people = false
+    world.configuration.data.visuals.vehicles = false
+    world.apply_visuals()
     for i in range(12):
         await physics_frame
     var override_weather := ""

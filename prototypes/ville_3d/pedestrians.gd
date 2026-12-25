@@ -19,6 +19,10 @@ var last_social_outcome := "none"
 var _cooldown: Dictionary = {}
 var _encounters: Array[Dictionary] = []
 var _encounter_cooldown: Dictionary = {}
+## Modèle détaillé de chaque passant ; sa silhouette simple reste le repli.
+const MODELES := {"Joël":"passant_joel","Estelle":"passante_estelle","Armand":"passant_armand",
+    "Claudine":"passante_claudine","Isaac":"rodrigue_bendskineur","Sandrine":"passante_sandrine",
+    "Sylvie":"ngo_vendeuse","Marcel":"tchoumi_affaires","Paul":"eboa_notable","Nadine":"passante_nadine"}
 
 func setup() -> void:
     if not people.is_empty():
@@ -35,6 +39,10 @@ func setup() -> void:
     _group("Paul", "Nadine", Vector3(-6.3,0.12,14.0), Vector3(-7.05,0.12,15.1),
         Color("#5d7790"), Color("#b77856"), Color("#825138"),
         ["Tu connais le snack près du portail ?", "Oui, il est à quelques minutes d'ici.", "Merci, bonne journée !"])
+
+func habiller(detaille: bool) -> void:
+    for body in people:
+        body.habiller(MODELES.get(String(body.identity),"") if detaille else "")
 
 func _person(display_name: String, spawn: Vector3, shirt: Color, trousers: Color, skin: Color) -> CharacterBody3D:
     var body = Person.new()
@@ -63,6 +71,8 @@ func _group(first: String, second: String, a: Vector3, b: Vector3, shirt_a: Colo
     _replies[person_a] = "Bonjour ! Tout va bien ?"
     _replies[person_b] = "Salut ! Prends soin de toi."
     conversations.append({"a":person_a, "b":person_b, "lines":lines.duplicate(), "offset":float(conversations.size())*4.0})
+    person_a.geste_continu = &"Conversation"
+    person_b.geste_continu = &"Conversation"
     _face(person_a,person_b.position)
     _face(person_b,person_a.position)
     person_a.figure.rotation.y = person_a.direction
@@ -154,6 +164,7 @@ func greet(position_world: Vector3) -> String:
 func _react(body: CharacterBody3D, position_world: Vector3, seconds: float) -> void:
     _face(body,position_world)
     _reactions[body] = {"left":seconds,"heading":body.direction}
+    body.faire_geste(&"Salut",minf(seconds,GREET_SECONDS))
 
 ## Conversation contextuelle facultative. Les lignes sont toutes originales.
 ## Le HUD décide si et comment les afficher.
