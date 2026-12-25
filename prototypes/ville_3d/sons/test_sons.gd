@@ -45,6 +45,10 @@ func ecouter(secondes: float) -> void:
 func niveau_bus(nom: String) -> float:
     return AudioServer.get_bus_volume_db(AudioServer.get_bus_index(nom))
 
+## Les véhicules à moteur ; un vélo n'en a pas.
+func motorises() -> Array:
+    return world.traffic.vehicles.filter(func(v): return v.get("genre")==null or Ambiance.MOTEURS.has(v.genre))
+
 func run() -> void:
     regles()
     world = load("res://main.tscn").instantiate()
@@ -127,8 +131,8 @@ func ambiances() -> void:
 
 func vehicules() -> void:
     son.avancer(.05)
-    var tous: Array = world.traffic.vehicles
-    check(tous.all(func(v): return v.has_node("Moteur") and v.get_node("Moteur").playing),"chaque véhicule a son moteur")
+    var tous := motorises()
+    check(tous.all(func(v): return v.has_node("Moteur") and v.get_node("Moteur").playing) and world.traffic.vehicles.all(func(v): return tous.has(v) or not v.has_node("Moteur")),"chaque véhicule à moteur s'entend, le vélo non")
     var v: Node3D = tous[0]
     var moteur: AudioStreamPlayer3D = v.get_node("Moteur")
     var vitesse: float = v.speed
@@ -149,7 +153,7 @@ func vehicules() -> void:
     world.traffic.regler(flotte)
     son.avancer(.05)
     await frames(3)
-    check(world.traffic.vehicles.all(func(x): return x.has_node("Moteur")) and not is_instance_valid(moteur),"flotte refaite : nouveaux moteurs, aucun son orphelin")
+    check(motorises().all(func(x): return x.has_node("Moteur")) and not is_instance_valid(moteur),"flotte refaite : nouveaux moteurs, aucun son orphelin")
 
 func marche_a_pied() -> void:
     a_l_heure(720,"clear")
@@ -196,7 +200,7 @@ func atelier() -> void:
     d.modules.sons.actif = false
     world.apply_configuration(d)
     ecouter(1)
-    check(son._couches.values().all(func(l): return not l.playing) and world.traffic.vehicles.all(func(v): return not v.get_node("Moteur").playing) and AudioServer.is_bus_mute(AudioServer.get_bus_index("Ambiance")),"son coupé : plus rien ne joue")
+    check(son._couches.values().all(func(l): return not l.playing) and motorises().all(func(v): return not v.get_node("Moteur").playing) and AudioServer.is_bus_mute(AudioServer.get_bus_index("Ambiance")),"son coupé : plus rien ne joue")
     d = world.configuration.data.duplicate(true)
     d.modules.sons.actif = true
     world.apply_configuration(d)
