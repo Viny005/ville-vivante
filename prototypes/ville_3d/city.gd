@@ -7,6 +7,7 @@ var _materials: Dictionary = {}
 var _rng := RandomNumberGenerator.new()
 var _solids: StaticBody3D
 var _built := false
+var street_lights: Array[OmniLight3D] = []
 
 const ROAD := Color("#3d4244")
 const PAVEMENT := Color("#b5ada0")
@@ -384,6 +385,29 @@ func _lamp(s: float, z: float) -> void:
 	_box(Vector3(x - s * 0.66, 6.43, z), Vector3(1.45, 0.12, 0.12), METAL)
 	_box(Vector3(x - s * 1.38, 6.40, z), Vector3(0.48, 0.16, 0.24), DARK)
 	_box(Vector3(x - s * 1.38, 6.28, z), Vector3(0.36, 0.08, 0.19), Color("#f1e2bb"))
+	var light := OmniLight3D.new()
+	light.position = Vector3(x-s*1.38,5.98,z)
+	light.light_color = Color("#ffe4b4")
+	light.light_energy = 1.2
+	light.omni_range = 11.0
+	light.shadow_enabled = false
+	light.visible = false
+	add_child(light)
+	street_lights.append(light)
+
+
+func update_street_lighting(night: bool, conditions, minute: int) -> void:
+	for light in street_lights:
+		var local: Dictionary = conditions.conditions(conditions.sector(light.position),minute)
+		light.visible = night and bool(local.get("power",false))
+
+
+func lit_at(position_world: Vector3) -> bool:
+	for light in street_lights:
+		if light.visible and Vector2(light.global_position.x-position_world.x,light.global_position.z-position_world.z).length()<8.0:
+			return true
+	return false
+
 
 
 func _utility_pole(s: float, z: float) -> void:
