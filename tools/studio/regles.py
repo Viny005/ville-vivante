@@ -77,6 +77,12 @@ def disponible(agent, maintenant):
     return agent.get("connecte", False) and not agent.get("pause") and not (fin and fin > maintenant)
 
 
+def peut_relire(agent, maintenant):
+    """Certains agents ont un quota de relecture séparé de leur quota de travail."""
+    fin = lire_date(agent.get("relecture_jusqua"))
+    return bool(agent.get("relit")) and disponible(agent, maintenant) and not (fin and fin > maintenant)
+
+
 def charge(etat, nom):
     return sum(t.get("porteur") == nom and t["etat"] == "RESERVEE" for t in etat["taches"].values())
 
@@ -149,7 +155,7 @@ def choisir_relecteur(etat, code, maintenant):
     porteur = t["porteur"]
     famille = lambda n: etat["agents"][n].get("famille", n)
     en_cours = lambda n: sum(x.get("relecteur") == n and x["etat"] == "EN_REVUE" for x in etat["taches"].values())
-    noms = [n for n, a in etat["agents"].items() if n != porteur and a.get("relit") and disponible(a, maintenant)]
+    noms = [n for n, a in etat["agents"].items() if n != porteur and peut_relire(a, maintenant)]
     return min(noms, key=lambda n: (famille(n) == famille(porteur), en_cours(n), -aptitude(etat, n, t["domaine"]), n),
                default=None)
 
@@ -229,7 +235,7 @@ def _rendre(t, reprise=None):
 def terminer(etat, maintenant, agent, code, sha, preuve, generation):
     t = _tache(etat, code)
     _porteur(t, code, agent, generation)
-    if t["etat"] != "RESERVEE":
+    if t["etat"] not in ("RESERVEE", "EN_REVUE"):   # un nouveau commit relance la relecture
         raise Refus(f"{code} n'est pas en cours")
     if not sha or not preuve:
         raise Refus("commit et preuve sont obligatoires")
@@ -284,11 +290,16 @@ def presence(etat, maintenant, agent, connecte=None, pause=None):
             a[cle] = valeur == "oui"
 
 
-def quota(etat, maintenant, agent, jusqua):
-    """Quota épuisé : les tâches gardent leur point de reprise et redeviennent libres."""
+def quota(etat, maintenant, agent, jusqua, relecture=False):
+    """Quota épuisé : les tâches gardent leur point de reprise et redeviennent libres.
+
+    Avec `relecture`, seules les relectures sont suspendues."""
     fin = lire_date(jusqua)
     if fin <= maintenant:
         raise Refus("la date de reprise est déjà passée")
+    if relecture:
+        _agent(etat, agent)["relecture_jusqua"] = ecrire_date(fin)
+        return
     _agent(etat, agent)["quota_jusqua"] = ecrire_date(fin)
     for t in etat["taches"].values():
         if t.get("porteur") == agent and t["etat"] == "RESERVEE":
@@ -306,6 +317,12 @@ def surveiller(etat, maintenant, activite=None):
     activite = activite or {}
     constats = []
     for nom, a in etat["agents"].items():
+        fin = lire_date(a.get("relecture_jusqua"))
+        if fin and fin <= maintenant:
+            a.pop("relecture_jusqua")
+            constats.append(("reprise", nom, "relectures à redemander"))
+        elif fin:
+            constats.append(("quota", nom, f"quota de relecture épuisé, nouvel essai le {a['relecture_jusqua']}"))
         fin = lire_date(a.get("quota_jusqua"))
         if fin and fin <= maintenant:
             a.pop("quota_jusqua")
@@ -321,7 +338,7 @@ def surveiller(etat, maintenant, activite=None):
     for code, t in sorted(etat["taches"].items()):
         if t["etat"] == "EN_REVUE":
             relecteur = t.get("relecteur")
-            if not relecteur or not disponible(etat["agents"][relecteur], maintenant):
+            if not relecteur or not peut_relire(etat["agents"][relecteur], maintenant):
                 t["relecteur"] = choisir_relecteur(etat, code, maintenant)
                 constats.append(("relecture", code, f"à relire par {t['relecteur'] or 'personne de disponible'}"))
         if t["etat"] != "RESERVEE":

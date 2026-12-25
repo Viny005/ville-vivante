@@ -15,10 +15,10 @@ python -m tools.studio etat
 3. Toutes les 30 minutes de travail : `renouveler --agent codex --tache T-101 --generation 1 --reprise "commit abc1234, reste le mode d'emploi"`.
 4. Fini : pousser, puis `terminer --agent codex --tache T-101 --generation 1 --sha <commit> --preuve <lien>`. Un relecteur est désigné, jamais le porteur. Appeler ensuite `suivante` de nouveau.
 5. Bloqué : `liberer --agent codex --tache T-101 --generation 1 --bloque "raison" --reprise "où j'en suis"`. La tâche passe à un autre agent.
-6. Quota épuisé : `quota --agent codex --jusqua 2026-12-26T06:00:00Z`. Les tâches en cours sont rendues avec leur point de reprise.
+6. Quota épuisé : `quota --agent codex --jusqua 2026-12-26T06:00:00Z`. Les tâches en cours sont rendues avec leur point de reprise. Avec `--relecture`, seules les relectures passent à un autre agent.
 7. Passage lancé par un horaire : `battement --agent codex --automatique --lien <résultat publié>`. C'est la seule preuve qui rend un agent opérationnel.
 
-Relire : `relire --agent chatgpt --tache T-018 --sha <commit> --verdict accepte --lien <avis>`. Le verdict ne vaut que pour ce commit.
+Relire : `relire --agent chatgpt --tache T-018 --sha <commit> --verdict accepte --lien <avis>`. Le verdict ne vaut que pour ce commit ; après une correction, le porteur relance `terminer` avec le nouveau.
 
 Proposer une idée : `proposer --agent antigravity --tache T-120 --titre "..." --domaine rendu --fichiers prototypes/ville_3d/ciel/ --criteres "..."`.
 

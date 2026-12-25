@@ -202,6 +202,18 @@ class SurveillanceTests(unittest.TestCase):
 
 
 class StockageTests(unittest.TestCase):
+    def test_quota_de_relecture_seul(self):
+        e = etat()
+        r.reserver(e, T0, "a", "T-1", "a/x")
+        r.terminer(e, T0, "a", "T-1", "abc", "lien", 1)
+        premier = e["taches"]["T-1"]["relecteur"]
+        r.quota(e, T0, premier, "2026-12-25T22:00:00Z", relecture=True)
+        r.surveiller(e, T0)
+        self.assertNotIn(e["taches"]["T-1"]["relecteur"], (premier, "a"))
+        self.assertTrue(r.disponible(e["agents"][premier], T0))
+        r.terminer(e, T0, "a", "T-1", "def", "lien", 1)
+        self.assertEqual((e["taches"]["T-1"]["sha"], e["taches"]["T-1"]["etat"]), ("def", "EN_REVUE"))
+
     def test_reprise_depuis_le_fichier(self):
         with tempfile.TemporaryDirectory() as d:
             f = Fichier(Path(d) / "etat.json")

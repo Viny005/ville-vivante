@@ -125,7 +125,7 @@ def lecteur():
         priorite={"type": int, "default": 2}, dependances={"nargs": "*", "default": []}, issue=rep)
     cmd("battement", "agent", "lien", automatique={"action": "store_true"})
     cmd("presence", "agent", connecte={"choices": ["oui", "non"]}, pause={"choices": ["oui", "non"]})
-    cmd("quota", "agent", "jusqua")
+    cmd("quota", "agent", "jusqua", relecture={"action": "store_true"})
     cmd("surveiller", essai={"action": "store_true", "help": "n'écrit rien"},
         commentaire={"help": "numéro du commentaire GitHub à remplacer par le tableau"})
     return p
