@@ -1,5 +1,5 @@
 {
-  "version": 42,
+  "version": 43,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -838,8 +838,9 @@
       "pour": "antigravity",
       "porteur": "claude",
       "branche": "claude/project-thread-w383el",
-      "expire": "2026-12-25T21:41:46Z",
-      "vu": "2026-12-25T20:11:46Z"
+      "expire": "2026-12-26T01:01:35Z",
+      "vu": "2026-12-25T23:31:35Z",
+      "reprise": "code dans sons/ambiance.gd et reglages/sons.gd, choix des sons sur Commons en cours"
     },
     "T-130": {
       "titre": "État réel des quinze exigences du jeu",
