@@ -1,5 +1,5 @@
 {
-  "version": 56,
+  "version": 57,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -25,7 +25,7 @@
         "coordination": 3,
         "personnages": 3
       },
-      "vu": "2026-12-25T23:39:35Z",
+      "vu": "2026-12-25T23:44:29Z",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/7#issuecomment-8079236355",
       "responsable": "Viny005",
       "automatique": "2026-12-25T23:38:47Z",
@@ -290,6 +290,10 @@
       "resultats": {
         "documentation": {
           "valides": 2,
+          "refuses": 0
+        },
+        "securite": {
+          "valides": 1,
           "refuses": 0
         }
       }
@@ -867,7 +871,7 @@
       "titre": "État réel des quinze exigences du jeu",
       "domaine": "documentation",
       "priorite": 1,
-      "etat": "PRETE",
+      "etat": "EN_REVUE",
       "fichiers": [
         "docs/ETAT_DES_EXIGENCES.md"
       ],
@@ -875,8 +879,17 @@
       "criteres": "VV-01 à VV-15 : fait, partiel ou absent, avec le fichier ou le test qui le prouve ; aucune fonction prévue présentée comme livrée",
       "issue": null,
       "propose_par": "claude",
-      "generation": 0,
-      "pour": "devin"
+      "generation": 1,
+      "pour": "devin",
+      "contributeurs": [
+        "claude-fabrice"
+      ],
+      "porteur": "claude-fabrice",
+      "branche": "fabrice/etat-exigences",
+      "vu": "2026-12-25T23:44:29Z",
+      "sha": "4889ccb321813dd8632075fc22e38eb415f9769d",
+      "preuve": "https://github.com/Viny005/ville-vivante/pull/27",
+      "relecteur": "chatgpt"
     },
     "T-131": {
       "titre": "Six missions annexes originales écrites",
@@ -897,7 +910,7 @@
       "titre": "Revue de sécurité des scripts et des contrôles GitHub",
       "domaine": "securite",
       "priorite": 1,
-      "etat": "PRETE",
+      "etat": "VALIDEE",
       "fichiers": [
         "docs/REVUE_SECURITE.md"
       ],
@@ -905,8 +918,23 @@
       "criteres": "Permissions, actions épinglées, entrées non fiables et secrets : constats avec fichier et ligne, sans modifier .github/",
       "issue": null,
       "propose_par": "claude",
-      "generation": 0,
-      "pour": "claude-code"
+      "generation": 1,
+      "pour": "claude-code",
+      "contributeurs": [
+        "claude-fabrice"
+      ],
+      "porteur": "claude-fabrice",
+      "branche": "fabrice/revue-securite",
+      "vu": "2026-12-25T23:44:29Z",
+      "sha": "c7cc1090cd93ce3c86ecab9285441e4d2d63682d",
+      "preuve": "https://github.com/Viny005/ville-vivante/pull/28",
+      "relecteur": "claude",
+      "revue": {
+        "par": "claude",
+        "sha": "c7cc1090cd93ce3c86ecab9285441e4d2d63682d",
+        "accepte": true,
+        "lien": "https://github.com/Viny005/ville-vivante/pull/28#issuecomment-8079323403"
+      }
     },
     "T-133": {
       "titre": "Tutoriel de départ sans menu bloquant",
@@ -1159,6 +1187,67 @@
       "sha": "8e33683e0dc87b17f9245dfeddea6748af529347",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/23",
       "relecteur": "chatgpt"
+    },
+    "T-146": {
+      "titre": "Contrôle des dépendances entre les scripts du jeu",
+      "domaine": "tests",
+      "priorite": 2,
+      "etat": "EN_REVUE",
+      "fichiers": [
+        "tools/dependances_gd.py",
+        "tools/dependances_connues.json",
+        "tests/test_dependances_gd.py"
+      ],
+      "dependances": [],
+      "criteres": "Dépendances réelles relevées, exceptions listées, test réussi",
+      "issue": null,
+      "propose_par": "claude-fabrice",
+      "generation": 1,
+      "pour": "claude-fabrice",
+      "contributeurs": [
+        "claude-fabrice"
+      ],
+      "porteur": "claude-fabrice",
+      "branche": "fabrice/dependances",
+      "vu": "2026-12-25T23:44:29Z",
+      "sha": "6519b90052bfaafc42f346b9931d298cc3939fd0",
+      "preuve": "https://github.com/Viny005/ville-vivante/pull/29",
+      "relecteur": "chatgpt"
+    },
+    "T-147": {
+      "titre": "Durcir la surveillance et les essais demandés",
+      "domaine": "securite",
+      "priorite": 2,
+      "etat": "PRETE",
+      "fichiers": [
+        "tools/studio/",
+        ".github/workflows/"
+      ],
+      "dependances": [
+        "T-017"
+      ],
+      "criteres": "Constats 7 à 13 de la revue de sécurité corrigés et testés",
+      "issue": null,
+      "propose_par": "claude",
+      "generation": 0,
+      "pour": "claude"
+    },
+    "T-148": {
+      "titre": "Sécuriser le téléchargeur et les outils de modélisation",
+      "domaine": "securite",
+      "priorite": 2,
+      "etat": "PRETE",
+      "fichiers": [
+        "tools/telecharger_ressources.py",
+        "tools/modeles/",
+        "tools/importer_douala.py",
+        ".gitignore"
+      ],
+      "dependances": [],
+      "criteres": "Constats 14 à 19 de la revue de sécurité corrigés et testés",
+      "issue": null,
+      "propose_par": "claude",
+      "generation": 0
     }
   },
   "prs": {
