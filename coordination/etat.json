@@ -1,5 +1,5 @@
 {
-  "version": 57,
+  "version": 58,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -558,7 +558,7 @@
       "titre": "Construction reproductible pour Windows",
       "domaine": "construction",
       "priorite": 1,
-      "etat": "RESERVEE",
+      "etat": "EN_REVUE",
       "fichiers": [
         "prototypes/ville_3d/export_presets.cfg",
         "scripts/construire-windows.sh"
@@ -570,9 +570,11 @@
       "propose_par": "chatgpt",
       "porteur": "claude",
       "branche": "claude/project-thread-fek69q",
-      "expire": "2026-12-26T01:10:26Z",
-      "vu": "2026-12-25T23:40:26Z",
-      "reprise": "export local controle, workflow a pousser"
+      "vu": "2026-12-25T23:47:08Z",
+      "reprise": "export local controle, workflow a pousser",
+      "sha": "f23450bfb5fb8152cbe62055d3f4d391e225dbab",
+      "preuve": "https://github.com/Viny005/ville-vivante/actions/runs/51865643385",
+      "relecteur": "chatgpt"
     },
     "T-103": {
       "titre": "Simulation longue et sauvegardes rejouables",
