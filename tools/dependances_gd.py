@@ -1,20 +1,34 @@
 """Dépendances réelles entre les scripts du jeu : qui charge qui, cycles, règles qui chargent de l'affichage.
 
-    python -m tools.dependances_gd                  # résumé, cycles et écarts
+    python -m tools.dependances_gd                  # résumé, chargements non suivis, cycles et écarts
     python -m tools.dependances_gd --graphe         # toutes les arêtes, une par ligne
     python -m tools.dependances_gd --projet prototypes/ville_3d
 
-Une dépendance est lue dans le code, pas devinée : `extends "x.gd"`, `preload("…")`
-et `load("…")` avec un chemin écrit en toutes lettres. Un `load` dont le chemin est
-calculé ne peut pas être suivi : il est compté à part.
+Une dépendance est lue dans le code, pas devinée :
+- `extends "x.gd"`, ou `extends Nom` quand Nom est le `class_name` d'un script du projet ;
+- l'usage d'un `class_name` d'un autre script (`Prix.new()`), qui se passe de preload ;
+- `preload(…)`, `load(…)` et `ResourceLoader.load(…)` dont le chemin est une chaîne, une
+  constante du même script, ou une somme des deux (`DOSSIER + "taches.png"`) ;
+- un chemin à motif (`"res://reglages/%s.gd" % nom`) : une arête vers chaque fichier existant
+  qui correspond. Si nom parcourt une liste de chaînes écrite dans le script, seules ses
+  valeurs comptent ; sinon c'est une borne haute, le script peut n'en charger qu'une partie ;
+- dans un .tscn ou un .tres, chaque `ext_resource` de type Script ou PackedScene. Ces fichiers
+  sont des nœuds du graphe : un cycle peut passer par une scène.
+Tout autre chargement a un chemin calculé qui ne peut pas être suivi : il est listé script par
+script, avec sa ligne. `user://` est ignoré, `uid://` est listé comme non suivi.
 
-Une « règle » est un script sans scène : sa classe de base, en remontant les
-`extends`, est RefCounted, Resource ou Object. Elle peut se tester sans moteur
-graphique. Un écart est une règle qui charge un script de scène (Node, Control…)
-ou une ressource d'affichage (modèle, texture, shader, scène).
-Les écarts connus et leur raison sont dans tools/dependances_connues.json :
-le contrôle échoue seulement si un écart nouveau apparaît, ou si un écart
-connu a disparu sans être retiré de la liste.
+Une « règle » est un script sans scène : sa classe de base, en remontant les `extends`, est
+RefCounted, Resource ou Object, et il ne fabrique aucun nœud (`Node3D.new()`…, liste NOEUDS,
+qui ne couvre que les classes courantes du moteur). Un script RefCounted qui fabrique des
+nœuds est compté avec les scènes.
+Un écart est une règle qui charge un script de scène ou une ressource d'affichage (modèle,
+texture, shader, scène). Un chargement calculé dans une règle est signalé à part : l'outil
+ne sait pas ce qu'il charge. Le contrôle ne prouve donc pas qu'une règle se teste sans
+moteur graphique : il ne voit ni ce que charge un chemin calculé, ni les classes du moteur
+qu'une règle utilise (polices, textures, dessin sur un CanvasItem reçu en argument).
+Les écarts et les chargements calculés connus sont dans tools/dependances_connues.json, avec
+leur raison : le contrôle échoue seulement si un nouveau apparaît, ou si un connu a disparu
+sans être retiré de la liste.
 """
 import argparse
 import json
@@ -29,16 +43,155 @@ SANS_SCENE = {"RefCounted", "Resource", "Object"}
 HORS_JEU = {"SceneTree", "MainLoop", "EditorScript"}       # tests et outils lancés par --script
 AFFICHAGE = {".tscn", ".scn", ".glb", ".gltf", ".gdshader", ".png", ".jpg", ".jpeg", ".webp", ".svg",
              ".exr", ".hdr", ".ttf", ".otf", ".material", ".mesh"}
+SCENES = {".tscn", ".tres"}                                # lus comme nœuds du graphe
+NOEUDS = set("""Node Node2D Node3D CanvasItem CanvasLayer Control Container Viewport SubViewport SubViewportContainer Window
+    Label RichTextLabel Button CheckBox CheckButton OptionButton TextureButton LinkButton LineEdit TextEdit Panel PanelContainer
+    MarginContainer BoxContainer HBoxContainer VBoxContainer GridContainer CenterContainer ScrollContainer TabContainer
+    FlowContainer AspectRatioContainer ColorRect TextureRect NinePatchRect ProgressBar Slider HSlider VSlider SpinBox
+    ItemList Tree Popup PopupMenu PopupPanel Sprite2D AnimatedSprite2D Camera2D Line2D Polygon2D TileMap Area2D
+    CharacterBody2D RigidBody2D StaticBody2D CollisionShape2D GPUParticles2D CPUParticles2D ParallaxBackground
+    MeshInstance3D MultiMeshInstance3D Camera3D Light3D DirectionalLight3D OmniLight3D SpotLight3D WorldEnvironment
+    Sprite3D Label3D Decal Area3D CharacterBody3D RigidBody3D StaticBody3D AnimatableBody3D VehicleBody3D VehicleWheel3D
+    CollisionShape3D CollisionPolygon3D RayCast3D ShapeCast3D Path3D PathFollow3D Skeleton3D BoneAttachment3D Marker3D
+    GPUParticles3D CPUParticles3D CSGBox3D CSGCylinder3D CSGSphere3D CSGMesh3D CSGPolygon3D CSGCombiner3D GridMap
+    NavigationRegion3D NavigationAgent3D ReflectionProbe VoxelGI LightmapGI FogVolume VisibleOnScreenNotifier3D
+    AnimationPlayer AnimationTree AudioStreamPlayer AudioStreamPlayer2D AudioStreamPlayer3D Timer HTTPRequest
+    ResourcePreloader""".split())
 
-EXTENDS = re.compile(r'^\s*extends\s+(?:"([^"]+)"|\'([^\']+)\'|([A-Za-z_][A-Za-z0-9_.]*))', re.M)
-CHARGE = re.compile(r'(?<![\w.])(preload|load)\s*\(\s*(?:"([^"]*)"|\'([^\']*)\')\s*\)')
-TOUT_CHARGEMENT = re.compile(r'(?<![\w.])(?:preload|load)\s*\(')
-COMMENTAIRE = re.compile(r'#.*$', re.M)
+NOM = r'[A-Za-z_]\w*'
+TERME = rf'(?:"\d+"|{NOM})'
+LISTE = r'\[\s*"\d+"(?:\s*,\s*"\d+")*\s*,?\s*\]'
+EXTENDS = re.compile(rf'^[ \t]*(?:class_name[ \t]+{NOM}[ \t]+)?extends(?:[ \t]+|\s*\\\s*\n\s*)(?:"(\d+)"|([A-Za-z_][\w.]*))', re.M)
+CLASSE = re.compile(rf'^[ \t]*class_name[ \t]+({NOM})', re.M)
+CHARGE = re.compile(r'(?:(?<![\w.])(?<!func )|\bResourceLoader\s*\.\s*)(preload|load)\s*\(')
+DECLARATION = re.compile(rf'^([ \t]*)(?:static[ \t]+)?(?:const|var)[ \t]+({NOM})[ \t]*(?::[ \t]*\w*[ \t]*)?=(?!=)[ \t]*(.+)$', re.M)
+FONCTION = re.compile(r'^[ \t]*(?:static[ \t]+)?func\b', re.M)
+EXPRESSION = re.compile(rf'\s*({TERME}(?:\s*\+\s*{TERME})*)\s*(%(?!\s*$).*)?$', re.S)
+FORMAT = re.compile(r'%(?:%|[-+ 0]*\d*(?:\.\d+)?[sdifxXc])')
+FABRIQUE = re.compile(r'(?<![\w.])([A-Z]\w*)\s*\.\s*new\s*\(')
+EXT_RESOURCE = re.compile(r'^\[ext_resource\b([^\]]*)\]', re.M)
+ATTRIBUT = re.compile(r'(\w+)="([^"]*)"')
 
 
-def sans_commentaires(texte):
-    """Retire les commentaires. Un « # » dans une chaîne est rare dans ces scripts ; les chemins n'en contiennent pas."""
-    return COMMENTAIRE.sub("", texte)
+def decouper(texte):
+    """Rend (code, chaines) : le code sans commentaires, chaque chaîne remplacée par "n", son rang dans chaines.
+
+    Un « # » dans une chaîne n'est pas un commentaire, et le texte d'une chaîne (même sur
+    plusieurs lignes) n'est pas lu comme du code. Les retours à la ligne sont gardés.
+    """
+    code, chaines, i, n = [], [], 0, len(texte)
+    while i < n:
+        c = texte[i]
+        if c == "#":
+            while i < n and texte[i] != "\n":
+                i += 1
+        elif c in "\"'":
+            q = c * 3 if texte.startswith(c * 3, i) else c
+            j = i + len(q)
+            while j < n and not texte.startswith(q, j):
+                j += 2 if texte[j] == "\\" else 1
+            contenu = texte[i + len(q):j]
+            code.append(f'"{len(chaines)}"' + "\n" * contenu.count("\n"))
+            chaines.append(contenu)
+            i = j + len(q)
+        else:
+            code.append(c)
+            i += 1
+    return "".join(code), chaines
+
+
+def argument(code, debut):
+    """Premier argument de l'appel dont la parenthèse ouvrante précède debut."""
+    niveau, i = 0, debut
+    while i < len(code):
+        c = code[i]
+        if c in "([{":
+            niveau += 1
+        elif c in ")]}":
+            if niveau == 0:
+                break
+            niveau -= 1
+        elif c == "," and niveau == 0:
+            break
+        i += 1
+    return code[debut:i]
+
+
+def evaluer(expression, noms, chaines, position=None):
+    """Rend (valeur, motif) pour une somme de chaînes et de constantes connues, None sinon.
+
+    motif est None, ou l'argument de l'opérateur de format quand la valeur y passe : ses « %s » sont à développer.
+    """
+    m = EXPRESSION.match(expression.strip())
+    if not m:
+        return None
+    valeur, motif = "", m.group(2)[1:].strip() if m.group(2) else None
+    for terme in re.findall(TERME, m.group(1)):
+        if terme[0] == '"':
+            valeur += chaines[int(terme[1:-1])]
+            continue
+        connu = noms.get(terme)
+        if not connu or (position is not None and not connu[2] <= position < connu[3]):
+            return None
+        valeur += connu[0]
+        motif = motif or connu[1]
+    return valeur, motif
+
+
+def constantes(code, chaines):
+    """Rend {nom: (valeur, motif, début, fin de portée)} pour les const et var qui valent une chaîne connue.
+
+    Un nom déclaré deux fois ou réaffecté ailleurs n'est pas retenu. Une déclaration
+    indentée ne vaut que jusqu'à la fonction suivante.
+    """
+    declarations = DECLARATION.findall(code)
+    fonctions = [m.start() for m in FONCTION.finditer(code)]
+    noms = {}
+    for _ in range(2):                                     # une constante peut en citer une autre, déclarée après
+        for m in DECLARATION.finditer(code):
+            retrait, nom, valeur = m.groups()
+            if sum(1 for d in declarations if d[1] == nom) > 1:
+                continue
+            if re.search(rf'(?<![\w.])(?<!var )(?<!const ){nom}\s*[-+*/%]?=(?!=)', code):
+                continue
+            v = evaluer(valeur, noms, chaines, m.start())
+            if v:
+                fin = next((f for f in fonctions if f > m.start()), len(code)) if retrait else len(code)
+                noms[nom] = (*v, m.start() if retrait else 0, fin)
+    return noms
+
+
+def valeurs(nom, code, chaines):
+    """Valeurs que prend nom quand il parcourt une liste de chaînes écrite dans le script (`for nom in LISTE:`), None sinon."""
+    m = re.search(rf'\bfor\s+{nom}\s+in\s+(?:({NOM})|({LISTE}))\s*:', code) if re.fullmatch(NOM, nom) else None
+    if not m:
+        return None
+    texte = m.group(2)
+    if m.group(1):                                         # une liste nommée : déclarée une fois, jamais réaffectée
+        declarations = re.findall(rf'^[ \t]*(?:static[ \t]+)?(?:const|var)[ \t]+{m.group(1)}[ \t]*(?::[^=\n]*)?=\s*({LISTE})', code, re.M)
+        if len(declarations) != 1 or len(re.findall(rf'(?<![\w.]){m.group(1)}\s*(?::[^=\n]*)?[-+]?=(?!=)', code)) != 1:
+            return None
+        texte = declarations[0]
+    return [chaines[int(n)] for n in re.findall(r'"(\d+)"', texte)]
+
+
+def developper(motif, fichiers, connues=None):
+    """Fichiers existants qui correspondent à un chemin à « %s ».
+
+    Avec les valeurs connues de l'argument, seulement ces fichiers-là. Sinon tous ceux
+    qui correspondent, un « %s » ne traversant pas un dossier : c'est une borne haute.
+    """
+    morceaux = [p for p in re.split(f"({FORMAT.pattern})", motif) if p]
+    if connues is not None and sum(1 for p in morceaux if FORMAT.fullmatch(p) and p != "%%") == 1:
+        voulus = {"".join("%" if p == "%%" else v if FORMAT.fullmatch(p) else p for p in morceaux) for v in connues}
+        return [f for f in fichiers if f in voulus]
+    regle = "".join("%" if p == "%%" else "[^/]*" if FORMAT.fullmatch(p) else re.escape(p) for p in morceaux)
+    return [f for f in fichiers if re.fullmatch(regle, f)]
+
+
+def restaurer(expression, chaines):
+    """Texte lisible d'une expression : les chaînes remises, les espaces resserrés."""
+    return " ".join(re.sub(r'"(\d+)"', lambda m: '"' + chaines[int(m.group(1))] + '"', expression).split())
 
 
 def resoudre(cible, script, projet):
@@ -61,48 +214,99 @@ def resoudre(cible, script, projet):
 
 
 def lire(projet):
-    """Rend {script: {"base": classe ou chemin, "charge": [chemins], "calculees": n}} pour tous les .gd du projet."""
+    """Rend {fichier: {"base", "charge", "motifs", "calculees", "fabrique"}} pour les .gd, .tscn et .tres du projet.
+
+    base : classe ou chemin du script de base (None pour une scène). charge : chemins chargés.
+    motifs : ceux de charge qui viennent d'un chemin à « %s ». calculees : [(ligne, expression)]
+    des chargements non suivis. fabrique : classes de nœuds créées par `.new()`.
+    """
     projet = Path(projet)
-    scripts = {}
-    for fichier in sorted(projet.rglob("*.gd")):
-        if ".godot" in fichier.parts:
+    fichiers = sorted(f.relative_to(projet).as_posix() for f in projet.rglob("*")
+                      if f.is_file() and ".godot" not in f.parts)
+    scripts, codes, classes = {}, {}, {}
+    for nom in fichiers:
+        rel, texte = Path(nom), None
+        if rel.suffix in SCENES:
+            texte = (projet / nom).read_text(encoding="utf-8")
+            charge = []
+            for m in EXT_RESOURCE.finditer(texte):
+                attributs = dict(ATTRIBUT.findall(m.group(1)))
+                cible = resoudre(attributs.get("path", ""), rel, projet) if attributs.get("type") in ("Script", "PackedScene") else None
+                if cible and cible not in charge:
+                    charge.append(cible)
+            scripts[nom] = dict(base=None, charge=charge, motifs=[], calculees=[], fabrique=[])
+        if rel.suffix != ".gd":
             continue
-        rel = fichier.relative_to(projet)
-        texte = sans_commentaires(fichier.read_text(encoding="utf-8"))
-        m = EXTENDS.search(texte)
+        code, chaines = decouper((projet / nom).read_text(encoding="utf-8"))
+        codes[nom] = code
+        for classe in CLASSE.findall(code):
+            classes[classe] = nom
+        m = EXTENDS.search(code)
         base = "RefCounted"
         if m:
-            chemin = m.group(1) or m.group(2)
-            base = resoudre(chemin, rel, projet) if chemin else m.group(3)
-        charge = []
-        litteraux = CHARGE.findall(texte)
-        for _, a, b in litteraux:
-            cible = resoudre(a or b, rel, projet)
-            if cible and cible not in charge:
-                charge.append(cible)
-        scripts[rel.as_posix()] = dict(base=base, charge=charge, calculees=len(TOUT_CHARGEMENT.findall(texte)) - len(litteraux))
+            base = resoudre(chaines[int(m.group(1))], rel, projet) if m.group(1) else m.group(2)
+        noms = constantes(code, chaines)
+        charge, motifs, calculees = [], [], []
+        for m in CHARGE.finditer(code):
+            expression = argument(code, m.end())
+            v = evaluer(expression, noms, chaines, m.start())
+            cibles = None
+            if v and v[0].startswith("user://"):
+                continue
+            if v and not v[0].startswith("uid://"):
+                cible = resoudre(v[0], rel, projet)
+                if cible and v[1] is not None:
+                    cibles = [c for c in developper(cible, fichiers, valeurs(v[1], code, chaines)) if c != nom]
+                else:
+                    cibles = [cible] if cible else []
+                if v[1] is not None:
+                    motifs += [c for c in cibles if c not in motifs]
+            if not cibles:
+                calculees.append((code.count("\n", 0, m.start()) + 1, f"{m.group(1)}({restaurer(expression, chaines)})"))
+            charge += [c for c in cibles or [] if c not in charge]
+        fabrique = sorted({c for c in FABRIQUE.findall(code) if c in NOEUDS})
+        scripts[nom] = dict(base=base, charge=charge, motifs=motifs, calculees=calculees, fabrique=fabrique)
+    for nom, code in codes.items():
+        s = scripts[nom]
+        s["base"] = classes.get(s["base"], s["base"])
+        for classe, cible in classes.items():              # une classe globale s'utilise sans preload
+            if cible != nom and cible not in s["charge"] and re.search(rf'(?<![\w.]){classe}\b', code):
+                s["charge"].append(cible)
     return scripts
 
 
-def classe_native(scripts, nom, vus=()):
+def lignee(scripts, nom):
+    """Le script et ses scripts de base, du plus proche au plus lointain."""
+    liste = [nom]
+    while scripts[liste[-1]]["base"] in scripts and scripts[liste[-1]]["base"] not in liste:
+        liste.append(scripts[liste[-1]]["base"])
+    return liste
+
+
+def classe_native(scripts, nom):
     """Remonte les extends jusqu'à une classe du moteur."""
-    base = scripts[nom]["base"]
-    if base in scripts and base not in vus:
-        return classe_native(scripts, base, (*vus, nom))
-    return base
+    return scripts[lignee(scripts, nom)[-1]]["base"]
+
+
+def fabrique(scripts, nom):
+    """Classes de nœuds que le script ou un de ses scripts de base crée par `.new()`."""
+    return sorted({c for n in lignee(scripts, nom) for c in scripts[n]["fabrique"]})
 
 
 def genre(scripts, nom):
+    """« regle », « scene », « outil », ou « ressource » pour un .tscn ou un .tres."""
+    if not nom.endswith(".gd"):
+        return "ressource"
     native = classe_native(scripts, nom)
-    if native in SANS_SCENE:
-        return "regle"
     if native in HORS_JEU:
         return "outil"
+    if native in SANS_SCENE and not fabrique(scripts, nom):
+        return "regle"
     return "scene"
 
 
 def aretes(scripts):
-    """Toutes les dépendances (de, vers), héritage par script compris."""
+    """Toutes les dépendances (de, vers), héritage par script et scènes compris."""
     liste = []
     for nom, s in scripts.items():
         cibles = list(s["charge"])
@@ -113,7 +317,7 @@ def aretes(scripts):
 
 
 def cycles(scripts):
-    """Groupes de scripts qui se chargent en rond (composantes fortement connexes de plus d'un script)."""
+    """Groupes de scripts et de scènes qui se chargent en rond (composantes fortement connexes de plus d'un fichier)."""
     voisins = {n: [] for n in scripts}
     for a, b in aretes(scripts):
         if b in scripts and b != a:
@@ -154,19 +358,34 @@ def ecarts(scripts):
     for a, b in aretes(scripts):
         if genre(scripts, a) != "regle":
             continue
-        if b in scripts:
+        if b in scripts and b.endswith(".gd"):
             if genre(scripts, b) == "scene":
-                liste.append((a, b, f"script de scène ({classe_native(scripts, b)})"))
+                native, noeuds = classe_native(scripts, b), fabrique(scripts, b)
+                liste.append((a, b, f"fabrique des nœuds ({', '.join(noeuds)})" if native in SANS_SCENE else f"script de scène ({native})"))
         elif Path(b).suffix.lower() in AFFICHAGE:
             liste.append((a, b, "ressource d'affichage"))
     return sorted(liste)
 
 
-def comparer(trouves, connus):
-    """Rend (nouveaux, disparus) entre les écarts trouvés et ceux de la liste connue."""
-    vus = {(a, b) for a, b, _ in trouves}
-    attendus = {(e["de"], e["vers"]) for e in connus}
+def calcules(scripts, genres=("regle", "scene", "outil")):
+    """Chargements au chemin calculé : liste de (script, expression, ligne), par script puis par ligne."""
+    return [(n, e, ligne) for n, s in sorted(scripts.items()) if genre(scripts, n) in genres for ligne, e in s["calculees"]]
+
+
+def comparer(trouves, connus, cle="vers"):
+    """Rend (nouveaux, disparus) entre ce qui est trouvé (de, vers ou expression, …) et la liste connue."""
+    vus = {(t[0], t[1]) for t in trouves}
+    attendus = {(e["de"], e[cle]) for e in connus}
     return sorted(vus - attendus), sorted(attendus - vus)
+
+
+def lire_connues(chemin):
+    """Rend (écarts connus, chargements calculés connus dans une règle). L'ancien format, une liste, ne contient que des écarts."""
+    chemin = Path(chemin)
+    donnees = json.loads(chemin.read_text(encoding="utf-8")) if chemin.exists() else {}
+    if isinstance(donnees, list):
+        return donnees, []
+    return donnees.get("ecarts", []), donnees.get("calcules", [])
 
 
 def main(argv=None):
@@ -180,12 +399,19 @@ def main(argv=None):
         for de, vers in sorted(aretes(scripts)):
             print(f"{de} -> {vers}")
         return 0
-    genres = {g: sorted(n for n in scripts if genre(scripts, n) == g) for g in ("regle", "scene", "outil")}
-    trouves, ronds = ecarts(scripts), cycles(scripts)
-    connus = json.loads(Path(a.connues).read_text(encoding="utf-8")) if Path(a.connues).exists() else []
-    nouveaux, disparus = comparer(trouves, connus)
-    print(f"{len(scripts)} scripts : {len(genres['regle'])} règles, {len(genres['scene'])} scènes, {len(genres['outil'])} tests et outils.")
-    print(f"{len(aretes(scripts))} dépendances lues, {sum(s['calculees'] for s in scripts.values())} chargement(s) au chemin calculé, non suivis.")
+    genres = {g: sorted(n for n in scripts if genre(scripts, n) == g) for g in ("regle", "scene", "outil", "ressource")}
+    trouves, ronds, non_suivis, en_regle = ecarts(scripts), cycles(scripts), calcules(scripts), calcules(scripts, ("regle",))
+    ecarts_connus, calcules_connus = lire_connues(a.connues)
+    nouveaux, disparus = comparer(trouves, ecarts_connus)
+    calcules_nouveaux, calcules_disparus = comparer(en_regle, calcules_connus, "expression")
+    liste = Path(a.connues).name
+    print(f"{len(scripts) - len(genres['ressource'])} scripts : {len(genres['regle'])} règles, {len(genres['scene'])} scènes, "
+          f"{len(genres['outil'])} tests et outils. {len(genres['ressource'])} fichier(s) de scène ou de ressource (.tscn, .tres).")
+    print(f"{len(aretes(scripts))} dépendances lues, dont {sum(len(s['motifs']) for s in scripts.values())} par un chemin à motif "
+          f"et {sum(len(scripts[n]['charge']) for n in genres['ressource'])} depuis un .tscn ou un .tres.")
+    print(f"{len(non_suivis)} chargement(s) au chemin calculé, non suivis, dans {len({n for n, _, _ in non_suivis})} script(s).")
+    for nom, expression, ligne in non_suivis:
+        print(f"  {nom}:{ligne} ({genre(scripts, nom)}) : {expression}")
     print(f"{len(ronds)} cycle(s).")
     for groupe in ronds:
         print("  " + " <-> ".join(groupe))
@@ -194,8 +420,14 @@ def main(argv=None):
         marque = "NOUVEAU " if (de, vers) in nouveaux else ""
         print(f"  {marque}{de} -> {vers} : {raison}")
     for de, vers in disparus:
-        print(f"  CORRIGÉ {de} -> {vers} : à retirer de {Path(a.connues).name}")
-    return 1 if nouveaux or disparus else 0
+        print(f"  CORRIGÉ {de} -> {vers} : à retirer de {liste}")
+    print(f"{len(en_regle)} chargement(s) au chemin calculé dans une règle, dont {len(calcules_nouveaux)} hors liste connue.")
+    for de, expression, ligne in en_regle:
+        marque = "NOUVEAU " if (de, expression) in calcules_nouveaux else ""
+        print(f"  {marque}{de}:{ligne} : {expression}")
+    for de, expression in calcules_disparus:
+        print(f"  CORRIGÉ {de} : {expression} : à retirer de {liste}")
+    return 1 if nouveaux or disparus or calcules_nouveaux or calcules_disparus else 0
 
 
 if __name__ == "__main__":

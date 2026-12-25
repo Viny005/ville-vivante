@@ -1,7 +1,16 @@
-[
-  {
-    "de": "game_config.gd",
-    "vers": "rendu.gd",
-    "raison": "Les réglages graphiques (valeurs par défaut, validation, normalisation) sont des fonctions statiques du nœud de rendu. Pour corriger : les déplacer dans un module de réglages sans scène, comme ceux de reglages/."
-  }
-]
+{
+  "ecarts": [
+    {
+      "de": "game_config.gd",
+      "vers": "rendu.gd",
+      "raison": "Les réglages graphiques (valeurs par défaut, validation, normalisation) sont des fonctions statiques du nœud de rendu. Pour corriger : les déplacer dans un module de réglages sans scène, comme ceux de reglages/."
+    }
+  ],
+  "calcules": [
+    {
+      "de": "interface/style.gd",
+      "expression": "load(dossier().path_join(chemin))",
+      "raison": "ressource() charge et garde en mémoire tout fichier du dossier de l'interface dont on lui donne le nom : des polices .ttf et des icônes .svg pour style.gd lui-même, des textures .webp et des modèles .glb pour les composants et les écrans (objets.gd, maquette.gd, mini_carte.gd, ecran_telephone.gd, page_carnet.gd, planche_telephone.gd). C'est donc une règle qui charge de l'affichage, par un chemin que l'outil ne peut pas suivre : elle ne se teste pas sans moteur graphique. Pour corriger : sortir ressource() et les polices de style.gd, ou accepter que style.gd soit un script d'affichage."
+    }
+  ]
+}
