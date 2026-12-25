@@ -50,12 +50,16 @@ func _missions() -> void:
     main(Vector2(180,140),"À faire",92)
     trait_main(Vector2(180,164),Vector2(470,160),VV.ENCRE,6)
     var y := 310.0
-    for i in missions.size():
+    # Cinq missions par page : la liste glisse avec le choix.
+    var debut := clampi(choix-2,0,maxi(0,missions.size()-5))
+    for i in range(debut,mini(debut+5,missions.size())):
         var m: Dictionary = missions[i]
         if i==choix:
             draw_colored_polygon(PackedVector2Array([Vector2(168,y-56),Vector2(1040,y-62),Vector2(1046,y+12),Vector2(172,y+16)]),Color("#f6d64a",.62))
         main(Vector2(180,y),m.titre,66)
         main(Vector2(180,y+LIGNE),m.lieu,50,Color(VV.ENCRE,.78))
+        if m.get("faite",false):
+            trait_main(Vector2(172,y-20),Vector2(1040,y-26),VV.ENCRE,5)
         if m.gain>0:
             main(Vector2(1060,y+LIGNE),VV.montant(m.gain),50,VV.ENCRE,2)
         if m.get("suivie",false):
@@ -69,7 +73,7 @@ func _missions() -> void:
         return
     main(Vector2(x,140),suivie.titre,80)
     y = 310
-    for e in suivie.etapes:
+    for e in suivie.etapes.slice(-9):
         var l := main(Vector2(x,y),e[0],58 if e[0].length()<40 else 50)
         if e[1]:
             trait_main(Vector2(x-10,y-18),Vector2(x+l+14,y-24),VV.ENCRE,5)

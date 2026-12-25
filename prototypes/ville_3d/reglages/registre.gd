@@ -2,7 +2,7 @@ extends RefCounted
 ## Domaines présentés dans l'atelier F2, dans l'ordre des pages. Un module
 ## absent du projet est ignoré : chaque chantier peut livrer le sien.
 const Schema = preload("res://reglages/schema.gd")
-const DOMAINES := ["joueur","passants","mission","secteurs","vehicules","tarifs","consequences","affichage"]
+const DOMAINES := ["joueur","manette","passants","relations","mission","missions","objets","secteurs","vehicules","tarifs","consequences","affichage"]
 static var _modules: Array = []
 
 static func modules() -> Array:
@@ -31,6 +31,13 @@ static func valider(valeurs: Variant, ou: Array = []) -> String:
             # Sur les valeurs telles qu'elles seront enregistrées : deux textes qui ne
             # diffèrent que par une espace deviennent identiques.
             faute = m.coherence(Schema.normaliser(m.schema(),m.defaults(),valeurs[m.CLE]))
+        if not faute.is_empty():
+            ou.push_front(m.CLE)
+            return "%s. %s" % [m.TITRE,faute]
+    # Une fois tout valide : personne ne désigne une ligne supprimée ailleurs.
+    var propres := normaliser(valeurs)
+    for m in modules():
+        var faute := Schema.references(m.schema(),propres[m.CLE],[],propres,ou)
         if not faute.is_empty():
             ou.push_front(m.CLE)
             return "%s. %s" % [m.TITRE,faute]

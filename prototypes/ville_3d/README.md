@@ -21,6 +21,7 @@ godot --path prototypes/ville_3d
 - **C** : passer au protagoniste suivant. La mission reste liée au personnage qui l'a acceptée.
 - **H / N** : répondre à une rencontre spontanée ou décliner ; ignorer en poursuivant son chemin.
 - **B** : carnet (missions, situation et démarches, comptes). **M** : carte et prix des trajets. **A / E** : onglet voisin, **Échap** : retour à la rue. Le monde continue pendant ce temps.
+- **Manette** : stick gauche pour marcher, droit pour la caméra, RT pour courir, A pour agir, X pour saluer, Y pour le téléphone, Start pour la carte, Select pour le carnet. Réglable dans F2.
 - **F2** : atelier de configuration local, quinze pages avec recherche.
 
 L'appel peut rester en attente pendant toute l'exploration. Pour « Je suis devant. », le joueur traverse la rue jusqu'à la tour vitrée, trouve le portail puis choisit entre transmettre un repère photographique ou corriger les tickets au commerce. Le jeu reste contrôlable pendant ces décisions. Les trois personnages Maya, Idriss et Nadia et leurs rôles sont des propositions fictives, non canoniques.
@@ -46,6 +47,7 @@ godot --headless --path prototypes/ville_3d --script test_realisme.gd -- --verif
 godot --headless --path prototypes/ville_3d --script residents/test_residents.gd -- --verify
 godot --headless --path prototypes/ville_3d --script residents/test_tarifs.gd
 godot --headless --path prototypes/ville_3d --script test_atelier.gd -- --verify
+godot --headless --path prototypes/ville_3d --script test_atelier_missions.gd -- --verify
 godot --headless --path prototypes/ville_3d --script interface/test_interface.gd
 ```
 

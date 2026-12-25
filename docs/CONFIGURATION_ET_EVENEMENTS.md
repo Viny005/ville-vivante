@@ -69,4 +69,32 @@ L'atelier F2 construit maintenant ses pages à partir de fichiers de données, `
 
 **Garanties testées** (`test_atelier.gd`). Un profil version 1 ou 2 est repris sans perte. Une valeur refusée ne change rien, ouvre la page fautive et nomme le réglage. Ouvrir l'atelier sans rien toucher ne modifie aucune valeur. Les identifiants restent stables. « Rétablir cette page » ne touche pas aux saisies des autres pages. `profils_anciens/` contient deux vrais profils version 2, utilisés par ces tests.
 
-**Pas encore modifiable** : l'ordre des étapes d'une mission, la création d'une mission ou d'un passant, le catalogue des rencontres (leur nombre), les trajets, la forme des véhicules, les corps et les animations. Les choix du menu Réglages (accessibilité) ne sont pas encore enregistrés entre deux parties.
+**Pas encore modifiable** : le nombre de rencontres spontanées, les réponses de « Je suis devant » (son ordre d'étapes est écrit dans `mission.gd`), la forme des véhicules, les corps et les animations, les touches du clavier.
+
+## Créer des missions, des passants et des objets
+
+| Page | Ce que l'on crée | Limite |
+|---|---|---|
+| Passants et conversations | personnes (nom, apparence, trottoir, trajet, réponse) et conversations à deux | 24 personnes, 8 conversations |
+| Missions créées | appel, conditions, étapes, réponses, objets reçus ou remis, récompense | 24 missions, 10 étapes, 3 réponses par étape |
+| Sac et objets | objets portés ou posés dans la rue, poids, limites du sac | 40 objets, 11 par sac |
+| Relations avec les gens | ce qui rapproche, seuils, oubli | |
+| Manette | bouton de chaque action, zone neutre, caméra, vibrations | |
+
+**Une mission**, dans l'ordre : l'appel sonne si le protagoniste est libre, au bon jour et à la bonne heure, une fois la mission indiquée dans « Seulement après » terminée. Chaque étape demande d'aller quelque part ou de parler à un passant, où qu'il soit dans la rue. Elle peut donner un objet ou en exiger un. Sans réponse à choisir, elle continue selon « Ensuite » ; avec des réponses, chacune dit où elle mène. Un appel reporté sonne à nouveau trois heures de jeu plus tard, ou se rappelle depuis le carnet.
+
+**Champ `reference`** (nouveau dans `schema.gd`) : il désigne une ligne d'une autre liste par son identifiant. Renommer un passant ne casse donc aucune mission. Supprimer un passant ou un objet encore utilisé est refusé ; l'atelier ouvre l'étape concernée.
+
+**Modifier une partie en cours.** Une mission commencée garde son avancement. Une étape supprimée est sautée. L'argent gagné reste acquis si la mission disparaît.
+
+## Points de branchement
+
+Rien ici n'écrit de sauvegarde et aucun portefeuille n'est créé.
+
+| Besoin | Où se brancher |
+|---|---|
+| Portefeuille, transactions | signal `argent(protagoniste, montant, motif)` de `monde_interface.gd`, puis remplacer `poche()` |
+| Achat d'un objet | `inventaire.recevoir(protagoniste, id)` après paiement ; `peut_prendre()` dit s'il reste de la place |
+| Sauvegarde | `snapshot()` et `restore()` de `missions`, `inventaire` et `relations`. Passent par JSON, refusent un état illisible, ignorent ce qui n'existe plus dans l'atelier |
+
+Appeler `restore()` après `apply_modules()`, puis choisir la mission du téléphone avec `missions.choisir()` et marquer les missions déjà terminées dans `_finies` : sinon leur récompense serait annoncée une seconde fois au portefeuille.

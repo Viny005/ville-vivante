@@ -20,6 +20,18 @@ const GENS := [
     {"nom":"Béa","x":-420,"z":1500,"lien":3},{"nom":"Lise","x":380,"z":-1330,"lien":1},{"nom":"Nadia","x":1300,"z":-2050,"lien":3},
     {"nom":"Maya","x":2100,"z":-700,"lien":4},{"nom":"Mama Odile","x":900,"z":820,"lien":2},{"nom":"Tonton Ebelle","x":-1900,"z":-2450,"lien":4}]
 const LIENS := {"fils":[[0,1,2],[0,2,3],[0,3,1],[0,4,3],[0,5,4],[0,6,2],[0,7,4],[1,2,1],[1,3,2],[1,6,1],[4,5,2],[2,6,2],[4,7,1]],"rumeur":[[1,3],[1,2],[1,6],[2,6]]}
+const SAC := {"poids_course":12.0,"pres":"","objets":[
+    {"id":"tickets","nom":"Tickets de Béa","etat":"5 tickets, adresse imprécise","poids":0.02,"forme":"tickets","texte":"« Je suis devant », dit la cliente. L'adresse du ticket ne nomme aucun repère.","usages":["Montrer à Samuel","Corriger au stylo"]},
+    {"id":"telephone","nom":"Téléphone","etat":"Batterie 18 %, écran fêlé","poids":0.2,"forme":"telephone"},
+    {"id":"batterie","nom":"Batterie de secours","etat":"À moitié pleine","poids":0.3,"forme":"batterie"},
+    {"id":"eau","nom":"Eau","etat":"Encore 0,3 L","poids":0.4,"forme":"bouteille"},
+    {"id":"torche","nom":"Torche","etat":"Pour les délestages","poids":0.25,"forme":"torche"},
+    {"id":"cles","nom":"Clés","etat":"Chambre et cour","poids":0.05,"forme":"cles"},
+    {"id":"avocats","nom":"Avocats","etat":"Mûrs, à manger aujourd'hui","poids":0.6,"forme":"avocats"},
+    {"id":"bar","nom":"Bar du Wouri","etat":"Frais jusqu'à ce soir","poids":1.4,"forme":"poisson"},
+    {"id":"carnet","nom":"Carnet","etat":"Missions et comptes","poids":0.2,"forme":"carnet"},
+    {"id":"radio","nom":"Petite radio","etat":"Capte la FM","poids":0.9,"forme":"radio"},
+    {"id":"monnaie","nom":"Monnaie","etat":"250 F en pièces","poids":0.05,"forme":"monnaie"}]}
 const TRAJET := {"itineraire":"akwa_bonapriso","arrivee":"Atelier de Béa","detail":"Bonapriso, 3,6 km par Bonanjo","choix":1,"moyens":[
     ["À pied","51 min","Gratuit","sneaker-move",""],
     ["Taxi partagé","18 min","350 F","taxi","Il faut héler au bord de l'avenue. Le chauffeur peut refuser la direction ou discuter le prix."],
@@ -49,5 +61,5 @@ const RAGOTS := [
 
 ## Partie d'exemple complète, à passer à etat.definir().
 static func partie() -> Dictionary:
-    return {"commandes":["demarche","suivre","y_aller","secousses","langue"],"onglets":["Carte","Carnet","Gens","Sac","Réglages"],"nom":"Idriss","argent":{"poche":3250,"mobile":18400,"banque":126000},
-        "carnet":CARNET,"gens":GENS,"liens":LIENS,"trajet":TRAJET,"en_ce_moment":EN_CE_MOMENT}
+    return {"commandes":["demarche","suivre","y_aller","secousses","langue","appeler","poser","accueil"],"onglets":["Carte","Carnet","Gens","Sac","Réglages"],"nom":"Idriss","argent":{"poche":3250,"mobile":18400,"banque":126000},
+        "carnet":CARNET,"gens":GENS,"sac":SAC,"liens":LIENS,"trajet":TRAJET,"en_ce_moment":EN_CE_MOMENT}

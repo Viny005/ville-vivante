@@ -54,6 +54,11 @@ static func attente(minutes: int) -> String:
 
 static var echelle_texte := 1.0       ## réglage d'accessibilité : 1.0 à 1.5
 static var contraste_fort := false    ## ajoute un fond sombre derrière les textes posés sur la rue
+## Manette : quand elle est en main, chaque touche s'affiche sous le nom du bouton.
+static var manette := false
+static var dans_menu := false
+static var boutons_rue := {}          ## touche -> bouton, d'après les réglages F2
+const BOUTONS_MENU := {"A":"LB","E":"RB","Espace":"A","Échap":"B","X":"X","F":"Y","R":"X","Z S":"Croix","Q D":"Croix","ZQSD":"Croix","D":"Croix"}
 static var _polices := {}
 static var _dossier := ""
 static var _ressources := {}
@@ -152,8 +157,12 @@ static func montant(valeur: int, signe: bool = false) -> String:
         res += chiffres[i]
     return ("−" if valeur<0 else "+" if signe else "")+res+"\u00a0F"
 
+static func nom_touche(lettre: String) -> String:
+    return str((BOUTONS_MENU if dans_menu else boutons_rue).get(lettre,lettre)) if manette else lettre
+
 ## Touche physique. Retourne la largeur. maintien 0..1 dessine l'appui prolongé.
 static func touche(ci: CanvasItem, pos: Vector2, lettre: String, cote: float = 38.0, maintien: float = 0.0) -> float:
+    lettre = nom_touche(lettre)
     cote *= echelle_texte
     var l := maxf(cote,largeur(lettre,"gras",cote*.6/echelle_texte)+cote*.6)
     var boite := StyleBoxFlat.new()
@@ -185,7 +194,7 @@ static func aides(ci: CanvasItem, pos: Vector2, liste: Array) -> void:
     for i in range(liste.size()-1,-1,-1):
         x -= texte(ci,Vector2(x,pos.y),liste[i][1],"texte",24,CRAIE,2,true)+12
         var cote := 34.0
-        var l := maxf(cote*echelle_texte,largeur(liste[i][0],"gras",cote*.6)+cote*.6*echelle_texte)
+        var l := maxf(cote*echelle_texte,largeur(nom_touche(liste[i][0]),"gras",cote*.6)+cote*.6*echelle_texte)
         x -= l
         touche(ci,Vector2(x,pos.y-26*echelle_texte),liste[i][0],cote)
         x -= 34
