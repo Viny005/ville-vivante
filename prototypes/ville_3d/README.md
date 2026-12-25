@@ -39,6 +39,7 @@ godot --headless --path prototypes/ville_3d --script test_incidents.gd
 godot --headless --path prototypes/ville_3d --script test_encounters.gd -- --verify
 godot --headless --path prototypes/ville_3d --script test_config.gd -- --verify
 godot --headless --path prototypes/ville_3d --script test_weather.gd -- --verify
+godot --headless --path prototypes/ville_3d --script residents/test_residents.gd
 ```
 
 Le test lance la scène et la physique réelles, simule les commandes de déplacement et de téléphone, vérifie les changements de protagoniste, les collisions et les deux solutions sans second paiement. Les trajets jusqu'aux repères sont positionnés directement dans le test pour accélérer la vérification des interactions. Le rendu graphique interactif, les performances et le confort de la caméra en jeu doivent encore être examinés sur une machine disposant d'un affichage.
@@ -75,3 +76,6 @@ L'atelier F2 permet de modifier les noms des trois protagonistes, le rythme du t
 ### Météo et matériaux (25 décembre 2026)
 
 Le temps automatique génère des périodes pluvieuses et sèches, avec transitions et séchage. Le soleil, le ciel, le brouillard, l'humidité de la route, les flaques et la pluie sont réglés par la même simulation ; la circulation ralentit. Le visuel des gouttes et flaques peut être désactivé sans désactiver la météo. Les réglages F2 (format v2, migration depuis v1) permettent aussi de forcer les modes pour comparer les effets. Voir [météo et éclairage](../../docs/METEO_ET_ECLAIRAGE.md) pour les commandes d'export, résultats et limites.
+### Habitants
+
+Six cents habitants fictifs ont un foyer, un métier, des horaires, des proches et des souvenirs. Quatorze au plus apparaissent dans la rue, selon l'heure, le jour et les coupures. Bousculer quelqu'un en courant le fait réagir ; **G** permet de s'excuser avant que l'incident ne soit signalé. Les corps et les poses restent provisoires. Voir [le guide d'intégration](../../docs/HABITANTS.md).

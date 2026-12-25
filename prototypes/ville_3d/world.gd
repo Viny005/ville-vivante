@@ -25,6 +25,11 @@ var sun: DirectionalLight3D
 var sky_material: ProceduralSkyMaterial
 var scene_environment: Environment
 var lighting_minute := -1
+const Residents = preload("res://residents/street_cast.gd")
+const ResidentSim = preload("res://residents/resident_sim.gd")
+const Consequences = preload("res://residents/consequences.gd")
+var residents: Node3D
+var consequences = Consequences.new()
 var traffic: Node3D
 var characters: Array[CharacterBody3D] = []
 var pedestrians
@@ -73,6 +78,11 @@ func _ready() -> void:
     traffic = Traffic.new()
     add_child(traffic)
     traffic.setup()
+    var simulation := ResidentSim.new()
+    simulation.setup()
+    residents = Residents.new()
+    add_child(residents)
+    residents.setup(simulation,consequences,game_minute())
     # Événements de test scénarisés, jamais une fréquence réelle estimée.
     conditions.schedule_event("commerces","power",12*60,35)
     conditions.schedule_event("cour","water",13*60,90)
@@ -219,6 +229,8 @@ func _physics_process(delta: float) -> void:
         answer_encounter("declined")
     if Input.is_action_just_pressed("greet"):
         var reply: String = pedestrians.greet(actor().global_position)
+        if reply.is_empty():
+            reply = residents.greet(actor().global_position)
         if not reply.is_empty():
             social_reply = reply
             social_time = 4.0
@@ -236,7 +248,13 @@ func _physics_process(delta: float) -> void:
     for body in characters:
         body.drive(movement,heading,Input.is_action_pressed("run"),delta,phone_open)
     pedestrians.tick(delta)
-    traffic.tick(delta,actor().global_position,characters+pedestrians.people,conditions,game_minute())
+    # Le secteur des commerces représente Akwa dans la simulation des habitants.
+    residents.sim.set_power("akwa",conditions.conditions("commerces",game_minute()).power)
+    residents.tick(delta,game_minute(),actor())
+    if not residents.last_line.is_empty():
+        social_reply = residents.last_line
+        social_time = maxf(social_time,.5)
+    traffic.tick(delta,actor().global_position,characters+pedestrians.people+residents.people,conditions,game_minute())
     social_time = maxf(0.0,social_time-delta)
     time_elapsed += delta
     update_daylight()
@@ -518,9 +536,13 @@ func update_hud() -> void:
         alerts.append("Coupure électrique")
     if not local.water:
         alerts.append("Eau indisponible")
+    if consequences.level>0:
+        alerts.append("Attention %d/5 : %s" % [consequences.level,consequences.info().nom])
     district_label.text = " · ".join(alerts)
     message_label.text = mission.note
     var nearby = pedestrians.nearest(actor().global_position,2.2)
+    if nearby == null:
+        nearby = residents.nearest(actor().global_position,2.2)
     if not encounters.pending.is_empty() and not phone_open:
         social_label.text = str(encounters.pending.speaker)+" : "+str(encounters.pending.line)+ "\nH  Répondre   •   N  Décliner   •   Continuer librement"
     elif social_time > 0.0:
