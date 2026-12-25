@@ -1,5 +1,5 @@
 {
-  "version": 11,
+  "version": 12,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -192,18 +192,21 @@
     },
     "copilot": {
       "nom": "GitHub Copilot",
-      "connecte": false,
-      "relit": true,
+      "connecte": true,
+      "relit": false,
       "simultanees": 1,
-      "horaire": "Sur demande, une fois activé",
-      "ordinateur": false,
+      "horaire": "À :50 toutes les 3 heures, ordinateur allumé, si une tâche l'attend ; ne lance aucun test",
+      "ordinateur": true,
       "competences": {
-        "habitants": 1,
-        "interface": 1,
-        "tests": 2,
-        "construction": 2,
         "documentation": 2
-      }
+      },
+      "cadence_min": 180,
+      "interdits": [
+        ".github/",
+        "tools/",
+        "scripts/",
+        "prototypes/"
+      ]
     },
     "devin": {
       "nom": "Devin",
@@ -500,6 +503,20 @@
       "generation": 0,
       "issue": "https://github.com/Viny005/ville-vivante/pull/15",
       "propose_par": "claude"
+    },
+    "T-105": {
+      "titre": "Guide du joueur",
+      "domaine": "documentation",
+      "priorite": 2,
+      "etat": "PRETE",
+      "fichiers": [
+        "docs/GUIDE_DU_JOUEUR.md"
+      ],
+      "dependances": [],
+      "criteres": "Commandes, téléphone, atelier F2 et limites, tirés des documents existants, chaque affirmation avec sa source",
+      "issue": null,
+      "propose_par": "claude",
+      "generation": 0
     }
   }
 }
