@@ -1,6 +1,6 @@
 # Akwa en 3D
 
-Essai technique original du monde ouvert Ville Vivante, réalisé avec Godot 4.8 (mode de rendu Compatibility). Il teste les décisions de gameplay du 25 décembre. La carte et l'histoire complète restent à construire.
+Essai technique original du monde ouvert Ville Vivante, réalisé avec Godot 4.8 (rendu Forward+ ; Compatibility pour le web). Il teste les décisions de gameplay du 25 décembre. La carte et l'histoire complète restent à construire.
 
 ## Lancer
 
@@ -75,3 +75,7 @@ L'atelier F2 permet de modifier les noms des trois protagonistes, le rythme du t
 ### Météo et matériaux (25 décembre 2026)
 
 Le temps automatique génère des périodes pluvieuses et sèches, avec transitions et séchage. Le soleil, le ciel, le brouillard, l'humidité de la route, les flaques et la pluie sont réglés par la même simulation ; la circulation ralentit. Le visuel des gouttes et flaques peut être désactivé sans désactiver la météo. Les réglages F2 (format v2, migration depuis v1) permettent aussi de forcer les modes pour comparer les effets. Voir [météo et éclairage](../../docs/METEO_ET_ECLAIRAGE.md) pour les commandes d'export, résultats et limites.
+
+## Rendu réaliste
+
+Matières, lumière, ciel, eau et réglages graphiques : [docs/RENDU_REALISTE.md](../../docs/RENDU_REALISTE.md). Contrôle : `godot --headless --path prototypes/ville_3d --script test_rendu.gd -- --verify`.
