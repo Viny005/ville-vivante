@@ -1,6 +1,6 @@
 # Suivi des agents
 
-Mis à jour le 25 décembre 2026 à 20:25 (Paris). Heures de Paris.
+Mis à jour le 25 décembre 2026 à 20:40 (Paris). Heures de Paris.
 
 **Opérationnel** veut dire que l'agent a exécuté une tâche de lui-même, sans action humaine au moment où elle a tourné, et publié le résultat ici. Installé, connecté ou annoncé ne suffit pas.
 
@@ -8,9 +8,9 @@ Mis à jour le 25 décembre 2026 à 20:25 (Paris). Heures de Paris.
 |---|---|---|---|---|---|
 | Claude | Planifié, premier passage automatique à 21:05 | Lecture, écriture sur ses branches, issues et pull requests | Chaque heure à :05 | Oui | Pull requests 5, 6, 7, 9 et 14 |
 | ChatGPT | Actif, passage automatique à confirmer | Application GitHub d'OpenAI | Chaque heure à :30, selon ChatGPT | Oui, selon ChatGPT | [Revues du 25 décembre](https://github.com/Viny005/ville-vivante/pull/5#issuecomment-8073916435) |
-| Codex | Connecté : répond aux demandes ; relecture automatique à l'ouverture d'une pull request à confirmer | Application GitHub d'OpenAI | À l'ouverture d'une pull request, ou sur demande `@codex review` | Oui | [Relecture de la PR 14](https://github.com/Viny005/ville-vivante/pull/14#issuecomment-8074501948) |
-| Contrôle Godot 4.8 (GitHub Actions, sans IA) | Voir la pull request de cette branche | Lecture du code, commentaires de pull request | Demande dans `essais.json` ; à chaque pull request après fusion | Oui | Voir la pull request de cette branche |
-| GitHub Copilot | Non connecté | Aucune | Sur demande seulement | Oui, une fois activé | Aucune |
+| Codex | Répond aux demandes ; passage automatique pas encore constaté. Les tâches lancées depuis une issue sont refusées | Application GitHub d'OpenAI | Sur demande `@codex review` ; à l'ouverture d'une pull request selon son réglage, à confirmer | Oui | [Défaut signalé sur la PR 7](https://github.com/Viny005/ville-vivante/pull/7#discussion_r5056755685), PR 9 et 14 relues |
+| Contrôle Godot 4.8 (GitHub Actions, sans IA) | **Opérationnel** | Lecture du code, commentaires de pull request | Demande dans `essais.json` ; à chaque pull request après fusion de la PR 16 | Oui | [PR 5](https://github.com/Viny005/ville-vivante/pull/5#issuecomment-8074648480), [7](https://github.com/Viny005/ville-vivante/pull/7#issuecomment-8074648677), [9](https://github.com/Viny005/ville-vivante/pull/9#issuecomment-8074648842) et [14](https://github.com/Viny005/ville-vivante/pull/14#issuecomment-8074648269) : suites réussies |
+| GitHub Copilot | Non connecté : affectation d'une issue refusée le 25 décembre | Aucune | Sur demande seulement | Oui, une fois activé | Aucune |
 | Antigravity | À connecter | Aucune constatée | :45 si l'ordinateur est allumé | Non avec l'offre gratuite | Aucune |
 | Gemini CLI | Remplacé par Antigravity pour les comptes personnels | Aucune | Aucune | Seulement avec une clé API | Aucune |
 | Cursor / Grok Build | À connecter, en local | Aucune | :40 si l'ordinateur est allumé | Non avec l'offre gratuite | Aucune |
