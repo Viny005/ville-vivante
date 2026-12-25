@@ -5,6 +5,7 @@ import argparse
 import base64
 import binascii
 import json
+import os
 import re
 import sys
 from datetime import datetime, timedelta, timezone
@@ -13,13 +14,15 @@ from pathlib import Path
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from tools.studio import regles as r
-from tools.studio.stockage import Fichier, Git, api, appliquer
+from tools.studio import trace
+from tools.studio.stockage import Conflit, Fichier, Git, api, appliquer
 
 DEPOT = "Viny005/ville-vivante"
 BRANCHE = "claude/project-thread-ilo0s1"
 CHEMIN = "coordination/etat.json"
 NOMS = {"PROPOSEE": "Sans preneur, à reformuler", "PRETE": "Libre", "RESERVEE": "En cours", "BLOQUEE": "Bloquée",
         "EN_REVUE": "À relire", "VALIDEE": "Validée, à fusionner"}
+TRACES, JOURNAL = "coordination/traces.json", "coordination/JOURNAL.md"
 PROPOSITIONS = "coordination/propositions.json"
 LIMITE_CODEX = re.compile(r"(usage|rate) limit|limite d'utilisation", re.I)
 
@@ -72,6 +75,24 @@ def observer(depot, etat, maintenant):
         if run["conclusion"] in ("failure", "timed_out", "startup_failure"):
             constats.append(("controle", run["name"], f"{run['head_branch']} : {run['conclusion']}, {run['html_url']}"))
     return activite, constats
+
+
+def tenir_journal(depot, lieu, etat):
+    """Ajoute les nouveaux envois au journal. Une écriture concurrente reporte simplement la mise à jour."""
+    lieu.sur("fetch", "--quiet", "--no-tags", "--prune", lieu.distant, "+refs/heads/*:refs/remotes/origin/*")
+    repere = lieu.sur("rev-parse", f"refs/remotes/origin/{lieu.branche}").strip()
+    ancien = lieu.git("show", f"{repere}:{TRACES}")
+    traces = json.loads(ancien.stdout) if ancien.returncode == 0 else {}
+    avant = len(traces)
+    rep = api(f"repos/{depot}/activity?per_page=100")
+    constats = trace.relever(lieu.sur, json.loads(rep.stdout) if rep.returncode == 0 else [], traces, etat)
+    if len(traces) != avant:
+        try:
+            lieu.poser({TRACES: json.dumps(traces, ensure_ascii=False, indent=1) + "\n", JOURNAL: trace.journal(traces, depot, etat)},
+                       repere, "Journal : nouveaux envois")
+        except Conflit:
+            pass
+    return constats
 
 
 def rapport(etat, maintenant, constats):
@@ -146,6 +167,8 @@ def lecteur():
     cmd("transmettre", "agent", "tache", "raison", vers={"help": "agent souhaité ; sinon le plus apte"},
         generation={"type": int, "help": "obligatoire si la tâche est réservée"}, reprise=rep)
     cmd("reformuler", "agent", "tache", titre=rep, criteres=rep, domaine=rep, fichiers={"nargs": "+"})
+    cmd("controler", "base", "tete")
+    cmd("resumer", "base", "tete")
     cmd("battement", "agent", "lien", automatique={"action": "store_true"})
     cmd("presence", "agent", connecte={"choices": ["oui", "non"]}, pause={"choices": ["oui", "non"]})
     cmd("quota", "agent", "jusqua", relecture={"action": "store_true"})
@@ -170,6 +193,15 @@ def main(arguments=None):
             libres, agents = r.reserve(etat, maintenant)
             print(json.dumps({"a_relire": relectures, "a_prendre": r.candidates(etat, a.agent, maintenant)[:3],
                               "a_proposer": libres < agents}, ensure_ascii=False))
+        elif a.action == "resumer":
+            print(trace.resume(lieu.sur, a.base, a.tete))
+        elif a.action == "controler":
+            erreurs, avertissements = trace.controler(lieu.sur, a.base, a.tete, os.environ.get("CORPS", ""), lieu.lire()[0])
+            for niveau, liste in (("error", erreurs), ("warning", avertissements)):
+                for x in liste:
+                    print(f"::{niveau} title=Traçabilité::{x}")
+            print("Forme attendue : coordination/TRACABILITE.md" if erreurs else "Personne, IA et tâche indiquées partout.")
+            return 1 if erreurs else 0
         elif a.action == "surveiller":
             def passe(etat):
                 activite, vus = ({}, []) if a.fichier else observer(a.depot, etat, maintenant)
@@ -179,6 +211,8 @@ def main(arguments=None):
                 constats = passe(etat)
             else:
                 etat, constats = appliquer(lieu, passe, "Surveillance des agents")
+                if not a.fichier:
+                    constats += tenir_journal(a.depot, lieu, etat)
             tableau = rapport(etat, maintenant, constats)
             print(tableau)
             if a.commentaire and not a.essai:
@@ -188,8 +222,11 @@ def main(arguments=None):
             if a.action == "relire":
                 options["accepte"] = options.pop("verdict") == "accepte"
             regle = getattr(r, a.action)
+            nom = options.get("agent") or "claude"
+            personne = lieu.lire()[0]["agents"].get(nom, {}).get("responsable", DEPOT.split("/")[0])
             etat, rendu = appliquer(lieu, lambda e: regle(e, maintenant, **options),
-                                f"Coordination : {a.action} {options.get('code', '')} {options.get('agent', '')}".rstrip())
+                                    f"Coordination : {a.action} {options.get('code') or ''} {nom}\n\n"
+                                    + trace.signature(personne, nom, options.get("code")))
             if a.action == "proposer":
                 options["code"] = rendu
             t = etat["taches"].get(options.get("code"))

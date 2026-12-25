@@ -7,6 +7,7 @@ import unittest
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from tools.studio import regles as r
+from tools.studio import trace
 from tools.studio.stockage import Conflit, Fichier, Git, appliquer
 
 T0 = datetime(2026, 12, 25, 20, 0, tzinfo=timezone.utc)
@@ -22,6 +23,53 @@ def etat():
     for code, fichiers in (("T-1", ["jeu/world.gd"]), ("T-2", ["jeu/"]), ("T-3", ["docs/"])):
         r.proposer(e, T0, "a", code, "jeu", fichiers, "test", code=code)
     return e
+
+
+class TraceTests(unittest.TestCase):
+    def setUp(self):
+        self.etat = etat()
+        self.etat["agents"]["a"]["responsable"] = "Viny005"
+
+    def test_signature_complete_ou_signalee(self):
+        self.assertEqual(trace.manques("Titre\n\n" + trace.signature("Viny005", "a", "T-1"), self.etat), [])
+        self.assertEqual(len(trace.manques("Titre", self.etat)), 3)
+        for texte, motif in ((trace.signature("nfabrice", "a", None), "dépend de Viny005"),
+                             (trace.signature("Viny005", "zz", None), "agent inconnu"),
+                             (trace.signature("Viny005", "a", "T-999"), "tâche inconnue")):
+            self.assertIn(motif, " ".join(trace.manques(texte, self.etat)))
+        self.assertEqual(len(trace.manques("Responsable: \nAgent: \nTache: \n\n## Suite", self.etat)), 3)
+
+    def test_journal_controle_et_fusion_sur_un_vrai_depot(self):
+        with tempfile.TemporaryDirectory() as d:
+            def git(*a, **env):
+                f = subprocess.run(["git", "-C", d, *a], capture_output=True, text=True, encoding="utf-8", env={**os.environ, **env})
+                if f.returncode:
+                    raise RuntimeError(f.stderr)
+                return f.stdout
+            def commit(message, adresse="x@users.noreply.github.com", date="2026-12-26T10:00:00Z"):
+                git("commit", "-q", "--allow-empty", "-m", message, GIT_AUTHOR_NAME="N", GIT_COMMITTER_NAME="N",
+                    GIT_AUTHOR_EMAIL=adresse, GIT_COMMITTER_EMAIL=adresse, GIT_AUTHOR_DATE=date, GIT_COMMITTER_DATE=date)
+                return git("rev-parse", "HEAD").strip()
+            git("init", "-q")
+            base = commit("Ancien", date="2026-12-25T10:00:00Z")
+            commit("Coordination : reserver T-1 a")
+            bon = commit("Bon | titre\n\n" + trace.signature("Viny005", "a", "T-1"))
+            nu = commit("Sans signature", adresse="prive@exemple.org")
+            git("update-ref", "refs/remotes/origin/a/x", nu)
+            erreurs, avertissements = trace.controler(git, base, nu, trace.signature("Viny005", "a", "T-1"), self.etat)
+            self.assertEqual((len(erreurs), len(avertissements)), (3, 1))
+            self.assertNotIn("prive", " ".join(erreurs + avertissements))
+            traces = {}
+            envoi = [{"before": base, "after": nu, "ref": "refs/heads/a/x", "actor": {"login": "nfabrice"}}]
+            constats = trace.relever(git, envoi, traces, self.etat)
+            self.assertEqual(set(traces), {base, bon, nu})
+            self.assertTrue(any("envoyé par nfabrice" in x[2] for x in constats))
+            self.assertEqual(trace.relever(git, envoi, traces, self.etat), [])
+            texte = trace.journal(traces, "o/d", self.etat)
+            self.assertIn("nfabrice ✓", texte)
+            self.assertIn("Bon \\| titre", texte)
+            self.assertNotIn("exemple.org", texte)
+            self.assertEqual(trace.resume(git, base, nu), "Responsable: Viny005\nAgent: a\nTache: T-1")
 
 
 class Memoire:

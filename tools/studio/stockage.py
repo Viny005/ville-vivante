@@ -73,18 +73,23 @@ class Git:
         return json.loads(self.sur("show", f"{repere}:{self.chemin}")), repere
 
     def ecrire(self, etat, repere, message):
+        self.poser({self.chemin: texte(etat)}, repere, message)
+
+    def poser(self, fichiers, repere, message):
         with tempfile.TemporaryDirectory() as dossier:
             index = {"GIT_INDEX_FILE": str(Path(dossier) / "index")}
-            objet = self.sur("hash-object", "-w", "--stdin", entree=texte(etat)).strip()
             self.sur("read-tree", repere, **index)
-            self.sur("update-index", "--cacheinfo", f"100644,{objet},{self.chemin}", **index)
+            for chemin, contenu in fichiers.items():
+                objet = self.sur("hash-object", "-w", "--stdin", entree=contenu).strip()
+                self.sur("update-index", "--add", "--cacheinfo", f"100644,{objet},{chemin}", **index)
             arbre = self.sur("write-tree", **index).strip()
         auteur = {}
         if self.git("config", "user.email").returncode:
             auteur = {f"GIT_{r}_{c}": v for r in ("AUTHOR", "COMMITTER")
                       for c, v in (("NAME", "studio"), ("EMAIL", "studio@users.noreply.github.com"))}
-        pied = os.environ.get("STUDIO_SIGNATURE", "")
-        commit = self.sur("commit-tree", arbre, "-p", repere, entree=f"{message}\n\n[skip ci]\n\n{pied}".strip() + "\n",
+        titre, _, trace = message.partition("\n\n")
+        pied = "\n".join(x for x in (trace, os.environ.get("STUDIO_SIGNATURE", "")) if x)
+        commit = self.sur("commit-tree", arbre, "-p", repere, entree=f"{titre}\n\n[skip ci]\n\n{pied}".strip() + "\n",
                           **auteur).strip()
         r = self.git("push", "--quiet", self.distant, f"{commit}:refs/heads/{self.branche}")
         if r.returncode:

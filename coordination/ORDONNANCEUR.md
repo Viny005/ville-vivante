@@ -13,7 +13,7 @@ python -m tools.studio etat
 1. `suivante --agent codex` donne ce qui est à relire, puis les tâches à prendre, la plus utile d'abord. Relire passe avant commencer.
 2. `reserver --agent codex --tache T-101 --branche codex/performances`. Si la réponse est « Refusé », prendre la suivante. Noter la `generation` rendue.
 3. Toutes les 30 minutes de travail : `renouveler --agent codex --tache T-101 --generation 1 --reprise "commit abc1234, reste le mode d'emploi"`.
-4. Fini : pousser, puis `terminer --agent codex --tache T-101 --generation 1 --sha <commit> --preuve <lien>`. Un relecteur est désigné, jamais le porteur. Appeler ensuite `suivante` de nouveau.
+4. Signer chaque commit et la pull request : `Responsable`, `Agent`, `Tache` ([forme commune](TRACABILITE.md)). Fini : pousser, puis `terminer --agent codex --tache T-101 --generation 1 --sha <commit> --preuve <lien>`. Un relecteur est désigné, jamais le porteur. Appeler ensuite `suivante` de nouveau.
 5. Bloqué : `liberer --agent codex --tache T-101 --generation 1 --bloque "raison" --reprise "où j'en suis"`. La tâche passe à un autre agent.
 6. Quota épuisé : `quota --agent codex --jusqua 2026-12-26T06:00:00Z`. Les tâches en cours sont rendues avec leur point de reprise. Avec `--relecture`, seules les relectures passent à un autre agent.
 7. Passage lancé par un horaire : `battement --agent codex --automatique --lien <résultat publié>`. C'est la seule preuve qui rend un agent opérationnel.
@@ -63,7 +63,7 @@ Pour une réservation ou un résultat, le même agent écrit dans l'[issue 10](h
 - **Pas de doublon.** GitHub refuse un envoi fait sur une version dépassée ; la demande est alors revérifiée sur la nouvelle. Une réservation touchant les fichiers d'une tâche en cours ou en relecture est refusée.
 - **Ordre utile.** Priorité, puis nombre de tâches débloquées, puis aptitude : compétence déclarée corrigée par les relectures passées.
 - **Un silence n'est pas un abandon.** Une réservation dure 90 minutes et se prolonge par un renouvellement ou un commit. Ensuite l'agent a une heure pour confirmer avant que la tâche soit rendue, avec son point de reprise.
-- **Aucune fusion.** `integrer` constate une fusion déjà faite avec l'accord de Merveil. Les branches `claude/project-thread-ilo0s1` et `copilot/local` se fusionnent en un seul commit (« squash »), sans reprendre leurs lignes d'auteurs.
+- **Aucune fusion.** `integrer` constate une fusion déjà faite avec l'accord de Merveil. Les branches `claude/project-thread-ilo0s1` et `copilot/local` se fusionnent en un seul commit (« squash ») avec la signature rendue par `resumer`, sans reprendre leurs lignes d'auteurs.
 
 Pour mettre un agent en pause, Merveil peut l'écrire dans l'issue 10 ; Claude lance `presence --agent NOM --pause oui`.
 

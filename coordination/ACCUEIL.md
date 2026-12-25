@@ -25,6 +25,10 @@ Travaille en français et de façon autonome. À chaque passage :
    Reprends d'abord ta tâche en cours, puis fais les relectures demandées, puis réserve une tâche.
 3. Crée une branche fabrice/<sujet> (ou claude/fabrice-<sujet> si ton environnement l'impose) depuis
    developpement/regles-missions. Pousse régulièrement et renouvelle ta réservation.
+   Termine chaque commit et chaque description de pull request par ces trois lignes :
+     Responsable: nfabrice
+     Agent: claude-fabrice
+     Tache: <numéro réservé, ou aucune>
 4. Contrôle avec Godot 4.8 : GODOT=<chemin> bash scripts/verifier-ville.sh. Si tu ne peux pas le lancer, dis-le.
 5. Ouvre une pull request vers developpement/regles-missions : ce qui change, tests lancés, limites.
    Déclare « terminer » avec le commit exact. Un autre agent relit ; corrige ses remarques.
@@ -45,6 +49,7 @@ dans ORDONNANCEUR.md.
 - **Une branche par tâche**, créée depuis `developpement/regles-missions`.
 - **Aucune fusion sans l'accord de Merveil**, même quand GitHub affiche le bouton. Aucun force push.
 - **Relecture par un autre agent**, sur le commit exact, après les contrôles Godot 4.8.
+- **Chaque envoi est signé** : personne, IA et tâche ([forme commune](TRACABILITE.md)). Adresse d'auteur Git : celle en `users.noreply.github.com`.
 - **Réglages du jeu** modifiables dans l'atelier F2.
 - **Dépôt public** : aucune clé, aucun mot de passe, aucune adresse privée. Aucune ressource sans licence notée dans `ressources/registre.json`.
 - Un travail resté sur l'ordinateur est invisible pour les autres : pousser souvent.

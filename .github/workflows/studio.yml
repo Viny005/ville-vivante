@@ -27,5 +27,7 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
+          fetch-depth: 0      # le journal lit toutes les branches
+          filter: blob:none
           persist-credentials: true   # l'état est écrit par un git push sans force
       - run: python3 -m tools.studio --depot "$GITHUB_REPOSITORY" surveiller --commentaire "$(jq -r .commentaire coordination/etat.json)"
