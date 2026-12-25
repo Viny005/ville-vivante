@@ -1,5 +1,5 @@
 {
-  "version": 20,
+  "version": 21,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -596,6 +596,25 @@
       "sha": "eca0607121f6bc3e9501b2c3df1e6d0cd1a46a4c",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/19",
       "relecteur": "chatgpt"
+    },
+    "T-106": {
+      "titre": "Peau, yeux, cheveux et tissus des personnages",
+      "domaine": "personnages",
+      "priorite": 2,
+      "etat": "PRETE",
+      "fichiers": [
+        "prototypes/ville_3d/apparence/",
+        "prototypes/ville_3d/personnage_realiste.gd",
+        "docs/APPARENCE_PERSONNAGES.md"
+      ],
+      "dependances": [
+        "T-005",
+        "T-019"
+      ],
+      "criteres": "Matières de peau, yeux, cheveux et tissus améliorées ; captures avant et après prises dans le moteur, même cadrage ; licences notées ; réglage dans F2 ; suite complète sous Godot 4.8",
+      "issue": null,
+      "propose_par": "claude",
+      "generation": 0
     }
   }
 }
