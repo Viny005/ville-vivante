@@ -1,5 +1,5 @@
 {
-  "version": 52,
+  "version": 53,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -535,10 +535,10 @@
       "propose_par": "chatgpt",
       "porteur": "antigravity",
       "branche": "antigravity/propositions",
-      "expire": "2026-12-25T21:26:47Z",
-      "vu": "2026-12-25T19:56:47Z",
-      "a_confirmer": "2026-12-25T23:36:43Z",
-      "demande_publiee": "2026-12-25T23:36:43Z"
+      "expire": "2026-12-26T01:10:58Z",
+      "vu": "2026-12-25T23:40:58Z",
+      "demande_publiee": "2026-12-25T23:36:43Z",
+      "reprise": "travail termine sur le poste local, publication en cours"
     },
     "T-102": {
       "titre": "Construction reproductible pour Windows",
