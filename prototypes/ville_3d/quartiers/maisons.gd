@@ -283,7 +283,7 @@ func immeuble(w: float, d: float, etages: int, pres_rue: bool) -> float:
     if g.randf()<.7:
         var c := Vector3(g.randf_range(-w*.25,w*.25),h,g.randf_range(-d*.25,d*.25))
         b.boite("ciment",c+Vector3(-.6,0,-.6),c+Vector3(.6,.9,.6))
-        b.rond("reservoir",c+Vector3(0,.9,0),.55,.50,1.25,14)
+        b.rond("reservoir",c+Vector3(0,.9,0),.55,.50,1.25,24)
     return h
 
 func _balcon(w: float, d: float, y: float, a: float) -> void:

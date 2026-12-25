@@ -53,6 +53,13 @@ void fragment() {
 	vec4 large = texture(taches_tex, monde.xz * 0.031);
 	vec4 moyen = texture(taches_tex, monde.xz * 0.17 + 0.37);
 	vec4 fin = texture(taches_tex, monde.xz * 0.71 + 0.11);
+	// Les creux du relevé sont au mètre : les adoucir et casser leurs bords droits.
+	vec2 flou = (moyen.rg - 0.5) * 3.0;
+	float creux = 0.0;
+	for (int i = 0; i < 4; i++) {
+		vec2 o = vec2(i < 2 ? -1.1 : 1.1, i % 2 == 0 ? -1.1 : 1.1);
+		creux += 0.25 * texture(masque_tex, ou + (o + flou) / etendue).b;
+	}
 	vec2 uv = monde.xz * 0.25;
 	vec2 uv2 = mat2(vec2(0.8, 0.6), vec2(-0.6, 0.8)) * uv * 0.37 + 0.29;
 	float melange = smoothstep(0.35, 0.65, large.g);
@@ -65,7 +72,7 @@ void fragment() {
 	float gris = dot(terre, vec3(0.3, 0.6, 0.1));
 	terre = mix(terre, vec3(gris) * vec3(1.12, 0.98, 0.84), 0.18 + 0.38 * smoothstep(0.35, 0.7, large.r));
 	// Rigoles creusées par le ruissellement.
-	float rigole = smoothstep(0.10, 0.02, abs(texture(taches_tex, monde.xz * vec2(0.052, 0.047)).b - 0.5)) * (0.4 + 0.6 * m.r);
+	float rigole = smoothstep(0.10, 0.02, abs(texture(taches_tex, monde.xz * vec2(0.052, 0.047)).r - 0.5)) * (0.4 + 0.6 * m.r);
 	terre *= 1.0 - 0.30 * rigole;
 	terre *= mix(0.80, 1.14, moyen.g) * mix(0.90, 1.08, fin.r);
 
@@ -86,7 +93,7 @@ void fragment() {
 
 	// Eau dans les creux des ruelles.
 	float mouille = clamp(humidite * (0.75 + 0.5 * moyen.g), 0.0, 1.0);
-	float fond = m.b * 0.62 + large.g * 0.28 + moyen.g * 0.22 - herbe * 0.3;
+	float fond = creux * 0.62 + large.g * 0.28 + moyen.g * 0.22 - herbe * 0.3;
 	float seuil = mix(1.05, 0.44, flaques);
 	float flaque = smoothstep(seuil, seuil + 0.05, fond) * step(0.02, flaques);
 	couleur *= mix(1.0, 0.50, max(mouille, flaque));

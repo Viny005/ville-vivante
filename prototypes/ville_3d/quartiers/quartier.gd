@@ -347,8 +347,8 @@ func _canal(b: RefCounted) -> void:
             var bout := q-p
             var v := func(dep: Vector2, o: Vector2, l: float, y: float) -> Vector3: return Vector3(dep.x+o.x*l,y,dep.y+o.y*l)
             flot.repere = b.repere
-            flot.quad("eau",v.call(bout,nq,-1.32,0),v.call(bout,nq,1.32,0),v.call(Vector2.ZERO,np,1.32,0),v.call(Vector2.ZERO,np,-1.32,0))
-            b.quad("beton",v.call(bout,nq,-1.32,-1.6),v.call(bout,nq,1.32,-1.6),v.call(Vector2.ZERO,np,1.32,-1.6),v.call(Vector2.ZERO,np,-1.32,-1.6))
+            flot.quad("eau",v.call(Vector2.ZERO,np,-1.32,0),v.call(Vector2.ZERO,np,1.32,0),v.call(bout,nq,1.32,0),v.call(bout,nq,-1.32,0))
+            b.quad("beton",v.call(Vector2.ZERO,np,-1.32,-1.6),v.call(Vector2.ZERO,np,1.32,-1.6),v.call(bout,nq,1.32,-1.6),v.call(bout,nq,-1.32,-1.6))
             for s in [-1.0,1.0]:
                 var hp := _rive(p,np*s)
                 var hq := _rive(q,nq*s)
@@ -360,10 +360,11 @@ func _canal(b: RefCounted) -> void:
                 var ce: Vector3 = v.call(bout,nq,s*1.62,hq)
                 var ab := ae+Vector3.DOWN*.7
                 var cb := ce+Vector3.DOWN*.7
+                # Paroi vue depuis l'eau.
                 if s<0:
-                    b.quad("ciment",a,c,ch,ah,1.0,0.0) if u.cross(n)<0 else b.quad("ciment",c,a,ah,ch,1.0,0.0)
+                    b.quad("ciment",a,c,ch,ah,1.0,0.0)
                 else:
-                    b.quad("ciment",c,a,ah,ch,1.0,0.0) if u.cross(n)<0 else b.quad("ciment",a,c,ch,ah,1.0,0.0)
+                    b.quad("ciment",c,a,ah,ch,1.0,0.0)
                 _double(b,"ciment",ah,ch,ce,ae)
                 _double(b,"ciment",ab,cb,ce,ae)
                 if maxf(absf(p.x),absf(p.y))<bord and not _pres_passerelle(p,2.2) and not _pres_passerelle(q,2.2):

@@ -27,7 +27,7 @@ void fragment() {
 	float grain = texture(salissure, UV * 0.53).b;
 	c *= mix(1.0, 0.84, tache * encrassement);
 	// Peinture écaillée jusqu'au ciment.
-	float nu = smoothstep(1.02, 1.06, tache * 0.75 + grain * 0.42) * ecaillage * encrassement;
+	float nu = smoothstep(1.02, 1.06, tache * 0.75 + grain * 0.42 - 0.05 * sol_en_relief) * ecaillage * encrassement;
 	c = mix(c, vec3(0.27, 0.25, 0.21), nu);
 	// Eau noire sous les dalles.
 	float eau = coule * smoothstep(0.05, 1.0, COLOR.r) * encrassement;
