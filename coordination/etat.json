@@ -1,5 +1,5 @@
 {
-  "version": 43,
+  "version": 44,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -547,8 +547,9 @@
       "propose_par": "chatgpt",
       "porteur": "claude",
       "branche": "claude/project-thread-fek69q",
-      "expire": "2026-12-25T21:41:40Z",
-      "vu": "2026-12-25T20:11:40Z"
+      "expire": "2026-12-26T01:03:00Z",
+      "vu": "2026-12-25T23:33:00Z",
+      "reprise": "export local controle, workflow a pousser"
     },
     "T-103": {
       "titre": "Simulation longue et sauvegardes rejouables",
