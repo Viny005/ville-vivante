@@ -16,7 +16,8 @@ static func _autre(n: int, modele: String, couleur: String, sens: String, vitess
     return ligne
 
 static func defaults() -> Dictionary:
-    return {"distance_securite":2.0,"facteur_pointe":.72,"facteur_travaux":.48,"flotte":[
+    return {"distance_securite":2.0,"facteur_pointe":.72,"facteur_travaux":.48,"depannage":true,"pannes_jour":1.5,"pannes_max":1,"attente_secours":25,
+        "duree_reparation":25,"part_remorquage":.5,"chutes_pluie":40.0,"seuil_chute":.35,"flotte":[
         _v(1,"#d6b43b",true,"nord"),_v(2,"#84969d",false,"nord"),_v(3,"#dedbd0",false,"nord"),
         _v(4,"#375d68",false,"sud"),_v(5,"#d6b43b",true,"sud"),_v(6,"#575f63",false,"sud"),
         _autre(7,"moto_taxi","#a3231f","nord",30.6,2.8,80),_autre(8,"tout_terrain","#2f3a36","nord",30.6,2.4,140),
@@ -28,6 +29,14 @@ static func schema() -> Array:
         {"id":"distance_securite","titre":"Distance entre véhicules (m)","type":"nombre","min":1.0,"max":8.0,"pas":.1,"entier":false},
         {"id":"facteur_pointe","titre":"Vitesse restante à l'heure de pointe","type":"pourcent"},
         {"id":"facteur_travaux","titre":"Vitesse restante si la route est gênée","type":"pourcent"},
+        {"id":"depannage","titre":"Pousser au bord puis dépanner un véhicule détruit","type":"bool","aide":"Sinon il reste immobile sur place"},
+        {"id":"pannes_jour","titre":"Pannes par véhicule et par jour de jeu","type":"nombre","min":0.0,"max":50.0,"pas":.1,"entier":false},
+        {"id":"pannes_max","titre":"Véhicules en panne en même temps","type":"nombre","min":0,"max":4,"pas":1},
+        {"id":"attente_secours","titre":"Attente avant le dépannage (secondes)","type":"nombre","min":3,"max":300,"pas":1},
+        {"id":"duree_reparation","titre":"Durée d'une réparation sur place (secondes)","type":"nombre","min":3,"max":300,"pas":1},
+        {"id":"part_remorquage","titre":"Pannes finissant en remorquage","type":"pourcent","aide":"Il faut un 4x4 ou un camion dans le même sens"},
+        {"id":"chutes_pluie","titre":"Chutes d'un deux-roues par jour de forte pluie","type":"nombre","min":0.0,"max":200.0,"pas":1.0,"entier":false},
+        {"id":"seuil_chute","titre":"Force du choc qui fait tomber un deux-roues","type":"pourcent"},
         {"id":"flotte","titre":"Véhicules en circulation","type":"liste","nom":"plaque","ajout":true,"min_lignes":1,"max_lignes":16,"champs":[
             {"id":"plaque","titre":"Plaque fictive","type":"texte","max":10,"majuscules":true,"defaut":"VV 0000","aide":"Lettres sans accent, chiffres et espaces"},
             {"id":"modele","titre":"Genre de véhicule","type":"choix","choix":Gabarits.titres(),"defaut":Gabarits.DEFAUT},

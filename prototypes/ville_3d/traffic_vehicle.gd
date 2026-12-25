@@ -29,6 +29,8 @@ var is_taxi := false
 var solidite := 1.0   ## réglage F2 : 2.0 = deux fois moins de dégâts
 ## Hors de la rue, faute de place libre : invisible, sans collision, ignoré.
 var en_attente := false
+var passagers := true   ## un client derrière le conducteur des motos-taxis
+const CLIENTS := ["passante_estelle","passante_nadine","passant_armand"]
 const HALF_LENGTH := 2.18
 const HALF_WIDTH := .92
 const WHEEL_RADIUS := .33
@@ -41,6 +43,13 @@ func attendre(oui: bool) -> void:
     speed = 0.0
     for enfant in find_children("*","CollisionShape3D",true,false):
         enfant.disabled = oui
+
+## Léger cap vers la nouvelle ligne pendant un écart, puis retour dans l'axe.
+func orienter(lateral: float, avance: float) -> void:
+    var voulu := clampf(atan2(lateral*direction,maxf(avance,.0001)),-.22,.22) if avance>.002 else 0.0
+    var base := 0.0 if direction>0 else PI
+    var actuel := wrapf(rotation.y-base,-PI,PI)
+    rotation.y = base+lerpf(actuel,voulu,.12)
 
 func material(color: Color, roughness: float, metallic: float = 0.0) -> StandardMaterial3D:
     var result := StandardMaterial3D.new()
@@ -310,6 +319,8 @@ func habiller(modele: String, peinture: Color, plaque: String, conducteur: Strin
     realiste = essai
     if not conducteur.is_empty():
         realiste.asseoir(conducteur)
+        if genre=="moto_taxi" and passagers and direction>0:
+            realiste.prendre_passager(CLIENTS[plaque.hash()%CLIENTS.size()])
     _montrer_simple(false)
     refresh_damage()
 

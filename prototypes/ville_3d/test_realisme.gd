@@ -7,7 +7,8 @@ const Config = preload("res://game_config.gd")
 const ANIMATIONS := ["Marche_1m05","Marche_1m40","Trot_3m20","Course_5m60","Marche_blesse","Repos","Conversation",
     "Salut","Telephone_main_droite","Danse","Conduite_voiture","Conduite_moto","Nage_crawl","Escalade",
     "Chute_arriere","Se_relever","Besoin_de_secours","Impact_leger","Conduite_velo","Marche_charge_tete",
-    "Appel_telephone","Negociation","Rire","Assis","S_asseoir"]
+    "Appel_telephone","Negociation","Rire","Assis","S_asseoir","Reparer","Pousser",
+    "Passager_moto","Arret_moto","Arret_velo"]
 var passed := 0
 var failed := 0
 
@@ -64,6 +65,18 @@ func test_vehicules() -> void:
             check(essai._phare.emission_energy_multiplier==0.0 and not essai._faisceau.visible,"phares éteints après un choc avant : "+modele)
             essai.appliquer_degats(&"front",0.0)
             check(essai.piece("parebrise").material_override==null,"réparation visible : "+modele)
+        essai.appliquer_degats(&"right",.5)
+        check(essai._peintures.size()>0 and essai._peintures[0].material_overlay!=null,"rayures visibles : "+modele)
+        essai.appliquer_degats(&"right",0.0)
+        check(essai._peintures[0].material_overlay==null,"rayures effacées après réparation : "+modele)
+        essai.signaler_panne(true,true)
+        essai.descendre(Vector3(-1.5,0,0),0.0,&"Appel_telephone",true)
+        check(essai._triangle.visible and essai._fumee.emitting and essai.conducteur.telephone.visible,"panne signalée : "+modele)
+        essai.signaler_panne(false,false)
+        essai.remonter()
+        check(not essai._triangle.visible and essai.conducteur.position==essai.gabarit.place,"conducteur remonté : "+modele)
+        if modele=="moto_taxi":
+            check(essai.prendre_passager("passante_estelle") and essai.passager.lecteur.current_animation==&"Passager_moto","client à l'arrière de la moto-taxi")
         if modele!="velo":
             essai.regler_feux(false,true)
             check(essai._faisceau.visible,"faisceau de nuit : "+modele)
@@ -126,6 +139,15 @@ func test_monde() -> void:
     passant.montrer_detail(true)
     world.croiser_regards()
     check(maya.realiste.regard.cible!=null and passant.realiste.regard.cible!=null,"regards croisés entre personnes proches")
+    var assis = world.pedestrians.par_id.nadine
+    assis.montrer_detail(true)
+    var porteuse = world.pedestrians.par_id.claudine
+    porteuse.montrer_detail(true)
+    for _i in 5:
+        await physics_frame
+        world.pedestrians.tick(1.0/60.0)
+    check(assis.realiste.lecteur.current_animation==&"Assis" and assis.realiste.tabouret.visible,"conversation assise sur un tabouret")
+    check(porteuse.realiste.bassine!=null and porteuse.realiste.bassine.visible,"bassine portée sur la tête")
     world.toggle_config_editor()
     world.config_editor.visual_fields.people.button_pressed = false
     var choix: Dictionary = world.config_editor.collect()

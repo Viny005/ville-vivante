@@ -120,6 +120,8 @@ func run() -> void:
     var poses: Array = traffic.vehicles.filter(func(v): return v.lane==voie and not v.en_attente)
     check(poses.size()==1 and traffic.entry_clear(poses[0].position,poses[0],foule),"une place libre : un seul véhicule posé, à cet endroit")
     await autres_genres()
+    await pannes()
+    await chutes()
     print("BILAN CIRCULATION ",passed," réussis / ",failed," échecs")
     quit(1 if failed>0 else 0)
 
@@ -151,3 +153,64 @@ func autres_genres() -> void:
     camion.solidite = 1.0
     camion.apply_impact(Vector3(1.05,1.0,2.0),1.0)
     check(camion.damage.level(&"right")>.5 and camion.damage.level(&"front")==0.0,"choc latéral du camion bien localisé")
+
+func pannes() -> void:
+    traffic.regler(preload("res://reglages/vehicules.gd").defaults())
+    traffic.setup()
+    # Le joueur est près de l'entrée : personne d'autre n'entre pendant la scène.
+    var joueur := Vector3(8,0,-70)
+    for i in traffic.vehicles.size():
+        traffic.vehicles[i].attendre(not i in [0,1,7])
+    var panne = traffic.vehicles[0]
+    var suivante = traffic.vehicles[1]
+    var tracteur = traffic.vehicles[7]
+    traffic.reglages.attente_secours = 8
+    traffic.reglages.duree_reparation = 3
+    traffic.reglages.part_remorquage = 0.0
+    panne.position.z = -20.0
+    suivante.position.z = -45.0
+    tracteur.position.z = 60.0
+    check(traffic.aleas.declarer_panne(panne) and not traffic.aleas.declarer_panne(panne),"panne déclarée une seule fois")
+    await advance(300,joueur)
+    check(absf(panne.position.x-traffic.aleas.ligne_bord(panne))<.05 and panne.speed<.01,"véhicule en panne rangé au bord")
+    check(traffic.aleas.phase(panne) in ["attente","reparation"],"conducteur en attente de secours")
+    await advance(150,joueur)
+    check(suivante.position.z>panne.position.z+5.0,"la voiture suivante contourne la panne")
+    check(suivante.damage.level(&"front")==0.0 and panne.damage.level(&"rear")==0.0,"contournement sans choc")
+    await advance(480,joueur)
+    check(absf(suivante.position.x-suivante.lane)<.05,"retour dans la voie après le contournement")
+    check(not traffic.aleas.en_cours(panne) and panne.position.z>-14.0,"réparée sur place, la voiture repart")
+    # Véhicule détruit : poussé au bord, puis remorqué par le 4x4.
+    panne.position = Vector3(panne.lane,.035,0)
+    tracteur.position = Vector3(tracteur.lane,.035,-35)
+    suivante.attendre(true)
+    traffic.reglages.part_remorquage = 1.0
+    panne.damage.apply_impact(Vector3(0,.6,2.1),1.0)
+    panne.damage.apply_impact(Vector3(0,.6,2.1),1.0)
+    check(panne.damage.speed_factor()==0.0,"moteur détruit")
+    var remorque := false
+    var ecart := 0.0
+    for _i in 130:
+        await advance(30,joueur)
+        if traffic.aleas.phase(panne)=="remorque":
+            remorque = true
+            ecart = maxf(ecart,absf(traffic.aleas._devant(panne,tracteur)-traffic.aleas._ecart_remorque(panne,tracteur)))
+        if not traffic.aleas.en_cours(panne):
+            break
+    check(remorque and ecart<.05,"remorquage à distance constante")
+    check(panne.en_attente and panne.damage.level(&"front")==0.0,"emmenée au garage, réparée hors de la rue")
+
+func chutes() -> void:
+    traffic.regler(preload("res://reglages/vehicules.gd").defaults())
+    traffic.setup()
+    for i in traffic.vehicles.size():
+        traffic.vehicles[i].attendre(i!=6)
+    var moto = traffic.vehicles[6]
+    moto.position.z = -20.0
+    check(not traffic.aleas.declarer_chute(traffic.vehicles[0]),"une voiture ne tombe pas")
+    check(traffic.aleas.declarer_chute(moto),"chute de moto déclarée")
+    var ou: float = moto.position.z
+    await advance(240,Vector3(8,0,-70))
+    check(absf(moto.position.z-ou)<.05,"moto immobile pendant la chute")
+    await advance(360,Vector3(8,0,-70))
+    check(not traffic.aleas.en_cours(moto) and moto.position.z>ou+1.0,"le conducteur se relève et repart")

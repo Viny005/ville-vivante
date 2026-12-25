@@ -56,7 +56,7 @@ class Rig:
         for b in s.a.pose.bones:
             q_=p.get(b.name); b.rotation_quaternion=s.rest[b.name].inverted()@q_@s.rest[b.name] if q_ else Quaternion()
         s.a.pose.bones['pelvis'].location=s.rest['pelvis'].inverted()@Vector(loc); s.a.animation_data.action=None; bpy.context.view_layer.update()
-        pb=s.a.pose.bones; sg=1 if sd=='r' else -1; A=pb['upperarm_'+sd].head.copy(); Pd=pb['clavicle_'+sd].matrix.to_quaternion()@s.rest['clavicle_'+sd].inverted(); T=Vector(target)
+        pb=s.a.pose.bones; sg=1 if sd=='r' else -1; A=pb['upperarm_'+sd].head.copy(); Pd=pb['clavicle_'+sd].matrix.to_quaternion()@s.rest['clavicle_'+sd].inverted(); T=Vector(target); T.x=sg*abs(T.x)
         H=s.H; u=H('lowerarm_'+sd)-H('upperarm_'+sd); f=H('hand_'+sd)-H('lowerarm_'+sd); a,b=u.length,f.length; d=T-A; L=min(d.length,(a+b)*.995); d.normalize(); po=Vector((pole[0]*sg,pole[1],pole[2])); po=(po-d*po.dot(d)).normalized()
         ca=(a*a+L*L-b*b)/(2*a*L); el=A+d*a*ca+po*a*math.sqrt(max(0,1-ca*ca)); U=u.rotation_difference(el-A); F_=f.rotation_difference(A+d*L-el)
         hv=H('middle_01_'+sd)-H('hand_'+sd); hd=Vector((hand[0]*sg,hand[1],hand[2])); Hq=hv.rotation_difference(hd); k=H('index_01_'+sd)-H('pinky_01_'+sd); k2=Hq@k; want=Vector((-sg,0,.12)); want=(want-hd.normalized()*want.dot(hd.normalized())); k2=k2-hd.normalized()*k2.dot(hd.normalized()); Hq=k2.rotation_difference(want)@Hq
@@ -173,6 +173,39 @@ def make(arm,fem=0):
     for f in range(0,n+1,3): t=f/n; p,loc=assise(1,S(2*PI*t*2)*.8,t); r.key(f,p,loc)
     n=42; r.start('S_asseoir',n,False)
     for f in range(n+1): p,loc=assise(f/n); r.key(f,p,loc)
+    # Mécanicien penché sur un moteur : les mains travaillent à 85 cm
+    n=120; r.start('Reparer',n,True)
+    for f in range(0,n+1,2):
+        t=f/n; p={}; loc=(0,-.10*r.k,-.035); pel=q(X,-22)
+        for sd,sg in(('r',1),('l',-1)): r.leg(p,sd,.05*sg,0,0,loc,pel,abd=4)
+        r.torso(p,pel,24,3*S(2*PI*t),0,-14+3*S(4*PI*t),10*S(2*PI*t),0)
+        r.reach(p,loc,'r',(.13+.03*S(6*PI*t),.50*r.k,.93*r.k+.03*C(6*PI*t)),pole=(.9,-.3,-.5),hand=(-.15,.85,-.5)); r.reach(p,loc,'l',(.17,.47*r.k+.02*S(4*PI*t),.95*r.k),pole=(.9,-.3,-.5),hand=(-.2,.85,-.45))
+        for sd in('r','l'): r.fingers(p,sd,38)
+        r.key(f,p,loc)
+    # Pousser un véhicule : bras tendus, petits pas appuyés (0,80 m/s)
+    def pousse(p,loc,t):
+        r.torso(p,p['pelvis'],24,2*S(2*PI*t),0,-20,0,0)
+        for sd in('r','l'): r.reach(p,loc,sd,(.21,.62*r.k,1.02*r.k),pole=(.9,-.4,-.4),hand=(-.05,.45,.9)); r.fingers(p,sd,6)
+    gait(r,'Pousser',.80,1.05,.66,.05,.012,4,17,14,2,.018,fem=0,apres=pousse)
+    # Passager assis derrière le conducteur de moto, mains sur les cuisses
+    n=120; r.start('Passager_moto',n,True); zs=-(r.hipz-.97)
+    for f in range(0,n+1,3):
+        t=f/n; b=S(2*PI*t); p={}; loc=(0,0,zs+.004*S(2*PI*t*4)); pel=q(X,-3)
+        for sd in('r','l'): r.leg(p,sd,.26,.30,2,loc,pel,abd=14)
+        r.torso(p,pel,4,2*b,1.5*b,3,16*b,0)
+        for sd in('r','l'): r.reach(p,loc,sd,(.165,.30,.985),pole=(.9,-.6,-.4),hand=(-.10,.85,-.25)); r.fingers(p,sd,24)
+        r.key(f,p,loc)
+    # À l'arrêt : un pied par terre
+    for nom,haut,gui in(('Arret_moto',.93,(.315,.385,1.135)),('Arret_velo',.95,(.262,.425,1.065))):
+        n=120; r.start(nom,n,True); zs=-(r.hipz-haut)
+        for f in range(0,n+1,3):
+            t=f/n; b=S(2*PI*t); p={}; loc=(-.035,0,zs); pel=q(X,-6)@q(Y,-3)
+            r.leg(p,'l',.10,0,0,loc,pel,abd=16)
+            if nom=='Arret_moto': r.leg(p,'r',.27,.215,2,loc,pel,abd=11)
+            else: r.leg(p,'r',.20,.40,-6,loc,pel,abd=2)
+            r.torso(p,pel,7,0,1,4+2*b,18*b,0)
+            for sd in('r','l'): r.reach(p,loc,sd,gui,pole=(.9,-.5,-.6),hand=(-.05,.85,-.35)); r.fingers(p,sd,58)
+            r.key(f,p,loc)
     n=64; r.start('Danse',n,True)
     for f in range(n+1):
         t=f/n; b=2*PI*t*2; p={}; loc=(.055*S(b),0,-.075-.025*C(2*b)); pel=q(Z,10*S(b))@q(Y,9*S(b))

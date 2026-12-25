@@ -3,6 +3,8 @@ extends Node3D
 ## de conduite. Recyclage des véhicules uniquement à distance du joueur.
 const Vehicle = preload("res://traffic_vehicle.gd")
 const Gabarits = preload("res://gabarits.gd")
+const Aleas = preload("res://aleas_route.gd")
+var aleas := Aleas.new()
 const EDGE := 82.0
 const MIN_GAP := 2.0
 const RECYCLE_DISTANCE := 48.0
@@ -16,7 +18,12 @@ const CONDUCTEURS := ["barthelemy_taximan","tchoumi_affaires","passante_sandrine
 const CONDUCTEURS_PAR_GENRE := {"moto_taxi":["rodrigue_bendskineur","passant_joel"],"velo":["passant_joel","passante_estelle"],
     "camion":["passant_armand"],"tout_terrain":["tchoumi_affaires","passante_sandrine"]}
 
+func _init() -> void:
+    aleas.circulation = self
+    add_child(aleas)
+
 func setup() -> void:
+    aleas.vider()
     for vehicle in vehicles:
         vehicle.queue_free()
         remove_child(vehicle)
@@ -45,6 +52,7 @@ func configurer(visuels: Dictionary) -> void:
         # Un deux-roues sans personne dessus tomberait : il garde toujours son conducteur.
         var genre: String = vehicles[i].genre
         var conducteur := _conducteur(i,genre) if visuels.drivers or Gabarits.deux_roues(genre) else ""
+        vehicles[i].passagers = visuels.drivers
         vehicles[i].habiller(Gabarits.modele(genre,fiche.taxi),Color(fiche.couleur),fiche.plaque,conducteur,visuels.vehicles)
         if vehicles[i].realiste!=null:
             vehicles[i].realiste.seuil_vitre = visuels.glass_threshold
@@ -121,6 +129,8 @@ func _meme_file(a: CharacterBody3D, b: CharacterBody3D, x: float) -> bool:
 func tick(delta: float, player: Vector3, people: Array, conditions, minute: int) -> void:
     # Les distances sont déterminées avant les déplacements, même si les
     # voitures sont ensuite déplacées successivement par le moteur physique.
+    aleas.tirer(minute,func(car): return float(conditions.conditions(conditions.sector(car.position),minute).get("weather_speed",1.0))<.86)
+    aleas.tick(delta,player)
     var gaps: Array[float] = []
     for car in vehicles:
         gaps.append(gap_ahead(car,people))
@@ -133,9 +143,17 @@ func tick(delta: float, player: Vector3, people: Array, conditions, minute: int)
                 car.position = place
                 car.attendre(false)
             continue
-        if car.damage.speed_factor()==0.0:
+        if aleas.est_remorque(car):
+            continue
+        # Moteur détruit : on pousse la voiture au bord pour libérer la voie.
+        if car.damage.speed_factor()==0.0 and not aleas.en_cours(car) and (not reglages.depannage or not aleas.declarer_panne(car,true)):
             car.speed = 0.0
             car.animate(0,true)
+            continue
+        if at_end and aleas.client(car)!=null and aleas.phase(aleas.client(car))=="remorque":
+            car.speed = 0.0
+            car.animate(0,true)
+            aleas.tirer_client(car,0.0)
             continue
         if at_end:
             car.speed = 0.0
@@ -149,6 +167,10 @@ func tick(delta: float, player: Vector3, people: Array, conditions, minute: int)
         var limit: float = (fiche.vitesse/3.6)*(reglages.facteur_pointe if local.get("rush",false) else 1.0)*car.damage.speed_factor()*float(local.get("weather_speed",1.0))
         if local.get("road_event",false):
             limit *= reglages.facteur_travaux
+        var imposee: float = aleas.limite(car)
+        limit = minf(limit,imposee) if car.damage.speed_factor()>0.0 else imposee
+        if aleas.passage_occupe(car,people):
+            limit = 0.0
         var gap := gaps[i]
         # Freinage progressif puis immobilisation ; la distance restante est
         # une borne dure même pour un grand delta ou un obstacle soudain.
@@ -159,8 +181,15 @@ func tick(delta: float, player: Vector3, people: Array, conditions, minute: int)
         car.speed = move_toward(car.speed,desired,delta*(float(fiche.reprise) if desired>car.speed else float(fiche.freinage)))
         var distance := minf(car.speed*delta,allowed)
         var prior: Vector3 = car.position
-        var collision := car.move_and_collide(Vector3(0,0,distance*car.direction))
+        # Changement de ligne progressif ; très lent, à l'arrêt derrière un obstacle.
+        var ecart: float = aleas.ligne(car)-car.position.x
+        var lateral := 0.0
+        if absf(ecart)>.001 and imposee>0.0:
+            lateral = clampf(ecart,-1.0,1.0)*minf(1.0,delta*maxf(.32*car.speed,.45 if gap<5.0 or aleas.en_cours(car) else 0.0)/absf(clampf(ecart,-1.0,1.0)))
+        var collision := car.move_and_collide(Vector3(lateral,0,distance*car.direction))
         var travelled := absf(car.position.z-prior.z)
+        car.orienter(car.position.x-prior.x,travelled)
+        aleas.tirer_client(car,travelled)
         if collision!=null and distance>0.0:
             # Impulsion normalisée pour le jeu, pas un modèle de sécurité routière.
             var other := collision.get_collider()
@@ -169,6 +198,9 @@ func tick(delta: float, player: Vector3, people: Array, conditions, minute: int)
                 relative = Vector3(0,0,car.direction*car.speed-other.direction*other.speed)
             var intensity := clampf(-relative.dot(collision.get_normal())/MAX_SPEED,0.0,1.0)
             if car.register_contact(car.to_local(collision.get_position()),intensity):
+                for touche in [car,other]:
+                    if touche is Vehicle and intensity>float(reglages.seuil_chute):
+                        aleas.declarer_chute(touche)
                 if other is Vehicle:
                     other.register_contact(other.to_local(collision.get_position()),intensity)
                 elif is_instance_valid(other) and other.has_method("apply_incident") and intensity>.26:

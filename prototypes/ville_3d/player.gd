@@ -11,6 +11,7 @@ var modele := ""
 ## Geste continu à l'arrêt (« Conversation » pour un groupe), puis geste bref.
 var geste_continu := &"Repos"
 var _geste_bref := &""
+var porte_charge := false   ## bassine sur la tête, modèle détaillé seulement
 var _geste_reste := 0.0
 var identity := ""
 var active := false
@@ -455,5 +456,6 @@ func drive(input: Vector2, camera_yaw: float, running: bool, delta: float, phone
     _geste_reste = maxf(0.0,_geste_reste-delta)
     if realiste!=null and realiste.visible:
         realiste.rotation.y = figure.rotation.y
+        realiste.porter(porte_charge)
         realiste.suivre(pace,_geste_bref if _geste_reste>0.0 else geste_continu,
             not condition.can_run(),condition.state()==Condition.State.NEEDS_HELP,using_phone)
