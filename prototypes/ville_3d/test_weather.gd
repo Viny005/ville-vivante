@@ -62,7 +62,7 @@ func run() -> void:
     old.erase("weather")
     old.names[0] = "Nom conservé"
     var config := Config.new()
-    check(config.apply(old) and config.data.version==2 and config.data.names[0]=="Nom conservé" and config.data.weather==Weather.defaults(),"migration v1 vers v2 sans perte des noms")
+    check(config.apply(old) and config.data.version==Config.VERSION and config.data.names[0]=="Nom conservé" and config.data.weather==Weather.defaults(),"migration v1 vers la version actuelle sans perte des noms")
     var invalid := config.data.duplicate(true)
     invalid.weather.max_drops = 801
     check(not config.apply(invalid) and config.data.weather.max_drops==450,"budget pluie invalide rejeté")

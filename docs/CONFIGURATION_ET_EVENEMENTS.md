@@ -46,3 +46,27 @@ La méthode d'instantané de l'historique testé des rencontres permet de conser
 `bash scripts/verifier-ville.sh`, Godot 4.8 headless : 47 tests Python, 17 JavaScript et 186 contrôles Godot, soit **250 contrôles réussis, aucun échec**. Parmi eux : 45 contrôles de rencontres/éclairage (conditions, jours, cooldowns, unicité, départ libre, interaction réelle, horloge visible et état JSON) et 23 de configuration (validation, noms Unicode, rechargement du fichier, remplacement, modification des réglages dans la scène et conservation du personnage, de la mission et de l'heure). Les tests n'écrivent pas dans le profil réel du joueur. Le rendu visuel interactif de l'atelier et les performances de nuit restent à vérifier.
 
 Extension : les paramètres de la météo sont maintenant modifiables depuis l'atelier F2. Le profil de configuration a migré à la version 2 ; voir [la documentation météo](METEO_ET_ECLAIRAGE.md).
+
+## Atelier étendu : modules de réglages (version 3)
+
+L'atelier F2 construit maintenant ses pages à partir de fichiers de données, `prototypes/ville_3d/reglages/*.gd`. Ajouter un domaine ne demande plus de code d'affichage.
+
+| Page | Ce qui se modifie | Effet |
+|---|---|---|
+| Déplacement et caméra | marche, course, distance et champ de la caméra, souris | immédiat |
+| Passants et conversations | nom, réponse, tenue, teint, phrases entendues, allure | immédiat, sans recréer la personne |
+| Mission « Je suis devant » | titre, contact, textes, lieux, distance, récompense | immédiat, avancement gardé |
+| Horaires, affluence et coupures | heures de pointe, ouverture, affluence, coupures à ajouter ou supprimer, hebdomadaires ou non | immédiat |
+| Véhicules et circulation | flotte de 1 à 10 véhicules, plaque, peinture, taxi, sens, vitesse, reprise, freinage, solidité | flotte refaite seulement si sa composition change |
+| Prix et négociation | voir [TARIFS_ET_NEGOCIATION.md](TARIFS_ET_NEGOCIATION.md) | prochain prix demandé |
+| Réputation, population et police | voir [HABITANTS.md](HABITANTS.md) | immédiat |
+| Affichage en jeu | mini-carte, lieu affiché, alertes visibles | immédiat |
+| Graphismes | voir [RENDU_REALISTE.md](RENDU_REALISTE.md) | immédiat |
+| Rue et enseignes | bâtiments détaillés, usure des façades, texte des enseignes | immédiat, sauf bâtiments détaillés : au prochain lancement |
+| Modèles détaillés | voir [PERSONNAGES_ET_VEHICULES.md](PERSONNAGES_ET_VEHICULES.md) | immédiat |
+
+**Ajouter un domaine.** Créer `reglages/<domaine>.gd` avec `CLE`, `TITRE`, `defaults()` et `schema()`, puis inscrire son nom dans `DOMAINES` de `registre.gd`. Les types de champs sont décrits en tête de `schema.gd`. Une fonction facultative `coherence(valeurs)` vérifie ce qu'un champ seul ne dit pas, par exemple deux plaques identiques. Le système lit ensuite `configuration.data.modules[CLE]` dans `world.apply_modules()`.
+
+**Garanties testées** (`test_atelier.gd`). Un profil version 1 ou 2 est repris sans perte. Une valeur refusée ne change rien, ouvre la page fautive et nomme le réglage. Ouvrir l'atelier sans rien toucher ne modifie aucune valeur. Les identifiants restent stables.
+
+**Pas encore modifiable** : l'ordre des étapes d'une mission, la création d'une mission ou d'un passant, le catalogue des rencontres (leur nombre), les trajets, la forme des véhicules, les corps et les animations. Les choix du menu Réglages (accessibilité) ne sont pas encore enregistrés entre deux parties.

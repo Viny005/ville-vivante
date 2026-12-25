@@ -12,7 +12,6 @@ const CHAMPS := {
     "qualite":{"titre":"Qualité graphique (0 basse, 1 moyenne, 2 élevée, 3 ultra)","min":0,"max":3,"pas":1,"defaut":1},
     "echelle":{"titre":"Résolution interne (%)","min":0.5,"max":1.0,"pas":1,"defaut":0.77,"affichage":100.0},
     "images_max":{"titre":"Images par seconde maximales (0 = illimité)","min":0,"max":240,"pas":1,"defaut":0},
-    "champ":{"titre":"Champ de vision (degrés)","min":50,"max":90,"pas":1,"defaut":62},
     "exposition":{"titre":"Exposition (%)","min":0.5,"max":2.0,"pas":1,"defaut":1.0,"affichage":100.0},
     "contraste":{"titre":"Contraste (%)","min":0.7,"max":1.4,"pas":1,"defaut":1.0,"affichage":100.0},
     "saturation":{"titre":"Saturation des couleurs (%)","min":0.0,"max":1.6,"pas":1,"defaut":1.0,"affichage":100.0},
@@ -24,7 +23,7 @@ const CHAMPS := {
     "lampadaires":{"titre":"Puissance des lampadaires (%)","min":0.0,"max":3.0,"pas":1,"defaut":1.0,"affichage":100.0},
     "feuillage":{"titre":"Densité du feuillage (%)","min":0.2,"max":1.0,"pas":1,"defaut":1.0,"affichage":100.0}
 }
-const ENTIERS := ["qualite","images_max","champ"]
+const ENTIERS := ["qualite","images_max"]
 const OPTIONS := {
     "actif":{"titre":"Rendu réaliste (décocher pour l'ancien aspect)","defaut":true},
     "soleil_reel":{"titre":"Course réelle du soleil à Douala","defaut":true},
@@ -349,8 +348,6 @@ func regler(valeurs: Dictionary) -> void:
         env.sky.sky_material = ciel if actif and forward_plus() else _ciel_prototype
     for lot in touffes:
         lot.multimesh.visible_instance_count = roundi(lot.multimesh.instance_count*reglages.feuillage)
-    if world.camera!=null:
-        world.camera.fov = reglages.champ if actif else 70
     if not world.test_mode:
         Engine.max_fps = reglages.images_max
         DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_ENABLED if reglages.synchro else DisplayServer.VSYNC_DISABLED)

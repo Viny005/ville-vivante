@@ -8,8 +8,8 @@
    Compter quelques minutes, une seule fois (2 min 43 s mesurées sur 4 cœurs), car les textures sont compressées.
 2. Lancer le jeu : les trois protagonistes, les dix passants, les six voitures et leurs conducteurs utilisent les modèles.
 3. Ouvrir `galerie.tscn` et appuyer sur F6 pour examiner chaque modèle : animations, expressions, dégâts, portes, feux.
-4. F2, rubrique « Personnages et véhicules » : modèles détaillés, distance d'affichage, vitesse, fragilité, bris des
-   vitres, apparence des protagonistes, puis plaque, modèle et couleur de chaque véhicule.
+4. F2, page « Modèles détaillés » : activation, distance d'affichage, bris des vitres, apparence des protagonistes.
+   Plaque, peinture, taxi ou berline, vitesse et solidité de chaque véhicule sont dans « Véhicules et circulation ».
 
 ## Contenu
 
@@ -21,7 +21,8 @@
 - **Taxi et berline** (environ 250 000 triangles) : habitacle complet, portes, capot et coffre ouvrants, vitres et roues
   séparées, quatre zones de déformation. **Moto-taxi** : 67 000 triangles, direction et roues séparées.
 
-Junior est séparé des systèmes adultes, conformément à `DECISIONS_RECENTES.md` : il n'est visible que dans la galerie.
+Junior est séparé des systèmes adultes, conformément à `DECISIONS_RECENTES.md`. Il représente seulement les écoliers de
+13 ans ou moins du module habitants ; les autres mineurs gardent la silhouette simple, jamais un modèle d'adulte.
 
 ## Branchement
 

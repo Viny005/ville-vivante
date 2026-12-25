@@ -48,6 +48,8 @@ func add_mesh(mesh: Mesh, t: Transform3D, material: Material = null) -> void:
     objects.append(props)
 
 func gather(node: Node) -> void:
+    if node is SubViewport:
+        return   # objets 3D de l'interface (téléphone), pas du décor
     if node.get_script() != null and node.get_script().resource_path == "res://city.gd":
         for batch in node._batches.values():
             var props := material_data(node._material(batch.color,batch.surface))

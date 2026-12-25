@@ -7,12 +7,15 @@ const Conditions = preload("res://city_conditions.gd")
 const Weather = preload("res://weather.gd")
 const Rendu = preload("res://rendu.gd")
 const Visuels = preload("res://reglages_visuels.gd")
+const Registre = preload("res://reglages/registre.gd")
+const VERSION := 3
 const FILE := "user://ville_vivante_config.json"
 ## Enseignes fictives de la rue, dans l'ordre des lots. Chacune est modifiable.
 const DEFAULT_SIGNS := ["IMMEUBLE K.", "SNACK DU COIN", "SERVICES", "TÉLÉPHONIE", "PAPETERIE", "AUDIO PHOTO", "ATELIER BÉA", "LIBRAIRIE", "CAFÉ", "PRESSING", "BUREAUX", "TOUR BLEUE", "BOULANGERIE", "PIÈCES ET SERVICES", "CHEZ LOUISE", "OPTICIEN", "ALIMENTATION"]
 const DEFAULT_NAMES := ["Maya","Idriss","Nadia"]
 var data: Dictionary
 var last_error := ""
+var last_error_path: Array = []   ## [module, champ, ...] quand la faute vient d'un module
 
 func _init() -> void:
     data = defaults()
@@ -24,12 +27,12 @@ static func defaults() -> Dictionary:
         for option in ["dark","open","unique"]:
             event[option] = event.get(option,false)
         event["enabled"] = true
-    return {"version":2,"names":DEFAULT_NAMES.duplicate(),"day_minutes":60,
+    return {"version":VERSION,"names":DEFAULT_NAMES.duplicate(),"day_minutes":60,
         "probe_gap":Director.PROBE_GAP,"global_gap":Director.GLOBAL_GAP,
         "speaker_gap":Director.SPEAKER_GAP,"events":events,"weather":Weather.defaults(),
         "graphics":Rendu.defaults(),
         "architecture":{"detailed":true,"grime":.55,"signs":DEFAULT_SIGNS.duplicate()},
-        "visuals":Visuels.defaults()}
+        "visuals":Visuels.defaults(),"modules":Registre.defaults()}
 
 func _number(value: Variant, lo: float, hi: float, integer: bool = true) -> bool:
     return (value is int or value is float) and is_finite(float(value)) and float(value)>=lo and float(value)<=hi and (not integer or float(value)==floorf(float(value)))
@@ -53,7 +56,7 @@ func _upgrade(candidate: Dictionary) -> Dictionary:
         upgraded["graphics"] = {}
     if upgraded.graphics is Dictionary:
         upgraded.graphics.merge(Rendu.defaults())
-    # Ajouts compatibles : un profil v2 plus ancien reçoit les valeurs par défaut.
+    # Ajouts compatibles : un profil plus ancien reçoit les valeurs par défaut.
     if not upgraded.has("architecture"):
         upgraded["architecture"] = defaults().architecture
     if upgraded.get("weather") is Dictionary:
@@ -63,11 +66,17 @@ func _upgrade(candidate: Dictionary) -> Dictionary:
     # Ajout compatible : un profil antérieur reçoit les valeurs par défaut.
     if not upgraded.has("visuals"):
         upgraded["visuals"] = Visuels.defaults()
+    if upgraded.get("version")==2:
+        # Les réglages de la version 2 sont gardés ; les modules partent des
+        # valeurs qui étaient auparavant écrites dans le code.
+        upgraded["modules"] = Registre.defaults()
+        upgraded["version"] = 3
     return upgraded
 
 func validate(candidate: Dictionary) -> String:
+    last_error_path = []
     candidate = _upgrade(candidate)
-    if candidate.get("version")!=2:
+    if candidate.get("version")!=VERSION:
         return "Version de configuration inconnue."
     var names: Variant = candidate.get("names")
     if not (names is Array) or names.size()!=DEFAULT_NAMES.size():
@@ -130,7 +139,7 @@ func validate(candidate: Dictionary) -> String:
         for field in ["line","accept","decline"]:
             if not _word(event.get(field),280):
                 return "Chaque réplique doit contenir 1 à 280 caractères."
-    return ""
+    return Registre.valider(candidate.get("modules",{}),last_error_path)
 
 func apply(candidate: Dictionary) -> bool:
     candidate = _upgrade(candidate)
@@ -159,6 +168,7 @@ func apply(candidate: Dictionary) -> bool:
     normalized.architecture = {"detailed":candidate.architecture.detailed,"grime":float(candidate.architecture.grime),
         "signs":candidate.architecture.signs.map(func(value): return value.strip_edges())}
     normalized.visuals = Visuels.normalize(candidate.visuals)
+    normalized.modules = Registre.normaliser(candidate.get("modules",{}))
     data = normalized.duplicate(true)
     return true
 

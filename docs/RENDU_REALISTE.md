@@ -21,7 +21,7 @@ Captures réelles du moteur, sans retouche : [avant](visuels/ville-rendu-avant.j
 
 ## Réglages dans F2
 
-La section « Graphismes » contient 18 réglages : qualité, résolution interne, images par seconde, champ de vision, exposition, contraste, saturation, halo, brume, nuages, usure, fenêtres éclairées, lampadaires, feuillage, et quatre cases à cocher. Tous s'appliquent sans relancer.
+La page « Graphismes » contient 17 réglages : qualité, résolution interne, images par seconde, exposition, contraste, saturation, halo, brume, nuages, usure, fenêtres éclairées, lampadaires, feuillage, et quatre cases à cocher. Tous s'appliquent sans relancer. Le champ de vision est dans « Déplacement et caméra ».
 
 Pour en ajouter un, écrire une ligne dans `CHAMPS` ou `OPTIONS` de `rendu.gd` : la valeur par défaut, la validation, la sauvegarde et le champ de l'atelier en découlent. Un ancien fichier de configuration est complété sans perte.
 

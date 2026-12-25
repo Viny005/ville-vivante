@@ -64,15 +64,15 @@ func test_reglages() -> void:
     ancien.erase("visuals")
     check(config.apply(ancien) and config.data.visuals==Visuels.defaults(),"ancien profil complété sans perte")
     var brouillon := config.data.duplicate(true)
-    brouillon.visuals.cars[1].plate = "dla 12 a"
-    check(config.apply(brouillon) and config.data.visuals.cars[1].plate=="DLA 12 A","plaque fictive modifiable")
+    brouillon.modules.vehicules.flotte[1].plaque = "DLA 12 A"
+    check(config.apply(brouillon) and config.data.modules.vehicules.flotte[1].plaque=="DLA 12 A","plaque fictive modifiable")
     var valide := config.data.duplicate(true)
-    for cas in [["distance",-1],["max_speed",80],["protagonists",["maya","idriss","junior_ecolier"]],["people","oui"]]:
+    for cas in [["distance",-1],["glass_threshold",2],["protagonists",["maya","idriss","junior_ecolier"]],["people","oui"]]:
         brouillon = valide.duplicate(true)
         brouillon.visuals[cas[0]] = cas[1]
         check(not config.apply(brouillon) and config.data==valide,"réglage invalide refusé : "+cas[0])
     brouillon = valide.duplicate(true)
-    brouillon.visuals.cars[0].plate = "ÉCOLE"
+    brouillon.modules.vehicules.flotte[0].plaque = "ÉCOLE"
     check(not config.apply(brouillon),"plaque avec accent refusée")
 
 func test_monde() -> void:
@@ -105,14 +105,15 @@ func test_monde() -> void:
     car.position = maya.position+Vector3(0,0,70)
     world.update_detail()
     check(not car.realiste.visible,"silhouette simple au loin")
-    var identites: Array = world.traffic.vehicles.map(func(v): return v.plate_id)
     world.toggle_config_editor()
     world.config_editor.visual_fields.people.button_pressed = false
-    world.config_editor.visual_fields.max_speed.value = 36.0
-    world.config_editor.visual_fields.cars[1].plate.text = "VV 777"
-    world.apply_configuration(world.config_editor.collect())
+    var choix: Dictionary = world.config_editor.collect()
+    choix.modules.vehicules.flotte[1].vitesse = 36.0
+    choix.modules.vehicules.flotte[1].plaque = "VV 777"
+    world.apply_configuration(choix)
     check(maya.realiste==null and maya.hips.visible,"retour aux silhouettes depuis l'atelier F2")
-    check(is_equal_approx(world.traffic.max_speed,10.0) and world.traffic.vehicles[1].plate_labels[0].text=="VV 777","vitesse et plaque modifiées depuis l'atelier")
-    check(identites==world.traffic.vehicles.map(func(v): return v.plate_id),"identifiants des véhicules inchangés")
+    var voiture = world.traffic.vehicles[1]
+    check(is_equal_approx(world.traffic.reglages.flotte[1].vitesse,36.0) and voiture.plate_labels[0].text=="VV 777","vitesse et plaque modifiées depuis l'atelier")
+    check(voiture.realiste!=null and world.traffic.vehicles.size()==6,"nouvelle flotte habillée avec les modèles détaillés")
     world.queue_free()
     await frames(2)

@@ -16,7 +16,11 @@ func check(ok: bool, message: String) -> void:
 func _initialize() -> void:
     call_deferred("run")
 
+## Ne compte que le monde du jeu : le téléphone et les objets de l'interface
+## s'éclairent dans leur propre monde.
 func compter(noeud: Node, type: String) -> int:
+    if noeud is SubViewport and noeud.own_world_3d:
+        return 0
     var total := 1 if noeud.is_class(type) else 0
     for enfant in noeud.get_children():
         total += compter(enfant,type)
@@ -120,11 +124,10 @@ func run() -> void:
     check(champs.size()==Rendu.CHAMPS.size()+Rendu.OPTIONS.size(),"%d réglages graphiques dans F2" % champs.size())
     check(identiques(world.config_editor.collect().graphics,world.configuration.data.graphics),"ouvrir et valider sans rien toucher ne change rien")
     champs.exposition.value = 150
-    champs.champ.value = 75
     champs.saturation.value = 50
     world.config_editor._submit()
     var env: Environment = world.scene_environment
-    check(is_equal_approx(world.configuration.data.graphics.exposition,1.5) and is_equal_approx(env.tonemap_exposure,1.8) and is_equal_approx(world.camera.fov,75.0) and is_equal_approx(env.adjustment_saturation,.55),"réglages appliqués immédiatement")
+    check(is_equal_approx(world.configuration.data.graphics.exposition,1.5) and is_equal_approx(env.tonemap_exposure,1.8) and is_equal_approx(env.adjustment_saturation,.55),"réglages appliqués immédiatement")
     world.toggle_config_editor()
     world.config_editor.graphics_fields.actif.button_pressed = false
     world.config_editor._submit()
