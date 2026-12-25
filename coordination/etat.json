@@ -1,5 +1,5 @@
 {
-  "version": 3,
+  "version": 4,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -97,7 +97,8 @@
       },
       "vu": "2026-12-25T19:33:59Z",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/16#issuecomment-8074698832",
-      "cadence_min": 60
+      "cadence_min": 60,
+      "relecture_jusqua": "2026-12-26T00:45:00Z"
     },
     "antigravity": {
       "nom": "Antigravity",
