@@ -27,11 +27,13 @@ var scene_environment: Environment
 var lighting_minute := -1
 const Residents = preload("res://residents/street_cast.gd")
 const ResidentSim = preload("res://residents/resident_sim.gd")
-const Consequences = preload("res://residents/consequences.gd")
+const Standing = preload("res://residents/standing.gd")
+const ConsequenceSettings = preload("res://reglages/consequences.gd")
+const PriceSettings = preload("res://reglages/tarifs.gd")
 var residents: Node3D
-## Attention publique propre à chaque protagoniste ; consequences suit le joueur.
-var consequences_by := [Consequences.new(),Consequences.new(),Consequences.new()]
-var consequences = consequences_by[0]
+## Réputation, population et police, propres à chaque protagoniste.
+var standings := [Standing.new(),Standing.new(),Standing.new()]
+var standing = standings[0]
 var traffic: Node3D
 var characters: Array[CharacterBody3D] = []
 var pedestrians
@@ -84,7 +86,10 @@ func _ready() -> void:
     simulation.setup()
     residents = Residents.new()
     add_child(residents)
-    residents.setup(simulation,consequences,game_minute())
+    for i in standings.size():
+        standings[i].setup(simulation,i)
+    residents.setup(simulation,standing,game_minute())
+    configure_residents()
     # Événements de test scénarisés, jamais une fréquence réelle estimée.
     conditions.schedule_event("commerces","power",12*60,35)
     conditions.schedule_event("cour","water",13*60,90)
@@ -189,8 +194,8 @@ func switch_person() -> void:
     characters[player_index].active = false
     player_index = (player_index + 1) % characters.size()
     characters[player_index].active = true
-    consequences = consequences_by[player_index]
-    residents.play_as(player_index,consequences)
+    standing = standings[player_index]
+    residents.play_as(player_index,standing)
     heading = characters[player_index].direction
     pitch = -.18
     update_camera(0)
@@ -254,8 +259,9 @@ func _physics_process(delta: float) -> void:
     pedestrians.tick(delta)
     # Le secteur des commerces représente Akwa dans la simulation des habitants.
     residents.sim.set_power("akwa",conditions.conditions("commerces",game_minute()).power)
-    for rules in consequences_by:
-        rules.tick(game_minute())
+    residents.sim.set_rain(weather_state.get("rain",0.0))
+    for item in standings:
+        item.tick(game_minute(),"akwa")
     residents.tick(delta,game_minute(),actor())
     if not residents.last_line.is_empty():
         social_reply = residents.last_line
@@ -467,6 +473,16 @@ func configure_encounters() -> void:
     encounters.global_gap = configuration.data.global_gap
     encounters.speaker_gap = configuration.data.speaker_gap
 
+## Lit les modules de l'atelier s'ils existent, sinon leurs valeurs par défaut.
+func configure_residents() -> void:
+    var modules: Dictionary = configuration.data.get("modules",{})
+    var rules: Dictionary = modules.get(ConsequenceSettings.CLE,ConsequenceSettings.defaults())
+    residents.sim.configure(rules)
+    for item in standings:
+        item.configure(rules)
+    residents.pricing.setup(residents.sim,modules.get(PriceSettings.CLE,PriceSettings.defaults()))
+    residents.minutes_per_second = 1440.0/(configuration.data.day_minutes*60.0)
+
 func toggle_config_editor() -> void:
     if config_editor.visible:
         close_config_editor()
@@ -504,6 +520,7 @@ func apply_configuration(candidate: Dictionary) -> void:
         encounters.settle("ignored")
         end_encounter()
     configure_encounters()
+    configure_residents()
     lighting_minute = -1
     update_daylight()
     update_rain(0.0)
@@ -542,8 +559,10 @@ func update_hud() -> void:
         alerts.append("Coupure électrique")
     if not local.water:
         alerts.append("Eau indisponible")
-    if consequences.level>0:
-        alerts.append("Attention %d/5 : %s" % [consequences.level,consequences.info().nom])
+    if standing.population.level("akwa")>0:
+        alerts.append("Population : "+str(standing.population.info("akwa").nom))
+    if standing.police.level>0:
+        alerts.append("Police %d/5 : %s" % [standing.police.level,standing.police.info().nom])
     district_label.text = " · ".join(alerts)
     message_label.text = mission.note
     var nearby = pedestrians.nearest(actor().global_position,2.2)

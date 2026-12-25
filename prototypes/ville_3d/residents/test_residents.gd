@@ -1,7 +1,8 @@
 extends SceneTree
 ## godot --headless --path prototypes/ville_3d --script residents/test_residents.gd
 const Sim = preload("res://residents/resident_sim.gd")
-const Rules = preload("res://residents/consequences.gd")
+const Standing = preload("res://residents/standing.gd")
+const Settings = preload("res://reglages/consequences.gd")
 const DAY := 1440
 var passed := 0
 var failed := 0
@@ -206,35 +207,75 @@ func reactions() -> void:
     check(helped and help.all(func(item): return not item.alerte), "un malaise attire de l'aide, pas une alerte contre le joueur")
     check(sim.incident("inconnu", minute, crowd, true).is_empty(), "incident inconnu refusé")
 
+func standing_for(sim) -> Standing:
+    var result := Standing.new()
+    result.setup(sim, 0)
+    return result
+
 func consequence_rules() -> void:
-    var rules := Rules.new()
-    check(Rules.LEVELS.size() == 6 and rules.level == 0, "six niveaux exactement, de 0 à 5")
-    rules.tick(5000)
-    check(rules.level == 0, "sans témoin, rien ne monte")
-    rules.report("bousculade", 1, 3, 100)
-    check(rules.level == 0 and rules.quote("excuses").possible, "l'alerte peut être désamorcée avant l'appel")
-    rules.resolve("excuses", 101)
-    rules.tick(200)
-    check(rules.level == 0, "des excuses à temps évitent la conséquence")
+    var sim := Sim.new()
+    sim.setup(300)
+    var me := standing_for(sim)
+    check(me.settings.police.size() == 6 and me.settings.population.size() == 6, "six niveaux exactement, de 0 à 5, pour chaque système")
+    me.incident("vol", "akwa", 100, [])
+    me.tick(105, "akwa")
+    check(me.population.level("akwa") > 0 and me.population.level("deido") == 0, "la rue réagit, dans ce quartier seulement")
+    me = standing_for(sim)
+    me.incident("bousculade", "akwa", 100, [])
+    me.tick(200, "akwa")
+    check(me.police.level == 0, "sans appel, la police ne sait rien")
+    me.incident("bousculade", "akwa", 300, [{"temoin":3, "delai":0}])
+    check(me.police.level == 0 and me.quote("excuses", 0, "akwa", 301).possible, "l'alerte peut être désamorcée avant l'appel")
+    me.resolve("excuses", 0, "akwa", 301)
+    me.tick(400, "akwa")
+    check(me.police.level == 0 and me.population.level("akwa") == 0, "des excuses à temps évitent la conséquence")
     for i in 10:
-        rules.report("bousculade", 1, i, 300+i)
-    rules.tick(340)
-    check(rules.level == 2, "des faits légers répétés plafonnent au niveau 2")
-    rules.tick(340+180+45+10)
-    check(rules.level == 0, "le calme fait retomber les niveaux 1 et 2")
-    for i in 2:
-        rules.report("menace_armee", 4, i, 1000+i)
-    rules.tick(1100)
-    check(rules.level == 5, "seuls des faits graves répétés mènent à 5")
-    rules.tick(1100+60*DAY)
-    check(rules.level == 5, "le niveau 5 ne s'efface pas tout seul")
-    check(not rules.quote("excuses").possible and not rules.quote("dedommagement", 999999).possible, "ni excuses ni argent ne suffisent au niveau 5")
-    var broke := rules.quote("se_presenter", 0)
+        me.incident("bousculade", "akwa", 500+i, [{"temoin":i, "delai":0}])
+    me.tick(530, "akwa")
+    check(me.police.level == 2, "des faits légers répétés plafonnent au niveau 2")
+    me.tick(530+180+45+10, "akwa")
+    check(me.police.level == 0, "le calme fait retomber les niveaux 1 et 2")
+    for i in 3:
+        me.incident("menace_armee", "akwa", 1000+i, [{"temoin":i, "delai":0}])
+    me.tick(1100, "akwa")
+    check(me.police.level == 5, "seuls des faits graves répétés mènent à 5")
+    me.tick(1101, "deido")
+    check(me.population.level("deido") >= 3, "être très recherché inquiète aussi les autres quartiers")
+    check(not me.effects("akwa").taxis, "recherché en ville, les taxis refusent")
+    var state := me.etat("akwa", 1101)
+    check(state.police.niveau == 5 and state.police.reste_min > 0 and not state.police.retour.is_empty() and me.etat("deido", 1101).population.reste_min == -1, "l'état explique toujours comment revenir")
+    check(not me.quote("excuses", 0, "akwa", 1101).possible and not me.quote("dedommagement", 999999, "akwa", 1101).possible, "ni excuses ni argent ne suffisent au niveau 5")
+    var broke := me.quote("se_presenter", 0, "akwa", 1101)
     check(broke.possible and broke.cout_fcfa == 0 and broke.duree_min > 4320, "sans argent, la sortie reste ouverte mais plus longue")
-    rules.resolve("se_presenter", 90000, 200000)
-    check(rules.level == 2, "se présenter ramène de 5 à 2")
-    check(not rules.quote("mediation", 0, 0.0).possible and rules.quote("mediation", 0, 20.0).possible, "la médiation demande une bonne réputation locale")
-    check(not rules.report("x", 9, 0, 0), "gravité invalide refusée")
+    var patient := standing_for(sim)
+    patient.restore(me.snapshot())
+    me.resolve("se_presenter", 200000, "akwa", 1101)
+    check(me.police.level == 2, "se présenter ramène de 5 à 2")
+    var levels := {}
+    for minute in range(1102, 1102+16*DAY, 60):
+        patient.tick(minute, "akwa")
+        levels[patient.police.level] = true
+    check(levels.size() == 6 and patient.police.level == 0 and patient.population.districts.is_empty(), "même au maximum, le calme ramène à la normale, palier par palier")
+    # Interactions entre réputation, population et police.
+    me = standing_for(sim)
+    me.police.escalate(2, 2000)
+    check(not me.quote("mediation", 0, "akwa", 2000).possible, "la médiation demande une bonne réputation locale")
+    var everyone := range(0, sim.size())
+    for i in 4:
+        sim.incident("secours", 2000+i, everyone, true)
+    check(me.reputation("akwa", 2010) >= 10.0 and me.quote("mediation", 0, "akwa", 2010).possible, "un quartier reconnaissant se porte garant")
+    check(me.police.last_change == 2000 and me.etat("akwa", 2000).police.reste_min == 126, "une bonne réputation abrège les recherches")
+    me = standing_for(sim)
+    me.incident("vol", "akwa", 2010, [{"temoin":1, "delai":0}])
+    check(int(me.police.pending[0].echeance) == 2010+6+12, "un quartier qui t'apprécie laisse un sursis")
+    var values: Dictionary = Settings.defaults()
+    values.alerte_delai = 40
+    values.incidents[0].gravite = 3
+    me = standing_for(sim)
+    me.configure(values)
+    me.incident("bousculade", "newbell", 5000, [{"temoin":1, "delai":0}])
+    check(int(me.police.pending[0].gravite) == 3 and int(me.police.pending[0].echeance) >= 5040, "les réglages de l'atelier changent les règles")
+    check(not me.police.report("x", 9, 0, 0), "gravité invalide refusée")
 
 func saving() -> void:
     var sim := Sim.new()
@@ -256,13 +297,15 @@ func saving() -> void:
     bad.liens["0-99999"] = ["ami", 10]
     var state_before := str(other.snapshot())
     check(not other.restore(bad) and not other.restore({}) and str(other.snapshot()) == state_before, "sauvegarde invalide refusée sans toucher la partie")
-    var rules := Rules.new()
-    rules.report("vol", 2, 1, 50)
-    rules.tick(100)
-    rules.report("vol", 2, 1, 101)
-    var copy := Rules.new()
-    check(copy.restore(JSON.parse_string(JSON.stringify(rules.snapshot()))) and copy.level == rules.level and copy.pending.size() == 1, "conséquences sauvegardées")
-    check(not copy.restore({"niveau":9, "depuis":0, "alertes":[]}), "niveau hors limites refusé")
+    var me := standing_for(sim)
+    me.incident("vol", "akwa", 50, [{"temoin":1, "delai":0}])
+    me.tick(100, "akwa")
+    me.incident("vol", "akwa", 101, [{"temoin":1, "delai":0}])
+    var copy := standing_for(sim)
+    check(copy.restore(JSON.parse_string(JSON.stringify(me.snapshot()))) and str(copy.snapshot()) == str(me.snapshot()) and copy.police.pending.size() == 1, "recherches et population sauvegardées")
+    var wrong: Dictionary = me.snapshot()
+    wrong.police.niveau = 9
+    check(not copy.restore(wrong) and not copy.restore({}) and copy.police.level == me.police.level, "niveau hors limites refusé")
 
 func street() -> void:
     var world = load("res://main.tscn").instantiate()
@@ -285,16 +328,16 @@ func street() -> void:
     player.position = target.position+Vector3(-.4, 0, 0)
     player.velocity = Vector3(0, 0, 5.0)
     cast._check_bump(player)
-    check(world.consequences.pending.size() >= 1 and cast.sim.opinion(id, 0) < 0.0 and not cast.last_line.is_empty(), "bousculer quelqu'un le fait réagir et lance une alerte")
+    check(world.standing.police.pending.size() == 1 and cast.sim.opinion(id, 0) < 0.0 and not cast.last_line.is_empty(), "bousculer quelqu'un le fait réagir et lance une alerte")
     cast.cast[id].repos = 0.0
     player.position = target.position+Vector3(-.4, 0, 0)
-    check(not cast.greet(player.position).is_empty() and world.consequences.pending.is_empty() and world.consequences.level == 0, "s'excuser règle l'affaire")
-    world.consequences.escalate(2, world.game_minute())
+    check(not cast.greet(player.position).is_empty() and world.standing.police.pending.is_empty() and world.standing.population.level("akwa") == 0, "s'excuser règle l'affaire")
+    world.standing.police.escalate(2, world.game_minute())
     world.switch_person()
-    check(world.consequences.level == 0 and world.consequences_by[0].level == 2 and cast.who == 1, "changer de protagoniste change de conséquences")
+    check(world.standing.police.level == 0 and world.standings[0].police.level == 2 and cast.who == 1, "changer de protagoniste change de situation")
     world.switch_person()
     world.switch_person()
-    check(world.consequences.level == 2 and cast.who == 0, "le premier retrouve les siennes")
+    check(world.standing.police.level == 2 and cast.who == 0, "le premier retrouve les siennes")
     target.condition.apply_incident(3)
     target.condition.apply_incident(3)
     check(target.condition.mobility() == 0.0, "une personne a besoin de secours")

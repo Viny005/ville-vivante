@@ -4,7 +4,8 @@ extends Node3D
 ## Corps provisoires (player.gd) : remplacer _embody() pour brancher les
 ## modèles riggés, en jouant state.animation dans l'AnimationTree.
 const Person = preload("res://player.gd")
-const Conditions = preload("res://residents/consequences.gd")
+const Standing = preload("res://residents/standing.gd")
+const Pricing = preload("res://residents/pricing.gd")
 const Simulation = preload("res://residents/resident_sim.gd")
 const EDGE := 79.0
 const WALK_X := 6.35            # bande libre du trottoir
@@ -16,7 +17,6 @@ const STANDING_SHARE := .65     # part maximale de personnes immobiles
 const WALKERS := ["trajet", "trajet_pluie", "courses", "courir"]
 const BUMP_DISTANCE := .72
 const SWEEP := 12               # habitants réévalués par image physique
-const MINUTES_PER_SECOND := .4  # horloge de world.gd
 const SHIRTS := [Color("#8d7454"), Color("#c97d58"), Color("#548476"), Color("#ad8d58"), Color("#5d7790"), Color("#8d687b"), Color("#d9d2c0"), Color("#4c5f86")]
 const TROUSERS := [Color("#344658"), Color("#333b47"), Color("#353a32"), Color("#54433c"), Color("#233849")]
 const SKINS := [Color("#5d3928"), Color("#68432f"), Color("#794c36"), Color("#4d3022"), Color("#87533b")]
@@ -28,7 +28,9 @@ const POSES := {
 }
 
 var sim: Simulation
-var consequences: Conditions   # celles du protagoniste joué
+var standing: Standing         # situation du protagoniste joué
+var pricing := Pricing.new()
+var minutes_per_second := .4   # suit la durée de journée choisie dans l'atelier
 var who := 0                   # protagoniste joué
 var district := "akwa"
 var limit := 14
@@ -44,9 +46,11 @@ var _bump_wait := 0.0
 var _line_left := 0.0
 var _rescue := {}               # corps -> secondes restantes avant la prise en charge
 
-func setup(simulation: Simulation, rules: Conditions, minute: int, maximum: int = 14) -> void:
+func setup(simulation: Simulation, current: Standing, minute: int, maximum: int = 14) -> void:
     sim = simulation
-    consequences = rules
+    standing = current
+    if pricing.sim == null:
+        pricing.setup(sim)
     limit = maximum
     _minute = minute
     sim.advance(minute)
@@ -58,10 +62,10 @@ func setup(simulation: Simulation, rules: Conditions, minute: int, maximum: int 
             break
         _embody(waiting[0], true)
 
-## Au changement de protagoniste : sa réputation et ses propres conséquences.
-func play_as(index: int, rules: Conditions) -> void:
+## Au changement de protagoniste : sa propre situation.
+func play_as(index: int, current: Standing) -> void:
     who = index
-    consequences = rules
+    standing = current
 
 func _watch(id: int) -> void:
     var state := sim.state_at(id, _minute)
@@ -164,12 +168,18 @@ func greet(at: Vector3) -> String:
         last_social_outcome = "cooldown"
         return ""
     cast[id].repos = 3.0
-    if consequences.quote("excuses").possible:
-        consequences.resolve("excuses", _minute)
+    # Les excuses s'adressent à qui a vu, ou à une rue encore agitée.
+    if standing.quote("excuses", 0, district, _minute).possible and not sim.resident(id).mineur:
+        standing.resolve("excuses", 0, district, _minute)
         _react(id, "discuter", 3.0, at)
         last_social_outcome = "accepted"
         return str(body.identity)+" : C'est bon, ça arrive. Fais seulement attention."
     var answer := sim.approach(id, _minute, who)
+    if answer.issue != "declined" and answer.ton in ["vendre", "attendre", "pluie", "neutre"]:
+        var effects := standing.effects(district)
+        var words := pricing.street_line(id, sim.state_at(id, _minute), _minute, {"opinion":sim.opinion(id, floori(_minute/1440.0), who), "hausse":effects.hausse_prix, "salue":true})
+        if not words.is_empty():
+            answer.replique = words if effects.commerces else pricing.line("refus_vente")
     last_social_outcome = answer.issue
     if answer.issue in ["accepted", "joined"]:
         _react(id, "discuter", 4.0, at)
@@ -188,6 +198,9 @@ func incident(kind: String, at: Vector3, by_player: bool, victim: int = -1) -> A
             near.append(id)
     near.sort_custom(func(a, b): return _flat(at, cast[a].body.global_position) < _flat(at, cast[b].body.global_position))
     var reactions := sim.incident(kind, _minute, near, by_player, victim, who)
+    var calls := []
+    if by_player and victim >= 0 and int(sim.town.social.incidents[kind].gravite) == 1:
+        calls.append({"temoin":victim, "delai":0})   # sans excuses, la personne touchée se plaint
     for item in reactions:
         var pose := "discuter"
         var target := at
@@ -200,9 +213,11 @@ func incident(kind: String, at: Vector3, by_player: bool, victim: int = -1) -> A
             "aider", "s_interposer": pose = "aider"
         _react(item.id, pose, 7.0, target)
         if item.alerte and by_player:
-            consequences.report(kind, int(sim.town.social.incidents[kind].gravite), item.id, _minute, ceili(float(item.delai_s)*MINUTES_PER_SECOND)+6)
+            calls.append({"temoin":item.id, "delai":ceili(float(item.delai_s)*minutes_per_second)})
         if last_line.is_empty() and not str(item.replique).is_empty():
             _say(item.id, item.replique)
+    if by_player and not reactions.is_empty():
+        standing.incident(kind, district, _minute, calls)
     return reactions
 
 func _say(id: int, words: String) -> void:
@@ -327,8 +342,6 @@ func _check_bump(player: CharacterBody3D) -> void:
         return
     _bump_wait = 4.0
     incident("bousculade", player.global_position, true, id)
-    # La personne bousculée proteste ; sans excuses, l'affaire remonte.
-    consequences.report("bousculade", 1, id, _minute, 5)
 
 ## Quelqu'un à terre : les témoins aident et appellent, puis les secours
 ## fictifs prennent la personne en charge. Aucun seuil médical réel.

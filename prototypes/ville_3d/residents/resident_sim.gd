@@ -4,6 +4,7 @@ extends RefCounted
 ## est calculé à la demande à partir de l'heure, sans déplacement simulé.
 ## Minute 0 = lundi 00:00. Même horloge que world.game_minute().
 const Population = preload("res://residents/population.gd")
+const Settings = preload("res://reglages/consequences.gd")
 const DAY := 1440
 const VERSION := 2
 const RAIN_LIMIT := .35
@@ -14,6 +15,7 @@ const EVOLVING := ["voisin", "collegue", "ami"]
 
 var town := Population.new()
 var rain := 0.0
+var forget_days := 10.0
 var _power_cut := {}
 var _day := -1
 var _meetings := {}     # habitant -> {"avec", "de", "a", "activite", "lieu"} pour _day
@@ -25,6 +27,7 @@ func setup(count: int = 600, seed_number: int = 2712) -> bool:
     if count < 1 or not town.load_data():
         return false
     town.generate(count, seed_number)
+    configure(Settings.defaults())
     _blocks.clear()
     _meetings.clear()
     _memories.clear()
@@ -126,15 +129,34 @@ func _rush(minute: int) -> bool:
     var clock := posmod(minute, DAY)
     return day_kind(floori(float(minute)/DAY)) != "dimanche" and ((clock >= 390 and clock < 540) or (clock >= 990 and clock < 1170))
 
-func travel_minutes(from_place: String, to_place: String, minute: int) -> int:
+## Distance par la route, estimée depuis le centre des quartiers. Aller à
+## Bonabéri passe par le pont, donc par Deïdo.
+func distance_km(from_district: String, to_district: String) -> float:
+    var rules: Dictionary = town.routines.trajets
+    if from_district == to_district:
+        return float(rules.km_quartier)
+    var a: Dictionary = town.routines.quartiers[from_district]
+    var b: Dictionary = town.routines.quartiers[to_district]
+    if a.rive != b.rive:
+        var bridge: Dictionary = town.routines.quartiers[rules.passage_pont]
+        return (_crow(a, bridge)+_crow(bridge, b))*float(rules.detour)
+    return _crow(a, b)*float(rules.detour)
+
+static func _crow(a: Dictionary, b: Dictionary) -> float:
+    return Vector2((float(a.lon)-float(b.lon))*111.0, (float(a.lat)-float(b.lat))*110.6).length()
+
+func travel_minutes(from_place: String, to_place: String, minute: int, mode: String = "taxi") -> int:
     if from_place == to_place:
         return 0
-    var a: Dictionary = town.routines.quartiers[from_place.get_slice("/", 0)]
-    var b: Dictionary = town.routines.quartiers[to_place.get_slice("/", 0)]
-    if a == b:
-        return 12
-    var base := float(town.routines.trajets_min[int(a.couronne)][int(b.couronne)])
-    return roundi(base*(1.35 if _rush(minute) else 1.0)*(1.0+.4*rain))
+    var rules: Dictionary = town.routines.trajets
+    var km := distance_km(from_place.get_slice("/", 0), to_place.get_slice("/", 0))
+    var speed := float(rules.kmh.get(mode, rules.kmh.taxi))
+    if mode == "marche":
+        return roundi(km/speed*60.0)
+    return int(rules.attente_min)+roundi(km/speed*60.0*(float(rules.pointe) if _rush(minute) else 1.0)*(1.0+float(rules.pluie)*rain))
+
+func is_rush(minute: int) -> bool:
+    return _rush(minute)
 
 func travel_mode(id: int, from_place: String, to_place: String) -> String:
     if from_place.get_slice("/", 0) == to_place.get_slice("/", 0):
@@ -159,7 +181,7 @@ func state_at(id: int, minute: int) -> Dictionary:
     var place: String = block.lieu
     # Ce qui précède est lu dans la même routine : le trajet part du vrai lieu.
     var before: String = _segment(id, maxi(0, block.debut-1)).lieu
-    var travel := mini(travel_minutes(before, place, block.debut), int((block.fin-block.debut)*.5))
+    var travel := mini(travel_minutes(before, place, block.debut, travel_mode(id, before, place)), int((block.fin-block.debut)*.5))
     var elapsed: int = minute-block.debut
     var result := {"id":id, "minute":minute, "de":before, "lieu":place, "mode":"", "avancement":1.0,
         "fin":block.fin, "avec":block.avec, "prevu":activity, "raison":""}
@@ -361,13 +383,13 @@ func remember(id: int, kind: String, weight: float, day: int, source: String = "
 func memories(id: int) -> Array:
     return _memories.get(id, [])
 
-## Le souvenir s'estompe : moitié moins fort après dix jours.
+## Le souvenir s'estompe : moitié moins fort après forget_days.
 func opinion(id: int, day: int, who: int = 0) -> float:
     var total := 0.0
     for item in memories(id):
         if int(item.qui) != who:
             continue
-        total += float(item.poids)*pow(.5, maxf(0.0, float(day-int(item.jour)))/10.0)
+        total += float(item.poids)*pow(.5, maxf(0.0, float(day-int(item.jour)))/forget_days)
     return clampf(total, -100, 100)
 
 func reputation(district: String, day: int, who: int = 0) -> float:
@@ -376,11 +398,44 @@ func reputation(district: String, day: int, who: int = 0) -> float:
     for id in _memories:
         if not _memories[id].any(func(item): return int(item.qui) == who):
             continue
-        if town.residents[id].quartier == district or str(town.residents[id].travail).begins_with(district+"/"):
+        if _in_district(id, district):
             total += opinion(id, day, who)
             known += 1
     # Trois personnes au moins doivent te connaître pour que le quartier ait un avis.
     return total/maxf(3.0, known)
+
+func _in_district(id: int, district: String) -> bool:
+    return town.residents[id].quartier == district or str(town.residents[id].travail).begins_with(district+"/")
+
+## Incident dont le quartier se souvient le plus, pour expliquer la réputation.
+func strongest_memory(district: String, day: int, who: int = 0) -> String:
+    var weights := {}
+    for id in _memories:
+        if not _in_district(id, district):
+            continue
+        for item in _memories[id]:
+            if int(item.qui) == who:
+                weights[item.type] = float(weights.get(item.type, 0.0))+absf(item.poids)*pow(.5, maxf(0.0, float(day-int(item.jour)))/forget_days)
+    var best := ""
+    for kind in weights:
+        if best.is_empty() or weights[kind] > weights[best]:
+            best = kind
+    return best
+
+## Après une démarche, ceux du quartier qui t'en voulaient s'adoucissent.
+func make_amends(who: int, district: String, weight: float, day: int) -> void:
+    if weight <= 0.0:
+        return
+    for id in _memories.keys():
+        if _in_district(id, district) and opinion(id, day, who) < 0.0:
+            remember(id, "reparation", minf(weight, -opinion(id, day, who)), day, "vu", 2, who)
+
+## Applique les réglages de l'atelier (reglages/consequences.gd).
+func configure(values: Dictionary) -> void:
+    forget_days = maxf(1.0, float(values.oubli_jours))
+    for item in values.incidents:
+        var known: Dictionary = town.social.incidents.get_or_add(item.id, {})
+        known.merge({"nom":item.nom, "gravite":int(item.gravite), "memoire":float(item.memoire)}, true)
 
 func _spread_news(day: int) -> void:
     var tellers := _memories.keys()
@@ -555,6 +610,7 @@ func restore(data: Dictionary) -> bool:
                     or not (item.qui is float or item.qui is int) or int(item.qui) < 0 or int(item.qui) >= PLAYERS:
                 return false
             copy.remember(id, item.type, item.poids, int(item.jour), str(item.source), int(item.relais), int(item.qui))
+    copy.town.social = town.social if not town.social.is_empty() else copy.town.social   # garder les réglages
     town = copy.town
     _blocks = copy._blocks
     _memories = copy._memories

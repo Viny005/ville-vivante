@@ -10,12 +10,17 @@ Module GDScript dans `prototypes/ville_3d/residents/`, relié à la scène d'Akw
 |---|---|---|
 | `population.gd` | Crée foyers, métiers, caractères et liens à partir d'une graine | non |
 | `resident_sim.gd` | Donne l'activité et le lieu de chacun, les relations, les souvenirs, les réactions | non |
-| `consequences.gd` | Gère l'attention publique de 0 à 5, les alertes et les démarches | non |
+| `standing.gd` | Situation d'un protagoniste : relie réputation, population et police | non |
+| `street_mood.gd` | Réaction de la population de 0 à 5, par quartier | non |
+| `consequences.gd` | Recherches policières de 0 à 5, alertes | non |
+| `pricing.gd` | Prix et négociation, voir `TARIFS_ET_NEGOCIATION.md` | non |
+| `../reglages/*.gd` | Valeurs par défaut et description des réglages pour l'atelier | données |
 | `street_cast.gd` | Affiche au plus 14 habitants présents dans la rue proche | oui |
-| `data/routines.json` | Quartiers, lieux, métiers, horaires, loisirs, temps de trajet | données |
+| `data/routines.json` | Quartiers, lieux, métiers, horaires, loisirs, coordonnées et vitesses | données |
 | `data/activities.json` | Une fiche par activité : animation, pose, disponibilité, effet de la pluie et des coupures | données |
 | `data/social.json` | Prénoms, répliques, incidents, réactions | données |
-| `test_residents.gd` | 64 contrôles, inclus dans `scripts/verifier-ville.sh` | test |
+| `test_residents.gd` | 72 contrôles, inclus dans `scripts/verifier-ville.sh` | test |
+| `test_tarifs.gd` | 24 contrôles sur les prix, la négociation et les réglages | test |
 
 ## Principe : calculer au lieu de déplacer
 
@@ -38,36 +43,45 @@ Mesure locale sans affichage, sur la machine de test : environ 20 µs par habita
 
 | Système | Appel |
 |---|---|
-| Météo | `sim.set_rain(0.0 à 1.0)`. Au-dessus de 0,35, les étals se couvrent et les motos attendent. **La scène n'a pas encore de météo : à brancher.** |
+| Météo | `sim.set_rain(0.0 à 1.0)`. Au-dessus de 0,35, les étals se couvrent et les motos attendent. Déjà relié à `weather_state.rain`. |
 | Électricité | `sim.set_power("akwa", false)`. Déjà relié aux conditions du secteur commerces. |
 | Dialogue | `sim.approach(id, minute, protagoniste)` renvoie `issue`, `ton`, `replique`. Les issues sont celles de `pedestrians.gd`. |
 | Incident | `residents.incident("vol", position, true, id_victime)` choisit les témoins, leurs réactions et les alertes. |
 | Bonne action | Même appel avec `coup_de_main`, `objet_rendu` ou `secours`. |
 | Réputation | `sim.reputation("akwa", jour, protagoniste)`, de -100 à 100. |
-| Interface | `consequences.level`, `.info()`, puis `.quote(méthode, argent, réputation)` avant d'afficher un choix. |
-| Démarche | `.resolve(...)` change le niveau. **L'appelant débite `cout_fcfa` et avance l'horloge de `duree_min`.** |
-| Changement de protagoniste | `residents.play_as(index, consequences_by[index])`, déjà appelé par `switch_person()`. |
-| Police et taxis | `consequences.info()` donne `patrouilles`, `controles`, `taxis`, `commerces`. |
-| Sauvegarde | `snapshot()` et `restore()` sur `sim` et sur chacun des trois `world.consequences_by`. Un état invalide est refusé sans rien modifier. |
+| Interface | `standing.etat(quartier, minute)` renvoie `reputation`, `population` et `police`, avec motif, façon d'en sortir et temps restant. |
+| Démarche | `standing.quote(méthode, argent, quartier, minute)` avant d'afficher un choix, puis `resolve(...)`. **L'appelant débite `cout_fcfa` et avance l'horloge de `duree_min`.** |
+| Changement de protagoniste | `residents.play_as(index, standings[index])`, déjà appelé par `switch_person()`. |
+| Police, taxis, commerces | `standing.effects(quartier)` donne `patrouilles`, `controles`, `taxis`, `commerces`, `hausse_prix`. |
+| Sauvegarde | `snapshot()` et `restore()` sur `sim` et sur chacun des trois `world.standings`. Un état invalide est refusé sans rien modifier. |
 
-## Conséquences, de 0 à 5
+## Réputation, population, police
 
-Rien ne monte sans témoin. Un appel met quelques minutes de jeu à partir, ce qui laisse le temps de s'excuser, de réparer ou d'aider.
-
-| Niveau | Nom | Retour au calme | Démarches possibles |
+| Système | Ce qu'il mesure | Portée | Durée |
 |---|---|---|---|
-| 0 | Normal | | |
-| 1 | Remarqué | seul, après 45 min de jeu | excuses, dédommagement |
-| 2 | Signalé | seul, après 3 h | dédommagement, médiation, se présenter |
-| 3 | Recherché dans le quartier | seul, après 24 h | médiation, se présenter |
-| 4 | Recherché en ville | jamais seul | se présenter, retour à 1 |
-| 5 | Recherche générale | jamais seul | se présenter, retour à 2 |
+| Réputation, de -100 à 100 | Ce que des habitants précis ont vu ou entendu dire | par quartier | lente : un souvenir perd la moitié de sa force en 10 jours |
+| Population, de 0 à 5 | Ce que la rue ressent maintenant | par quartier | courte : 20 min à 24 h de jeu par niveau |
+| Police, de 0 à 5 | Ce qui a été signalé | toute la ville | 45 min à 7 jours de jeu par niveau |
 
-La gravité d'un fait fixe un plafond : une bousculade ne dépasse jamais le niveau 2. Sans argent, se présenter reste possible et prend deux fois plus de temps, donc le joueur n'est jamais bloqué. La médiation exige une réputation locale d'au moins 10. Montants et durées sont fictifs et se règlent en tête de `consequences.gd`.
+**Interactions.** Une rue très agitée finit par appeler la police. Un quartier où la réputation atteint 10 laisse un sursis avant d'appeler, permet la médiation et raccourcit d'environ un tiers le retour au calme. Une recherche de niveau 3 ou plus rend tous les quartiers visités méfiants. Une réputation de -40 ou moins maintient la population au niveau 1. Une bonne action apaise la rue et améliore la réputation, sans effacer un dossier de police. Une démarche acceptée améliore les trois.
+
+| Police | Nom | Calme avant de descendre d'un niveau | Démarches possibles |
+|---|---|---|---|
+| 1 | Vigilance | 45 min | excuses, dédommagement |
+| 2 | Signalé | 3 h | dédommagement, médiation, se présenter |
+| 3 | Recherché dans le quartier | 24 h | médiation, se présenter |
+| 4 | Recherché en ville | 3 jours | se présenter, retour à 1 |
+| 5 | Recherche générale | 7 jours | se présenter, retour à 2 |
+
+Depuis le niveau 5, le seul fait d'éviter tout incident ramène à 0 en environ 11 jours de jeu, soit 11 heures réelles au réglage par défaut. Rien n'atteint la police sans appel, et l'appel met quelques minutes à partir. La gravité d'un fait fixe un plafond : une bousculade ne dépasse jamais le niveau 2. Sans argent, se présenter reste possible et prend deux fois plus de temps. Montants et durées sont fictifs.
+
+## Réglages sans code
+
+`reglages/consequences.gd` et `reglages/tarifs.gd` exposent chacun `CLE`, `TITRE`, `defaults()` et `schema()`. L'atelier F2 peut construire ses champs à partir de `schema()` et enregistrer dans `configuration.data.modules[CLE]`. `world.configure_residents()` relit ces valeurs à chaque application. **L'onglet F2 lui-même n'est pas dans ce module** : tant qu'il manque, les valeurs par défaut s'appliquent.
 
 ## Une réputation par protagoniste
 
-Maya, Idriss et Nadia (indices 0, 1, 2) ont chacun leurs souvenirs chez les habitants, leur réputation et leur niveau de 0 à 5. Une faute de l'un ne touche pas les autres. Les alertes et le retour au calme continuent pour ceux qu'on ne joue pas. Ce choix de coordination reste modifiable par le propriétaire. L'argument `protagoniste` vaut 0 s'il est omis : toujours le passer.
+Maya, Idriss et Nadia (indices 0, 1, 2) ont chacun leurs souvenirs chez les habitants, leur réputation et leurs niveaux de population et de police. Une faute de l'un ne touche pas les autres. Les alertes et le retour au calme continuent pour ceux qu'on ne joue pas. Ce choix de coordination reste modifiable par le propriétaire. L'argument `protagoniste` vaut 0 s'il est omis : toujours le passer.
 
 ## Remplacer les corps provisoires
 
@@ -97,14 +111,13 @@ Tout le contenu est original. Les données suivantes ont servi de repère et le 
 |---|---|---|
 | Une cuisinière de rue se lève à 3 h et s'installe à l'aube ; beaucoup de plats à moins de 500 FCFA | Vendeuse de beignets | [Camer.be, 12/02/2025](https://www.camer.be/amp/actualites/societe/cameroun-reportage-ces-restaurants-dits-tourne-dos-qui-dictent-leur-loi-dans-la-ville-de-douala-cameroon.html) |
 | Cours de 7 h 30 à 15 h 30 | Élèves et enseignants | [Cameroon Tribune, 25/08/2023](https://cameroon-tribune.cm/article.html/59738/fr.html/details_2) |
-| Taxi partagé vers 350 FCFA le jour, 400 la nuit | Économie, non utilisé par ce module | [TakeTako, 31/01/2025](https://taketako.com/blog/tarifs-de-transport-urbain-a-yaounde-et-douala-ce-quil-faut-savoir/), blog d'entreprise, à confirmer |
 | Pluie : 5 jours en janvier, 27 en juillet, 30 en août, 5 en décembre ; 3 605 mm par an | Fréquence de `set_rain` selon le mois | [Climats et voyages](https://www.climatsetvoyages.com/climat/cameroun/douala) |
 
-Les temps de trajet entre couronnes de quartiers sont inventés. Ils ne décrivent pas les distances réelles.
+Les distances partent du centre réel des quartiers (© contributeurs OpenStreetMap, ODbL, via Overture Maps), à vol d'oiseau multiplié par 1,3. Bonabéri passe par le pont. Les vitesses sont estimées. Les tarifs et leurs sources sont dans `TARIFS_ET_NEGOCIATION.md`.
 
 ## Suite conseillée
 
 1. Remplacer trois animations (marche, vente, conversation) sur un modèle riggé, puis juger le rendu en jeu.
-2. Brancher la météo et la sauvegarde de la scène.
-3. Afficher les démarches dans le téléphone à partir de `quote()`.
+2. Brancher la sauvegarde de la scène.
+3. Afficher les démarches dans le téléphone à partir de `etat()` et `quote()`.
 4. Étendre `street_cast.gd` à un deuxième quartier, une fois la carte prête.

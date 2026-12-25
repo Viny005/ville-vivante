@@ -2,25 +2,20 @@
   "version": 1,
   "note": "Horaires, prix et proportions de jeu, à calibrer avec des habitants. Voir docs/HABITANTS.md pour ce qui est sourcé.",
   "quartiers": {
-    "akwa": {"nom": "Akwa", "couronne": 0, "habitat": 6, "niveau": [1, 3]},
-    "bonanjo": {"nom": "Bonanjo", "couronne": 0, "habitat": 2, "niveau": [2, 3]},
-    "bonapriso": {"nom": "Bonapriso", "couronne": 0, "habitat": 4, "niveau": [2, 3]},
-    "deido": {"nom": "Deïdo", "couronne": 0, "habitat": 8, "niveau": [1, 2]},
-    "newbell": {"nom": "New Bell", "couronne": 0, "habitat": 10, "niveau": [1, 2]},
-    "ndokoti": {"nom": "Ndokoti", "couronne": 1, "habitat": 6, "niveau": [1, 2]},
-    "bepanda": {"nom": "Bépanda", "couronne": 1, "habitat": 10, "niveau": [1, 2]},
-    "makepe": {"nom": "Makepe", "couronne": 1, "habitat": 8, "niveau": [1, 3]},
-    "logpom": {"nom": "Logpom", "couronne": 1, "habitat": 7, "niveau": [1, 3]},
-    "lendi": {"nom": "Lendi", "couronne": 2, "habitat": 4, "niveau": [1, 2]},
-    "bonaberi": {"nom": "Bonabéri", "couronne": 3, "habitat": 10, "niveau": [1, 2]},
-    "pk": {"nom": "PK12 à PK30", "couronne": 2, "habitat": 10, "niveau": [1, 2]}
+    "akwa": {"nom": "Akwa", "lon": 9.6963, "lat": 4.0525, "rive": "est", "habitat": 6, "niveau": [1, 3]},
+    "bonanjo": {"nom": "Bonanjo", "lon": 9.6865, "lat": 4.043, "rive": "est", "habitat": 2, "niveau": [2, 3]},
+    "bonapriso": {"nom": "Bonapriso", "lon": 9.693, "lat": 4.0256, "rive": "est", "habitat": 4, "niveau": [2, 3]},
+    "deido": {"nom": "Deïdo", "lon": 9.7152, "lat": 4.0638, "rive": "est", "habitat": 8, "niveau": [1, 2]},
+    "newbell": {"nom": "New Bell", "lon": 9.7058, "lat": 4.0315, "rive": "est", "habitat": 10, "niveau": [1, 2]},
+    "ndokoti": {"nom": "Ndokoti", "lon": 9.7437, "lat": 4.0434, "rive": "est", "habitat": 6, "niveau": [1, 2]},
+    "bepanda": {"nom": "Bépanda", "lon": 9.7227, "lat": 4.0565, "rive": "est", "habitat": 10, "niveau": [1, 2]},
+    "makepe": {"nom": "Makepe", "lon": 9.741, "lat": 4.0638, "rive": "est", "habitat": 8, "niveau": [1, 3]},
+    "logpom": {"nom": "Logpom", "lon": 9.7712, "lat": 4.0769, "rive": "est", "habitat": 7, "niveau": [1, 3]},
+    "lendi": {"nom": "Lendi", "lon": 9.7753, "lat": 4.1248, "rive": "est", "habitat": 4, "niveau": [1, 2]},
+    "bonaberi": {"nom": "Bonabéri", "lon": 9.665, "lat": 4.0822, "rive": "ouest", "habitat": 10, "niveau": [1, 2]},
+    "pk": {"nom": "PK12 à PK30", "lon": 9.7937, "lat": 4.0788, "rive": "est", "habitat": 10, "niveau": [1, 2]}
   },
-  "trajets_min": [
-    [18, 35, 60, 45],
-    [35, 25, 40, 65],
-    [60, 40, 25, 85],
-    [45, 65, 85, 20]
-  ],
+  "trajets": {"detour": 1.3, "km_quartier": 1.2, "passage_pont": "deido", "attente_min": 6, "kmh": {"marche": 5, "moto": 24, "mototaxi": 24, "taxi": 18, "voiture": 20, "bus": 14}, "pointe": 1.7, "pluie": 0.4},
   "lieux": {
     "domicile": 0, "etal": 8, "marche": 2, "station_moto": 4, "gare_taxi": 2, "callbox": 6,
     "salon": 3, "garage": 3, "port": 1, "bureau": 5, "administration": 2, "ecole": 2,
