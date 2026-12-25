@@ -207,10 +207,18 @@ func _validator(population: Array,resident_config: Dictionary,shop_configs: Dict
 func load_slot(store: Store,slot: int,population: Array,resident_config: Dictionary,shop_configs: Dictionary) -> bool:
     if store==null:
         return _fail("Service de sauvegarde absent.")
-    var document := store.load_slot(slot,_validator(population,resident_config,shop_configs))
+    # Conserver le candidat validé au lieu de rejouer deux fois le journal.
+    # Le secours peut être essayé après un premier candidat invalide.
+    var candidate = get_script().new()
+    var validate := func(payload: Dictionary) -> bool:
+        return W._exact_keys(payload,["economic_bundle"]) and candidate.restore(payload.economic_bundle,population,resident_config,shop_configs)
+    var document := store.load_slot(slot,validate)
     if document.is_empty():
         return _fail(store.last_error)
-    return restore(document.economic_bundle,population,resident_config,shop_configs)
+    player = candidate.player
+    residents = candidate.residents
+    _shops = candidate._shops
+    return _ok()
 
 
 ## Après chargement depuis le secours, réparation explicite du primaire
@@ -245,10 +253,21 @@ func purchase_saved(store: Store, save_slot: int, slot: Variant, shop_id: Varian
     if not staged.purchase(slot,shop_id,event_id,article,qty,quote,account):
         return _fail(staged.last_error)
     # Un rejeu ne doit pas faire tourner la copie de secours.
-    if staged.snapshot() == before:
+    var after: Dictionary = staged.snapshot()
+    if after == before:
         return _ok()
-    if not staged.save(store,save_slot):
-        return _fail(staged.last_error)
+    # Le primaire a déjà été validé au chargement. N'accepter à la
+    # rotation que cet état exact. La nouvelle copie doit aussi être
+    # identique après sérialisation et réussir la validation métier.
+    var verify_new := _validator(before.residents.profiles.values(),residents._settings,configs)
+    var validate_write := func(payload: Dictionary) -> bool:
+        if not W._exact_keys(payload,["economic_bundle"]):
+            return false
+        if payload.economic_bundle == before:
+            return true
+        return payload.economic_bundle == after and verify_new.call(payload)
+    if not store.save(save_slot,{"economic_bundle":after},validate_write):
+        return _fail(store.last_error)
     player = staged.player
     residents = staged.residents
     _shops = staged._shops

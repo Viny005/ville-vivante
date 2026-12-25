@@ -47,6 +47,12 @@ func _initialize() -> void:
     file.close()
     check(not disk.purchase_saved(store,1,0,"bepanda","b","riz",1,100) and disk.snapshot()==after,"secours jamais utilisé pour un achat implicite")
     check(b.load_slot(store,1,pop,{},cfg) and store.last_recovered and b.snapshot()==before,"secours avant achat conservé")
+    check(not disk.load_slot(store,2,pop,{},cfg) and disk.snapshot()==after,"slot absent sans perte de session")
+    check(not disk.load_slot(store,1,pop,{},{"autre":{}}) and disk.snapshot()==after,"configuration incompatible sans mutation")
+    check(b.recover_slot(store,1,pop,{},cfg),"réparation du primaire")
+    check(disk.load_slot(store,1,pop,{},cfg) and not store.last_recovered and disk.snapshot()==before,"reprise sur primaire réparé")
+    check(disk.purchase_saved(store,1,0,"bepanda","a","riz",2,250) and disk.snapshot()==after,"achat après réparation")
+    check(b.load_slot(store,1,pop,{},cfg) and b.snapshot()==after,"achat réparé persistant")
     var dir := DirAccess.open(store.directory)
     for name in dir.get_files():
         dir.remove(name)

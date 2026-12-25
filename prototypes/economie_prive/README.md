@@ -322,3 +322,15 @@ points de transaction du prototype. Elle ne verrouille pas le fichier entre
 processus et ne couvre ni l'inventaire 3D ni la position. Mesurer son coût
 avant raccordement à la scène principale. test_purchase_saved.gd simule
 notamment le refus d'écriture du primaire après rotation de la sauvegarde.
+
+### Mesure du coût d'un achat durable
+
+Exécuter `godot --headless --path . --script bench_checkout.gd` depuis ce
+dossier. Pour chaque historique de 0, 100, 1 000 et 4 000 paiements, le script
+chronomètre sept achats successifs, puis contrôle la relecture sur disque,
+les espèces et le stock. La préparation du journal et la relecture finale
+sont hors chronométrage. Les montants ne sont que des valeurs de test.
+Les médianes et maxima dépendent de la machine, du disque et de la charge.
+Aucun seuil universel de performance n'est imposé. Ce cas ne simule qu'un
+habitant et un commerce, sans rendu, avec un seul écrivain. Pour de longs
+journaux, ne pas utiliser ce chemin synchrone dans la boucle de rendu.
