@@ -130,7 +130,7 @@ func _creer_pluie() -> void:
 
 ## Renvoie la direction vers le soleil (est = +X, nord = -Z).
 func direction_soleil() -> Vector3:
-	# Même formule (NOAA) que prototypes/ville_3d/ambiance.gd : midi solaire vers 12 h 20.
+	# Même formule (NOAA) que prototypes/ville_3d/rendu.gd : midi solaire vers 12 h 20.
 	var g := TAU * (float(jour_annee - 1) + (heure - 12.0) / 24.0) / 365.0
 	var equation := 229.18 * (0.000075 + 0.001868 * cos(g) - 0.032077 * sin(g) - 0.014615 * cos(2.0 * g) - 0.040849 * sin(2.0 * g))
 	var declinaison := 0.006918 - 0.399912 * cos(g) + 0.070257 * sin(g) - 0.006758 * cos(2.0 * g) + 0.000907 * sin(2.0 * g) - 0.002697 * cos(3.0 * g) + 0.00148 * sin(3.0 * g)

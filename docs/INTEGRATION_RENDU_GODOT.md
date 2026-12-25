@@ -45,26 +45,14 @@ Une étape = un commit. Ne pas commencer la suivante si le contrôle échoue.
 
 | # | Travail | Contrôle |
 |---|---|---|
-| 1 | Passer `ville_3d` en Forward+ | `verifier-ville.sh` vert, capture avant et après |
-| 2 | Copier `atmosphere.gd`, `shaders/` et la section `[shader_globals]` ; retirer le `WorldEnvironment` et le soleil créés par `world.gd` | une seule source de soleil, quatre captures |
-| 3 | Relier `ambiance.gd` (heures et météos, fil des quartiers) à `atmosphere.gd` : le premier décide, le second affiche | pluie et nuit déclenchées par l'horloge du jeu |
+| 1 à 3 | **Fait.** Forward+, ciel, lumière et matières reliés à `weather.gd` et à l'horloge : voir [RENDU_REALISTE.md](RENDU_REALISTE.md) | `test_rendu.gd` |
 | 4 | Lancer `telecharger_ressources.py`, remplacer les textures provisoires | `--verifier` sans erreur |
 | 5 | Charger l'îlot réel avec `ilot.gd` à la place de l'axe fictif | la mission de Béa reste jouable, repères replacés |
 | 6 | Un personnage glTF skinné à la place des quelque 90 maillages actuels | un squelette, marche et course |
 | 7 | Une voiture glTF complète, puis le taxi | roues, vitres et portes séparées |
 | 8 | Streaming par dalles, puis deuxième quartier | mémoire stable après 10 minutes de trajet |
 
-Pour l'étape 3 :
-
-```gdscript
-# Dans world.gd, après ambiance.etat(...)
-atmosphere.heure = game_minute() / 60.0
-atmosphere.jour_annee = jour_depart
-atmosphere.pluie = etat.pluie
-atmosphere.couverture = 1.0 if etat.pluie > 0.0 else 0.45
-```
-
-Le sol se mouille en 40 secondes et sèche en plusieurs minutes, sans autre code. Tout nouveau matériau extérieur doit lire `vv_humidite`, sinon il restera sec sous la pluie.
+Dans le jeu, `weather.gd` reste la seule source de la pluie, des flaques et de l'humidité ; `rendu.gd` les transmet aux matières. Tout nouveau matériau extérieur doit lire `vv_humidite`, sinon il restera sec sous la pluie.
 
 ## 4. Réglages établis par essai
 

@@ -67,6 +67,140 @@
           "sha256": "d38ed2a80d9861f25f450fd5cf4a230b3bdb15c28420571b1d49c7149fe7c5d7"
         }
       ]
+    },
+    {
+      "id": "ville-vivante:materiaux-pbr",
+      "genre": "texture",
+      "usage": "matières de la ville : bitume, béton, enduit, métal peint, tôle, terre, écorce, feuillage",
+      "source": "prototypes/ville_3d/materiaux/generer.py",
+      "auteur": "projet Ville Vivante",
+      "licence": "projet, licence du dépôt à choisir",
+      "attribution_requise": false,
+      "modifications": "création originale",
+      "date_acces": "2026-12-25",
+      "dans_le_depot": true,
+      "fichiers": [
+        {
+          "chemin": "prototypes/ville_3d/materiaux/beton_couleur.jpg",
+          "octets": 269427,
+          "sha256": "11634767e4da8abf713c012a8c09a11244b24e1e650f03adb4ce23e420755932"
+        },
+        {
+          "chemin": "prototypes/ville_3d/materiaux/beton_normale.png",
+          "octets": 1896585,
+          "sha256": "468c2605c31e8eefde1daa32989eb55be6cef7346184924710ae7ff36928df8c"
+        },
+        {
+          "chemin": "prototypes/ville_3d/materiaux/beton_orm.jpg",
+          "octets": 499818,
+          "sha256": "ff73603c2f20d8c57b11730abaf99b23d7b8e85e24667b1eda4d8e91a676e378"
+        },
+        {
+          "chemin": "prototypes/ville_3d/materiaux/bitume_couleur.jpg",
+          "octets": 383144,
+          "sha256": "48f38c86369a9648de4cfbf9e7fc48d155119ce426b6851ae735479ef2a66905"
+        },
+        {
+          "chemin": "prototypes/ville_3d/materiaux/bitume_normale.png",
+          "octets": 2173083,
+          "sha256": "6d5b2fbb73f7875f4a47f747c73e3bfb6a6cb6aeeb941d51b18f7bf4eb3fe4ab"
+        },
+        {
+          "chemin": "prototypes/ville_3d/materiaux/bitume_orm.jpg",
+          "octets": 593817,
+          "sha256": "9462356c56c73ad9979851c69000a2ddcffcaab3a1737753f2dd12557575745c"
+        },
+        {
+          "chemin": "prototypes/ville_3d/materiaux/ecorce_couleur.jpg",
+          "octets": 193940,
+          "sha256": "c6801f091ce00d8c2d1ee117078dd7530fe02f1d963da85be188f84379264600"
+        },
+        {
+          "chemin": "prototypes/ville_3d/materiaux/ecorce_normale.png",
+          "octets": 1322339,
+          "sha256": "e76c62d3aa33de124542b356d80804b2ba63298c2840366aa7337e136a16f1cc"
+        },
+        {
+          "chemin": "prototypes/ville_3d/materiaux/ecorce_orm.jpg",
+          "octets": 533251,
+          "sha256": "3720652c795c560e660a40c0085062f4bdcde75c7ffbb292210d34499dcc1f47"
+        },
+        {
+          "chemin": "prototypes/ville_3d/materiaux/enduit_couleur.jpg",
+          "octets": 236415,
+          "sha256": "cce7fca0e29a7d771f4b4642f9573d7ba58899a535d01dc9380f6293f3452686"
+        },
+        {
+          "chemin": "prototypes/ville_3d/materiaux/enduit_normale.png",
+          "octets": 1911852,
+          "sha256": "b5f6330f9b4932b119ce0483badc77b44e7a8f67d31db9c0ca6a05986a914b58"
+        },
+        {
+          "chemin": "prototypes/ville_3d/materiaux/enduit_orm.jpg",
+          "octets": 491256,
+          "sha256": "0695728fb75e9ce30b52adf652cc55e4932ca9d0910423712ec9fe0c242adb7a"
+        },
+        {
+          "chemin": "prototypes/ville_3d/materiaux/metal_peint_couleur.jpg",
+          "octets": 311736,
+          "sha256": "5430daa867cf0a49cc478d51aa84cbec7c5f12aacc795fc701aea3fd84668571"
+        },
+        {
+          "chemin": "prototypes/ville_3d/materiaux/metal_peint_normale.png",
+          "octets": 1408150,
+          "sha256": "2462f69cf00bb5b6a77855a82ea7feae39b2c59d5b4a80144ffa9146bcf7f862"
+        },
+        {
+          "chemin": "prototypes/ville_3d/materiaux/metal_peint_orm.jpg",
+          "octets": 487358,
+          "sha256": "f19bfade430ec5cc99686827dc3309a1ed05f2f4976b2f68fe79b20d56906edb"
+        },
+        {
+          "chemin": "prototypes/ville_3d/materiaux/rameau_couleur.png",
+          "octets": 271764,
+          "sha256": "a0dbd9c9a21568da624370ea03655f786f18a11f93b0f056078386e006465b9c"
+        },
+        {
+          "chemin": "prototypes/ville_3d/materiaux/rameau_normale.png",
+          "octets": 94860,
+          "sha256": "ff740754199bfe872e92b432fcbb72e31735bde5b10cc7824194b60f35539bd5"
+        },
+        {
+          "chemin": "prototypes/ville_3d/materiaux/taches.png",
+          "octets": 740662,
+          "sha256": "67c0b85570f3bf4414e7b32756a857c09e899809b53f997665027a69626ea68b"
+        },
+        {
+          "chemin": "prototypes/ville_3d/materiaux/terre_couleur.jpg",
+          "octets": 275426,
+          "sha256": "46ffa7a68d22fbe086d38ba0af6b211da6120e5812196785216883ef25e4dbf6"
+        },
+        {
+          "chemin": "prototypes/ville_3d/materiaux/terre_normale.png",
+          "octets": 2421537,
+          "sha256": "099e1c0d27f513626fe4a5e1209b510426e0a2e5006897f7f1a4ffd8cc0f9d34"
+        },
+        {
+          "chemin": "prototypes/ville_3d/materiaux/terre_orm.jpg",
+          "octets": 808217,
+          "sha256": "855181dc77e99f80ee6d6915d063ba23c5f37beaf5a1e918019ce7cfee5c5a02"
+        },
+        {
+          "chemin": "prototypes/ville_3d/materiaux/tole_couleur.jpg",
+          "octets": 206572,
+          "sha256": "4de607804eb345f69966462efd08f1bffb761c09dd5dc03797683d131527c167"
+        },
+        {
+          "chemin": "prototypes/ville_3d/materiaux/tole_normale.png",
+          "octets": 552488,
+          "sha256": "604d62594edeae65a47df46a65a044e21c7eebfaf5c6483982f0c91d52beb4af"
+        },
+        {
+          "chemin": "prototypes/ville_3d/materiaux/tole_orm.jpg",
+          "octets": 307426,
+          "sha256": "33306d0ae429d8e1a0a47dd9e5b41c370bfd62b17970d6eb47f0efde4d059cd5"
+        }
+      ]
     }
   ]
 }
