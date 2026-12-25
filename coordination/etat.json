@@ -1,5 +1,5 @@
 {
-  "version": 29,
+  "version": 30,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -718,6 +718,22 @@
         "T-015"
       ],
       "criteres": "Étiquette originale, aucune marque visible, provenance notée",
+      "issue": "https://github.com/Viny005/ville-vivante/pull/20",
+      "propose_par": "claude",
+      "generation": 0
+    },
+    "T-125": {
+      "titre": "Remplacer l'illustration akwa.png de provenance inconnue",
+      "domaine": "rendu",
+      "priorite": 2,
+      "etat": "PRETE",
+      "fichiers": [
+        "prototypes/akwa/preview/akwa.png"
+      ],
+      "dependances": [
+        "T-122"
+      ],
+      "criteres": "Image originale rendue avec le kit du projet, captures de docs/visuels refaites, tests réussis",
       "issue": "https://github.com/Viny005/ville-vivante/pull/20",
       "propose_par": "claude",
       "generation": 0
