@@ -1,5 +1,5 @@
 {
-  "version": 41,
+  "version": 42,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -586,7 +586,7 @@
       "titre": "Guide du joueur",
       "domaine": "documentation",
       "priorite": 2,
-      "etat": "RESERVEE",
+      "etat": "EN_REVUE",
       "fichiers": [
         "docs/GUIDE_DU_JOUEUR.md"
       ],
@@ -597,17 +597,16 @@
       "generation": 1,
       "porteur": "copilot",
       "branche": "copilot/local",
-      "vu": "2026-12-25T20:04:22Z",
-      "sha": "6ccca94956384804cd79443b0f922c95e710c3c9",
-      "preuve": "https://github.com/Viny005/ville-vivante/commit/6ccca94956384804cd79443b0f922c95e710c3c9",
+      "vu": "2026-12-25T20:18:46Z",
+      "sha": "5e6a57b580339352e9beae6a71f0d64dba59903d",
+      "preuve": "https://github.com/Viny005/ville-vivante/commit/5e6a57b580339352e9beae6a71f0d64dba59903d",
       "relecteur": "claude",
       "revue": {
         "par": "claude",
         "sha": "6ccca94956384804cd79443b0f922c95e710c3c9",
         "accepte": false,
         "lien": "https://github.com/Viny005/ville-vivante/commit/6ccca94956384804cd79443b0f922c95e710c3c9#commitcomment-217210526"
-      },
-      "expire": "2026-12-25T21:34:22Z"
+      }
     },
     "T-019": {
       "titre": "Agents de patrouille détaillés",
