@@ -1,0 +1,72 @@
+{
+  "format": 1,
+  "regle": "Aucun fichier tiers n'entre dans le dépôt sans fiche ici : source, auteur, licence, date, empreinte, modifications.",
+  "ressources": [
+    {
+      "id": "overture:akwa-800m",
+      "genre": "donnees",
+      "usage": "plan des rues et emprises bâties d'Akwa",
+      "source": "https://docs.overturemaps.org/",
+      "revision": "2026-12-16.0",
+      "auteur": "contributeurs OpenStreetMap, Overture Maps Foundation, Google, Microsoft",
+      "licence": "ODbL-1.0",
+      "licence_url": "https://docs.overturemaps.org/attribution",
+      "attribution_requise": true,
+      "attribution": "© OpenStreetMap contributors, Overture Maps Foundation",
+      "modifications": "projection locale, simplification, largeurs et hauteurs estimées",
+      "date_acces": "2026-12-25",
+      "dans_le_depot": true,
+      "fichiers": [
+        {
+          "chemin": "prototypes/banc_rendu/donnees/akwa.json",
+          "octets": 472474,
+          "sha256": "74c5934003f1b2bb8af7299c02fe4998486ac9d3b9345706d4dec1d7258dc404"
+        }
+      ]
+    },
+    {
+      "id": "ville-vivante:textures-procedurales",
+      "genre": "texture",
+      "usage": "matériaux provisoires du banc de rendu",
+      "source": "prototypes/ville_3d/textures/generate.py",
+      "auteur": "projet Ville Vivante",
+      "licence": "projet, licence du dépôt à choisir",
+      "attribution_requise": false,
+      "modifications": "copie sans changement",
+      "date_acces": "2026-12-25",
+      "dans_le_depot": true,
+      "fichiers": [
+        {
+          "chemin": "prototypes/banc_rendu/textures/asphalt_color.png",
+          "octets": 275750,
+          "sha256": "93e9a3e2a8d457a814fa0d534aa3e165e4705f535481fcbf6fa51b354f0b5ba8"
+        },
+        {
+          "chemin": "prototypes/banc_rendu/textures/asphalt_normal.png",
+          "octets": 664433,
+          "sha256": "e38035cbd2d4ccecfd384ad3232a5a4c2c8419c761ba0466096b6f045310692d"
+        },
+        {
+          "chemin": "prototypes/banc_rendu/textures/concrete_color.png",
+          "octets": 218525,
+          "sha256": "3b21ac21066cae058560cc6efcf9131e39f522af6ce760e5ee715e1c35378a52"
+        },
+        {
+          "chemin": "prototypes/banc_rendu/textures/concrete_normal.png",
+          "octets": 375096,
+          "sha256": "6cecb3bb31dd15804f09b81c667022631cb823770a84d1439e032cc732e8f2fc"
+        },
+        {
+          "chemin": "prototypes/banc_rendu/textures/plaster_color.png",
+          "octets": 194955,
+          "sha256": "3364b1dabdde5e2174410dcf869d9a535e0ac728ec8c9e0f701c9ee3fe3ab2d9"
+        },
+        {
+          "chemin": "prototypes/banc_rendu/textures/plaster_normal.png",
+          "octets": 520986,
+          "sha256": "d38ed2a80d9861f25f450fd5cf4a230b3bdb15c28420571b1d49c7149fe7c5d7"
+        }
+      ]
+    }
+  ]
+}
