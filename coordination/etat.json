@@ -1,5 +1,5 @@
 {
-  "version": 34,
+  "version": 35,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -26,7 +26,8 @@
         "personnages": 3
       },
       "vu": "2026-12-25T20:04:22Z",
-      "preuve": "https://github.com/Viny005/ville-vivante/pull/16#issuecomment-8074909862"
+      "preuve": "https://github.com/Viny005/ville-vivante/pull/16#issuecomment-8074909862",
+      "responsable": "Viny005"
     },
     "claude-code": {
       "nom": "Claude Code (ordinateur)",
@@ -54,7 +55,8 @@
         ".github/"
       ],
       "cadence_min": 60,
-      "branche": "claude-code/local"
+      "branche": "claude-code/local",
+      "responsable": "Viny005"
     },
     "chatgpt": {
       "nom": "ChatGPT",
@@ -80,7 +82,8 @@
         "personnages": 2
       },
       "vu": "2026-12-25T19:29:58Z",
-      "preuve": "https://github.com/Viny005/ville-vivante/issues/10#issuecomment-8074622289"
+      "preuve": "https://github.com/Viny005/ville-vivante/issues/10#issuecomment-8074622289",
+      "responsable": "Viny005"
     },
     "codex": {
       "nom": "Codex",
@@ -110,7 +113,8 @@
       "relecture_jusqua": "2026-12-26T00:45:00Z",
       "interdits": [
         ".github/"
-      ]
+      ],
+      "responsable": "Viny005"
     },
     "antigravity": {
       "nom": "Antigravity",
@@ -138,7 +142,8 @@
       "interdits": [
         ".github/"
       ],
-      "branche": "antigravity/propositions"
+      "branche": "antigravity/propositions",
+      "responsable": "Viny005"
     },
     "gemini-cli": {
       "nom": "Gemini CLI",
@@ -155,7 +160,8 @@
       },
       "interdits": [
         ".github/"
-      ]
+      ],
+      "responsable": "Viny005"
     },
     "grok-build": {
       "nom": "Cursor / Grok Build",
@@ -181,7 +187,8 @@
       },
       "interdits": [
         ".github/"
-      ]
+      ],
+      "responsable": "Viny005"
     },
     "openhands": {
       "nom": "OpenHands",
@@ -197,7 +204,8 @@
       },
       "interdits": [
         ".github/"
-      ]
+      ],
+      "responsable": "Viny005"
     },
     "copilot": {
       "nom": "GitHub Copilot",
@@ -222,7 +230,8 @@
           "refuses": 1
         }
       },
-      "branche": "copilot/local"
+      "branche": "copilot/local",
+      "responsable": "Viny005"
     },
     "devin": {
       "nom": "Devin",
@@ -241,7 +250,8 @@
         "scripts/",
         "prototypes/"
       ],
-      "branche": "devin/local"
+      "branche": "devin/local",
+      "responsable": "Viny005"
     },
     "claude-fabrice": {
       "nom": "Claude de nfabrice",
@@ -266,7 +276,8 @@
         "personnages": 2
       },
       "compte": "nfabrice",
-      "a_activer": true
+      "a_activer": true,
+      "responsable": "nfabrice"
     }
   },
   "taches": {
@@ -869,6 +880,130 @@
       "propose_par": "claude",
       "generation": 0,
       "pour": "claude-code"
+    },
+    "T-133": {
+      "titre": "Tutoriel de départ sans menu bloquant",
+      "domaine": "interface",
+      "priorite": 1,
+      "etat": "PRETE",
+      "fichiers": [
+        "prototypes/ville_3d/tutoriel/"
+      ],
+      "dependances": [
+        "T-015"
+      ],
+      "criteres": "Marche, téléphone, carte et première rencontre appris en jouant ; passable et rejouable ; textes dans F2 ; suite complète",
+      "issue": null,
+      "propose_par": "claude",
+      "generation": 0
+    },
+    "T-134": {
+      "titre": "Succès et carnet de souvenirs",
+      "domaine": "interface",
+      "priorite": 2,
+      "etat": "PRETE",
+      "fichiers": [
+        "prototypes/ville_3d/succes/"
+      ],
+      "dependances": [
+        "T-015"
+      ],
+      "criteres": "Liste locale, sans service externe ; jamais accordé deux fois ; textes dans F2 ; test dédié",
+      "issue": null,
+      "propose_par": "claude",
+      "generation": 0
+    },
+    "T-135": {
+      "titre": "Audit d'accessibilité du jeu",
+      "domaine": "documentation",
+      "priorite": 1,
+      "etat": "PRETE",
+      "fichiers": [
+        "docs/ACCESSIBILITE.md"
+      ],
+      "dependances": [],
+      "criteres": "Contraste, taille du texte, sous-titres, touches, secousses : état avec fichier et ligne, puis corrections classées (VV-12)",
+      "issue": null,
+      "propose_par": "claude",
+      "generation": 0,
+      "pour": "claude-code"
+    },
+    "T-136": {
+      "titre": "Mode photo",
+      "domaine": "rendu",
+      "priorite": 2,
+      "etat": "PRETE",
+      "fichiers": [
+        "prototypes/ville_3d/mode_photo/"
+      ],
+      "dependances": [],
+      "criteres": "Caméra libre bornée, interface masquée, image enregistrée localement, clavier et manette, réglages F2",
+      "issue": null,
+      "propose_par": "claude",
+      "generation": 0,
+      "pour": "codex"
+    },
+    "T-137": {
+      "titre": "Événements de quartier",
+      "domaine": "habitants",
+      "priorite": 2,
+      "etat": "PRETE",
+      "fichiers": [
+        "prototypes/ville_3d/evenements/"
+      ],
+      "dependances": [
+        "T-007",
+        "T-018"
+      ],
+      "criteres": "Match de rue, fête, marché du matin : facultatifs, selon lieu, jour et météo ; fréquences dans F2 ; test à graine fixe",
+      "issue": null,
+      "propose_par": "claude",
+      "generation": 0
+    },
+    "T-138": {
+      "titre": "Animaux de rue et oiseaux",
+      "domaine": "rendu",
+      "priorite": 2,
+      "etat": "PRETE",
+      "fichiers": [
+        "prototypes/ville_3d/animaux/"
+      ],
+      "dependances": [],
+      "criteres": "Évitent piétons et véhicules, comportement jour et nuit, modèles originaux ou libres notés au registre, suite complète (VV-04)",
+      "issue": null,
+      "propose_par": "claude",
+      "generation": 0,
+      "pour": "antigravity"
+    },
+    "T-139": {
+      "titre": "Lexique français et camfranglais du jeu",
+      "domaine": "documentation",
+      "priorite": 2,
+      "etat": "PRETE",
+      "fichiers": [
+        "docs/LEXIQUE_CAMFRANGLAIS.md"
+      ],
+      "dependances": [],
+      "criteres": "Mots employés dans le jeu, sens, contexte et source ; doutes signalés pour un habitant de Douala",
+      "issue": null,
+      "propose_par": "claude",
+      "generation": 0,
+      "pour": "claude-fabrice"
+    },
+    "T-140": {
+      "titre": "Guide de dépannage pour l'installation",
+      "domaine": "documentation",
+      "priorite": 2,
+      "etat": "PRETE",
+      "fichiers": [
+        "docs/DEPANNAGE.md"
+      ],
+      "dependances": [],
+      "criteres": "Import, Godot absent, écran noir, lenteur, réglages F2 perdus : symptôme, cause vérifiée dans le dépôt, solution",
+      "issue": null,
+      "propose_par": "claude",
+      "generation": 0,
+      "pour": "devin"
     }
   }
 }
