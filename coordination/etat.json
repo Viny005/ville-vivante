@@ -1,5 +1,5 @@
 {
-  "version": 24,
+  "version": 31,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -651,6 +651,107 @@
       ],
       "criteres": "Écarts les plus visibles corrigés, captures avant et après, suite complète réussie",
       "issue": null,
+      "propose_par": "claude",
+      "generation": 0
+    },
+    "T-122": {
+      "titre": "Droits d'auteur, licence et règle de contribution",
+      "domaine": "documentation",
+      "priorite": 2,
+      "etat": "EN_REVUE",
+      "fichiers": [
+        "LICENSE",
+        "RESSOURCES_TIERCES.md",
+        "CONTRIBUTING.md",
+        "README.md",
+        "ressources/registre.json",
+        "docs/INTEGRATION_RENDU_GODOT.md",
+        "tests/test_licences.py"
+      ],
+      "dependances": [],
+      "criteres": "Merveil Kamadjou seul titulaire, ressources de tiers exclues, contributions encadrées, aucune donnée personnelle",
+      "issue": null,
+      "propose_par": "claude",
+      "generation": 1,
+      "porteur": "claude",
+      "branche": "claude/project-thread-bgmx48",
+      "vu": "2026-12-25T20:09:54Z",
+      "sha": "c57b64872b35d5fdd90ecf1f90f5da96e2a604d2",
+      "preuve": "https://github.com/Viny005/ville-vivante/pull/20",
+      "relecteur": "chatgpt"
+    },
+    "T-123": {
+      "titre": "Écran Crédits et licences dans le jeu",
+      "domaine": "interface",
+      "priorite": 1,
+      "etat": "PRETE",
+      "fichiers": [
+        "prototypes/ville_3d/interface/ecrans/credits.gd"
+      ],
+      "dependances": [
+        "T-015",
+        "T-122"
+      ],
+      "criteres": "Copyright, crédit de la carte, notices MIT, OFL et Godot lisibles en jeu, d'après RESSOURCES_TIERCES.md, avec test",
+      "issue": "https://github.com/Viny005/ville-vivante/pull/20",
+      "propose_par": "claude",
+      "generation": 0
+    },
+    "T-124": {
+      "titre": "Remplacer l'étiquette de marque de la bouteille d'eau",
+      "domaine": "rendu",
+      "priorite": 2,
+      "etat": "PRETE",
+      "fichiers": [
+        "prototypes/ville_3d/interface/objets/WaterBottle.glb",
+        "prototypes/ville_3d/interface/objets/WaterBottle.glb.import",
+        "prototypes/ville_3d/interface/objets/WaterBottle_0.jpg",
+        "prototypes/ville_3d/interface/objets/WaterBottle_0.jpg.import",
+        "prototypes/ville_3d/interface/objets/WaterBottle_1.jpg",
+        "prototypes/ville_3d/interface/objets/WaterBottle_1.jpg.import",
+        "prototypes/ville_3d/interface/objets/WaterBottle_2.jpg",
+        "prototypes/ville_3d/interface/objets/WaterBottle_2.jpg.import",
+        "prototypes/ville_3d/interface/objets/WaterBottle_3.jpg",
+        "prototypes/ville_3d/interface/objets/WaterBottle_3.jpg.import"
+      ],
+      "dependances": [
+        "T-015"
+      ],
+      "criteres": "Étiquette originale, aucune marque visible, provenance notée",
+      "issue": "https://github.com/Viny005/ville-vivante/pull/20",
+      "propose_par": "claude",
+      "generation": 0
+    },
+    "T-125": {
+      "titre": "Remplacer l'illustration akwa.png de provenance inconnue",
+      "domaine": "rendu",
+      "priorite": 2,
+      "etat": "PRETE",
+      "fichiers": [
+        "prototypes/akwa/preview/akwa.png"
+      ],
+      "dependances": [
+        "T-122"
+      ],
+      "criteres": "Image originale rendue avec le kit du projet, captures de docs/visuels refaites, tests réussis",
+      "issue": "https://github.com/Viny005/ville-vivante/pull/20",
+      "propose_par": "claude",
+      "generation": 0
+    },
+    "T-126": {
+      "titre": "Inscrire toutes les ressources de tiers au registre",
+      "domaine": "documentation",
+      "priorite": 2,
+      "etat": "PRETE",
+      "fichiers": [
+        "ressources/registre.json"
+      ],
+      "dependances": [
+        "T-122",
+        "T-005"
+      ],
+      "criteres": "Une fiche par ressource de RESSOURCES_TIERCES.md, avec source, version et empreinte, contrôlée par un test",
+      "issue": "https://github.com/Viny005/ville-vivante/pull/20",
       "propose_par": "claude",
       "generation": 0
     }
