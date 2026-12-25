@@ -1,0 +1,812 @@
+{
+ "86d3364fecc89a85c0137492e6464653edb79c96": {
+  "date": "2026-12-25T20:13:27Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-017",
+  "titre": "Traçabilité des envois : signature commune, contrôle et journal lisible",
+  "branche": "origin/claude/project-thread-ilo0s1"
+ },
+ "da72ae9e673f6b1031b9ba2354efa7543164aae8": {
+  "date": "2026-12-25T20:11:23Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "Façades, fenêtres, boutiques et feuillages plus réalistes, immeubles allégés",
+  "branche": "origin/claude/rendu-akwa"
+ },
+ "bdfba317723f7ce14e8642ef2f05dbf9348d5b2d": {
+  "date": "2026-12-25T20:11:05Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "Porter à vingt les propositions libres par agent",
+  "branche": "origin/claude/project-thread-ilo0s1"
+ },
+ "13067b356fd7ca049c884cf2c046187b47e3f3cb": {
+  "date": "2026-12-25T20:10:35Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "Propositions entre agents, transmission d'une tâche et arrivée autonome de nfabrice",
+  "branche": "origin/claude/project-thread-ilo0s1"
+ },
+ "c57b64872b35d5fdd90ecf1f90f5da96e2a604d2": {
+  "date": "2026-12-25T20:09:49Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "docs: protéger les droits d'auteur du jeu",
+  "branche": "origin/claude/project-thread-bgmx48"
+ },
+ "7a3ea895fb2e04757e2b7bb8963ff9e855748ae9": {
+  "date": "2026-12-25T20:05:04Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "Contrôler les derniers commits des PR 7, 18 et 19",
+  "branche": "origin/claude/project-thread-ilo0s1"
+ },
+ "8abec1867d0dfc628bf06757096b9d69889d66e8": {
+  "date": "2026-12-25T20:04:08Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "Guide d'arrivée pour une nouvelle personne et son assistant",
+  "branche": "origin/claude/project-thread-ilo0s1"
+ },
+ "6ccca94956384804cd79443b0f922c95e710c3c9": {
+  "date": "2026-12-25T19:59:44Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "copilot",
+  "deduit": true,
+  "tache": "",
+  "titre": "[copilot] Documentation du guide du joueur avec commandes, téléphone, atelier F2 et limites vérifiées",
+  "branche": "origin/copilot/local"
+ },
+ "508309932f3ec124aa4913b8bd99cb19a13151b9": {
+  "date": "2026-12-25T19:53:57Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "Mettre à jour le nombre de contrôles des tarifs",
+  "branche": "origin/claude/project-thread-xcyu3v"
+ },
+ "29bf9138567e73ad5fc6ecf77d2200500f60d46d": {
+  "date": "2026-12-25T19:52:21Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "",
+  "deduit": false,
+  "tache": "",
+  "titre": "Merge pull request #14 from Viny005/claude/tarifs-dialogues-1798225424",
+  "branche": "origin/developpement/regles-missions"
+ },
+ "87272e3f917adf05a4eb2097f4263b05cc8dce6c": {
+  "date": "2026-12-25T19:43:40Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "Reporter l'état des agents locaux et respecter leurs fichiers interdits",
+  "branche": "origin/claude/project-thread-ilo0s1"
+ },
+ "baefc6d59a5dd24513c7251e88f2fe25cc0ac3c2": {
+  "date": "2026-12-25T19:42:57Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "Suspendre seulement les relectures d'un agent et contrôler les PR 5, 7 et 18",
+  "branche": "origin/claude/project-thread-ilo0s1"
+ },
+ "3913ec50339f66dca82e201abe5b24cffff4847d": {
+  "date": "2026-12-25T19:42:06Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "Corriger les trois défauts relevés par Codex dans l'ordonnanceur",
+  "branche": "origin/claude/project-thread-ilo0s1"
+ },
+ "9681809d233a3931b30566d84ddfc2cbf2dd6dd6": {
+  "date": "2026-12-25T19:41:55Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "Bépanda : compatible avec les patrouilles et les parapluies de la rue vivante",
+  "branche": "origin/claude/quartier-populaire-douala"
+ },
+ "13059bf328b3da8710734e6ed30c443000114ed4": {
+  "date": "2026-12-25T19:41:31Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "Refaire les rendez-vous du jour quand les loisirs changent dans F2",
+  "branche": "origin/claude/project-thread-xcyu3v"
+ },
+ "9e4ba61daa4dd9ef1138df5c4d6e110e1a1f7c66": {
+  "date": "2026-12-25T19:39:08Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "Écrire l'état des tâches par un envoi git sans force",
+  "branche": "origin/claude/project-thread-ilo0s1"
+ },
+ "bc8fc4713b6c00e9101835c11c96af0b666eccd6": {
+  "date": "2026-12-25T19:38:38Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "Ajouter l'ordonnanceur, la surveillance et les contrôles gratuits",
+  "branche": "origin/claude/project-thread-ilo0s1"
+ },
+ "7baf4f053f8652025f565ad8805cb5cea96587ad": {
+  "date": "2026-12-25T19:37:30Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "Ajouter les agents de patrouille, femme et homme, en tenue fictive",
+  "branche": "origin/claude/agents-patrouille"
+ },
+ "ef2eb2aa32f2c33267df00f9e25a50110293092a": {
+  "date": "2026-12-25T19:37:17Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "Arrêter net le remorquage devant un obstacle et suivre l'option des conducteurs",
+  "branche": "origin/claude/project-thread-ww9epe"
+ },
+ "90da3b110e715b692bf49ce411011d7999e7d925": {
+  "date": "2026-12-25T19:35:53Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "Garder l'agent du contrôle fixe à la fin d'une ronde",
+  "branche": "origin/claude/project-thread-xcyu3v"
+ },
+ "8c339dfb2a30d2f0a5fbdad538b39a466fbea7d8": {
+  "date": "2026-12-25T19:32:16Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "Figer les actions GitHub, raccourcir les résultats et actualiser le suivi",
+  "branche": "origin/claude/project-thread-ilo0s1"
+ },
+ "52f92a008823841f74acff34d46aa02edc282f76": {
+  "date": "2026-12-25T19:30:15Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "Bépanda : captures, guide et page F2 sans conflit avec les autres chantiers",
+  "branche": "origin/claude/quartier-populaire-douala"
+ },
+ "c4d61ba8618fa8de30447212307d83c3a762eb2c": {
+  "date": "2026-12-25T19:25:15Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "Publier le suivi des agents et le registre des tâches",
+  "branche": "origin/claude/project-thread-ilo0s1"
+ },
+ "14544f60c41f31a6215b31cd132d70f7ba3b5c34": {
+  "date": "2026-12-25T19:23:02Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "Contrôler les branches avec Godot 4.8 dans le cloud",
+  "branche": "origin/claude/project-thread-ilo0s1"
+ },
+ "39270c0d1844b7213d005a999d7efa930c54be74": {
+  "date": "2026-12-25T19:21:10Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "Créer missions, passants et objets dans F2, jouer à la manette, relier Gens et Sac",
+  "branche": "origin/claude/project-thread-u0pwup"
+ },
+ "8a3f97aa9f6d88343a56591a446a3d993c65db1e": {
+  "date": "2026-12-25T19:20:42Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "",
+  "deduit": false,
+  "tache": "",
+  "titre": "Merge pull request #6 from Viny005/claude/project-thread-ii5vdy",
+  "branche": "origin/claude/rendu-akwa"
+ },
+ "955c25d615614e621777b204708d800a9e9c035f": {
+  "date": "2026-12-25T19:16:09Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "Bépanda : eau et parois du canal, flaques, guide",
+  "branche": "origin/claude/quartier-populaire-douala"
+ },
+ "57eae147be2400fb43952df793400c55710b9e6f": {
+  "date": "2026-12-25T19:08:21Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "Laisser le guide des habitants à la pull request 7",
+  "branche": "origin/claude/tarifs-dialogues-1798225424"
+ },
+ "78cdb7cf03940ea1bb05030d8c402f725fbaaf58": {
+  "date": "2026-12-25T19:08:01Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "Vérifier les prix et les répliques restants, marquer ce qui reste estimé",
+  "branche": "origin/claude/tarifs-dialogues-1798225424"
+ },
+ "b470a7614ebc4ea645df0df868d3f0ce2eab8bb8": {
+  "date": "2026-12-25T18:57:19Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "Bépanda : réseau de marche relié, linge, test et réglages F2",
+  "branche": "origin/claude/quartier-populaire-douala"
+ },
+ "36edcc9960ccfb47aa610203f1ce9aae44ee6ccd": {
+  "date": "2026-12-25T18:56:47Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "Placer la flotte F2 sans toucher un agent de patrouille",
+  "branche": "origin/claude/project-thread-xcyu3v"
+ },
+ "afece4e7a965b3a42aee0bc0e37ce34e89819ed0": {
+  "date": "2026-12-25T18:55:53Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "",
+  "deduit": false,
+  "tache": "",
+  "titre": "docs: four-agent collaborative ownership and cross-domain task selection",
+  "branche": "origin/coordination/agents"
+ },
+ "084060e3e4caab2c25439f86a294777bcc161696": {
+  "date": "2026-12-25T18:51:38Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "",
+  "deduit": false,
+  "tache": "",
+  "titre": "docs: initialize shared autonomous agent coordination",
+  "branche": "origin/coordination/agents"
+ },
+ "4c626a4649e7601bee1f4ca3eeabc381ba19d51b": {
+  "date": "2026-12-25T18:49:10Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "",
+  "deduit": false,
+  "tache": "",
+  "titre": "fix(contexte): inclure les branches réutilisées dans la détection de conflits",
+  "branche": "origin/contexte/ia"
+ },
+ "0cb1341d1b820e46231281623c1e8a3e4bb85924": {
+  "date": "2026-12-25T18:48:03Z",
+  "personne": "github-actions[bot]",
+  "verifie": true,
+  "agent": "github-actions",
+  "deduit": true,
+  "tache": "",
+  "titre": "docs(contexte): actualisation automatique de l'état des branches et PRs",
+  "branche": "origin/contexte/ia"
+ },
+ "a91c6f8d348f4ee1d77fc5bb76f96cf091c918e6": {
+  "date": "2026-12-25T18:47:39Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "",
+  "deduit": false,
+  "tache": "",
+  "titre": "feat(contexte): actualisation auto 10 min + push/PR à 0 token (PR #4 fusionnée)",
+  "branche": "origin/contexte/ia"
+ },
+ "b12c26888cfddfebcb9ddc4eff2e78e72f17c187": {
+  "date": "2026-12-25T18:47:27Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "Bépanda : clôtures, arbres, cailloux, façades adoucies",
+  "branche": "origin/claude/quartier-populaire-douala"
+ },
+ "ad3850c8c9d3af1aac8bc5e68a53625f3b99a745": {
+  "date": "2026-12-25T18:46:21Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "Traiter plusieurs espaces dans une plaque comme un seul",
+  "branche": "origin/claude/project-thread-c84qu9"
+ },
+ "6c04aaf54b6c18d9af052e3842e54135de92c76c": {
+  "date": "2026-12-25T18:45:25Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "Régler le remorquage, les chutes et la place des grands conducteurs",
+  "branche": "origin/claude/project-thread-ww9epe"
+ },
+ "609b572fdd88859f237f07dd52a95cd5fef13592": {
+  "date": "2026-12-25T18:41:37Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "",
+  "deduit": false,
+  "tache": "",
+  "titre": "docs(contexte): créer le contexte unifié inter-IA et le détecteur de changements GitHub",
+  "branche": "origin/contexte/ia"
+ },
+ "de30f0bf162391d835890f89e85163592564f5c3": {
+  "date": "2026-12-25T18:41:16Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "",
+  "deduit": false,
+  "tache": "",
+  "titre": "feat(economie): checkpoint autonome, paie, réserve, horloge et sauvegardes (625 Godot + 42 Python)",
+  "branche": "origin/chatgpt/economie"
+ },
+ "6b976100be98305a6c928053c85d05d71180835b": {
+  "date": "2026-12-25T18:40:58Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "",
+  "deduit": false,
+  "tache": "",
+  "titre": "Merge pull request #4 from Viny005/claude/project-thread-c84qu9",
+  "branche": "origin/antigravity/propositions"
+ },
+ "b032d71bafc5c985b4f3179e3cb052b2613e3593": {
+  "date": "2026-12-25T18:37:08Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "VV-09/11 : outils de capture et de téléchargement de la carte, images de la version commune",
+  "branche": "origin/claude/project-thread-u0pwup"
+ },
+ "8e3f3793e06cd907134255a7ba4519a57b03f84d": {
+  "date": "2026-12-25T18:34:36Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "Ajouter pannes, remorquage, chutes de deux-roues, rayures et scènes de rue",
+  "branche": "origin/claude/project-thread-ww9epe"
+ },
+ "7d93e42bfb952339695c614d31a06de555465f83": {
+  "date": "2026-12-25T18:32:43Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "VV-03/04/05/06/09 : pluie, patrouilles, loisirs et relations visibles dans la rue",
+  "branche": "origin/claude/project-thread-xcyu3v"
+ },
+ "12cd7438c06abf93f34badabf493eaac0a3d6241": {
+  "date": "2026-12-25T18:31:14Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "Ajoute la scène séparée de Bépanda (travail en cours)",
+  "branche": "origin/claude/quartier-populaire-douala"
+ },
+ "cebdb655abd864bc5b4774cac1afedb43b26a1f9": {
+  "date": "2026-12-25T16:22:48Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "Archive complète du commit 20965ff en quatre parties",
+  "branche": "origin/livraison/pr4-archive-complete"
+ },
+ "0ac2138ee4b5fbc550a19971f22e33774c4a1d0b": {
+  "date": "2026-12-25T16:16:10Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "VV-03/04 : direction artistique, concepts et sources Blender",
+  "branche": "origin/claude/project-thread-ii5vdy"
+ },
+ "20965ff0143802c4c975da299ad3535d24826d41": {
+  "date": "2026-12-25T16:14:41Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "Ajouter les captures de la version commune au mode d'emploi",
+  "branche": "origin/antigravity/propositions"
+ },
+ "4c7930b4ff0c1f99ccc4384b83bfb47ff24a4b98": {
+  "date": "2026-12-25T16:07:42Z",
+  "personne": "",
+  "verifie": false,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "Ajouter camion, vélo, 4x4 et motos-taxis à la rue, améliorer les humains",
+  "branche": "origin/claude/project-thread-ww9epe"
+ },
+ "98803af0834ce31a1a08a55665f2772d4ae504c2": {
+  "date": "2026-12-25T15:12:34Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "Corriger plaques en double, placement de la flotte, reprise v2 et page F2",
+  "branche": "origin/antigravity/propositions"
+ },
+ "14afe8794c509f19e9e9cb61e435ec49227a7764": {
+  "date": "2026-12-25T14:31:06Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "",
+  "deduit": false,
+  "tache": "",
+  "titre": "Documenter les crues, la concertation de quartier et les exercices de secours",
+  "branche": "origin/veille-douala"
+ },
+ "387dadb0ec81b037fa0ae9830617d9a18ba0971d": {
+  "date": "2026-12-25T14:15:54Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "Compléter le mode d'emploi avec les contrôles",
+  "branche": "origin/claude/project-thread-ww9epe"
+ },
+ "c82fd6f9f4b9455df490f383b53c5d2e8ab7114f": {
+  "date": "2026-12-25T14:01:57Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "VV-13 : documenter le rendu réaliste, captures du moteur et registre des matières",
+  "branche": "origin/claude/project-thread-ww9epe"
+ },
+ "3fd5568874a49159840172ee6fbe501f8db3102c": {
+  "date": "2026-12-25T13:57:55Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "VV-09/11/12 : interface reliée au jeu et atelier F2 piloté par des modules de réglages",
+  "branche": "origin/claude/project-thread-ww9epe"
+ },
+ "e1d00c645cb4f657ea617e876511369ac2837e3c": {
+  "date": "2026-12-25T13:56:55Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "Assembler rendu réaliste et architecture de Douala",
+  "branche": "origin/claude/project-thread-ww9epe"
+ },
+ "d540e3ee57531d8b084694fe50187f4126ca4023": {
+  "date": "2026-12-25T13:55:48Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "Personnages et véhicules détaillés dans la ville 3D",
+  "branche": "origin/claude/project-thread-ww9epe"
+ },
+ "718baeb7fae06ec478e4a49dd445e70cec71ad15": {
+  "date": "2026-12-25T13:50:53Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "VV-02/05/13 : rendu réaliste de la ville, matières PBR originales et réglages graphiques F2",
+  "branche": "origin/claude/project-thread-ww9epe"
+ },
+ "88ba635d157c509c69636bf405fd502e70ae0d5a": {
+  "date": "2026-12-25T13:43:25Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "VV-04/05/11 : réputation, population et police séparées, prix et négociation réglables",
+  "branche": "origin/claude/project-thread-ww9epe"
+ },
+ "6d71044c4a9d9249f212a7f823dea0f9bcba3a9c": {
+  "date": "2026-12-25T13:43:25Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "VV-09/11 : une réputation et un niveau de conséquence par protagoniste",
+  "branche": "origin/claude/project-thread-ww9epe"
+ },
+ "30c1ce4fe15c740afbc0cfdce7fd575fe920e8f9": {
+  "date": "2026-12-25T13:43:25Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "VV-04/05/06/09/11 : habitants autonomes, relations et conséquences de 0 à 5",
+  "branche": "origin/claude/project-thread-ww9epe"
+ },
+ "7176f7f298349322c85eff6510ac9e3da65cb233": {
+  "date": "2026-12-25T13:35:04Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "",
+  "deduit": false,
+  "tache": "",
+  "titre": "Documenter les deux repères PK21, les métiers agricoles et l’attente des camions",
+  "branche": "origin/veille-douala"
+ },
+ "8f17fbdd78729e1bb65e8d04c6ddaa2d56edd53a": {
+  "date": "2026-12-25T10:27:00Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "",
+  "deduit": false,
+  "tache": "",
+  "titre": "Distinguer campus, carrefour et terminus dans les trajets étudiants à Douala",
+  "branche": "origin/veille-douala"
+ },
+ "d3331f172cb117f947195a82ed54b13e31d5ecce": {
+  "date": "2026-12-25T10:11:57Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "",
+  "deduit": false,
+  "tache": "",
+  "titre": "VV-03/04/05/13 : météo dynamique, pluie et chaussée humide configurables",
+  "branche": "origin/chatgpt/economie"
+ },
+ "3ecebfd89b571e713a986fbfe50bfc5607246d4a": {
+  "date": "2026-12-25T10:05:32Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "VV-02/13/14 : banc de rendu Forward+, rues réelles d'Akwa, catalogue et registre des ressources",
+  "branche": "origin/claude/project-thread-ww9epe"
+ },
+ "bec62391d005d0bee0a149f2f722d6ad00910c04": {
+  "date": "2026-12-25T09:58:21Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "",
+  "deduit": false,
+  "tache": "",
+  "titre": "VV-04/05/06/08/11/12 : rencontres contextuelles et atelier de configuration F2",
+  "branche": "origin/chatgpt/economie"
+ },
+ "018d575d34004698159b9cee27c8da3911322eda": {
+  "date": "2026-12-25T09:29:42Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "",
+  "deduit": false,
+  "tache": "",
+  "titre": "Documenter les usages sportifs et les sorties à Ndobo, Bonabéri et Douala V",
+  "branche": "origin/veille-douala"
+ },
+ "00ecc89726e8a42ca5f57b932df7ea1177f5452f": {
+  "date": "2026-12-25T09:18:32Z",
+  "personne": "",
+  "verifie": false,
+  "agent": "",
+  "deduit": false,
+  "tache": "",
+  "titre": "VV-03/04/06/09/13 : dégâts localisés et états de mobilité",
+  "branche": "origin/claude/project-thread-ww9epe"
+ },
+ "0eae488a6f881aa61f2148977e2f4472d925cf03": {
+  "date": "2026-12-25T08:53:45Z",
+  "personne": "",
+  "verifie": false,
+  "agent": "",
+  "deduit": false,
+  "tache": "",
+  "titre": "Consigner les décisions récentes du monde ouvert Douala",
+  "branche": "origin/claude/project-thread-ww9epe"
+ },
+ "39a2858852e498637b3181a5fc06c0f120166996": {
+  "date": "2026-12-25T08:51:34Z",
+  "personne": "",
+  "verifie": false,
+  "agent": "",
+  "deduit": false,
+  "tache": "",
+  "titre": "Veille Douala : Bonabéri, Lendi, corridor PK et vie du soir",
+  "branche": "origin/veille-douala"
+ },
+ "47493c1b07e04c0be90a70bbf51706ae71b15fb2": {
+  "date": "2026-12-25T08:49:22Z",
+  "personne": "",
+  "verifie": false,
+  "agent": "",
+  "deduit": false,
+  "tache": "",
+  "titre": "VV-03/04/05/13 : circulation autonome et véhicules profilés dans Akwa",
+  "branche": "origin/claude/project-thread-ww9epe"
+ },
+ "c0adfe4afd6346ec1ecb0a20b518b98df9c49251": {
+  "date": "2026-12-25T08:30:47Z",
+  "personne": "",
+  "verifie": false,
+  "agent": "",
+  "deduit": false,
+  "tache": "",
+  "titre": "Documenter Youpwè et Manoka et proposer quatre tests de conception",
+  "branche": "origin/veille-douala"
+ },
+ "c380c8f94723c5cfa768d2bd227443f55b8c1a2d": {
+  "date": "2026-12-25T03:46:55Z",
+  "personne": "",
+  "verifie": false,
+  "agent": "",
+  "deduit": false,
+  "tache": "",
+  "titre": "feat: animer les rues d’Akwa, enrichir les matériaux et simuler les conditions urbaines",
+  "branche": "origin/claude/project-thread-ww9epe"
+ },
+ "4d0646a497a1b5d7c726a84a51431ae18d1db173": {
+  "date": "2026-12-25T03:33:04Z",
+  "personne": "",
+  "verifie": false,
+  "agent": "",
+  "deduit": false,
+  "tache": "",
+  "titre": "docs: ajouter les rendus vérifiés de la géométrie d’Akwa et leur génération reproductible",
+  "branche": "origin/claude/project-thread-ww9epe"
+ },
+ "dc38a4753e9f688f7d06bbc7df7bc3ad09cf20a4": {
+  "date": "2026-12-25T03:31:59Z",
+  "personne": "",
+  "verifie": false,
+  "agent": "",
+  "deduit": false,
+  "tache": "",
+  "titre": "feat: créer un axe urbain 3D à Akwa, téléphone sans pause et trois protagonistes",
+  "branche": "origin/claude/project-thread-ww9epe"
+ },
+ "c8b09af13a424c14d60deedb5e706b154851b1aa": {
+  "date": "2026-12-25T03:16:54Z",
+  "personne": "",
+  "verifie": false,
+  "agent": "",
+  "deduit": false,
+  "tache": "",
+  "titre": "feat: ajouter la mission interactive d’Akwa, ses deux issues et les contrôles Python, JS et Godot",
+  "branche": "origin/claude/project-thread-ww9epe"
+ },
+ "058ef856589c24114b30237db197ac1bafac4e6d": {
+  "date": "2026-12-25T03:14:27Z",
+  "personne": "",
+  "verifie": false,
+  "agent": "",
+  "deduit": false,
+  "tache": "",
+  "titre": "feat: relier l’heure, les commerces et les routines aux missions et migrer les sauvegardes",
+  "branche": "origin/claude/project-thread-ww9epe"
+ },
+ "d73dde6e046669e8dd55d001a0d662d8d13c8569": {
+  "date": "2026-12-25T03:06:52Z",
+  "personne": "",
+  "verifie": false,
+  "agent": "",
+  "deduit": false,
+  "tache": "",
+  "titre": "feat: valider et exécuter les missions avec sauvegardes locales",
+  "branche": "origin/claude/project-thread-ww9epe"
+ },
+ "b223f890350a043a5c1549722830b286ef687945": {
+  "date": "2026-12-24T20:11:41Z",
+  "personne": "",
+  "verifie": false,
+  "agent": "",
+  "deduit": false,
+  "tache": "",
+  "titre": "docs: organiser la veille et le développement autonome",
+  "branche": "origin/conception/jeu-complet"
+ },
+ "6929cfc52428da7ca860a98131a0b3e2dea6b9f1": {
+  "date": "2026-12-24T19:51:03Z",
+  "personne": "",
+  "verifie": false,
+  "agent": "",
+  "deduit": false,
+  "tache": "",
+  "titre": "docs: définir le jeu complet et sa maintenance",
+  "branche": "origin/conception/jeu-complet"
+ },
+ "b0bfdc5592f27680cea6233202beb7efd6d09907": {
+  "date": "2026-12-24T19:26:40Z",
+  "personne": "",
+  "verifie": false,
+  "agent": "",
+  "deduit": false,
+  "tache": "",
+  "titre": "Initial commit",
+  "branche": "origin/main"
+ }
+}
