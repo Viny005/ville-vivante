@@ -1,5 +1,5 @@
 {
-  "version": 61,
+  "version": 62,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -1266,6 +1266,37 @@
       "issue": null,
       "propose_par": "claude",
       "generation": 0
+    },
+    "T-149": {
+      "titre": "Contrôle automatique du graphe de dépendances GDScript",
+      "domaine": "architecture",
+      "priorite": 2,
+      "etat": "PRETE",
+      "fichiers": [
+        "tools/verifier_dependances_gd.py",
+        "tests/test_verifier_dependances_gd.py",
+        "docs/CONTROLE_DEPENDANCES.md"
+      ],
+      "dependances": [],
+      "criteres": "Analyse extends/preload/load de prototypes/ville_3d, détecte les cycles et les dépendances règles vers rendu hors exceptions documentées, suite Python réussie",
+      "issue": null,
+      "propose_par": "antigravity",
+      "generation": 0
+    },
+    "T-150": {
+      "titre": "Test de parcours joueur de bout en bout sur Akwa",
+      "domaine": "tests",
+      "priorite": 2,
+      "etat": "PRETE",
+      "fichiers": [
+        "prototypes/ville_3d/test_parcours_joueur.gd",
+        "docs/PARCOURS_JOUEUR_TESTS.md"
+      ],
+      "dependances": [],
+      "criteres": "Parcours Godot 4.8 headless (-- --verify) couvrant déplacement, cycle jour/pluie/nuit, salutation, mission complète, changement de protagoniste et réglages F2 en mémoire, 0 SCRIPT ERROR et 0 fuite d'orphelins",
+      "issue": null,
+      "propose_par": "antigravity",
+      "generation": 0
     }
   },
   "prs": {
@@ -1334,7 +1365,7 @@
       "transferts": [],
       "titre": "Coordonner les agents : tâches sans doublon, surveillance et tests dans le cloud",
       "branche": "claude/project-thread-ilo0s1",
-      "sha": "1e4ac2e5e4c2aca741e93f90d4334510a1990f45",
+      "sha": "3d6f79d0f37ca92378eebcd09ed79303be74e722",
       "tache": "T-017",
       "auteur": "claude",
       "domaine": "coordination",
@@ -1442,7 +1473,7 @@
       "transferts": [],
       "titre": "État réel des quinze exigences du jeu (T-130)",
       "branche": "fabrice/etat-exigences",
-      "sha": "4889ccb321813dd8632075fc22e38eb415f9769d",
+      "sha": "35839d9ebb8423787b18d64e5885791ce0001a85",
       "tache": "T-130",
       "auteur": "claude-fabrice",
       "domaine": "documentation",
@@ -1454,7 +1485,7 @@
       "transferts": [],
       "titre": "Revue de sécurité des scripts et des contrôles GitHub (T-132)",
       "branche": "fabrice/revue-securite",
-      "sha": "c7cc1090cd93ce3c86ecab9285441e4d2d63682d",
+      "sha": "39f8e5eebaad7ac783aa4abf50dbe02fa0337f23",
       "tache": "T-132",
       "auteur": "claude-fabrice",
       "domaine": "securite",
@@ -1467,10 +1498,34 @@
       "titre": "Contrôler les dépendances réelles entre les scripts du jeu",
       "branche": "fabrice/dependances",
       "sha": "6519b90052bfaafc42f346b9931d298cc3939fd0",
-      "tache": null,
+      "tache": "T-146",
       "auteur": "claude-fabrice",
-      "domaine": "coordination",
+      "domaine": "tests",
       "gerant": "claude",
+      "suite": "relire le dernier commit"
+    },
+    "30": {
+      "ecartes": [],
+      "transferts": [],
+      "titre": "Rendre façades, boutiques et arbres d'Akwa plus réalistes, et alléger la rue",
+      "branche": "claude/rendu-akwa",
+      "sha": "e6d0aa226504984ad2e8ee69dcb1cbf1d23e4295",
+      "tache": null,
+      "auteur": "claude",
+      "domaine": "coordination",
+      "gerant": "chatgpt",
+      "suite": "relire le dernier commit"
+    },
+    "31": {
+      "ecartes": [],
+      "transferts": [],
+      "titre": "Donner une ambiance sonore à la rue, réglable dans F2",
+      "branche": "claude/project-thread-w383el",
+      "sha": "347ca9ea2502df299878cdd7fc84cb31f7c08956",
+      "tache": "T-129",
+      "auteur": "claude",
+      "domaine": "rendu",
+      "gerant": "claude-fabrice",
       "suite": "relire le dernier commit"
     }
   }
