@@ -3,6 +3,7 @@ extends SceneTree
 const Sim = preload("res://residents/resident_sim.gd")
 const Pricing = preload("res://residents/pricing.gd")
 const MODULES := [preload("res://reglages/tarifs.gd"), preload("res://reglages/consequences.gd")]
+const Schema = preload("res://reglages/schema.gd")
 const DAY := 1440
 var passed := 0
 var failed := 0
@@ -58,6 +59,19 @@ func modules() -> void:
                 bad.append(field.id)
         check(bad.is_empty() and fields.size() == values.size(), "réglages « %s » : tout est décrit pour l'atelier %s" % [module.TITRE, bad])
 
+    var tariffs: Dictionary = MODULES[0].defaults()
+    check(tariffs.articles.all(func(item): return item.bas <= item.haut) and tariffs.repliques.all(func(item): return item.statut in ["atteste", "ecrit"]),
+        "chaque prix a une fourchette cohérente et chaque réplique dit son origine")
+    # Un profil enregistré avant l'ajout de l'origine garde son texte et la reçoit.
+    var old: Dictionary = tariffs.duplicate(true)
+    for item in old.repliques:
+        item.erase("statut")
+    old.repliques[0].texte = "Mon texte, {prix}."
+    var schema: Array = MODULES[0].schema()
+    var renewed: Dictionary = Schema.normaliser(schema, tariffs, old)
+    check(Schema.valider(schema, old).is_empty() and renewed.repliques[0].texte == "Mon texte, {prix}." and renewed.repliques[1].statut == "atteste",
+        "un ancien profil reste lisible et garde ses répliques")
+
 func pricing(rain: float = 0.0) -> Pricing:
     var sim := Sim.new()
     sim.setup(300)
@@ -82,6 +96,8 @@ func transport() -> void:
     check(p.sim.distance_km("akwa", "bonaberi") > p.sim.distance_km("akwa", "deido")*2.0, "Bonabéri oblige à passer le pont")
     var wet := pricing(1.0)
     check(wet.ride("moto", "akwa", "makepe", calm).prix > p.ride("moto", "akwa", "makepe", calm).prix, "la pluie fait monter la moto")
+    var soaked: Dictionary = wet.ride("moto", "akwa", "ndokoti", calm)
+    check(soaked.prix >= 500 and soaked.prix <= 700, "Akwa-Ndokoti à moto sous la pluie proche des 600 F relevés (%d F)" % soaked.prix)
     check(p.ride("moto", "akwa", "makepe", DAY+7*60+30).prix > p.ride("moto", "akwa", "makepe", calm).prix, "la pointe aussi")
     check(p.ride("moto", "akwa", "makepe", calm, 30.0).prix < p.ride("moto", "akwa", "makepe", calm, -30.0).prix, "un client apprécié paie moins")
     check(wet.ride("bus", "akwa", "pk", night, -50.0).prix == p.ride("bus", "akwa", "pk", calm).prix, "le bus garde un prix fixe")
