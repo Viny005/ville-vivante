@@ -1,5 +1,5 @@
 {
-  "version": 14,
+  "version": 15,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -210,16 +210,21 @@
     },
     "devin": {
       "nom": "Devin",
-      "connecte": false,
-      "relit": true,
+      "connecte": true,
+      "relit": false,
       "simultanees": 1,
-      "horaire": "Aucun avec l'offre gratuite",
-      "ordinateur": false,
+      "horaire": "À :55 toutes les 3 heures, ordinateur allumé, si une tâche l'attend ; ne lance aucun test",
+      "ordinateur": true,
       "competences": {
-        "interface": 1,
-        "tests": 2,
-        "construction": 2
-      }
+        "documentation": 2
+      },
+      "cadence_min": 180,
+      "interdits": [
+        ".github/",
+        "tools/",
+        "scripts/",
+        "prototypes/"
+      ]
     }
   },
   "taches": {
@@ -448,8 +453,11 @@
       "priorite": 1,
       "etat": "RESERVEE",
       "fichiers": [
-        "tools/performance/",
-        "docs/MESURE_PERFORMANCES.md"
+        "docs/PROTOCOLE_PERFORMANCES.md",
+        "prototypes/ville_3d/mesure_performances.gd",
+        "prototypes/ville_3d/test_mesure_performances.gd",
+        "tools/analyser_performances.py",
+        "tests/test_analyser_performances.py"
       ],
       "criteres": "Script Godot 4.8 et mode d'emploi, aucun chiffre inventé",
       "dependances": [],
