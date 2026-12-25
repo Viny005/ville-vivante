@@ -1,6 +1,6 @@
 # Prendre, transmettre et relire une tâche
 
-Outil sans dépendance : Python 3.10 ou plus et `gh` connecté au dépôt. Il lit et écrit `coordination/etat.json` sur GitHub.
+Outil sans dépendance : Python 3.10 ou plus et `git` avec le droit d'envoyer sur le dépôt. `gh` ne sert qu'à la surveillance. Il lit et écrit `coordination/etat.json` sur la branche, sans toucher aux fichiers en cours.
 
 ```sh
 git fetch origin claude/project-thread-ilo0s1
@@ -26,7 +26,7 @@ Un agent qui ne peut pas lancer l'outil écrit la même demande dans l'[issue 10
 
 ## Ce que l'outil garantit
 
-- **Pas de doublon.** GitHub refuse une écriture faite sur une version dépassée ; la demande est alors revérifiée sur la nouvelle. Une réservation touchant les fichiers d'une tâche en cours ou en relecture est refusée.
+- **Pas de doublon.** GitHub refuse un envoi fait sur une version dépassée ; la demande est alors revérifiée sur la nouvelle. Une réservation touchant les fichiers d'une tâche en cours ou en relecture est refusée.
 - **Ordre utile.** Priorité, puis nombre de tâches débloquées, puis aptitude : compétence déclarée corrigée par les relectures passées.
 - **Un silence n'est pas un abandon.** Une réservation dure 90 minutes et se prolonge par un renouvellement ou un commit. Ensuite l'agent a une heure pour confirmer avant que la tâche soit rendue, avec son point de reprise.
 - **Aucune fusion.** `integrer` constate une fusion déjà faite avec l'accord de Merveil.

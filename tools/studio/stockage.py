@@ -1,10 +1,11 @@
 """Écriture par comparaison : une version périmée est refusée, puis la règle est rejouée."""
 from __future__ import annotations
 
-import base64
 import copy
 import json
+import os
 import subprocess
+import tempfile
 from pathlib import Path
 
 
@@ -32,31 +33,53 @@ class Fichier:
         self.chemin.write_text(texte(etat), encoding="utf-8")
 
 
-class GitHub:
-    """L'empreinte du fichier sert de repère : GitHub refuse l'écriture si elle a changé."""
+def api(*arguments, entree=None):
+    return subprocess.run(["gh", "api", *arguments], input=entree, capture_output=True, text=True, encoding="utf-8")
 
-    def __init__(self, depot, branche, chemin):
-        self.adresse, self.branche = f"repos/{depot}/contents/{chemin}", branche
 
-    @staticmethod
-    def api(*arguments, entree=None):
-        return subprocess.run(["gh", "api", *arguments], input=entree, capture_output=True, text=True, encoding="utf-8")
+class Git:
+    """Chaque écriture est un commit posé sur la version lue. Sans force, le serveur refuse
+    l'envoi si la branche a avancé : c'est cette règle qui empêche deux réservations.
+    Le répertoire de travail et l'index de l'agent ne sont jamais touchés.
+    """
+
+    def __init__(self, branche, chemin, depot_local=".", distant="origin"):
+        self.branche, self.chemin, self.local, self.distant = branche, chemin, depot_local, distant
+
+    def git(self, *arguments, entree=None, **environnement):
+        return subprocess.run(["git", "-C", str(self.local), *arguments], input=entree, capture_output=True, text=True,
+                              encoding="utf-8", env={**os.environ, "LC_ALL": "C", **environnement})
+
+    def sur(self, *arguments, **options):
+        r = self.git(*arguments, **options)
+        if r.returncode:
+            raise RuntimeError(f"git {arguments[0]} : {r.stderr.strip()}")
+        return r.stdout
 
     def lire(self):
-        r = self.api("-X", "GET", self.adresse, "-f", f"ref={self.branche}")
-        if r.returncode:
-            raise RuntimeError(r.stderr.strip())
-        d = json.loads(r.stdout)
-        return json.loads(base64.b64decode(d["content"]).decode("utf-8")), d["sha"]
+        self.sur("fetch", "--quiet", "--no-tags", self.distant, f"refs/heads/{self.branche}")
+        repere = self.sur("rev-parse", "FETCH_HEAD").strip()
+        return json.loads(self.sur("show", f"{repere}:{self.chemin}")), repere
 
     def ecrire(self, etat, repere, message):
-        corps = {"message": message + "\n\n[skip ci]", "branch": self.branche, "sha": repere,
-                 "content": base64.b64encode(texte(etat).encode("utf-8")).decode("ascii")}
-        r = self.api("-X", "PUT", self.adresse, "--input", "-", entree=json.dumps(corps))
+        with tempfile.TemporaryDirectory() as dossier:
+            index = {"GIT_INDEX_FILE": str(Path(dossier) / "index")}
+            objet = self.sur("hash-object", "-w", "--stdin", entree=texte(etat)).strip()
+            self.sur("read-tree", repere, **index)
+            self.sur("update-index", "--cacheinfo", f"100644,{objet},{self.chemin}", **index)
+            arbre = self.sur("write-tree", **index).strip()
+        auteur = {}
+        if self.git("config", "user.email").returncode:
+            auteur = {f"GIT_{r}_{c}": v for r in ("AUTHOR", "COMMITTER")
+                      for c, v in (("NAME", "studio"), ("EMAIL", "studio@users.noreply.github.com"))}
+        pied = os.environ.get("STUDIO_SIGNATURE", "")
+        commit = self.sur("commit-tree", arbre, "-p", repere, entree=f"{message}\n\n[skip ci]\n\n{pied}".strip() + "\n",
+                          **auteur).strip()
+        r = self.git("push", "--quiet", self.distant, f"{commit}:refs/heads/{self.branche}")
         if r.returncode:
-            if "409" in r.stderr or "does not match" in r.stdout + r.stderr:
+            if any(m in r.stderr for m in ("fetch first", "non-fast-forward", "cannot lock ref", "incorrect old value")):
                 raise Conflit
-            raise RuntimeError(r.stderr.strip())
+            raise RuntimeError(f"git push : {r.stderr.strip()}")
 
 
 def appliquer(stockage, regle, message, essais=5):

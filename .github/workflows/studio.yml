@@ -18,7 +18,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
-      contents: write        # coordination/etat.json, par comparaison de version
+      contents: write        # coordination/etat.json, par un envoi sans force
       issues: write          # commentaire du tableau en direct
       pull-requests: read
       actions: read
@@ -27,5 +27,5 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
-          persist-credentials: false
+          persist-credentials: true   # l'état est écrit par un git push sans force
       - run: python3 -m tools.studio --depot "$GITHUB_REPOSITORY" surveiller --commentaire "$(jq -r .commentaire coordination/etat.json)"

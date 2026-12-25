@@ -1,11 +1,13 @@
 import json
+import os
+import subprocess
 import tempfile
 import threading
 import unittest
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from tools.studio import regles as r
-from tools.studio.stockage import Conflit, Fichier, GitHub, appliquer
+from tools.studio.stockage import Conflit, Fichier, Git, appliquer
 
 T0 = datetime(2026, 12, 25, 20, 0, tzinfo=timezone.utc)
 RACINE = Path(__file__).parents[1]
@@ -207,6 +209,33 @@ class StockageTests(unittest.TestCase):
             self.assertEqual((relu["taches"]["T-1"]["porteur"], version), ("a", 2))
             appliquer(f, lambda e: None, "")
             self.assertEqual(f.lire()[1], 2)
+
+    def test_deux_clones_git(self):
+        env = {**os.environ, "GIT_CONFIG_GLOBAL": os.devnull, "GIT_CONFIG_NOSYSTEM": "1"}
+        with tempfile.TemporaryDirectory() as d:
+            def git(*a, dossier=d):
+                subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@example.invalid", *a],
+                               cwd=dossier, check=True, capture_output=True, env=env)
+            git("init", "--bare", "-b", "main", "serveur")
+            git("clone", "serveur", "un")
+            un = Path(d) / "un"
+            (un / "etat.json").write_text(json.dumps(etat()), encoding="utf-8")
+            (un / "autre.txt").write_text("intact", encoding="utf-8")
+            git("add", ".", dossier=un)
+            git("commit", "-m", "x", dossier=un)
+            git("push", "origin", "HEAD:refs/heads/suivi", dossier=un)
+            git("clone", "serveur", "deux")
+            a, b = Git("suivi", "etat.json", un), Git("suivi", "etat.json", Path(d) / "deux")
+            lu, repere = b.lire()
+            appliquer(a, lambda e: r.reserver(e, T0, "a", "T-1", "a/x"), "a")
+            with self.assertRaises(Conflit):
+                b.ecrire(lu, repere, "périmé")
+            with self.assertRaises(r.Refus):
+                appliquer(b, lambda e: r.reserver(e, T0, "b", "T-1", "b/x"), "b")
+            appliquer(b, lambda e: r.reserver(e, T0, "b", "T-3", "b/x"), "b")
+            self.assertEqual(a.lire()[0]["taches"]["T-3"]["porteur"], "b")
+            self.assertEqual(a.sur("show", "FETCH_HEAD:autre.txt"), "intact")
+            self.assertEqual(a.sur("status", "--porcelain"), "")
 
     def test_etat_du_depot_coherent(self):
         e = json.loads((RACINE / "coordination/etat.json").read_text(encoding="utf-8"))

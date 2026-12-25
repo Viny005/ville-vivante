@@ -11,7 +11,7 @@ from pathlib import Path
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from tools.studio import regles as r
-from tools.studio.stockage import Fichier, GitHub, appliquer
+from tools.studio.stockage import Fichier, Git, api, appliquer
 
 DEPOT = "Viny005/ville-vivante"
 BRANCHE = "claude/project-thread-ilo0s1"
@@ -24,7 +24,7 @@ LIMITE_CODEX = re.compile(r"(usage|rate) limit|limite d'utilisation", re.I)
 def observer(depot, etat, maintenant):
     """Relève les preuves publiques : branches des tâches en cours, commentaires, contrôles."""
     def lire(adresse):
-        rep = GitHub.api(adresse)
+        rep = api(adresse)
         return json.loads(rep.stdout) if rep.returncode == 0 else None
     activite, constats = {}, []
     for t in etat["taches"].values():
@@ -94,7 +94,7 @@ def rapport(etat, maintenant, constats):
 
 def publier(depot, commentaire, texte):
     """Remplace un commentaire existant : le tableau reste à jour sans nouveau message."""
-    rep = GitHub.api("-X", "PATCH", f"repos/{depot}/issues/comments/{commentaire}", "--input", "-",
+    rep = api("-X", "PATCH", f"repos/{depot}/issues/comments/{commentaire}", "--input", "-",
                      entree=json.dumps({"body": texte}))
     if rep.returncode:
         raise RuntimeError(rep.stderr.strip())
@@ -133,7 +133,7 @@ def lecteur():
 def main(arguments=None):
     a = lecteur().parse_args(arguments)
     maintenant = datetime.now(timezone.utc).replace(microsecond=0)
-    lieu = Fichier(a.fichier) if a.fichier else GitHub(a.depot, a.branche_etat, CHEMIN)
+    lieu = Fichier(a.fichier) if a.fichier else Git(a.branche_etat, CHEMIN, Path(__file__).resolve().parents[2])
     options = {k: v for k, v in vars(a).items() if k not in ("depot", "branche_etat", "fichier", "action", "essai", "commentaire")}
     if "tache" in options:
         options["code"] = options.pop("tache")
