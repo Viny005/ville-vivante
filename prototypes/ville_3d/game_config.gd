@@ -5,6 +5,7 @@ extends RefCounted
 const Director = preload("res://encounters.gd")
 const Conditions = preload("res://city_conditions.gd")
 const Weather = preload("res://weather.gd")
+const Rendu = preload("res://rendu.gd")
 const FILE := "user://ville_vivante_config.json"
 const DEFAULT_NAMES := ["Maya","Idriss","Nadia"]
 var data: Dictionary
@@ -22,7 +23,8 @@ static func defaults() -> Dictionary:
         event["enabled"] = true
     return {"version":2,"names":DEFAULT_NAMES.duplicate(),"day_minutes":60,
         "probe_gap":Director.PROBE_GAP,"global_gap":Director.GLOBAL_GAP,
-        "speaker_gap":Director.SPEAKER_GAP,"events":events,"weather":Weather.defaults()}
+        "speaker_gap":Director.SPEAKER_GAP,"events":events,"weather":Weather.defaults(),
+        "graphics":Rendu.defaults()}
 
 func _number(value: Variant, lo: float, hi: float, integer: bool = true) -> bool:
     return (value is int or value is float) and is_finite(float(value)) and float(value)>=lo and float(value)<=hi and (not integer or float(value)==floorf(float(value)))
@@ -40,6 +42,12 @@ func _upgrade(candidate: Dictionary) -> Dictionary:
     if upgraded.get("version")==1:
         upgraded["weather"] = Weather.defaults()
         upgraded["version"] = 2
+    # Section ajoutée sans changer de version : un ancien fichier reçoit les
+    # valeurs par défaut, y compris pour les réglages apparus depuis.
+    if not upgraded.has("graphics"):
+        upgraded["graphics"] = {}
+    if upgraded.graphics is Dictionary:
+        upgraded.graphics.merge(Rendu.defaults())
     return upgraded
 
 func validate(candidate: Dictionary) -> String:
@@ -67,6 +75,9 @@ func validate(candidate: Dictionary) -> String:
     for flag in ["rain_visible","puddles"]:
         if not (weather.get(flag) is bool):
             return "Option visuelle météo invalide."
+    var erreur_graphique := Rendu.valider(candidate.get("graphics"))
+    if not erreur_graphique.is_empty():
+        return erreur_graphique
     var events: Variant = candidate.get("events")
     if not (events is Array) or events.size()!=Director.CATALOG.size():
         return "Le catalogue des rencontres doit conserver ses identifiants."
@@ -115,6 +126,7 @@ func apply(candidate: Dictionary) -> bool:
             normalized.weather[key] = int(normalized.weather[key])
         elif key in ["rain_chance","storm_chance","intensity","wetness","wind","fog","traffic_factor"]:
             normalized.weather[key] = float(normalized.weather[key])
+    normalized.graphics = Rendu.normaliser(candidate.graphics)
     data = normalized.duplicate(true)
     return true
 

@@ -3,10 +3,12 @@ extends PanelContainer
 signal apply_requested(draft: Dictionary)
 signal close_requested
 const Config = preload("res://game_config.gd")
+const Rendu = preload("res://rendu.gd")
 const EVENT_TITLES := ["Indication dans le quartier d'affaires","Service de jour","Invitation en soirée","Retour de nuit","Rue sombre","Livraison du week-end","Rencontre unique"]
 var name_fields: Array[LineEdit] = []
 var duration_fields: Dictionary = {}
 var weather_fields: Dictionary = {}
+var graphics_fields: Dictionary = {}
 var event_fields: Array[Dictionary] = []
 var form: VBoxContainer
 var feedback: Label
@@ -118,6 +120,7 @@ func populate(data: Dictionary) -> void:
     name_fields.clear()
     duration_fields.clear()
     weather_fields.clear()
+    graphics_fields.clear()
     event_fields.clear()
     feedback.text = ""
     _label(form,"Personnages principaux",20)
@@ -147,6 +150,13 @@ func populate(data: Dictionary) -> void:
     weather_fields["max_drops"] = _number(form,"Budget maximal de gouttes",draft.weather.max_drops,0,800)
     weather_fields["rain_visible"] = _flag(form,"Afficher les gouttes",draft.weather.rain_visible)
     weather_fields["puddles"] = _flag(form,"Afficher les flaques",draft.weather.puddles)
+    _label(form,"Graphismes",20)
+    for key in Rendu.OPTIONS:
+        graphics_fields[key] = _flag(form,Rendu.OPTIONS[key].titre,draft.graphics[key])
+    for key in Rendu.CHAMPS:
+        var champ: Dictionary = Rendu.CHAMPS[key]
+        var facteur: float = champ.get("affichage",1.0)
+        graphics_fields[key] = _number(form,champ.titre,draft.graphics[key]*facteur,champ.min*facteur,champ.max*facteur,champ.pas)
     _label(form,"Rencontres spontanées",20)
     _label(form,"Jours : 0 = lundi, 6 = dimanche. Des heures identiques signifient toute la journée. Les probabilités s'appliquent uniquement aux tirages éligibles.")
     for i in draft.events.size():
@@ -191,6 +201,10 @@ func collect() -> Dictionary:
     result.weather.fog = weather_fields.fog.value/1000.0
     for field in ["rain_visible","puddles"]:
         result.weather[field] = weather_fields[field].button_pressed
+    for key in Rendu.OPTIONS:
+        result.graphics[key] = graphics_fields[key].button_pressed
+    for key in Rendu.CHAMPS:
+        result.graphics[key] = graphics_fields[key].value/float(Rendu.CHAMPS[key].get("affichage",1.0))
     for i in event_fields.size():
         var controls: Dictionary = event_fields[i]
         var event: Dictionary = result.events[i]

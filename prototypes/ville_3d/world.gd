@@ -9,6 +9,8 @@ const Traffic = preload("res://traffic.gd")
 const Encounters = preload("res://encounters.gd")
 const Weather = preload("res://weather.gd")
 const RainVisual = preload("res://rain_visual.gd")
+const Rendu = preload("res://rendu.gd")
+var rendu: Node3D
 var weather_model = Weather.new()
 var weather_state: Dictionary = {}
 var rain_visual: MultiMeshInstance3D
@@ -96,6 +98,12 @@ func _ready() -> void:
     camera.far = 260
     add_child(camera)
     camera.current = true
+    # L'export de géométrie lit les matériaux d'origine : pas d'habillage.
+    if not "--export-geometry" in OS.get_cmdline_user_args():
+        rendu = Rendu.new()
+        add_child(rendu)
+        rendu.reglages = configuration.data.graphics.duplicate(true)
+        rendu.installer(self)
     setup_marker()
     setup_hud()
     update_camera(0)
@@ -266,6 +274,8 @@ func update_daylight() -> void:
     city.update_street_lighting(t>=1080 or t<420,conditions,minute)
     city.set_wetness(weather_state.wetness,configuration.data.weather.puddles)
     conditions.weather = weather_state
+    if rendu!=null:
+        rendu.actualiser(minute)
 
 func update_rain(delta: float) -> void:
     if rain_visual==null or weather_state.is_empty() or characters.is_empty():
@@ -480,6 +490,8 @@ func apply_configuration(candidate: Dictionary) -> void:
         encounters.settle("ignored")
         end_encounter()
     configure_encounters()
+    if rendu!=null:
+        rendu.regler(configuration.data.graphics)
     lighting_minute = -1
     update_daylight()
     update_rain(0.0)
