@@ -237,7 +237,7 @@ flowchart LR
 
 Cet ordre laisse deux conflits au lieu de six : `reglages/vehicules.gd` pour la pull request 9, et sept fichiers pour la 15, repris une seule fois sur un tronc qui ne bouge plus.
 
-**Attention à la méthode de fusion.** La pull request 19 est construite sur les branches 5 et 7. `coordination/FUSIONS.md` donne un exemple de fusion par écrasement (`merge_method=squash`). Rejoué ainsi, l'ordre 5, 7, 19 met la 19 en conflit sur **26 fichiers, dont 15 modèles 3D**. Avec un commit de fusion (`merge_method=merge`), comme pour les pull requests 4, 6 et 14, elle passe sans conflit. Deux façons d'éviter le piège :
+**Attention à la méthode de fusion.** La pull request 19 est construite sur les branches 5 et 7. `coordination/FUSIONS.md` donne un exemple de fusion par écrasement (`merge_method=squash`). Rejoué ainsi, l'ordre 5, 7, 19 met la 19 en conflit sur **25 fichiers, dont 15 modèles 3D**. Avec un commit de fusion (`merge_method=merge`), comme pour les pull requests 4, 6 et 14, elle passe sans conflit. Deux façons d'éviter le piège :
 
 - fusionner 5, 7 et 19 avec un commit de fusion ;
 - ou ne fusionner que la 19, qui contient toute la 5 et presque toute la 7, puis mettre la 7 à jour.
