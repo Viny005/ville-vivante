@@ -2,6 +2,8 @@
 
 Le projet vise une seule livraison complète. Lire [le cahier des charges](CAHIER_DES_CHARGES.md) et les décisions critiques avant tout changement. Ne pas confondre une proposition avec une décision approuvée.
 
+Les orientations plus récentes du propriétaire sont synthétisées dans [les décisions de conception](DECISIONS_RECENTES.md) ; elles complètent le cahier historique, sans valider les travaux non testés.
+
 ## Cadence
 - Veille quotidienne : sources réelles de Douala, nouvelles observations sourcées, amélioration originale, ID VV concerné et critère de test. Branches de veille séparées du développement.
 - Sessions de réalisation : choisir la tâche non critique la plus utile et réalisable, accomplir un résultat vérifiable, tester, documenter le diff, préparer une PR. Si une décision critique bloque la tâche, choisir un travail indépendant et réversible.
