@@ -3,6 +3,9 @@ extends Node3D
 
 const Person = preload("res://player.gd")
 const Errand = preload("res://mission.gd")
+const Missions = preload("res://missions.gd")
+const Inventaire = preload("res://inventaire.gd")
+const Relations = preload("res://relations.gd")
 const FootTraffic = preload("res://pedestrians.gd")
 const Conditions = preload("res://city_conditions.gd")
 const Traffic = preload("res://traffic.gd")
@@ -46,7 +49,10 @@ var social_label: Label
 var social_reply := ""
 var social_time := 0.0
 var player_index := 0
-var mission = Errand.new()
+var missions = Missions.new()          ## toutes les missions ; « mission » est celle du téléphone
+var mission = missions.liste[0]
+var inventaire = Inventaire.new()
+var relations = Relations.new()
 var camera: Camera3D
 var heading := 0.0
 var pitch := -0.18
@@ -159,7 +165,7 @@ func setup_inputs() -> void:
         "walk_forward":[KEY_W,KEY_Z,KEY_UP], "walk_back":[KEY_S,KEY_DOWN],
         "walk_left":[KEY_A,KEY_Q,KEY_LEFT], "walk_right":[KEY_D,KEY_RIGHT],
         "run":[KEY_SHIFT], "phone":[KEY_TAB], "interact":[KEY_E],
-        "later":[KEY_R], "greet":[KEY_G], "encounter_accept":[KEY_H], "encounter_decline":[KEY_N], "choice_one":[KEY_1], "choice_two":[KEY_2],
+        "later":[KEY_R], "greet":[KEY_G], "encounter_accept":[KEY_H], "encounter_decline":[KEY_N], "choice_one":[KEY_1], "choice_two":[KEY_2], "choice_three":[KEY_3],
         "switch_person":[KEY_C], "configure_game":[KEY_F2], "look_left":[KEY_J], "look_right":[KEY_L],
         "orbit_up":[KEY_I], "orbit_down":[KEY_K]
     }
@@ -284,6 +290,8 @@ func read_actions() -> void:
         mission.choose(player_index,1)
     if phone_open and Input.is_action_just_pressed("choice_two"):
         mission.choose(player_index,2)
+    if phone_open and Input.is_action_just_pressed("choice_three"):
+        mission.choose(player_index,3)
 
 func _physics_process(delta: float) -> void:
     if characters.is_empty():
@@ -300,7 +308,7 @@ func _physics_process(delta: float) -> void:
         pitch = clampf(pitch+Input.get_axis("orbit_down","orbit_up")*delta,-.88,.18)
         movement = Input.get_vector("walk_left","walk_right","walk_forward","walk_back")
     for body in characters:
-        body.drive(movement,heading,Input.is_action_pressed("run"),delta,phone_open)
+        body.drive(movement,heading,Input.is_action_pressed("run") and inventaire.peut_courir(player_index),delta,phone_open)
     update_detail()
     pedestrians.tick(delta)
     # Le secteur des commerces représente Akwa dans la simulation des habitants.
@@ -547,7 +555,11 @@ func apply_modules() -> void:
     var m: Dictionary = configuration.data.modules
     conditions.regler(m.secteurs)
     pedestrians.regler(m.passants)
-    mission.regler(m.mission)
+    inventaire.regler(m.objets)
+    relations.regler(m.relations)
+    missions.regler(m.mission,m.missions)
+    if not missions.liste.has(mission):
+        mission = missions.liste[0]
     traffic.regler(m.vehicules,characters+pedestrians.people+residents.people)
     for body in characters:
         body.marche = m.joueur.marche
@@ -620,7 +632,7 @@ func update_hud() -> void:
         status_label.text += "  •  "+actor().condition.status_text()
     phone_panel.visible = phone_open
     balance_label.text = str(mission.reward if mission.owner==player_index else 0)+" FCFA"
-    var visible_goal: bool = mission.owner==player_index and Errand.TARGETS.has(mission.stage)
+    var visible_goal: bool = mission.owner==player_index and mission.target_position().is_finite()
     marker.visible = visible_goal
     if visible_goal:
         marker.position = mission.target_position()+Vector3(0,.18,0)

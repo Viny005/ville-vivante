@@ -10,6 +10,9 @@ extends RefCounted
 ##   bool, couleur (#rrggbb)
 ##   choix   : choix = {clé: libellé}
 ##   jours   : liste d'entiers, 0 = lundi
+##   reference: désigne une ligne d'une autre liste par son « id ». liste = nom du
+##             champ liste, module = module qui la contient (sinon la page elle-même),
+##             options = {clé: libellé} de choix fixes placés avant les lignes
 ##   liste   : champs, nom (champ servant de titre), ajout (vrai : ajouter et
 ##             supprimer), min_lignes, max_lignes. Chaque ligne garde un « id » stable.
 
@@ -60,6 +63,9 @@ static func _faute(c: Dictionary, v: Variant, ou: Array) -> String:
         "choix":
             if not v is String or not c.choix.has(v):
                 return "%s : choix inconnu." % c.titre
+        "reference":
+            if not v is String or not (c.get("options",{}).has(v) or _identifiant(v)):
+                return "%s : choix invalide." % c.titre
         "jours":
             var vus := {}
             if not v is Array or v.is_empty() or v.size()>7:
@@ -137,9 +143,38 @@ static func vierge(champs: Array) -> Dictionary:
             "bool": res[c.id] = false
             "couleur": res[c.id] = "#808080"
             "choix": res[c.id] = c.choix.keys()[0]
+            "reference": res[c.id] = c.get("options",{"":""}).keys()[0]
             "jours": res[c.id] = [0,1,2,3,4,5,6]
             "liste": res[c.id] = []
     return res
+
+## Lignes visées par une référence : dans un autre module, sinon dans la liste la
+## plus proche en remontant de la ligne vers la page.
+static func lignes_visees(c: Dictionary, portee: Array, modules: Dictionary) -> Array:
+    if c.has("module"):
+        return modules.get(c.module,{}).get(c.liste,[])
+    for i in range(portee.size()-1,-1,-1):
+        if portee[i].has(c.liste):
+            return portee[i][c.liste]
+    return []
+
+## Après validation : chaque référence désigne une ligne qui existe encore.
+static func references(champs: Array, valeurs: Dictionary, portee: Array, modules: Dictionary, ou: Array = []) -> String:
+    var ici := portee+[valeurs]
+    for c in champs:
+        if c.type=="reference" and not c.get("options",{}).has(valeurs[c.id]):
+            var visee: String = valeurs[c.id]
+            if not lignes_visees(c,ici,modules).any(func(l): return l.id==visee):
+                ou.push_front(c.id)
+                return "%s : ce qui était choisi n'existe plus." % c.titre
+        elif c.type=="liste":
+            for l in valeurs[c.id]:
+                var faute := references(c.champs,l,ici,modules,ou)
+                if not faute.is_empty():
+                    ou.push_front(l.id)
+                    ou.push_front(c.id)
+                    return "%s, %s" % [str(l.get(c.get("nom","id"),l.id)),faute]
+    return ""
 
 static func nouvel_id(lignes: Array) -> String:
     var n := lignes.size()+1

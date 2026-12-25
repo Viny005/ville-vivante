@@ -39,6 +39,7 @@ var draft: Dictionary
 var base: Dictionary                 ## configuration active, pour signaler ce qui a changé
 var closing: Button
 var _en_attente := false
+var _references: Array[Dictionary] = []   ## [{noeud, remplir}] : listes de choix à tenir à jour
 var _construction := false
 
 func _ready() -> void:
@@ -266,7 +267,8 @@ func _parse_time(value: String) -> int:
 # --- Pages construites depuis un schéma ------------------------------------
 
 ## Crée le contrôle d'un champ et retourne la fonction qui relit sa valeur.
-func _champ(parent: Control, c: Dictionary, valeur: Variant) -> Callable:
+## « portee » contient les lecteurs des niveaux au-dessus, de la page à la ligne.
+func _champ(parent: Control, c: Dictionary, valeur: Variant, portee: Array) -> Callable:
     var aide: String = c.get("aide","")
     match c.type:
         "texte":
@@ -295,24 +297,67 @@ func _champ(parent: Control, c: Dictionary, valeur: Variant) -> Callable:
         "choix":
             var n := _choix(parent,c.titre,c.choix,valeur,aide)
             return func(): return n.get_selected_metadata()
+        "reference":
+            return _reference(parent,c,valeur,portee)
         "jours":
             var n := _days(parent,c.titre,valeur)
             return func(): return _read_days(n)
         "liste":
-            return _liste(parent,c,valeur)
+            return _liste(parent,c,valeur,portee)
     return func(): return valeur
 
-func _champs(parent: Control, champs: Array, valeurs: Dictionary) -> Callable:
+func _champs(parent: Control, champs: Array, valeurs: Dictionary, portee: Array = []) -> Callable:
     var lire := {}
     for c in champs:
-        lire[c.id] = _champ(parent,c,valeurs[c.id])
+        lire[c.id] = _champ(parent,c,valeurs[c.id],portee+[lire])
     return func():
         var res := {}
         for id in lire:
             res[id] = lire[id].call()
         return res
 
-func _liste(parent: Control, c: Dictionary, lignes: Array) -> Callable:
+## Choix d'une ligne d'une autre liste. Les propositions suivent les saisies en
+## cours : un passant ajouté sur sa page peut être choisi sans enregistrer.
+func _reference(parent: Control, c: Dictionary, valeur: String, portee: Array) -> Callable:
+    var n := OptionButton.new()
+    n.set_meta("valeur",valeur)
+    var remplir := func():
+        n.clear()
+        for cle in c.get("options",{}):
+            n.add_item(c.options[cle])
+            n.set_item_metadata(n.item_count-1,cle)
+        for l in _lignes_visees(c,portee):
+            n.add_item(str(l.get(c.get("nom","nom"),l.id)))
+            n.set_item_metadata(n.item_count-1,l.id)
+        for i in n.item_count:
+            if n.get_item_metadata(i)==n.get_meta("valeur"):
+                n.select(i)
+                return
+        n.add_item("Introuvable, à choisir")
+        n.set_item_metadata(n.item_count-1,n.get_meta("valeur"))
+        n.select(n.item_count-1)
+    n.get_popup().about_to_popup.connect(func(): remplir.call())
+    n.item_selected.connect(func(i):
+        n.set_meta("valeur",n.get_item_metadata(i))
+        _change())
+    _references.append({"noeud":n,"remplir":remplir})
+    _ligne(parent,c.titre,n,c.get("aide",""))
+    return func(): return n.get_meta("valeur")
+
+func _lignes_visees(c: Dictionary, portee: Array) -> Array:
+    if c.has("module"):
+        return (lecteurs[c.module].call() if lecteurs.has(c.module) else draft.modules.get(c.module,{})).get(c.liste,[])
+    for i in range(portee.size()-1,-1,-1):
+        if portee[i].has(c.liste):
+            return portee[i][c.liste].call()
+    return []
+
+func _remplir_references() -> void:
+    _references = _references.filter(func(r): return is_instance_valid(r.noeud) and r.noeud.is_inside_tree())
+    for r in _references:
+        r.remplir.call()
+
+func _liste(parent: Control, c: Dictionary, lignes: Array, portee: Array) -> Callable:
     var titre := _label(parent,c.titre,30)
     titre.custom_minimum_size.y = 62
     titre.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
@@ -321,7 +366,7 @@ func _liste(parent: Control, c: Dictionary, lignes: Array) -> Callable:
     parent.add_child(zone)
     var etat: Array = []    # [{id, lire}]
     for l in lignes:
-        _ajouter_ligne(zone,c,l,etat,false)
+        _ajouter_ligne(zone,c,l,etat,false,portee)
     if c.get("ajout",false):
         parent.add_child(_bouton("Ajouter",func():
             if etat.size()>=int(c.get("max_lignes",40)):
@@ -329,7 +374,8 @@ func _liste(parent: Control, c: Dictionary, lignes: Array) -> Callable:
                 return
             var neuve := Schema.vierge(c.champs)
             neuve["id"] = Schema.nouvel_id(etat)
-            _ajouter_ligne(zone,c,neuve,etat,true)
+            _ajouter_ligne(zone,c,neuve,etat,true,portee)
+            _remplir_references()
             _change()))
     return func(): return etat.map(func(e): return e.lire.call().merged({"id":e.id}))
 
@@ -340,10 +386,10 @@ func _titre_ligne(c: Dictionary, l: Dictionary) -> String:
         return str(l[c.nom])
     var morceaux := []
     for f in c.champs.slice(0,2):
-        morceaux.append(str(f.choix[l[f.id]] if f.type=="choix" else l[f.id]))
+        morceaux.append(str(f.choix.get(l[f.id],"") if f.type=="choix" else l[f.id]))
     return ", ".join(morceaux)
 
-func _ajouter_ligne(zone: Control, c: Dictionary, l: Dictionary, etat: Array, ouvert: bool) -> void:
+func _ajouter_ligne(zone: Control, c: Dictionary, l: Dictionary, etat: Array, ouvert: bool, portee: Array) -> void:
     var bloc := VBoxContainer.new()
     bloc.set_meta("ligne",l.id)
     zone.add_child(bloc)
@@ -364,8 +410,10 @@ func _ajouter_ligne(zone: Control, c: Dictionary, l: Dictionary, etat: Array, ou
     var champs := VBoxContainer.new()
     champs.add_theme_constant_override("separation",8)
     marge.add_child(champs)
-    b.toggled.connect(func(v): marge.visible = v)
-    var entree := {"id":l.id,"lire":_champs(champs,c.champs,l)}
+    var entree := {"id":l.id,"lire":_champs(champs,c.champs,l,portee)}
+    b.toggled.connect(func(v):
+        marge.visible = v
+        b.text = _titre_ligne(c,entree.lire.call()))
     etat.append(entree)
     if c.get("ajout",false):
         tete.add_child(_bouton("Supprimer",func():
@@ -497,6 +545,7 @@ func _retablir_page() -> void:
         child.queue_free()
     feedback.text = ""
     _garnir(page)
+    _remplir_references()
     _construction = false
     _filtrer(recherche.text)
     _comparer()
@@ -526,6 +575,7 @@ func _remplir(data: Dictionary) -> void:
     for m in Registre.modules():
         _page(m.CLE,m.TITRE)
         _garnir(m.CLE)
+    _remplir_references()
     montrer(page if pages.has(page) else "protagonistes")
     _construction = false
     _filtrer(recherche.text)
@@ -681,6 +731,42 @@ func collect() -> Dictionary:
     for cle in lecteurs:
         result.modules[cle] = lecteurs[cle].call()
     return result
+
+## Manette : la croix passe d'un réglage à l'autre (navigation de Godot), LB et RB
+## changent de page, Start enregistre. Les textes demandent un clavier.
+func _input(event: InputEvent) -> void:
+    if not is_visible_in_tree() or not event is InputEventJoypadButton or not event.pressed:
+        return
+    var actuel := get_viewport().gui_get_focus_owner()
+    var pris := true
+    match event.button_index:
+        JOY_BUTTON_LEFT_SHOULDER: _page_voisine(-1)
+        JOY_BUTTON_RIGHT_SHOULDER: _page_voisine(1)
+        JOY_BUTTON_START: _submit()
+        JOY_BUTTON_B: close_requested.emit()
+        JOY_BUTTON_DPAD_LEFT, JOY_BUTTON_DPAD_RIGHT:
+            var boite: Node = actuel.get_parent() if actuel!=null else null
+            if boite is SpinBox:
+                boite.value += boite.custom_arrow_step*(1 if event.button_index==JOY_BUTTON_DPAD_RIGHT else -1)
+            else:
+                pris = false
+        _:
+            pris = false
+            if actuel==null:
+                _premier_reglage()
+    if pris:
+        get_viewport().set_input_as_handled()
+
+func _page_voisine(sens: int) -> void:
+    var cles: Array = pages.keys().filter(func(k): return entrees[k].visible)
+    if not cles.is_empty():
+        montrer(cles[posmod(cles.find(page)+sens,cles.size())])
+        _premier_reglage()
+
+func _premier_reglage() -> void:
+    var cible: Control = pages[page].find_next_valid_focus()
+    if cible!=null:
+        cible.grab_focus()
 
 func _submit() -> void:
     apply_requested.emit(collect())

@@ -9,8 +9,9 @@ Interface en GDScript pour Godot 4.8, rendu Compatibility, base 1920 x 1080. Ell
 | Rue | lieu, heure, coupures, santé, objectif, repère, saluts, rencontres, sous-titres, réputation, population, police | conduite, héler un taxi |
 | Téléphone | appel, messages, choix de mission | accueil, MoniSawa, Kongossa, taxi |
 | Carte | position, prix et durée calculés d'Akwa à Bonapriso, faits du moment | « Y aller », repère |
-| Carnet | mission suivie, situation, démarches, argent de poche | comptes détaillés, dettes, njangi |
-| Gens, Sac | absents tant que le système n'existe pas | oui |
+| Carnet | missions en cours, à rappeler et terminées, situation, démarches, argent de poche | comptes détaillés, dettes, njangi |
+| Gens | connaissances, lien, souvenirs, ce qu'on leur a dit, rejoindre quelqu'un dans la rue | appeler |
+| Sac | objets portés, poids, poser, offrir | objets d'exemple |
 
 Le jeu ne montre jamais les données d'exemple : elles sont dans `exemples.gd`, que seule la visionneuse charge.
 
@@ -55,6 +56,10 @@ python3 prototypes/ville_3d/interface/outils/generer_carte.py /tmp/overture
 
 Importer le projet une fois avant de capturer (`godot --headless --editor --path prototypes/ville_3d --import --quit`). Dans `docs/visuels/interface/`, `jeu-*` et `atelier-*` sont des captures du prototype, situations déclenchées pour l'image ; `maquette-*` montre des écrans pas encore reliés au jeu ; `planche-*` est un document de conception.
 
+## Manette
+
+Les boutons de la rue se choisissent dans F2. Dans les menus ils sont fixes : bouton du bas pour valider, de droite pour revenir, LB et RB pour changer d'onglet, X et Y pour les actions de l'écran. Au téléphone, la croix choisit la réponse : gauche, haut, droite. L'affichage passe des touches aux boutons selon ce que le joueur utilise. Dans F2, LB et RB changent de page, la croix règle les nombres et Start enregistre ; les textes demandent un clavier.
+
 ## Règles de conception
 
 - Pas de panneau : texte posé sur la rue avec une ombre douce, fond noir en option.
@@ -65,7 +70,7 @@ Importer le projet une fois avant de capturer (`godot --headless --editor --path
 
 ## Limites
 
-Performances non mesurées sur une carte graphique : essais en rendu logiciel. La maquette compte 134 991 bâtiments en une seule instance multiple, sans niveaux de détail. La manette n'est pas gérée. Les secousses de caméra et la langue des dialogues sont cachées en jeu, faute de système. L'argent affiché se limite à la récompense de mission, moins les démarches payées.
+Performances non mesurées sur une carte graphique : essais en rendu logiciel. La maquette compte 134 991 bâtiments en une seule instance multiple, sans niveaux de détail. Les secousses de caméra et la langue des dialogues sont cachées en jeu, faute de système. L'argent affiché se limite à la récompense de mission, moins les démarches payées.
 
 ## Provenance et licences
 

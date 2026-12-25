@@ -47,6 +47,7 @@ func _boite(r: Rect2, c: Color, rayon: int = 22, queue: int = 0) -> void:
 func _draw() -> void:
     match page:
         "accueil": _accueil()
+        "veille": _veille()
         "messages": _conversation()
         "appel": _appel()
         "monisawa": _monisawa()
@@ -58,6 +59,13 @@ func _draw() -> void:
         draw_polyline(PackedVector2Array(trait_),f,1.6,true)
         draw_polyline(PackedVector2Array(trait_.map(func(p): return p+Vector2(1.6,1.2))),Color(0,0,0,.35),1.2,true)
     draw_rect(Rect2(L*.5-62,H-16,124,5),Color(VV.CRAIE,.65))
+
+## Écran posé, sans notification : tout ce qui s'y lit vient du jeu.
+func _veille() -> void:
+    draw_texture_rect_region(VV.ressource("objets/natte_couleur.webp"),Rect2(0,0,L,H),Rect2(0,0,630,1365),Color(.36,.41,.45))
+    _barre()
+    VV.texte(self,Vector2(L*.5,330),etat.lire("heure"),"enseigne",140,VV.CRAIE,1)
+    VV.texte(self,Vector2(L*.5,386),"%s, %s" % [String(etat.lire("jour")).capitalize(),etat.lire("quartier")],"texte",31,VV.CRAIE,1)
 
 func _accueil() -> void:
     # Fond d'écran : la natte du projet, dans la pénombre
@@ -114,8 +122,8 @@ func _conversation() -> void:
         VV.degrade(self,Rect2(0,yy-60,L,60),Color("#0d101000"),Color("#0d1010"),true)
         draw_rect(Rect2(0,yy,L,H-yy),Color("#0d1010"))
         for i in reponses.size():
-            VV.touche(self,Vector2(24,yy+12),str(i+1),42)
-            VV.paragraphe(self,Vector2(88,yy+42),reponses[i],"gras",25,L-112)
+            var apres := 24+VV.touche(self,Vector2(24,yy+12),str(i+1),42)+22
+            VV.paragraphe(self,Vector2(apres,yy+42),reponses[i],"gras",25,L-apres-24)
             yy += 82
 
 func _appel() -> void:

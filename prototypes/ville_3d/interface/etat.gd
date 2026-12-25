@@ -24,7 +24,9 @@ var valeurs := {
     "carnet":{"missions":[],"suivie":{},"comptes":[],"dettes":[],"njangi":{}},
     ## Commandes de menu réellement reliées au jeu ; les autres ne sont pas proposées
     "commandes":["demarche"],
-    "gens":[], "liens":{}, "trajet":{}, "en_ce_moment":[],
+    "gens":[], "liens":{},
+    "sac":{"objets":[],"poids_course":12.0,"pres":""},   ## objets : [{id, nom, etat, texte, poids, forme, donner, usages}]
+    "trajet":{}, "en_ce_moment":[],
     "taxi":{}, "vehicule":{}, "gps":{}, "appel":{},
     "indications":true, "nom":"",
     ## Choix du joueur, écrits par l'écran Réglages et lus par le jeu
