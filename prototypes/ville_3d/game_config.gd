@@ -5,10 +5,18 @@ extends RefCounted
 const Director = preload("res://encounters.gd")
 const Conditions = preload("res://city_conditions.gd")
 const Weather = preload("res://weather.gd")
+const Rendu = preload("res://rendu.gd")
+const Visuels = preload("res://reglages_visuels.gd")
+const Registre = preload("res://reglages/registre.gd")
+const Vehicules = preload("res://reglages/vehicules.gd")
+const VERSION := 3
 const FILE := "user://ville_vivante_config.json"
+## Enseignes fictives de la rue, dans l'ordre des lots. Chacune est modifiable.
+const DEFAULT_SIGNS := ["IMMEUBLE K.", "SNACK DU COIN", "SERVICES", "TÉLÉPHONIE", "PAPETERIE", "AUDIO PHOTO", "ATELIER BÉA", "LIBRAIRIE", "CAFÉ", "PRESSING", "BUREAUX", "TOUR BLEUE", "BOULANGERIE", "PIÈCES ET SERVICES", "CHEZ LOUISE", "OPTICIEN", "ALIMENTATION"]
 const DEFAULT_NAMES := ["Maya","Idriss","Nadia"]
 var data: Dictionary
 var last_error := ""
+var last_error_path: Array = []   ## [module, champ, ...] quand la faute vient d'un module
 
 func _init() -> void:
     data = defaults()
@@ -20,9 +28,12 @@ static func defaults() -> Dictionary:
         for option in ["dark","open","unique"]:
             event[option] = event.get(option,false)
         event["enabled"] = true
-    return {"version":2,"names":DEFAULT_NAMES.duplicate(),"day_minutes":60,
+    return {"version":VERSION,"names":DEFAULT_NAMES.duplicate(),"day_minutes":60,
         "probe_gap":Director.PROBE_GAP,"global_gap":Director.GLOBAL_GAP,
-        "speaker_gap":Director.SPEAKER_GAP,"events":events,"weather":Weather.defaults()}
+        "speaker_gap":Director.SPEAKER_GAP,"events":events,"weather":Weather.defaults(),
+        "graphics":Rendu.defaults(),
+        "architecture":{"detailed":true,"grime":.55,"signs":DEFAULT_SIGNS.duplicate()},
+        "visuals":Visuels.defaults(),"modules":Registre.defaults()}
 
 func _number(value: Variant, lo: float, hi: float, integer: bool = true) -> bool:
     return (value is int or value is float) and is_finite(float(value)) and float(value)>=lo and float(value)<=hi and (not integer or float(value)==floorf(float(value)))
@@ -40,11 +51,38 @@ func _upgrade(candidate: Dictionary) -> Dictionary:
     if upgraded.get("version")==1:
         upgraded["weather"] = Weather.defaults()
         upgraded["version"] = 2
+    # Section ajoutée sans changer de version : un ancien fichier reçoit les
+    # valeurs par défaut, y compris pour les réglages apparus depuis.
+    if not upgraded.has("graphics"):
+        upgraded["graphics"] = {}
+    if upgraded.graphics is Dictionary:
+        upgraded.graphics.merge(Rendu.defaults())
+    # Ajouts compatibles : un profil plus ancien reçoit les valeurs par défaut.
+    if not upgraded.has("architecture"):
+        upgraded["architecture"] = defaults().architecture
+    if upgraded.get("weather") is Dictionary:
+        for key in ["start_day","season"]:
+            if not upgraded.weather.has(key):
+                upgraded.weather[key] = Weather.defaults()[key]
+    # Ajout compatible : un profil antérieur reçoit les valeurs par défaut.
+    if not upgraded.has("visuals"):
+        upgraded["visuals"] = Visuels.defaults()
+    if upgraded.get("version")==2:
+        # Les réglages de la version 2 sont gardés ; les modules partent des
+        # valeurs auparavant écrites dans le code. La flotte et le champ de
+        # vision, déjà réglables dans certains profils version 2, sont transférés.
+        upgraded["modules"] = Registre.defaults()
+        upgraded.modules.vehicules = Vehicules.reprendre(candidate.get("visuals"))
+        var graphiques: Variant = candidate.get("graphics")
+        if graphiques is Dictionary and _number(graphiques.get("champ"),50,100):
+            upgraded.modules.joueur.champ = int(graphiques.champ)
+        upgraded["version"] = 3
     return upgraded
 
 func validate(candidate: Dictionary) -> String:
+    last_error_path = []
     candidate = _upgrade(candidate)
-    if candidate.get("version")!=2:
+    if candidate.get("version")!=VERSION:
         return "Version de configuration inconnue."
     var names: Variant = candidate.get("names")
     if not (names is Array) or names.size()!=DEFAULT_NAMES.size():
@@ -64,9 +102,26 @@ func validate(candidate: Dictionary) -> String:
             return "Les intensités météo doivent être comprises entre 0 et 100 %."
     if not _number(weather.get("fog"),0,.03,false) or not _number(weather.get("traffic_factor"),.4,1,false):
         return "Le brouillard ou le ralentissement est hors limites."
-    for flag in ["rain_visible","puddles"]:
+    if not _number(weather.get("start_day"),1,365):
+        return "Le jour de départ doit être compris entre 1 et 365."
+    for flag in ["rain_visible","puddles","season"]:
         if not (weather.get(flag) is bool):
             return "Option visuelle météo invalide."
+    var erreur_graphique := Rendu.valider(candidate.get("graphics"))
+    if not erreur_graphique.is_empty():
+        return erreur_graphique
+    var architecture: Variant = candidate.get("architecture")
+    if not (architecture is Dictionary) or not (architecture.get("detailed") is bool) or not _number(architecture.get("grime"),0,1,false):
+        return "Réglages d'architecture invalides."
+    var signs: Variant = architecture.get("signs")
+    if not (signs is Array) or signs.size()!=DEFAULT_SIGNS.size():
+        return "Une enseigne est requise pour chaque immeuble."
+    for sign_text in signs:
+        if not _word(sign_text,32):
+            return "Chaque enseigne doit contenir 1 à 32 caractères."
+    var visual_error := Visuels.validate(candidate.get("visuals"))
+    if not visual_error.is_empty():
+        return visual_error
     var events: Variant = candidate.get("events")
     if not (events is Array) or events.size()!=Director.CATALOG.size():
         return "Le catalogue des rencontres doit conserver ses identifiants."
@@ -90,7 +145,7 @@ func validate(candidate: Dictionary) -> String:
         for field in ["line","accept","decline"]:
             if not _word(event.get(field),280):
                 return "Chaque réplique doit contenir 1 à 280 caractères."
-    return ""
+    return Registre.valider(candidate.get("modules",{}),last_error_path)
 
 func apply(candidate: Dictionary) -> bool:
     candidate = _upgrade(candidate)
@@ -111,10 +166,15 @@ func apply(candidate: Dictionary) -> bool:
         normalized.events[i].chance = float(normalized.events[i].chance)
     for key in normalized.weather:
         normalized.weather[key] = candidate.weather[key]
-        if key in ["seed","episode_minutes","max_drops"]:
+        if key in ["seed","episode_minutes","max_drops","start_day"]:
             normalized.weather[key] = int(normalized.weather[key])
         elif key in ["rain_chance","storm_chance","intensity","wetness","wind","fog","traffic_factor"]:
             normalized.weather[key] = float(normalized.weather[key])
+    normalized.graphics = Rendu.normaliser(candidate.graphics)
+    normalized.architecture = {"detailed":candidate.architecture.detailed,"grime":float(candidate.architecture.grime),
+        "signs":candidate.architecture.signs.map(func(value): return value.strip_edges())}
+    normalized.visuals = Visuels.normalize(candidate.visuals)
+    normalized.modules = Registre.normaliser(candidate.get("modules",{}))
     data = normalized.duplicate(true)
     return true
 

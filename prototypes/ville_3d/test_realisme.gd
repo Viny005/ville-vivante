@@ -1,0 +1,119 @@
+extends SceneTree
+## Modèles détaillés : contenu des GLB, branchement au jeu et réglages F2.
+const Personnage = preload("res://personnage_realiste.gd")
+const Vehicule = preload("res://vehicule_realiste.gd")
+const Visuels = preload("res://reglages_visuels.gd")
+const Config = preload("res://game_config.gd")
+const ANIMATIONS := ["Marche_1m05","Marche_1m40","Trot_3m20","Course_5m60","Marche_blesse","Repos","Conversation",
+    "Salut","Telephone_main_droite","Danse","Conduite_voiture","Conduite_moto","Nage_crawl","Escalade",
+    "Chute_arriere","Se_relever","Besoin_de_secours","Impact_leger"]
+var passed := 0
+var failed := 0
+
+func check(ok: bool, message: String) -> void:
+    if ok:
+        passed += 1
+        print("OK • ",message)
+    else:
+        failed += 1
+        push_error(message)
+
+func _initialize() -> void:
+    call_deferred("run")
+
+func frames(count: int) -> void:
+    for _i in count:
+        await physics_frame
+
+func run() -> void:
+    for modele: String in Visuels.ADULTES.keys()+["junior_ecolier"]:
+        var essai: Node3D = Personnage.new()
+        root.add_child(essai)
+        var complet: bool = Personnage.disponible(modele) and essai.installer(modele)
+        if complet:
+            for nom in ANIMATIONS:
+                complet = complet and essai.lecteur.has_animation(nom)
+            complet = complet and essai._visages.size()>=3 and essai.squelette.find_bone("hand_r")>=0 and essai.bras_telephone._poses.size()>=15
+        check(complet,"modèle humain complet : "+modele)
+        essai.free()
+    test_vehicules()
+    test_reglages()
+    await test_monde()
+    print("RÉSULTAT • ",passed," réussis, ",failed," échecs")
+    quit(1 if failed>0 else 0)
+
+func test_vehicules() -> void:
+    for modele: String in Visuels.VEHICULES:
+        var essai: Node3D = Vehicule.new()
+        root.add_child(essai)
+        check(essai.installer(modele,Color("#7a1f2b"),"VV 0007"),"véhicule détaillé : "+modele)
+        check(essai._roues.size()==4 and essai._stop!=null and essai._phare!=null,"roues et feux : "+modele)
+        essai.appliquer_degats(&"front",.4)
+        check(not essai.vitre_cassee(&"front") and essai.piece("parebrise").material_override==null,"pare-brise intact sous le seuil : "+modele)
+        essai.appliquer_degats(&"front",.9)
+        check(essai.piece("parebrise").material_override!=null and essai.piece("lunette").material_override==null,"bris localisé : "+modele)
+        essai.regler_feux(false,true)
+        check(essai._phare.emission_energy_multiplier==0.0,"phares éteints après un choc avant : "+modele)
+        essai.appliquer_degats(&"front",0.0)
+        check(essai.piece("parebrise").material_override==null,"réparation visible : "+modele)
+        essai.free()
+
+func test_reglages() -> void:
+    var config := Config.new()
+    var ancien := config.data.duplicate(true)
+    ancien.erase("visuals")
+    check(config.apply(ancien) and config.data.visuals==Visuels.defaults(),"ancien profil complété sans perte")
+    var brouillon := config.data.duplicate(true)
+    brouillon.modules.vehicules.flotte[1].plaque = "DLA 12 A"
+    check(config.apply(brouillon) and config.data.modules.vehicules.flotte[1].plaque=="DLA 12 A","plaque fictive modifiable")
+    var valide := config.data.duplicate(true)
+    for cas in [["distance",-1],["glass_threshold",2],["protagonists",["maya","idriss","junior_ecolier"]],["people","oui"]]:
+        brouillon = valide.duplicate(true)
+        brouillon.visuals[cas[0]] = cas[1]
+        check(not config.apply(brouillon) and config.data==valide,"réglage invalide refusé : "+cas[0])
+    brouillon = valide.duplicate(true)
+    brouillon.modules.vehicules.flotte[0].plaque = "ÉCOLE"
+    check(not config.apply(brouillon),"plaque avec accent refusée")
+
+func test_monde() -> void:
+    var world = load("res://main.tscn").instantiate()
+    root.add_child(world)
+    await frames(3)
+    var maya = world.actor()
+    check(maya.realiste!=null and maya.realiste.visible and not maya.hips.visible,"protagoniste affiché avec le modèle détaillé")
+    # Le monde conduit aussi le protagoniste ; le suspendre pendant la mesure.
+    world.set_physics_process(false)
+    var allure := {}
+    for cas in [["walk",false,&"Trot_3m20"],["run",true,&"Course_5m60"]]:
+        for _i in 40:
+            await physics_frame
+            maya.drive(Vector2(0,1),0.0,cas[1],1.0/60.0,false)
+        allure[cas[0]] = maya.realiste.lecteur.current_animation==cas[2]
+    check(allure.walk and allure.run,"allure choisie selon la vitesse")
+    maya.apply_incident(3)
+    maya.drive(Vector2.ZERO,0.0,false,1.0/60.0,false)
+    check(maya.realiste.lecteur.current_animation==&"Besoin_de_secours","besoin de secours visible")
+    maya.condition.receive_care()
+    maya.drive(Vector2.ZERO,0.0,false,1.0/60.0,true)
+    check(maya.realiste.telephone.visible and maya.realiste.bras_telephone.cible==1.0,"téléphone tenu en main")
+    var car = world.traffic.vehicles[0]
+    check(car.realiste!=null and car.realiste.conducteur!=null and car.realiste.scale==Vector3.ONE,"taxi détaillé avec conducteur")
+    car.apply_impact(Vector3(0,.6,2.1),1.0)
+    check(car.realiste.niveaux[&"front"]>.5,"les dégâts du jeu déforment le modèle détaillé")
+    car.repair_damage()
+    check(car.realiste.niveaux[&"front"]==0.0,"la réparation du jeu restaure le modèle détaillé")
+    car.position = maya.position+Vector3(0,0,70)
+    world.update_detail()
+    check(not car.realiste.visible,"silhouette simple au loin")
+    world.toggle_config_editor()
+    world.config_editor.visual_fields.people.button_pressed = false
+    var choix: Dictionary = world.config_editor.collect()
+    choix.modules.vehicules.flotte[1].vitesse = 36.0
+    choix.modules.vehicules.flotte[1].plaque = "VV 777"
+    world.apply_configuration(choix)
+    check(maya.realiste==null and maya.hips.visible,"retour aux silhouettes depuis l'atelier F2")
+    var voiture = world.traffic.vehicles[1]
+    check(is_equal_approx(world.traffic.reglages.flotte[1].vitesse,36.0) and voiture.plate_labels[0].text=="VV 777","vitesse et plaque modifiées depuis l'atelier")
+    check(voiture.realiste!=null and world.traffic.vehicles.size()==6,"nouvelle flotte habillée avec les modèles détaillés")
+    world.queue_free()
+    await frames(2)

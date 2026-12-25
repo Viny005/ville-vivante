@@ -4,12 +4,13 @@ extends RefCounted
 const MODES := ["auto","clear","rain","storm"]
 const TRANSITION := 18
 const DRY_LOOKBACK := 90
+const Soleil = preload("res://soleil.gd")
 
 static func defaults() -> Dictionary:
     return {"mode":"auto","seed":3817,"episode_minutes":180,"rain_chance":.38,
         "storm_chance":.24,"intensity":.85,"wetness":1.0,"wind":.45,
         "fog":.012,"traffic_factor":.62,"rain_visible":true,"max_drops":450,
-        "puddles":true}
+        "puddles":true,"start_day":359,"season":false}
 
 func target(episode: int, settings: Dictionary) -> float:
     match str(settings.mode):
@@ -20,7 +21,11 @@ func target(episode: int, settings: Dictionary) -> float:
         return 0.0
     var rng := RandomNumberGenerator.new()
     rng.seed = int(settings.seed)+episode*65537
-    if rng.randf()>=float(settings.rain_chance):
+    var chance := float(settings.rain_chance)
+    if bool(settings.get("season",false)):
+        var period: int = int(settings.episode_minutes)
+        chance = Soleil.chance_par_episode(int(settings.start_day)+int(episode*period/1440.0),period)
+    if rng.randf()>=chance:
         return 0.0
     var storm: bool = rng.randf()<float(settings.storm_chance)
     return float(settings.intensity)*rng.randf_range(.85,1.0) if storm else float(settings.intensity)*rng.randf_range(.38,.70)

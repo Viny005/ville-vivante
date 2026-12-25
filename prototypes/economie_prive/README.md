@@ -277,3 +277,11 @@ PR #4 : commit 20965ff0143802c4c975da299ad3535d24826d41, indépendant :
 53 contrôles Python + 17 JS + 507 Godot réussis, GO technique sans fusion.
 La branche indépendante chatgpt/economie est réservée au chantier économique,
 sans modification de developpement/regles-missions ni de la branche Claude.
+
+## Base commune mise à jour
+
+La PR #4 a été fusionnée par Merveil dans `developpement/regles-missions`
+(commit `6b976100be98305a6c928053c85d05d71180835b`). La branche
+`chatgpt/economie` récupère cette base tout en conservant le prototype
+autonome dans son propre dossier. Aucun raccord à la scène ni fusion d'une
+autre PR n'est effectué par cette opération.

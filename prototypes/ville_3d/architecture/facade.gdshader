@@ -1,0 +1,41 @@
+shader_type spatial;
+// Façades de Douala : une matière répétable, puis trois salissures qui ont une cause.
+// COLOR.r vaut 1 sous les dalles et 0 au pied du panneau (peint dans les modèles).
+uniform sampler2D couleur : source_color, repeat_enable, filter_linear_mipmap_anisotropic;
+uniform sampler2D relief : hint_normal, repeat_enable, filter_linear_mipmap_anisotropic;
+uniform sampler2D orm : repeat_enable, filter_linear_mipmap;
+uniform sampler2D salissure : repeat_enable, filter_linear_mipmap;
+uniform vec3 teinte : source_color = vec3(1.0);
+uniform float encrassement : hint_range(0.0, 1.0) = 0.55;
+uniform float humidite : hint_range(0.0, 1.0) = 0.0;
+uniform float ecaillage : hint_range(0.0, 1.0) = 1.0;
+varying float hauteur;
+
+void vertex() {
+	hauteur = (MODEL_MATRIX * vec4(VERTEX, 1.0)).y;
+}
+
+void fragment() {
+	vec3 c = texture(couleur, UV).rgb * teinte;
+	vec3 o = texture(orm, UV).rgb;
+	float coule = texture(salissure, UV * vec2(0.45, 0.31)).r;
+	float tache = texture(salissure, UV * 0.071 + vec2(0.31, 0.07)).g;
+	float grain = texture(salissure, UV * 0.53).b;
+	c *= mix(1.0, 0.84, tache * encrassement);
+	// Peinture écaillée jusqu'au ciment.
+	float nu = smoothstep(1.02, 1.06, tache * 0.75 + grain * 0.42) * ecaillage * encrassement;
+	c = mix(c, vec3(0.27, 0.25, 0.21), nu);
+	// Eau noire sous les dalles.
+	float eau = coule * smoothstep(0.05, 1.0, COLOR.r) * encrassement;
+	c = mix(c, vec3(0.055, 0.050, 0.040), eau * 0.55);
+	// Terre rouge projetée par la pluie sur le premier mètre.
+	float terre = smoothstep(1.15, 0.05, hauteur + (grain - 0.5) * 0.9);
+	c = mix(c, vec3(0.20, 0.085, 0.040), terre * 0.60 * encrassement);
+	c *= mix(1.0, 0.66, humidite);
+	ALBEDO = c;
+	AO = o.r;
+	ROUGHNESS = mix(clamp(o.g + nu * 0.2 + eau * 0.1, 0.0, 1.0), 0.38, humidite * 0.75);
+	METALLIC = o.b * (1.0 - terre);
+	NORMAL_MAP = texture(relief, UV).rgb;
+	NORMAL_MAP_DEPTH = 1.0;
+}

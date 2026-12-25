@@ -1,6 +1,6 @@
 # Akwa en 3D
 
-Essai technique original du monde ouvert Ville Vivante, réalisé avec Godot 4.8 (mode de rendu Compatibility). Il teste les décisions de gameplay du 25 décembre. La carte et l'histoire complète restent à construire.
+Essai technique original du monde ouvert Ville Vivante, réalisé avec Godot 4.8 (rendu Forward+ ; Compatibility pour le web). Il teste les décisions de gameplay du 25 décembre. La carte et l'histoire complète restent à construire.
 
 ## Lancer
 
@@ -20,13 +20,14 @@ godot --path prototypes/ville_3d
 - **G** : saluer un passant proche ou tenter de rejoindre une conversation. Les réactions ne bloquent pas le déplacement.
 - **C** : passer au protagoniste suivant. La mission reste liée au personnage qui l'a acceptée.
 - **H / N** : répondre à une rencontre spontanée ou décliner ; ignorer en poursuivant son chemin.
-- **F2** : atelier de configuration local (noms, horloge, rencontres et météo).
+- **B** : carnet (missions, situation et démarches, comptes). **M** : carte et prix des trajets. **A / E** : onglet voisin, **Échap** : retour à la rue. Le monde continue pendant ce temps.
+- **F2** : atelier de configuration local, quinze pages avec recherche.
 
 L'appel peut rester en attente pendant toute l'exploration. Pour « Je suis devant. », le joueur traverse la rue jusqu'à la tour vitrée, trouve le portail puis choisit entre transmettre un repère photographique ou corriger les tickets au commerce. Le jeu reste contrôlable pendant ces décisions. Les trois personnages Maya, Idriss et Nadia et leurs rôles sont des propositions fictives, non canoniques.
 
 Le décor d'un axe de 180 m est construit à partir de géométrie et textures originales (asphalte, enduit, béton et feuillage), avec façades, vitrages, silhouettes humaines articulées et végétation. C'est une adaptation fictive inspirée d'Akwa, non géolocalisée. Dix passants autonomes, dont deux groupes de conversation, saluent, discutent, continuent leur trajet ou réagissent à l'approche du joueur. Selon le contexte, un salut peut recevoir une réponse, une invitation, un refus ou rester sans réponse. Un modèle de conditions urbaines différencie trois secteurs, la demande de trafic et les interruptions temporaires d'eau et d'électricité. L'interface affiche les événements de test ; ils ne sont pas la reproduction d'événements réels.
 
-L’horloge avance à raison d’une journée virtuelle par heure de jeu actif (hors pause). La circulation autonome sur deux voies utilise six véhicules génériques profilés, dont deux taxis, avec plaques de jeu uniques, roues animées, feux de freinage et arrêt devant les piétons. Les extrémités de l’îlot sont encore fermées ; les voitures sont réintroduites à distance du joueur. Conduite et appels de taxi, intérieurs, horaires complets des activités et richesse de la population restent à construire. Les personnages sont stylisés. La sauvegarde Python existe séparément ; l'intégration de la sauvegarde persistante dans cette scène reste à faire. Aucun fichier de jeu tiers ou média issu du web n'est embarqué.
+L’horloge avance à raison d’une journée virtuelle par heure de jeu actif (hors pause). La circulation autonome sur deux voies utilise six véhicules génériques profilés, dont deux taxis, avec plaques de jeu uniques, roues animées, feux de freinage et arrêt devant les piétons. Les extrémités de l’îlot sont encore fermées ; les voitures sont réintroduites à distance du joueur. Conduite et appels de taxi, intérieurs, horaires complets des activités et richesse de la population restent à construire. Les personnages et véhicules détaillés remplacent les silhouettes simples à moins de 40 m. La sauvegarde Python existe séparément ; l'intégration de la sauvegarde persistante dans cette scène reste à faire. Les ressources tierces libres de l'interface (polices, icônes, carte, objets) et leurs licences sont listées dans [interface/README.md](interface/README.md).
 
 ## Contrôles automatisés
 
@@ -39,6 +40,13 @@ godot --headless --path prototypes/ville_3d --script test_incidents.gd
 godot --headless --path prototypes/ville_3d --script test_encounters.gd -- --verify
 godot --headless --path prototypes/ville_3d --script test_config.gd -- --verify
 godot --headless --path prototypes/ville_3d --script test_weather.gd -- --verify
+godot --headless --path prototypes/ville_3d --script test_rendu.gd -- --verify
+godot --headless --path prototypes/ville_3d --script test_architecture.gd -- --verify
+godot --headless --path prototypes/ville_3d --script test_realisme.gd -- --verify
+godot --headless --path prototypes/ville_3d --script residents/test_residents.gd -- --verify
+godot --headless --path prototypes/ville_3d --script residents/test_tarifs.gd
+godot --headless --path prototypes/ville_3d --script test_atelier.gd -- --verify
+godot --headless --path prototypes/ville_3d --script interface/test_interface.gd
 ```
 
 Le test lance la scène et la physique réelles, simule les commandes de déplacement et de téléphone, vérifie les changements de protagoniste, les collisions et les deux solutions sans second paiement. Les trajets jusqu'aux repères sont positionnés directement dans le test pour accélérer la vérification des interactions. Le rendu graphique interactif, les performances et le confort de la caméra en jeu doivent encore être examinés sur une machine disposant d'un affichage.
@@ -75,3 +83,11 @@ L'atelier F2 permet de modifier les noms des trois protagonistes, le rythme du t
 ### Météo et matériaux (25 décembre 2026)
 
 Le temps automatique génère des périodes pluvieuses et sèches, avec transitions et séchage. Le soleil, le ciel, le brouillard, l'humidité de la route, les flaques et la pluie sont réglés par la même simulation ; la circulation ralentit. Le visuel des gouttes et flaques peut être désactivé sans désactiver la météo. Les réglages F2 (format v2, migration depuis v1) permettent aussi de forcer les modes pour comparer les effets. Voir [météo et éclairage](../../docs/METEO_ET_ECLAIRAGE.md) pour les commandes d'export, résultats et limites.
+
+## Rendu réaliste
+
+Matières, lumière, ciel, eau et réglages graphiques : [docs/RENDU_REALISTE.md](../../docs/RENDU_REALISTE.md). Contrôle : `godot --headless --path prototypes/ville_3d --script test_rendu.gd -- --verify`.
+
+### Habitants
+
+Six cents habitants fictifs ont un foyer, un métier, des horaires, des proches et des souvenirs. Quatorze au plus apparaissent dans la rue, selon l'heure, le jour et les coupures. Bousculer quelqu'un en courant le fait réagir ; **G** permet de s'excuser avant que l'incident ne soit signalé. Saluer un vendeur ou un moto-taxi donne son prix du moment. Leurs corps reprennent les modèles détaillés ; seules les poses « téléphone » et « discuter » ont une animation. Voir [le guide d'intégration](../../docs/HABITANTS.md) et [les prix et leurs sources](../../docs/TARIFS_ET_NEGOCIATION.md).

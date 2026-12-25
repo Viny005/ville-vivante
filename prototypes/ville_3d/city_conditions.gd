@@ -8,6 +8,9 @@ const PROFILES := {
     "cour":{"label":"Habitat","base_flow":0.22,"rush_flow":0.62,"open_min":360,"close_min":1260}
 }
 var events: Array[Dictionary] = []
+var profiles: Dictionary = PROFILES.duplicate(true)
+var peaks: Array = [[420,540],[990,1140]]
+var night_flow := .3
 var weather: Dictionary = {"rain":0.0,"wetness":0.0,"traffic_factor":1.0}
 
 func sector(position: Vector3) -> String:
@@ -17,6 +20,33 @@ func sector(position: Vector3) -> String:
         return "cour"
     return "commerces"
 
+## Réglages F2 : horaires, affluence et coupures programmées. Les événements
+## créés par le jeu avec schedule_event() sont conservés.
+func regler(donnees: Dictionary) -> void:
+    for s in donnees.secteurs:
+        profiles[s.id] = {"label":s.nom,"base_flow":s.calme,"rush_flow":s.pointe,"open_min":s.ouverture,"close_min":s.fermeture}
+    peaks = [[donnees.pointe_matin_debut,donnees.pointe_matin_fin],[donnees.pointe_soir_debut,donnees.pointe_soir_fin]]
+    night_flow = donnees.nuit
+    events = events.filter(func(e): return not e.has("reglage"))
+    for c in donnees.coupures:
+        var debut: int = c.jour*DAY+c.debut
+        if schedule_event(c.secteur,c.genre,debut,c.duree):
+            events[-1]["reglage"] = c.id
+            if c.chaque_semaine:
+                events[-1]["period"] = DAY*7
+
+## Fin de l'événement en cours, ou -1. Tient compte des coupures hebdomadaires.
+func event_end(zone: String, kind: String, minute: int) -> int:
+    for event in events:
+        if event.zone!=zone or event.kind!=kind or minute<event.start:
+            continue
+        var ecoule: int = minute-event.start
+        if event.has("period"):
+            ecoule = ecoule%int(event.period)
+        if ecoule<event.end-event.start:
+            return minute-ecoule+event.end-event.start
+    return -1
+
 func schedule_event(zone: String, kind: String, start: int, duration: int) -> bool:
     if not PROFILES.has(zone) or kind not in ["power","water","road"] or start<0 or duration<1 or duration>DAY*2:
         return false
@@ -24,20 +54,17 @@ func schedule_event(zone: String, kind: String, start: int, duration: int) -> bo
     return true
 
 func active(zone: String, kind: String, minute: int) -> bool:
-    for event in events:
-        if event.zone==zone and event.kind==kind and minute>=event.start and minute<event.end:
-            return true
-    return false
+    return event_end(zone,kind,minute)>=0
 
 func conditions(zone: String, minute: int) -> Dictionary:
     if not PROFILES.has(zone) or minute<0:
         return {}
-    var profile: Dictionary = PROFILES[zone]
+    var profile: Dictionary = profiles[zone]
     var t := minute % DAY
-    var rush := (t>=420 and t<540) or (t>=990 and t<1140)
+    var rush := peaks.any(func(p): return t>=p[0] and t<p[1])
     var flow: float = profile.rush_flow if rush else profile.base_flow
     if t<360 or t>=1320:
-        flow *= .3
+        flow *= night_flow
     var road := active(zone,"road",minute)
     return {
         "sector":profile.label,"rush":rush,
