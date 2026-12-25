@@ -2,16 +2,16 @@
   "mode_emploi": "Remplacer la liste par les pull requests à contrôler (numéro et commit complet), puis pousser. Le résultat arrive en commentaire de chaque pull request.",
   "essais": [
     {
-      "pr": 5,
-      "commit": "ef2eb2aa32f2c33267df00f9e25a50110293092a"
-    },
-    {
       "pr": 7,
-      "commit": "13059bf328b3da8710734e6ed30c443000114ed4"
+      "commit": "508309932f3ec124aa4913b8bd99cb19a13151b9"
     },
     {
       "pr": 18,
-      "commit": "52f92a008823841f74acff34d46aa02edc282f76"
+      "commit": "9681809d233a3931b30566d84ddfc2cbf2dd6dd6"
+    },
+    {
+      "pr": 19,
+      "commit": "eca0607121f6bc3e9501b2c3df1e6d0cd1a46a4c"
     }
   ]
 }
