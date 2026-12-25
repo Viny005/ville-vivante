@@ -1,5 +1,5 @@
 {
-  "version": 22,
+  "version": 23,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -627,6 +627,25 @@
       ],
       "dependances": [],
       "criteres": "Photos sous licence libre avec auteur, licence et lien ; écarts avec Akwa et Bépanda classés ; aucune photo intégrée au jeu",
+      "issue": null,
+      "propose_par": "claude",
+      "generation": 0
+    },
+    "T-121": {
+      "titre": "Corriger les bâtiments d'après les photos de Douala",
+      "domaine": "architecture",
+      "priorite": 2,
+      "etat": "PRETE",
+      "fichiers": [
+        "prototypes/ville_3d/quartiers/maisons.gd",
+        "prototypes/ville_3d/quartiers/quartier.gd",
+        "prototypes/ville_3d/architecture/"
+      ],
+      "dependances": [
+        "T-018",
+        "T-120"
+      ],
+      "criteres": "Écarts les plus visibles corrigés, captures avant et après, suite complète réussie",
       "issue": null,
       "propose_par": "claude",
       "generation": 0
