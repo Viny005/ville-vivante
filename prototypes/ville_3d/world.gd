@@ -154,7 +154,7 @@ func apply_visuals() -> void:
 ## évite un va-et-vient à la limite.
 func update_detail() -> void:
     var limit: float = configuration.data.visuals.distance
-    for body in characters+pedestrians.people+residents.people+traffic.vehicles:
+    for body in everyone()+traffic.vehicles:
         if body.realiste==null:
             continue
         var distance: float = body.global_position.distance_to(actor().global_position)
@@ -230,6 +230,11 @@ func setup_marker() -> void:
 
 func actor() -> CharacterBody3D:
     return characters[player_index]
+
+## Tous les corps à pied : la circulation doit les connaître, en roulant comme
+## au moment de placer une nouvelle flotte.
+func everyone() -> Array:
+    return characters+pedestrians.people+residents.people+patrol.people
 
 func switch_person() -> void:
     if not encounters.pending.is_empty():
@@ -325,7 +330,7 @@ func _physics_process(delta: float) -> void:
     if not heard_line.is_empty():
         social_reply = heard_line
         social_time = maxf(social_time,.5)
-    traffic.tick(delta,actor().global_position,characters+pedestrians.people+residents.people+patrol.people,conditions,game_minute())
+    traffic.tick(delta,actor().global_position,everyone(),conditions,game_minute())
     social_time = maxf(0.0,social_time-delta)
     time_elapsed += delta
     update_daylight()
@@ -563,7 +568,7 @@ func apply_modules() -> void:
     conditions.regler(m.secteurs)
     pedestrians.regler(m.passants)
     mission.regler(m.mission)
-    traffic.regler(m.vehicules,characters+pedestrians.people+residents.people)
+    traffic.regler(m.vehicules,everyone())
     for body in characters:
         body.marche = m.joueur.marche
         body.course = m.joueur.course
