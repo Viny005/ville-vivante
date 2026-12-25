@@ -46,7 +46,7 @@ class SaveTests(unittest.TestCase):
         with self.assertRaises(ValueError): decode(b'{"version":1,"version":1,"state":{}}',self.runtime)
 
     def test_unknown_version(self):
-        with self.assertRaises(ValueError): decode(b'{"version":2,"state":{}}',self.runtime)
+        with self.assertRaises(ValueError): decode(b'{"version":99,"state":{}}',self.runtime)
 
     def test_reward_after_disk_reload(self):
         state = new_state()

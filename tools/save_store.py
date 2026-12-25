@@ -3,13 +3,15 @@ import json
 import os
 import tempfile
 from pathlib import Path
+from tools.daily_life import start_day, validate_world
 
 MAX_BYTES = 1024 * 1024
 
 
 def validate_state(state, runtime):
-    if not isinstance(state, dict) or set(state) != {'wallet', 'missions'}:
+    if not isinstance(state, dict) or set(state) != {'wallet', 'missions', 'world'}:
         raise ValueError('invalid state fields')
+    validate_world(state['world'])
     if type(state['wallet']) is not int or state['wallet'] < 0:
         raise ValueError('invalid wallet')
     if not isinstance(state['missions'], dict):
@@ -40,8 +42,13 @@ def decode(raw, runtime):
             result[key] = value
         return result
     obj = json.loads(raw, object_pairs_hook=unique)
-    if not isinstance(obj, dict) or set(obj) != {'version', 'state'} or type(obj['version']) is not int or obj['version'] != 1:
+    if not isinstance(obj, dict) or set(obj) != {'version', 'state'} or type(obj['version']) is not int or obj['version'] not in (1, 2):
         raise ValueError('unsupported save version')
+    if obj['version'] == 1:
+        old = obj['state']
+        if not isinstance(old, dict) or set(old) != {'wallet', 'missions'}:
+            raise ValueError('invalid legacy save')
+        obj['state'] = {**old, 'world': start_day()}
     validate_state(obj['state'], runtime)
     return obj['state']
 
@@ -77,7 +84,7 @@ class SaveStore:
     def save(self, slot, state):
         path, backup = self.paths(slot)
         validate_state(state, self.runtime)
-        raw = json.dumps({'version': 1, 'state': state}, allow_nan=False).encode()
+        raw = json.dumps({'version': 2, 'state': state}, allow_nan=False).encode()
         decode(raw, self.runtime)
         self.directory.mkdir(parents=True, exist_ok=True)
         if path.exists():

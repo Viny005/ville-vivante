@@ -1,20 +1,41 @@
-# Référence exécutable des règles de mission
+# Règles des missions et vie quotidienne
 
-Contrat provisoire indépendant du moteur et sans dépendance tierce. Ce n'est pas le jeu 3D ni une validation des choix D-01 à D-05.
+Ces modules Python servent de référence exécutable pour VV-04, VV-05, VV-08, VV-09, VV-11 et VV-14. Les quatre missions, les lieux, les horaires et les prix sont des propositions fictives. Les choix du moteur et du scénario restent ouverts.
 
-## Exécution
+## Vérification
 
-Depuis la racine du dépôt avec Python 3.10+ :
+Depuis la racine du dépôt avec Python 3.10 ou plus récent, sans paquet supplémentaire.
 
 ```sh
 python -m tools.mission_validator content/mission_proposals.json
 python -m unittest discover -s tests -v
 ```
 
-- Quatre graphes secondaires originaux proposés, non définitifs.
-- Prérequis facultatifs : liste d'IDs de missions à terminer avant acceptation. Les graphes de dépendance cycliques et les références absentes sont refusés.
-- Transition pure : accepter, avancer, suspendre, reprendre ; chemins de reprise dans le graphe. Les états terminaux ne peuvent pas être récompensés une seconde fois dans une progression séquentielle.
-- Sauvegarde JSON version 1 : trois slots, portefeuille, missions, validation au chargement, fichier précédent de secours ; renvoi d'un indicateur si le secours a été utilisé.
-- Limites : écrivain unique, pas de protection anti-triche ni de garantie contre la coupure électrique, pas de données monde/temps/position dans les sauvegardes. Aucun test de rendu ou export moteur.
+[Schéma du parcours initial et des 33 tests du socle](visuels/missions-initiales.png)
 
-Les exemples de missions conservent leur statut de propositions. La prise en charge des prérequis est démontrée par les tests et n'impose pas de dépendance narrative définitive.
+## Progression
+
+`MissionRuntime.apply` renvoie une copie de l’état. Le joueur peut accepter, avancer, suspendre ou reprendre. Les prérequis forment un graphe sans cycle. Un nœud de succès attribue une fois sa récompense. Les tentatives ultérieures sont rejetées dans cette progression.
+
+Une étape peut porter `"requires_person": "sam"`. Le joueur doit alors se trouver au portail pendant le service de Samuel pour **quitter** cette étape. Il peut revenir le lendemain sans perdre sa progression. Les personnes définies dans `tools/daily_life.py` ont un emploi du temps quotidien. L’ouverture inclut la minute de début et exclut la minute de fin.
+
+```python
+import json
+from pathlib import Path
+from tools.daily_life import interact, available
+from tools.mission_runtime import MissionRuntime, new_state
+
+runtime = MissionRuntime(json.loads(Path("content/mission_proposals.json").read_text(encoding="utf-8")))
+state = interact(runtime, new_state(300), "move", "boutique")
+state = interact(runtime, state, "buy", "carnet")
+state = interact(runtime, state, "wait", 180)
+assert state["wallet"] == 0 and available(state["world"], "bea")
+```
+
+L’heure est un nombre entier de minutes écoulées depuis minuit du premier jour. Une attente dure entre une minute et une journée. Un achat modifie ensemble le solde et l’inventaire. Les prix proviennent du catalogue.
+
+## Sauvegardes
+
+Trois emplacements locaux. Le format 2 conserve portefeuille, missions, minute, lieu et inventaire. Le format 1 est lu sans réécriture et reprend à 9 h dans la rue, inventaire vide. La première sauvegarde suivante garde le fichier original en secours. Une sauvegarde de format inconnu ou invalide est refusée. Si la lecture de secours est utilisée, conserver le fichier corrompu à part avant un nouvel enregistrement.
+
+Le système suppose un seul écrivain. Il ne garantit pas la récupération après toute coupure électrique. La géométrie, les mouvements continus et le comportement physique des personnages ne sont pas simulés ici.

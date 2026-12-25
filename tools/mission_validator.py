@@ -2,6 +2,7 @@
 import json
 import re
 import sys
+from tools.daily_life import ROUTINES
 
 
 def valid_id(value):
@@ -52,6 +53,10 @@ def validate(missions):
                 continue
             if not isinstance(node['text'], str) or not node['text'].strip():
                 errors.append(f'{label}: missing text')
+            if 'requires_person' in node:
+                person = node['requires_person']
+                if not valid_id(person) or person not in ROUTINES or kind == 'success':
+                    errors.append(f'{label}: invalid person requirement')
             if kind == 'success' and targets:
                 errors.append(f'{label}: terminal has exits')
             if kind == 'choice' and len(targets) < 2:

@@ -1,0 +1,7 @@
+.godot/
+*.uid
+__pycache__/
+*.html.tmp
+
+*.py[cod]
+/Akwa.html
