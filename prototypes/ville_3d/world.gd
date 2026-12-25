@@ -6,6 +6,25 @@ const Errand = preload("res://mission.gd")
 const FootTraffic = preload("res://pedestrians.gd")
 const Conditions = preload("res://city_conditions.gd")
 const Traffic = preload("res://traffic.gd")
+const Encounters = preload("res://encounters.gd")
+const Weather = preload("res://weather.gd")
+const RainVisual = preload("res://rain_visual.gd")
+var weather_model = Weather.new()
+var weather_state: Dictionary = {}
+var rain_visual: MultiMeshInstance3D
+const Config = preload("res://game_config.gd")
+const Editor = preload("res://config_editor.gd")
+var configuration = Config.new()
+var config_editor: PanelContainer
+var clock_anchor_minute := 702
+var clock_anchor_elapsed := 0.0
+var encounters = Encounters.new()
+var encounter_speaker: CharacterBody3D
+var city: Node3D
+var sun: DirectionalLight3D
+var sky_material: ProceduralSkyMaterial
+var scene_environment: Environment
+var lighting_minute := -1
 var traffic: Node3D
 var characters: Array[CharacterBody3D] = []
 var pedestrians
@@ -37,12 +56,17 @@ var last_signature := ""
 
 func _ready() -> void:
     test_mode = "--verify" in OS.get_cmdline_user_args()
+    if not test_mode:
+        configuration.load_file()
+    configure_encounters()
     setup_inputs()
     environment()
     var city_script = load("res://city.gd")
-    var city: Node3D = city_script.new()
+    city = city_script.new()
     add_child(city)
     city.build()
+    rain_visual = RainVisual.new()
+    add_child(rain_visual)
     pedestrians = FootTraffic.new()
     add_child(pedestrians)
     pedestrians.setup()
@@ -52,13 +76,16 @@ func _ready() -> void:
     # Événements de test scénarisés, jamais une fréquence réelle estimée.
     conditions.schedule_event("commerces","power",12*60,35)
     conditions.schedule_event("cour","water",13*60,90)
-    var names := ["Maya", "Idriss", "Nadia"]
+    var names := Config.DEFAULT_NAMES
     var colors := [Color("#445d79"),Color("#cba06c"),Color("#879374")]
     var trousers := [Color("#303d4a"),Color("#515044"),Color("#37433e")]
     var skins := [Color("#80533a"),Color("#543322"),Color("#855e41")]
     for i in names.size():
         var body = Person.new()
+        # Le nom provisoire original choisit seulement le modèle morphologique.
+        # L'identité affichée est distincte du slot et ne change pas les missions.
         body.configure(names[i],colors[i],trousers[i],skins[i])
+        body.identity = configuration.data.names[i]
         add_child(body)
         body.position = Vector3(6.5,.12,0) if i == 0 else Vector3(-6.5,.12,(-9 if i==1 else 28))
         characters.append(body)
@@ -72,6 +99,8 @@ func _ready() -> void:
     setup_marker()
     setup_hud()
     update_camera(0)
+    update_daylight()
+    update_rain(0.0)
     if not test_mode:
         Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
     update_hud()
@@ -81,8 +110,8 @@ func setup_inputs() -> void:
         "walk_forward":[KEY_W,KEY_Z,KEY_UP], "walk_back":[KEY_S,KEY_DOWN],
         "walk_left":[KEY_A,KEY_Q,KEY_LEFT], "walk_right":[KEY_D,KEY_RIGHT],
         "run":[KEY_SHIFT], "phone":[KEY_TAB], "interact":[KEY_E],
-        "later":[KEY_R], "greet":[KEY_G], "choice_one":[KEY_1], "choice_two":[KEY_2],
-        "switch_person":[KEY_C], "look_left":[KEY_J], "look_right":[KEY_L],
+        "later":[KEY_R], "greet":[KEY_G], "encounter_accept":[KEY_H], "encounter_decline":[KEY_N], "choice_one":[KEY_1], "choice_two":[KEY_2],
+        "switch_person":[KEY_C], "configure_game":[KEY_F2], "look_left":[KEY_J], "look_right":[KEY_L],
         "orbit_up":[KEY_I], "orbit_down":[KEY_K]
     }
     for action in bindings:
@@ -98,6 +127,8 @@ func environment() -> void:
     var env := Environment.new()
     var sky := Sky.new()
     var sky_mat := ProceduralSkyMaterial.new()
+    sky_material = sky_mat
+    scene_environment = env
     sky_mat.sky_top_color = Color("#98aeba")
     sky_mat.sky_horizon_color = Color("#d6d7ce")
     sky_mat.ground_horizon_color = Color("#b0ada2")
@@ -114,7 +145,7 @@ func environment() -> void:
     var world_env := WorldEnvironment.new()
     world_env.environment = env
     add_child(world_env)
-    var sun := DirectionalLight3D.new()
+    sun = DirectionalLight3D.new()
     sun.rotation_degrees = Vector3(-48,-34,0)
     sun.light_color = Color("#fff1da")
     sun.light_energy = 1.05
@@ -140,6 +171,9 @@ func actor() -> CharacterBody3D:
     return characters[player_index]
 
 func switch_person() -> void:
+    if not encounters.pending.is_empty():
+        encounters.settle("ignored")
+        end_encounter()
     characters[player_index].active = false
     player_index = (player_index + 1) % characters.size()
     characters[player_index].active = true
@@ -160,10 +194,17 @@ func _unhandled_input(event: InputEvent) -> void:
         heading -= event.relative.x*.003
         pitch = clampf(pitch - event.relative.y*.0025,-.88,.18)
     if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_ESCAPE:
+        if is_instance_valid(config_editor) and config_editor.visible:
+            close_config_editor()
+            return
         Input.mouse_mode = Input.MOUSE_MODE_VISIBLE if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED else Input.MOUSE_MODE_CAPTURED
 
 func _physics_process(delta: float) -> void:
     if characters.is_empty():
+        return
+    if Input.is_action_just_pressed("configure_game"):
+        toggle_config_editor()
+    if config_editor.visible:
         return
     if Input.is_action_just_pressed("phone"):
         phone_open = not phone_open
@@ -172,6 +213,10 @@ func _physics_process(delta: float) -> void:
         switch_person()
     if Input.is_action_just_pressed("interact"):
         action_use()
+    if Input.is_action_just_pressed("encounter_accept"):
+        answer_encounter("accepted")
+    if Input.is_action_just_pressed("encounter_decline"):
+        answer_encounter("declined")
     if Input.is_action_just_pressed("greet"):
         var reply: String = pedestrians.greet(actor().global_position)
         if not reply.is_empty():
@@ -194,8 +239,78 @@ func _physics_process(delta: float) -> void:
     traffic.tick(delta,actor().global_position,characters+pedestrians.people,conditions,game_minute())
     social_time = maxf(0.0,social_time-delta)
     time_elapsed += delta
+    update_daylight()
+    update_rain(delta)
+    if not test_mode:
+        update_encounters()
     update_camera(delta)
     update_hud()
+
+func update_daylight() -> void:
+    var minute := game_minute()
+    if lighting_minute==minute:
+        return
+    lighting_minute = minute
+    var t := minute % 1440
+    var daylight := smoothstep(330.0,420.0,float(t))*(1.0-smoothstep(1080.0,1170.0,float(t)))
+    weather_state = weather_model.sample(minute,configuration.data.weather)
+    var cloud: float = weather_state.cloud
+    var rain: float = weather_state.rain
+    sun.light_energy = lerpf(.04,1.05,daylight)*(1.0-.70*cloud)
+    scene_environment.ambient_light_energy = lerpf(.20,.66,daylight)*(1.0-.30*cloud)
+    sky_material.sky_top_color = Color("#111c30").lerp(Color("#98aeba").lerp(Color("#535f69"),cloud),daylight)
+    sky_material.sky_horizon_color = Color("#303847").lerp(Color("#d6d7ce").lerp(Color("#818c91"),cloud),daylight)
+    sky_material.ground_horizon_color = Color("#252b32").lerp(Color("#b0ada2").lerp(Color("#697478"),cloud),daylight)
+    scene_environment.fog_light_color = Color("#262f3e").lerp(Color("#b6c1bd").lerp(Color("#85949c"),cloud),daylight)
+    scene_environment.fog_density = .0025+float(configuration.data.weather.fog)*rain
+    city.update_street_lighting(t>=1080 or t<420,conditions,minute)
+    city.set_wetness(weather_state.wetness,configuration.data.weather.puddles)
+    conditions.weather = weather_state
+
+func update_rain(delta: float) -> void:
+    if rain_visual==null or weather_state.is_empty() or characters.is_empty():
+        return
+    var settings: Dictionary = configuration.data.weather
+    rain_visual.update_rain(delta,actor().global_position,weather_state.rain,weather_state.wind,settings.max_drops,settings.rain_visible)
+
+func near_encounter() -> bool:
+    if not is_instance_valid(encounter_speaker) or encounter_speaker.condition.mobility()==0.0:
+        return false
+    var offset := encounter_speaker.global_position-actor().global_position
+    return absf(offset.y)<1.5 and Vector2(offset.x,offset.z).length()<=5.0 and actor().condition.mobility()>0.0
+
+func end_encounter() -> void:
+    pedestrians.end_callout(encounter_speaker)
+    encounter_speaker = null
+
+func update_encounters() -> void:
+    var minute := game_minute()
+    if not encounters.pending.is_empty():
+        if encounters.expire(minute,player_index,near_encounter()):
+            end_encounter()
+        return
+    if phone_open or actor().condition.mobility()==0.0 or not encounters.probe_due(minute):
+        return
+    var body: CharacterBody3D = pedestrians.encounter_candidate(actor().global_position)
+    var zone: String = conditions.sector(actor().global_position)
+    var local: Dictionary = conditions.conditions(zone,minute)
+    var t := minute%1440
+    var context := {"open":local.get("open",false),"dark":(t>=1200 or t<330) and not city.lit_at(actor().global_position)}
+    var speaker_id: String = "" if body==null or conditions.sector(body.global_position)!=zone else body.identity
+    var offer: Dictionary = encounters.consider(minute,zone,context,speaker_id,player_index)
+    if not offer.is_empty():
+        encounter_speaker = body
+        pedestrians.begin_callout(body,actor().global_position,15.0)
+
+func answer_encounter(outcome: String) -> void:
+    if encounters.pending.is_empty() or phone_open:
+        return
+    var result: Dictionary = encounters.respond(outcome,game_minute(),player_index,near_encounter())
+    if not result.is_empty():
+        social_reply = str(result.speaker)+" : "+str(result.reply)
+        social_time = 5.0
+    if encounters.pending.is_empty():
+        end_encounter()
 
 func update_camera(delta: float) -> void:
     if camera == null or characters.is_empty():
@@ -304,23 +419,76 @@ func setup_hud() -> void:
     root.add_child(social_panel)
     social_panel.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT)
     social_panel.offset_left = 18
-    social_panel.offset_right = 430
+    social_panel.offset_right = 470
     social_panel.offset_bottom = -53
     social_panel.offset_top = -126
     social_panel.add_theme_stylebox_override("panel",panel_style(Color(.05,.08,.08,.86),8))
     social_label = label("",15,Color("#e6ebe2"))
     social_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
     social_panel.add_child(social_label)
-    var permanent := label("ZQSD / WASD  Marcher   •   Souris  Caméra   •   G  Saluer   •   C  Personnage   •   TAB  Téléphone",13,Color("#e9e9de"))
+    var permanent := label("ZQSD / WASD  Marcher   •   Souris  Caméra   •   G  Saluer   •   C  Personnage   •   TAB  Téléphone   •   F2  Réglages",13,Color("#e9e9de"))
     root.add_child(permanent)
     permanent.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT)
     permanent.offset_left = 18
     permanent.offset_top = -38
     permanent.offset_bottom = -15
+    config_editor = Editor.new()
+    root.add_child(config_editor)
+    config_editor.apply_requested.connect(apply_configuration)
+    config_editor.close_requested.connect(close_config_editor)
+
+func configure_encounters() -> void:
+    encounters.catalog = configuration.data.events.duplicate(true)
+    encounters.probe_gap = configuration.data.probe_gap
+    encounters.global_gap = configuration.data.global_gap
+    encounters.speaker_gap = configuration.data.speaker_gap
+
+func toggle_config_editor() -> void:
+    if config_editor.visible:
+        close_config_editor()
+        return
+    config_editor.populate(configuration.data)
+    if not configuration.last_error.is_empty():
+        config_editor.error(configuration.last_error)
+    phone_open = false
+    phone_panel.visible = false
+    config_editor.show()
+    Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+
+func close_config_editor() -> void:
+    config_editor.hide()
+    if not test_mode:
+        Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+    update_hud()
+
+func apply_configuration(candidate: Dictionary) -> void:
+    var proposed := Config.new()
+    if not proposed.apply(candidate):
+        config_editor.error(proposed.last_error)
+        return
+    # Mode vérification : pas de modification du profil utilisateur réel.
+    if not test_mode and not proposed.save_file():
+        config_editor.error(proposed.last_error)
+        return
+    if configuration.data.day_minutes!=proposed.data.day_minutes:
+        clock_anchor_minute = game_minute()
+        clock_anchor_elapsed = time_elapsed
+    configuration = proposed
+    for i in characters.size():
+        characters[i].identity = configuration.data.names[i]
+    if not encounters.pending.is_empty():
+        encounters.settle("ignored")
+        end_encounter()
+    configure_encounters()
+    lighting_minute = -1
+    update_daylight()
+    update_rain(0.0)
+    close_config_editor()
 
 func game_minute() -> int:
-    # 1 heure réelle de jeu actif = 24 heures virtuelles.
-    return 11*60+42+int(time_elapsed*.4)
+    # Valeur par défaut : 1 heure réelle de jeu actif = 24 heures virtuelles.
+    # Modifier la durée d'une journée ne fait pas sauter l'horloge en cours.
+    return clock_anchor_minute+int((time_elapsed-clock_anchor_elapsed)*1440.0/(configuration.data.day_minutes*60.0))
 
 func update_hud() -> void:
     if phone_panel == null:
@@ -344,7 +512,8 @@ func update_hud() -> void:
     var mins := game_minute()
     phone_title.text = "%02d:%02d   •   Messages" % [int(mins/60)%24,mins%60]
     var local := conditions.conditions(conditions.sector(actor().global_position),mins)
-    var alerts: Array[String] = [local.sector]
+    var weekday: String = ["Lun","Mar","Mer","Jeu","Ven","Sam","Dim"][int(mins/1440)%7]
+    var alerts: Array[String] = [local.sector,"%s %02d:%02d" % [weekday,int(mins/60)%24,mins%60],str(weather_state.get("label",""))]
     if not local.power:
         alerts.append("Coupure électrique")
     if not local.water:
@@ -352,7 +521,9 @@ func update_hud() -> void:
     district_label.text = " · ".join(alerts)
     message_label.text = mission.note
     var nearby = pedestrians.nearest(actor().global_position,2.2)
-    if social_time > 0.0:
+    if not encounters.pending.is_empty() and not phone_open:
+        social_label.text = str(encounters.pending.speaker)+" : "+str(encounters.pending.line)+ "\nH  Répondre   •   N  Décliner   •   Continuer librement"
+    elif social_time > 0.0:
         social_label.text = social_reply
     elif nearby != null:
         social_label.text = "G   Saluer "+str(nearby.identity)

@@ -87,6 +87,29 @@ func nearest(position_world: Vector3, max_distance: float = GREET_DISTANCE) -> C
         nearest_body = body
     return nearest_body
 
+## Un événement choisit un marcheur déjà présent, disponible et sur le même niveau.
+func encounter_candidate(position_world: Vector3, max_distance: float = 3.2) -> CharacterBody3D:
+    var candidate: CharacterBody3D
+    var best := max_distance
+    for state in walker_states:
+        var body: CharacterBody3D = state.body
+        if not is_instance_valid(body) or body.condition.mobility()==0.0:
+            continue
+        if _reactions[body].left>0.0 or float(_cooldown[body])>0.0 or not _within(position_world,body.global_position,best):
+            continue
+        best = Vector2(position_world.x-body.global_position.x,position_world.z-body.global_position.z).length()
+        candidate = body
+    return candidate
+
+func begin_callout(body: CharacterBody3D, position_world: Vector3, seconds: float) -> void:
+    if is_instance_valid(body) and _reactions.has(body):
+        _react(body,position_world,seconds)
+
+func end_callout(body: CharacterBody3D) -> void:
+    if is_instance_valid(body) and _reactions.has(body):
+        _reactions[body].left = 0.0
+        _cooldown[body] = GREET_SECONDS
+
 ## Le passant se tourne vers le joueur et s'arrête quelques secondes.
 ## Aucun menu modal, aucune pause, aucune récompense de mission.
 func greet(position_world: Vector3) -> String:

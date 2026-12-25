@@ -8,6 +8,7 @@ const PROFILES := {
     "cour":{"label":"Habitat","base_flow":0.22,"rush_flow":0.62,"open_min":360,"close_min":1260}
 }
 var events: Array[Dictionary] = []
+var weather: Dictionary = {"rain":0.0,"wetness":0.0,"traffic_factor":1.0}
 
 func sector(position: Vector3) -> String:
     if position.z < -28:
@@ -44,7 +45,9 @@ func conditions(zone: String, minute: int) -> Dictionary:
         "power":not active(zone,"power",minute),
         "water":not active(zone,"water",minute),
         "open":t>=profile.open_min and t<profile.close_min,
-        "road_event":road
+        "road_event":road,
+        "weather_speed":lerpf(1.0,clampf(float(weather.get("traffic_factor",1)),.4,1.0),
+            clampf(maxf(float(weather.get("rain",0)),float(weather.get("wetness",0))*.75),0,1))
     }
 
 func service(zone: String, minute: int, requires_power: bool, requires_water: bool, backup_power: bool = false) -> String:

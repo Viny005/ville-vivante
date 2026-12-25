@@ -1,0 +1,50 @@
+extends RefCounted
+## Météo de jeu déterministe, réglable et indépendante du framerate.
+## Aucun chiffre ici ne décrit les précipitations réelles de Douala.
+const MODES := ["auto","clear","rain","storm"]
+const TRANSITION := 18
+const DRY_LOOKBACK := 90
+
+static func defaults() -> Dictionary:
+    return {"mode":"auto","seed":3817,"episode_minutes":180,"rain_chance":.38,
+        "storm_chance":.24,"intensity":.85,"wetness":1.0,"wind":.45,
+        "fog":.012,"traffic_factor":.62,"rain_visible":true,"max_drops":450,
+        "puddles":true}
+
+func target(episode: int, settings: Dictionary) -> float:
+    match str(settings.mode):
+        "clear": return 0.0
+        "rain": return .58*float(settings.intensity)
+        "storm": return float(settings.intensity)
+    if episode<0:
+        return 0.0
+    var rng := RandomNumberGenerator.new()
+    rng.seed = int(settings.seed)+episode*65537
+    if rng.randf()>=float(settings.rain_chance):
+        return 0.0
+    var storm: bool = rng.randf()<float(settings.storm_chance)
+    return float(settings.intensity)*rng.randf_range(.85,1.0) if storm else float(settings.intensity)*rng.randf_range(.38,.70)
+
+func rain_at(minute: int, settings: Dictionary) -> float:
+    if minute<0:
+        return 0.0
+    var period: int = int(settings.episode_minutes)
+    var episode := int(minute/period)
+    var current := target(episode,settings)
+    if settings.mode!="auto":
+        return current
+    var previous := target(episode-1,settings)
+    return lerpf(previous,current,smoothstep(0.0,minf(float(period),TRANSITION),float(minute%period)))
+
+func sample(minute: int, settings: Dictionary) -> Dictionary:
+    var rain := rain_at(minute,settings)
+    # Mémoire déterministe des 90 dernières minutes : une route reste humide
+    # après l'averse même en cas de saut d'horloge ou de fréquence fluctuante.
+    var wet := rain
+    for offset in range(15,DRY_LOOKBACK+1,15):
+        wet = maxf(wet,rain_at(minute-offset,settings)*(1.0-float(offset)/DRY_LOOKBACK))
+    wet *= float(settings.wetness)
+    var label := "Orage" if rain>=.72 else "Pluie" if rain>.04 else "Sol humide" if wet>.08 else "Ciel dégagé"
+    return {"rain":clampf(rain,0,1),"wetness":clampf(wet,0,1),
+        "cloud":clampf(rain*1.03,0,1),"wind":float(settings.wind)*(0.35+rain*.65),
+        "traffic_factor":float(settings.traffic_factor),"label":label}

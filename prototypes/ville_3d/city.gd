@@ -7,6 +7,11 @@ var _materials: Dictionary = {}
 var _rng := RandomNumberGenerator.new()
 var _solids: StaticBody3D
 var _built := false
+var street_lights: Array[OmniLight3D] = []
+var wet_materials: Dictionary = {}
+var puddles: Array[MeshInstance3D] = []
+var puddle_material: StandardMaterial3D
+var wetness := 0.0
 
 const ROAD := Color("#3d4244")
 const PAVEMENT := Color("#b5ada0")
@@ -33,6 +38,7 @@ func build() -> void:
 	_street_details()
 	_background()
 	_finish_batches()
+	_build_puddles()
 
 
 func _solid(at: Vector3, size: Vector3, basis := Basis.IDENTITY) -> void:
@@ -78,6 +84,8 @@ func _material(color: Color, surface: String) -> StandardMaterial3D:
 			material.uv1_triplanar = true
 			material.uv1_world_triplanar = true
 			material.uv1_scale = Vector3.ONE*.32
+		if surface in ["asphalt","concrete"]:
+			wet_materials[material] = {"color":color,"roughness":material.roughness,"normal":material.normal_scale,"surface":surface}
 		_materials[key] = material
 	return _materials[key] as StandardMaterial3D
 
@@ -171,6 +179,54 @@ func _road() -> void:
 	_solid(Vector3(0, 2.4, 89.6), Vector3(70, 4.8, 0.8))
 	_solid(Vector3(-34.6, 2.4, 0), Vector3(0.8, 4.8, 180))
 	_solid(Vector3(34.6, 2.4, 0), Vector3(0.8, 4.8, 180))
+
+
+# Petites flaques originales au bord de la chaussée, à peine surélevées ;
+# elles ne modifient pas les collisions et ne sont pas un miroir planaire.
+func _build_puddles() -> void:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 5634
+	puddle_material = StandardMaterial3D.new()
+	puddle_material.albedo_color = Color(.17,.22,.25,.48)
+	puddle_material.roughness = .12
+	puddle_material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	puddle_material.cull_mode = BaseMaterial3D.CULL_DISABLED
+	for side in [-1.0,1.0]:
+		for z in [-72.0,-52.0,-31.0,-11.0,12.0,35.0,60.0,76.0]:
+			var outline: Array[Vector3] = []
+			for i in 14:
+				var angle := TAU*float(i)/14.0
+				var radius := rng.randf_range(.60,1.0)
+				outline.append(Vector3(cos(angle)*radius*.48,0,sin(angle)*radius*rng.randf_range(.72,1.2)))
+			var tool := SurfaceTool.new()
+			tool.begin(Mesh.PRIMITIVE_TRIANGLES)
+			for i in 14:
+				for point in [Vector3.ZERO,outline[(i+1)%14],outline[i]]:
+					tool.set_normal(Vector3.UP)
+					tool.add_vertex(point)
+			tool.set_material(puddle_material)
+			var instance := MeshInstance3D.new()
+			instance.mesh = tool.commit()
+			instance.position = Vector3(side*rng.randf_range(3.43,3.8),.035,z+rng.randf_range(-1,1))
+			instance.rotation.y = rng.randf_range(-.26,.26)
+			instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			instance.visible = false
+			add_child(instance)
+			puddles.append(instance)
+
+
+func set_wetness(value: float, show_puddles: bool = true) -> void:
+	wetness = clampf(value,0,1)
+	for material in wet_materials:
+		var props: Dictionary = wet_materials[material]
+		var base: Color = props.color
+		material.albedo_color = base.darkened(wetness*(.35 if props.surface=="asphalt" else .23))
+		material.roughness = lerpf(props.roughness,.24 if props.surface=="asphalt" else .42,wetness)
+		material.normal_scale = lerpf(props.normal,props.normal*.6,wetness)
+	puddle_material.albedo_color.a = lerpf(.20,.64,wetness)
+	for puddle in puddles:
+		puddle.visible = show_puddles and wetness>.40
+		puddle.scale = Vector3.ONE*lerpf(.52,1.0,wetness)
 
 
 func _grate(s: float, z: float) -> void:
@@ -384,6 +440,29 @@ func _lamp(s: float, z: float) -> void:
 	_box(Vector3(x - s * 0.66, 6.43, z), Vector3(1.45, 0.12, 0.12), METAL)
 	_box(Vector3(x - s * 1.38, 6.40, z), Vector3(0.48, 0.16, 0.24), DARK)
 	_box(Vector3(x - s * 1.38, 6.28, z), Vector3(0.36, 0.08, 0.19), Color("#f1e2bb"))
+	var light := OmniLight3D.new()
+	light.position = Vector3(x-s*1.38,5.98,z)
+	light.light_color = Color("#ffe4b4")
+	light.light_energy = 1.2
+	light.omni_range = 11.0
+	light.shadow_enabled = false
+	light.visible = false
+	add_child(light)
+	street_lights.append(light)
+
+
+func update_street_lighting(night: bool, conditions, minute: int) -> void:
+	for light in street_lights:
+		var local: Dictionary = conditions.conditions(conditions.sector(light.position),minute)
+		light.visible = night and bool(local.get("power",false))
+
+
+func lit_at(position_world: Vector3) -> bool:
+	for light in street_lights:
+		if light.visible and Vector2(light.global_position.x-position_world.x,light.global_position.z-position_world.z).length()<8.0:
+			return true
+	return false
+
 
 
 func _utility_pole(s: float, z: float) -> void:

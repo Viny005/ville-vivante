@@ -18,3 +18,7 @@ Les orientations plus récentes du propriétaire sont synthétisées dans [les d
 - Vérifier les PR ouvertes, relire les changements récents et réutiliser une branche compatible. Ne pas modifier main directement, fusionner automatiquement, force-push ou écraser les travaux concurrents.
 - Ne pas acheter, publier ni changer les permissions sans validation. Reporter les décisions critiques au propriétaire : moteur, plateformes, histoire, direction artistique, portée et budget.
 - Un résultat terminé comporte un artefact ou commit vérifié, critères de test, résultats constatés et limites. Pas de rapports répétitifs sans progrès. En cas d'accès en écriture indisponible, conserver le livrable prêt à intégrer et indiquer le blocage.
+
+## Paramètres modifiables (décision propriétaire, 25/12/2026)
+
+Pour tous les projets, viser des paramètres fonctionnels éditables dans l'interface, persistants et validés, sans modifier directement le code source. Pour Ville Vivante, chaque nouveau système doit identifier ses données éditables, identifiants stables et migrations, puis prévoir leur exposition dans l'atelier en jeu. Le code moteur, les garde-fous et secrets ne sont pas des champs d'édition arbitraire. Ne pas annoncer une capacité d'édition qui n'est pas testée ; documenter les exceptions et leur prochaine intégration. L'atelier F2 constitue le premier volet, détaillé dans [CONFIGURATION_ET_EVENEMENTS.md](CONFIGURATION_ET_EVENEMENTS.md).
