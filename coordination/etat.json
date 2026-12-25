@@ -1,5 +1,5 @@
 {
-  "version": 65,
+  "version": 66,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -1323,15 +1323,17 @@
       "etat": "PRETE",
       "fichiers": [
         "prototypes/ville_3d/reglages/graphismes.gd",
-        "prototypes/ville_3d/game_config.gd"
+        "prototypes/ville_3d/game_config.gd",
+        "prototypes/ville_3d/rendu.gd"
       ],
-      "dependances": [],
+      "dependances": [
+        "T-015"
+      ],
       "criteres": "game_config.gd ne charge plus rendu.gd, réglages F2 inchangés, anciens profils relus, suite Godot 4.8 réussie",
       "issue": null,
       "propose_par": "claude-fabrice",
       "generation": 0,
-      "pour": "claude-fabrice",
-      "reprise": "à commencer après la fusion de la PR 15"
+      "pour": "claude-fabrice"
     }
   },
   "prs": {
