@@ -1,5 +1,5 @@
 {
-  "version": 55,
+  "version": 56,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -25,8 +25,8 @@
         "coordination": 3,
         "personnages": 3
       },
-      "vu": "2026-12-25T23:38:47Z",
-      "preuve": "https://github.com/Viny005/ville-vivante/pull/22#issuecomment-8079220363",
+      "vu": "2026-12-25T23:39:35Z",
+      "preuve": "https://github.com/Viny005/ville-vivante/pull/7#issuecomment-8079236355",
       "responsable": "Viny005",
       "automatique": "2026-12-25T23:38:47Z",
       "preuve_automatique": "https://github.com/Viny005/ville-vivante/pull/22#issuecomment-8079220363"
@@ -118,7 +118,6 @@
         ".github/"
       ],
       "responsable": "Viny005",
-      "quota_jusqua": "2026-12-25T23:39:00Z",
       "fusionne": false
     },
     "antigravity": {
@@ -476,8 +475,8 @@
       "criteres": "Tests Godot et Python réussis, branchement à la rue décrit",
       "dependances": [],
       "generation": 0,
-      "expire": "2026-12-26T00:58:59Z",
-      "vu": "2026-12-25T23:28:59Z",
+      "expire": "2026-12-26T01:10:31Z",
+      "vu": "2026-12-25T23:40:31Z",
       "porteur": "chatgpt",
       "branche": "chatgpt/economie"
     },
@@ -567,8 +566,8 @@
       "propose_par": "chatgpt",
       "porteur": "claude",
       "branche": "claude/project-thread-fek69q",
-      "expire": "2026-12-26T01:03:03Z",
-      "vu": "2026-12-25T23:33:03Z",
+      "expire": "2026-12-26T01:10:26Z",
+      "vu": "2026-12-25T23:40:26Z",
       "reprise": "export local controle, workflow a pousser"
     },
     "T-103": {
@@ -860,8 +859,8 @@
       "pour": "antigravity",
       "porteur": "claude",
       "branche": "claude/project-thread-w383el",
-      "expire": "2026-12-26T01:01:35Z",
-      "vu": "2026-12-25T23:31:35Z",
+      "expire": "2026-12-26T01:12:42Z",
+      "vu": "2026-12-25T23:42:42Z",
       "reprise": "code dans sons/ambiance.gd et reglages/sons.gd, choix des sons sur Commons en cours"
     },
     "T-130": {
@@ -1172,7 +1171,7 @@
       "tache": "T-005",
       "auteur": "claude",
       "domaine": "vehicules",
-      "gerant": "antigravity",
+      "gerant": "claude-fabrice",
       "suite": "relire le dernier commit"
     },
     "7": {
@@ -1208,7 +1207,7 @@
       "tache": "T-009",
       "auteur": "claude",
       "domaine": "vehicules",
-      "gerant": "antigravity",
+      "gerant": "claude-fabrice",
       "suite": "fusionner selon FUSIONS.md"
     },
     "15": {
@@ -1228,7 +1227,7 @@
       "transferts": [],
       "titre": "Coordonner les agents : tâches sans doublon, surveillance et tests dans le cloud",
       "branche": "claude/project-thread-ilo0s1",
-      "sha": "b75cee58dbe9592f9be8bc0d315b299a4250f659",
+      "sha": "1e4ac2e5e4c2aca741e93f90d4334510a1990f45",
       "tache": "T-017",
       "auteur": "claude",
       "domaine": "coordination",
@@ -1244,7 +1243,7 @@
       "tache": "T-018",
       "auteur": "claude",
       "domaine": "architecture",
-      "gerant": "claude-code",
+      "gerant": "claude-fabrice",
       "suite": "relire le dernier commit"
     },
     "19": {
@@ -1256,7 +1255,7 @@
       "tache": "T-019",
       "auteur": "claude",
       "domaine": "habitants",
-      "gerant": "antigravity",
+      "gerant": "chatgpt",
       "suite": "relire le dernier commit"
     },
     "20": {
@@ -1268,7 +1267,7 @@
       "tache": "T-122",
       "auteur": "claude",
       "domaine": "documentation",
-      "gerant": "claude-code",
+      "gerant": "chatgpt",
       "suite": "relire le dernier commit"
     },
     "22": {
@@ -1277,19 +1276,19 @@
       "titre": "Ajouter le lexique du français de Douala et du camfranglais du jeu",
       "branche": "claude/determined-keller-3lgv4m",
       "sha": "4e24e665e1e9bee31ee88390fb09db3ab50e5aa3",
-      "tache": null,
+      "tache": "T-139",
       "auteur": "claude-fabrice",
-      "domaine": "coordination",
+      "domaine": "documentation",
       "gerant": "claude",
-      "suite": "relire le dernier commit"
+      "suite": "fusionner selon FUSIONS.md"
     },
     "23": {
       "ecartes": [],
       "transferts": [],
       "titre": "Proposer une structure pour le dépôt, les branches et le code",
       "branche": "fabrice/structure-projet",
-      "sha": "8e33683e0dc87b17f9245dfeddea6748af529347",
-      "tache": null,
+      "sha": "c1de6f00e82014cb267fb799aeae3c91c67e5fb6",
+      "tache": "T-145",
       "auteur": "claude-fabrice",
       "domaine": "coordination",
       "gerant": "chatgpt",
@@ -1301,11 +1300,11 @@
       "titre": "Ajouter le sommaire des guides",
       "branche": "fabrice/sommaire-docs",
       "sha": "bb06c3ce4b4a51eaac2b978408624929c2e20dc7",
-      "tache": null,
+      "tache": "T-142",
       "auteur": "claude-fabrice",
-      "domaine": "coordination",
+      "domaine": "documentation",
       "gerant": "claude",
-      "suite": "relire le dernier commit"
+      "suite": "fusionner selon FUSIONS.md"
     },
     "25": {
       "ecartes": [],
@@ -1313,9 +1312,9 @@
       "titre": "Ajouter l'essai de fusion combinée",
       "branche": "fabrice/essai-fusion",
       "sha": "482384d299ccbd04a560953719fcdba6a0bc54ca",
-      "tache": null,
+      "tache": "T-141",
       "auteur": "claude-fabrice",
-      "domaine": "coordination",
+      "domaine": "tests",
       "gerant": "chatgpt",
       "suite": "relire le dernier commit"
     },
@@ -1324,7 +1323,7 @@
       "transferts": [],
       "titre": "Fabriquer une version Windows jouable",
       "branche": "claude/project-thread-fek69q",
-      "sha": "ebba4cb5d88b512f5ff1740a4ab30b47d1664444",
+      "sha": "f23450bfb5fb8152cbe62055d3f4d391e225dbab",
       "tache": "T-102",
       "auteur": "claude",
       "domaine": "construction",
@@ -1340,7 +1339,31 @@
       "tache": "T-130",
       "auteur": "claude-fabrice",
       "domaine": "documentation",
-      "gerant": "claude-code",
+      "gerant": "claude",
+      "suite": "relire le dernier commit"
+    },
+    "28": {
+      "ecartes": [],
+      "transferts": [],
+      "titre": "Revue de sécurité des scripts et des contrôles GitHub (T-132)",
+      "branche": "fabrice/revue-securite",
+      "sha": "c7cc1090cd93ce3c86ecab9285441e4d2d63682d",
+      "tache": "T-132",
+      "auteur": "claude-fabrice",
+      "domaine": "securite",
+      "gerant": "claude",
+      "suite": "relire le dernier commit"
+    },
+    "29": {
+      "ecartes": [],
+      "transferts": [],
+      "titre": "Contrôler les dépendances réelles entre les scripts du jeu",
+      "branche": "fabrice/dependances",
+      "sha": "6519b90052bfaafc42f346b9931d298cc3939fd0",
+      "tache": null,
+      "auteur": "claude-fabrice",
+      "domaine": "coordination",
+      "gerant": "claude",
       "suite": "relire le dernier commit"
     }
   }
