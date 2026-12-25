@@ -45,6 +45,16 @@ if ui.traiter(event): return                     # dans _unhandled_input
 
 Toutes les clés sont dans `etat.gd`. `commandes` liste les touches de menu réellement reliées : une commande absente n'est pas proposée. Les positions de carte sont en mètres depuis 9,70° E, 4,045° N, x vers l'est, y vers le sud. `ORIGINE_CARTE` place la rue d'essai sur la vraie carte ; cette rue est fictive.
 
+## Refaire les images et la carte
+
+```sh
+godot --path prototypes/ville_3d --script interface/outils/capturer_jeu.gd -- --verify --q jeu --sortie /tmp/captures   # ou menu, f2
+python3 prototypes/ville_3d/interface/outils/telecharger_carte.py /tmp/overture
+python3 prototypes/ville_3d/interface/outils/generer_carte.py /tmp/overture
+```
+
+Importer le projet une fois avant de capturer (`godot --headless --editor --path prototypes/ville_3d --import --quit`). Dans `docs/visuels/interface/`, `jeu-*` et `atelier-*` sont des captures du prototype, situations déclenchées pour l'image ; `maquette-*` montre des écrans pas encore reliés au jeu ; `planche-*` est un document de conception.
+
 ## Règles de conception
 
 - Pas de panneau : texte posé sur la rue avec une ombre douce, fond noir en option.
