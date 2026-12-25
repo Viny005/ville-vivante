@@ -12,7 +12,7 @@ ACTIFS = ("RESERVEE", "BLOQUEE", "EN_REVUE")
 FAITS = ("VALIDEE", "INTEGREE")
 BAIL = timedelta(minutes=90)
 GRACE = timedelta(minutes=60)
-PROPOSITIONS_MAX = 10  # tâches libres proposées par un même agent
+PROPOSITIONS_MAX = 20  # tâches libres proposées par un même agent
 REPRISES_MAX = 2       # reformulations d'une tâche que tout le monde a transmise
 
 

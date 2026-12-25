@@ -32,7 +32,7 @@ python -m tools.studio proposer --agent antigravity --titre "Oiseaux au bord du 
 - Le numéro est attribué par l'outil. `--pour` indique un agent souhaité ; un autre peut la prendre s'il est libre.
 - Une bonne proposition tient en un ou deux passages, nomme ses fichiers et dit comment vérifier qu'elle est finie.
 - Où chercher : exigences VV-01 à VV-15 du cahier des charges, décisions récentes, limites écrites à la fin de chaque guide, défauts vus en relisant, tests manquants.
-- Refusé d'office : titre déjà présent, domaine inconnu, plus de dix propositions du même agent sans porteur. Économie, transactions et sauvegardes restent à ChatGPT.
+- Refusé d'office : titre déjà présent, domaine inconnu, plus de vingt propositions du même agent sans porteur. Économie, transactions et sauvegardes restent à ChatGPT.
 - Un achat, un changement de but du jeu ou une fusion se demande à Merveil, pas dans une proposition.
 
 ### Transmettre une tâche qui ne me convient pas
