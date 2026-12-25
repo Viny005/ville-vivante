@@ -66,7 +66,7 @@ cheveux et les cils en dépendent.
 
 ## Vérifications
 
-`bash scripts/verifier-ville.sh` réussit entièrement, dont 76 contrôles de `test_realisme.gd` et 29 de `test_traffic.gd` : contenu des
+`bash scripts/verifier-ville.sh` réussit entièrement, dont 76 contrôles de `test_realisme.gd` et 35 de `test_traffic.gd` : contenu des
 modèles, bris localisé, réparation, allures, téléphone, éloignement, réglages refusés ou appliqués. Vitesse du pied au
 sol mesurée à 1,04 à 1,05 m/s pour 1,05 attendu sur la marche lente des neuf premiers personnages.
 

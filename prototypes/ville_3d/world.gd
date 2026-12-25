@@ -568,7 +568,7 @@ func apply_modules() -> void:
     conditions.regler(m.secteurs)
     pedestrians.regler(m.passants)
     mission.regler(m.mission)
-    traffic.regler(m.vehicules,characters+pedestrians.people)
+    traffic.regler(m.vehicules,characters+pedestrians.people+residents.people)
     for body in characters:
         body.marche = m.joueur.marche
         body.course = m.joueur.course

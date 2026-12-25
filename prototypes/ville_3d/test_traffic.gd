@@ -90,6 +90,35 @@ func run() -> void:
     traffic.vehicles[2].position.z = 35
     await advance(180,Vector3(15,0,0),[],720)
     check(first.speed <= Traffic.MAX_SPEED*.48+.02,"réduction de vitesse dans le secteur perturbé")
+    # Voie entièrement occupée : aucun véhicule n'est posé de force.
+    var foule: Array = []
+    var voie: float = first.lane
+    for z in range(-85,86,4):
+        var gens := Node3D.new()
+        root.add_child(gens)
+        gens.position = Vector3(voie,0,z)
+        foule.append(gens)
+    var flotte: Dictionary = traffic.reglages.duplicate(true)
+    flotte.flotte[0].plaque = "VV 0100"
+    traffic.regler(flotte,foule)
+    var bloques: Array = traffic.vehicles.filter(func(v): return v.lane==voie)
+    var libres: Array = traffic.vehicles.filter(func(v): return v.lane!=voie)
+    check(bloques.size()==3 and bloques.all(func(v): return v.en_attente and not v.visible),"rue pleine : véhicules mis en attente")
+    check(libres.size()==3 and libres.all(func(v): return not v.en_attente and v.visible),"l'autre voie n'est pas touchée")
+    await advance(30,Vector3(15,0,0),foule)
+    check(bloques.all(func(v): return v.en_attente),"attente tant que l'entrée est occupée")
+    await advance(5,Vector3(voie,0,-Traffic.EDGE+5),[])
+    check(bloques.all(func(v): return v.en_attente),"aucune entrée sous les yeux du joueur")
+    await advance(900,Vector3(15,0,0),[])
+    check(bloques.all(func(v): return not v.en_attente and v.visible and v.position.z>-Traffic.EDGE),"entrée un par un quand la voie se libère")
+    # La dernière place essayée compte : une seule place libre dans la rue.
+    var seule: float = 0.0
+    for gens in foule:
+        gens.position.z = gens.position.z if absf(gens.position.z-seule)>7.0 else 500.0
+    flotte.flotte[0].plaque = "VV 0101"
+    traffic.regler(flotte,foule)
+    var poses: Array = traffic.vehicles.filter(func(v): return v.lane==voie and not v.en_attente)
+    check(poses.size()==1 and traffic.entry_clear(poses[0].position,poses[0],foule),"une place libre : un seul véhicule posé, à cet endroit")
     await autres_genres()
     print("BILAN CIRCULATION ",passed," réussis / ",failed," échecs")
     quit(1 if failed>0 else 0)

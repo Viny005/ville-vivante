@@ -78,15 +78,20 @@ func regler(donnees: Dictionary, personnes: Array = []) -> void:
     setup()
     for car in vehicles:
         # Jamais de véhicule qui apparaît sur quelqu'un : on cherche une place libre.
-        for essai in 32:
-            if entry_clear(car.position,car,personnes):
-                break
-            car.position.z = wrapf(car.position.z+5.0*car.direction,-EDGE+1.0,EDGE-1.0)
+        # Rue pleine : le véhicule attend et entre au bout de la rue dès que possible.
+        car.attendre(not _trouver_place(car,personnes))
+
+func _trouver_place(car: CharacterBody3D, personnes: Array) -> bool:
+    for essai in 33:   # 33 pas de 5 m couvrent toute la rue
+        if entry_clear(car.position,car,personnes):
+            return true
+        car.position.z = wrapf(car.position.z+5.0*car.direction,-EDGE+1.0,EDGE-1.0)
+    return false
 
 func gap_ahead(car: CharacterBody3D, people: Array) -> float:
     var gap: float = EDGE-car.position.z*car.direction
     for other in vehicles:
-        if other==car or other.direction!=car.direction or not _meme_file(other,car,car.position.x):
+        if other==car or other.en_attente or other.direction!=car.direction or not _meme_file(other,car,car.position.x):
             continue
         var ahead: float = (other.position.z-car.position.z)*car.direction
         if ahead>0:
@@ -122,6 +127,12 @@ func tick(delta: float, player: Vector3, people: Array, conditions, minute: int)
     for i in vehicles.size():
         var car := vehicles[i]
         var at_end: bool = car.position.z*car.direction >= EDGE-.12
+        if car.en_attente:
+            var place := Vector3(car.lane,.035,-EDGE*car.direction)
+            if place.distance_to(player)>RECYCLE_DISTANCE and entry_clear(place,car,people):
+                car.position = place
+                car.attendre(false)
+            continue
         if car.damage.speed_factor()==0.0:
             car.speed = 0.0
             car.animate(0,true)
@@ -171,7 +182,7 @@ func tick(delta: float, player: Vector3, people: Array, conditions, minute: int)
 
 func entry_clear(entry: Vector3, car: CharacterBody3D, people: Array) -> bool:
     for other in vehicles:
-        if other!=car and _meme_file(other,car,entry.x) and absf(other.position.z-entry.z)<other.demi_longueur+car.demi_longueur+MIN_GAP:
+        if other!=car and not other.en_attente and _meme_file(other,car,entry.x) and absf(other.position.z-entry.z)<other.demi_longueur+car.demi_longueur+MIN_GAP:
             return false
     for person in people:
         if is_instance_valid(person) and absf(person.global_position.x-entry.x)<1.6 and absf(person.global_position.z-entry.z)<car.demi_longueur+2.82:

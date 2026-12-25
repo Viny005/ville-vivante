@@ -51,7 +51,7 @@ Godot **4.8** est requis. Le premier import compresse les textures et prend plus
 
 ## 4. Atelier F2 : une seule place par réglage
 
-Configuration **version 3**, quinze pages. Les profils des versions 1 et 2 sont repris.
+Configuration **version 3**, quinze pages. Les profils des versions 1 et 2 sont repris, y compris ceux des essais du 25 décembre qui rangeaient la flotte dans `visuals.cars` et le champ de vision dans `graphics.champ`. Seule perte : une fragilité inférieure à 25 % devient la solidité maximale, 400 %.
 
 | Clé dans `configuration.data` | Contenu | Source |
 |---|---|---|
@@ -79,7 +79,7 @@ Doublons supprimés pendant la réunion :
 
 ## 6. Contrôles
 
-`scripts/verifier-ville.sh` : 53 Python, 17 JavaScript, 490 Godot, aucun échec le 25 décembre 2026. Deux tests ont suivi la suppression des doublons : `test_realisme.gd` lit la flotte dans `modules.vehicules`, `test_rendu.gd` ne compte plus les lumières propres au téléphone.
+`scripts/verifier-ville.sh` : 53 Python, 17 JavaScript, 507 Godot, aucun échec le 25 décembre 2026. Deux tests ont suivi la suppression des doublons : `test_realisme.gd` lit la flotte dans `modules.vehicules`, `test_rendu.gd` ne compte plus les lumières propres au téléphone.
 
 ## 7. Ce qui n'est pas prouvé ou pas fait
 

@@ -8,6 +8,7 @@ const Weather = preload("res://weather.gd")
 const Rendu = preload("res://rendu.gd")
 const Visuels = preload("res://reglages_visuels.gd")
 const Registre = preload("res://reglages/registre.gd")
+const Vehicules = preload("res://reglages/vehicules.gd")
 const VERSION := 3
 const FILE := "user://ville_vivante_config.json"
 ## Enseignes fictives de la rue, dans l'ordre des lots. Chacune est modifiable.
@@ -68,8 +69,13 @@ func _upgrade(candidate: Dictionary) -> Dictionary:
         upgraded["visuals"] = Visuels.defaults()
     if upgraded.get("version")==2:
         # Les réglages de la version 2 sont gardés ; les modules partent des
-        # valeurs qui étaient auparavant écrites dans le code.
+        # valeurs auparavant écrites dans le code. La flotte et le champ de
+        # vision, déjà réglables dans certains profils version 2, sont transférés.
         upgraded["modules"] = Registre.defaults()
+        upgraded.modules.vehicules = Vehicules.reprendre(candidate.get("visuals"))
+        var graphiques: Variant = candidate.get("graphics")
+        if graphiques is Dictionary and _number(graphiques.get("champ"),50,100):
+            upgraded.modules.joueur.champ = int(graphiques.champ)
         upgraded["version"] = 3
     return upgraded
 
