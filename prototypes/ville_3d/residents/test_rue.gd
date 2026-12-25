@@ -1,0 +1,291 @@
+extends SceneTree
+## godot --headless --path prototypes/ville_3d --script residents/test_rue.gd -- --verify
+## Pluie, patrouilles, loisirs et relations, dans la simulation puis dans la scène.
+const Sim = preload("res://residents/resident_sim.gd")
+const Standing = preload("res://residents/standing.gd")
+const Life = preload("res://reglages/vie_rue.gd")
+const DAY := 1440
+var passed := 0
+var failed := 0
+var world
+
+func _initialize() -> void:
+    call_deferred("run")
+
+func check(condition: bool, message: String) -> void:
+    if condition:
+        passed += 1
+        print("OK • ", message)
+    else:
+        failed += 1
+        push_error(message)
+
+func run() -> void:
+    rain()
+    relations()
+    world = load("res://main.tscn").instantiate()
+    root.add_child(world)
+    for _i in 10:
+        await physics_frame
+    world.set_physics_process(false)   # le test fait avancer la rue lui-même
+    await rain_in_street()
+    await friends_in_street()
+    await patrols()
+    print("BILAN RUE ", passed, " réussis / ", failed, " échecs")
+    quit(1 if failed > 0 else 0)
+
+# --- Simulation ----------------------------------------------------------
+
+func rain() -> void:
+    var sim := Sim.new()
+    sim.setup(600)
+    var noon := DAY+10*60
+    var covered := []
+    for amount in [0.0, .2, .4, .8]:
+        sim.set_rain(amount)
+        covered.append(range(600).filter(func(id): return sim.state_at(id, noon).raison == "pluie").size())
+    check(covered[0] == 0 and covered[1] == 0 and covered[2] > 0 and covered[3] > covered[2], "chacun réagit à sa propre limite %s" % [covered])
+    sim.set_rain(.4)
+    sim.set_rain(.35)
+    var steady: int = range(600).filter(func(id): return sim.state_at(id, noon).raison == "pluie").size()
+    sim.set_rain(.4)
+    check(steady >= covered[2] and steady == range(600).filter(func(id): return sim.state_at(id, noon).raison == "pluie").size(), "une petite variation ne fait pas entrer et sortir les gens")
+    sim.set_rain(0.0)
+    check(range(600).all(func(id): return sim.state_at(id, noon).raison != "pluie"), "après la pluie, tout reprend")
+    sim.set_rain(.9)
+    var dry := 0
+    var running := 0
+    for id in 600:
+        var state := sim.state_at(id, DAY+7*60+20)
+        dry += 1 if state.activite == "trajet_parapluie" else 0
+        running += 1 if state.activite == "trajet_pluie" else 0
+    check(dry > 0 and running > dry, "certains ont un parapluie, les autres se pressent (%d et %d)" % [dry, running])
+    var values: Dictionary = Life.defaults()
+    values.parapluies = 1.0
+    sim.configure_life(values)
+    check(range(600).all(func(id): return sim.state_at(id, DAY+7*60+20).activite != "trajet_pluie"), "la part de parapluies se règle")
+
+func relations() -> void:
+    var sim := Sim.new()
+    sim.setup(600)
+    for day in 25:
+        sim.advance(day*DAY)
+    var told := {}
+    for id in 600:
+        var item := sim.news(id, 24)
+        if not item.is_empty():
+            told[item.type] = int(told.get(item.type, 0))+1
+            if sim.news(item.avec, 24).get("avec", -1) == id:
+                told["partage"] = int(told.get("partage", 0))+1
+    check(told.get("dispute", 0) > 0 and told.get("partage", 0) > 0, "les disputes et rapprochements deviennent des nouvelles %s" % [told])
+    var spoken := {}
+    var clean := true
+    for id in 600:
+        var words := sim.confidence(id, 24*DAY+9*60)
+        if not words.is_empty():
+            spoken[words] = true
+            clean = clean and not "{" in words and not sim.resident(id).mineur
+    check(spoken.size() > 20 and clean, "des habitants racontent leur vie : « %s »" % str(spoken.keys()[0]))
+    var data = JSON.parse_string(JSON.stringify(sim.snapshot()))
+    var other := Sim.new()
+    check(other.restore(data) and other._news == sim._news, "les nouvelles sont dans l'instantané")
+    data.erase("nouvelles")
+    check(other.restore(data) and other._news.is_empty(), "un instantané plus ancien reste lisible")
+    data["nouvelles"] = {"3":{"type":"couple", "avec":99999, "jour":2}}
+    check(not other.restore(data), "nouvelle invalide refusée")
+    var adult: int = range(600).filter(func(id): return not sim.resident(id).mineur)[0]
+    var child: int = range(600).filter(func(id): return sim.resident(id).mineur)[0]
+    for day in range(30, 38):
+        for _i in 5:
+            sim.befriend(adult, "conversation", day)
+        sim.befriend(child, "conversation", day)
+    check(sim.opinion(adult, 37) >= 8.0 and sim.opinion(adult, 37) < 20.0 and sim.memories(child).is_empty(), "parler chaque jour rapproche, une fois par jour (%.1f)" % sim.opinion(adult, 37))
+    var values: Dictionary = Life.defaults()
+    for item in values.loisirs:
+        item.actif = item.id == "jouer_ludo"
+    sim.configure_life(values)
+    var others := 0
+    for id in 600:
+        others += 1 if sim.state_at(id, 40*DAY+18*60).activite in ["boire_un_verre", "manger_poisson", "football"] and sim.meeting(id).is_empty() else 0
+    check(others == 0, "les loisirs se choisissent dans l'atelier")
+
+# --- Scène ---------------------------------------------------------------
+
+func street(seconds: float, each: Callable = Callable()) -> void:
+    var cast = world.residents
+    for _i in int(seconds*60.0):
+        cast.tick(1.0/60.0, world.game_minute(), world.actor())
+        if each.is_valid():
+            each.call()
+        await physics_frame
+
+func rain_in_street() -> void:
+    var cast = world.residents
+    cast.sim.set_rain(.95)
+    await street(14.0)
+    var sheltered := 0
+    var expected := 0
+    var walls := true
+    var stalls := 0
+    for id in cast.cast:
+        var actor: Dictionary = cast.cast[id]
+        if not cast._present.has(id):
+            continue
+        var state: Dictionary = cast._present[id]
+        if state.activite in ["abriter", "attendre_eclaircie"]:
+            expected += 1
+            sheltered += 1 if absf(actor.body.position.x) > 8.2 else 0
+            walls = walls and absf(actor.body.position.x) < 9.5
+        if actor.etal != null and actor.etal.visible:
+            stalls += 1 if actor.etal.get_node("Bache").visible else -100
+    check(expected > 0 and sheltered >= expected*.7 and walls, "sous l'averse, on rejoint l'abri des façades (%d sur %d)" % [sheltered, expected])
+    check(stalls > 0, "les étals visibles sont bâchés (%d)" % stalls)
+    # Un passant à parapluie, choisi dans la population.
+    var walker := -1
+    for id in cast.sim.size():
+        var state: Dictionary = cast.sim.state_at(id, DAY+7*60+20)
+        if state.parapluie and state.lieu.begins_with("akwa/"):
+            walker = id
+            break
+    cast._present[walker] = cast.sim.state_at(walker, DAY+7*60+20)
+    cast._embody(walker, true)
+    cast._drive(walker, 1.0/60.0, world.actor().global_position)
+    check(cast.cast[walker].parapluie != null and cast.cast[walker].parapluie.visible, "le parapluie est ouvert")
+    cast._release(walker)
+    cast.sim.set_rain(0.0)
+    await street(3.0)
+    check(cast.cast.values().all(func(a): return a.parapluie == null or not a.parapluie.visible), "les parapluies se ferment quand la pluie cesse")
+
+func friends_in_street() -> void:
+    var cast = world.residents
+    var pair := []
+    for id in cast.sim.size():
+        for other in cast.sim.town.links[id]:
+            if pair.is_empty() and cast.sim.town.links[id][other].affinite >= 60.0 and not cast.sim.resident(id).mineur and not cast.sim.resident(other).mineur:
+                pair = [id, other]
+    for id in cast.cast.keys():
+        cast._release(id)
+    var base: Dictionary = cast.sim.state_at(pair[0], world.game_minute())
+    for id in pair:
+        var state: Dictionary = base.duplicate(true)
+        state.merge({"id":id, "activite":"trajet", "pose":"aucune", "dehors":true, "lieu":"akwa/rue/1", "avec":[], "raison":""}, true)
+        cast._present[id] = state
+        cast._embody(id, true)
+    var player = world.actor()
+    var a: CharacterBody3D = cast.cast[pair[0]].body
+    var b: CharacterBody3D = cast.cast[pair[1]].body
+    a.position = player.position+Vector3(0, 0, 3)
+    b.position = a.position+Vector3(0, 0, 1.4)
+    cast.sim.life.amis_saluent = 1.0
+    cast._listener = player.global_position
+    cast._talk(.02)
+    check(cast.cast[pair[0]].reaction == "discuter" and cast.cast[pair[1]].reste > 0.0, "deux proches s'arrêtent en se croisant")
+    var first: String = cast.last_line
+    cast.last_line = ""
+    cast._talk(4.0)
+    check(cast.sim.resident(pair[1]).prenom in first and cast.last_line.begins_with(cast.sim.resident(pair[1]).prenom), "l'échange s'entend : « %s » puis « %s »" % [first, cast.last_line])
+    cast.cast[pair[0]].reste = 0.0
+    cast.cast[pair[1]].reste = 0.0
+    cast._talk(.02)
+    check(cast.cast[pair[0]].reste == 0.0, "ils ne recommencent pas aussitôt")
+    # Ensemble à une table : côte à côte et face à face.
+    for i in 2:
+        var state: Dictionary = cast._present[pair[i]]
+        state.merge({"activite":"boire_un_verre", "pose":"assis", "lieu":"akwa/bar/0", "avec":[pair[1-i]]}, true)
+    cast.cast[pair[0]].but = cast._spot("akwa/bar/0", pair[0])
+    cast.cast[pair[0]].lieu = "akwa/bar/0"
+    cast.cast[pair[1]].but = cast._spot("akwa/bar/0", pair[1])
+    cast.cast[pair[1]].lieu = "akwa/bar/0"
+    a.position = cast.cast[pair[0]].but
+    b.position = cast.cast[pair[1]].but
+    for _i in 30:
+        for id in pair:
+            cast._drive(id, 1.0/60.0, player.global_position)
+        await physics_frame
+    var gap: float = cast._flat(a.position, b.position)
+    var toward := Vector2(-sin(a.direction), -cos(a.direction)).dot(Vector2(b.position.x-a.position.x, b.position.z-a.position.z).normalized())
+    check(gap > .7 and gap < 1.6 and toward > .9, "deux amis réunis se font face (%.2f m)" % gap)
+
+func patrol_for(seconds: float, minute: int, moving: bool = false) -> void:
+    for _i in int(seconds*60.0):
+        world.patrol.tick(1.0/60.0, minute+int(_i/60.0), world.actor(), world.standing, 0.0, false)
+        if moving:
+            world.actor().position.z -= 6.0/60.0
+        await physics_frame
+
+func bring_agent(gap: float) -> Dictionary:
+    var agent: Dictionary = world.patrol.agents[0]
+    agent.body.position = world.actor().position+Vector3(0, 0, gap)
+    agent.body.direction = 0.0   # regarde vers -Z, donc vers le joueur
+    agent.sens = -1.0
+    agent.etat = "ronde"
+    agent.vu = 0.0
+    return agent
+
+func patrols() -> void:
+    var patrol = world.patrol
+    var me = world.standing
+    var player = world.actor()
+    for body in world.pedestrians.people+world.residents.people:
+        body.position.x = -absf(body.position.x)
+    player.position = Vector3(6.35, .12, 10)
+    var minute := 40*100   # début d'une ronde
+    await patrol_for(2.0, minute)
+    check(patrol.agents.is_empty(), "sans recherche, pas de patrouille")
+    me.police.escalate(2, minute, "vol")
+    check(patrol.wanted(me, minute) == 1 and patrol.wanted(me, minute+30) == 0, "la ronde passe, puis s'en va")
+    await patrol_for(1.0, minute)
+    check(patrol.agents.size() == 1 and absf(patrol.agents[0].body.position.z-player.position.z) > 24.0, "l'agent arrive de loin")
+    var agent := bring_agent(9.0)
+    check(patrol.sees(agent.body, player, 0.0, false) and not patrol.sees(agent.body, player, 1.0, true), "la nuit et la pluie aident à passer inaperçu")
+    agent.body.direction = PI
+    check(not patrol.sees(agent.body, player, 0.0, false), "un agent ne voit pas dans son dos")
+    agent = bring_agent(9.0)
+    var calm: int = me.police.last_change
+    await patrol_for(7.0, minute)
+    check(agent.etat == "controle" and patrol.last_line.contains("Contrôle"), "reconnu, le joueur est contrôlé")
+    check(me.police.last_change > calm and me.police.level == 2, "être reconnu suspend le retour au calme")
+    await patrol_for(8.0, minute+7)
+    check(me.police.level == 1 and agent.etat == "ronde", "accepter le contrôle fait descendre d'un niveau")
+    # Fuir aggrave, puis semer l'agent reste possible.
+    me.police.escalate(3, minute+20, "agression")
+    patrol._respite.clear()
+    minute += 40
+    await patrol_for(1.0, minute)
+    if patrol.agents.is_empty():
+        await patrol_for(2.0, minute)
+    agent = bring_agent(2.0)
+    agent.etat = "controle"
+    agent.reste = 7.0
+    var pending: int = me.police.pending.size()
+    player.position.z -= 9.0
+    await patrol_for(.1, minute)
+    check(agent.etat == "poursuite" and me.police.pending.size() == pending+1, "s'enfuir pendant un contrôle est signalé, une fois")
+    player.position = Vector3(6.35, .12, -60)
+    await patrol_for(6.0, minute+1)
+    check(agent.etat == "ronde", "hors de vue, l'agent abandonne")
+    # Même au maximum, avec les patrouilles, le calme ramène à la normale.
+    me.police.pending.clear()
+    me.police.level = 5
+    me.police.last_change = minute
+    player.position = Vector3(0, .12, 0)
+    var zero := -1
+    for m in range(minute, minute+30*DAY):
+        # Pire cas : reconnu pendant chaque ronde.
+        if posmod(m, int(patrol.settings.ronde_intervalle)) < int(patrol.settings.ronde_duree):
+            me.police.hold(1, m)
+        me.police.tick(m)
+        if me.police.level == 0:
+            zero = m-minute
+            break
+    check(zero > 0, "même reconnu à chaque ronde, on revient de 5 à 0 (%.1f jours de jeu)" % (zero/float(DAY)))
+    me.police.escalate(4, minute, "menace_armee")
+    check(patrol.wanted(me, minute+30) == 1, "au niveau 4, un contrôle fixe reste au carrefour")
+    me.police.level = 0
+    for _i in 60*60:
+        patrol.tick(1.0/30.0, minute+30, player, me, 0.0, false)
+        if patrol.agents.is_empty():
+            break
+        if _i%4 == 0:
+            await physics_frame
+    check(patrol.agents.is_empty(), "l'affaire finie, les agents quittent la rue")

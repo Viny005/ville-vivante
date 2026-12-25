@@ -5,9 +5,11 @@ extends RefCounted
 ## Minute 0 = lundi 00:00. Même horloge que world.game_minute().
 const Population = preload("res://residents/population.gd")
 const Settings = preload("res://reglages/consequences.gd")
+const Life = preload("res://reglages/vie_rue.gd")
 const DAY := 1440
 const VERSION := 2
-const RAIN_LIMIT := .35
+const RAIN_SLACK := .12       # la pluie doit baisser d'autant avant qu'on ressorte
+const PLACE_NAMES := {"bar":"au bar", "etal":"au poisson braisé", "snack":"au snack", "terrain":"au terrain", "rue":"dehors", "berge":"au bord de l'eau", "culte":"à la chorale"}
 const FRIEND := 40.0
 const MEMORY_MAX := 6         # par habitant et par protagoniste
 const PLAYERS := 3            # Maya, Idriss, Nadia : chacun sa réputation
@@ -15,6 +17,8 @@ const EVOLVING := ["voisin", "collegue", "ami"]
 
 var town := Population.new()
 var rain := 0.0
+var felt_rain := 0.0          # pluie ressentie : suit rain avec un léger retard
+var life: Dictionary = Life.defaults()
 var forget_days := 10.0
 var _power_cut := {}
 var _day := -1
@@ -22,16 +26,19 @@ var _meetings := {}     # habitant -> {"avec", "de", "a", "activite", "lieu"} po
 var _memories := {}     # habitant -> [{"type", "poids", "jour", "source", "relais", "qui"}]
 var _blocks := {}       # métier/type de jour -> blocs horaires décodés
 var _links_changed := {}
+var _news := {}         # habitant -> {"type", "avec", "jour"}, dernière nouvelle de sa vie
 
 func setup(count: int = 600, seed_number: int = 2712) -> bool:
     if count < 1 or not town.load_data():
         return false
     town.generate(count, seed_number)
     configure(Settings.defaults())
+    configure_life(Life.defaults())
     _blocks.clear()
     _meetings.clear()
     _memories.clear()
     _links_changed.clear()
+    _news.clear()
     _day = -1
     _blocks["*/dimanche_calme"] = _decode("*", "dimanche_calme")
     for job in town.routines.metiers:
@@ -64,6 +71,29 @@ func _decode(job: String, kind: String) -> Array:
 
 func set_rain(amount: float) -> void:
     rain = clampf(amount, 0.0, 1.0)
+    felt_rain = clampf(felt_rain, rain, rain+RAIN_SLACK)
+
+## Chacun a sa limite : les plus patients restent dehors un peu plus longtemps.
+func rain_limit(id: int) -> float:
+    var stays: float = .6*float(town.residents[id].traits.patience)+.4*Population.roll(town.seed_value, id, 13)
+    return maxf(.02, float(life.pluie_seuil)+float(life.pluie_ecart)*stays)
+
+func bothered_by_rain(id: int) -> bool:
+    return rain > 0.0 and felt_rain >= rain_limit(id)
+
+func has_umbrella(id: int) -> bool:
+    return Population.roll(town.seed_value, id, 14) < float(life.parapluies)
+
+## Applique les réglages de l'atelier (reglages/vie_rue.gd).
+func configure_life(values: Dictionary) -> void:
+    life = values
+    for item in values.loisirs:
+        for option in town.routines.loisirs:
+            if option.activite == item.id:
+                option.de = "%02d:%02d" % [floori(int(item.de)/60.0), int(item.de)%60]
+                option.a = "%02d:%02d" % [floori(int(item.a)/60.0), int(item.a)%60]
+                option.cout = int(item.cout)
+                option.actif = bool(item.actif)
 
 func set_power(district: String, available: bool) -> void:
     if available:
@@ -184,15 +214,19 @@ func state_at(id: int, minute: int) -> Dictionary:
     var travel := mini(travel_minutes(before, place, block.debut, travel_mode(id, before, place)), int((block.fin-block.debut)*.5))
     var elapsed: int = minute-block.debut
     var result := {"id":id, "minute":minute, "de":before, "lieu":place, "mode":"", "avancement":1.0,
-        "fin":block.fin, "avec":block.avec, "prevu":activity, "raison":""}
+        "fin":block.fin, "avec":block.avec, "prevu":activity, "raison":"", "parapluie":false}
     if elapsed < travel:
         activity = "trajet"
         result.mode = travel_mode(id, before, place)
         result.avancement = float(elapsed)/float(travel)
     var info: Dictionary = town.activities[activity]
-    if rain >= RAIN_LIMIT and info.has("pluie"):
-        activity = info.pluie
+    if info.has("pluie") and bothered_by_rain(id):
         result.raison = "pluie"
+        if activity in ["trajet", "courses"] and has_umbrella(id):
+            result.parapluie = true   # continue son chemin
+            activity = "trajet_parapluie" if activity == "trajet" else activity
+        else:
+            activity = info.pluie
     elif info.get("courant", false) and _power_cut.has(place.get_slice("/", 0)):
         activity = "patienter_coupure"
         result.raison = "coupure"
@@ -262,7 +296,7 @@ func _favourite(id: int, day: int, rank: int, minute: int, together: bool) -> Di
         var available := (clock >= opens and clock < closes) if closes > opens else (clock >= opens or clock < closes)
         if available and closes > opens and closes-clock < 45:
             continue
-        if not available or (together and not option.groupe):
+        if not option.get("actif", true) or not available or (together and not option.groupe):
             continue
         var score := Population.roll(town.seed_value, id, day*8+rank, 20+i)
         for key in option.traits:
@@ -343,7 +377,52 @@ func _evolve_links() -> void:
             continue
         var patience: float = minf(town.residents[id].traits.patience, town.residents[other].traits.patience)
         var quarrel := Population.roll(town.seed_value, id*4099+other, _day, 6) < .10*(1.2-patience)
+        var before: String = town.links[id][other].lien
         _change_link(id, other, -14.0 if quarrel else 2.0)
+        var after: String = town.links[id][other].lien
+        if before != after:
+            _tell(id, other, "couple" if after == "couple" else "rupture" if before == "couple" else "amitie" if after == "ami" else "dispute")
+        elif quarrel:
+            _tell(id, other, "dispute")
+
+func _tell(a: int, b: int, kind: String) -> void:
+    _news[a] = {"type":kind, "avec":b, "jour":_day}
+    _news[b] = {"type":kind, "avec":a, "jour":_day}
+
+## Dernière nouvelle de la vie d'un habitant, {} si rien de récent.
+func news(id: int, day: int) -> Dictionary:
+    var item: Dictionary = _news.get(id, {})
+    return item if not item.is_empty() and day-int(item.jour) <= int(life.nouvelles_jours) else {}
+
+## Ce qu'un habitant raconte de sa vie à quelqu'un qu'il apprécie, ou "".
+func confidence(id: int, minute: int) -> String:
+    var item := news(id, floori(float(minute)/DAY))
+    var plan := meeting(id)
+    var values := {}
+    var kind := ""
+    if not plan.is_empty() and _day == floori(float(minute)/DAY) and int(plan.de) > minute%DAY \
+            and (item.is_empty() or Population.roll(town.seed_value, id, floori(minute/30.0), 15) < .5):
+        kind = "rendez_vous"
+        # Une heure dite, pas une minute : on arrondit à la demi-heure.
+        var clock := roundi(int(plan.de)/30.0)*30
+        values = {"prenom":resident(plan.avec).prenom, "lieu":PLACE_NAMES.get(str(plan.lieu).get_slice("/", 1), "dehors"),
+            "heure":"%d h%s" % [floori(clock/60.0)%24, "" if clock%60 == 0 else " 30"]}
+    elif not item.is_empty():
+        kind = item.type
+        values = {"prenom":resident(item.avec).prenom}
+    for line in life.confidences:
+        if line.id == kind:
+            return str(line.texte).format(values)
+    return ""
+
+## Parler souvent rapproche : un souvenir léger, une fois par jour et par personne.
+func befriend(id: int, kind: String, day: int, who: int = 0) -> void:
+    if resident(id).is_empty() or resident(id).mineur or not town.social.incidents.has(kind):
+        return
+    for item in memories(id):
+        if item.type == kind and int(item.jour) == day and int(item.qui) == who:
+            return
+    remember(id, kind, float(town.social.incidents[kind].memoire), day, "vu", 2, who)
 
 func _change_link(a: int, b: int, amount: float) -> void:
     var link: Dictionary = town.links[a][b]
@@ -474,7 +553,7 @@ func approach(id: int, minute: int, who: int = 0) -> Dictionary:
     if view <= -15.0:
         outcome = "declined"
         tone = "mefiant"
-    elif state.activite in ["trajet", "trajet_pluie"]:
+    elif state.activite in ["trajet", "trajet_pluie", "trajet_parapluie"]:
         outcome = "ignored" if state.avancement > .6 or r.traits.ponctualite > .7 else "accepted"
         tone = "presse" if outcome == "ignored" else "neutre"
     elif int(state.dispo) == 0:
@@ -493,6 +572,9 @@ func approach(id: int, minute: int, who: int = 0) -> Dictionary:
         tone = "attendre"
     var lines: Array = town.social.aborder[tone]
     var line: String = lines[int(Population.roll(town.seed_value, id, int(float(minute)/10.0), 8)*lines.size())]
+    if tone == "ami" and not r.mineur:
+        var secret := confidence(id, minute)
+        line = secret if not secret.is_empty() else line
     return {"issue":outcome, "ton":tone, "replique":line, "prenom":r.prenom}
 
 # --- Réactions aux incidents ---------------------------------------------
@@ -572,7 +654,13 @@ func snapshot() -> Dictionary:
     var known := {}
     for id in _memories:
         known[str(id)] = _memories[id].duplicate(true)
-    return {"version":VERSION, "graine":town.seed_value, "nombre":size(), "jour":_day, "liens":changed, "souvenirs":known}
+    return {"version":VERSION, "graine":town.seed_value, "nombre":size(), "jour":_day, "liens":changed, "souvenirs":known, "nouvelles":_news_out()}
+
+func _news_out() -> Dictionary:
+    var result := {}
+    for id in _news:
+        result[str(id)] = _news[id].duplicate()
+    return result
 
 ## Refuse un état invalide sans modifier la partie en cours.
 func restore(data: Dictionary) -> bool:
@@ -610,11 +698,24 @@ func restore(data: Dictionary) -> bool:
                     or not (item.qui is float or item.qui is int) or int(item.qui) < 0 or int(item.qui) >= PLAYERS:
                 return false
             copy.remember(id, item.type, item.poids, int(item.jour), str(item.source), int(item.relais), int(item.qui))
+    # Absent des sauvegardes antérieures : la ville reprend sans nouvelle récente.
+    var told = data.get("nouvelles", {})
+    if not told is Dictionary:
+        return false
+    for key in told:
+        var item = told[key]
+        if not str(key).is_valid_int() or copy.resident(int(str(key))).is_empty() or not item is Dictionary or not item.get("type") is String \
+                or not (item.get("avec") is float or item.get("avec") is int) or copy.resident(int(item.avec)).is_empty() \
+                or not (item.get("jour") is float or item.get("jour") is int):
+            return false
+        copy._news[int(str(key))] = {"type":item.type, "avec":int(item.avec), "jour":int(item.jour)}
+    copy.configure_life(life)
     copy.town.social = town.social if not town.social.is_empty() else copy.town.social   # garder les réglages
     town = copy.town
     _blocks = copy._blocks
     _memories = copy._memories
     _links_changed = copy._links_changed
+    _news = copy._news
     _meetings.clear()
     _day = -1
     if int(data.jour) >= 0:
