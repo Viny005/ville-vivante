@@ -9,10 +9,11 @@ Ce guide décrit uniquement ce qui est documenté ou vérifié dans le prototype
 Depuis la racine du dépôt :
 
 ```sh
+godot --headless --editor --path prototypes/ville_3d --import --quit
 godot --path prototypes/ville_3d
 ```
 
-Le moteur attendu est Godot 4.8. Le premier import des textures peut prendre plusieurs minutes. [1, 2]
+Avant le premier lancement, exécute la commande d'import en tête. Elle prépare les textures et peut prendre plusieurs minutes ; elle ne remplace pas le lancement suivant du jeu. Le moteur attendu est Godot 4.8. [1, 16]
 
 Pour le vérifier par commande, depuis la racine :
 
@@ -34,8 +35,11 @@ Le guide d'installation indique cette procédure, mais les captures et les résu
 | Courir | Maj gauche ou Maj droit | [3, 4] |
 | Regarder | Souris, ou I (haut), K (bas), J (gauche), L (droite) | [3, 4] |
 | Changer de protagoniste | C | [3, 4] |
+| Libérer ou capturer le pointeur | Échap | [3] |
 
-ZQSD et WASD sont tous pris en charge. Le personnage continue de marcher pendant l'ouverture d'un écran plein cadre ou du téléphone ; ces interfaces ne mettent pas le monde en pause. [3, 4, 5]
+ZQSD et WASD sont tous pris en charge. Le personnage peut continuer à marcher avec le téléphone ouvert : l'écran ne déclenche pas de pause. En revanche, l'ouverture du carnet ou de la carte met `movement` à zéro tant que l'écran plein cadre reste ouvert ; le monde continue de tourner derrière l'écran. [3, 4, 5]
+
+Dans la rue, Échap bascule alternativement entre le pointeur visible et le pointeur capturé. Cette touche est aussi utilisée pour fermer les écrans, selon le contexte. [3, 4]
 
 ## 3. Téléphone
 
@@ -80,14 +84,18 @@ Dans les écrans, la disposition des touches peut suivre AZERTY ou QWERTY selon 
 
 Le carnet contient trois pages dans la démonstration : situation, comptes et missions. Les informations de comptes suivent les mouvements enregistrés par l'écran. [5, 9]
 
+Avec le carnet ou la carte ouvert, le personnage s'arrête. Fermer l'écran avec Échap remet la rue au premier plan et autorise de nouveau les mouvements. [3, 4, 5]
+
 ## 5. Interagir avec les passants
 
 | Situation | Touche | Effet | Source |
 |---|---|---|---|
-| Examiner ou accepter une offre | E | Examine ou accepte selon le contexte | [1, 3, 4] |
+| Examiner un repère proche | E | Examine le repère de mission lorsqu'il est assez proche | [3] |
 | Saluer | G | Salue un personnage ou prépare une interaction | [1, 3, 4] |
 | Répondre à une interpellation | H | Accepte la rencontre | [3, 4, 11] |
 | Décliner une interpellation | N | Refuse la rencontre | [3, 4, 11] |
+
+Dans la rue, Échap libère ou capture le pointeur de la souris. Cette bascule ne remplace pas les touches de rencontre : une interpellation est acceptée avec H ou refusée avec N. [3, 11]
 
 Une interpellation peut être ignorée en continuant à marcher ou en changeant de protagoniste. Les rencontres ne sont pas promises : un contexte favorable crée une possibilité de tirage. Une offre expire après sa durée virtuelle. [11]
 
@@ -97,7 +105,7 @@ Une fenêtre d'interpellation est courte et peut être portée par un passant d�
 
 La mission de démonstration a pour scénario une cliente qui cherche un atelier et demande au joueur de retrouver le portail noir de Samuel. Le joueur doit se rendre au repère indiqué, chercher Samuel pendant son service, puis répondre aux choix proposés. [12]
 
-La mission peut être acceptée, suspendue ou reprise : les étapes déjà réussies ne doivent pas être payées une seconde fois, et une tentative ultérieure incompatible avec l'état est refusée. La progression doit rester possible sans perdre les étapes déjà franchies. [12]
+Les règles Python de `MissionRuntime` permettent d'accepter, suspendre ou reprendre une mission : les étapes déjà réussies ne doivent pas être payées une seconde fois, et une tentative ultérieure incompatible avec l'état est refusée. Cette suspension/reprise n'est pas encore une commande livrée depuis la scène jouable du prototype. [12, 18]
 
 Les lieux, horaires et montants de la mission sont fictifs. Ils constituent un protocole de test, pas une réservation ou un tarif réel. [12]
 
@@ -144,7 +152,7 @@ Les choix du menu Réglages d'accessibilité ne sont pas tous enregistrés entre
 
 ## 8. Argent, transport et négociation
 
-La ville utilise des FCFA entiers, avec trois portefeuilles pour le joueur : espèces, compte mobile fictif et banque. La caisse, les missions et les achats sont prévus comme des transactions vérifiées, mais tous les systèmes ne sont pas encore reliés à la scène. [12, 14]
+La décision de conception prévoit des FCFA entiers et trois portefeuilles pour le joueur : poche ou espèces, compte mobile fictif et banque. Dans l'état actuel de l'interface, les trois soldes sont initialisés à zéro : ils ne constituent pas encore un système économique jouable. Ils sont un modèle prévu, pas une caisse, un paiement ou une sauvegarde complète déjà reliés à la scène. [17, 8]
 
 Les exemples de prix dans le prototype sont des estimations à faire vérifier par des habitants de Douala. Un taxi partagé, un dépôt ou une moto-taxi peuvent avoir des prix différents selon la distance, la nuit, la pluie, la pointe, la pénurie de carburant et le quartier. Les pourcentages de variation sont des estimations, pas des relevés officiels. [13]
 
@@ -192,3 +200,9 @@ La négociation de prix existe dans les modules de jeu et dans l'atelier, mais u
 [14] `docs/HABITANTS.md` — réputation, population, police, démarches, argent fictif et limites.
 
 [15] `docs/METEO_ET_ECLAIRAGE.md` — météo éditable, rendu, export hors moteur, tests et limites.
+
+[16] `README.md` — import initial du projet Godot et lancement depuis la racine.
+
+[17] `docs/DECISIONS_RECENTES.md` — décisions économiques, notamment FCFA entiers, cash, banque et portefeuille mobile fictif.
+
+[18] `tools/mission_runtime.py` — règles Python d'acceptation, suspension, reprise et progression des missions ; elles ne sont pas toutes reliées à la scène jouable.
