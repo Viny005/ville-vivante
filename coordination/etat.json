@@ -1,5 +1,5 @@
 {
-  "version": 19,
+  "version": 20,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -294,7 +294,7 @@
       "dependances": [],
       "generation": 0,
       "issue": "https://github.com/Viny005/ville-vivante/pull/7",
-      "sha": "13059bf328b3da8710734e6ed30c443000114ed4",
+      "sha": "508309932f3ec124aa4913b8bd99cb19a13151b9",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/7",
       "relecteur": "chatgpt",
       "porteur": "claude",
@@ -305,7 +305,7 @@
       "titre": "Prix et dialogues vérifiés",
       "domaine": "habitants",
       "priorite": 1,
-      "etat": "VALIDEE",
+      "etat": "INTEGREE",
       "fichiers": [
         "prototypes/ville_3d/residents/pricing.gd",
         "prototypes/ville_3d/reglages/tarifs.gd"
@@ -323,7 +323,8 @@
       },
       "relecteur": "codex",
       "porteur": "claude",
-      "branche": "claude/tarifs-dialogues-1798225424"
+      "branche": "claude/tarifs-dialogues-1798225424",
+      "fusion": "29bf9138567e73ad5fc6ecf77d2200500f60d46d"
     },
     "T-009": {
       "titre": "Espaces dans les plaques",
@@ -392,7 +393,7 @@
       "dependances": [],
       "generation": 0,
       "issue": "https://github.com/Viny005/ville-vivante/pull/18",
-      "sha": "52f92a008823841f74acff34d46aa02edc282f76",
+      "sha": "9681809d233a3931b30566d84ddfc2cbf2dd6dd6",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/18",
       "relecteur": "chatgpt",
       "porteur": "claude",
@@ -457,7 +458,7 @@
       "vu": "2026-12-25T19:45:08Z",
       "porteur": "claude",
       "branche": "claude/project-thread-ilo0s1",
-      "sha": "87272e3f917adf05a4eb2097f4263b05cc8dce6c",
+      "sha": "8abec1867d0dfc628bf06757096b9d69889d66e8",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/16",
       "relecteur": "chatgpt"
     },
@@ -573,6 +574,28 @@
         "lien": "https://github.com/Viny005/ville-vivante/commit/6ccca94956384804cd79443b0f922c95e710c3c9#commitcomment-217210526"
       },
       "expire": "2026-12-25T21:34:22Z"
+    },
+    "T-019": {
+      "titre": "Agents de patrouille détaillés",
+      "domaine": "habitants",
+      "priorite": 1,
+      "etat": "EN_REVUE",
+      "fichiers": [
+        "tools/modeles/uniforme.py"
+      ],
+      "criteres": "Modèles femme et homme en tenue fictive, tests réussis",
+      "dependances": [
+        "T-005",
+        "T-007"
+      ],
+      "issue": "https://github.com/Viny005/ville-vivante/pull/19",
+      "propose_par": "claude",
+      "generation": 0,
+      "porteur": "claude",
+      "branche": "claude/agents-patrouille",
+      "sha": "eca0607121f6bc3e9501b2c3df1e6d0cd1a46a4c",
+      "preuve": "https://github.com/Viny005/ville-vivante/pull/19",
+      "relecteur": "chatgpt"
     }
   }
 }
