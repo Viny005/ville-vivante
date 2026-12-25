@@ -4,6 +4,13 @@ Scène séparée : `prototypes/ville_3d/quartiers/bepanda.tscn`. Elle n'est reli
 principale, ni à un chargement de secteurs, ni à une sauvegarde. Ces deux derniers points
 restent à ChatGPT.
 
+Vraies captures du jeu, prises dans Godot 4.8 sans carte graphique :
+
+![Canal](visuels/bepanda-canal.jpg)
+![Ruelle, 16 h](visuels/bepanda-ruelle.jpg)
+![Orage](visuels/bepanda-pluie.jpg)
+![Nuit](visuels/bepanda-nuit.jpg)
+
 ## Lancer
 
 Ouvrir `prototypes/ville_3d` dans Godot 4.8, ouvrir `quartiers/bepanda.tscn`, puis F6. En ligne de commande :
@@ -56,7 +63,7 @@ Un gestionnaire de secteurs peut donc l'instancier, appeler `build()` puis le li
 - `world.gd` : la variable `quartier` remplace le texte « akwa » écrit en dur.
 - `monde_interface.gd` : l'origine de la carte devient une variable.
 - `architecture/` : une option adapte les salissures et le relief des murs à un terrain en pente. Akwa ne l'utilise pas.
-- `reglages/registre.gd` : une ligne pour la nouvelle page.
+- `reglages/registre.gd` : une liste `QUARTIERS` pour la nouvelle page.
 
 ## Limites
 
