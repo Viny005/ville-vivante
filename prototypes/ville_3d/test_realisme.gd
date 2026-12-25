@@ -160,5 +160,14 @@ func test_monde() -> void:
     var voiture = world.traffic.vehicles[1]
     check(is_equal_approx(world.traffic.reglages.flotte[1].vitesse,36.0) and voiture.plate_labels[0].text=="VV 777","vitesse et plaque modifiées depuis l'atelier")
     check(voiture.realiste!=null and world.traffic.vehicles.size()==world.traffic.reglages.flotte.size(),"nouvelle flotte habillée avec les modèles détaillés")
+    # « Conducteurs visibles » : le client de la moto-taxi suit l'option, dans les deux sens.
+    var visuels: Dictionary = world.configuration.data.visuals.duplicate(true)
+    var moto = world.traffic.vehicles.filter(func(v): return v.genre=="moto_taxi" and v.direction>0)[0]
+    var suivi := []
+    for visible in [true,false,true]:
+        visuels.drivers = visible
+        world.traffic.configurer(visuels)
+        suivi.append(moto.realiste.passager!=null and moto.realiste.conducteur!=null if visible else moto.realiste.passager==null and moto.realiste.conducteur!=null)
+    check(suivi==[true,true,true],"client de moto-taxi retiré puis remis avec l'option F2")
     world.queue_free()
     await frames(2)

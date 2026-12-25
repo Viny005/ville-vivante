@@ -301,7 +301,8 @@ func habiller(modele: String, peinture: Color, plaque: String, conducteur: Strin
         label.text = plaque
     for node in taxi_sign:
         node.visible = is_taxi
-    var voulu := {"modele":modele,"peinture":peinture,"plaque":plaque,"conducteur":conducteur} if detaille else {}
+    var client := genre=="moto_taxi" and passagers and direction>0 and not conducteur.is_empty()
+    var voulu := {"modele":modele,"peinture":peinture,"plaque":plaque,"conducteur":conducteur,"client":client} if detaille else {}
     if voulu==aspect:
         return
     aspect = voulu
@@ -319,7 +320,7 @@ func habiller(modele: String, peinture: Color, plaque: String, conducteur: Strin
     realiste = essai
     if not conducteur.is_empty():
         realiste.asseoir(conducteur)
-        if genre=="moto_taxi" and passagers and direction>0:
+        if client:
             realiste.prendre_passager(CLIENTS[plaque.hash()%CLIENTS.size()])
     _montrer_simple(false)
     refresh_damage()

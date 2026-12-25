@@ -8,6 +8,8 @@ const BORD := 4.40                 ## limite de chaussée utilisable, en mètres
 const VUE := 26.0                  ## distance à laquelle un obstacle est contourné
 const VITESSE_POUSSEE := .8
 const VITESSE_REMORQUE := 3.4
+const CORDE := 2.4
+const MARGE_CHOC := .05
 const DUREE_ACCROCHE := 6.0
 const PATIENCE_REMORQUE := 120.0
 const DUREE_CHUTE := .55
@@ -145,10 +147,13 @@ func _suivre_panne(car: Node3D, c: Dictionary, joueur: Vector3) -> void:
                 c.tracteur = null
                 _passer(c,"reparation")
             elif c.temps>=DUREE_ACCROCHE:
+                # La corde se noue à la distance réelle : rien n'est déplacé d'un coup.
+                c.corde = _devant(car,c.tracteur)-car.demi_longueur-c.tracteur.demi_longueur
                 _passer(c,"remorque")
         "remorque":
             if not _valide(c.tracteur):
                 c.tracteur = null
+                c.erase("corde")
                 _passer(c,"attente")
             elif c.tracteur.position.z*c.tracteur.direction>=circulation.EDGE-.6 and car.position.distance_to(joueur)>circulation.RECYCLE_DISTANCE:
                 # Au garage : il reviendra réparé par l'entrée de la rue.
@@ -179,7 +184,7 @@ func _devant(car: Node3D, autre: Node3D) -> float:
     return (autre.position.z-car.position.z)*car.direction
 
 func _ecart_remorque(car: Node3D, tracteur: Node3D) -> float:
-    return car.demi_longueur+tracteur.demi_longueur+2.4
+    return car.demi_longueur+tracteur.demi_longueur+(float(cas[car].get("corde",CORDE)) if cas.has(car) else CORDE)
 
 func _choisir_tracteur(car: Node3D) -> Node3D:
     for v: Node3D in circulation.vehicles:
@@ -228,27 +233,50 @@ func ligne(car: Node3D) -> float:
             voulue = minf(voulue,libre)
     return cote*voulue
 
-## Une personne entre le tracteur et le véhicule tiré : tout s'arrête.
-func passage_occupe(car: Node3D, personnes: Array) -> bool:
+## Une personne entre le tracteur et le véhicule tiré, ou contre celui-ci.
+## anticipe : compter aussi celles qui vont y entrer, pour freiner en douceur.
+func passage_occupe(car: Node3D, personnes: Array, anticipe: bool = false) -> bool:
     var tire := client(car)
     if tire==null or phase(tire)!="remorque":
         return false
     for personne in personnes:
-        if is_instance_valid(personne) and absf(personne.global_position.x-tire.position.x)<tire.demi_largeur+.5:
-            var avance: float = (personne.global_position.z-tire.position.z)*tire.direction
+        if not is_instance_valid(personne):
+            continue
+        var place: Vector3 = personne.global_position
+        if anticipe and personne is CharacterBody3D:
+            place += personne.velocity*.65
+        if absf(place.x-tire.position.x)<tire.demi_largeur+.5 and absf(place.y-tire.position.y)<1.8:
+            var avance: float = (place.z-tire.position.z)*tire.direction
             if avance>-tire.demi_longueur-.3 and avance<_ecart_remorque(tire,car):
                 return true
     return false
 
-## Le véhicule tiré suit son tracteur, à distance constante.
+## Distance que l'attelage peut parcourir sans que le véhicule tiré touche quoi
+## que ce soit. C'est une borne dure : elle ne dépend ni du freinage ni du pas.
+func course_libre(tracteur: Node3D, personnes: Array, distance: float) -> float:
+    var tire := client(tracteur)
+    if tire==null or phase(tire)!="remorque" or distance<=0.0:
+        return distance
+    if passage_occupe(tracteur,personnes):
+        return 0.0
+    # Regarder un peu plus loin que le pas : un pas infime ne suffit pas à
+    # déclencher la détection et ferait avancer l'attelage millimètre par millimètre.
+    var choc: KinematicCollision3D = tire.move_and_collide(Vector3(0,0,(distance+MARGE_CHOC)*tire.direction),true)
+    return distance if choc==null else clampf(choc.get_travel().z*tire.direction-MARGE_CHOC,0.0,distance)
+
+## Le véhicule tiré suit son tracteur, à longueur de corde constante. L'avance a
+## déjà été bornée par course_libre ; l'écart latéral s'arrête au premier contact.
 func tirer_client(tracteur: Node3D, parcouru: float) -> void:
     var tire := client(tracteur)
     if tire==null or phase(tire)!="remorque":
         return
     tire.speed = tracteur.speed
-    tire.position.z = tracteur.position.z-_ecart_remorque(tire,tracteur)*tracteur.direction
     var avant: float = tire.position.x
-    tire.position.x = lerpf(avant,tracteur.position.x,1.0-exp(-parcouru*.35))
+    if parcouru>0.0:
+        tire.position.z = tracteur.position.z-_ecart_remorque(tire,tracteur)*tracteur.direction
+        var ecart := lerpf(avant,tracteur.position.x,1.0-exp(-parcouru*.35))-avant
+        if absf(ecart)>.0001:
+            tire.move_and_collide(Vector3(ecart,0,0))
     tire.orienter(tire.position.x-avant,parcouru)
     tire.animate(parcouru,parcouru<.0001)
     if tire.realiste!=null and tire.realiste.visible:

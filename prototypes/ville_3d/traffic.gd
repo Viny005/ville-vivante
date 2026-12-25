@@ -169,7 +169,7 @@ func tick(delta: float, player: Vector3, people: Array, conditions, minute: int)
             limit *= reglages.facteur_travaux
         var imposee: float = aleas.limite(car)
         limit = minf(limit,imposee) if car.damage.speed_factor()>0.0 else imposee
-        if aleas.passage_occupe(car,people):
+        if aleas.passage_occupe(car,people,true):
             limit = 0.0
         var gap := gaps[i]
         # Freinage progressif puis immobilisation ; la distance restante est
@@ -180,11 +180,14 @@ func tick(delta: float, player: Vector3, people: Array, conditions, minute: int)
         var before: float = car.speed
         car.speed = move_toward(car.speed,desired,delta*(float(fiche.reprise) if desired>car.speed else float(fiche.freinage)))
         var distance := minf(car.speed*delta,allowed)
+        var libre: float = aleas.course_libre(car,people,distance)
+        var retenu := libre<distance-.0001
+        distance = libre
         var prior: Vector3 = car.position
         # Changement de ligne progressif ; très lent, à l'arrêt derrière un obstacle.
         var ecart: float = aleas.ligne(car)-car.position.x
         var lateral := 0.0
-        if absf(ecart)>.001 and imposee>0.0:
+        if absf(ecart)>.001 and imposee>0.0 and not retenu:
             lateral = clampf(ecart,-1.0,1.0)*minf(1.0,delta*maxf(.32*car.speed,.45 if gap<5.0 or aleas.en_cours(car) else 0.0)/absf(clampf(ecart,-1.0,1.0)))
         var collision := car.move_and_collide(Vector3(lateral,0,distance*car.direction))
         var travelled := absf(car.position.z-prior.z)

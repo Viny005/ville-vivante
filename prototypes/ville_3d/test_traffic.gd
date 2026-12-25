@@ -194,12 +194,65 @@ func pannes() -> void:
     for _i in 130:
         await advance(30,joueur,[],900)
         if traffic.aleas.phase(panne)=="remorque":
+            if not remorque:
+                await obstacles_remorquage(panne,tracteur,joueur)
             remorque = true
             ecart = maxf(ecart,absf(traffic.aleas._devant(panne,tracteur)-traffic.aleas._ecart_remorque(panne,tracteur)))
         if not traffic.aleas.en_cours(panne):
             break
     check(remorque and ecart<.05,"remorquage à distance constante")
     check(panne.en_attente and panne.damage.level(&"front")==0.0,"emmenée au garage, réparée hors de la rue")
+
+## Un obstacle entre dans le passage alors que l'attelage roule déjà.
+func obstacles_remorquage(tire, tracteur, joueur: Vector3) -> void:
+    await advance(150,joueur,[],900)
+    var sens: float = tire.direction
+    check(tracteur.speed>2.0 and is_equal_approx(tire.speed,tracteur.speed),"l'attelage roule")
+    # Habitant à 5 cm devant la carrosserie du véhicule tiré, à pleine vitesse.
+    tracteur.speed = 3.4
+    var habitant := Node3D.new()
+    root.add_child(habitant)
+    habitant.global_position = tire.position+Vector3(0,0,(tire.demi_longueur+.05)*sens)
+    var depart: float = tire.position.z
+    var tenu := true
+    for _k in 90:
+        await advance(1,joueur,[habitant],900)
+        tenu = tenu and absf(tire.position.z-depart)<.001
+    check(tenu and tracteur.speed==0.0,"remorquage figé dès le premier pas devant un habitant")
+    # Même avec un pas de temps énorme.
+    tracteur.speed = 3.4
+    traffic.tick(1.0,joueur,[habitant],weather,900)
+    check(absf(tire.position.z-depart)<.001,"arrêt certain même avec un grand pas de temps")
+    habitant.free()
+    await advance(120,joueur,[],900)
+    check((tire.position.z-depart)*sens>.5,"le remorquage reprend quand le passage est libre")
+    # Obstacles physiques absents de la liste des personnes : caisse, puis moto.
+    var caisse := StaticBody3D.new()
+    var forme := CollisionShape3D.new()
+    forme.shape = BoxShape3D.new()
+    forme.shape.size = Vector3(.6,1.2,.4)
+    forme.position.y = .7
+    caisse.add_child(forme)
+    root.add_child(caisse)
+    var moto = traffic.vehicles.filter(func(v): return v.genre=="moto_taxi")[0]
+    for obstacle: Node3D in [caisse,moto]:
+        var epaisseur: float = .2 if obstacle==caisse else moto.demi_longueur
+        if obstacle==moto:
+            moto.attendre(false)
+            traffic.aleas.cas[moto] = {"genre":"chute","phase":"au_sol","temps":-1000.0,"tracteur":null,"vu":0}
+        obstacle.global_position = Vector3(tire.position.x,tire.position.y,tire.position.z+(tire.demi_longueur+epaisseur+.10)*sens)
+        var face: float = obstacle.global_position.z*sens-epaisseur
+        tracteur.speed = 3.4
+        await advance(60,joueur,[],900)
+        var nom := "une caisse" if obstacle==caisse else "une moto tombée"
+        check(tire.position.z*sens+tire.demi_longueur<=face+.005,"le véhicule tiré ne traverse pas "+nom+" (%.3f m)" % (face-tire.position.z*sens-tire.demi_longueur))
+        check(absf(traffic.aleas._devant(tire,tracteur)-traffic.aleas._ecart_remorque(tire,tracteur))<.01,"corde inchangée devant "+nom)
+        if obstacle==moto:
+            traffic.aleas.cas.erase(moto)
+            moto.attendre(true)
+        else:
+            caisse.free()
+            await physics_frame
 
 func chutes() -> void:
     traffic.regler(preload("res://reglages/vehicules.gd").defaults())
