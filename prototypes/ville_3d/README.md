@@ -20,7 +20,7 @@ godot --path prototypes/ville_3d
 - **G** : saluer un passant proche ou tenter de rejoindre une conversation. Les réactions ne bloquent pas le déplacement.
 - **C** : passer au protagoniste suivant. La mission reste liée au personnage qui l'a acceptée.
 - **H / N** : répondre à une rencontre spontanée ou décliner ; ignorer en poursuivant son chemin.
-- **F2** : atelier de configuration local (noms des protagonistes, heure, conditions et fréquence des rencontres).
+- **F2** : atelier de configuration local (noms, horloge, rencontres et météo).
 
 L'appel peut rester en attente pendant toute l'exploration. Pour « Je suis devant. », le joueur traverse la rue jusqu'à la tour vitrée, trouve le portail puis choisit entre transmettre un repère photographique ou corriger les tickets au commerce. Le jeu reste contrôlable pendant ces décisions. Les trois personnages Maya, Idriss et Nadia et leurs rôles sont des propositions fictives, non canoniques.
 
@@ -38,6 +38,7 @@ godot --headless --path prototypes/ville_3d --script test_traffic.gd
 godot --headless --path prototypes/ville_3d --script test_incidents.gd
 godot --headless --path prototypes/ville_3d --script test_encounters.gd -- --verify
 godot --headless --path prototypes/ville_3d --script test_config.gd -- --verify
+godot --headless --path prototypes/ville_3d --script test_weather.gd -- --verify
 ```
 
 Le test lance la scène et la physique réelles, simule les commandes de déplacement et de téléphone, vérifie les changements de protagoniste, les collisions et les deux solutions sans second paiement. Les trajets jusqu'aux repères sont positionnés directement dans le test pour accélérer la vérification des interactions. Le rendu graphique interactif, les performances et le confort de la caméra en jeu doivent encore être examinés sur une machine disposant d'un affichage.
@@ -69,3 +70,8 @@ Les collisions imprévues de voitures appliquent désormais des dégâts fictifs
 Sept rencontres facultatives utilisent des passants existants, selon le secteur, l'heure, le jour et le contexte. Un intervalle, des délais et une probabilité évitent de solliciter constamment le joueur ; une scène unique ne se répète pas si ignorée. L'éclairage jour/nuit élémentaire et les coupures de courant influencent les lampadaires. Les rencontres ne modifient pas encore les missions, l'économie ou la mémoire durable de la partie.
 
 L'atelier F2 permet de modifier les noms des trois protagonistes, le rythme du temps, les conditions, fréquences et dialogues des rencontres, puis d'enregistrer un profil local validé. Ce n'est pas encore un éditeur intégral du monde. Les noms visibles ne sont pas les identifiants des missions. Voir [configuration et événements](../../docs/CONFIGURATION_ET_EVENEMENTS.md) pour les règles et limites.
+
+
+### Météo et matériaux (25 décembre 2026)
+
+Le temps automatique génère des périodes pluvieuses et sèches, avec transitions et séchage. Le soleil, le ciel, le brouillard, l'humidité de la route, les flaques et la pluie sont réglés par la même simulation ; la circulation ralentit. Le visuel des gouttes et flaques peut être désactivé sans désactiver la météo. Les réglages F2 (format v2, migration depuis v1) permettent aussi de forcer les modes pour comparer les effets. Voir [météo et éclairage](../../docs/METEO_ET_ECLAIRAGE.md) pour les commandes d'export, résultats et limites.

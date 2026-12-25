@@ -64,7 +64,7 @@ func tick(delta: float, player: Vector3, people: Array, conditions, minute: int)
             car.animate(0,true)
             continue
         var local: Dictionary = conditions.conditions(conditions.sector(car.position),minute)
-        var limit: float = MAX_SPEED*(.72 if local.get("rush",false) else 1.0)*car.damage.speed_factor()
+        var limit: float = MAX_SPEED*(.72 if local.get("rush",false) else 1.0)*car.damage.speed_factor()*float(local.get("weather_speed",1.0))
         if local.get("road_event",false):
             limit *= .48
         var gap := gaps[i]

@@ -7,6 +7,11 @@ const FootTraffic = preload("res://pedestrians.gd")
 const Conditions = preload("res://city_conditions.gd")
 const Traffic = preload("res://traffic.gd")
 const Encounters = preload("res://encounters.gd")
+const Weather = preload("res://weather.gd")
+const RainVisual = preload("res://rain_visual.gd")
+var weather_model = Weather.new()
+var weather_state: Dictionary = {}
+var rain_visual: MultiMeshInstance3D
 const Config = preload("res://game_config.gd")
 const Editor = preload("res://config_editor.gd")
 var configuration = Config.new()
@@ -60,6 +65,8 @@ func _ready() -> void:
     city = city_script.new()
     add_child(city)
     city.build()
+    rain_visual = RainVisual.new()
+    add_child(rain_visual)
     pedestrians = FootTraffic.new()
     add_child(pedestrians)
     pedestrians.setup()
@@ -93,6 +100,7 @@ func _ready() -> void:
     setup_hud()
     update_camera(0)
     update_daylight()
+    update_rain(0.0)
     if not test_mode:
         Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
     update_hud()
@@ -232,6 +240,7 @@ func _physics_process(delta: float) -> void:
     social_time = maxf(0.0,social_time-delta)
     time_elapsed += delta
     update_daylight()
+    update_rain(delta)
     if not test_mode:
         update_encounters()
     update_camera(delta)
@@ -244,13 +253,25 @@ func update_daylight() -> void:
     lighting_minute = minute
     var t := minute % 1440
     var daylight := smoothstep(330.0,420.0,float(t))*(1.0-smoothstep(1080.0,1170.0,float(t)))
-    sun.light_energy = lerpf(.04,1.05,daylight)
-    scene_environment.ambient_light_energy = lerpf(.20,.66,daylight)
-    sky_material.sky_top_color = Color("#111c30").lerp(Color("#98aeba"),daylight)
-    sky_material.sky_horizon_color = Color("#303847").lerp(Color("#d6d7ce"),daylight)
-    sky_material.ground_horizon_color = Color("#252b32").lerp(Color("#b0ada2"),daylight)
-    scene_environment.fog_light_color = Color("#262f3e").lerp(Color("#b6c1bd"),daylight)
+    weather_state = weather_model.sample(minute,configuration.data.weather)
+    var cloud: float = weather_state.cloud
+    var rain: float = weather_state.rain
+    sun.light_energy = lerpf(.04,1.05,daylight)*(1.0-.70*cloud)
+    scene_environment.ambient_light_energy = lerpf(.20,.66,daylight)*(1.0-.30*cloud)
+    sky_material.sky_top_color = Color("#111c30").lerp(Color("#98aeba").lerp(Color("#535f69"),cloud),daylight)
+    sky_material.sky_horizon_color = Color("#303847").lerp(Color("#d6d7ce").lerp(Color("#818c91"),cloud),daylight)
+    sky_material.ground_horizon_color = Color("#252b32").lerp(Color("#b0ada2").lerp(Color("#697478"),cloud),daylight)
+    scene_environment.fog_light_color = Color("#262f3e").lerp(Color("#b6c1bd").lerp(Color("#85949c"),cloud),daylight)
+    scene_environment.fog_density = .0025+float(configuration.data.weather.fog)*rain
     city.update_street_lighting(t>=1080 or t<420,conditions,minute)
+    city.set_wetness(weather_state.wetness,configuration.data.weather.puddles)
+    conditions.weather = weather_state
+
+func update_rain(delta: float) -> void:
+    if rain_visual==null or weather_state.is_empty() or characters.is_empty():
+        return
+    var settings: Dictionary = configuration.data.weather
+    rain_visual.update_rain(delta,actor().global_position,weather_state.rain,weather_state.wind,settings.max_drops,settings.rain_visible)
 
 func near_encounter() -> bool:
     if not is_instance_valid(encounter_speaker) or encounter_speaker.condition.mobility()==0.0:
@@ -459,6 +480,9 @@ func apply_configuration(candidate: Dictionary) -> void:
         encounters.settle("ignored")
         end_encounter()
     configure_encounters()
+    lighting_minute = -1
+    update_daylight()
+    update_rain(0.0)
     close_config_editor()
 
 func game_minute() -> int:
@@ -489,7 +513,7 @@ func update_hud() -> void:
     phone_title.text = "%02d:%02d   •   Messages" % [int(mins/60)%24,mins%60]
     var local := conditions.conditions(conditions.sector(actor().global_position),mins)
     var weekday: String = ["Lun","Mar","Mer","Jeu","Ven","Sam","Dim"][int(mins/1440)%7]
-    var alerts: Array[String] = [local.sector,"%s %02d:%02d" % [weekday,int(mins/60)%24,mins%60]]
+    var alerts: Array[String] = [local.sector,"%s %02d:%02d" % [weekday,int(mins/60)%24,mins%60],str(weather_state.get("label",""))]
     if not local.power:
         alerts.append("Coupure électrique")
     if not local.water:

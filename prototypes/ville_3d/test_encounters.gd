@@ -100,6 +100,10 @@ func run() -> void:
     root.add_child(world)
     await frames(12)
     var count: int = world.pedestrians.people.size()
+    # Isoler le cycle d'éclairage des épisodes météo automatiques.
+    world.configuration.data.weather.mode = "clear"
+    world.lighting_minute = -1
+    world.update_daylight()
     check(world.sun.light_energy>.9 and not world.city.street_lights[0].visible,"éclairage du jour")
     world.time_elapsed = (1380-702)*2.5
     world.update_daylight()

@@ -44,3 +44,5 @@ La méthode d'instantané de l'historique testé des rencontres permet de conser
 ## Vérification locale
 
 `bash scripts/verifier-ville.sh`, Godot 4.8 headless : 47 tests Python, 17 JavaScript et 186 contrôles Godot, soit **250 contrôles réussis, aucun échec**. Parmi eux : 45 contrôles de rencontres/éclairage (conditions, jours, cooldowns, unicité, départ libre, interaction réelle, horloge visible et état JSON) et 23 de configuration (validation, noms Unicode, rechargement du fichier, remplacement, modification des réglages dans la scène et conservation du personnage, de la mission et de l'heure). Les tests n'écrivent pas dans le profil réel du joueur. Le rendu visuel interactif de l'atelier et les performances de nuit restent à vérifier.
+
+Extension : les paramètres de la météo sont maintenant modifiables depuis l'atelier F2. Le profil de configuration a migré à la version 2 ; voir [la documentation météo](METEO_ET_ECLAIRAGE.md).

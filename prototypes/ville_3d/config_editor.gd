@@ -6,6 +6,7 @@ const Config = preload("res://game_config.gd")
 const EVENT_TITLES := ["Indication dans le quartier d'affaires","Service de jour","Invitation en soirée","Retour de nuit","Rue sombre","Livraison du week-end","Rencontre unique"]
 var name_fields: Array[LineEdit] = []
 var duration_fields: Dictionary = {}
+var weather_fields: Dictionary = {}
 var event_fields: Array[Dictionary] = []
 var form: VBoxContainer
 var feedback: Label
@@ -116,6 +117,7 @@ func populate(data: Dictionary) -> void:
         child.queue_free()
     name_fields.clear()
     duration_fields.clear()
+    weather_fields.clear()
     event_fields.clear()
     feedback.text = ""
     _label(form,"Personnages principaux",20)
@@ -126,6 +128,25 @@ func populate(data: Dictionary) -> void:
     duration_fields["probe_gap"] = _number(form,"Intervalle de tirage (minutes du jeu)",draft.probe_gap,1,1440)
     duration_fields["global_gap"] = _number(form,"Repos global entre rencontres (minutes du jeu)",draft.global_gap,0,10080)
     duration_fields["speaker_gap"] = _number(form,"Repos d'un même passant (minutes du jeu)",draft.speaker_gap,0,10080)
+    _label(form,"Météo et ambiance",20)
+    var modes := OptionButton.new()
+    for key in ["auto","clear","rain","storm"]:
+        modes.add_item({"auto":"Automatique","clear":"Ciel dégagé","rain":"Pluie","storm":"Orage"}[key])
+        modes.set_item_metadata(modes.item_count-1,key)
+        if key==draft.weather.mode:
+            modes.select(modes.item_count-1)
+    _label(form,"Météo du monde")
+    form.add_child(modes)
+    weather_fields["mode"] = modes
+    weather_fields["seed"] = _number(form,"Graine de génération",draft.weather.seed,0,1000000)
+    weather_fields["episode_minutes"] = _number(form,"Durée d'un épisode (minutes du jeu)",draft.weather.episode_minutes,30,720)
+    for field in ["rain_chance","storm_chance","intensity","wetness","wind","traffic_factor"]:
+        var captions := {"rain_chance":"Chance de pluie par épisode (%)","storm_chance":"Chance d'orage si pluie (%)","intensity":"Intensité maximale (%)","wetness":"Humidité du sol (%)","wind":"Vent (%)","traffic_factor":"Vitesse relative des voitures sous forte pluie (%)"}
+        weather_fields[field] = _number(form,captions[field],draft.weather[field]*100.0,40 if field=="traffic_factor" else 0,100,.1)
+    weather_fields["fog"] = _number(form,"Brouillard supplémentaire (×1000)",draft.weather.fog*1000.0,0,30,.1)
+    weather_fields["max_drops"] = _number(form,"Budget maximal de gouttes",draft.weather.max_drops,0,800)
+    weather_fields["rain_visible"] = _flag(form,"Afficher les gouttes",draft.weather.rain_visible)
+    weather_fields["puddles"] = _flag(form,"Afficher les flaques",draft.weather.puddles)
     _label(form,"Rencontres spontanées",20)
     _label(form,"Jours : 0 = lundi, 6 = dimanche. Des heures identiques signifient toute la journée. Les probabilités s'appliquent uniquement aux tirages éligibles.")
     for i in draft.events.size():
@@ -162,6 +183,14 @@ func collect() -> Dictionary:
         result.names[i] = name_fields[i].text
     for key in duration_fields:
         result[key] = int(duration_fields[key].value)
+    result.weather.mode = weather_fields.mode.get_selected_metadata()
+    for field in ["seed","episode_minutes","max_drops"]:
+        result.weather[field] = int(weather_fields[field].value)
+    for field in ["rain_chance","storm_chance","intensity","wetness","wind","traffic_factor"]:
+        result.weather[field] = weather_fields[field].value/100.0
+    result.weather.fog = weather_fields.fog.value/1000.0
+    for field in ["rain_visible","puddles"]:
+        result.weather[field] = weather_fields[field].button_pressed
     for i in event_fields.size():
         var controls: Dictionary = event_fields[i]
         var event: Dictionary = result.events[i]

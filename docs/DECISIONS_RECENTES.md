@@ -29,3 +29,7 @@ Priorité confirmée : qualité visuelle réaliste du genre monde ouvert, véhic
 ### Rencontres et configuration — 25 décembre
 
 Des événements rares, uniques et récurrents apparaissent sans interrompre le joueur, selon le lieu, l'heure, le jour, l'éclairage et la disponibilité des PNJ. Une interpellation peut être ignorée en poursuivant son chemin. Les prénoms des protagonistes sont des valeurs provisoires jusqu'aux noms transmis ultérieurement par le propriétaire. Séparer les données et réglages modifiables du code ; rendre progressivement les paramètres fonctionnels éditables et persistants depuis le jeu, selon [la règle et le premier atelier F2](CONFIGURATION_ET_EVENEMENTS.md).
+
+### Météo éditable — 25 décembre
+
+Première météo contextuelle avec variations jour/nuit, pluie, route humide et séchage, flaques, réduction de visibilité et ralentissement du trafic. Réglages en jeu F2 et migration du format local de configuration v1 à v2. Les modes et fréquences de jeu ne représentent pas des données météorologiques réelles. Voir [METEO_ET_ECLAIRAGE.md](METEO_ET_ECLAIRAGE.md) pour le protocole et les résultats.

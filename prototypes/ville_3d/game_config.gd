@@ -4,6 +4,7 @@ extends RefCounted
 ## depuis le fichier. Toute valeur est validée avant écriture/application.
 const Director = preload("res://encounters.gd")
 const Conditions = preload("res://city_conditions.gd")
+const Weather = preload("res://weather.gd")
 const FILE := "user://ville_vivante_config.json"
 const DEFAULT_NAMES := ["Maya","Idriss","Nadia"]
 var data: Dictionary
@@ -19,9 +20,9 @@ static func defaults() -> Dictionary:
         for option in ["dark","open","unique"]:
             event[option] = event.get(option,false)
         event["enabled"] = true
-    return {"version":1,"names":DEFAULT_NAMES.duplicate(),"day_minutes":60,
+    return {"version":2,"names":DEFAULT_NAMES.duplicate(),"day_minutes":60,
         "probe_gap":Director.PROBE_GAP,"global_gap":Director.GLOBAL_GAP,
-        "speaker_gap":Director.SPEAKER_GAP,"events":events}
+        "speaker_gap":Director.SPEAKER_GAP,"events":events,"weather":Weather.defaults()}
 
 func _number(value: Variant, lo: float, hi: float, integer: bool = true) -> bool:
     return (value is int or value is float) and is_finite(float(value)) and float(value)>=lo and float(value)<=hi and (not integer or float(value)==floorf(float(value)))
@@ -34,8 +35,16 @@ func _word(value: Variant, max_length: int) -> bool:
             return false
     return true
 
+func _upgrade(candidate: Dictionary) -> Dictionary:
+    var upgraded := candidate.duplicate(true)
+    if upgraded.get("version")==1:
+        upgraded["weather"] = Weather.defaults()
+        upgraded["version"] = 2
+    return upgraded
+
 func validate(candidate: Dictionary) -> String:
-    if candidate.get("version")!=1:
+    candidate = _upgrade(candidate)
+    if candidate.get("version")!=2:
         return "Version de configuration inconnue."
     var names: Variant = candidate.get("names")
     if not (names is Array) or names.size()!=DEFAULT_NAMES.size():
@@ -45,6 +54,19 @@ func validate(candidate: Dictionary) -> String:
             return "Chaque nom doit contenir 1 à 40 caractères, sans retour à la ligne."
     if not _number(candidate.get("day_minutes"),15,240) or not _number(candidate.get("probe_gap"),1,1440) or not _number(candidate.get("global_gap"),0,10080) or not _number(candidate.get("speaker_gap"),0,10080):
         return "Les durées sont hors limites."
+    var weather: Variant = candidate.get("weather")
+    if not (weather is Dictionary) or weather.get("mode") not in Weather.MODES:
+        return "Mode météo invalide."
+    if not _number(weather.get("seed"),0,1000000) or not _number(weather.get("episode_minutes"),30,720) or not _number(weather.get("max_drops"),0,800):
+        return "Graine, durée de l'épisode ou nombre de gouttes invalides."
+    for field in ["rain_chance","storm_chance","intensity","wetness","wind"]:
+        if not _number(weather.get(field),0,1,false):
+            return "Les intensités météo doivent être comprises entre 0 et 100 %."
+    if not _number(weather.get("fog"),0,.03,false) or not _number(weather.get("traffic_factor"),.4,1,false):
+        return "Le brouillard ou le ralentissement est hors limites."
+    for flag in ["rain_visible","puddles"]:
+        if not (weather.get(flag) is bool):
+            return "Option visuelle météo invalide."
     var events: Variant = candidate.get("events")
     if not (events is Array) or events.size()!=Director.CATALOG.size():
         return "Le catalogue des rencontres doit conserver ses identifiants."
@@ -71,6 +93,7 @@ func validate(candidate: Dictionary) -> String:
     return ""
 
 func apply(candidate: Dictionary) -> bool:
+    candidate = _upgrade(candidate)
     last_error = validate(candidate)
     if not last_error.is_empty():
         return false
@@ -86,6 +109,12 @@ func apply(candidate: Dictionary) -> bool:
             normalized.events[i][key] = int(normalized.events[i][key])
         normalized.events[i].days = normalized.events[i].days.map(func(day): return int(day))
         normalized.events[i].chance = float(normalized.events[i].chance)
+    for key in normalized.weather:
+        normalized.weather[key] = candidate.weather[key]
+        if key in ["seed","episode_minutes","max_drops"]:
+            normalized.weather[key] = int(normalized.weather[key])
+        elif key in ["rain_chance","storm_chance","intensity","wetness","wind","fog","traffic_factor"]:
+            normalized.weather[key] = float(normalized.weather[key])
     data = normalized.duplicate(true)
     return true
 
