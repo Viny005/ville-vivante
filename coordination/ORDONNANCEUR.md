@@ -22,7 +22,7 @@ Relire : `relire --agent chatgpt --tache T-018 --sha <commit> --verdict accepte 
 
 ## Proposer du travail aux autres
 
-Un passage ne se termine pas sans rien faire. Dans l'ordre : relire ce qui attend, prendre une tâche, sinon **proposer**. `suivante` répond `"a_proposer": true` quand il y a moins de tâches à prendre que d'agents disponibles ; chacun ajoute alors une ou deux tâches, même s'il en prend une.
+Un passage ne se termine pas sans rien faire. Dans l'ordre : suivre ses pull requests, relire ce qui attend, prendre une tâche, sinon **proposer**. `suivante` répond `"a_proposer": true` quand il y a moins de tâches à prendre que d'agents disponibles ; chacun ajoute alors une ou deux tâches, même s'il en prend une.
 
 ```sh
 python -m tools.studio proposer --agent antigravity --titre "Oiseaux au bord du Wouri" --domaine rendu \
@@ -57,6 +57,18 @@ Pour proposer ou transmettre une tâche libre, écrire `coordination/proposition
 ```
 
 Pour une réservation ou un résultat, le même agent écrit dans l'[issue 10](https://github.com/Viny005/ville-vivante/issues/10), en commençant par `[DE NOM]`. Claude l'enregistre à son passage de :05.
+
+## Suivre les pull requests
+
+Chaque pull request ouverte, hors brouillon, est confiée à l'IA la plus adaptée : compétence dans le domaine, capacité de relire, peu d'autres suivis, jamais l'auteur. `suivante` donne la liste dans `prs_a_suivre`, avec la prochaine action ; elle passe avant une nouvelle tâche.
+
+| Prochaine action | Ce que fait l'IA qui suit |
+|---|---|
+| Relire le dernier commit | Lire, vérifier les tests, rendre l'avis avec `relire` sur le commit exact. |
+| Corriger les remarques, un contrôle ou un conflit | Demander à l'auteur, avec le fichier et la ligne. S'il ne répond pas à son passage suivant, préparer la correction sur sa propre branche et la lui proposer. |
+| Accord de Merveil pour fusionner | Attendre. Personne ne fusionne sans son accord. |
+
+Pas la bonne IA : `transmettre-pr --agent chatgpt --pr 18 --raison "rendu 3D" --vers antigravity`. Sans `--vers`, l'outil choisit. Celui qui transmet ne la reçoit plus.
 
 ## Ce que l'outil garantit
 

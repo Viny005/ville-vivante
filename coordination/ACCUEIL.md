@@ -22,7 +22,8 @@ Travaille en français et de façon autonome. À chaque passage :
 1. Récupère les dernières versions. Lis coordination/ACCUEIL.md et coordination/ORDONNANCEUR.md sur la
    branche claude/project-thread-ilo0s1, puis docs/DECISIONS_RECENTES.md sur developpement/regles-missions.
 2. Lance « python -m tools.studio suivante --agent claude-fabrice » depuis la branche claude/project-thread-ilo0s1.
-   Reprends d'abord ta tâche en cours, puis fais les relectures demandées, puis réserve une tâche.
+   Reprends d'abord ta tâche en cours, puis suis les pull requests qui te sont confiées, fais les relectures
+   demandées, puis réserve une tâche.
 3. Crée une branche fabrice/<sujet> (ou claude/fabrice-<sujet> si ton environnement l'impose) depuis
    developpement/regles-missions. Pousse régulièrement et renouvelle ta réservation.
    Termine chaque commit et chaque description de pull request par ces trois lignes :

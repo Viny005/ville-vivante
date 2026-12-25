@@ -66,6 +66,22 @@ def observer(depot, etat, maintenant):
             nom = m.group(1).strip().lower().replace(" ", "-") if m else None
         if nom in etat["agents"] and c["created_at"] > etat["agents"][nom].get("vu", ""):
             etat["agents"][nom].update(vu=c["created_at"], preuve=c["html_url"])
+    ouvertes = lire(f"repos/{depot}/pulls?state=open&per_page=100")
+    if ouvertes is not None:
+        vues = []
+        for p in ouvertes:
+            if p["draft"] or p["head"]["repo"] is None or p["head"]["repo"]["full_name"].lower() != depot.lower():
+                continue
+            detail = lire(f"repos/{depot}/pulls/{p['number']}") or {}
+            essais = (lire(f"repos/{depot}/commits/{p['head']['sha']}/check-runs?per_page=100") or {}).get("check_runs", [])
+            signe = trace.lire_signature(p["body"])
+            prefixe = p["head"]["ref"].split("/")[0]
+            auteur = next((a for a in signe["Agent"] + [{"fabrice": "claude-fabrice"}.get(prefixe, prefixe)] if a in etat["agents"]), None)
+            vues.append(dict(numero=p["number"], titre=p["title"], branche=p["head"]["ref"], sha=p["head"]["sha"], auteur=auteur,
+                             tache=next((t for t in signe["Tache"] if t in etat["taches"]), None),
+                             conflit=detail.get("mergeable") is False,
+                             echec=any(e["conclusion"] in ("failure", "timed_out") for e in essais)))
+        constats += r.suivre_prs(etat, maintenant, vues)
     vus = set()
     for run in (lire(f"repos/{depot}/actions/runs?per_page=50") or {}).get("workflow_runs", []):
         cle = (run["name"], run["head_branch"])
@@ -125,6 +141,11 @@ def rapport(etat, maintenant, constats):
         lignes.append(f"| {titre(c)} | {NOMS[t['etat']]} | {nom(t['porteur']) if t.get('porteur') else '-'} | "
                       f"{nom(t['relecteur']) if t.get('relecteur') else '-'} | {', '.join(r.attente(etat, c)) or '-'} | "
                       f"{', '.join(r.conflits(etat, c)) or '-'} |")
+    if etat.get("prs"):
+        lignes += ["", "| Pull request | Auteur | Suivie par | Prochaine action |", "|---|---|---|---|"]
+        for n, p in sorted(etat["prs"].items(), key=lambda x: int(x[0])):
+            lignes.append(f"| #{n} · {p['titre'].replace('|', '/')} | {nom(p['auteur']) if p['auteur'] else 'non indiqué'} | "
+                          f"{nom(p['gerant']) if p['gerant'] else 'Personne de disponible'} | {p['suite']} |")
     for c, t in etat["taches"].items():
         if t["etat"] == "PRETE" and not r.attente(etat, c) and not r.conflits(etat, c) and not any(r.prenable(etat, n, c) for n in etat["agents"] if r.disponible(etat["agents"][n], maintenant)):
             constats = constats + [("sans porteur", c, "aucun agent disponible ne peut la prendre")]
@@ -166,6 +187,7 @@ def lecteur():
         priorite={"type": int, "default": 2}, dependances={"nargs": "*", "default": []}, issue=rep)
     cmd("transmettre", "agent", "tache", "raison", vers={"help": "agent souhaité ; sinon le plus apte"},
         generation={"type": int, "help": "obligatoire si la tâche est réservée"}, reprise=rep)
+    cmd("transmettre-pr", "agent", "pr", "raison", vers=rep)
     cmd("reformuler", "agent", "tache", titre=rep, criteres=rep, domaine=rep, fichiers={"nargs": "+"})
     cmd("controler", "base", "tete")
     cmd("resumer", "base", "tete")
@@ -191,7 +213,8 @@ def main(arguments=None):
             etat, _ = lieu.lire()
             relectures = [c for c, t in etat["taches"].items() if t["etat"] == "EN_REVUE" and t.get("relecteur") == a.agent]
             libres, agents = r.reserve(etat, maintenant)
-            print(json.dumps({"a_relire": relectures, "a_prendre": r.candidates(etat, a.agent, maintenant)[:3],
+            prs = {n: p["suite"] for n, p in etat.get("prs", {}).items() if p["gerant"] == a.agent and not p["suite"].startswith("accord")}
+            print(json.dumps({"prs_a_suivre": prs, "a_relire": relectures, "a_prendre": r.candidates(etat, a.agent, maintenant)[:3],
                               "a_proposer": libres < agents}, ensure_ascii=False))
         elif a.action == "resumer":
             print(trace.resume(lieu.sur, a.base, a.tete))
@@ -221,7 +244,7 @@ def main(arguments=None):
         else:
             if a.action == "relire":
                 options["accepte"] = options.pop("verdict") == "accepte"
-            regle = getattr(r, a.action)
+            regle = getattr(r, a.action.replace("-", "_"))
             nom = options.get("agent") or "claude"
             personne = lieu.lire()[0]["agents"].get(nom, {}).get("responsable", DEPOT.split("/")[0])
             etat, rendu = appliquer(lieu, lambda e: regle(e, maintenant, **options),

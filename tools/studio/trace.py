@@ -54,7 +54,7 @@ def commits(git, *selection):
         if " " in parents and not titre.startswith("Merge pull request"):
             continue
         yield dict(sha=sha, date=ecrire_date(lire_date(date)), auteur=auteur, neutre=bool(NEUTRE.search(adresse)),
-                   branche=re.sub(r"^refs/(remotes/origin|heads)/", "", source), titre=titre, message=message)
+                   branche=re.sub(r"^(refs/remotes/|refs/heads/)?(origin/)?", "", source), titre=titre, message=message)
 
 
 def ligne(commit, pousse_par=None):

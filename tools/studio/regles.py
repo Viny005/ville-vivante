@@ -12,7 +12,7 @@ ACTIFS = ("RESERVEE", "BLOQUEE", "EN_REVUE")
 FAITS = ("VALIDEE", "INTEGREE")
 BAIL = timedelta(minutes=90)
 GRACE = timedelta(minutes=60)
-PROPOSITIONS_MAX = 20  # tâches libres proposées par un même agent
+PROPOSITIONS_MAX = 20  # tâches libres et sans attente proposées par un même agent
 REPRISES_MAX = 2       # reformulations d'une tâche que tout le monde a transmise
 
 
@@ -199,7 +199,7 @@ def proposer(etat, maintenant, agent, titre, domaine, fichiers, criteres, code=N
     for autre, t in etat["taches"].items():
         if forme(t["titre"]) == forme(titre):
             raise Refus(f"déjà proposée : {autre}")
-    if sum(t.get("propose_par") == agent and t["etat"] == "PRETE" for t in etat["taches"].values()) >= PROPOSITIONS_MAX:
+    if sum(t.get("propose_par") == agent and t["etat"] == "PRETE" and not attente(etat, c) for c, t in etat["taches"].items()) >= PROPOSITIONS_MAX:
         raise Refus(f"{PROPOSITIONS_MAX} propositions de {agent} attendent déjà un porteur")
     if code is None:
         code = "T-%d" % (max([99] + [int(c[2:]) for c in etat["taches"] if c[2:].isdigit()]) + 1)
@@ -377,6 +377,66 @@ def relire(etat, maintenant, agent, code, sha, accepte, lien):
         bilan["refuses"] += 1
         t.update(etat="RESERVEE", expire=ecrire_date(maintenant + BAIL), vu=ecrire_date(maintenant))
     a["vu"] = ecrire_date(maintenant)
+
+
+# --- Pull requests --------------------------------------------------------
+
+def choisir_gerant(etat, pr, maintenant):
+    """L'agent le plus adapté pour suivre une pull request : jamais l'auteur, capable de relire, peu chargé."""
+    famille = lambda n: etat["agents"].get(n, {}).get("famille", n)
+    def note(n):
+        charge_pr = sum(p.get("gerant") == n for p in etat["prs"].values() if p is not pr)
+        return aptitude(etat, n, pr["domaine"]) - 0.5 * charge_pr - (0.5 if famille(n) == famille(pr["auteur"]) else 0)
+    noms = [n for n, a in etat["agents"].items()
+            if n != pr["auteur"] and n not in pr["ecartes"] and peut_relire(a, maintenant)
+            and a.get("competences", {}).get(pr["domaine"], 0) > 0]
+    return min(noms, key=lambda n: (-note(n), n), default=None)
+
+
+def suivre_prs(etat, maintenant, vues):
+    """Met à jour les pull requests ouvertes. `vues` : relevé GitHub (numero, titre, branche, sha, auteur, tache, conflit, echec)."""
+    connues, constats = etat.setdefault("prs", {}), []
+    for numero in set(connues) - {str(v["numero"]) for v in vues}:
+        del connues[numero]
+    for v in sorted(vues, key=lambda v: v["numero"]):
+        code = next((c for c, t in etat["taches"].items() if t.get("branche") == v["branche"] and t["etat"] in ACTIFS + ("VALIDEE",)), v.get("tache"))
+        t = etat["taches"].get(code, {})
+        pr = connues.setdefault(str(v["numero"]), {"ecartes": [], "transferts": []})
+        pr.update(titre=v["titre"], branche=v["branche"], sha=v["sha"], tache=code if t else None,
+                  auteur=t.get("porteur") or v.get("auteur"), domaine=t.get("domaine", "coordination"))
+        gerant = etat["agents"].get(pr.get("gerant"))
+        if not gerant or pr["gerant"] == pr["auteur"] or not peut_relire(gerant, maintenant):
+            pr["gerant"] = choisir_gerant(etat, pr, maintenant)
+            constats.append(("pull request", f"PR {v['numero']}", f"suivie par {pr['gerant'] or 'personne de disponible'}"))
+        if t.get("etat") == "EN_REVUE" and pr["gerant"]:
+            t["relecteur"] = pr["gerant"]
+        revue = t.get("revue", {})
+        a_jour = revue.get("sha") == v["sha"]
+        pr["suite"] = ("résoudre le conflit" if v.get("conflit") else "corriger le contrôle en échec" if v.get("echec")
+                       else "accord de Merveil pour fusionner" if a_jour and revue.get("accepte")
+                       else "corriger les remarques" if a_jour else "relire le dernier commit")
+    return constats
+
+
+def transmettre_pr(etat, maintenant, agent, pr, raison, vers=None):
+    """Passe le suivi d'une pull request à un autre agent. Même règle que pour une tâche : pas de retour."""
+    p = etat.get("prs", {}).get(str(pr))
+    if not p:
+        raise Refus(f"pull request inconnue ou fermée : {pr}")
+    if p.get("gerant") != agent:
+        raise Refus(f"PR {pr} est suivie par {p.get('gerant') or 'personne'}")
+    if not raison or not raison.strip():
+        raise Refus("la raison est obligatoire")
+    if vers is not None:
+        a = _agent(etat, vers)
+        if vers in (agent, p["auteur"]) or vers in p["ecartes"] or not peut_relire(a, maintenant):
+            raise Refus(f"{vers} ne peut pas suivre la PR {pr}")
+    p["ecartes"] = sorted(set(p["ecartes"]) | {agent})
+    p["gerant"] = vers or choisir_gerant(etat, p, maintenant)
+    p["transferts"].append(dict(de=agent, vers=p["gerant"], raison=raison.strip(), le=ecrire_date(maintenant)))
+    t = etat["taches"].get(p.get("tache"), {})
+    if t.get("etat") == "EN_REVUE" and p["gerant"]:
+        t["relecteur"] = p["gerant"]
 
 
 def integrer(etat, maintenant, code, fusion):

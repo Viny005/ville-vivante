@@ -206,6 +206,28 @@ class ChoixTests(unittest.TestCase):
         with self.assertRaisesRegex(r.Refus, "Merveil décide"):
             r.reformuler(e, T0, "a", "T-3", criteres="encore")
 
+    def test_pull_request_confiee_au_plus_apte_puis_transmise(self):
+        e = etat()
+        e["agents"]["c"]["competences"]["jeu"] = 3
+        r.reserver(e, T0, "a", "T-1", "a/x")
+        r.terminer(e, T0, "a", "T-1", "s" * 40, "lien", 1)
+        vue = dict(numero=7, titre="PR", branche="a/x", sha="s" * 40, auteur=None)
+        r.suivre_prs(e, T0, [vue])
+        pr = e["prs"]["7"]
+        self.assertEqual((pr["auteur"], pr["gerant"], e["taches"]["T-1"]["relecteur"], pr["suite"]), ("a", "c", "c", "relire le dernier commit"))
+        with self.assertRaisesRegex(r.Refus, "ne peut pas suivre"):
+            r.transmettre_pr(e, T0, "c", 7, "hors sujet", vers="a")
+        r.transmettre_pr(e, T0, "c", 7, "hors sujet")
+        self.assertEqual((pr["gerant"], e["taches"]["T-1"]["relecteur"]), ("b", "b"))
+        self.assertEqual(r.suivre_prs(e, T0, [vue]), [])
+        r.relire(e, T0, "b", "T-1", "s" * 40, True, "lien")
+        r.suivre_prs(e, T0, [vue])
+        self.assertEqual(pr["suite"], "accord de Merveil pour fusionner")
+        r.suivre_prs(e, T0, [{**vue, "sha": "z" * 40, "conflit": True}])
+        self.assertEqual(pr["suite"], "résoudre le conflit")
+        r.suivre_prs(e, T0, [])
+        self.assertEqual(e["prs"], {})
+
     def test_reserve_basse_demande_des_propositions(self):
         e = etat()
         manque = lambda: [x for x in r.surveiller(e, T0) if x[0] == "réserve"]
