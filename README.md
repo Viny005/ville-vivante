@@ -1,8 +1,18 @@
 # Ville Vivante
 
-Jeu original en monde ouvert situé à Douala. Le projet vise une ville à explorer librement, une histoire principale et des missions secondaires. Cette branche contient les règles exécutables et un essai d’interaction illustré. La ville en 3D reste à construire.
+Jeu original en monde ouvert situé à Douala. Le projet vise une ville à explorer librement, une histoire principale et des missions secondaires. Cette branche contient les règles exécutables, un premier axe urbain 3D navigable et un ancien essai d’interaction illustré. La carte et les systèmes du jeu complet restent à construire.
 
-## Essayer « Je suis devant. »
+## Jouer à l’essai 3D
+
+Ouvrir le projet Godot dans `prototypes/ville_3d` ou lancer depuis la racine :
+
+```sh
+godot --path prototypes/ville_3d
+```
+
+Marcher librement, changer de protagoniste, accepter ou reporter les appels sur le téléphone. Suivre la mission et ses choix sans arrêter les déplacements. [Commandes, tests et limites](prototypes/ville_3d/README.md) · [Veille documentée sur Douala](docs/VEILLE_DOUALA.md).
+
+## Ancien essai illustré « Je suis devant. »
 
 ![Écran de départ de la mission à Akwa](docs/visuels/akwa-appel.jpg)
 

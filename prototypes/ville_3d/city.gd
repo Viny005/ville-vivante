@@ -1,0 +1,443 @@
+extends Node3D
+## Décor original d'un îlot inspiré d'Akwa. Lieux et distances fictifs.
+## Construction déterministe, meshes instanciés par matériau, physique séparée.
+
+var _batches: Dictionary = {}
+var _materials: Dictionary = {}
+var _rng := RandomNumberGenerator.new()
+var _solids: StaticBody3D
+var _built := false
+
+const ROAD := Color("#3d4244")
+const PAVEMENT := Color("#b5ada0")
+const CURB := Color("#ccc8b7")
+const WHITE_LINE := Color("#e6dfc7")
+const GLASS := Color("#546c73")
+const DARK := Color("#353d3c")
+const FRAME := Color("#e1ded1")
+const LEAF := Color("#396447")
+const LEAF_LIGHT := Color("#557e46")
+const TRUNK := Color("#786c57")
+const METAL := Color("#6c7472")
+
+func build() -> void:
+	if _built:
+		return
+	_built = true
+	_rng.seed = 92811
+	_solids = StaticBody3D.new()
+	_solids.name = "CollisionsVille"
+	add_child(_solids)
+	_road()
+	_blocks()
+	_street_details()
+	_background()
+	_finish_batches()
+
+
+func _solid(at: Vector3, size: Vector3, basis := Basis.IDENTITY) -> void:
+	var shape := CollisionShape3D.new()
+	var box_shape := BoxShape3D.new()
+	box_shape.size = size
+	shape.shape = box_shape
+	shape.transform = Transform3D(basis, at)
+	_solids.add_child(shape)
+
+
+func _material(color: Color) -> StandardMaterial3D:
+	var key := color.to_html()
+	if not _materials.has(key):
+		var material := StandardMaterial3D.new()
+		material.albedo_color = color
+		material.roughness = 0.9
+		_materials[key] = material
+	return _materials[key] as StandardMaterial3D
+
+
+func _instance(at: Vector3, size: Vector3, color: Color, basis: Basis, mesh_kind: String) -> void:
+	var key := mesh_kind + ":" + color.to_html()
+	if not _batches.has(key):
+		_batches[key] = {"color": color, "kind": mesh_kind, "transforms": []}
+	var scaled_basis := basis.scaled_local(size)
+	_batches[key]["transforms"].append(Transform3D(scaled_basis, at))
+
+
+func _box(at: Vector3, size: Vector3, color: Color, collision := false, basis := Basis.IDENTITY) -> void:
+	_instance(at, size, color, basis, "cube")
+	if collision:
+		_solid(at, size, basis)
+
+
+func _round(at: Vector3, size: Vector3, color: Color, basis := Basis.IDENTITY) -> void:
+	_instance(at, size, color, basis, "round")
+
+
+func _finish_batches() -> void:
+	for key in _batches:
+		var batch: Dictionary = _batches[key]
+		var mesh: PrimitiveMesh
+		if batch["kind"] == "round":
+			var sphere := SphereMesh.new()
+			sphere.radius = 0.5
+			sphere.height = 1.0
+			sphere.radial_segments = 8
+			sphere.rings = 4
+			mesh = sphere
+		else:
+			mesh = BoxMesh.new()
+		mesh.material = _material(batch["color"])
+		var multi := MultiMesh.new()
+		multi.transform_format = MultiMesh.TRANSFORM_3D
+		multi.mesh = mesh
+		var transforms: Array = batch["transforms"]
+		multi.instance_count = transforms.size()
+		for i in transforms.size():
+			multi.set_instance_transform(i, transforms[i])
+		var draw := MultiMeshInstance3D.new()
+		draw.multimesh = multi
+		add_child(draw)
+	if not "--export-geometry" in OS.get_cmdline_user_args():
+		_batches.clear()
+
+
+func _road() -> void:
+	# La chaussée correspond à y=0. Les détails du trottoir sont volontairement
+	# presque affleurants, sans petite marche bloquant un CharacterBody3D.
+	_box(Vector3(0, -0.5, 0), Vector3(70, 1, 180), Color("#b4ad99"), true)
+	_box(Vector3(0, 0.012, 0), Vector3(9, 0.023, 174), ROAD)
+	for side in [-1, 1]:
+		var s := float(side)
+		_box(Vector3(s * 6.85, 0.025, 0), Vector3(4.65, 0.05, 174), PAVEMENT)
+		_box(Vector3(s * 4.6, 0.035, 0), Vector3(0.20, 0.07, 174), CURB)
+		_box(Vector3(s * 8.6, 0.054, 0), Vector3(0.09, 0.014, 174), Color("#908e83"))
+		_box(Vector3(s * 4.16, 0.026, 0), Vector3(0.08, 0.012, 166), WHITE_LINE)
+		for z in range(-84, 86, 2):
+			_box(Vector3(s * 6.86, 0.052, float(z)), Vector3(4.2, 0.006, 0.025), Color("#989185"))
+		for z in [-60.0, -23.0, 31.0, 69.0]:
+			_grate(s, z)
+	for z in range(-80, 84, 7):
+		_box(Vector3(0, 0.026, float(z)), Vector3(0.12, 0.012, 3.2), WHITE_LINE)
+	# Passages piétons fictifs de l'îlot.
+	for z in [-47.0, 64.0]:
+		for i in range(-4, 5):
+			_box(Vector3(float(i) * 0.93, 0.03, z), Vector3(0.56, 0.013, 2.4), WHITE_LINE)
+	for z in [-85.0, 85.0]:
+		_box(Vector3(0, 0.011, z), Vector3(58.0, 0.025, 8.0), ROAD)
+	# Limite physique basse du décor expérimental. Les routes seront ouvertes
+	# au fur et à mesure de la construction des îlots adjacents.
+	_solid(Vector3(0, 2.4, -89.6), Vector3(70, 4.8, 0.8))
+	_solid(Vector3(0, 2.4, 89.6), Vector3(70, 4.8, 0.8))
+	_solid(Vector3(-34.6, 2.4, 0), Vector3(0.8, 4.8, 180))
+	_solid(Vector3(34.6, 2.4, 0), Vector3(0.8, 4.8, 180))
+
+
+func _grate(s: float, z: float) -> void:
+	_box(Vector3(s * 4.95, 0.061, z), Vector3(0.42, 0.022, 1.05), DARK)
+	for i in 7:
+		_box(Vector3(s * 4.95, 0.076, z - 0.42 + i * 0.14), Vector3(0.4, 0.012, 0.047), METAL)
+
+
+func _blocks() -> void:
+	var palette := [
+		Color("#c7c3ae"), Color("#b59b84"), Color("#ccb9a0"), Color("#aab5ac"),
+		Color("#d0c9b9"), Color("#a5aaab"), Color("#bbb3a4")
+	]
+	# Centre en z et largeur des lots; les trois lieux de la mission gardent
+	# un accès public libre dans la bande x=6 à 7.5.
+	var right_z := [-75.0, -56.0, -37.5, -18.0, 1.0, 30.0, 43.0, 60.0, 76.0]
+	var right_width := [13.0, 17.0, 14.0, 17.0, 15.0, 10.0, 12.0, 15.0, 12.0]
+	for i in right_z.size():
+		var floors := 2 + i % 4
+		var sign_text: String = ["IMMEUBLE K.","SNACK DU COIN","SERVICES","TÉLÉPHONIE","PAPETERIE","AUDIO PHOTO","ATELIER BÉA","LIBRAIRIE","CAFÉ"][i]
+		_building(1.0, right_z[i], right_width[i], floors, palette[i % palette.size()],
+			Color("#36594e") if i == 3 else palette[(i + 2) % palette.size()].darkened(0.25), sign_text, i)
+	_gate(1.0, 15.5)
+	var left_z := [-74.0, -55.0, -30.0, -10.0, 9.0, 30.0, 50.0, 70.0]
+	var left_width := [14.0, 17.0, 16.0, 17.0, 15.0, 17.0, 17.0, 14.0]
+	for i in left_z.size():
+		var sign_text: String = ["PRESSING","BUREAUX","TOUR BLEUE","BOULANGERIE","PIÈCES ET SERVICES","CHEZ LOUISE","OPTICIEN","ALIMENTATION"][i]
+		_building(-1.0, left_z[i], left_width[i], 2 + (i + 1) % 4,
+			palette[(i + 3) % palette.size()], Color("#876745") if i % 2 == 0 else Color("#4b6067"), sign_text, i + 3)
+	# Repère de hauteur pour guider les trajets. Aucun édifice réel reproduit.
+	_tower(-1.0, -30.0)
+
+
+func _building(s: float, z: float, width: float, floors: int, wall: Color, accent: Color,
+		sign_text: String, variant: int) -> void:
+	var front := 9.55
+	var depth := 9.0 + _rng.randf_range(0, 3)
+	var height := 3.6 + floors * 2.75
+	var centre := s * (front + depth * 0.5)
+	_box(Vector3(centre, height * 0.5, z), Vector3(depth, height, width), wall, true)
+	_box(Vector3(centre, 3.52, z), Vector3(depth + 0.25, 0.24, width + 0.3), accent)
+	_box(Vector3(s * (front - 0.09), 1.92, z), Vector3(0.22, 3.2, width - 0.6), wall.darkened(0.1))
+	# Couronnement, lignes de dalle, bandeau bas.
+	_box(Vector3(centre, height + 0.1, z), Vector3(depth + 0.4, 0.28, width + 0.4), Color("#e0d9c9"))
+	_box(Vector3(s * (front - 0.08), 0.19, z), Vector3(0.22, 0.38, width), wall.darkened(0.22))
+	_box(Vector3(s * (front - 0.16), height + 0.52, z), Vector3(0.23, 0.7, width - 0.1), wall.darkened(0.12))
+	# Petites couvertures de cages d'escalier et réserves.
+	_box(Vector3(centre + s * 1.5, height + 0.7, z + width * 0.24),
+		Vector3(3.1, 1.4, 3.4), wall.darkened(0.08))
+	_box(Vector3(centre + s * 1.5, height + 1.43, z + width * 0.24),
+		Vector3(3.4, 0.16, 3.7), accent)
+	var bays: int = maxi(3, int((width - 0.6) / 2.8))
+	var pitch := (width - 0.7) / bays
+	for floor_index in floors:
+		var floor_y := 3.6 + (floor_index + 0.5) * 2.75
+		if variant % 3 != 1:
+			_box(Vector3(s * (front - 0.13), floor_y - 1.28, z), Vector3(0.3, 0.15, width - 0.08), wall.darkened(0.16))
+		for j in bays:
+			var zz := z - (bays - 1) * pitch * 0.5 + j * pitch
+			_window(s, front, floor_y, zz, minf(1.85, pitch * 0.69), 1.6, variant + j + floor_index)
+			if variant % 3 != 0 and j % 3 == floor_index % 3:
+				_balcony(s, front, floor_y, zz, minf(2.2, pitch * 0.87))
+			elif (j + floor_index + variant) % 5 == 0:
+				_air_conditioner(s, front, floor_y - 0.67, zz + 0.9)
+	# Vitrines / rideaux des petits commerces.
+	for j in bays:
+		var zz := z - (bays - 1) * pitch * 0.5 + j * pitch
+		var shop_width := pitch * 0.82
+		_box(Vector3(s * (front - 0.18), 1.32, zz), Vector3(0.12, 2.48, shop_width), DARK)
+		var is_open := (j + variant) % 4 != 2
+		if is_open:
+			_box(Vector3(s * (front - 0.26), 1.37, zz), Vector3(0.065, 2.24, shop_width - 0.18), GLASS.darkened(0.12))
+			_box(Vector3(s * (front - 0.30), 1.37, zz), Vector3(0.06, 2.24, 0.065), FRAME)
+			_box(Vector3(s * (front - 0.30), 1.7, zz), Vector3(0.06, 0.055, shop_width - 0.15), FRAME)
+			_box(Vector3(s * (front - 0.32), 1.1, zz + 0.11), Vector3(0.06, 0.3, 0.055), Color("#cfb27a"))
+			# Reflets simplifiés, un filet clair au-dessus de la vitrine.
+			_box(Vector3(s * (front - 0.303), 2.25, zz + 0.26), Vector3(0.012, 0.12, shop_width * 0.66), Color("#a2b3b0"))
+		else:
+			var shutter := Color("#838c87").lightened(0.05 * (variant % 3))
+			_box(Vector3(s * (front - 0.26), 1.35, zz), Vector3(0.06, 2.26, shop_width - 0.14), shutter)
+			for slat in 10:
+				_box(Vector3(s * (front - 0.30), 0.32 + slat * 0.22, zz), Vector3(0.025, 0.032, shop_width - 0.18), shutter.darkened(0.19))
+		_box(Vector3(s * (front - 0.20), 0.075, zz), Vector3(0.44, 0.12, shop_width), CURB)
+		var column_z := zz - pitch * 0.5
+		_box(Vector3(s * (front - 0.24), 1.7, column_z), Vector3(0.48, 3.4, 0.25), wall.darkened(0.13))
+	var sign_width := minf(11.0, width - 0.8)
+	_box(Vector3(s * (front - 0.23), 3.14, z), Vector3(0.28, 0.63, sign_width), accent)
+	_label(s, Vector3(s * (front - 0.39), 3.15, z), sign_text, 0.006, Color("#f9f4e3"))
+	if variant % 2 == 1 or sign_text == "TÉLÉPHONIE":
+		_awning(s, front, z, sign_width, accent)
+
+
+func _window(s: float, front: float, y: float, z: float, width: float, height: float, variant: int) -> void:
+	_box(Vector3(s * (front - 0.035), y, z), Vector3(0.12, height + 0.16, width + 0.16), FRAME.darkened(0.11))
+	var pane := GLASS.lerp(Color("#82989e"), float(variant % 5) * 0.13)
+	_box(Vector3(s * (front - 0.11), y, z), Vector3(0.045, height, width), pane)
+	_box(Vector3(s * (front - 0.14), y, z), Vector3(0.04, height, 0.075), FRAME)
+	if variant % 4 == 0:
+		_box(Vector3(s * (front - 0.15), y, z + width * 0.25), Vector3(0.03, height - 0.12, width * 0.42), Color("#bcc2b4"))
+	_box(Vector3(s * (front - 0.15), y - height * 0.5, z), Vector3(0.27, 0.09, width + 0.22), FRAME)
+
+
+func _balcony(s: float, front: float, y: float, z: float, width: float) -> void:
+	_box(Vector3(s * (front - 0.56), y - 1.02, z), Vector3(1.18, 0.16, width), FRAME.darkened(0.09))
+	# Garde-corps à barreaux et main courante.
+	for i in 7:
+		_box(Vector3(s * (front - 1.04), y - 0.48, z - width * 0.44 + i * width * 0.147), Vector3(0.05, 0.92, 0.05), DARK)
+	_box(Vector3(s * (front - 1.04), y - 0.02, z), Vector3(0.07, 0.08, width - 0.05), DARK)
+	for dz in [-width * 0.47, width * 0.47]:
+		_box(Vector3(s * (front - 0.55), y - 0.04, z + dz), Vector3(0.95, 0.08, 0.06), DARK)
+
+
+func _air_conditioner(s: float, front: float, y: float, z: float) -> void:
+	_box(Vector3(s * (front - 0.17), y, z), Vector3(0.39, 0.4, 0.62), FRAME)
+	for i in 4:
+		_box(Vector3(s * (front - 0.38), y - 0.12 + i * 0.08, z), Vector3(0.03, 0.026, 0.46), DARK)
+
+
+func _awning(s: float, front: float, z: float, width: float, accent: Color) -> void:
+	# Toile en pente sur la façade; aucun poteau sur la bande piétonne.
+	var awning_basis := Basis(Vector3(0.0, 0.0, 1.0), s * 0.13)
+	_box(Vector3(s * (front - 0.85), 2.66, z), Vector3(1.48, 0.12, width + 0.06), accent, false, awning_basis)
+	_box(Vector3(s * (front - 1.58), 2.46, z), Vector3(0.1, 0.28, width + 0.10), accent.darkened(0.10))
+
+
+func _label(s: float, at: Vector3, words: String, pixel: float, color: Color) -> void:
+	var label := Label3D.new()
+	label.position = at
+	label.rotation.y = -s * PI * 0.5
+	label.text = words
+	label.font_size = 52
+	label.pixel_size = pixel
+	label.modulate = color
+	label.outline_size = 0
+	label.no_depth_test = false
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	add_child(label)
+
+
+func _gate(s: float, z: float) -> void:
+	var front := 9.8
+	var end_y := 2.5
+	_box(Vector3(s * (front + 0.4), 1.16, z - 7.1), Vector3(0.7, 2.32, 4.9), Color("#c8c0ab"), true)
+	_box(Vector3(s * (front + 0.4), 1.16, z + 6.8), Vector3(0.7, 2.32, 3.7), Color("#c8c0ab"), true)
+	for zz in [z - 4.3, z + 4.3]:
+		_box(Vector3(s * front, end_y * 0.5, zz), Vector3(0.8, end_y, 0.8), Color("#c1bba8"), true)
+		_round(Vector3(s * front, end_y + 0.23, zz), Vector3(0.5, 0.5, 0.5), Color("#ebe3c8"))
+	var iron := Color("#35443d")
+	_box(Vector3(s * front, 1.12, z), Vector3(0.18, 2.1, 7.8), iron.darkened(0.10), true)
+	for i in 17:
+		_box(Vector3(s * (front - 0.11), 1.35, z - 3.8 + i * 0.475), Vector3(0.075, 2.33, 0.09), iron)
+	_box(Vector3(s * (front - 0.13), 1.58, z), Vector3(0.11, 0.1, 7.8), iron)
+	_box(Vector3(s * (front - 0.13), 0.42, z), Vector3(0.11, 0.1, 7.8), iron)
+	_box(Vector3(s * 16.0, 1.7, z), Vector3(0.5, 3.4, 11.0), Color("#d0c2ae"), true)
+	_palm(s * 13.4, z + 3.5, 1.06)
+
+
+func _tower(s: float, z: float) -> void:
+	# Silhouette de bureaux vitrés située derrière le front de rue.
+	var x := s * 26.0
+	var depth := 13.0
+	var width := 13.5
+	var height := 25.0
+	var blue := Color("#5d8799")
+	_box(Vector3(x, height * 0.5, z), Vector3(depth, height, width), blue, true)
+	_box(Vector3(x, height + 0.23, z), Vector3(depth + 0.45, 0.46, width + 0.45), Color("#7d8f91"))
+	_box(Vector3(x, height + 1.4, z), Vector3(6.5, 2.8, 6.0), Color("#adb6b1"))
+	for i in 9:
+		var y := 2.2 + i * 2.47
+		_box(Vector3(s * (absf(x) - depth * 0.5 - 0.025), y, z), Vector3(0.07, 0.12, width), Color("#536366"))
+		for j in 7:
+			var zz := z - 5.85 + j * 1.95
+			_box(Vector3(s * (absf(x) - depth * 0.5 - 0.03), y + 1.05, zz),
+				Vector3(0.06, 1.98, 1.83), blue.lightened(0.055 * ((i * 3 + j) % 4)))
+	for j in 8:
+		_box(Vector3(s * (absf(x) - depth * 0.5 - 0.08), 12.6, z - 6.65 + j * 1.9),
+			Vector3(0.12, 24.7, 0.15), Color("#65767b"))
+
+
+func _street_details() -> void:
+	for side in [-1, 1]:
+		var s := float(side)
+		for z in [-75.0, -53.0, -25.0, 3.5, 29.0, 56.0, 78.0]:
+			_lamp(s, z)
+		# Mobilier au bord extérieur. La bande centrale du trottoir reste libre.
+		for z in [-69.0, -39.0, -2.0, 26.0, 68.0]:
+			_tree(s * 8.5, z, _rng.randf_range(0.88, 1.15))
+		for z in [-59.5, 36.0]:
+			_bin(s * 8.6, z)
+		for z in [-62.0, 53.0]:
+			_bench(s, z)
+		for z in [-33.0, 48.0]:
+			_utility_pole(s, z)
+	_palm(13.0, -27.0, 1.2)
+	_palm(-12.0, 61.5, 1.08)
+	_car(2.95, -25.0, Color("#e4bf39"), true, false)
+	_car(-3.05, 8.0, Color("#8f969a"), false, true)
+	_car(2.95, 34.0, Color("#d9d9cf"), false, false)
+	_car(-3.05, -62.0, Color("#365b67"), false, true)
+
+
+func _lamp(s: float, z: float) -> void:
+	var x := s * 4.97
+	_box(Vector3(x, 0.17, z), Vector3(0.48, 0.34, 0.48), CURB, true)
+	_box(Vector3(x, 3.25, z), Vector3(0.16, 6.5, 0.16), METAL, true)
+	_box(Vector3(x - s * 0.66, 6.43, z), Vector3(1.45, 0.12, 0.12), METAL)
+	_box(Vector3(x - s * 1.38, 6.40, z), Vector3(0.48, 0.16, 0.24), DARK)
+	_box(Vector3(x - s * 1.38, 6.28, z), Vector3(0.36, 0.08, 0.19), Color("#f1e2bb"))
+
+
+func _utility_pole(s: float, z: float) -> void:
+	var x := s * 5.05
+	_box(Vector3(x, 4.17, z), Vector3(0.24, 8.34, 0.24), Color("#8e8d81"), true)
+	for i in 3:
+		_box(Vector3(x, 7.12 + 0.35 * i, z), Vector3(0.85, 0.055, 0.14), DARK)
+	# Câbles reliant les deux poteaux. Profil légèrement creux par segments.
+	if z < 0:
+		for i in 2:
+			var xx := x - 0.34 + i * 0.68
+			for segment in 9:
+				var a := segment / 9.0
+				var b := (segment + 1) / 9.0
+				var p := Vector3(xx, 7.16 - sin(a * PI) * 0.57, z + a * 81.0)
+				var q := Vector3(xx, 7.16 - sin(b * PI) * 0.57, z + b * 81.0)
+				var tilt := atan2(q.y - p.y, q.z - p.z)
+				_box((p + q) * 0.5, Vector3(0.035, 0.035, p.distance_to(q)), DARK,
+					false, Basis(Vector3.RIGHT, -tilt))
+
+
+func _tree(x: float, z: float, height_factor: float) -> void:
+	_box(Vector3(x, 0.13, z), Vector3(1.15, 0.26, 1.15), Color("#9a9485"), true)
+	_box(Vector3(x, 0.28, z), Vector3(0.91, 0.05, 0.91), Color("#6e6146"))
+	_box(Vector3(x, 1.59 * height_factor, z), Vector3(0.3, 3.1 * height_factor, 0.32), TRUNK, true)
+	for i in 7:
+		var arg := i * TAU / 7.0
+		var radius := 0.88 + 0.15 * float(i % 3)
+		_round(Vector3(x + cos(arg) * radius, (3.45 + 0.20 * (i % 3)) * height_factor, z + sin(arg) * radius),
+			Vector3(1.85, 1.62, 1.84) * height_factor, LEAF.lerp(LEAF_LIGHT, (i % 3) * 0.35))
+	_round(Vector3(x, height_factor * 4.25, z), Vector3(2.2, 1.75, 2.18) * height_factor, LEAF_LIGHT)
+
+
+func _palm(x: float, z: float, scale_factor: float) -> void:
+	var top := 4.9 * scale_factor
+	_box(Vector3(x, top * 0.5, z), Vector3(0.32, top, 0.33), TRUNK, true)
+	for i in 6:
+		_box(Vector3(x, 0.5 + (i + 1) * top / 8.0, z), Vector3(0.34, 0.055, 0.35), TRUNK.darkened(0.16))
+	for i in 9:
+		var angle := i * TAU / 9.0
+		var dir := Vector3(cos(angle), 0, sin(angle))
+		_round(Vector3(x, top + 0.2 * (i % 2), z) + dir * 0.9 * scale_factor,
+			Vector3(2.15, 0.24, 0.56) * scale_factor, LEAF_LIGHT.lerp(LEAF, (i % 3) * 0.25),
+			Basis(Vector3.UP, -angle) * Basis(Vector3.FORWARD, 0.22))
+		_round(Vector3(x, top - 0.33, z) + dir * 1.9 * scale_factor,
+			Vector3(1.2, 0.18, 0.42) * scale_factor, LEAF,
+			Basis(Vector3.UP, -angle) * Basis(Vector3.FORWARD, 0.45))
+
+
+func _bin(x: float, z: float) -> void:
+	_box(Vector3(x, 0.46, z), Vector3(0.55, 0.92, 0.5), Color("#426b50"), true)
+	_box(Vector3(x, 0.97, z), Vector3(0.64, 0.14, 0.58), LEAF.darkened(0.2))
+	_box(Vector3(x - signf(x) * 0.281, 0.71, z), Vector3(0.02, 0.12, 0.26), DARK)
+
+
+func _bench(s: float, z: float) -> void:
+	var x := s * 8.30
+	var wood := Color("#936b48")
+	_box(Vector3(x, 0.48, z), Vector3(0.64, 0.12, 1.8), wood, true)
+	_box(Vector3(x + s * 0.28, 0.90, z), Vector3(0.13, 0.6, 1.8), wood, true)
+	for dz in [-0.67, 0.67]:
+		_box(Vector3(x, 0.21, z + dz), Vector3(0.15, 0.42, 0.14), METAL, true)
+
+
+func _car(x: float, z: float, color: Color, taxi: bool, reversed: bool) -> void:
+	var direction := -1.0 if reversed else 1.0
+	var cabin_z := z - 0.2 * direction
+	_box(Vector3(x, 0.63, z), Vector3(1.74, 0.9, 4.25), color, true)
+	_box(Vector3(x, 1.04, z + 1.25 * direction), Vector3(1.58, 0.2, 1.28), color.lightened(0.06))
+	_box(Vector3(x, 1.28, cabin_z), Vector3(1.46, 0.57, 2.0), GLASS.darkened(0.54))
+	_box(Vector3(x, 1.57, cabin_z), Vector3(1.52, 0.11, 1.72), color)
+	for s in [-1.0, 1.0]:
+		_box(Vector3(x + s * 0.75, 1.25, cabin_z - 0.04), Vector3(0.07, 0.56, 0.12), color)
+		_box(Vector3(x + s * 0.88, 0.93, z - 0.3), Vector3(0.04, 0.055, 0.2), DARK)
+		for zz in [-1.27, 1.27]:
+			_round(Vector3(x + s * 0.82, 0.31, z + zz),
+				Vector3(0.25, 0.68, 0.68), DARK)
+			_round(Vector3(x + s * 0.96, 0.31, z + zz),
+				Vector3(0.04, 0.35, 0.35), METAL)
+		_box(Vector3(x + s * 0.6, 0.74, z + direction * 2.13), Vector3(0.42, 0.18, 0.05), Color("#e5d6a5"))
+		_box(Vector3(x + s * 0.6, 0.73, z - direction * 2.13), Vector3(0.4, 0.23, 0.05), Color("#963e34"))
+	if taxi:
+		_box(Vector3(x, 1.71, cabin_z), Vector3(0.47, 0.18, 0.32), Color("#e8d77f"))
+
+
+func _background() -> void:
+	# Des volumes en retrait enrichissent la silhouette. Aucun intérieur
+	# n'est simulé et la géographie de Douala n'est pas revendiquée à l'échelle 1:1.
+	for side in [-1.0, 1.0]:
+		var s := float(side)
+		for i in 7:
+			var h := _rng.randf_range(5.5, 16.0)
+			var zz := -72.0 + 24.0 * i
+			var x := s * 29.0
+			if s < 0 and absf(zz + 30.0) < 14:
+				continue
+			_box(Vector3(x, h * 0.5, zz), Vector3(6.5, h, 11.0), Color("#a6aaa2").lerp(Color("#bfac92"), i / 7.0), true)
+			_box(Vector3(x, h + 0.18, zz), Vector3(7.0, 0.36, 11.4), Color("#88918b"))
+			for j in int(h / 2.8):
+				_box(Vector3(s * 25.65, 1.7 + 2.7 * j, zz), Vector3(0.13, 0.7, 9.0), GLASS)
+		for zz in [-88.0, 88.0]:
+			_box(Vector3(s * 19.0, 1.1, zz), Vector3(25.0, 2.2, 0.4), Color("#a39b85"), true)
+			for i in 3:
+				_palm(s * (12.5 + i * 6.3), zz - signf(zz) * 3.0, 0.85 + i * 0.09)
