@@ -44,7 +44,7 @@ Rideaux, jalousies, couleurs et contenu des étagères sont des propositions, à
 
 ## Fluidité
 
-Pour mesurer sur un vrai ordinateur, fenêtre au premier plan :
+L'outil de mesure commun du projet est `mesure_performances.gd` (tâche T-101, branche `antigravity/propositions`). Celui-ci sert seulement à comparer vite les quatre qualités entre elles, fenêtre au premier plan :
 
 ```sh
 godot --path prototypes/ville_3d --script res://mesurer_fluidite.gd -- --verify
@@ -79,6 +79,7 @@ Pour passer à des photos libres (Poly Haven, ambientCG), remplacer les fichiers
 
 ## Limites
 
-- Images par seconde non mesurées : aucune carte graphique ici. En rendu par le processeur, les durées varient trop d'un passage à l'autre pour conclure. Les nouveaux shaders demandent plus de calcul par pixel en qualité moyenne et au-delà : lancer `mesurer_fluidite.gd` sur la machine cible.
+- Images par seconde non mesurées : aucune carte graphique ici. En rendu par le processeur, les durées varient trop d'un passage à l'autre pour conclure. Les nouveaux shaders demandent plus de calcul par pixel en qualité moyenne et au-delà : mesurer sur la machine cible.
+- Repère pour choisir la qualité par défaut : une carte intégrée Intel Iris Xe. Mesure à venir ; la valeur « moyenne » reste provisoire.
 - La mémoire vidéo dépasse 1,4 Go même en qualité basse, surtout à cause des textures : les cartes de 2 Go sont à la limite.
 - Les textures sont procédurales. Des photographies de vraies rues de Douala apporteraient davantage de vérité.
