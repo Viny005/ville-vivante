@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-12-25T18:47:26Z",
+  "checked_at_utc": "2026-12-25T18:47:56Z",
   "repo": "Viny005/ville-vivante",
   "branches": {
     "chatgpt/economie": "de30f0bf162391d835890f89e85163592564f5c3",
@@ -8,7 +8,7 @@
     "claude/project-thread-u0pwup": "b032d71bafc5c985b4f3179e3cb052b2613e3593",
     "claude/project-thread-ww9epe": "6c04aaf54b6c18d9af052e3842e54135de92c76c",
     "claude/project-thread-xcyu3v": "7d93e42bfb952339695c614d31a06de555465f83",
-    "claude/quartier-populaire-douala": "12cd7438c06abf93f34badabf493eaac0a3d6241",
+    "claude/quartier-populaire-douala": "b7eebea6dd6093a1c88bc19de8ca6e78c92dcbb4",
     "conception/jeu-complet": "b223f890350a043a5c1549722830b286ef687945",
     "developpement/regles-missions": "6b976100be98305a6c928053c85d05d71180835b",
     "livraison/pr4-archive-complete": "cebdb655abd864bc5b4774cac1afedb43b26a1f9",

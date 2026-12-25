@@ -1,6 +1,6 @@
 # AGENTS.md — Contexte unifié pour toutes les IA (Ville Vivante)
 
-> **Dernière synchronisation :** `2026-12-25T18:47:26Z` · **Dépôt :** `Viny005/ville-vivante` · **Branche live (MAJ / 10 min + chaque push/PR) :** `contexte/ia`  
+> **Dernière synchronisation :** `2026-12-25T18:47:56Z` · **Dépôt :** `Viny005/ville-vivante` · **Branche live (MAJ / 10 min + chaque push/PR) :** `contexte/ia`  
 > **Si vous lisez ce fichier depuis `main` ou une branche ancienne :** récupérez toujours la version fraîche en 1 commande (`git fetch origin contexte/ia && git show origin/contexte/ia:AGENTS.md` ou `gh api "repos/Viny005/ville-vivante/contents/AGENTS.md?ref=contexte/ia" --jq .content | base64 -d`).  
 > **Protocole d'économie de tokens :** Lire `AGENTS.md` **en premier**. Ne **pas** scanner les 11+ branches ni lire les ~20 fichiers `docs/*.md` au hasard. Utiliser la **Table de routage (§4)** pour ouvrir uniquement les 2 ou 3 fichiers utiles à votre tâche, et consulter [`docs/CONTEXTE_IA.md`](docs/CONTEXTE_IA.md) seulement si vous avez besoin des contrats détaillés, conventions Blender↔Godot ou matrices VV.
 
@@ -20,7 +20,7 @@
   - `prototypes/ville_3d/world.gd` ← modifié par `claude/project-thread-ww9epe`, `claude/project-thread-xcyu3v`, `claude/quartier-populaire-douala`
   - **Toujours vérifier ces fichiers avant d'y toucher ou de fusionner.**
 
-### État live des 13 branches et 7 Pull Requests ouvertes (`2026-12-25T18:47:26Z`)
+### État live des 13 branches et 7 Pull Requests ouvertes (`2026-12-25T18:47:56Z`)
 
 | Branche | PR | Base | SHA | Rôle & dernier commit |
 |---|---|---|---|---|
@@ -28,7 +28,7 @@
 | `claude/project-thread-ww9epe` | **#5** | `developpement/regles-missions` | `6c04aaf` | **Véhicules, humains & aléas routiers** : camion, vélo, 4x4, 2 motos-taxis, `gabarits.gd`, `regard.gd`, plis/visages, pannes/remorquage (`aleas_route.gd`), chutes 2-roues, rayures. *(Dernier commit : « Régler le remorquage, les chutes et la place des grands conducteurs »)* |
 | `claude/project-thread-xcyu3v` | **#7** | `developpement/regles-missions` | `7d93e42` | **Vie de rue, pluie, patrouilles & loisirs** : parapluies/bâches sous la pluie (`street_props.gd`), patrouilles police niv. 2+ (`patrol.gd`), discussions proches, F2 `patrouilles` & `vie_rue`. *(Dernier commit : « VV-03/04/05/06/09 : pluie, patrouilles, loisirs et relations visibles dans la rue »)* |
 | `chatgpt/economie` | — | — | `de30f0b` | **Économie, paie, réserve & sauvegardes (ChatGPT)** — branche partie de `d3331f1` (avant fusion PR #4) : vérifier la compatibilité avec `residents/pricing.gd`, `reglages/tarifs.gd` et F2 v3 de `developpement/regles-missions`. *(Dernier commit : « feat(economie): checkpoint autonome, paie, réserve, horloge et sauvegardes (625 Godot + 42 Python) »)* |
-| `claude/quartier-populaire-douala` | — | — | `12cd743` | **Quartier populaire de Bépanda (WIP)** : scène `quartiers/bepanda.{tscn,gd}`, `batisseur.gd`, `maisons.gd`, shaders canal/herbe/sol, F2 `bepanda.gd`. *(Dernier commit : « Ajoute la scène séparée de Bépanda (travail en cours) »)* |
+| `claude/quartier-populaire-douala` | — | — | `b7eebea` | **Quartier populaire de Bépanda (WIP)** : scène `quartiers/bepanda.{tscn,gd}`, `batisseur.gd`, `maisons.gd`, shaders canal/herbe/sol, F2 `bepanda.gd`. *(Dernier commit : « Merge branch 'developpement/regles-missions' of https://github.com/viny005/ville-vivante into claude/quartier-populaire-douala »)* |
 | `claude/project-thread-u0pwup` | — | — | `b032d71` | **Outils carte & captures UI** : `interface/outils/{capturer_jeu.gd,telecharger_carte.py}` et captures d'interface. *(Dernier commit : « VV-09/11 : outils de capture et de téléchargement de la carte, images de la version commune »)* |
 | `claude/project-thread-ii5vdy` | **#6** | `developpement/regles-missions` | `0ac2138` | **Direction artistique & sources Blender** : `docs/DIRECTION_ARTISTIQUE_DOUALA.md`, `kit_architecture_douala.blend`, 6 accessoires GLB, `tools/concepts_blender/`. *(Dernier commit : « VV-03/04 : direction artistique, concepts et sources Blender »)* |
 | `claude/project-thread-c84qu9` | **#9** | `developpement/regles-missions` | `ad3850c` | **Version commune V3 (PR #4 fusionnée dans `developpement/regles-missions`)** : conservée comme point de départ historique des branches parallèles créées à `20965ff`. *(Dernier commit : « Traiter plusieurs espaces dans une plaque comme un seul »)* |
