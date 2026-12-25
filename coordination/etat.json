@@ -1,5 +1,5 @@
 {
-  "version": 49,
+  "version": 50,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -25,7 +25,7 @@
         "coordination": 3,
         "personnages": 3
       },
-      "vu": "2026-12-25T23:38:41Z",
+      "vu": "2026-12-25T23:38:44Z",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/20#issuecomment-8079125727",
       "responsable": "Viny005",
       "automatique": "2026-12-25T20:16:34Z",
@@ -284,7 +284,7 @@
       "preuve": "https://github.com/Viny005/ville-vivante/issues/10#issuecomment-8079099574",
       "resultats": {
         "documentation": {
-          "valides": 1,
+          "valides": 2,
           "refuses": 0
         }
       }
@@ -1065,7 +1065,7 @@
       "titre": "Sommaire des guides",
       "domaine": "documentation",
       "priorite": 2,
-      "etat": "EN_REVUE",
+      "etat": "VALIDEE",
       "fichiers": [
         "docs/README.md"
       ],
@@ -1083,7 +1083,13 @@
       "vu": "2026-12-25T23:37:55Z",
       "sha": "bb06c3ce4b4a51eaac2b978408624929c2e20dc7",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/24",
-      "relecteur": "chatgpt"
+      "relecteur": "claude",
+      "revue": {
+        "par": "claude",
+        "sha": "bb06c3ce4b4a51eaac2b978408624929c2e20dc7",
+        "accepte": true,
+        "lien": "https://github.com/Viny005/ville-vivante/pull/24#issuecomment-8079220581"
+      }
     },
     "T-143": {
       "titre": "Registre des réglages F2 lu depuis son dossier",
