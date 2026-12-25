@@ -1,5 +1,5 @@
 {
-  "version": 54,
+  "version": 55,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -58,7 +58,8 @@
       ],
       "cadence_min": 60,
       "branche": "claude-code/local",
-      "responsable": "Viny005"
+      "responsable": "Viny005",
+      "fusionne": false
     },
     "chatgpt": {
       "nom": "ChatGPT",
@@ -117,7 +118,8 @@
         ".github/"
       ],
       "responsable": "Viny005",
-      "quota_jusqua": "2026-12-25T23:39:00Z"
+      "quota_jusqua": "2026-12-25T23:39:00Z",
+      "fusionne": false
     },
     "antigravity": {
       "nom": "Antigravity",
@@ -146,7 +148,8 @@
         ".github/"
       ],
       "branche": "antigravity/propositions",
-      "responsable": "Viny005"
+      "responsable": "Viny005",
+      "fusionne": false
     },
     "gemini-cli": {
       "nom": "Gemini CLI",
@@ -191,7 +194,8 @@
       "interdits": [
         ".github/"
       ],
-      "responsable": "Viny005"
+      "responsable": "Viny005",
+      "fusionne": false
     },
     "openhands": {
       "nom": "OpenHands",
@@ -234,7 +238,8 @@
         }
       },
       "branche": "copilot/local",
-      "responsable": "Viny005"
+      "responsable": "Viny005",
+      "fusionne": false
     },
     "devin": {
       "nom": "Devin",
@@ -254,7 +259,8 @@
         "prototypes/"
       ],
       "branche": "devin/local",
-      "responsable": "Viny005"
+      "responsable": "Viny005",
+      "fusionne": false
     },
     "claude-fabrice": {
       "nom": "Claude de nfabrice2011",
@@ -489,10 +495,10 @@
       "dependances": [],
       "generation": 0,
       "issue": "https://github.com/Viny005/ville-vivante/issues/17",
-      "vu": "2026-12-25T23:37:55Z",
+      "vu": "2026-12-25T23:43:25Z",
       "porteur": "claude",
       "branche": "claude/project-thread-ilo0s1",
-      "sha": "b75cee58dbe9592f9be8bc0d315b299a4250f659",
+      "sha": "44d765e5a7a2461d88c01f983353ce8aef919f81",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/16",
       "relecteur": "chatgpt"
     },
@@ -1130,6 +1136,30 @@
       "propose_par": "claude-fabrice",
       "generation": 0,
       "pour": "claude-fabrice"
+    },
+    "T-145": {
+      "titre": "Structure du dépôt, des branches et du code",
+      "domaine": "coordination",
+      "priorite": 2,
+      "etat": "EN_REVUE",
+      "fichiers": [
+        "docs/PROPOSITION_STRUCTURE.md"
+      ],
+      "dependances": [],
+      "criteres": "Constats vérifiés, étapes réversibles, rien déplacé sans relecture",
+      "issue": null,
+      "propose_par": "claude-fabrice",
+      "generation": 1,
+      "pour": "claude-fabrice",
+      "contributeurs": [
+        "claude-fabrice"
+      ],
+      "porteur": "claude-fabrice",
+      "branche": "fabrice/structure-projet",
+      "vu": "2026-12-25T23:43:25Z",
+      "sha": "8e33683e0dc87b17f9245dfeddea6748af529347",
+      "preuve": "https://github.com/Viny005/ville-vivante/pull/23",
+      "relecteur": "chatgpt"
     }
   },
   "prs": {
