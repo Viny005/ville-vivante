@@ -124,3 +124,28 @@ Cinq nouvelles fiches YouTube en français et en anglais, titres et descriptions
 **DLA-018 · P2 · VV-06, VV-09, VV-13 · Y25 — Trois récoltes dans une cour.** Dans une exploitation fictive de Douala, des bacs, des plateaux et des étagères identifient trois productions indépendantes. Test proposé — épuiser le stock d’œufs avant une commande mixte. L’étal retire les plateaux, le vendeur propose les autres articles et le reçu exclut la ligne indisponible. Aménagement et règles de vente inventés.
 
 **DLA-019 · P2 · VV-03, VV-04, VV-11 · Y26, T14 — Attendre sans bloquer la rue.** Dans une zone logistique fictive, les chauffeurs garent leurs camions et reçoivent un numéro d’appel. Test proposé — remplir les places puis sauvegarder pendant l’attente. À la reprise, chaque véhicule conserve sa place, le premier départ libère une seule entrée et la circulation ordinaire continue. Aucun fonctionnement réel du port n’est présumé.
+
+## 25 décembre 2026 — Maképé-Missoké, Ndogpassi et Bois des Singes
+
+### Sources et limites
+
+Six fiches YouTube en français et en anglais, titres et descriptions indexés uniquement. Aucune séquence vue, photo examinée, transcription ou réaction lue. Aucun minutage vérifié. Les dates indiquent la publication.
+
+- Y27 · [Canal 2 International, 27/07/2023](https://www.youtube.com/watch?v=cDtd7DhoUEI) situe dans son titre les difficultés liées aux pluies à Maképé-Missoké. La description ne précise pas les dégâts.
+- Y28 · [CGTN Africa, 28/06/2016](https://www.youtube.com/watch?v=4OaoqMKvojo) rapporte la mobilisation des secours pour des habitants bloqués à Douala.
+- Y29 · [Africanews, 29/06/2016](https://www.youtube.com/watch?v=Yv-nNT1I7lM) évoque des demandes d’amélioration du drainage et annonce le témoignage d’un habitant de Missoké. Son intervention elle-même n’a pas été entendue.
+- Y30 · [Africa 24, 13/05/2025](https://www.youtube.com/watch?v=ZFzKYDthMD4) distingue trois volets de Douala Clean City, le curage, le nettoyage des rues et la sensibilisation.
+- Y31 · [Canal 2 International, 03/04/2025](https://www.youtube.com/watch?v=ixQpL_rkkmg) présente une prise de parole d’un élu de Douala IV sur la collecte des déchets. Le titre reflète un point de vue du débat.
+- Y32 · [Équinoxe TV, 26/04/2025](https://www.youtube.com/watch?v=EFWI9jvZj-c) signale un incendie au marché de Ndogpassi. La fiche ne précise ni la cause ni le déroulement des secours.
+- T15 · [Cameroon Tribune, 10/08/2026](https://cameroon-tribune.cm/article.html/79560/fr.html/heavy-rains-parts-of-douala-under-water), texte anglais. La montée des eaux a entravé le passage sur un pont à Maképé-Missoké et perturbé une partie du commerce au marché Ndogpassi III. Épisode distinct de Y32.
+- T16 · [Cameroon Tribune, 05/10/2026](https://www.cameroon-tribune.cm/article.html/81304/fr.html/details_2), texte français. À Bois des Singes, des témoins ont vu les secours intervenir sans savoir d’emblée qu’il s’agissait d’une simulation.
+- T17 · [AFD, rapport GRI, p. 49](https://burundi.afd.fr/sites/default/files/2017-08/RSO_Rapport_GRI.pdf#page=49), extrait indexé. Le projet prévoit des passerelles, des ateliers et un lieu de rencontre à Maképé-Missoké. Leur état actuel reste à vérifier.
+- T18 · [Mapcarta, fiche de Maképé-Missoké](https://mapcarta.com/fr/34350406), texte cartographique. La proximité de Ndokoti et de Bassa ne suffit pas à tracer un chemin praticable.
+
+### Hypothèses et tests proposés
+
+**DLA-020 · P1 · VV-04, VV-05, VV-10 · Y27, Y28, T15, T18 — Un marché partiellement ouvert.** Dans un secteur fictif, distinguer la praticabilité d’un passage et l’activité de chaque rangée d’étals. Pendant la crue, les clients dont le trajet est coupé reportent leur visite tandis que les clients déjà sur place peuvent finir un achat dans la partie ouverte. Test proposé — fermer un passage en fin de journée puis le rouvrir avant les étals touchés. Le guidage se rétablit sans annoncer tous les commerces ouverts. Ordre et horaires inventés.
+
+**DLA-021 · P2 · VV-06, VV-08, VV-11 · Y29–Y31, T17 — Le compte rendu du quartier.** Après une réunion fictive, le joueur rattache trois demandes à un panneau public en 3D. Une équipe nettoie la rue, une autre examine le drain et des habitants débattent d’une passerelle. Test proposé — terminer le nettoyage, quitter la zone puis revenir. Le panneau affiche une action terminée, un diagnostic en attente et une proposition encore en discussion. Aucun ouvrage ne surgit après le vote. Procédure et rôles fictifs.
+
+**DLA-022 · P1 · VV-04, VV-10, VV-12 · T16, Y32 — Une alerte corrigée.** Dans un quartier inventé, une créatrice relaie une observation de fumée sans cause confirmée. Un avis municipal fictif identifie ensuite un exercice. Le fil conserve la correction sur les republications, y compris en mode sans son. Test proposé — partager avant puis après la confirmation. Les deux messages portent le libellé « Exercice confirmé » et les PNJ cessent de relayer l’alerte initiale. Un incident distinct conserve son propre statut. Aucun comportement n’est attribué à une personne réelle.
