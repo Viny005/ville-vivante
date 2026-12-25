@@ -2,7 +2,9 @@
 
 Version d'essai pour Windows 10 ou 11, 64 bits. Godot n'est pas nécessaire.
 
-**Télécharger** : ouvrir la [liste des fabrications](https://github.com/Viny005/ville-vivante/actions/workflows/construire-windows.yml?query=is%3Asuccess), cliquer sur la première ligne, puis sur `VilleVivante-Windows-…` en bas de la page, partie « Artifacts ». Il faut être connecté à GitHub. Les fichiers disparaissent après 90 jours, 7 jours pour l'essai d'une pull request.
+**Télécharger** : ouvrir la [liste des fabrications de la version commune](https://github.com/Viny005/ville-vivante/actions/workflows/construire-windows.yml?query=branch%3Adeveloppement%2Fregles-missions+is%3Asuccess), cliquer sur la première ligne, puis sur `VilleVivante-Windows-…` en bas de la page, partie « Artifacts ». Il faut être connecté à GitHub. Les fichiers disparaissent après 90 jours.
+
+Les fabrications des pull requests ne sont pas dans cette liste : leur code n'est pas encore relu, elles servent aux essais et durent 7 jours.
 
 ## Installer
 
@@ -11,7 +13,7 @@ Version d'essai pour Windows 10 ou 11, 64 bits. Godot n'est pas nécessaire.
 3. Windows peut afficher « Windows a protégé votre ordinateur », parce que le jeu n'a pas de signature payante. Si le fichier vient bien de la page GitHub du projet, choisir « Informations complémentaires », puis « Exécuter quand même ».
 4. Au premier lancement, l'image peut mettre un moment à apparaître : la carte graphique prépare le rendu.
 
-Pour supprimer le jeu, effacer le dossier. Les réglages F2 restent dans %APPDATA%\Godot\app_userdata.
+Pour supprimer le jeu, effacer le dossier. Les réglages F2 restent dans %APPDATA%\Godot\app_userdata\Ville Vivante - Akwa en 3D.
 
 ## Commandes
 
@@ -44,8 +46,8 @@ Installer d'abord les modèles d'export de Godot 4.8 : éditeur Godot, menu « �
 | Contrôle | Où |
 |---|---|
 | Chaque modèle, texture, police, script et donnée s'ouvre depuis le fichier exporté | Linux, sans affichage |
-| Le jeu exporté tourne 300 images sans erreur | Linux, sans affichage |
-| Le même fichier démarre sous Windows, puis y dessine la rue en Direct3D 12, sans erreur | Windows Server 2025, sans carte graphique |
+| Le jeu exporté tourne 300 images sans erreur, en mode d'essai | Linux, sans affichage |
+| Le même fichier démarre sous Windows en mode normal, puis y dessine la rue en Direct3D 12, sans erreur | Windows Server 2025, sans carte graphique |
 
 L'image prise sous Windows est jointe à chaque exécution, sous le nom `essai-sous-windows`.
 
