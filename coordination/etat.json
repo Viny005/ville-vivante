@@ -1,5 +1,5 @@
 {
-  "version": 48,
+  "version": 49,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -25,7 +25,7 @@
         "coordination": 3,
         "personnages": 3
       },
-      "vu": "2026-12-25T23:37:31Z",
+      "vu": "2026-12-25T23:38:41Z",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/20#issuecomment-8079125727",
       "responsable": "Viny005",
       "automatique": "2026-12-25T20:16:34Z",
@@ -281,7 +281,13 @@
       "compte": "nfabrice2011",
       "responsable": "nfabrice2011",
       "vu": "2026-12-25T23:31:59Z",
-      "preuve": "https://github.com/Viny005/ville-vivante/issues/10#issuecomment-8079099574"
+      "preuve": "https://github.com/Viny005/ville-vivante/issues/10#issuecomment-8079099574",
+      "resultats": {
+        "documentation": {
+          "valides": 1,
+          "refuses": 0
+        }
+      }
     }
   },
   "taches": {
@@ -989,7 +995,7 @@
       "titre": "Lexique français et camfranglais du jeu",
       "domaine": "documentation",
       "priorite": 2,
-      "etat": "EN_REVUE",
+      "etat": "VALIDEE",
       "fichiers": [
         "docs/LEXIQUE_CAMFRANGLAIS.md"
       ],
@@ -1007,7 +1013,13 @@
       "vu": "2026-12-25T23:37:31Z",
       "sha": "4e24e665e1e9bee31ee88390fb09db3ab50e5aa3",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/22",
-      "relecteur": "chatgpt"
+      "relecteur": "claude",
+      "revue": {
+        "par": "claude",
+        "sha": "4e24e665e1e9bee31ee88390fb09db3ab50e5aa3",
+        "accepte": true,
+        "lien": "https://github.com/Viny005/ville-vivante/pull/22#issuecomment-8079220363"
+      }
     },
     "T-140": {
       "titre": "Guide de dépannage pour l'installation",
