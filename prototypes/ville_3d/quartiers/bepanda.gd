@@ -57,6 +57,7 @@ func _ready() -> void:
     residents.district = quartier
     add_child(residents)
     residents.setup(simulation,standing,game_minute(),int(_reglages().habitants))
+    _installer_patrouilles()
     _placer_protagonistes()
     camera = Camera3D.new()
     camera.fov = 70
@@ -81,6 +82,14 @@ func _ready() -> void:
 func _reglages() -> Dictionary:
     return configuration.data.modules[Reglages.CLE]
 
+## Les patrouilles (residents/patrol.gd) suivent les trottoirs droits d'Akwa. Si ce
+## module est présent, il est branché pour que le monde fonctionne, sans agent ici.
+func _installer_patrouilles() -> void:
+    if "patrol" in self and ResourceLoader.exists("res://residents/patrol.gd"):
+        var patrouilles: Node3D = load("res://residents/patrol.gd").new()
+        add_child(patrouilles)
+        set("patrol",patrouilles)
+
 func _placer_protagonistes() -> void:
     var couleurs := [[Color("#445d79"),Color("#303d4a"),Color("#80533a")],[Color("#cba06c"),Color("#515044"),Color("#543322")],[Color("#879374"),Color("#37433e"),Color("#855e41")]]
     # Au bord du canal, dans une ruelle et près d'un carrefour.
@@ -96,6 +105,10 @@ func _placer_protagonistes() -> void:
 
 func apply_modules() -> void:
     super()
+    var patrouilles = get("patrol")
+    if patrouilles!=null:
+        patrouilles.settings = patrouilles.settings.duplicate(true)
+        patrouilles.settings.visibles = 0
     var r := _reglages()
     residents.limit = int(r.habitants)
     _lieu = ""

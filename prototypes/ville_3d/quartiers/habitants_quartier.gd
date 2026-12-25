@@ -119,11 +119,14 @@ func _drive(id: int, delta: float, player_position: Vector3) -> void:
             acteur.bloque = 0.0
             acteur.cible = Vector3.INF
     body.drive(pas*allure,0.0,false,delta,false)
+    # Parapluies de la rue vivante, quand ce module est présent. Les étals sont déjà dans le décor.
+    if has_method("_show_props"):
+        call("_show_props",id,false)
     if pas==Vector2.ZERO:
         if acteur.reste>0.0 and acteur.vers.is_finite():
             _face(body,acteur.vers)
         else:
             _face(body,ville.reseau.get_point_position(ville.reseau.get_closest_point(body.position)))
         _pose(body,pose)
-    elif pose in ["porter","proteger"]:
+    elif pose in ["porter","proteger","parapluie"]:
         _pose(body,pose)

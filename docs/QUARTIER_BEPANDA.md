@@ -70,4 +70,5 @@ Un gestionnaire de secteurs peut donc l'instancier, appeler `build()` puis le li
 - Fluidité non mesurée : aucune carte graphique ici. La vue la plus chargée relevée demande environ
   4 100 appels de dessin et 2,2 millions de primitives. À mesurer avant d'agrandir le secteur.
 - Pas de circulation ni de motos dans les ruelles, pas d'intérieurs, pas de mission.
+- Pas de patrouille : celles de la pull request 7 suivent les trottoirs droits d'Akwa. Le module est branché mais n'envoie aucun agent ici.
 - Murs invisibles au bord des 220 m jouables ; au-delà, 60 m de décor.
