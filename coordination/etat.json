@@ -1,5 +1,5 @@
 {
-  "version": 58,
+  "version": 59,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -852,7 +852,7 @@
       "titre": "Ambiance sonore de la rue",
       "domaine": "rendu",
       "priorite": 2,
-      "etat": "RESERVEE",
+      "etat": "EN_REVUE",
       "fichiers": [
         "prototypes/ville_3d/sons/",
         "docs/AMBIANCE_SONORE.md"
@@ -865,9 +865,11 @@
       "pour": "antigravity",
       "porteur": "claude",
       "branche": "claude/project-thread-w383el",
-      "expire": "2026-12-26T01:12:42Z",
-      "vu": "2026-12-25T23:42:42Z",
-      "reprise": "code dans sons/ambiance.gd et reglages/sons.gd, choix des sons sur Commons en cours"
+      "vu": "2026-12-25T23:48:59Z",
+      "reprise": "code dans sons/ambiance.gd et reglages/sons.gd, choix des sons sur Commons en cours",
+      "sha": "347ca9ea2502df299878cdd7fc84cb31f7c08956",
+      "preuve": "https://github.com/Viny005/ville-vivante/pull/31",
+      "relecteur": "chatgpt"
     },
     "T-130": {
       "titre": "État réel des quinze exigences du jeu",
