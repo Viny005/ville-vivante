@@ -1,5 +1,5 @@
 {
-  "version": 10,
+  "version": 11,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -24,8 +24,8 @@
         "securite": 2,
         "coordination": 3
       },
-      "vu": "2026-12-25T19:43:14Z",
-      "preuve": "https://github.com/Viny005/ville-vivante/pull/7#issuecomment-8074873464"
+      "vu": "2026-12-25T19:45:11Z",
+      "preuve": "https://github.com/Viny005/ville-vivante/pull/16#issuecomment-8074909862"
     },
     "claude-code": {
       "nom": "Claude Code (ordinateur)",
