@@ -1,5 +1,5 @@
 {
-  "version": 62,
+  "version": 63,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -1271,7 +1271,7 @@
       "titre": "Contrôle automatique du graphe de dépendances GDScript",
       "domaine": "architecture",
       "priorite": 2,
-      "etat": "PRETE",
+      "etat": "ABANDONNEE",
       "fichiers": [
         "tools/verifier_dependances_gd.py",
         "tests/test_verifier_dependances_gd.py",
@@ -1281,7 +1281,8 @@
       "criteres": "Analyse extends/preload/load de prototypes/ville_3d, détecte les cycles et les dépendances règles vers rendu hors exceptions documentées, suite Python réussie",
       "issue": null,
       "propose_par": "antigravity",
-      "generation": 0
+      "generation": 0,
+      "reprise": "même contrôle déjà livré par claude-fabrice dans T-146, PR 29"
     },
     "T-150": {
       "titre": "Test de parcours joueur de bout en bout sur Akwa",
