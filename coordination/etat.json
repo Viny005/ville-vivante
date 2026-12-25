@@ -1,5 +1,5 @@
 {
-  "version": 24,
+  "version": 25,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -650,6 +650,26 @@
         "T-120"
       ],
       "criteres": "Écarts les plus visibles corrigés, captures avant et après, suite complète réussie",
+      "issue": null,
+      "propose_par": "claude",
+      "generation": 0
+    },
+    "T-122": {
+      "titre": "Droits d'auteur, licence et règle de contribution",
+      "domaine": "documentation",
+      "priorite": 2,
+      "etat": "PRETE",
+      "fichiers": [
+        "LICENSE",
+        "RESSOURCES_TIERCES.md",
+        "CONTRIBUTING.md",
+        "README.md",
+        "ressources/registre.json",
+        "docs/INTEGRATION_RENDU_GODOT.md",
+        "tests/test_licences.py"
+      ],
+      "dependances": [],
+      "criteres": "Merveil Kamadjou seul titulaire, ressources de tiers exclues, contributions encadrées, aucune donnée personnelle",
       "issue": null,
       "propose_par": "claude",
       "generation": 0
