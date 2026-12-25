@@ -79,7 +79,7 @@ Fusions d'essai deux à deux (`git merge-tree`, rien d'écrit) : 6 paires sur 28
 
 - `prototypes/ville_3d` contient 458 fichiers et 198 Mo. Ce n'est plus un essai, c'est le produit.
 - 36 scripts sont posés à plat à sa racine, dont 11 tests mêlés au code.
-- La règle des trois couches (décide, affiche, règle) n'existe que comme listes de noms de fichiers dans `AGENTS.md`. Aucun contrôle ne l'applique. Elle est pourtant presque respectée : sur 29 scripts sans affichage, 2 seulement chargent un script qui affiche (`game_config.gd` vers `rendu.gd`, `weather.gd` vers `soleil.gd`).
+- La règle des trois couches (décide, affiche, règle) n'existe que comme listes de noms de fichiers dans `AGENTS.md`. Aucun contrôle ne l'applique. Elle est pourtant presque respectée : sur 29 scripts sans scène, un seul charge un script de scène (`game_config.gd` vers `rendu.gd`).
 
 ### Les mêmes choses existent en plusieurs exemplaires
 
@@ -260,14 +260,14 @@ Godot 4.8 officiel, somme de contrôle de `controle-godot.yml` vérifiée. Rien 
 | Suite complète sur le tronc, plus le lexique de la pull request 22 (documentation seule) | Réussie en 6 min 44 s, aucun échec |
 | Tronc + pull requests 5, 7 et 19 fusionnées avec des commits de fusion | Aucun conflit. Suite complète réussie en 10 min 39 s, aucun échec |
 | Registre qui lit son dossier | `ResourceLoader.list_directory("res://reglages")` retrouve exactement les 8 modules de `DOMAINES` |
-| Règle des trois couches | Mesure par mots-clés : 29 scripts sans affichage (3 294 lignes), 34 avec (7 174 lignes), 2 dépendances à corriger |
+| Règle des trois couches | Mesure par les dépendances réelles (`extends`, `preload`, `load`), outil de la pull request 29 : 29 règles, 32 scènes, 16 tests et outils ; aucun cycle ; 1 dépendance à corriger |
 
 Ce qui reste à prouver :
 
 - La lecture d'un dossier a été essayée sans affichage, depuis les sources. Dans une version exportée, elle reste à vérifier avec la tâche T-102.
 - Aucune performance n'a été mesurée : l'environnement n'a pas de carte graphique.
 - Les conflits et l'ordre de fusion valent pour les versions citées en tête. À refaire avant chaque fusion.
-- La mesure des trois couches repose sur des mots-clés. Elle donne un ordre de grandeur, pas un verdict fichier par fichier.
+- La mesure des trois couches suit les chemins écrits en toutes lettres : 22 chargements au chemin calculé ne sont pas suivis. Une première mesure, par mots-clés, comptait à tort `weather.gd` vers `soleil.gd`.
 - Les quotas de Git LFS et des fichiers de version n'ont pas été vérifiés.
 - La structure, les guides, les règles de l'équipe et les fichiers communs ont été lus, pas chaque script ligne à ligne.
 
@@ -279,5 +279,5 @@ Petites, sans déplacement de fichier, chacune dans sa pull request.
 |---|---|---|---|
 | Registre des réglages lu depuis le dossier | tests | `prototypes/ville_3d/reglages/registre.gd`, modules de `reglages/` | Plus de liste `DOMAINES` ; ordre de l'atelier inchangé grâce à `ORDRE` ; vérifié dans une version exportée ; suite complète réussie |
 | Lanceur qui trouve les tests Godot seul | tests | `scripts/verifier-ville.sh` | Tous les `test_*.gd` lancés avec `-- --verify` ; même nombre de bilans qu'aujourd'hui ; échec au premier `SCRIPT ERROR` |
-| Test de la règle des trois couches | tests | Un nouveau `test_couches.gd`, `game_config.gd`, `weather.gd` | Échec si un script qui décide charge un script qui affiche ; les deux dépendances actuelles corrigées ou listées comme exceptions |
+| Test de la règle des trois couches | tests | Livré dans la pull request 29 (`tools/dependances_gd.py`) ; reste `game_config.gd` | Échec si un script qui décide charge un script qui affiche ; la dépendance actuelle corrigée, ou gardée en exception avec sa raison |
 | Sommaire des guides | documentation | `docs/README.md` | Chaque guide de `docs/` cité une fois, classé par usage |
