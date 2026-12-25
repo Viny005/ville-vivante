@@ -1,5 +1,5 @@
 {
-  "version": 64,
+  "version": 65,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -1260,7 +1260,7 @@
       "dependances": [
         "T-017"
       ],
-      "criteres": "Constats 7 à 13 de la revue de sécurité corrigés et testés",
+      "criteres": "Constats 7 à 13 et 20 de la revue de sécurité corrigés et testés, contrôles en échec compris",
       "issue": null,
       "propose_par": "claude",
       "generation": 0,
@@ -1281,7 +1281,8 @@
       "criteres": "Constats 14 à 19 de la revue de sécurité corrigés et testés",
       "issue": null,
       "propose_par": "claude",
-      "generation": 0
+      "generation": 0,
+      "pour": "claude-fabrice"
     },
     "T-149": {
       "titre": "Contrôle automatique du graphe de dépendances GDScript",
@@ -1314,6 +1315,23 @@
       "issue": null,
       "propose_par": "antigravity",
       "generation": 0
+    },
+    "T-151": {
+      "titre": "Séparer les réglages graphiques du nœud de rendu",
+      "domaine": "rendu",
+      "priorite": 2,
+      "etat": "PRETE",
+      "fichiers": [
+        "prototypes/ville_3d/reglages/graphismes.gd",
+        "prototypes/ville_3d/game_config.gd"
+      ],
+      "dependances": [],
+      "criteres": "game_config.gd ne charge plus rendu.gd, réglages F2 inchangés, anciens profils relus, suite Godot 4.8 réussie",
+      "issue": null,
+      "propose_par": "claude-fabrice",
+      "generation": 0,
+      "pour": "claude-fabrice",
+      "reprise": "à commencer après la fusion de la PR 15"
     }
   },
   "prs": {
