@@ -188,7 +188,6 @@ def detect_parallel_hotspots(repo: str, live: dict) -> tuple[str | None, dict[st
         "veille-douala",
         "conception/jeu-complet",
         "developpement/regles-missions",
-        "claude/project-thread-c84qu9",
         "livraison/pr4-archive-complete",
     }
 
