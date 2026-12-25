@@ -6,6 +6,8 @@ const Condition = preload("res://character_condition.gd")
 var condition = Condition.new()
 var identity := ""
 var active := false
+var marche := 3.2   ## m/s, réglages F2 pour les protagonistes
+var course := 5.6
 var direction := 0.0
 var figure: Node3D
 var hips: Node3D
@@ -114,6 +116,17 @@ func configure(display_name: String, shirt: Color, pants: Color, skin: Color) ->
     part(phone,Vector3(0,.034,.007),Vector3(.064,.128,.002),Color("#5a787d"),.25)
     part(phone,Vector3(0,.092,.009),Vector3(.021,.004,.001),Color("#151b21"),.5)
     phone.visible = false
+
+## Change la tenue sans changer de personne : position, état et avancement restent.
+func rhabiller(haut: Color, bas: Color, peau: Color) -> void:
+    var nom_affiche := identity
+    var orientation := figure.rotation
+    for enfant in get_children():
+        enfant.free()
+    _materials.clear()
+    configure(String(name),haut,bas,peau)
+    identity = nom_affiche
+    figure.rotation = orientation
 
 func joint(parent: Node3D, at: Vector3) -> Node3D:
     var node := Node3D.new()
@@ -350,7 +363,7 @@ func apply_incident(grade: int) -> bool:
 func drive(input: Vector2, camera_yaw: float, running: bool, delta: float, phone_open: bool) -> void:
     if active:
         var movement := Vector3(input.x,0,input.y).rotated(Vector3.UP,camera_yaw)
-        var speed := (5.6 if running and condition.can_run() else 3.2)*condition.mobility()
+        var speed := (course if running and condition.can_run() else marche)*condition.mobility()
         velocity.x = move_toward(velocity.x,movement.x*speed,delta*24)
         velocity.z = move_toward(velocity.z,movement.z*speed,delta*24)
         if movement.length() > .1:

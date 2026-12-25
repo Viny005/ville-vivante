@@ -15,6 +15,7 @@ var speed := 0.0
 var direction := 1.0
 var lane := 0.0
 var is_taxi := false
+var solidite := 1.0   ## réglage F2 : 2.0 = deux fois moins de dégâts
 const HALF_LENGTH := 2.18
 const HALF_WIDTH := .92
 const WHEEL_RADIUS := .33
@@ -190,7 +191,7 @@ func refresh_damage() -> void:
         lamp.visible = damage.level(&"rear")<.72
 
 func apply_impact(local_point: Vector3, intensity: float) -> bool:
-    if not damage.apply_impact(local_point,intensity):
+    if not damage.apply_impact(local_point,intensity/solidite):
         return false
     refresh_damage()
     return true

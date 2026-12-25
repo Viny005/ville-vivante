@@ -31,3 +31,5 @@ run_godot --headless --path prototypes/ville_3d --script test_config.gd -- --ver
 run_godot --headless --path prototypes/ville_3d --script test_weather.gd -- --verify
 run_godot --headless --path prototypes/ville_3d --script residents/test_residents.gd -- --verify
 run_godot --headless --path prototypes/ville_3d --script residents/test_tarifs.gd
+run_godot --headless --path prototypes/ville_3d --script test_atelier.gd -- --verify
+run_godot --headless --path prototypes/ville_3d --script interface/test_interface.gd

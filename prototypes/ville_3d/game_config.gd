@@ -5,10 +5,13 @@ extends RefCounted
 const Director = preload("res://encounters.gd")
 const Conditions = preload("res://city_conditions.gd")
 const Weather = preload("res://weather.gd")
+const Registre = preload("res://reglages/registre.gd")
+const VERSION := 3
 const FILE := "user://ville_vivante_config.json"
 const DEFAULT_NAMES := ["Maya","Idriss","Nadia"]
 var data: Dictionary
 var last_error := ""
+var last_error_path: Array = []   ## [module, champ, ...] quand la faute vient d'un module
 
 func _init() -> void:
     data = defaults()
@@ -20,9 +23,9 @@ static func defaults() -> Dictionary:
         for option in ["dark","open","unique"]:
             event[option] = event.get(option,false)
         event["enabled"] = true
-    return {"version":2,"names":DEFAULT_NAMES.duplicate(),"day_minutes":60,
+    return {"version":VERSION,"names":DEFAULT_NAMES.duplicate(),"day_minutes":60,
         "probe_gap":Director.PROBE_GAP,"global_gap":Director.GLOBAL_GAP,
-        "speaker_gap":Director.SPEAKER_GAP,"events":events,"weather":Weather.defaults()}
+        "speaker_gap":Director.SPEAKER_GAP,"events":events,"weather":Weather.defaults(),"modules":Registre.defaults()}
 
 func _number(value: Variant, lo: float, hi: float, integer: bool = true) -> bool:
     return (value is int or value is float) and is_finite(float(value)) and float(value)>=lo and float(value)<=hi and (not integer or float(value)==floorf(float(value)))
@@ -40,11 +43,17 @@ func _upgrade(candidate: Dictionary) -> Dictionary:
     if upgraded.get("version")==1:
         upgraded["weather"] = Weather.defaults()
         upgraded["version"] = 2
+    if upgraded.get("version")==2:
+        # Les réglages de la version 2 sont gardés ; les modules partent des
+        # valeurs qui étaient auparavant écrites dans le code.
+        upgraded["modules"] = Registre.defaults()
+        upgraded["version"] = 3
     return upgraded
 
 func validate(candidate: Dictionary) -> String:
+    last_error_path = []
     candidate = _upgrade(candidate)
-    if candidate.get("version")!=2:
+    if candidate.get("version")!=VERSION:
         return "Version de configuration inconnue."
     var names: Variant = candidate.get("names")
     if not (names is Array) or names.size()!=DEFAULT_NAMES.size():
@@ -90,7 +99,7 @@ func validate(candidate: Dictionary) -> String:
         for field in ["line","accept","decline"]:
             if not _word(event.get(field),280):
                 return "Chaque réplique doit contenir 1 à 280 caractères."
-    return ""
+    return Registre.valider(candidate.get("modules",{}),last_error_path)
 
 func apply(candidate: Dictionary) -> bool:
     candidate = _upgrade(candidate)
@@ -115,6 +124,7 @@ func apply(candidate: Dictionary) -> bool:
             normalized.weather[key] = int(normalized.weather[key])
         elif key in ["rain_chance","storm_chance","intensity","wetness","wind","fog","traffic_factor"]:
             normalized.weather[key] = float(normalized.weather[key])
+    normalized.modules = Registre.normaliser(candidate.get("modules",{}))
     data = normalized.duplicate(true)
     return true
 

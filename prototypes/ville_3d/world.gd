@@ -48,6 +48,10 @@ var camera: Camera3D
 var heading := 0.0
 var pitch := -0.18
 var phone_open := false
+var menu_open := false   ## un écran plein cadre lit les touches : le monde continue, le personnage attend
+var look_speed := 1.0
+var look_invert := false
+var camera_offset := Vector3(.32,.68,4.0)
 var test_mode := false
 var hud: CanvasLayer
 var phone_panel: PanelContainer
@@ -89,10 +93,7 @@ func _ready() -> void:
     for i in standings.size():
         standings[i].setup(simulation,i)
     residents.setup(simulation,standing,game_minute())
-    configure_residents()
-    # Événements de test scénarisés, jamais une fréquence réelle estimée.
-    conditions.schedule_event("commerces","power",12*60,35)
-    conditions.schedule_event("cour","water",13*60,90)
+    # Les coupures programmées viennent des réglages F2 (reglages/secteurs.gd).
     var names := Config.DEFAULT_NAMES
     var colors := [Color("#445d79"),Color("#cba06c"),Color("#879374")]
     var trousers := [Color("#303d4a"),Color("#515044"),Color("#37433e")]
@@ -115,6 +116,7 @@ func _ready() -> void:
     camera.current = true
     setup_marker()
     setup_hud()
+    apply_modules()
     update_camera(0)
     update_daylight()
     update_rain(0.0)
@@ -210,21 +212,15 @@ func action_use() -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
     if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
-        heading -= event.relative.x*.003
-        pitch = clampf(pitch - event.relative.y*.0025,-.88,.18)
+        heading -= event.relative.x*.003*look_speed
+        pitch = clampf(pitch - event.relative.y*.0025*look_speed*(-1.0 if look_invert else 1.0),-.88,.18)
     if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_ESCAPE:
         if is_instance_valid(config_editor) and config_editor.visible:
             close_config_editor()
             return
         Input.mouse_mode = Input.MOUSE_MODE_VISIBLE if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED else Input.MOUSE_MODE_CAPTURED
 
-func _physics_process(delta: float) -> void:
-    if characters.is_empty():
-        return
-    if Input.is_action_just_pressed("configure_game"):
-        toggle_config_editor()
-    if config_editor.visible:
-        return
+func read_actions() -> void:
     if Input.is_action_just_pressed("phone"):
         phone_open = not phone_open
     # Aucune mise en pause lorsque le téléphone est ouvert.
@@ -251,9 +247,21 @@ func _physics_process(delta: float) -> void:
         mission.choose(player_index,1)
     if phone_open and Input.is_action_just_pressed("choice_two"):
         mission.choose(player_index,2)
-    heading += Input.get_axis("look_right","look_left") * delta * 1.8
-    pitch = clampf(pitch+Input.get_axis("orbit_down","orbit_up")*delta,-.88,.18)
-    var movement := Input.get_vector("walk_left","walk_right","walk_forward","walk_back")
+
+func _physics_process(delta: float) -> void:
+    if characters.is_empty():
+        return
+    if Input.is_action_just_pressed("configure_game"):
+        toggle_config_editor()
+    if config_editor.visible:
+        return
+    if not menu_open:
+        read_actions()
+    var movement := Vector2.ZERO
+    if not menu_open:
+        heading += Input.get_axis("look_right","look_left") * delta * 1.8
+        pitch = clampf(pitch+Input.get_axis("orbit_down","orbit_up")*delta,-.88,.18)
+        movement = Input.get_vector("walk_left","walk_right","walk_forward","walk_back")
     for body in characters:
         body.drive(movement,heading,Input.is_action_pressed("run"),delta,phone_open)
     pedestrians.tick(delta)
@@ -346,7 +354,7 @@ func update_camera(delta: float) -> void:
     if camera == null or characters.is_empty():
         return
     var center := actor().global_position + Vector3(0,1.53,0)
-    var offset := Basis.from_euler(Vector3(pitch,heading,0))*Vector3(.32,.68,4.0)
+    var offset := Basis.from_euler(Vector3(pitch,heading,0))*camera_offset
     var desired := center+offset
     var query := PhysicsRayQueryParameters3D.create(center,desired,1,[actor().get_rid()])
     var hit := get_world_3d().direct_space_state.intersect_ray(query)
@@ -426,7 +434,7 @@ func setup_hud() -> void:
     phone_panel.add_child(phone_stack)
     phone_title = label("11:42   •   Messages",13,Color("#cbd3cf"))
     phone_stack.add_child(phone_title)
-    contact_label = label("BÉA",25,Color("#edcf75"))
+    contact_label = label("Béa",25,Color("#edcf75"))
     phone_stack.add_child(contact_label)
     message_label = label("",17)
     message_label.custom_minimum_size = Vector2(210,126)
@@ -483,6 +491,22 @@ func configure_residents() -> void:
     residents.pricing.setup(residents.sim,modules.get(PriceSettings.CLE,PriceSettings.defaults()))
     residents.minutes_per_second = 1440.0/(configuration.data.day_minutes*60.0)
 
+## Transmet à chaque système ses réglages F2, au lancement et à l'enregistrement.
+func apply_modules() -> void:
+    var m: Dictionary = configuration.data.modules
+    conditions.regler(m.secteurs)
+    pedestrians.regler(m.passants)
+    mission.regler(m.mission)
+    traffic.regler(m.vehicules,characters+pedestrians.people)
+    for body in characters:
+        body.marche = m.joueur.marche
+        body.course = m.joueur.course
+    camera_offset = Vector3(m.joueur.camera_epaule,m.joueur.camera_hauteur,m.joueur.camera_distance)
+    camera.fov = m.joueur.champ
+    look_speed = m.joueur.souris/100.0
+    look_invert = m.joueur.inverser
+    configure_residents()
+
 func toggle_config_editor() -> void:
     if config_editor.visible:
         close_config_editor()
@@ -504,11 +528,11 @@ func close_config_editor() -> void:
 func apply_configuration(candidate: Dictionary) -> void:
     var proposed := Config.new()
     if not proposed.apply(candidate):
-        config_editor.error(proposed.last_error)
+        config_editor.error(proposed.last_error,proposed.last_error_path)
         return
     # Mode vérification : pas de modification du profil utilisateur réel.
     if not test_mode and not proposed.save_file():
-        config_editor.error(proposed.last_error)
+        config_editor.error(proposed.last_error,proposed.last_error_path)
         return
     if configuration.data.day_minutes!=proposed.data.day_minutes:
         clock_anchor_minute = game_minute()
@@ -520,7 +544,7 @@ func apply_configuration(candidate: Dictionary) -> void:
         encounters.settle("ignored")
         end_encounter()
     configure_encounters()
-    configure_residents()
+    apply_modules()
     lighting_minute = -1
     update_daylight()
     update_rain(0.0)
@@ -545,10 +569,10 @@ func update_hud() -> void:
     if visible_goal:
         marker.position = mission.target_position()+Vector3(0,.18,0)
         var distance := Vector2(actor().position.x-marker.position.x,actor().position.z-marker.position.z).length()
-        objective_label.text = ("Tour vitrée" if mission.stage=="tour" else "Portail noir" if mission.stage=="portail" else "Téléphonie")+"  ·  "+str(roundi(distance))+" m"
-        hint_label.text = "E   Examiner le repère" if distance<=2.4 else ""
+        objective_label.text = str(mission.lieux[mission.stage].nom)+"  ·  "+str(roundi(distance))+" m"
+        hint_label.text = "E   Examiner le repère" if distance<=float(mission.textes.rayon) else ""
     else:
-        objective_label.text = "Appel de Béa  •  TAB" if mission.stage=="incoming" else "Mission terminée" if mission.stage=="completed" else "Décision sur le téléphone" if mission.stage=="choice" else "Exploration libre"
+        objective_label.text = "Appel de "+str(mission.textes.contact)+"  •  TAB" if mission.stage=="incoming" else "Mission terminée" if mission.stage=="completed" else "Décision sur le téléphone" if mission.stage=="choice" else "Exploration libre"
         hint_label.text = ""
     var mins := game_minute()
     phone_title.text = "%02d:%02d   •   Messages" % [int(mins/60)%24,mins%60]
@@ -564,6 +588,7 @@ func update_hud() -> void:
     if standing.police.level>0:
         alerts.append("Police %d/5 : %s" % [standing.police.level,standing.police.info().nom])
     district_label.text = " · ".join(alerts)
+    contact_label.text = mission.textes.contact
     message_label.text = mission.note
     var nearby = pedestrians.nearest(actor().global_position,2.2)
     if nearby == null:
@@ -583,6 +608,6 @@ func update_hud() -> void:
     if mission.stage=="incoming":
         controls_label.text = "E  Décrocher\nR  Plus tard"
     elif mission.stage=="choice":
-        controls_label.text = "1  Corriger les tickets\n2  Envoyer une photo" if player_index==mission.owner else "C  Revenir à "+owner_name
+        controls_label.text = "1  "+str(mission.textes.choix_1)+"\n2  "+str(mission.textes.choix_2) if player_index==mission.owner else "C  Revenir à "+owner_name
     else:
         controls_label.text = "R  Ranger le téléphone" if mission.stage=="completed" else "Tu peux continuer à te déplacer."

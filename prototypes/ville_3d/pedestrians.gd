@@ -9,6 +9,10 @@ const WALK_NOMINAL_SPEED := 3.2
 const GREET_SECONDS := 2.6
 const GROUP_PERIOD := 14.0
 const GROUP_LINE_SECONDS := 4.0
+const Reglages = preload("res://reglages/passants.gd")
+var reglages: Dictionary = Reglages.defaults()
+var allure := WALK_SPEED
+var par_id: Dictionary = {}   ## identifiant stable -> corps
 var people: Array[CharacterBody3D] = []
 var walker_states: Array[Dictionary] = []
 var conversations: Array[Dictionary] = []
@@ -23,22 +27,53 @@ var _encounter_cooldown: Dictionary = {}
 func setup() -> void:
     if not people.is_empty():
         return
-    _walker("Joël", Vector3(6.2,0.12,-36.0), -42.0, -21.0, Color("#8d7454"), Color("#344658"), Color("#794c36"), 1)
-    _walker("Estelle", Vector3(7.1,0.12,-19.0), -29.0, -7.0, Color("#c97d58"), Color("#333b47"), Color("#5d3928"), -1)
-    _walker("Armand", Vector3(6.2,0.12,28.5), 23.0, 40.0, Color("#548476"), Color("#353a32"), Color("#68432f"), 1)
-    _walker("Claudine", Vector3(-7.1,0.12,-35.0), -40.0, -21.0, Color("#ad8d58"), Color("#54433c"), Color("#87533b"), 1)
-    _walker("Isaac", Vector3(-6.2,0.12,-8.0), -15.0, 8.0, Color("#e0c8b1"), Color("#233849"), Color("#623c2d"), -1)
-    _walker("Sandrine", Vector3(-7.1,0.12,42.0), 33.0, 54.0, Color("#8d687b"), Color("#3d4850"), Color("#754936"), -1)
-    _group("Sylvie", "Marcel", Vector3(6.3,0.12,18.0), Vector3(7.05,0.12,19.1),
-        Color("#b4b085"), Color("#806f5d"), Color("#6a422c"),
-        ["Tu passes à la boutique tout à l'heure ?", "Oui, je termine juste mon rendez-vous.", "On se retrouve ici alors."])
-    _group("Paul", "Nadine", Vector3(-6.3,0.12,14.0), Vector3(-7.05,0.12,15.1),
-        Color("#5d7790"), Color("#b77856"), Color("#825138"),
-        ["Tu connais le snack près du portail ?", "Oui, il est à quelques minutes d'ici.", "Merci, bonne journée !"])
+    allure = reglages.vitesse
+    _walker("joel",Vector3(6.2,0.12,-36.0),-42.0,-21.0,1)
+    _walker("estelle",Vector3(7.1,0.12,-19.0),-29.0,-7.0,-1)
+    _walker("armand",Vector3(6.2,0.12,28.5),23.0,40.0,1)
+    _walker("claudine",Vector3(-7.1,0.12,-35.0),-40.0,-21.0,1)
+    _walker("isaac",Vector3(-6.2,0.12,-8.0),-15.0,8.0,-1)
+    _walker("sandrine",Vector3(-7.1,0.12,42.0),33.0,54.0,-1)
+    _group("boutique","sylvie","marcel",Vector3(6.3,0.12,18.0),Vector3(7.05,0.12,19.1))
+    _group("snack","paul","nadine",Vector3(-6.3,0.12,14.0),Vector3(-7.05,0.12,15.1))
 
-func _person(display_name: String, spawn: Vector3, shirt: Color, trousers: Color, skin: Color) -> CharacterBody3D:
+func _fiche(liste: String, id: String) -> Dictionary:
+    for l in reglages[liste]:
+        if l.id==id:
+            return l
+    return {}
+
+func _lignes(id: String) -> Array:
+    var c := _fiche("conversations",id)
+    return [c.ligne_1,c.ligne_2,c.ligne_3]
+
+## Réglages F2 : noms, réponses, tenues, conversations et allure. Personne
+## n'est recréé ni déplacé.
+func regler(donnees: Dictionary) -> void:
+    var avant := reglages
+    reglages = donnees.duplicate(true)
+    allure = reglages.vitesse
+    for i in reglages.personnes.size():
+        var f: Dictionary = reglages.personnes[i]
+        var body: CharacterBody3D = par_id.get(f.id)
+        if body==null:
+            continue
+        body.identity = f.nom
+        _replies[body] = f.reponse
+        for l in avant.personnes:
+            if l.id==f.id and [l.haut,l.bas,l.peau]!=[f.haut,f.bas,f.peau]:
+                body.rhabiller(Color(f.haut),Color(f.bas),Color(f.peau))
+    for conversation in conversations:
+        conversation.lines = _lignes(conversation.id)
+
+func _person(id: String, spawn: Vector3) -> CharacterBody3D:
+    var fiche := _fiche("personnes",id)
     var body = Person.new()
-    body.configure(display_name, shirt, trousers, skin)
+    # Le nœud porte l'identifiant stable ; le nom affiché est une donnée.
+    body.configure(id,Color(fiche.haut),Color(fiche.bas),Color(fiche.peau))
+    body.identity = fiche.nom
+    par_id[id] = body
+    _replies[body] = fiche.reponse
     add_child(body)
     body.position = spawn
     # Le passant heurte le décor par sa collision_mask, mais sa capsule
@@ -50,19 +85,16 @@ func _person(display_name: String, spawn: Vector3, shirt: Color, trousers: Color
     _cooldown[body] = 0.0
     return body
 
-func _walker(display_name: String, spawn: Vector3, min_z: float, max_z: float, shirt: Color, trousers: Color, skin: Color, sign_z: int) -> void:
-    var body := _person(display_name, spawn, shirt, trousers, skin)
-    _replies[body] = "Bonjour ! Bonne journée."
+func _walker(id: String, spawn: Vector3, min_z: float, max_z: float, sign_z: int) -> void:
+    var body := _person(id,spawn)
     walker_states.append({"body":body, "start":min_z, "end":max_z, "sign":sign_z, "pause":0.0, "stuck":0.0})
     body.direction = PI if sign_z > 0 else 0.0
     body.figure.rotation.y = body.direction
 
-func _group(first: String, second: String, a: Vector3, b: Vector3, shirt_a: Color, shirt_b: Color, skin: Color, lines: Array[String]) -> void:
-    var person_a := _person(first, a, shirt_a, Color("#44484b"), skin)
-    var person_b := _person(second, b, shirt_b, Color("#4b413b"), skin.darkened(0.13))
-    _replies[person_a] = "Bonjour ! Tout va bien ?"
-    _replies[person_b] = "Salut ! Prends soin de toi."
-    conversations.append({"a":person_a, "b":person_b, "lines":lines.duplicate(), "offset":float(conversations.size())*4.0})
+func _group(id: String, first: String, second: String, a: Vector3, b: Vector3) -> void:
+    var person_a := _person(first,a)
+    var person_b := _person(second,b)
+    conversations.append({"id":id,"a":person_a, "b":person_b, "lines":_lignes(id), "offset":float(conversations.size())*4.0})
     _face(person_a,person_b.position)
     _face(person_b,person_a.position)
     person_a.figure.rotation.y = person_a.direction
@@ -256,7 +288,7 @@ func _walk(state: Dictionary, delta: float) -> void:
     var start_z := body.position.z
     # Les trottoirs sont rectilignes ; conserver x et varier seulement z.
     # drive() réalise collisions, gravité et animation de marche.
-    var input_z := float(state.sign)*WALK_SPEED/WALK_NOMINAL_SPEED
+    var input_z := float(state.sign)*allure/WALK_NOMINAL_SPEED
     body.drive(Vector2(0.0,input_z),0.0,false,delta,false)
     if absf(body.position.z-start_z) < delta*0.15:
         state.stuck += delta
