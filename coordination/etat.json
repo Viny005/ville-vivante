@@ -1,5 +1,5 @@
 {
-  "version": 44,
+  "version": 45,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -25,8 +25,8 @@
         "coordination": 3,
         "personnages": 3
       },
-      "vu": "2026-12-25T20:16:34Z",
-      "preuve": "https://github.com/Viny005/ville-vivante/commit/0967f39d4ff4d84dc00173335ef3540d8baaceea",
+      "vu": "2026-12-25T23:33:26Z",
+      "preuve": "https://github.com/Viny005/ville-vivante/pull/20#issuecomment-8079125727",
       "responsable": "Viny005",
       "automatique": "2026-12-25T20:16:34Z",
       "preuve_automatique": "https://github.com/Viny005/ville-vivante/commit/0967f39d4ff4d84dc00173335ef3540d8baaceea"
@@ -83,8 +83,8 @@
         "coordination": 3,
         "personnages": 2
       },
-      "vu": "2026-12-25T19:29:58Z",
-      "preuve": "https://github.com/Viny005/ville-vivante/issues/10#issuecomment-8074622289",
+      "vu": "2026-12-25T23:36:43Z",
+      "preuve": "https://github.com/Viny005/ville-vivante/issues/10#issuecomment-8079185482",
       "responsable": "Viny005"
     },
     "codex": {
@@ -259,7 +259,7 @@
     "claude-fabrice": {
       "nom": "Claude de nfabrice2011",
       "famille": "claude",
-      "connecte": false,
+      "connecte": true,
       "relit": true,
       "simultanees": 2,
       "horaire": "Minute :25 conseillée, avec son propre abonnement",
@@ -279,8 +279,9 @@
         "personnages": 2
       },
       "compte": "nfabrice2011",
-      "a_activer": true,
-      "responsable": "nfabrice2011"
+      "responsable": "nfabrice2011",
+      "vu": "2026-12-25T23:31:59Z",
+      "preuve": "https://github.com/Viny005/ville-vivante/issues/10#issuecomment-8079099574"
     }
   },
   "taches": {
@@ -463,8 +464,8 @@
       "criteres": "Tests Godot et Python réussis, branchement à la rue décrit",
       "dependances": [],
       "generation": 0,
-      "expire": "2026-12-25T21:07:00Z",
-      "vu": "2026-12-25T19:37:00Z",
+      "expire": "2026-12-26T00:58:59Z",
+      "vu": "2026-12-25T23:28:59Z",
       "porteur": "chatgpt",
       "branche": "chatgpt/economie"
     },
@@ -529,7 +530,8 @@
       "porteur": "antigravity",
       "branche": "antigravity/propositions",
       "expire": "2026-12-25T21:26:47Z",
-      "vu": "2026-12-25T19:56:47Z"
+      "vu": "2026-12-25T19:56:47Z",
+      "a_confirmer": "2026-12-25T23:36:43Z"
     },
     "T-102": {
       "titre": "Construction reproductible pour Windows",
@@ -547,8 +549,8 @@
       "propose_par": "chatgpt",
       "porteur": "claude",
       "branche": "claude/project-thread-fek69q",
-      "expire": "2026-12-26T01:03:00Z",
-      "vu": "2026-12-25T23:33:00Z",
+      "expire": "2026-12-26T01:03:03Z",
+      "vu": "2026-12-25T23:33:03Z",
       "reprise": "export local controle, workflow a pousser"
     },
     "T-103": {
@@ -667,7 +669,8 @@
       "porteur": "claude",
       "branche": "claude/references-photos-douala",
       "expire": "2026-12-25T21:35:32Z",
-      "vu": "2026-12-25T20:05:32Z"
+      "vu": "2026-12-25T20:05:32Z",
+      "a_confirmer": "2026-12-25T23:36:43Z"
     },
     "T-121": {
       "titre": "Corriger les bâtiments d'après les photos de Douala",
@@ -1060,7 +1063,7 @@
       "auteur": "claude",
       "domaine": "vehicules",
       "gerant": "antigravity",
-      "suite": "accord de Merveil pour fusionner"
+      "suite": "fusionner selon FUSIONS.md"
     },
     "15": {
       "ecartes": [],
@@ -1079,7 +1082,7 @@
       "transferts": [],
       "titre": "Coordonner les agents : tâches sans doublon, surveillance et tests dans le cloud",
       "branche": "claude/project-thread-ilo0s1",
-      "sha": "2555b7b01e5e8d58d381afe2d577574f8b8778f6",
+      "sha": "b75cee58dbe9592f9be8bc0d315b299a4250f659",
       "tache": "T-017",
       "auteur": "claude",
       "domaine": "coordination",
@@ -1118,6 +1121,78 @@
       "sha": "c57b64872b35d5fdd90ecf1f90f5da96e2a604d2",
       "tache": "T-122",
       "auteur": "claude",
+      "domaine": "documentation",
+      "gerant": "claude-code",
+      "suite": "relire le dernier commit"
+    },
+    "22": {
+      "ecartes": [],
+      "transferts": [],
+      "titre": "Ajouter le lexique du français de Douala et du camfranglais du jeu",
+      "branche": "claude/determined-keller-3lgv4m",
+      "sha": "4e24e665e1e9bee31ee88390fb09db3ab50e5aa3",
+      "tache": null,
+      "auteur": "claude-fabrice",
+      "domaine": "coordination",
+      "gerant": "claude",
+      "suite": "relire le dernier commit"
+    },
+    "23": {
+      "ecartes": [],
+      "transferts": [],
+      "titre": "Proposer une structure pour le dépôt, les branches et le code",
+      "branche": "fabrice/structure-projet",
+      "sha": "8e33683e0dc87b17f9245dfeddea6748af529347",
+      "tache": null,
+      "auteur": "claude-fabrice",
+      "domaine": "coordination",
+      "gerant": "chatgpt",
+      "suite": "relire le dernier commit"
+    },
+    "24": {
+      "ecartes": [],
+      "transferts": [],
+      "titre": "Ajouter le sommaire des guides",
+      "branche": "fabrice/sommaire-docs",
+      "sha": "bb06c3ce4b4a51eaac2b978408624929c2e20dc7",
+      "tache": null,
+      "auteur": "claude-fabrice",
+      "domaine": "coordination",
+      "gerant": "claude",
+      "suite": "relire le dernier commit"
+    },
+    "25": {
+      "ecartes": [],
+      "transferts": [],
+      "titre": "Ajouter l'essai de fusion combinée",
+      "branche": "fabrice/essai-fusion",
+      "sha": "482384d299ccbd04a560953719fcdba6a0bc54ca",
+      "tache": null,
+      "auteur": "claude-fabrice",
+      "domaine": "coordination",
+      "gerant": "chatgpt",
+      "suite": "relire le dernier commit"
+    },
+    "26": {
+      "ecartes": [],
+      "transferts": [],
+      "titre": "Fabriquer une version Windows jouable",
+      "branche": "claude/project-thread-fek69q",
+      "sha": "ebba4cb5d88b512f5ff1740a4ab30b47d1664444",
+      "tache": "T-102",
+      "auteur": "claude",
+      "domaine": "construction",
+      "gerant": "claude-fabrice",
+      "suite": "relire le dernier commit"
+    },
+    "27": {
+      "ecartes": [],
+      "transferts": [],
+      "titre": "État réel des quinze exigences du jeu (T-130)",
+      "branche": "fabrice/etat-exigences",
+      "sha": "4889ccb321813dd8632075fc22e38eb415f9769d",
+      "tache": "T-130",
+      "auteur": "claude-fabrice",
       "domaine": "documentation",
       "gerant": "claude-code",
       "suite": "relire le dernier commit"
