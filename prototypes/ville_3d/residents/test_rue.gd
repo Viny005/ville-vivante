@@ -289,3 +289,19 @@ func patrols() -> void:
         if _i%4 == 0:
             await physics_frame
     check(patrol.agents.is_empty(), "l'affaire finie, les agents quittent la rue")
+    # La recherche monte pendant une ronde : le poste survit au départ des autres.
+    me.police.level = 3
+    for _i in 30*8:
+        patrol.tick(1.0/30.0, minute, player, me, 0.0, false)
+    var mobile: int = patrol.agents.size()
+    me.police.level = 4
+    for _i in 30*8:
+        patrol.tick(1.0/30.0, minute, player, me, 0.0, false)
+    check(mobile > 0 and patrol.agents.size() > 1 and patrol.agents.filter(func(a): return a.poste).size() == 1, "au niveau 4, un seul agent de la ronde tient le carrefour")
+    for _i in 150*60:
+        patrol.tick(1.0/30.0, minute+30, player, me, 0.0, false)
+        if patrol.agents.size() == 1 and absf(patrol.agents[0].body.position.z-patrol.POST.z) < 1.0:
+            break
+        if _i%4 == 0:
+            await physics_frame
+    check(patrol.agents.size() == 1 and patrol.agents[0].poste and absf(patrol.agents[0].body.position.z-patrol.POST.z) < 1.0, "entre deux rondes, c'est lui qui reste à son poste")

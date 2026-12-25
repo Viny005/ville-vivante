@@ -71,14 +71,30 @@ func tick(delta: float, minute: int, player: CharacterBody3D, standing: Standing
     var fixed: bool = count > 0 and standing.effects(district).controles
     if agents.size() < count and _spawn_wait == 0.0:
         _spawn_wait = 1.5
-        _enter(player.global_position, fixed and not agents.any(func(a): return a.poste))
+        _enter(player.global_position)
+    _assign_post(fixed)
     var known := false
     for i in range(agents.size()-1, -1, -1):
-        known = _drive(agents[i], delta, player, standing, rain, dark, i >= count or (agents[i].poste and not fixed)) or known
+        known = _drive(agents[i], delta, player, standing, rain, dark, i >= count) or known
     if known and elapsed > 0:
         standing.police.hold(elapsed, minute)
 
-func _enter(player_at: Vector3, post: bool) -> void:
+## Tant que le contrôle fixe est demandé, un agent et un seul le tient. Il est
+## placé en tête de liste : la fin d'une ronde renvoie les autres, jamais lui.
+func _assign_post(fixed: bool) -> void:
+    if not fixed:
+        for agent in agents:
+            agent.poste = false
+    elif not agents.is_empty() and not agents[0].poste:
+        var holder := 0
+        for i in agents.size():
+            if _flat(agents[i].body.position, POST) < _flat(agents[holder].body.position, POST):
+                holder = i
+        var agent: Dictionary = agents.pop_at(holder)
+        agent.poste = true
+        agents.push_front(agent)
+
+func _enter(player_at: Vector3) -> void:
     var body: CharacterBody3D = Person.new()
     # Tenue sombre fictive, sans insigne ni nom de service réel.
     body.configure("Agent", Color("#1f2b3d"), Color("#1a222e"), Color("#5d3928"))
@@ -107,7 +123,7 @@ func _enter(player_at: Vector3, post: bool) -> void:
     cap.position = Vector3(0, .205, .004)
     body.head.add_child(cap)
     people.append(body)
-    agents.append({"body":body, "sens":-signf(from), "vu":0.0, "etat":"ronde", "reste":0.0, "perdu":0.0, "poste":post, "bloque":0.0})
+    agents.append({"body":body, "sens":-signf(from), "vu":0.0, "etat":"ronde", "reste":0.0, "perdu":0.0, "poste":false, "bloque":0.0})
 
 func _leave(agent: Dictionary) -> void:
     people.erase(agent.body)
