@@ -40,6 +40,7 @@ var _corde: MeshInstance3D
 var _couche := 0.0
 var _a_l_arret := false
 var passager: Node3D
+var _place := Vector3.ZERO
 var _pieces: Dictionary = {}
 var _vitre: StandardMaterial3D
 var _stop: StandardMaterial3D
@@ -404,14 +405,16 @@ func descendre(place: Vector3, cap: float, geste: StringName, au_telephone: bool
         return
     conducteur.position = place
     conducteur.rotation.y = cap
-    conducteur.jouer(geste,.35)
+    conducteur.jouer(geste,.12 if geste==&"Chute_arriere" else .35)
+    if geste==&"Chute_arriere":
+        conducteur.lecteur.clear_queue()   # rester au sol jusqu'à la suite
     conducteur.telephone.visible = au_telephone
 
 func remonter() -> void:
     if conducteur==null:
         return
     conducteur.telephone.visible = false
-    conducteur.position = gabarit.place
+    conducteur.position = _place
     conducteur.rotation.y = PI
     _a_l_arret = false
     _installer_passager(.35)
@@ -423,6 +426,8 @@ func ecarter_passager(place: Vector3, cap: float, geste: StringName) -> void:
         passager.position = place
         passager.rotation.y = cap
         passager.jouer(geste,.35)
+        if geste==&"Chute_arriere":
+            passager.lecteur.clear_queue()
 
 ## Client assis derrière le conducteur d'une moto-taxi.
 func prendre_passager(modele: String) -> bool:
@@ -448,7 +453,13 @@ func asseoir(modele: String) -> bool:
     add_child(conducteur)
     if not conducteur.installer(modele):
         return false
-    conducteur.position = gabarit.place
+    _place = gabarit.place
+    conducteur.position = _place
     conducteur.rotation.y = PI
     conducteur.jouer(gabarit.pose,0.0,0.0 if genre=="velo" else 1.0)
+    if gabarit.has("plafond"):
+        conducteur.lecteur.advance(.1)
+        var sommet: float = conducteur.position.y+conducteur.hauteur_tete()
+        _place.y -= maxf(0.0,sommet-float(gabarit.plafond))
+        conducteur.position = _place
     return true

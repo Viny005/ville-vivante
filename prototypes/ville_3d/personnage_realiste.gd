@@ -208,6 +208,10 @@ func _creer_tabouret() -> void:
         var pied := _ajouter(tabouret,_cylindre(.017,.024,.42),Vector3(cos(angle)*.142,.205,sin(angle)*.142),plastique)
         pied.basis = Basis(Vector3(sin(angle),0,-cos(angle)),-.07)
 
+## Sommet du crâne au-dessus de l'origine du personnage, dans la pose actuelle.
+func hauteur_tete() -> float:
+    return squelette.get_bone_global_pose(squelette.find_bone("head")).origin.y+.20
+
 func hauteur_yeux() -> Vector3:
     return squelette.global_transform*squelette.get_bone_global_pose(squelette.find_bone("head")).origin+Vector3(0,.06,0)
 

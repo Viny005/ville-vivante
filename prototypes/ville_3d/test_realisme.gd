@@ -52,6 +52,8 @@ func test_vehicules() -> void:
         var deux_roues: bool = essai.genre in ["moto_taxi","velo"]
         check(essai._roues.size()==(2 if deux_roues else 4) and essai._stop!=null and (essai._phare!=null or modele=="velo"),"roues et feux : "+modele)
         check(essai.asseoir("passant_joel") and essai.conducteur.lecteur.current_animation==essai.gabarit.pose,"conducteur dans la bonne pose : "+modele)
+        if essai.gabarit.has("plafond"):
+            check(essai._place.y+essai.conducteur.hauteur_tete()<=essai.gabarit.plafond+.01,"tête du conducteur sous le toit : "+modele)
         if modele=="velo":
             essai.rouler(Vehicule.Gabarits.DEVELOPPEMENT_VELO*.25)
             check(is_equal_approx(essai.piece("pedalier").rotation.x,TAU*.25) and absf(essai.conducteur.lecteur.current_animation_position-.3)<.01,"jambes et pédalier synchronisés")
@@ -74,7 +76,7 @@ func test_vehicules() -> void:
         check(essai._triangle.visible and essai._fumee.emitting and essai.conducteur.telephone.visible,"panne signalée : "+modele)
         essai.signaler_panne(false,false)
         essai.remonter()
-        check(not essai._triangle.visible and essai.conducteur.position==essai.gabarit.place,"conducteur remonté : "+modele)
+        check(not essai._triangle.visible and essai.conducteur.position==essai._place,"conducteur remonté : "+modele)
         if modele=="moto_taxi":
             check(essai.prendre_passager("passante_estelle") and essai.passager.lecteur.current_animation==&"Passager_moto","client à l'arrière de la moto-taxi")
         if modele!="velo":

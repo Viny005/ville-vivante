@@ -171,18 +171,19 @@ func pannes() -> void:
     suivante.position.z = -45.0
     tracteur.position.z = 60.0
     check(traffic.aleas.declarer_panne(panne) and not traffic.aleas.declarer_panne(panne),"panne déclarée une seule fois")
-    await advance(300,joueur)
+    await advance(300,joueur,[],900)
     check(absf(panne.position.x-traffic.aleas.ligne_bord(panne))<.05 and panne.speed<.01,"véhicule en panne rangé au bord")
     check(traffic.aleas.phase(panne) in ["attente","reparation"],"conducteur en attente de secours")
-    await advance(150,joueur)
+    await advance(150,joueur,[],900)
     check(suivante.position.z>panne.position.z+5.0,"la voiture suivante contourne la panne")
     check(suivante.damage.level(&"front")==0.0 and panne.damage.level(&"rear")==0.0,"contournement sans choc")
-    await advance(480,joueur)
+    await advance(480,joueur,[],900)
     check(absf(suivante.position.x-suivante.lane)<.05,"retour dans la voie après le contournement")
     check(not traffic.aleas.en_cours(panne) and panne.position.z>-14.0,"réparée sur place, la voiture repart")
     # Véhicule détruit : poussé au bord, puis remorqué par le 4x4.
     panne.position = Vector3(panne.lane,.035,0)
-    tracteur.position = Vector3(tracteur.lane,.035,-35)
+    tracteur.position = Vector3(tracteur.lane,.035,-60)
+    traffic.reglages.attente_secours = 1
     suivante.attendre(true)
     traffic.reglages.part_remorquage = 1.0
     panne.damage.apply_impact(Vector3(0,.6,2.1),1.0)
@@ -191,7 +192,7 @@ func pannes() -> void:
     var remorque := false
     var ecart := 0.0
     for _i in 130:
-        await advance(30,joueur)
+        await advance(30,joueur,[],900)
         if traffic.aleas.phase(panne)=="remorque":
             remorque = true
             ecart = maxf(ecart,absf(traffic.aleas._devant(panne,tracteur)-traffic.aleas._ecart_remorque(panne,tracteur)))
@@ -210,7 +211,7 @@ func chutes() -> void:
     check(not traffic.aleas.declarer_chute(traffic.vehicles[0]),"une voiture ne tombe pas")
     check(traffic.aleas.declarer_chute(moto),"chute de moto déclarée")
     var ou: float = moto.position.z
-    await advance(240,Vector3(8,0,-70))
+    await advance(240,Vector3(8,0,-70),[],900)
     check(absf(moto.position.z-ou)<.05,"moto immobile pendant la chute")
-    await advance(360,Vector3(8,0,-70))
+    await advance(360,Vector3(8,0,-70),[],900)
     check(not traffic.aleas.en_cours(moto) and moto.position.z>ou+1.0,"le conducteur se relève et repart")

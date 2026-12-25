@@ -7,7 +7,8 @@
 | Squelette `game_engine` et poids | Données `mpfb2` du paquet PyPI `anny` 0.6.2 | CC0 1.0 |
 | Coupes afro, barbes, nattes, kaba, foulards, motifs de wax, recolorations | Générés par les scripts du projet | Projet Ville Vivante |
 | Plis et grain des vêtements | Calculés par `tools/modeles/plis.py` | Projet Ville Vivante |
-| 25 animations | Calculées par `tools/modeles/anims.py`, sans capture de mouvement | Projet Ville Vivante |
+| 30 animations | Calculées par `tools/modeles/anims.py`, sans capture de mouvement | Projet Ville Vivante |
+| Bassine, tabouret, corde, triangle, rayures, fumée | Générés dans le jeu par `personnage_realiste.gd`, `vehicule_realiste.gd`, `rayures.gdshader` | Projet Ville Vivante |
 | Taxi, berline, 4x4, camion, vélo, moto-taxi, vitre brisée, plaques | Générés par `tools/modeles/taxi.py`, `camion.py`, `moto.py`, `cad.py` | Projet Ville Vivante |
 
 Aucune marque ni modèle réel de véhicule n'est reproduit. Les plaques « VV », le numéro de portière et les
