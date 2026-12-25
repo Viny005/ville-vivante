@@ -39,3 +39,9 @@ L’heure est un nombre entier de minutes écoulées depuis minuit du premier jo
 Trois emplacements locaux. Le format 2 conserve portefeuille, missions, minute, lieu et inventaire. Le format 1 est lu sans réécriture et reprend à 9 h dans la rue, inventaire vide. La première sauvegarde suivante garde le fichier original en secours. Une sauvegarde de format inconnu ou invalide est refusée. Si la lecture de secours est utilisée, conserver le fichier corrompu à part avant un nouvel enregistrement.
 
 Le système suppose un seul écrivain. Il ne garantit pas la récupération après toute coupure électrique. La géométrie, les mouvements continus et le comportement physique des personnages ne sont pas simulés ici.
+
+## Mission illustrée à Akwa
+
+En plus des quatre graphes de base, `python -m tools.akwa` valide « Je suis devant. » à partir de la même source JSON que l’essai navigateur et le test Godot. Le module `tools.akwa` convertit les choix en étapes du moteur de règles Python et refuse les issues de montants incompatibles. Les tests exercent les deux solutions, l’interruption, le rechargement et le refus d’un deuxième paiement.
+
+Dans la référence Python, Samuel doit être présent au portail. L’essai navigateur met en scène un seul instant pendant son service. Les repères y sont sélectionnables et les dialogues se jouent sans progression de l’heure. Les choix sont conservés dans le navigateur, avec une copie de secours quand le support le permet. Cette progression locale de démonstration est indépendante des trois emplacements Python.

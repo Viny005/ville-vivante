@@ -1,0 +1,32 @@
+{
+  "format": 1,
+  "zone": {"id":"akwa", "name":"Akwa"},
+  "people":{"bea":"Béa", "lise":"Lise", "sam":"Samuel"},
+  "items":{"ticket":"Ticket de retouche", "photo":"Photo du portail"},
+  "points":{
+    "boutique":{"label":"La boutique de téléphonie","x":14,"y":32,"detail":"Béa a son atelier à l’étage. Les gens qui demandent leur chemin ici repartent souvent par la mauvaise porte."},
+    "portail":{"label":"Le portail noir","x":33,"y":43,"detail":"Samuel garde l’entrée de la cour. Deux lampes rondes coiffent les piliers du portail."},
+    "tour":{"label":"La tour vitrée","x":64,"y":23,"detail":"La façade en verre bleu dépasse les balcons. On la voit depuis l’autre côté de la rue."},
+    "taxi":{"label":"Le taxi jaune","x":77.6,"y":43.5,"detail":"Un taxi repart déjà. Dans une minute, ce repère aura disparu."},
+    "voiture":{"label":"La voiture garée","x":90,"y":61,"detail":"La voiture cache une partie du trottoir. Elle ne sera peut-être plus là au retour."}
+  },
+  "mission":{
+    "id":"akwa_devant","title":"Je suis devant.","start":"appel",
+    "nodes":[
+      {"id":"appel","speaker":"bea","text":"Ma cliente me dit « je suis devant ». Moi aussi, je suis devant. On ne se voit pas. Tu peux m’aider à la guider jusqu’à l’atelier ?",
+       "choices":[{"label":"Décrocher","to":"hauteur"}]},
+      {"id":"hauteur","speaker":"lise","text":"Béa m’a donné ton numéro. J’ai dépassé deux boutiques de téléphonie. Dis-moi ce que je dois voir au-dessus des toits.","hint":"Choisis un repère visible de loin.","target":"tour","to":"entree"},
+      {"id":"entree","speaker":"lise","text":"Oui, je vois les vitres bleues ! Sur le ticket, c’est écrit « Téléphonie ». Je rentre par la boutique ?","hint":"Vérifie l’entrée auprès de la personne qui garde la cour.","target":"portail","to":"samuel"},
+      {"id":"samuel","requires_person":"sam","speaker":"sam","text":"L’escalier est chez moi, derrière le portail. La boutique, c’était l’ancienne entrée. Béa imprime toujours les mêmes tickets ?",
+       "choices":[{"label":"Guider Lise au portail","to":"arrivee"}]},
+      {"id":"arrivee","speaker":"bea","text":"Elle est là ! Dis donc, c’est déjà la troisième personne cette semaine. Qu’est-ce qu’on change pour les suivantes ?",
+       "choices":[{"label":"Corriger les tickets avec la boutique","to":"enseigne"},{"label":"Préparer une photo pour les clientes","to":"cadrage"}]},
+      {"id":"enseigne","speaker":"bea","text":"Montre-moi où laisser les nouveaux tickets. Les personnes qui viennent sans téléphone pourront les récupérer sur place.","hint":"Sélectionne le commerce indiqué sur l’ancien ticket.","target":"boutique","to":"papier"},
+      {"id":"cadrage","speaker":"bea","text":"Les gens reconnaîtront les deux lampes rondes. Cadre l’entrée, je joindrai la photo aux confirmations de rendez-vous.","hint":"Sélectionne le portail aux deux lampes.","target":"portail","to":"image"},
+      {"id":"papier","speaker":"bea","text":"J’ai écrit “Après la boutique, portail noir, deux boules blanches.” Là, c’est clair. Je garde ton nom pour mes prochaines commandes.",
+       "end":{"label":"Un mot au comptoir","item":"ticket","contact":"bea","fcfa":1500,"point":"boutique","change":"Le comptoir distribue les tickets corrigés de Béa. L’escalier de la cour y est indiqué."}},
+      {"id":"image","speaker":"lise","text":"Cette photo, il me la fallait il y a une heure ! Je la garde pour les filles de la troupe. On revient toutes vendredi pour les essayages.",
+       "end":{"label":"Un repère en images","item":"photo","contact":"lise","fcfa":1500,"point":"portail","change":"La photo des deux lampes circule dans la troupe. Lise a laissé son numéro pour les essayages."}}
+    ]
+  }
+}
