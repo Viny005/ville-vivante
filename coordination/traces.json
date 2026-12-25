@@ -1108,5 +1108,45 @@
   "tache": "aucune",
   "titre": "Alléger la qualité basse et documenter la fluidité",
   "branche": "claude/rendu-akwa"
+ },
+ "1b981ae4bf85364b93c51849ce1387bff830e2fa": {
+  "date": "2026-12-25T23:58:07Z",
+  "personne": "nfabrice2011",
+  "verifie": true,
+  "agent": "claude-fabrice",
+  "deduit": false,
+  "tache": "aucune",
+  "titre": "Suivre plus de dépendances réelles et signaler ce qui ne peut pas l'être",
+  "branche": "fabrice/dependances"
+ },
+ "77319ebaf60ad73c9356b35f805b91d12cf24072": {
+  "date": "2026-12-25T23:56:36Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "chatgpt",
+  "deduit": false,
+  "tache": "T-ECO",
+  "titre": "T-ECO — Réutiliser la restauration validée et mesurer les achats sur longue partie",
+  "branche": "chatgpt/economie"
+ },
+ "fdaac181168c7c632c3743733366fe0f98adb67b": {
+  "date": "2026-12-25T23:55:57Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-102",
+  "titre": "Tenir compte de la relecture de la version Windows",
+  "branche": "claude/project-thread-fek69q"
+ },
+ "0bb484331ee0405f2038f3cfb5abe021de726e33": {
+  "date": "2026-12-25T23:55:54Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "aucune",
+  "titre": "Rendre la peau, les yeux, les poils et les tissus plus réalistes",
+  "branche": "claude/visages-realistes"
  }
 }

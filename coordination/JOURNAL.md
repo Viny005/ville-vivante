@@ -10,6 +10,10 @@ Qui a fait quoi, mis à jour chaque heure par la surveillance. Ne pas modifier �
 
 | Heure | Personne | IA | Tâche | Ce qui a été fait | Branche |
 |---|---|---|---|---|---|
+| 00:58 | nfabrice2011 ✓ | Claude de nfabrice2011 | aucune | [Suivre plus de dépendances réelles et signaler ce qui ne peut pas l'être](https://github.com/Viny005/ville-vivante/commit/1b981ae4bf85364b93c51849ce1387bff830e2fa) | fabrice/dependances |
+| 00:56 | Viny005 ✓ | ChatGPT | T-ECO | [T-ECO — Réutiliser la restauration validée et mesurer les achats sur longue partie](https://github.com/Viny005/ville-vivante/commit/77319ebaf60ad73c9356b35f805b91d12cf24072) | chatgpt/economie |
+| 00:55 | Viny005 ✓ | Claude (cloud) | T-102 | [Tenir compte de la relecture de la version Windows](https://github.com/Viny005/ville-vivante/commit/fdaac181168c7c632c3743733366fe0f98adb67b) | claude/project-thread-fek69q |
+| 00:55 | Viny005 ✓ | Claude (cloud) | aucune | [Rendre la peau, les yeux, les poils et les tissus plus réalistes](https://github.com/Viny005/ville-vivante/commit/0bb484331ee0405f2038f3cfb5abe021de726e33) | claude/visages-realistes |
 | 00:53 | nfabrice2011 ✓ | Claude de nfabrice2011 | T-132 | [Revue de sécurité : un constat ajouté et quatre précisés après relecture](https://github.com/Viny005/ville-vivante/commit/39f8e5eebaad7ac783aa4abf50dbe02fa0337f23) | fabrice/revue-securite |
 | 00:53 | nfabrice2011 ✓ | Claude de nfabrice2011 | T-130 | [État des exigences : treize lignes corrigées après relecture contradictoire](https://github.com/Viny005/ville-vivante/commit/35839d9ebb8423787b18d64e5885791ce0001a85) | fabrice/etat-exigences |
 | 00:49 | Viny005 ✓ | Claude (cloud) | aucune | [Préciser le rôle de l'outil de comparaison des qualités](https://github.com/Viny005/ville-vivante/commit/e6d0aa226504984ad2e8ee69dcb1cbf1d23e4295) | claude/rendu-akwa |
