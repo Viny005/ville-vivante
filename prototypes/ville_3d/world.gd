@@ -3,7 +3,15 @@ extends Node3D
 
 const Person = preload("res://player.gd")
 const Errand = preload("res://mission.gd")
+const FootTraffic = preload("res://pedestrians.gd")
+const Conditions = preload("res://city_conditions.gd")
 var characters: Array[CharacterBody3D] = []
+var pedestrians
+var conditions = Conditions.new()
+var district_label: Label
+var social_label: Label
+var social_reply := ""
+var social_time := 0.0
 var player_index := 0
 var mission = Errand.new()
 var camera: Camera3D
@@ -33,6 +41,12 @@ func _ready() -> void:
     var city: Node3D = city_script.new()
     add_child(city)
     city.build()
+    pedestrians = FootTraffic.new()
+    add_child(pedestrians)
+    pedestrians.setup()
+    # Événements de test scénarisés, jamais une fréquence réelle estimée.
+    conditions.schedule_event("commerces","power",12*60,35)
+    conditions.schedule_event("cour","water",13*60,90)
     var names := ["Maya", "Idriss", "Nadia"]
     var colors := [Color("#445d79"),Color("#cba06c"),Color("#879374")]
     var trousers := [Color("#303d4a"),Color("#515044"),Color("#37433e")]
@@ -62,7 +76,7 @@ func setup_inputs() -> void:
         "walk_forward":[KEY_W,KEY_Z,KEY_UP], "walk_back":[KEY_S,KEY_DOWN],
         "walk_left":[KEY_A,KEY_Q,KEY_LEFT], "walk_right":[KEY_D,KEY_RIGHT],
         "run":[KEY_SHIFT], "phone":[KEY_TAB], "interact":[KEY_E],
-        "later":[KEY_R], "choice_one":[KEY_1], "choice_two":[KEY_2],
+        "later":[KEY_R], "greet":[KEY_G], "choice_one":[KEY_1], "choice_two":[KEY_2],
         "switch_person":[KEY_C], "look_left":[KEY_J], "look_right":[KEY_L],
         "orbit_up":[KEY_I], "orbit_down":[KEY_K]
     }
@@ -153,6 +167,11 @@ func _physics_process(delta: float) -> void:
         switch_person()
     if Input.is_action_just_pressed("interact"):
         action_use()
+    if Input.is_action_just_pressed("greet"):
+        var reply: String = pedestrians.greet(actor().global_position)
+        if not reply.is_empty():
+            social_reply = reply
+            social_time = 4.0
     if Input.is_action_just_pressed("later"):
         if mission.stage == "incoming" and phone_open:
             mission.later()
@@ -166,6 +185,8 @@ func _physics_process(delta: float) -> void:
     var movement := Input.get_vector("walk_left","walk_right","walk_forward","walk_back")
     for body in characters:
         body.drive(movement,heading,Input.is_action_pressed("run"),delta,phone_open)
+    pedestrians.tick(delta)
+    social_time = maxf(0.0,social_time-delta)
     time_elapsed += delta
     update_camera(delta)
     update_hud()
@@ -226,6 +247,8 @@ func setup_hud() -> void:
     objective_label.custom_minimum_size.x = 275
     objective_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
     stack.add_child(objective_label)
+    district_label = label("",13,Color("#aebbb4"))
+    stack.add_child(district_label)
     var cash := PanelContainer.new()
     root.add_child(cash)
     cash.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
@@ -271,7 +294,18 @@ func setup_hud() -> void:
     hint_label.offset_right = 230
     hint_label.offset_top = -88
     hint_label.offset_bottom = -50
-    var permanent := label("ZQSD / WASD  Se déplacer    •    Souris  Caméra    •    C  Personnage    •    TAB  Téléphone",13,Color("#e9e9de"))
+    var social_panel := PanelContainer.new()
+    root.add_child(social_panel)
+    social_panel.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT)
+    social_panel.offset_left = 18
+    social_panel.offset_right = 430
+    social_panel.offset_bottom = -53
+    social_panel.offset_top = -126
+    social_panel.add_theme_stylebox_override("panel",panel_style(Color(.05,.08,.08,.86),8))
+    social_label = label("",15,Color("#e6ebe2"))
+    social_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+    social_panel.add_child(social_label)
+    var permanent := label("ZQSD / WASD  Marcher   •   Souris  Caméra   •   G  Saluer   •   C  Personnage   •   TAB  Téléphone",13,Color("#e9e9de"))
     root.add_child(permanent)
     permanent.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT)
     permanent.offset_left = 18
@@ -297,7 +331,25 @@ func update_hud() -> void:
         hint_label.text = ""
     var mins := 11*60+42+int(time_elapsed/3)
     phone_title.text = "%02d:%02d   •   Messages" % [int(mins/60)%24,mins%60]
+    var local := conditions.conditions(conditions.sector(actor().global_position),mins)
+    var alerts: Array[String] = [local.sector]
+    if not local.power:
+        alerts.append("Coupure électrique")
+    if not local.water:
+        alerts.append("Eau indisponible")
+    district_label.text = " · ".join(alerts)
     message_label.text = mission.note
+    var nearby = pedestrians.nearest(actor().global_position,2.2)
+    if social_time > 0.0:
+        social_label.text = social_reply
+    elif nearby != null:
+        social_label.text = "G   Saluer "+str(nearby.identity)
+        var heard: String = pedestrians.overheard(actor().global_position)
+        if not heard.is_empty():
+            social_label.text += "\n"+heard
+    else:
+        social_label.text = pedestrians.overheard(actor().global_position)
+    social_label.get_parent().visible = not social_label.text.is_empty()
     if mission.stage=="incoming":
         controls_label.text = "E  Décrocher\nR  Plus tard"
     elif mission.stage=="choice":

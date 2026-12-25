@@ -23,6 +23,16 @@ func add_mesh(mesh: Mesh, t: Transform3D, material: Material = null) -> void:
         t.basis = t.basis.scaled_local(mesh.size)
     elif mesh is SphereMesh:
         t.basis = t.basis.scaled_local(Vector3(mesh.radius*2,mesh.height,mesh.radius*2))
+    elif mesh is ArrayMesh:
+        var arrays := mesh.surface_get_arrays(0)
+        var verts: Array = []
+        for v in arrays[Mesh.ARRAY_VERTEX]:
+            verts.append(vector(v))
+        var inds: Array = []
+        for index in arrays[Mesh.ARRAY_INDEX]:
+            inds.append(index)
+        objects.append({"kind":"mesh","transform":transform(t),"color":color_of(mesh,material),"vertices":verts,"indices":inds})
+        return
     else:
         return
     objects.append({"kind":"sphere" if mesh is SphereMesh else "box","transform":transform(t),"color":color_of(mesh,material)})
@@ -33,7 +43,7 @@ func gather(node: Node) -> void:
             var tint: Color = batch.color
             for t in batch.transforms:
                 objects.append({"kind":"sphere" if batch.kind=="round" else "box",
-                    "transform":transform(node.global_transform*t),"color":[tint.r,tint.g,tint.b]})
+                    "transform":transform(node.global_transform*t),"color":[tint.r,tint.g,tint.b],"surface":batch.surface})
     if node is MeshInstance3D and node.visible:
         add_mesh(node.mesh,node.global_transform,node.material_override)
     elif node is Label3D and node.visible:

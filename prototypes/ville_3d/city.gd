@@ -44,20 +44,49 @@ func _solid(at: Vector3, size: Vector3, basis := Basis.IDENTITY) -> void:
 	_solids.add_child(shape)
 
 
-func _material(color: Color) -> StandardMaterial3D:
-	var key := color.to_html()
+func _surface(color: Color, size: Vector3, mesh_kind: String) -> String:
+	if color == ROAD:
+		return "asphalt"
+	if color == PAVEMENT or color == CURB:
+		return "concrete"
+	if mesh_kind == "round" and color.g > color.r * 1.16 and color.g > color.b * 1.10:
+		return "foliage"
+	if size.y >= 1.0 and size.x >= 4.0 and size.z >= 4.0:
+		return "plaster"
+	if size.y >= .8 and size.x <= .09 and size.z >= .5 and color.b >= color.r * .96 and color.g >= color.r:
+		return "glass"
+	if size.y >= .3 and size.x >= .12 and size.z >= 1.0 and color.r > color.b and color.r > .50:
+		return "plaster"
+	return "solid"
+
+
+func _material(color: Color, surface: String) -> StandardMaterial3D:
+	var key := color.to_html()+":"+surface
 	if not _materials.has(key):
 		var material := StandardMaterial3D.new()
 		material.albedo_color = color
-		material.roughness = 0.9
+		material.roughness = 0.88
+		if surface == "glass":
+			material.roughness = .24
+			material.metallic = .25
+		elif surface != "solid":
+			var base := "res://textures/"+surface
+			material.albedo_texture = load(base+"_color.png")
+			material.normal_enabled = true
+			material.normal_texture = load(base+"_normal.png")
+			material.normal_scale = .48
+			material.uv1_triplanar = true
+			material.uv1_world_triplanar = true
+			material.uv1_scale = Vector3.ONE*.32
 		_materials[key] = material
 	return _materials[key] as StandardMaterial3D
 
 
 func _instance(at: Vector3, size: Vector3, color: Color, basis: Basis, mesh_kind: String) -> void:
-	var key := mesh_kind + ":" + color.to_html()
+	var surface := _surface(color,size,mesh_kind)
+	var key := mesh_kind + ":" + color.to_html() + ":" + surface
 	if not _batches.has(key):
-		_batches[key] = {"color": color, "kind": mesh_kind, "transforms": []}
+		_batches[key] = {"color": color, "kind": mesh_kind, "surface":surface, "transforms": []}
 	var scaled_basis := basis.scaled_local(size)
 	_batches[key]["transforms"].append(Transform3D(scaled_basis, at))
 
@@ -80,12 +109,12 @@ func _finish_batches() -> void:
 			var sphere := SphereMesh.new()
 			sphere.radius = 0.5
 			sphere.height = 1.0
-			sphere.radial_segments = 8
-			sphere.rings = 4
+			sphere.radial_segments = 12
+			sphere.rings = 6
 			mesh = sphere
 		else:
 			mesh = BoxMesh.new()
-		mesh.material = _material(batch["color"])
+		mesh.material = _material(batch["color"],batch["surface"])
 		var multi := MultiMesh.new()
 		multi.transform_format = MultiMesh.TRANSFORM_3D
 		multi.mesh = mesh
@@ -117,6 +146,19 @@ func _road() -> void:
 			_grate(s, z)
 	for z in range(-80, 84, 7):
 		_box(Vector3(0, 0.026, float(z)), Vector3(0.12, 0.012, 3.2), WHITE_LINE)
+	# Usure de la chaussée, reprises de goudron, joints et caniveaux.
+	var wear := RandomNumberGenerator.new()
+	wear.seed = 71363
+	for j in 35:
+		var xx := wear.randf_range(-4.0,4.0)
+		var zz := wear.randf_range(-79.0,79.0)
+		_box(Vector3(xx,.025,zz),Vector3(wear.randf_range(.12,.6),.007,wear.randf_range(.3,1.8)),ROAD.darkened(.07 + .04*(j%3)),false,Basis(Vector3.UP,wear.randf_range(-.24,.24)))
+	for side in [-1.0,1.0]:
+		for z in range(-84,85,4):
+			_box(Vector3(side*4.68,.074,z),Vector3(.32,.008,wear.randf_range(.65,1.9)),Color("#807967"))
+			_box(Vector3(side*5.45,.055,z+.3),Vector3(.014,.007,wear.randf_range(.5,1.5)),Color("#8c8375"),false,Basis(Vector3.UP,wear.randf_range(-.75,.75)))
+			if z%12==0:
+				_box(Vector3(side*8.95,.061,z),Vector3(.35,.008,.75),Color("#8e836c"))
 	# Passages piétons fictifs de l'îlot.
 	for z in [-47.0, 64.0]:
 		for i in range(-4, 5):
@@ -171,6 +213,15 @@ func _building(s: float, z: float, width: float, floors: int, wall: Color, accen
 	_box(Vector3(centre, height * 0.5, z), Vector3(depth, height, width), wall, true)
 	_box(Vector3(centre, 3.52, z), Vector3(depth + 0.25, 0.24, width + 0.3), accent)
 	_box(Vector3(s * (front - 0.09), 1.92, z), Vector3(0.22, 3.2, width - 0.6), wall.darkened(0.1))
+	# Soubassement marqué par la pluie, évacuation et ruptures de peinture.
+	for lane in 3:
+		var offset_z := z-width*.34+lane*width*.34
+		var streak_h := .35+.16*((variant+lane)%3)
+		_box(Vector3(s*(front-.205),.25+streak_h*.5,offset_z),Vector3(.012,streak_h,.24+.08*lane),wall.darkened(.23))
+	var pipe_z := z+width*.43
+	_box(Vector3(s*(front-.19),height*.5,pipe_z),Vector3(.10,height,.10),Color("#8c8a7b"))
+	for pipe_y in range(2,int(height),3):
+		_box(Vector3(s*(front-.25),float(pipe_y),pipe_z),Vector3(.045,.07,.17),Color("#635f53"))
 	# Couronnement, lignes de dalle, bandeau bas.
 	_box(Vector3(centre, height + 0.1, z), Vector3(depth + 0.4, 0.28, width + 0.4), Color("#e0d9c9"))
 	_box(Vector3(s * (front - 0.08), 0.19, z), Vector3(0.22, 0.38, width), wall.darkened(0.22))
@@ -362,12 +413,15 @@ func _tree(x: float, z: float, height_factor: float) -> void:
 	_box(Vector3(x, 0.13, z), Vector3(1.15, 0.26, 1.15), Color("#9a9485"), true)
 	_box(Vector3(x, 0.28, z), Vector3(0.91, 0.05, 0.91), Color("#6e6146"))
 	_box(Vector3(x, 1.59 * height_factor, z), Vector3(0.3, 3.1 * height_factor, 0.32), TRUNK, true)
-	for i in 7:
-		var arg := i * TAU / 7.0
-		var radius := 0.88 + 0.15 * float(i % 3)
-		_round(Vector3(x + cos(arg) * radius, (3.45 + 0.20 * (i % 3)) * height_factor, z + sin(arg) * radius),
-			Vector3(1.85, 1.62, 1.84) * height_factor, LEAF.lerp(LEAF_LIGHT, (i % 3) * 0.35))
-	_round(Vector3(x, height_factor * 4.25, z), Vector3(2.2, 1.75, 2.18) * height_factor, LEAF_LIGHT)
+	for i in 32:
+		var arg := i * 2.39996
+		var radius := .30+1.40*sqrt(float(i%11)/10.0)
+		var yy := (3.15+.72*float(i%7)/6.0+.45*(1-radius/1.8))*height_factor
+		var leaf_size := .55+.24*(i%4)
+		_round(Vector3(x+cos(arg)*radius,yy,z+sin(arg)*radius),Vector3(leaf_size*1.35,leaf_size,leaf_size*1.15)*height_factor,LEAF.lerp(LEAF_LIGHT,(i%5)*.18),Basis(Vector3.UP,arg))
+	for i in 9:
+		var a := i*TAU/9.0
+		_round(Vector3(x+cos(a)*.58,4.23*height_factor,z+sin(a)*.58),Vector3(.95,.86,1.1)*height_factor,LEAF_LIGHT.lerp(LEAF,.18*(i%4)))
 
 
 func _palm(x: float, z: float, scale_factor: float) -> void:

@@ -34,3 +34,41 @@ Le joueur conserve le contrôle du personnage. Le téléphone apparaît dans une
 ## Suite de la veille
 
 À chaque session de documentation, contrôler les sources déjà répertoriées puis choisir une zone, une heure et une activité peu couvertes. En priorité, chercher des séquences visuelles accessibles à Akwa (rues à pied, façades et accès, commerces du matin et du soir), puis l'arrivée de la pluie, le marché et des activités de quartier. Si le lecteur permet de voir des plans, noter le minutage effectivement observé, les éléments visibles, les limites et une implication de design testable. Une description ne doit jamais être présentée comme une observation visuelle. Ne pas télécharger ou intégrer les vidéos, les enregistrements musicaux, les images ou les données personnelles des personnes filmées sans autorisation. Ne modifier le jeu que lorsque l'observation aide un système existant ou répond à un critère VV.
+
+## Seconde recherche — rythmes, loisirs et aléas urbains
+
+Nouvelles sources consultées sous forme de notices, extraits et pages publiques, pas de plans vidéo effectivement visionnés.
+
+| Source | Apport de conception |
+|---|---|
+| [Mutombo, Life Lately — Douala](https://www.youtube.com/watch?v=3Q1KMP1mFBM) | Le descriptif traite de sorties et d'achats. Prévoir des raisons de sortir et des commerces variés, y compris sans mission. |
+| [Life in Douala, Cameroon](https://www.youtube.com/watch?v=6ZL59u2D_ys) | Les métadonnées évoquent sorties, repas et événements entre proches. Introduire des rendez-vous spontanés et des activités sociales. |
+| [Travel vlog, route vers Douala](https://www.youtube.com/watch?v=3rQ4A6YMcMg) | Les chapitres éditoriaux citent une sortie nocturne, du sport et une journée à la piscine. Les horaires et les activités de loisirs doivent compter. |
+| [Bano Palace, Akwa, page de présentation](https://www.hotelbanopalace.com/) | La page présente piscine et fitness. Exemple documentaire de diversité des activités urbaines ; aucun établissement ni intérieur reproduit. |
+| [The Wuri, page de présentation](https://thewuri.com/) | Restauration et loisirs liés au fleuve : idée de secteur d'activités au bord de l'eau. |
+| [JICA, étude de transport à Douala](https://openjicareport.jica.go.jp/pdf/12286845_02.pdf#page=15) | Comparaison des flux selon l'heure et la direction. Calibrer des profils différents, sans réutiliser les données historiques comme trafic actuel. |
+| [Ndokotti, embouteillages](https://magazine.pagesjaunes.online/ndokotti-le-carrefour-entre-bouchons-et-embouteillages/) | Reportage sur les pointes et la rencontre de plusieurs modes de transport. Les carrefours auront des conflits de circulation simulés. |
+| [Reportage sur les délestages](https://magazine.pagesjaunes.online/delestage-a-douala-les-populations-broient-du-noir/) et [reportage sur une pénurie d'eau](https://www.bekwali.com/post/p%C3%A9nurie-d-eau-%C3%A0-douala-quand-les-travaux-de-la-sonatrel-virent-au-cauchemar-urbain) | Événements rapportés à leur date de publication, sans supposer qu'ils soient continus. Créer des interruptions temporaires fictives, par secteur, avec rétablissement et alternatives. |
+
+Les sources montrent des activités positives et des contraintes. Ne jamais associer automatiquement un quartier, une apparence, une profession ou un groupe social à l'insécurité. L'ambiance doit inclure travail, amitié, loisirs et vie familiale.
+
+## Troisième recherche — études, culture, famille, sport et économie
+
+Six nouveaux contenus YouTube examinés à partir de leurs notices publiques le 25 décembre. Aucun plan ni bande-son n'a été visionné lors de cette recherche. Les colonnes de droite sont des propositions fictives, pas des observations de scènes.
+
+| Source et date de publication | Thème et apport documenté | Proposition et test |
+|---|---|---|
+| [IUC Douala, étudiants d'informatique industrielle et automatisme](https://www.youtube.com/watch?v=CejMmlk6ENY), 24/11/2021 | Le descriptif présente des échanges sur les centres d'intérêt d'étudiants à Akwa. | VV-04/06/08 : groupes d'étudiants adultes, projet de cours et ateliers facultatifs ; vérifier qu'une discussion peut mener à une activité ou être reportée. |
+| [Africa 24, festival d'art à Douala](https://www.youtube.com/watch?v=kATRx8P_ErI), 19/11/2024 | L'annonce évoque arts visuels, danse, mode et concerts. | VV-04/06/08 : festival fictif avec plusieurs zones, créneaux, foule et exposants ; vérifier la variation de fréquentation et la fermeture. Pas de musique ou chorégraphie copiée. |
+| [RFI, podcast sur les Sawas et l'eau](https://www.youtube.com/watch?v=i28kiWUl7t4), 06/01/2024 | Le synopsis présente les préparatifs du Ngondo et des rencontres familiales. | VV-06/08 : calendrier culturel, transmission intergénérationnelle et rencontres au bord du fleuve. Documenter les pratiques avec respect avant de représenter une cérémonie réelle. |
+| [RI France, marché d'oignons](https://www.youtube.com/watch?v=AoCjAR_Ondc), 18/04/2023 | Le reportage annoncé traite du commerce de gros et d'approvisionnements régionaux. | VV-03/05/09 : livraison en gros, étals et réassort simulés ; vérifier une alternative quand une livraison est retardée. |
+| [Mutombo, journée d'une jeune maman](https://www.youtube.com/watch?v=RL_5c_h1oO0), 30/03/2025 | Les chapitres annoncés mêlent courses, vie familiale, études et célébration. | VV-06/08/09 : agendas flexibles de personnages adultes fictifs, achats et rendez-vous ; vérifier des horaires et le report sans pénalité. Ne reproduire ni la famille ni le parcours filmé. |
+| [Africa 24 Sport, solidarité sportive](https://www.youtube.com/watch?v=nbQM-gW_Rrs), 28/04/2025 | La notice évoque des rassemblements sportifs associatifs à Douala. | VV-04/06/08 : rencontres sportives de quartier et clubs fictifs ; vérifier inscription optionnelle, spectateurs et départ libre. |
+
+### Protocole de veille continue
+
+À chaque reprise documentaire, examiner au moins cinq nouvelles vidéos pertinentes de la vie réelle à Douala. Faire tourner les requêtes : écoles et campus, métiers et travaux urbains, institutions et débats civiques, loisirs et sport, culture et musique, santé et secours, mobilité et commerce, services et énergie, vie familiale et animaux. Varier langues, secteurs et heures ; explorer également les domaines qui n'ont pas encore été cités. Noter l'URL, la date, le mode de consultation, le fait vérifiable, les limites, la proposition originale, le critère VV et le test. Ne compter un visionnage qu'en cas de réelle consultation des plans et distinguer un chapitre éditorial d'un minutage observé. Ne jamais embarquer de média tiers ni identifier de personnes privées. Les améliorations validées doivent alimenter la carte, l'interface, les animations, les comportements et les missions, pas seulement la documentation. Une source inaccessible ne doit pas bloquer les autres recherches ou le développement.
+
+Étendre également la recherche aux contenus publics de TikTok, Instagram, X/Twitter et autres réseaux, ainsi qu'aux médias locaux. Utiliser uniquement les éléments publics ou explicitement partagés avec le projet, notamment pour WhatsApp (pas de groupes, messages privés ou contacts explorés sans accord). Si une source est inaccessible, poursuivre sur d'autres sources ; demander à Merveil un lien ou une vidéo qu'il peut partager uniquement lorsque cela apporte un élément important et introuvable ailleurs.
+
+Tentative complémentaire le 25 décembre : l'accès via la recherche web aux vidéos publiques TikTok a été bloqué par le site ; les requêtes Instagram n'ont pas fourni de séquence exploitable et les résultats X consultés étaient surtout des notices de comptes. Ces résultats ne sont pas comptés comme des vidéos examinées ni comme des scènes observées. La connexion d'un outil de lecture/analyse de vidéos publiques est une piste, sans achat ni abonnement décidé.

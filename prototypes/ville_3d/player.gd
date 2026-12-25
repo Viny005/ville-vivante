@@ -1,18 +1,27 @@
 extends CharacterBody3D
-## Capsule physique, personnage articulé et animation procédurale de marche.
+## Capsule physique, vêtements profilés et personnage articulé.
+## Surfaces originales, générées sans ressources externes.
 
 var identity := ""
 var active := false
 var direction := 0.0
 var figure: Node3D
 var hips: Node3D
+var head: Node3D
 var left_leg: Node3D
 var right_leg: Node3D
+var left_shin: Node3D
+var right_shin: Node3D
+var left_foot: Node3D
+var right_foot: Node3D
 var left_arm: Node3D
 var right_arm: Node3D
+var left_forearm: Node3D
+var right_forearm: Node3D
 var phase := 0.0
-var phone: MeshInstance3D
-const SKIN := Color("#6a422d")
+var phone: Node3D
+var _materials: Dictionary = {}
+const HIP_HEIGHT := .91
 
 func configure(display_name: String, shirt: Color, pants: Color, skin: Color) -> void:
     identity = display_name
@@ -31,58 +40,307 @@ func configure(display_name: String, shirt: Color, pants: Color, skin: Color) ->
     figure = Node3D.new()
     add_child(figure)
     hips = Node3D.new()
-    hips.position.y = .91
+    hips.position.y = HIP_HEIGHT
     figure.add_child(hips)
-    part(hips, Vector3(0,.04,0), Vector3(.35,.25,.24), pants)
-    rounded(hips,Vector3(0,.34,0),Vector3(.44,.55,.27),shirt)
-    part(hips,Vector3(0,.62,0),Vector3(.12,.15,.13),skin)
-    rounded(hips,Vector3(0,.77,0),Vector3(.25,.33,.23),skin)
-    rounded(hips,Vector3(0,.89,-.01),Vector3(.255,.12,.23),Color("#211b17"))
-    left_leg = limb(hips,Vector3(-.12,0,0),.84,.17,pants,skin,true)
-    right_leg = limb(hips,Vector3(.12,0,0),.84,.17,pants,skin,true)
-    left_arm = limb(hips,Vector3(-.26,.49,0),.62,.12,shirt,skin,false)
-    right_arm = limb(hips,Vector3(.26,.49,0),.62,.12,shirt,skin,false)
-    phone = part(right_arm,Vector3(0,-.52,.11),Vector3(.08,.15,.024),Color("#202731"))
+
+    var broad := 1.08 if display_name == "Idriss" else .91 if display_name == "Nadia" else .96
+    var hip_width := .175 if display_name == "Idriss" else .188
+    var shoulder := .217 * broad
+
+    # Les sections sont Vector4(hauteur, demi-largeur, demi-profondeur, centre Z).
+    # Torse continu avec variations de largeur au niveau de la taille et des
+    # omoplates. Les deux manches empiètent sur l'emmanchure du vêtement.
+    profile(hips,Vector3.ZERO,[
+        Vector4(-.100,hip_width*.88,.100,.006),
+        Vector4(-.056,hip_width,.111,.008),
+        Vector4(.012,hip_width*1.03,.115,.008),
+        Vector4(.095,hip_width,.109,.002),
+        Vector4(.128,hip_width*.95,.104,0)],pants)
+    profile(hips,Vector3.ZERO,[
+        Vector4(.066,hip_width*1.01,.108,.003),
+        Vector4(.088,hip_width*1.04,.112,.003),
+        Vector4(.126,.170*broad,.111,.004),
+        Vector4(.177,.159*broad,.107,.005),
+        Vector4(.215,.165*broad,.112,.007),
+        Vector4(.292,.177*broad,.119,.009),
+        Vector4(.365,.197*broad,.124,.011),
+        Vector4(.417,.205*broad,.114,.015),
+        Vector4(.463,shoulder,.091,.012),
+        Vector4(.491,.167*broad,.075,.010),
+        Vector4(.514,.092,.057,.003)],shirt)
+    # Ourlet de t-shirt; couture au bord du col. Les coutures colorées sont
+    # également de vrais maillages et apparaissent dans l'export.
+    profile(hips,Vector3.ZERO,[
+        Vector4(.069,hip_width*1.017,.109,.003),
+        Vector4(.079,hip_width*1.040,.113,.003),
+        Vector4(.088,hip_width*1.041,.113,.003)],shirt.darkened(.13))
+    profile(hips,Vector3.ZERO,[
+        Vector4(.505,.091,.066,.002),
+        Vector4(.518,.078,.063,0),
+        Vector4(.529,.070,.062,0)],shirt.darkened(.18))
+    profile(hips,Vector3.ZERO,[
+        Vector4(.504,.054,.052,0),
+        Vector4(.545,.052,.049,-.003),
+        Vector4(.590,.052,.048,-.006),
+        Vector4(.614,.060,.060,-.004)],skin)
+
+    head = Node3D.new()
+    head.position.y = .578
+    hips.add_child(head)
+    sculpt_head(head,skin,display_name)
+
+    # Une coupe de pantalon cohérente, chaque jambe réellement articulée.
+    left_leg = joint(hips,Vector3(-hip_width*.57,-.050,.008))
+    right_leg = joint(hips,Vector3(hip_width*.57,-.050,.008))
+    left_shin = trouser_leg(left_leg,pants,1 if display_name == "Idriss" else 0)
+    right_shin = trouser_leg(right_leg,pants,1 if display_name == "Idriss" else 0)
+    left_foot = shoe(left_shin,pants)
+    right_foot = shoe(right_shin,pants)
+    # Poches arrière légèrement rapportées et coutures discrètes.
+    for side in [-1,1]:
+        var back_pocket := part(hips,Vector3(side*.096,.000,.109),Vector3(.099,.112,.007),pants.lightened(.045))
+        back_pocket.rotation.z = side*.07
+        var pocket_top := part(hips,Vector3(side*.096,.055,.114),Vector3(.102,.007,.006),pants.darkened(.17))
+        pocket_top.rotation.z = side*.07
+    # Épaule, coude, poignet et doigts. Le téléphone pivote avec la main.
+    left_arm = joint(hips,Vector3(-shoulder,.456,.007))
+    right_arm = joint(hips,Vector3(shoulder,.456,.007))
+    left_forearm = arm(left_arm,shirt,skin,-1)
+    right_forearm = arm(right_arm,shirt,skin,1)
+    phone = joint(right_forearm,Vector3(0,-.301,-.059))
+    part(phone,Vector3(0,.034,0),Vector3(.073,.142,.012),Color("#252b31"),.45)
+    part(phone,Vector3(0,.034,.007),Vector3(.064,.128,.002),Color("#5a787d"),.25)
+    part(phone,Vector3(0,.092,.009),Vector3(.021,.004,.001),Color("#151b21"),.5)
     phone.visible = false
 
-func part(parent: Node3D, at: Vector3, size: Vector3, tint: Color) -> MeshInstance3D:
-    var instance := MeshInstance3D.new()
+func joint(parent: Node3D, at: Vector3) -> Node3D:
+    var node := Node3D.new()
+    node.position = at
+    parent.add_child(node)
+    return node
+
+func material(tint: Color, roughness: float) -> StandardMaterial3D:
+    var key := str(tint.to_html()) + "_" + str(roughness)
+    if not _materials.has(key):
+        var mat := StandardMaterial3D.new()
+        mat.albedo_color = tint
+        mat.roughness = roughness
+        _materials[key] = mat
+    return _materials[key] as StandardMaterial3D
+
+func part(parent: Node3D, at: Vector3, size: Vector3, tint: Color, roughness: float = .86) -> MeshInstance3D:
     var mesh := BoxMesh.new()
     mesh.size = size
+    var instance := MeshInstance3D.new()
     instance.mesh = mesh
-    var material := StandardMaterial3D.new()
-    material.albedo_color = tint
-    material.roughness = .86
-    instance.material_override = material
+    instance.material_override = material(tint,roughness)
     instance.position = at
     parent.add_child(instance)
     return instance
 
-func rounded(parent: Node3D, at: Vector3, size: Vector3, tint: Color) -> void:
+func rounded(parent: Node3D, at: Vector3, size: Vector3, tint: Color, roughness: float = .84) -> MeshInstance3D:
     var instance := MeshInstance3D.new()
     var mesh := SphereMesh.new()
-    mesh.radial_segments = 12
-    mesh.rings = 8
+    mesh.radial_segments = 24
+    mesh.rings = 12
     instance.mesh = mesh
     instance.scale = size
     instance.position = at
-    var mat := StandardMaterial3D.new()
-    mat.albedo_color = tint
-    mat.roughness = .84
-    instance.material_override = mat
+    instance.material_override = material(tint,roughness)
     parent.add_child(instance)
+    return instance
 
-func limb(parent: Node3D, at: Vector3, length: float, width: float, cloth: Color, skin: Color, leg: bool) -> Node3D:
-    var joint := Node3D.new()
-    parent.add_child(joint)
-    joint.position = at
-    rounded(joint, Vector3(0,-length*.26,0),Vector3(width,length*.58,width),cloth)
-    rounded(joint, Vector3(0,-length*.68,0),Vector3(width*.88,length*.49,width*.9),cloth if leg else skin)
-    if leg:
-        rounded(joint,Vector3(0,-length+.04,-.055),Vector3(.17,.13,.29),Color("#2b2926"))
+func profile(parent: Node3D, at: Vector3, rings: Array, tint: Color, roughness: float = .86, slices: int = 24) -> MeshInstance3D:
+    # Maillage elliptique profilé. SurfaceTool construit les normales lissées
+    # et des UV; les indices sont dans l'ordre horaire utilisé par Godot.
+    var builder := SurfaceTool.new()
+    builder.begin(Mesh.PRIMITIVE_TRIANGLES)
+    for row in rings.size():
+        var ring: Vector4 = rings[row]
+        for j in slices + 1:
+            var u := float(j)/slices
+            var theta := u*TAU
+            builder.set_uv(Vector2(u,float(row)/maxi(1,rings.size()-1)))
+            builder.set_smooth_group(0)
+            builder.add_vertex(Vector3(cos(theta)*ring.y,ring.x,sin(theta)*ring.z+ring.w))
+    var stride := slices+1
+    for i in rings.size()-1:
+        for j in slices:
+            var a := i*stride+j
+            var b := (i+1)*stride+j
+            builder.add_index(a)
+            builder.add_index(a+1)
+            builder.add_index(b)
+            builder.add_index(a+1)
+            builder.add_index(b+1)
+            builder.add_index(b)
+    # Fermer les extrémités, avec de petites surfaces planes orientées.
+    var bottom: Vector4 = rings[0]
+    var top: Vector4 = rings[-1]
+    var offset := rings.size()*stride
+    builder.set_uv(Vector2(.5,.5))
+    builder.set_smooth_group(-1)
+    builder.add_vertex(Vector3(0,bottom.x,bottom.w))
+    builder.set_uv(Vector2(.5,.5))
+    builder.set_smooth_group(-1)
+    builder.add_vertex(Vector3(0,top.x,top.w))
+    for j in slices:
+        builder.add_index(offset)
+        builder.add_index(j+1)
+        builder.add_index(j)
+        builder.add_index(offset+1)
+        builder.add_index((rings.size()-1)*stride+j)
+        builder.add_index((rings.size()-1)*stride+j+1)
+    builder.generate_normals()
+    var mesh := builder.commit()
+    var node := MeshInstance3D.new()
+    node.mesh = mesh
+    node.material_override = material(tint,roughness)
+    node.position = at
+    parent.add_child(node)
+    return node
+
+func sculpt_head(parent: Node3D, skin: Color, display_name: String) -> void:
+    # Le visage est tourné vers -Z. Menton, mâchoire, joues, front et crâne.
+    profile(parent,Vector3.ZERO,[
+        Vector4(.004,.039,.037,-.020),
+        Vector4(.024,.060,.054,-.014),
+        Vector4(.045,.074,.071,-.004),
+        Vector4(.080,.083,.086,-.005),
+        Vector4(.120,.086,.091,0),
+        Vector4(.153,.088,.090,.002),
+        Vector4(.183,.082,.084,.007),
+        Vector4(.215,.060,.064,.010),
+        Vector4(.230,.028,.034,.009)],skin,.68,32)
+    for side in [-1,1]:
+        rounded(parent,Vector3(side*.086,.099,.009),Vector3(.036,.064,.034),skin.darkened(.02),.72)
+        rounded(parent,Vector3(side*.092,.102,-.007),Vector3(.017,.036,.012),skin.darkened(.19),.76)
+        rounded(parent,Vector3(side*.035,.133,-.082),Vector3(.037,.013,.012),Color("#d4c8b6"),.45)
+        rounded(parent,Vector3(side*.035,.132,-.089),Vector3(.013,.012,.008),Color("#2b251e"),.42)
+        var brow := rounded(parent,Vector3(side*.033,.149,-.081),Vector3(.046,.008,.009),Color("#30221d"))
+        brow.rotation.z = side*.06
+    rounded(parent,Vector3(0,.105,-.088),Vector3(.023,.055,.025),skin.lightened(.025),.72)
+    rounded(parent,Vector3(0,.084,-.103),Vector3(.036,.025,.023),skin,.72)
+    rounded(parent,Vector3(0,.046,-.078),Vector3(.060,.014,.014),skin.darkened(.21),.67)
+    rounded(parent,Vector3(0,.036,-.074),Vector3(.048,.011,.013),skin.lightened(.045),.67)
+    var hair := Color("#211b17")
+    # Masse capillaire sombre et micro-boucles superposées sur le dessus.
+    profile(parent,Vector3.ZERO,[
+        Vector4(.138,.087,.078,.018),
+        Vector4(.158,.090,.089,.009),
+        Vector4(.187,.085,.084,.007),
+        Vector4(.218,.068,.071,.008),
+        Vector4(.241,.041,.045,.009),
+        Vector4(.248,.010,.012,.011)],hair,.98,28)
+    if display_name == "Idriss":
+        # Coupe courte à silhouette régulière.
+        for band in 4:
+            var h := .187 + band*.013
+            var radius := .073 * sqrt(maxf(.02,1.0-pow((h-.184)/.071,2)))
+            for j in 17:
+                var theta := float(j)/17*TAU+band*.36
+                rounded(parent,Vector3(cos(theta)*radius,h,sin(theta)*radius+.007),Vector3(.022,.016,.022),hair.lightened(float((j+band)%3)*.018),.98)
     else:
-        rounded(joint,Vector3(0,-length+.035,0),Vector3(.105,.15,.105),skin)
-    return joint
+        # Coiffures relevées, avec mèches groupées et chignon. Les mèches ne se
+        # superposent pas au visage ni à la nuque du t-shirt.
+        for j in 12:
+            var theta := float(j)/12*TAU
+            var point := Vector3(cos(theta)*.075,.193+sin(theta)*.015,sin(theta)*.072+.016)
+            var twist := rounded(parent,point,Vector3(.026,.043,.028),hair.lightened(float(j%3)*.022),.96)
+            twist.rotation.z = -cos(theta)*.42
+        var bun_height := .242 if display_name == "Maya" else .181
+        var bun_z := .082 if display_name == "Maya" else .093
+        rounded(parent,Vector3(0,bun_height,bun_z),Vector3(.121,.112,.118),hair,.98)
+        for j in 8:
+            var theta := float(j)/8*TAU
+            rounded(parent,Vector3(cos(theta)*.042,bun_height+sin(theta)*.036,bun_z+.039),Vector3(.041,.045,.043),hair.lightened(float(j%3)*.016),.98)
+        rounded(parent,Vector3(0,bun_height+.009,bun_z-.048),Vector3(.088,.057,.027),Color("#352f37"),.91)
+        for side in [-1,1]:
+            rounded(parent,Vector3(side*.086,.068,-.006),Vector3(.014,.019,.012),Color("#b28a51"),.38)
+
+func trouser_leg(top: Node3D, pants: Color, loose: int) -> Node3D:
+    var w := 1.1 if loose == 1 else .98
+    profile(top,Vector3.ZERO,[
+        Vector4(-.428,.061*w,.062,.007),
+        Vector4(-.406,.066*w,.065,-.004),
+        Vector4(-.356,.073*w,.070,.009),
+        Vector4(-.310,.073*w,.069,.004),
+        Vector4(-.251,.077*w,.078,.010),
+        Vector4(-.185,.083*w,.087,.012),
+        Vector4(-.120,.085*w,.093,.017),
+        Vector4(-.043,.083*w,.093,.014),
+        Vector4(.035,.076*w,.083,.008)],pants)
+    var knee := joint(top,Vector3(0,-.405,0))
+    profile(knee,Vector3.ZERO,[
+        Vector4(-.394,.048*w,.055,-.005),
+        Vector4(-.378,.052*w,.061,-.008),
+        Vector4(-.347,.051*w,.059,-.014),
+        Vector4(-.315,.054*w,.064,-.004),
+        Vector4(-.261,.057*w,.066,.007),
+        Vector4(-.206,.062*w,.072,.012),
+        Vector4(-.143,.064*w,.073,.014),
+        Vector4(-.080,.060*w,.066,.007),
+        Vector4(-.016,.063*w,.063,0),
+        Vector4(.057,.061*w,.061,.003)],pants)
+    profile(knee,Vector3.ZERO,[
+        Vector4(-.386,.052*w,.061,-.008),
+        Vector4(-.377,.053*w,.061,-.009),
+        Vector4(-.369,.053*w,.062,-.009)],pants.darkened(.11))
+    return knee
+
+func shoe(shin: Node3D, pants: Color) -> Node3D:
+    var foot := joint(shin,Vector3(0,-.389,0))
+    var sneaker := Color("#46464a") if identity == "Idriss" else Color("#ddd8ca")
+    var sole := Color("#353533") if identity == "Idriss" else Color("#b5b2a7")
+    profile(foot,Vector3.ZERO,[
+        Vector4(-.064,.061,.123,-.060),
+        Vector4(-.056,.065,.129,-.062),
+        Vector4(-.033,.064,.127,-.060)],sole,.82)
+    profile(foot,Vector3.ZERO,[
+        Vector4(-.036,.061,.122,-.061),
+        Vector4(-.019,.063,.123,-.061),
+        Vector4(-.001,.059,.112,-.050),
+        Vector4(.016,.052,.079,-.027),
+        Vector4(.037,.041,.049,.002),
+        Vector4(.050,.039,.047,.003)],sneaker,.78)
+    for j in 4:
+        var lace := part(foot,Vector3(0,.011+j*.006,-.086+j*.014),Vector3(.058-j*.003,.003,.006),sole)
+        lace.rotation.z = .04 if j%2==0 else -.04
+    return foot
+
+func arm(top: Node3D, shirt: Color, skin: Color, side: int) -> Node3D:
+    profile(top,Vector3.ZERO,[
+        Vector4(-.308,.034,.038,.007),
+        Vector4(-.285,.039,.041,.007),
+        Vector4(-.214,.047,.044,.002),
+        Vector4(-.157,.056,.052,.002),
+        Vector4(-.085,.054,.049,-.003),
+        Vector4(-.013,.051,.046,0),
+        Vector4(.015,.039,.039,0)],skin,.7)
+    profile(top,Vector3.ZERO,[
+        Vector4(-.171,.057,.056,0),
+        Vector4(-.151,.060,.059,.002),
+        Vector4(-.083,.062,.056,.002),
+        Vector4(-.018,.062,.053,.001),
+        Vector4(.018,.049,.040,0)],shirt)
+    profile(top,Vector3.ZERO,[
+        Vector4(-.173,.058,.056,0),
+        Vector4(-.165,.059,.057,0)],shirt.darkened(.17))
+    var elbow := joint(top,Vector3(0,-.286,.006))
+    profile(elbow,Vector3.ZERO,[
+        Vector4(-.247,.026,.026,-.001),
+        Vector4(-.209,.027,.031,0),
+        Vector4(-.150,.031,.037,.001),
+        Vector4(-.092,.039,.041,.002),
+        Vector4(-.039,.041,.041,.002),
+        Vector4(.032,.035,.038,.003)],skin,.7)
+    rounded(elbow,Vector3(0,-.286,-.003),Vector3(.063,.093,.037),skin,.7)
+    for j in 4:
+        var finger := rounded(elbow,Vector3((j-1.5)*.014,-.332+absf(j-1.5)*.003,-.006),Vector3(.014,.044-absf(j-1.5)*.005,.014),skin,.68)
+        finger.rotation.x = -.20
+    var thumb := rounded(elbow,Vector3(-side*.035,-.291,-.015),Vector3(.021,.050,.020),skin,.70)
+    thumb.rotation.z = -side*.36
+    return elbow
 
 func drive(input: Vector2, camera_yaw: float, running: bool, delta: float, phone_open: bool) -> void:
     if active:
@@ -100,10 +358,23 @@ func drive(input: Vector2, camera_yaw: float, running: bool, delta: float, phone
     move_and_slide()
     var pace := Vector2(velocity.x,velocity.z).length()
     phase = fmod(phase+delta*(4.0+pace*1.6),TAU)
-    var swing := sin(phase)*minf(.65,pace*.14)
-    left_leg.rotation.x = swing
-    right_leg.rotation.x = -swing
-    left_arm.rotation.x = -swing*.66
-    right_arm.rotation.x = 1.18 if active and phone_open else swing*.66
-    phone.visible = active and phone_open
-    hips.position.y = .91 + absf(sin(phase))*minf(.03,pace*.006)
+    var swing := sin(phase)*minf(.50,pace*.12)
+    var knee_bend := minf(.82,pace*.18)
+    var smoothing := 1.0-exp(-18.0*delta)
+    left_leg.rotation.x = lerpf(left_leg.rotation.x,swing,smoothing)
+    right_leg.rotation.x = lerpf(right_leg.rotation.x,-swing,smoothing)
+    left_shin.rotation.x = lerpf(left_shin.rotation.x,-maxf(0.0,-sin(phase))*knee_bend,smoothing)
+    right_shin.rotation.x = lerpf(right_shin.rotation.x,-maxf(0.0,sin(phase))*knee_bend,smoothing)
+    left_foot.rotation.x = lerpf(left_foot.rotation.x,-left_shin.rotation.x*.26,smoothing)
+    right_foot.rotation.x = lerpf(right_foot.rotation.x,-right_shin.rotation.x*.26,smoothing)
+    left_arm.rotation.x = lerpf(left_arm.rotation.x,-swing*.70,smoothing)
+    left_arm.rotation.z = -.095
+    right_arm.rotation.z = .095 if not (active and phone_open) else .16
+    left_forearm.rotation.x = lerpf(left_forearm.rotation.x,.075+maxf(0.0,-swing)*.2,smoothing)
+    var using_phone := active and phone_open
+    right_arm.rotation.x = lerpf(right_arm.rotation.x,.60 if using_phone else swing*.7,smoothing)
+    right_forearm.rotation.x = lerpf(right_forearm.rotation.x,1.32 if using_phone else .075+maxf(0.0,swing)*.2,smoothing)
+    phone.rotation.x = -right_arm.rotation.x-right_forearm.rotation.x-.28
+    phone.visible = using_phone
+    head.rotation.x = lerpf(head.rotation.x,-.16 if using_phone else .0,smoothing)
+    hips.position.y = HIP_HEIGHT + absf(sin(phase))*minf(.022,pace*.005)

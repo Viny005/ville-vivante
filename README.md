@@ -7,10 +7,13 @@ Jeu original en monde ouvert situé à Douala. Le projet vise une ville à explo
 Ouvrir le projet Godot dans `prototypes/ville_3d` ou lancer depuis la racine :
 
 ```sh
+godot --headless --editor --path prototypes/ville_3d --import --quit
 godot --path prototypes/ville_3d
 ```
 
-Marcher librement, changer de protagoniste, accepter ou reporter les appels sur le téléphone. Suivre la mission et ses choix sans arrêter les déplacements. [Commandes, tests et limites](prototypes/ville_3d/README.md) · [Veille documentée sur Douala](docs/VEILLE_DOUALA.md).
+Marcher librement, changer de protagoniste, saluer les passants avec G, accepter ou reporter les appels sur le téléphone. Suivre la mission et ses choix sans arrêter les déplacements. [Commandes, tests et limites](prototypes/ville_3d/README.md) · [Veille documentée sur Douala](docs/VEILLE_DOUALA.md) · [Conception de la vie urbaine](docs/VIE_URBAINE.md).
+
+[Rendu de la géométrie réelle à hauteur du joueur](docs/visuels/akwa-3d-rue-amelioree.jpg) · [Vue de l’îlot](docs/visuels/akwa-3d-ilot-ameliore.jpg). Ces rendus utilisent Blender ; ce ne sont pas des captures temps réel.
 
 ## Ancien essai illustré « Je suis devant. »
 
@@ -29,6 +32,14 @@ Décrocher pour aider Lise à trouver l’atelier de Béa. Examiner la rue en to
 [Aperçu sur écran de téléphone](docs/visuels/akwa-reperes.jpg) · [Données de la scène](prototypes/akwa/contenu/akwa.json) · [Règles et sauvegardes](docs/MISSION_REFERENCE.md) · [Cahier des charges proposé](docs/CAHIER_DES_CHARGES.md)
 
 ## Vérifier le projet
+
+Pour une reprise complète avec Python, Node.js et Godot installés :
+
+```sh
+bash scripts/verifier-ville.sh
+```
+
+Les contrôles logiques peuvent également être exécutés séparément.
 
 ```sh
 python -m unittest discover -s tests -v

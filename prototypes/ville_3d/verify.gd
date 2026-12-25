@@ -66,6 +66,15 @@ func run() -> void:
     world.mission = load("res://mission.gd").new()
     world.mission.accept(0)
     await exercise_mission("tickets")
+    var neighbour = world.pedestrians.people[0]
+    person.position = neighbour.position + Vector3(.5,0,0)
+    person.velocity = Vector3.ZERO
+    await frames(3)
+    await press("greet")
+    check(not world.social_reply.is_empty() and not paused,"salutation de proximité depuis le monde")
+    var before_greeting: Vector3 = person.position
+    await walk("walk_forward",40)
+    check(person.position.distance_to(before_greeting)>1.0,"départ possible pendant une réaction sociale")
     # Marcher à travers une façade depuis le trottoir doit être bloqué.
     person.position = Vector3(7.0,.22,-3.0)
     person.velocity = Vector3.ZERO

@@ -1,0 +1,240 @@
+extends Node3D
+## Petit ensemble déterministe de passants fictifs. Les itinéraires ne
+## remplacent pas un système de navigation ni une simulation de foule.
+## Le monde appelle tick() une fois par frame physique.
+const Person = preload("res://player.gd")
+const GREET_DISTANCE := 2.2
+const WALK_SPEED := 1.05
+const WALK_NOMINAL_SPEED := 3.2
+const GREET_SECONDS := 2.6
+const GROUP_PERIOD := 14.0
+const GROUP_LINE_SECONDS := 4.0
+var people: Array[CharacterBody3D] = []
+var walker_states: Array[Dictionary] = []
+var conversations: Array[Dictionary] = []
+var _replies: Dictionary = {}
+var _reactions: Dictionary = {}
+var _clock := 0.0
+var last_social_outcome := "none"
+var _cooldown: Dictionary = {}
+var _encounters: Array[Dictionary] = []
+var _encounter_cooldown: Dictionary = {}
+
+func setup() -> void:
+    if not people.is_empty():
+        return
+    _walker("Joël", Vector3(6.2,0.12,-36.0), -42.0, -21.0, Color("#8d7454"), Color("#344658"), Color("#794c36"), 1)
+    _walker("Estelle", Vector3(7.1,0.12,-19.0), -29.0, -7.0, Color("#c97d58"), Color("#333b47"), Color("#5d3928"), -1)
+    _walker("Armand", Vector3(6.2,0.12,28.5), 23.0, 40.0, Color("#548476"), Color("#353a32"), Color("#68432f"), 1)
+    _walker("Claudine", Vector3(-7.1,0.12,-35.0), -40.0, -21.0, Color("#ad8d58"), Color("#54433c"), Color("#87533b"), 1)
+    _walker("Isaac", Vector3(-6.2,0.12,-8.0), -15.0, 8.0, Color("#e0c8b1"), Color("#233849"), Color("#623c2d"), -1)
+    _walker("Sandrine", Vector3(-7.1,0.12,42.0), 33.0, 54.0, Color("#8d687b"), Color("#3d4850"), Color("#754936"), -1)
+    _group("Sylvie", "Marcel", Vector3(6.3,0.12,18.0), Vector3(7.05,0.12,19.1),
+        Color("#b4b085"), Color("#806f5d"), Color("#6a422c"),
+        ["Tu passes à la boutique tout à l'heure ?", "Oui, je termine juste mon rendez-vous.", "On se retrouve ici alors."])
+    _group("Paul", "Nadine", Vector3(-6.3,0.12,14.0), Vector3(-7.05,0.12,15.1),
+        Color("#5d7790"), Color("#b77856"), Color("#825138"),
+        ["Tu connais le snack près du portail ?", "Oui, il est à quelques minutes d'ici.", "Merci, bonne journée !"])
+
+func _person(display_name: String, spawn: Vector3, shirt: Color, trousers: Color, skin: Color) -> CharacterBody3D:
+    var body = Person.new()
+    body.configure(display_name, shirt, trousers, skin)
+    add_child(body)
+    body.position = spawn
+    # Le passant heurte le décor par sa collision_mask, mais sa capsule
+    # ne fait pas obstacle au protagoniste ou aux autres acteurs.
+    body.collision_layer = 0
+    body.active = true
+    people.append(body)
+    _reactions[body] = {"left":0.0, "heading":0.0}
+    _cooldown[body] = 0.0
+    return body
+
+func _walker(display_name: String, spawn: Vector3, min_z: float, max_z: float, shirt: Color, trousers: Color, skin: Color, sign_z: int) -> void:
+    var body := _person(display_name, spawn, shirt, trousers, skin)
+    _replies[body] = "Bonjour ! Bonne journée."
+    walker_states.append({"body":body, "start":min_z, "end":max_z, "sign":sign_z, "pause":0.0, "stuck":0.0})
+    body.direction = PI if sign_z > 0 else 0.0
+    body.figure.rotation.y = body.direction
+
+func _group(first: String, second: String, a: Vector3, b: Vector3, shirt_a: Color, shirt_b: Color, skin: Color, lines: Array[String]) -> void:
+    var person_a := _person(first, a, shirt_a, Color("#44484b"), skin)
+    var person_b := _person(second, b, shirt_b, Color("#4b413b"), skin.darkened(0.13))
+    _replies[person_a] = "Bonjour ! Tout va bien ?"
+    _replies[person_b] = "Salut ! Prends soin de toi."
+    conversations.append({"a":person_a, "b":person_b, "lines":lines.duplicate(), "offset":float(conversations.size())*4.0})
+    _face(person_a,person_b.position)
+    _face(person_b,person_a.position)
+    person_a.figure.rotation.y = person_a.direction
+    person_b.figure.rotation.y = person_b.direction
+
+func _within(a: Vector3, b: Vector3, distance: float) -> bool:
+    return absf(a.y-b.y) < 1.5 and Vector2(a.x-b.x, a.z-b.z).length() <= distance
+
+func _face(body: CharacterBody3D, position_world: Vector3) -> void:
+    var toward := position_world-body.global_position
+    if Vector2(toward.x,toward.z).length_squared() > 0.0025:
+        body.direction = atan2(-toward.x,-toward.z)
+
+## Le personnage le plus proche dans le rayon horizontal, sur le même niveau.
+func nearest(position_world: Vector3, max_distance: float = GREET_DISTANCE) -> CharacterBody3D:
+    var nearest_body: CharacterBody3D
+    var best := maxf(max_distance,0.0)
+    for body in people:
+        if not is_instance_valid(body) or not _within(position_world, body.global_position,best):
+            continue
+        best = Vector2(position_world.x-body.global_position.x,position_world.z-body.global_position.z).length()
+        nearest_body = body
+    return nearest_body
+
+## Le passant se tourne vers le joueur et s'arrête quelques secondes.
+## Aucun menu modal, aucune pause, aucune récompense de mission.
+func greet(position_world: Vector3) -> String:
+    last_social_outcome = "none"
+    var body := nearest(position_world, GREET_DISTANCE)
+    if body == null:
+        return ""
+    if float(_cooldown[body]) > 0.0 or float(_reactions[body].left) > 0.0:
+        last_social_outcome = "cooldown"
+        return ""
+    _cooldown[body] = GREET_SECONDS
+    # Une personne proche de sa destination peut être pressée. Elle ne dépend
+    # d'aucune caractéristique d'identité du joueur ou du passant.
+    for state in walker_states:
+        if state.body == body:
+            var goal: float = state.end if state.sign > 0 else state.start
+            if absf(body.position.z-goal)<2.0 and state.pause<=0.0:
+                last_social_outcome = "ignored"
+                return str(body.identity)+" poursuit son chemin."
+    # Quand deux personnes parlent, leur disponibilité varie au fil des
+    # répliques. Un refus est verbal et ne modifie pas la physique du joueur.
+    for conversation in conversations:
+        if body != conversation.a and body != conversation.b:
+            continue
+        var phase := fposmod(_clock+float(conversation.offset),GROUP_PERIOD)
+        if phase < GROUP_LINE_SECONDS:
+            last_social_outcome = "ignored"
+            return "La discussion continue."
+        if phase < 2.0*GROUP_LINE_SECONDS:
+            last_social_outcome = "declined"
+            return str(body.identity)+" : Désolé, c'est une conversation privée."
+        var partner: CharacterBody3D = conversation.b if body==conversation.a else conversation.a
+        _react(body,position_world,4.0)
+        _react(partner,position_world,4.0)
+        _cooldown[partner] = 4.0
+        last_social_outcome = "joined"
+        return str(body.identity)+" : Oui, bien sûr, viens discuter avec nous !"
+    _react(body,position_world,GREET_SECONDS)
+    last_social_outcome = "accepted"
+    return str(body.identity)+" : "+str(_replies[body])
+
+func _react(body: CharacterBody3D, position_world: Vector3, seconds: float) -> void:
+    _face(body,position_world)
+    _reactions[body] = {"left":seconds,"heading":body.direction}
+
+## Conversation contextuelle facultative. Les lignes sont toutes originales.
+## Le HUD décide si et comment les afficher.
+func overheard(position_world: Vector3, max_distance: float = 4.0) -> String:
+    var result := ""
+    var best := max_distance
+    for conversation in conversations:
+        var a: CharacterBody3D = conversation.a
+        var b: CharacterBody3D = conversation.b
+        if not _within(position_world,a.global_position,best) and not _within(position_world,b.global_position,best):
+            continue
+        if _reactions[a].left > 0.0 or _reactions[b].left > 0.0:
+            continue
+        var phase := fposmod(_clock+float(conversation.offset),GROUP_PERIOD)
+        var line_index := int(phase/GROUP_LINE_SECONDS)
+        if line_index >= conversation.lines.size():
+            continue
+        var speaker := a if line_index % 2 == 0 else b
+        result = str(speaker.identity)+" : "+str(conversation.lines[line_index])
+        best = minf(best,Vector2(position_world.x-speaker.global_position.x,position_world.z-speaker.global_position.z).length())
+    for encounter in _encounters:
+        var a: CharacterBody3D = encounter.a
+        var b: CharacterBody3D = encounter.b
+        if _reactions[a].left>0.0 or _reactions[b].left>0.0:
+            continue
+        var speaker := a if encounter.left>1.5 else b
+        if _within(position_world,speaker.global_position,best):
+            best = Vector2(position_world.x-speaker.global_position.x,position_world.z-speaker.global_position.z).length()
+            result = str(speaker.identity)+(" : Bonjour !" if speaker==a else " : Salut, bonne journée.")
+    return result
+
+## À appeler exclusivement pendant un frame physique.
+func tick(delta: float) -> void:
+    if delta <= 0.0:
+        return
+    _clock += delta
+    for body in people:
+        var reaction: Dictionary = _reactions[body]
+        reaction.left = maxf(0.0,float(reaction.left)-delta)
+        _cooldown[body] = maxf(0.0,float(_cooldown[body])-delta)
+    for state in walker_states:
+        _walk(state,delta)
+    for conversation in conversations:
+        var a: CharacterBody3D = conversation.a
+        var b: CharacterBody3D = conversation.b
+        for body: CharacterBody3D in [a,b]:
+            var partner := b if body == a else a
+            if _reactions[body].left > 0.0:
+                body.direction = _reactions[body].heading
+            else:
+                _face(body,partner.global_position)
+            body.drive(Vector2.ZERO,0.0,false,delta,false)
+    _passer_greetings(delta)
+
+## Lorsque deux passants se croisent, ils échangent un salut sans quitter
+## leur trajet. Une temporisation par paire évite les salutations répétitives.
+func _passer_greetings(delta: float) -> void:
+    for key in _encounter_cooldown.keys():
+        _encounter_cooldown[key] = maxf(0.0,float(_encounter_cooldown[key])-delta)
+    for i in range(_encounters.size()-1,-1,-1):
+        _encounters[i].left -= delta
+        if _encounters[i].left<=0.0:
+            _encounters.remove_at(i)
+    for i in walker_states.size():
+        var ai: Dictionary = walker_states[i]
+        var a: CharacterBody3D = ai.body
+        for j in range(i+1,walker_states.size()):
+            var bi: Dictionary = walker_states[j]
+            var b: CharacterBody3D = bi.body
+            var key := str(i)+"-"+str(j)
+            if float(_encounter_cooldown.get(key,0.0))>0.0 or ai.sign==bi.sign:
+                continue
+            if _reactions[a].left>0.0 or _reactions[b].left>0.0:
+                continue
+            if signf(a.position.x)==signf(b.position.x) and _within(a.global_position,b.global_position,1.9):
+                _encounters.append({"a":a,"b":b,"left":3.0})
+                _encounter_cooldown[key] = 20.0
+
+func _walk(state: Dictionary, delta: float) -> void:
+    var body: CharacterBody3D = state.body
+    if _reactions[body].left > 0.0:
+        body.direction = _reactions[body].heading
+        body.drive(Vector2.ZERO,0.0,false,delta,false)
+        return
+    var target_z: float = state.end if state.sign > 0 else state.start
+    var reaches_target := absf(target_z-body.position.z)<0.18 or (target_z-body.position.z)*float(state.sign)<0.0
+    if reaches_target:
+        state.sign = -state.sign
+        state.pause = 1.3
+        state.stuck = 0.0
+    state.pause = maxf(0.0,float(state.pause)-delta)
+    if state.pause > 0.0:
+        body.drive(Vector2.ZERO,0.0,false,delta,false)
+        return
+    var start_z := body.position.z
+    # Les trottoirs sont rectilignes ; conserver x et varier seulement z.
+    # drive() réalise collisions, gravité et animation de marche.
+    var input_z := float(state.sign)*WALK_SPEED/WALK_NOMINAL_SPEED
+    body.drive(Vector2(0.0,input_z),0.0,false,delta,false)
+    if absf(body.position.z-start_z) < delta*0.15:
+        state.stuck += delta
+        if state.stuck > 0.7:
+            state.sign = -state.sign
+            state.pause = 1.0
+            state.stuck = 0.0
+    else:
+        state.stuck = 0.0
