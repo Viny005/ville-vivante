@@ -20,7 +20,7 @@ Module GDScript dans `prototypes/ville_3d/residents/`, relié à la scène d'Akw
 | `data/activities.json` | Une fiche par activité : animation, pose, disponibilité, effet de la pluie et des coupures | données |
 | `data/social.json` | Prénoms, répliques, incidents, réactions | données |
 | `test_residents.gd` | 72 contrôles, inclus dans `scripts/verifier-ville.sh` | test |
-| `test_tarifs.gd` | 27 contrôles sur les prix, la négociation et les réglages | test |
+| `test_tarifs.gd` | 24 contrôles sur les prix, la négociation et les réglages | test |
 
 ## Principe : calculer au lieu de déplacer
 
