@@ -1,5 +1,5 @@
 {
-  "version": 17,
+  "version": 18,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -24,7 +24,7 @@
         "securite": 2,
         "coordination": 3
       },
-      "vu": "2026-12-25T19:45:11Z",
+      "vu": "2026-12-25T20:04:22Z",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/16#issuecomment-8074909862"
     },
     "claude-code": {
@@ -207,7 +207,13 @@
         "tools/",
         "scripts/",
         "prototypes/"
-      ]
+      ],
+      "resultats": {
+        "documentation": {
+          "valides": 0,
+          "refuses": 1
+        }
+      }
     },
     "devin": {
       "nom": "Devin",
@@ -543,7 +549,7 @@
       "titre": "Guide du joueur",
       "domaine": "documentation",
       "priorite": 2,
-      "etat": "EN_REVUE",
+      "etat": "RESERVEE",
       "fichiers": [
         "docs/GUIDE_DU_JOUEUR.md"
       ],
@@ -554,10 +560,17 @@
       "generation": 1,
       "porteur": "copilot",
       "branche": "copilot/local",
-      "vu": "2026-12-25T20:04:20Z",
+      "vu": "2026-12-25T20:04:22Z",
       "sha": "6ccca94956384804cd79443b0f922c95e710c3c9",
       "preuve": "https://github.com/Viny005/ville-vivante/commit/6ccca94956384804cd79443b0f922c95e710c3c9",
-      "relecteur": "claude"
+      "relecteur": "claude",
+      "revue": {
+        "par": "claude",
+        "sha": "6ccca94956384804cd79443b0f922c95e710c3c9",
+        "accepte": false,
+        "lien": "https://github.com/Viny005/ville-vivante/commit/6ccca94956384804cd79443b0f922c95e710c3c9#commitcomment-217210526"
+      },
+      "expire": "2026-12-25T21:34:22Z"
     }
   }
 }
