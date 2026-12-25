@@ -99,3 +99,28 @@ Cinq fiches YouTube indexées. Seuls les titres et descriptions ont été lus. A
 **DLA-014 · P1 · VV-03, VV-04, VV-10 · Y20, Y21, T11 — Le taxi s’arrête à PK14.** Lors d’un départ matinal fictif à PK17, le chauffeur annonce son terminus avant que le joueur monte. Le journal sépare la destination du taxi de celle du passager. Test proposé — viser un lieu au-delà de PK14, descendre au terminus puis rouvrir le journal. Le premier tronçon reste acquis, la suite reste à confirmer et aucun retour automatique n’apparaît. Les descriptions ne prouvent ni continuité jusqu’à PK30 ni limites administratives.
 
 **DLA-015 · P2 · VV-04, VV-05, VV-06 · Y17, Y18 — Une rentrée à deux rythmes.** Dans un campus fictif, les étudiants déjà inscrits rejoignent les salles pendant que les candidats suivent des panneaux mobiles vers un guichet. Test proposé — avancer jusqu’à la fermeture des candidatures pendant un cours. Le dernier dossier en cours est traité, le panneau est retiré et les cours continuent. Rejouer un jour de soutenance sans faire apparaître la file d’inscription. Calendrier, mobilier et files imaginés à partir d’événements d’années différentes.
+
+## 25 décembre 2026 — PK21 à PK27, agriculture et logistique
+
+### Sources et portée
+
+Cinq nouvelles fiches YouTube en français et en anglais, titres et descriptions indexés uniquement. Aucune séquence vue, photo, transcription, réaction ou minute de lecture vérifiée.
+
+- Y22 · [Équinoxe TV, 09/03/2023](https://www.youtube.com/watch?v=GUWAKy9zH-A) signale des travaux sur PK14–PK21.
+- Y23 · [Fokou Media, 25/04/2024](https://www.youtube.com/watch?v=hYsQoPJ3BRc) présente un trajet à moto sur cet axe alors en chantier. Ces deux publications ne renseignent pas sur son état actuel.
+- Y24 · [Elevage Leader, 20/12/2024](https://www.youtube.com/watch?v=G6oSuTx5D9g) annonce une formation pratique en élevage dans une ferme à PK27. Le texte ne précise pas les espèces.
+- Y25 · [The Farming Agency, 04/10/2020](https://www.youtube.com/watch?v=E9mkgIRxGFQ) décrit une ferme urbaine de Douala associant poisson, œufs de caille et champignons. Rien ne la situe à PK27.
+- Y26 · [Africa 24, 27/12/2023](https://www.youtube.com/watch?v=7rNvI5v_P3g) rapporte un accord pour aménager une zone logistique et un parking d’attente au port.
+- T12 · [Étude d’impact hébergée par le MINEPDED, p. 69](https://minepded.gov.cm/wp-content/uploads/2024/11/Rapport-final-EIES-projet-construction-du-CSDIS-et-des-D3E-projet-PCADY-SUDP-FEM-Part-01.pdf#page=69), extrait indexé. À Massoumbou Carrefour, deux chefferies dites PK21, relevant de Douala III et V, sont séparées par l’ancienne route Douala–Edéa. Le texte évoque PK21 à PK27 sans fournir ici de polygone administratif.
+- T13 · [Cameroon Tribune, producteurs de PK27](https://www.cameroon-tribune.cm/article.html/64770/fr.html/pk-27-appuis-pour-plus), extrait indexé. Des coopératives et groupes agricoles de Douala V sont associés à une distribution de matériel et de semences couvrant notamment PK21, PK24, PK26 et PK27. Ces localités ne constituent pas une preuve de continuité routière jusqu’à PK30.
+- T14 · [Port autonome de Douala, 22/12/2023](https://www.pad.cm/amenagement-dune-zone-logistique-et-dun-parking-dattente-des-camions-au-port-de-douala-bonaberi-le-pad-et-sapro-logistics-cameroun-sengagent/), annonce indexée. Le PAD confirme la signature du 21 décembre pour un parking de camions en zone aval. La mise en service n’est pas établie par cet accord.
+
+### Hypothèses et tests proposés
+
+**DLA-016 · P1 · VV-02, VV-10 · T12, T13, Y22, Y23 — Deux adresses pour PK21.** Dans le carnet d’un livreur, conserver deux destinataires fictifs distincts portant le même repère PK21. Afficher l’arrondissement et un point de rencontre choisi par chacun. Test proposé — rechercher PK21, sélectionner Douala III puis modifier l’adresse de Douala V. La première fiche reste inchangée et le guidage ne trace aucun raccourci hors des voies vérifiées. Côtés exacts et coordonnées restent à établir.
+
+**DLA-017 · P1 · VV-04, VV-06, VV-08 · Y24, T13 — La tournée des coopératives.** Un après-midi fictif, une formatrice mobilise une partie de l’équipe pour une démonstration. Les autres adultes réceptionnent les lots de matériel par coopérative. Test proposé — livrer dans le désordre, laisser une caisse destinée à un groupe absent puis revenir après la séance. La caisse reste en attente, seul le bon groupe peut la retirer et le bordereau ne compte qu’une remise. La formation et la distribution proviennent de sources distinctes.
+
+**DLA-018 · P2 · VV-06, VV-09, VV-13 · Y25 — Trois récoltes dans une cour.** Dans une exploitation fictive de Douala, des bacs, des plateaux et des étagères identifient trois productions indépendantes. Test proposé — épuiser le stock d’œufs avant une commande mixte. L’étal retire les plateaux, le vendeur propose les autres articles et le reçu exclut la ligne indisponible. Aménagement et règles de vente inventés.
+
+**DLA-019 · P2 · VV-03, VV-04, VV-11 · Y26, T14 — Attendre sans bloquer la rue.** Dans une zone logistique fictive, les chauffeurs garent leurs camions et reçoivent un numéro d’appel. Test proposé — remplir les places puis sauvegarder pendant l’attente. À la reprise, chaque véhicule conserve sa place, le premier départ libère une seule entrée et la circulation ordinaire continue. Aucun fonctionnement réel du port n’est présumé.
