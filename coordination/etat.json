@@ -1,5 +1,5 @@
 {
-  "version": 31,
+  "version": 32,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -22,7 +22,8 @@
         "construction": 2,
         "documentation": 2,
         "securite": 2,
-        "coordination": 3
+        "coordination": 3,
+        "personnages": 3
       },
       "vu": "2026-12-25T20:04:22Z",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/16#issuecomment-8074909862"
@@ -46,12 +47,14 @@
         "construction": 1,
         "documentation": 3,
         "securite": 3,
-        "coordination": 2
+        "coordination": 2,
+        "personnages": 3
       },
       "interdits": [
         ".github/"
       ],
-      "cadence_min": 60
+      "cadence_min": 60,
+      "branche": "claude-code/local"
     },
     "chatgpt": {
       "nom": "ChatGPT",
@@ -73,7 +76,8 @@
         "construction": 2,
         "documentation": 3,
         "securite": 2,
-        "coordination": 3
+        "coordination": 3,
+        "personnages": 2
       },
       "vu": "2026-12-25T19:29:58Z",
       "preuve": "https://github.com/Viny005/ville-vivante/issues/10#issuecomment-8074622289"
@@ -97,7 +101,8 @@
         "construction": 3,
         "documentation": 2,
         "securite": 3,
-        "coordination": 2
+        "coordination": 2,
+        "personnages": 2
       },
       "vu": "2026-12-25T19:42:24Z",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/16#issuecomment-8074857511",
@@ -126,12 +131,14 @@
         "construction": 2,
         "documentation": 2,
         "securite": 2,
-        "coordination": 2
+        "coordination": 2,
+        "personnages": 2
       },
       "cadence_min": 60,
       "interdits": [
         ".github/"
-      ]
+      ],
+      "branche": "antigravity/propositions"
     },
     "gemini-cli": {
       "nom": "Gemini CLI",
@@ -169,7 +176,8 @@
         "construction": 2,
         "documentation": 2,
         "securite": 2,
-        "coordination": 2
+        "coordination": 2,
+        "personnages": 2
       },
       "interdits": [
         ".github/"
@@ -213,7 +221,8 @@
           "valides": 0,
           "refuses": 1
         }
-      }
+      },
+      "branche": "copilot/local"
     },
     "devin": {
       "nom": "Devin",
@@ -231,7 +240,8 @@
         "tools/",
         "scripts/",
         "prototypes/"
-      ]
+      ],
+      "branche": "devin/local"
     },
     "claude-fabrice": {
       "nom": "Claude de nfabrice",
@@ -239,7 +249,7 @@
       "connecte": false,
       "relit": true,
       "simultanees": 2,
-      "horaire": "Selon nfabrice, avec son propre abonnement",
+      "horaire": "Minute :25 conseillée, avec son propre abonnement",
       "ordinateur": true,
       "competences": {
         "vehicules": 2,
@@ -252,8 +262,11 @@
         "construction": 2,
         "documentation": 2,
         "securite": 2,
-        "coordination": 2
-      }
+        "coordination": 2,
+        "personnages": 2
+      },
+      "compte": "nfabrice",
+      "a_activer": true
     }
   },
   "taches": {
@@ -395,7 +408,7 @@
       "issue": "https://github.com/Viny005/ville-vivante/pull/18",
       "sha": "9681809d233a3931b30566d84ddfc2cbf2dd6dd6",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/18",
-      "relecteur": "chatgpt",
+      "relecteur": "claude-code",
       "porteur": "claude",
       "branche": "claude/quartier-populaire-douala"
     },
@@ -595,7 +608,7 @@
       "branche": "claude/agents-patrouille",
       "sha": "eca0607121f6bc3e9501b2c3df1e6d0cd1a46a4c",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/19",
-      "relecteur": "chatgpt"
+      "relecteur": "claude-code"
     },
     "T-106": {
       "titre": "Peau, yeux, cheveux et tissus des personnages",
@@ -754,6 +767,100 @@
       "issue": "https://github.com/Viny005/ville-vivante/pull/20",
       "propose_par": "claude",
       "generation": 0
+    },
+    "T-127": {
+      "titre": "Conduite jouable d'une voiture",
+      "domaine": "vehicules",
+      "priorite": 1,
+      "etat": "PRETE",
+      "fichiers": [
+        "prototypes/ville_3d/conduite/"
+      ],
+      "dependances": [
+        "T-005",
+        "T-015"
+      ],
+      "criteres": "Entrer, conduire, freiner et sortir au clavier et à la manette ; reprise après blocage ; réglages F2 ; test dédié et suite complète (VV-03)",
+      "issue": null,
+      "propose_par": "claude",
+      "generation": 0
+    },
+    "T-128": {
+      "titre": "Un premier commerce avec intérieur accessible",
+      "domaine": "architecture",
+      "priorite": 2,
+      "etat": "PRETE",
+      "fichiers": [
+        "prototypes/ville_3d/interieurs/"
+      ],
+      "dependances": [
+        "T-018"
+      ],
+      "criteres": "Entrer et sortir sans écran de chargement, horaires et coupures respectés, réglages F2, suite complète (VV-06)",
+      "issue": null,
+      "propose_par": "claude",
+      "generation": 0
+    },
+    "T-129": {
+      "titre": "Ambiance sonore de la rue",
+      "domaine": "rendu",
+      "priorite": 2,
+      "etat": "PRETE",
+      "fichiers": [
+        "prototypes/ville_3d/sons/",
+        "docs/AMBIANCE_SONORE.md"
+      ],
+      "dependances": [],
+      "criteres": "Pluie, circulation et vie de rue spatialisées ; sons originaux ou sous licence libre notée au registre ; volumes séparés dans F2 (VV-13)",
+      "issue": null,
+      "propose_par": "claude",
+      "generation": 0,
+      "pour": "antigravity"
+    },
+    "T-130": {
+      "titre": "État réel des quinze exigences du jeu",
+      "domaine": "documentation",
+      "priorite": 1,
+      "etat": "PRETE",
+      "fichiers": [
+        "docs/ETAT_DES_EXIGENCES.md"
+      ],
+      "dependances": [],
+      "criteres": "VV-01 à VV-15 : fait, partiel ou absent, avec le fichier ou le test qui le prouve ; aucune fonction prévue présentée comme livrée",
+      "issue": null,
+      "propose_par": "claude",
+      "generation": 0,
+      "pour": "devin"
+    },
+    "T-131": {
+      "titre": "Six missions annexes originales écrites",
+      "domaine": "documentation",
+      "priorite": 2,
+      "etat": "PRETE",
+      "fichiers": [
+        "docs/MISSIONS_ANNEXES.md"
+      ],
+      "dependances": [],
+      "criteres": "Étapes, choix, refus possible, lieux fictifs et dialogues ; compatibles avec MISSION_REFERENCE.md ; montants marqués à valider par ChatGPT (VV-08)",
+      "issue": null,
+      "propose_par": "claude",
+      "generation": 0,
+      "pour": "copilot"
+    },
+    "T-132": {
+      "titre": "Revue de sécurité des scripts et des contrôles GitHub",
+      "domaine": "securite",
+      "priorite": 1,
+      "etat": "PRETE",
+      "fichiers": [
+        "docs/REVUE_SECURITE.md"
+      ],
+      "dependances": [],
+      "criteres": "Permissions, actions épinglées, entrées non fiables et secrets : constats avec fichier et ligne, sans modifier .github/",
+      "issue": null,
+      "propose_par": "claude",
+      "generation": 0,
+      "pour": "claude-code"
     }
   }
 }
