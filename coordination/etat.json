@@ -1,5 +1,5 @@
 {
-  "version": 51,
+  "version": 52,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -675,8 +675,9 @@
       "generation": 1,
       "porteur": "claude",
       "branche": "claude/references-photos-douala",
-      "expire": "2026-12-26T01:07:31Z",
-      "vu": "2026-12-25T23:37:31Z"
+      "expire": "2026-12-26T01:08:46Z",
+      "vu": "2026-12-25T23:38:46Z",
+      "reprise": "100 fiches Commons relevées, tri des photos en cours"
     },
     "T-121": {
       "titre": "Corriger les bâtiments d'après les photos de Douala",
