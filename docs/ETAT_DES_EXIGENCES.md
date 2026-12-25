@@ -18,24 +18,24 @@ Une preuve est soit un fichier avec sa ligne, soit un contrôle de la suite cit�
 
 ## Vue d'ensemble
 
-81 critères : **23 faits, 29 partiels, 29 absents.** Aucune des quinze exigences n'est entièrement remplie.
+81 critères : **18 faits, 37 partiels, 26 absents.** Aucune des quinze exigences n'est entièrement remplie.
 
 | Exigence | Faits | Partiels | Absents | En une phrase |
 |---|---:|---:|---:|---|
-| VV-01 Déplacements et caméra | 4 | 1 | 2 | On marche, on court, la caméra se règle ; ni obstacle ni escalier. |
-| VV-02 Monde continu | 0 | 1 | 3 | Un seul îlot ; pas de secteurs reliés, pas de chargement, pas de persistance. |
+| VV-01 Déplacements et caméra | 2 | 3 | 2 | On marche, on court, la caméra se règle ; ni obstacle ni escalier. |
+| VV-02 Monde continu | 0 | 2 | 2 | Un seul îlot ; pas de secteurs reliés, pas de chargement, pas de persistance. |
 | VV-03 Mobilité | 0 | 1 | 3 | Le prix d'une course est calculé ; on ne monte dans aucun véhicule. |
 | VV-04 PNJ et circulation | 3 | 2 | 1 | Habitants, passants et circulation tiennent ; pas d'essai de trente minutes. |
 | VV-05 Horaires et météo | 5 | 1 | 0 | L'exigence la plus avancée. |
-| VV-06 Interactions | 2 | 1 | 2 | On parle et on examine un repère ; ni objet à utiliser ni lieu où entrer. |
+| VV-06 Interactions | 1 | 2 | 2 | On parle et on examine un repère ; ni objet à utiliser ni lieu où entrer. |
 | VV-07 Histoire | 0 | 2 | 2 | Une mission, deux fins, sur douze missions et trois issues attendues. |
 | VV-08 Missions annexes | 1 | 2 | 1 | Quatre missions écrites, jouables hors du jeu 3D ; aucune activité. |
 | VV-09 Relations et économie | 1 | 4 | 3 | Réputation et prix en place ; l'économie réelle est sur une autre branche. |
-| VV-10 Carte et journal | 3 | 2 | 0 | Carte, mini-carte et carnet fonctionnent, avec une seule destination. |
-| VV-11 Sauvegarde | 0 | 3 | 2 | La sauvegarde existe en Python, pas dans le jeu 3D. |
+| VV-10 Carte et journal | 1 | 4 | 0 | Carte, mini-carte et carnet fonctionnent, avec une seule destination. |
+| VV-11 Sauvegarde | 0 | 4 | 1 | La sauvegarde existe en Python ; le jeu 3D sait copier des états en mémoire, pas les écrire. |
 | VV-12 Réglages et accessibilité | 2 | 5 | 2 | Texte, contraste et souris réglables ; pas de manette, pas de son. |
 | VV-13 Identité sonore et visuelle | 0 | 2 | 2 | Aucun son dans le jeu. |
-| VV-14 Robustesse | 1 | 2 | 1 | Les réglages invalides sont refusés ; rien n'est journalisé. |
+| VV-14 Robustesse | 1 | 3 | 0 | Les réglages invalides sont refusés ; le journal est celui du moteur, non réglé. |
 | VV-15 Livraison et entretien | 1 | 0 | 5 | Le lancement est documenté ; aucune construction exportable. |
 
 ## Détail par exigence
@@ -45,8 +45,8 @@ Une preuve est soit un fichier avec sa ligne, soit un contrôle de la suite cit�
 | Critère | État | Preuve ou manque |
 |---|---|---|
 | Marcher | Fait | `player.gd:407` ; `verify.gd:44` « déplacement physique sans ouvrir le téléphone ». |
-| Courir | Fait | `player.gd:410`, touche Maj `world.gd:161` ; `test_atelier.gd:139` « déplacement et caméra modifiés ». |
-| Tourner | Fait | Souris `world.gd:250`, touches J et L `world.gd:163`. |
+| Courir | Partiel | `player.gd:410`, touche Maj `world.gd:161`. La vitesse de course est réglable, `test_atelier.gd:139` « déplacement et caméra modifiés », mais aucun contrôle n'appuie sur Maj pour mesurer une course. |
+| Tourner | Partiel | Souris `world.gd:250`, touches J et L `world.gd:163`. Aucun contrôle ne fait tourner la caméra. |
 | Franchir un petit obstacle | Absent | Ni saut ni enjambement : `player.gd:50` ne fait que coller au sol. |
 | Monter des escaliers | Absent | Aucun escalier dans le décor ni dans un contrôle ; seule une pente de 48° est tolérée, `player.gd:51`. |
 | Caméra qui évite les murs | Partiel | Le rayon existe, `world.gd:410`, mais aucun contrôle ne le vérifie. |
@@ -58,7 +58,7 @@ Une preuve est soit un fichier avec sa ligne, soit un contrôle de la suite cit�
 |---|---|---|
 | Cinq secteurs parcourus sans rupture | Absent | Le jeu contient un seul îlot. Les « secteurs » de `reglages/secteurs.gd:10` sont des zones de cette rue, pas les cinq quartiers du cahier des charges. Bépanda attend dans la pull request 18. |
 | Chargement anticipé | Absent | Tout le décor est construit au démarrage. |
-| État persistant du monde | Absent | Voir VV-11. |
+| État persistant du monde | Partiel | Plusieurs états savent se copier et se relire en mémoire, mais rien n'est écrit sur disque : voir VV-11. |
 | Ni trou ni collision manquante sur les parcours testés | Partiel | `verify.gd:91` « collision bâtiment / joueur », `verify.gd:92` « joueur reste au niveau du trottoir » : un seul parcours, dans un seul îlot. |
 
 ### VV-03 · Mobilité
@@ -77,7 +77,7 @@ Une preuve est soit un fichier avec sa ligne, soit un contrôle de la suite cit�
 | Cycles horaires et destinations | Fait | `residents/test_residents.gd:41` « 600 habitants générés », `residents/test_residents.gd:57` « horaires croissants dans chaque journée type ». |
 | Interactions contextuelles | Fait | `test_pedestrians.gd:53` « salut contextuel immédiat ». |
 | Véhicules et piétons s'évitent | Fait | `test_traffic.gd:55` « arrêt pour un passant sans collider », `test_traffic.gd:56` « distance d'arrêt préservée ». |
-| Simulation simplifiée hors champ | Partiel | `test_realisme.gd:107` « silhouette simple au loin ». Les 600 habitants vivent en données ; la rue montre dix passants et six véhicules. Le passage de l'un à l'autre n'est pas mesuré. |
+| Simulation simplifiée hors champ | Partiel | `test_realisme.gd:107` « silhouette simple au loin ». Les 600 habitants vivent en données ; la rue en incarne jusqu'à 14, `residents/street_cast.gd:41`, `residents/test_residents.gd:316` « habitants incarnés dans la rue d'Akwa », en plus de dix passants écrits et de six véhicules. Le coût de la simulation hors champ n'est pas mesuré. |
 | Essai de 30 minutes sans accumulation | Absent | Tâche T-103, libre. |
 | Population bornée | Partiel | `test_traffic.gd:32` « six véhicules, flotte bornée », `test_traffic.gd:83` « pas de création supplémentaire ni changement d'identité » : vrai sur la durée d'un contrôle, pas sur trente minutes. |
 
@@ -99,7 +99,7 @@ Une preuve est soit un fichier avec sa ligne, soit un contrôle de la suite cit�
 | Parler | Fait | `verify.gd:81` « salutation de proximité depuis le monde », `test_encounters.gd:131` « touche H répond réellement à la rencontre ». |
 | Utiliser les objets prévus | Absent | L'écran Sac existe, `interface/ecrans/sac.gd`, mais le jeu ne lui fournit aucun objet. La pull request 15 y travaille. |
 | Entrer et sortir des lieux | Absent | Tâche T-128, libre. |
-| Indication claire à proximité | Fait | La touche E et le verbe s'affichent dans le rayon du repère, `monde_interface.gd:154` ; `verify.gd:44`. |
+| Indication claire à proximité | Partiel | La touche E et le verbe s'affichent dans le rayon du repère, `monde_interface.gd:154`. Aucun contrôle ne lit cette indication. |
 | Retour d'action | Partiel | Le repère validé change l'objectif affiché ; aucun son, aucune vibration, aucun contrôle dédié. |
 
 ### VV-07 · Histoire
@@ -128,20 +128,20 @@ Une preuve est soit un fichier avec sa ligne, soit un contrôle de la suite cit�
 | Réputation relative | Fait | `test_atelier.gd:171` « la rue réagit, la police ne sait rien », `residents/test_tarifs.gd:102` « un client apprécié paie moins ». |
 | Emploi et activités | Absent | Aucun. |
 | Budget en FCFA | Partiel | La poche vaut la récompense de la mission moins les dépenses, `monde_interface.gd:63`. Le vrai portefeuille est sur la branche `chatgpt/economie`, non intégrée. |
-| Achats | Partiel | Prix et marchandage calculés : `residents/test_tarifs.gd:147` « marchander fait vraiment baisser le prix ». Aucun achat ne débite le joueur. |
+| Achats | Partiel | Prix et marchandage calculés : `residents/test_tarifs.gd:147` « marchander fait vraiment baisser le prix ». Aucun achat de marchandise ne débite le joueur. |
 | Inventaire | Absent | Voir VV-06. |
 | Logement | Absent | Aucun. |
-| Transactions indivisibles, pas de solde négatif | Partiel | Le solde est borné à zéro à l'affichage, `monde_interface.gd:64` : c'est un garde-fou, pas une transaction. `test_atelier.gd:212` « retour à la normale depuis le niveau 5, sans argent » vérifie qu'on n'est pas bloqué sans argent. |
+| Transactions indivisibles, pas de solde négatif | Partiel | Le seul paiement du jeu est une démarche du carnet : elle vérifie le solde avant de débiter, `monde_interface.gd:71`, sans être indivisible avec ses effets. `test_atelier.gd:212` « retour à la normale depuis le niveau 5, sans argent » vérifie qu'on n'est pas bloqué sans argent. |
 
 ### VV-10 · Carte et journal
 
 | Critère | État | Preuve ou manque |
 |---|---|---|
-| Position | Fait | `monde_interface.gd:100`, mini-carte `interface/composants/mini_carte.gd`. |
+| Position | Fait | `monde_interface.gd:100`, mini-carte `interface/composants/mini_carte.gd` ; `test_atelier.gd:182` « la zone reste où l'on t'a vu ». |
 | Destinations et itinéraires indicatifs | Partiel | Une seule destination, écrite en dur : Bonapriso, `monde_interface.gd:215`. `test_atelier.gd:218` « carte : prix calculés par le jeu ». |
-| Objectifs suivis | Fait | `monde_interface.gd:150`, distance en mètres comprise. |
+| Objectifs suivis | Partiel | `monde_interface.gd:150`, distance en mètres comprise. Aucun contrôle dédié. |
 | État des missions | Partiel | Le carnet liste la mission en cours, `monde_interface.gd:184` ; comptes, dettes et njangi restent vides, `monde_interface.gd:182`. |
-| Masquer les indications | Fait | Mini-carte, réactions, police et retour au calme : `reglages/affichage.gd:14`. |
+| Masquer les indications | Partiel | Mini-carte, réactions, police et retour au calme : `reglages/affichage.gd:14`. Aucun contrôle ne vérifie qu'une indication masquée disparaît. |
 
 ### VV-11 · Sauvegarde
 
@@ -150,7 +150,7 @@ Une preuve est soit un fichier avec sa ligne, soit un contrôle de la suite cit�
 | Sauvegarde locale atomique | Partiel | En Python : `tools/save_store.py`, `tests/test_save_store.py:30`. Dans le jeu 3D, seuls les réglages sont enregistrés, par fichier temporaire : `game_config.gd:198`. |
 | Sauvegarde automatique aux transitions sûres | Absent | Aucune. |
 | Trois emplacements et copie de secours | Partiel | En Python : `tests/test_save_store.py:18`, `tests/test_save_store.py:24`. |
-| Restaurer monde, PNJ, inventaire, heure, position, missions | Absent | Quitter le jeu 3D fait tout perdre, sauf les réglages. |
+| Restaurer monde, PNJ, inventaire, heure, position, missions | Partiel | Les habitants et les rencontres savent se copier et se relire en mémoire : `residents/test_residents.gd:290` « sauvegarde relue », `test_encounters.gd:77` « état invalide refusé atomiquement ». Rien n'est écrit sur disque ni branché dans le monde : quitter le jeu 3D fait tout perdre, sauf les réglages. |
 | Mission et récompense conservées après relecture | Partiel | En Python : `tests/test_save_store.py:51`. |
 
 Le portage de la sauvegarde dans le jeu 3D appartient à ChatGPT (tâche T-ECO).
@@ -162,7 +162,7 @@ Le portage de la sauvegarde dans le jeu 3D appartient à ChatGPT (tâche T-ECO).
 | Clavier AZERTY et QWERTY, remappable | Partiel | Les deux dispositions marchent en même temps, `world.gd:159`. Aucune touche n'est remappable. |
 | Manette | Absent | Aucune entrée manette dans le tronc. La pull request 15 l'ajoute. |
 | Souris configurable | Fait | Sensibilité et inversion, `reglages/joueur.gd:17`. |
-| Sous-titres | Partiel | Le réglage et l'affichage existent, `interface/ecrans/reglages.gd:8`, `interface/composants/affichage.gd:59`. Le jeu n'envoie jamais de sous-titre : `monde_interface.gd:102`. |
+| Sous-titres | Partiel | Le réglage et l'affichage existent, `interface/ecrans/reglages.gd:8`, `interface/composants/affichage.gd:59`. Le jeu envoie les répliques des rencontres et des passants, `monde_interface.gd:164`, `monde_interface.gd:172`. Aucun contrôle ne le vérifie, et l'option « Dialogues et bruits » n'a aucun bruit à sous-titrer. |
 | Taille du texte | Fait | Trois tailles, `interface/ecrans/reglages.gd:6`, appliquées par `interface/style.gd:55`. |
 | Contraste lisible | Partiel | Un fond renforcé existe, `interface/ecrans/reglages.gd:33`. Les rapports de contraste n'ont pas été mesurés : tâche T-135. |
 | Volume séparé | Absent | Le jeu n'a pas de son. |
@@ -187,7 +187,7 @@ Le réglage « Langue des dialogues », `interface/ecrans/reglages.gd:12`, n'est
 | Refus clair d'un contenu ou d'un état invalide | Fait | `test_config.gd:57` « nom vide rejeté sans changement », `test_atelier.gd:97` « la faute désigne son réglage », `test_encounters.gd:77` « état invalide refusé atomiquement ». |
 | Récupération d'une sauvegarde corrompue | Partiel | En Python seulement : `tests/test_save_store.py:24`. |
 | Pas de plantage sur le parcours de campagne | Partiel | La suite complète passe sans erreur de script (`scripts/verifier-ville.sh:14`), mais il n'y a pas de campagne à parcourir. |
-| Erreurs journalisées localement | Absent | Aucun journal. |
+| Erreurs journalisées localement | Partiel | Godot tient par défaut un journal local sur ordinateur (`user://logs/godot.log`). Rien dans le projet ne le règle, aucun contrôle ne le lit, et l'absence de données sensibles n'est pas vérifiée. |
 
 ### VV-15 · Livraison et entretien
 
