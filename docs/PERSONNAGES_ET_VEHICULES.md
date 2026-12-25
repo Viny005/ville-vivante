@@ -51,8 +51,9 @@ insigne en laiton, écussons d'épaule, matricule, ceinturon, radio et lampe. Au
 - La « Garde urbaine » est **inventée** : écu avec soleil levant, vagues et pirogue. Les couleurs ont été choisies pour ne
   pas imiter une tenue camerounaise ; un habitant doit encore confirmer qu'aucune confusion n'est possible.
 - Mêmes 30 animations et expressions que les autres. Ils ne figurent pas parmi les apparences des protagonistes.
-- Utilisation : `corps.habiller("patrouille_femme")`. Le branchement aux rondes se fait dans `residents/patrol.gd`
-  (pull request 7). Distance d'affichage et regards s'appliquent seuls à tout corps issu de `player.gd`.
+- Utilisation : `corps.habiller("patrouille_femme")`. Les rondes le font dans `residents/patrol.gd` ;
+  F2, page « Patrouilles », choisit femmes, hommes ou les deux. Les rondes suivent aussi la distance
+  d'affichage et les regards.
 - Création : `tools/modeles/uniforme.py`.
 
 ## Incidents de la route et vie de la rue

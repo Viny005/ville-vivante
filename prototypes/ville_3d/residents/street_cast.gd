@@ -6,14 +6,20 @@ const Person = preload("res://player.gd")
 const Standing = preload("res://residents/standing.gd")
 const Pricing = preload("res://residents/pricing.gd")
 const Simulation = preload("res://residents/resident_sim.gd")
+const Props = preload("res://residents/street_props.gd")
 const EDGE := 79.0
 const WALK_X := 6.35            # bande libre du trottoir
 const STAND_X := 7.55
+const SHELTER_X := 8.75         # contre la façade, sous les auvents et balcons
+const CROSSING := 2.3           # distance où deux proches se remarquent
+const HEARING := 7.0            # distance à laquelle le joueur entend un échange
+const SELLING := ["vendre", "vendre_nourriture", "braiser", "couvrir_marchandise"]
+const LEISURE := ["boire_un_verre", "manger_poisson", "regarder_match", "jouer_ludo", "jouer_dames", "discuter_dehors"]
 const HIDE_DISTANCE := 24.0
 const GREET_DISTANCE := 2.2
 const WITNESS_DISTANCE := 16.0
 const STANDING_SHARE := .65     # part maximale de personnes immobiles
-const WALKERS := ["trajet", "trajet_pluie", "courses", "courir"]
+const WALKERS := ["trajet", "trajet_pluie", "trajet_parapluie", "courses", "courir"]
 const BUMP_DISTANCE := .72
 const SWEEP := 12               # habitants réévalués par image physique
 const SHIRTS := [Color("#8d7454"), Color("#c97d58"), Color("#548476"), Color("#ad8d58"), Color("#5d7790"), Color("#8d687b"), Color("#d9d2c0"), Color("#4c5f86")]
@@ -23,6 +29,7 @@ const SKINS := [Color("#5d3928"), Color("#68432f"), Color("#794c36"), Color("#4d
 const POSES := {
     "travail":[.55, .95, .50, .90, -.22], "vendre":[.85, .70, .15, .35, .0], "porter":[1.05, 1.20, 1.05, 1.20, .0],
     "telephone":[.60, 1.32, .10, .20, -.18], "attendre":[.10, .30, .10, .30, .05], "discuter":[.55, 1.10, .20, .60, .0],
+    "parapluie":[.75, 1.35, .10, .30, .0],
     "proteger":[2.5, .90, .10, .30, -.15], "assis":[.40, .90, .40, .90, -.05]
 }
 
@@ -50,6 +57,10 @@ var _minute := 0
 var _spawn_wait := 0.0
 var _bump_wait := 0.0
 var _line_left := 0.0
+var _pairs := {}                # "a-b" -> secondes avant de se saluer à nouveau
+var _talk_wait := 0.0
+var _answer := {}               # réponse attendue d'un échange : {"id", "texte", "reste"}
+var _listener := Vector3.INF
 var _rescue := {}               # corps -> secondes restantes avant la prise en charge
 
 func setup(simulation: Simulation, current: Standing, minute: int, maximum: int = 14) -> void:
@@ -89,7 +100,18 @@ func _candidates() -> Array:
     # L'ordre change toutes les heures de jeu : la rue ne montre pas toujours les mêmes.
     var hour := floori(_minute/60.0)
     ids.sort_custom(func(a, b): return Simulation.Population.roll(a, 31, hour) < Simulation.Population.roll(b, 31, hour))
-    return ids
+    # Celui qu'un habitant déjà visible attend passe avant les autres.
+    var expected := ids.filter(func(id): return _mate(id) >= 0)
+    return expected+ids.filter(func(id): return not id in expected)
+
+## Partenaire du moment, s'il est incarné et au même endroit ; -1 sinon.
+func _mate(id: int) -> int:
+    if not _present.has(id):
+        return -1
+    for other in _present[id].avec:
+        if cast.has(other) and _present.has(other) and _present[other].lieu == _present[id].lieu:
+            return other
+    return -1
 
 ## Un lieu garde toujours le même emplacement sur l'axe d'essai. À remplacer
 ## par les vrais points d'ancrage de la carte (Marker3D nommés par lieu).
@@ -100,13 +122,33 @@ func anchor(place: String, id: int) -> Vector3:
 
 ## Emplacement personnel : on ne se tient pas dans quelqu'un d'autre.
 func _spot(place: String, id: int) -> Vector3:
-    var base := anchor(place, id)
+    var mate := _mate(id)
+    var base: Vector3 = anchor(place, id) if mate < 0 else cast[mate].but+Vector3(0, 0, 1.05)
+    return _free_place(base, id)
+
+## Sous l'auvent le plus proche, en évitant poteaux, bancs et arbres.
+func _shelter(id: int, from: Vector3) -> Vector3:
+    return _free_place(Vector3(signf(from.x)*SHELTER_X, .12, from.z), id, true)
+
+func _obstructed(at: Vector3) -> bool:
+    var query := PhysicsShapeQueryParameters3D.new()
+    var shape := CylinderShape3D.new()
+    shape.radius = .34
+    shape.height = 1.2
+    query.shape = shape
+    query.transform.origin = at+Vector3(0, .95, 0)
+    query.collision_mask = 1
+    return not get_world_3d().direct_space_state.intersect_shape(query, 1).is_empty()
+
+func _free_place(base: Vector3, id: int, check_walls: bool = false) -> Vector3:
     for step in 12:
         var shifted := base+Vector3(0, 0, 1.15*ceilf(step/2.0)*(1.0 if step%2 == 0 else -1.0))
         var free := true
         for other in cast:
-            if other != id and _flat(cast[other].but, shifted) < 1.0:
+            if other != id and (_flat(cast[other].but, shifted) < 1.0 or _flat(cast[other].abri, shifted) < .75):
                 free = false
+        if free and check_walls:
+            free = not _obstructed(shifted)
         if free:
             return shifted
     return base
@@ -137,7 +179,7 @@ func _embody(id: int, already_there: bool, player_position := Vector3.INF) -> vo
     people.append(body)
     if detaille:
         body.habiller(modele_pour(r))
-    cast[id] = {"body":body, "but":goal, "lieu":_present[id].lieu, "sens":-signf(start.z) if start.z != 0.0 else 1.0, "part":false, "reaction":"", "reste":0.0, "vers":Vector3.INF, "repos":0.0, "bloque":0.0}
+    cast[id] = {"body":body, "but":goal, "lieu":_present[id].lieu, "sens":-signf(start.z) if start.z != 0.0 else 1.0, "part":false, "reaction":"", "reste":0.0, "vers":Vector3.INF, "repos":0.0, "bloque":0.0, "abri":Vector3.INF, "parapluie":null, "etal":null}
 
 ## Les filles et les plus de 13 ans gardent la silhouette simple : le seul modèle
 ## d'enfant est un écolier, et un modèle d'adulte ne représente jamais un mineur.
@@ -206,6 +248,8 @@ func greet(at: Vector3) -> String:
             answer.replique = words if effects.commerces else pricing.line("refus_vente")
     last_social_outcome = answer.issue
     if answer.issue in ["accepted", "joined"]:
+        var shared: bool = answer.issue == "joined" and _present.has(id) and _present[id].activite in LEISURE
+        sim.befriend(id, "moment_partage" if shared else "conversation", floori(_minute/1440.0), who)
         _react(id, "discuter", 4.0, at)
     return str(answer.prenom)+" : "+str(answer.replique)
 
@@ -267,6 +311,8 @@ func tick(delta: float, minute: int, player: CharacterBody3D) -> void:
         var waiting := _candidates()
         if not waiting.is_empty():
             _embody(waiting[0], false, player.global_position)
+    _listener = player.global_position
+    _talk(delta)
     for id in cast.keys():
         _drive(id, delta, player.global_position)
     _check_bump(player)
@@ -285,8 +331,15 @@ func _drive(id: int, delta: float, player_position: Vector3) -> void:
         actor.lieu = _present[id].lieu
         actor.but = _spot(actor.lieu, id)
     var goal: Vector3 = actor.but
+    var sheltering: bool = not actor.part and _present[id].activite in ["abriter", "attendre_eclaircie"]
+    if sheltering:
+        if not actor.abri.is_finite():
+            actor.abri = _shelter(id, body.position)
+        goal = actor.abri
+    else:
+        actor.abri = Vector3.INF
     var pose: String = _present[id].pose if _present.has(id) else "aucune"
-    var pace := .34 if pose != "proteger" else .62
+    var pace := .62 if pose == "proteger" else .85 if sheltering else .34
     if actor.reste > 0.0:
         pose = actor.reaction
         goal = body.position
@@ -322,14 +375,111 @@ func _drive(id: int, delta: float, player_position: Vector3) -> void:
     if actor.bloque > .8:
         step = Vector2(signf(body.position.x)*WALK_X-body.position.x, signf(step.y)).limit_length(1.0)
     body.drive(step*pace, 0.0, false, delta, false)
+    _show_props(id, step == Vector2.ZERO)
     if step == Vector2.ZERO:
-        if actor.reste > 0.0 and actor.vers.is_finite():
+        var mate := _mate(id) if actor.reste == 0.0 else -1
+        if mate >= 0 and _flat(cast[mate].body.position, body.position) < 2.2:
+            # Deux amis se font face et parlent à tour de rôle.
+            _face(body, cast[mate].body.global_position)
+            if (int(Time.get_ticks_msec()/3500.0)+(0 if id < mate else 1))%2 == 0:
+                pose = "discuter"
+                body.geste_continu = GESTES.discuter
+        elif actor.reste > 0.0 and actor.vers.is_finite():
             _face(body, actor.vers)
         else:
             body.direction = PI*.5 if body.position.x > 0.0 else -PI*.5   # face à la chaussée
         _pose(body, pose)
-    elif pose in ["porter", "proteger"]:
+    elif pose in ["porter", "proteger", "parapluie"]:
         _pose(body, pose)
+
+## Parapluie à la main, étal devant le vendeur et bâche sous la pluie.
+func _show_props(id: int, still: bool) -> void:
+    var actor: Dictionary = cast[id]
+    var body: CharacterBody3D = actor.body
+    var state: Dictionary = _present.get(id, {})
+    var open: bool = state.get("parapluie", false) and actor.reste == 0.0
+    if open and actor.parapluie == null:
+        actor.parapluie = Props.umbrella(id)
+        body.add_child(actor.parapluie)
+    if actor.parapluie != null:
+        actor.parapluie.visible = open
+        if open:
+            var hand: Vector3 = body.right_forearm.global_transform*Vector3(0, -.29, 0)
+            if body.realiste != null and body.realiste.visible:
+                body.realiste.bras_telephone.cible = 1.0   # même bras levé que pour le téléphone
+                var bones: Skeleton3D = body.realiste.squelette
+                hand = bones.global_transform*bones.get_bone_global_pose(bones.find_bone("hand_r")).origin
+            # Le manche penche vers l'épaule : la toile reste au-dessus de la tête.
+            var top: Vector3 = body.global_position+Vector3(0, 1.80*body.figure.scale.y+.24, 0)
+            var up := (top-hand).normalized()
+            actor.parapluie.global_transform = Transform3D(Basis(Quaternion(Vector3.UP, up)), top-up*Props.CANOPY)
+    var selling: bool = still and sim.life.etals and state.get("activite", "") in SELLING
+    if selling and actor.etal == null:
+        actor.etal = Props.stall(id)
+        body.add_child(actor.etal)
+        actor.etal.position.x = -signf(body.position.x)*.62
+    if actor.etal != null:
+        actor.etal.visible = selling
+        actor.etal.get_node("Bache").visible = state.get("activite", "") == "couvrir_marchandise"
+
+# --- Relations visibles --------------------------------------------------
+
+func _exchange(kind: String) -> Dictionary:
+    for item in sim.life.paroles:
+        if item.id == kind:
+            return item
+    return {}
+
+func _idle(id: int) -> bool:
+    return cast[id].reste == 0.0 and _present.has(id) and not sim.resident(id).mineur \
+        and cast[id].body.condition.mobility() > 0.0 and not _present[id].activite in ["trajet_pluie", "courir"]
+
+## Deux proches qui se croisent s'arrêtent ; ceux qui sont ensemble se parlent.
+func _talk(delta: float) -> void:
+    _talk_wait = maxf(0.0, _talk_wait-delta)
+    if not _answer.is_empty():
+        _answer.reste -= delta
+        if _answer.reste <= 0.0:
+            if cast.has(_answer.id):
+                _say(_answer.id, _answer.texte)
+            _answer = {}
+    for key in _pairs.keys():
+        _pairs[key] -= delta
+        if _pairs[key] <= 0.0:
+            _pairs.erase(key)
+    var ids := cast.keys()
+    for i in ids.size():
+        for j in range(i+1, ids.size()):
+            var a: int = mini(ids[i], ids[j])
+            var b: int = maxi(ids[i], ids[j])
+            var link: Dictionary = sim.town.links[a].get(b, {})
+            if link.is_empty() or not _idle(a) or not _idle(b) or _flat(cast[a].body.position, cast[b].body.position) > CROSSING:
+                continue
+            var together := _mate(a) == b
+            if together:
+                var topic: String = _present[a].activite
+                if _present[a].raison == "pluie":
+                    topic = "pluie"
+                elif sim.news(a, floori(_minute/1440.0)).get("type", "") == "dispute" and int(sim.news(a, floori(_minute/1440.0)).avec) == b:
+                    topic = "dispute"
+                _speak(a, b, topic)
+            elif float(link.affinite) >= Simulation.FRIEND and (_is_walker(a) or _is_walker(b)) and not _pairs.has("%d-%d" % [a, b]):
+                _pairs["%d-%d" % [a, b]] = float(sim.life.amis_attente)
+                if Simulation.Population.roll(a, b, _minute, 81) < float(sim.life.amis_saluent):
+                    _react(a, "discuter", float(sim.life.amis_duree), cast[b].body.global_position)
+                    _react(b, "discuter", float(sim.life.amis_duree), cast[a].body.global_position)
+                    _speak(a, b, "salut")
+
+## Le joueur n'entend que les échanges proches, un à la fois.
+func _speak(a: int, b: int, topic: String) -> void:
+    if _talk_wait > 0.0 or not last_line.is_empty() or _flat(cast[a].body.global_position, _listener) > HEARING:
+        return
+    var words := _exchange(topic)
+    if words.is_empty():
+        return
+    _talk_wait = float(sim.life.paroles_attente)
+    _say(a, str(words.ligne_1).replace("{prenom}", sim.resident(b).prenom))
+    _answer = {"id":b, "texte":str(words.ligne_2).replace("{prenom}", sim.resident(a).prenom), "reste":3.5}
 
 func _step(from: Vector3, goal: Vector3) -> Vector2:
     var gap := Vector2(goal.x-from.x, goal.z-from.z)
