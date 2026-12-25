@@ -19,6 +19,7 @@ const CHAMPS := {
     "brume":{"titre":"Voile de chaleur et de poussière (%)","min":0.0,"max":3.0,"pas":1,"defaut":1.0,"affichage":100.0},
     "nuages":{"titre":"Nuages par temps sec (%)","min":0.0,"max":1.0,"pas":1,"defaut":0.42,"affichage":100.0},
     "salissure":{"titre":"Usure, coulures et salissures (%)","min":0.0,"max":1.0,"pas":1,"defaut":0.6,"affichage":100.0},
+    "relief_murs":{"titre":"Relief des façades (%)","min":0.0,"max":1.5,"pas":1,"defaut":0.55,"affichage":100.0},
     "vitres":{"titre":"Fenêtres éclairées la nuit (%)","min":0.0,"max":1.0,"pas":1,"defaut":0.45,"affichage":100.0},
     "lampadaires":{"titre":"Puissance des lampadaires (%)","min":0.0,"max":3.0,"pas":1,"defaut":1.0,"affichage":100.0},
     "feuillage":{"titre":"Densité du feuillage (%)","min":0.2,"max":1.0,"pas":1,"defaut":1.0,"affichage":100.0}
@@ -28,6 +29,7 @@ const OPTIONS := {
     "actif":{"titre":"Rendu réaliste (décocher pour l'ancien aspect)","defaut":true},
     "soleil_reel":{"titre":"Course réelle du soleil à Douala","defaut":true},
     "reflets":{"titre":"Reflets de la rue dans l'eau et les vitres","defaut":true},
+    "facades_detaillees":{"titre":"Fenêtres, boutiques, enseignes et feuillages détaillés (toujours simples en qualité basse)","defaut":true},
     "synchro":{"titre":"Synchronisation verticale","defaut":true}
 }
 const LATITUDE := 4.05
@@ -185,6 +187,9 @@ func matiere(couleur: Color, surface: String) -> ShaderMaterial:
         voulue = Color(1.10,1.0,.88)*(voulue.get_luminance()*1.25)
     elif genre=="marquage":
         voulue = Color(.042,.044,.045)
+    elif genre=="beton" and surface=="concrete":
+        # Dalles de trottoir : ciment vieilli par la poussière, jamais blanc.
+        voulue = Color(voulue.r*.60,voulue.g*.57,voulue.b*.52)
     elif genre=="terre_battue":
         voulue = Color(.235,.135,.080)
     elif genre=="sable":
@@ -366,7 +371,7 @@ func _qualite(env: Environment) -> void:
     env.sdfgi_cascades = 6 if niveau>=2 else 4
     env.sdfgi_min_cell_size = .2
     env.sdfgi_y_scale = Environment.SDFGI_Y_SCALE_75_PERCENT
-    env.ssao_enabled = avance
+    env.ssao_enabled = avance and niveau>=1
     env.ssao_radius = 1.2
     env.ssil_enabled = avance and niveau>=3
     env.ssr_enabled = avance and niveau>=1 and reglages.reflets
@@ -377,6 +382,8 @@ func _qualite(env: Environment) -> void:
     env.volumetric_fog_anisotropy = .55
     if actif:
         env.ambient_light_source = Environment.AMBIENT_SOURCE_SKY if avance else Environment.AMBIENT_SOURCE_COLOR
+        # Sans lumière indirecte ni occlusion, le ciel éclairait aussi les recoins.
+        env.ambient_light_energy = _origine.ambient_light_energy*(.5 if avance and niveau==0 else 1.0)
         env.tonemap_mode = Environment.TONE_MAPPER_AGX if avance else Environment.TONE_MAPPER_ACES
         env.tonemap_agx_contrast = 1.25
         env.adjustment_enabled = true
@@ -391,17 +398,26 @@ func _qualite(env: Environment) -> void:
     soleil.directional_shadow_max_distance = [60.0,110.0,160.0,220.0][niveau] if actif else 90.0
     soleil.shadow_bias = .04 if actif else .1
     soleil.shadow_normal_bias = 1.2 if actif else 2.0
+    if world.city.architecture!=null:
+        world.city.architecture.regler_rendu(niveau if actif else 3,actif and niveau>=1 and reglages.facades_detaillees,reglages.relief_murs)
+    if DisplayServer.get_name()!="headless":
+        RenderingServer.directional_shadow_atlas_set_size([2048,3072,4096,4096][niveau] if actif else 4096,true)
     var vue := get_viewport()
     if vue==null:
         return
+    # Écart toléré, en pixels, avant de simplifier un modèle lointain.
+    vue.mesh_lod_threshold = [2.0,1.5,1.0,1.0][niveau] if actif else 1.0
     if avance:
-        # FSR 2 agrandit et supprime le crénelage en même temps.
-        vue.scaling_3d_mode = Viewport.SCALING_3D_MODE_FSR2
+        # FSR 2 agrandit et supprime le crénelage en même temps, mais il coûte
+        # cher aux petites cartes : la qualité basse prend FSR 1 et FXAA.
+        vue.scaling_3d_mode = Viewport.SCALING_3D_MODE_FSR2 if niveau>=1 else Viewport.SCALING_3D_MODE_FSR
+        vue.screen_space_aa = Viewport.SCREEN_SPACE_AA_DISABLED if niveau>=1 else Viewport.SCREEN_SPACE_AA_FXAA
         vue.scaling_3d_scale = reglages.echelle
         # Cheveux, cils et feuilles découpés gardent des bords doux avec MSAA.
         vue.msaa_3d = Viewport.MSAA_2X if niveau>=1 else Viewport.MSAA_DISABLED
     else:
         vue.scaling_3d_mode = Viewport.SCALING_3D_MODE_BILINEAR
+        vue.screen_space_aa = Viewport.SCREEN_SPACE_AA_DISABLED
         vue.scaling_3d_scale = reglages.echelle if actif else 1.0
         vue.msaa_3d = Viewport.MSAA_4X if actif and niveau>=1 else Viewport.MSAA_DISABLED
 

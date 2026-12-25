@@ -9,6 +9,10 @@ uniform vec3 teinte : source_color = vec3(1.0);
 uniform float encrassement : hint_range(0.0, 1.0) = 0.55;
 uniform float humidite : hint_range(0.0, 1.0) = 0.0;
 uniform float ecaillage : hint_range(0.0, 1.0) = 1.0;
+uniform float detail : hint_range(0.0, 1.0) = 1.0;   // 0 : aspect simple, moins de lectures
+uniform float force_relief : hint_range(0.0, 1.5) = 0.55;
+uniform float grain_matiere : hint_range(0.0, 1.0) = 1.0; // 0 : peinture lisse, 1 : matière brute
+uniform vec3 fond = vec3(0.6);                        // couleur moyenne de la texture
 varying float hauteur;
 
 void vertex() {
@@ -16,8 +20,22 @@ void vertex() {
 }
 
 void fragment() {
-	vec3 c = texture(couleur, UV).rgb * teinte;
+	vec3 brute = texture(couleur, UV).rgb;
 	vec3 o = texture(orm, UV).rgb;
+	float force = 1.0;
+	float pan = 1.0;
+	if (detail > 0.5) {
+		// Seconde lecture, tournée et plus grande : la répétition disparaît.
+		vec2 uv2 = mat2(vec2(0.8, 0.6), vec2(-0.6, 0.8)) * UV * 0.37 + 0.29;
+		vec3 large = texture(salissure, UV * 0.023 + vec2(0.11, 0.53)).rgb;
+		brute = mix(brute, texture(couleur, uv2).rgb, smoothstep(0.30, 0.70, large.g) * 0.65 * ecaillage);
+		// La peinture couvre la matière ; elle passe au soleil par grands pans.
+		brute = mix(fond, brute, grain_matiere);
+		pan = mix(0.88, 1.10, large.r);
+		// Le relief s'efface au loin : il scintillait et noircissait les murs.
+		force = force_relief * smoothstep(55.0, 6.0, length(VERTEX));
+	}
+	vec3 c = brute * teinte * pan;
 	float coule = texture(salissure, UV * vec2(0.45, 0.31)).r;
 	float tache = texture(salissure, UV * 0.071 + vec2(0.31, 0.07)).g;
 	float grain = texture(salissure, UV * 0.53).b;
@@ -37,5 +55,5 @@ void fragment() {
 	ROUGHNESS = mix(clamp(o.g + nu * 0.2 + eau * 0.1, 0.0, 1.0), 0.38, humidite * 0.75);
 	METALLIC = o.b * (1.0 - terre);
 	NORMAL_MAP = texture(relief, UV).rgb;
-	NORMAL_MAP_DEPTH = 1.0;
+	NORMAL_MAP_DEPTH = force;
 }
