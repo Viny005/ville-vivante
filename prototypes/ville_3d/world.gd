@@ -5,6 +5,8 @@ const Person = preload("res://player.gd")
 const Errand = preload("res://mission.gd")
 const FootTraffic = preload("res://pedestrians.gd")
 const Conditions = preload("res://city_conditions.gd")
+const Traffic = preload("res://traffic.gd")
+var traffic: Node3D
 var characters: Array[CharacterBody3D] = []
 var pedestrians
 var conditions = Conditions.new()
@@ -44,6 +46,9 @@ func _ready() -> void:
     pedestrians = FootTraffic.new()
     add_child(pedestrians)
     pedestrians.setup()
+    traffic = Traffic.new()
+    add_child(traffic)
+    traffic.setup()
     # Événements de test scénarisés, jamais une fréquence réelle estimée.
     conditions.schedule_event("commerces","power",12*60,35)
     conditions.schedule_event("cour","water",13*60,90)
@@ -186,6 +191,7 @@ func _physics_process(delta: float) -> void:
     for body in characters:
         body.drive(movement,heading,Input.is_action_pressed("run"),delta,phone_open)
     pedestrians.tick(delta)
+    traffic.tick(delta,actor().global_position,characters+pedestrians.people,conditions,game_minute())
     social_time = maxf(0.0,social_time-delta)
     time_elapsed += delta
     update_camera(delta)
@@ -312,6 +318,10 @@ func setup_hud() -> void:
     permanent.offset_top = -38
     permanent.offset_bottom = -15
 
+func game_minute() -> int:
+    # 1 heure réelle de jeu actif = 24 heures virtuelles.
+    return 11*60+42+int(time_elapsed*.4)
+
 func update_hud() -> void:
     if phone_panel == null:
         return
@@ -329,7 +339,7 @@ func update_hud() -> void:
     else:
         objective_label.text = "Appel de Béa  •  TAB" if mission.stage=="incoming" else "Mission terminée" if mission.stage=="completed" else "Décision sur le téléphone" if mission.stage=="choice" else "Exploration libre"
         hint_label.text = ""
-    var mins := 11*60+42+int(time_elapsed/3)
+    var mins := game_minute()
     phone_title.text = "%02d:%02d   •   Messages" % [int(mins/60)%24,mins%60]
     var local := conditions.conditions(conditions.sector(actor().global_position),mins)
     var alerts: Array[String] = [local.sector]

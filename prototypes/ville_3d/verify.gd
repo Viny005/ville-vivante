@@ -38,9 +38,16 @@ func run() -> void:
     var person = world.actor()
     check(world.characters.size()==3,"trois personnages distincts")
     check(person.is_on_floor(),"joueur posé sur le sol")
+    var car_start: Vector3 = world.traffic.vehicles[0].position
     var start: Vector3 = person.position
     await walk("walk_forward",60)
     check(person.position.distance_to(start)>2.0,"déplacement physique sans ouvrir le téléphone")
+    check(world.traffic.vehicles[0].position.distance_to(car_start)>.5,"circulation intégrée dans la scène principale")
+    var saved_elapsed: float = world.time_elapsed
+    var initial_minute: int = world.game_minute()
+    world.time_elapsed += 3600.0
+    check(world.game_minute()-initial_minute==1440,"une heure active égale une journée virtuelle")
+    world.time_elapsed = saved_elapsed
     await press("phone")
     check(world.phone_open and world.phone_panel.visible and not paused,"téléphone latéral sans pause")
     start = person.position

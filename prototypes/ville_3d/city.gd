@@ -375,10 +375,6 @@ func _street_details() -> void:
 			_utility_pole(s, z)
 	_palm(13.0, -27.0, 1.2)
 	_palm(-12.0, 61.5, 1.08)
-	_car(2.95, -25.0, Color("#e4bf39"), true, false)
-	_car(-3.05, 8.0, Color("#8f969a"), false, true)
-	_car(2.95, 34.0, Color("#d9d9cf"), false, false)
-	_car(-3.05, -62.0, Color("#365b67"), false, true)
 
 
 func _lamp(s: float, z: float) -> void:
@@ -453,27 +449,6 @@ func _bench(s: float, z: float) -> void:
 	_box(Vector3(x + s * 0.28, 0.90, z), Vector3(0.13, 0.6, 1.8), wood, true)
 	for dz in [-0.67, 0.67]:
 		_box(Vector3(x, 0.21, z + dz), Vector3(0.15, 0.42, 0.14), METAL, true)
-
-
-func _car(x: float, z: float, color: Color, taxi: bool, reversed: bool) -> void:
-	var direction := -1.0 if reversed else 1.0
-	var cabin_z := z - 0.2 * direction
-	_box(Vector3(x, 0.63, z), Vector3(1.74, 0.9, 4.25), color, true)
-	_box(Vector3(x, 1.04, z + 1.25 * direction), Vector3(1.58, 0.2, 1.28), color.lightened(0.06))
-	_box(Vector3(x, 1.28, cabin_z), Vector3(1.46, 0.57, 2.0), GLASS.darkened(0.54))
-	_box(Vector3(x, 1.57, cabin_z), Vector3(1.52, 0.11, 1.72), color)
-	for s in [-1.0, 1.0]:
-		_box(Vector3(x + s * 0.75, 1.25, cabin_z - 0.04), Vector3(0.07, 0.56, 0.12), color)
-		_box(Vector3(x + s * 0.88, 0.93, z - 0.3), Vector3(0.04, 0.055, 0.2), DARK)
-		for zz in [-1.27, 1.27]:
-			_round(Vector3(x + s * 0.82, 0.31, z + zz),
-				Vector3(0.25, 0.68, 0.68), DARK)
-			_round(Vector3(x + s * 0.96, 0.31, z + zz),
-				Vector3(0.04, 0.35, 0.35), METAL)
-		_box(Vector3(x + s * 0.6, 0.74, z + direction * 2.13), Vector3(0.42, 0.18, 0.05), Color("#e5d6a5"))
-		_box(Vector3(x + s * 0.6, 0.73, z - direction * 2.13), Vector3(0.4, 0.23, 0.05), Color("#963e34"))
-	if taxi:
-		_box(Vector3(x, 1.71, cabin_z), Vector3(0.47, 0.18, 0.32), Color("#e8d77f"))
 
 
 func _background() -> void:

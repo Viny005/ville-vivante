@@ -23,7 +23,7 @@ func add_mesh(mesh: Mesh, t: Transform3D, material: Material = null) -> void:
         t.basis = t.basis.scaled_local(mesh.size)
     elif mesh is SphereMesh:
         t.basis = t.basis.scaled_local(Vector3(mesh.radius*2,mesh.height,mesh.radius*2))
-    elif mesh is ArrayMesh:
+    elif mesh is ArrayMesh or mesh is CylinderMesh:
         var arrays := mesh.surface_get_arrays(0)
         var verts: Array = []
         for v in arrays[Mesh.ARRAY_VERTEX]:

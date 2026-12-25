@@ -3,10 +3,25 @@
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 GODOT="${GODOT:-godot}"
+# Un script Godot peut continuer après une erreur GDScript et retourner 0.
+run_godot() {
+    local log
+    log=$(mktemp)
+    if ! "$GODOT" "$@" 2>&1 | tee "$log"; then
+        rm -f "$log"
+        return 1
+    fi
+    if grep -Eq '(^|[[:space:]])(SCRIPT ERROR|ERROR):' "$log"; then
+        rm -f "$log"
+        return 1
+    fi
+    rm -f "$log"
+}
 python -m unittest discover -s tests -v
 python -m tools.akwa
 node --test prototypes/akwa/tests/mission.test.js
-"$GODOT" --headless --editor --path prototypes/ville_3d --import --quit
-"$GODOT" --headless --path prototypes/ville_3d --script verify.gd -- --verify
-"$GODOT" --headless --path prototypes/ville_3d --script test_pedestrians.gd
-"$GODOT" --headless --path prototypes/ville_3d --script test_city_conditions.gd
+run_godot --headless --editor --path prototypes/ville_3d --import --quit
+run_godot --headless --path prototypes/ville_3d --script verify.gd -- --verify
+run_godot --headless --path prototypes/ville_3d --script test_pedestrians.gd
+run_godot --headless --path prototypes/ville_3d --script test_city_conditions.gd
+run_godot --headless --path prototypes/ville_3d --script test_traffic.gd

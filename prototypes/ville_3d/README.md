@@ -24,7 +24,7 @@ L'appel peut rester en attente pendant toute l'exploration. Pour « Je suis deva
 
 Le décor d'un axe de 180 m est construit à partir de géométrie et textures originales (asphalte, enduit, béton et feuillage), avec façades, vitrages, silhouettes humaines articulées et végétation. C'est une adaptation fictive inspirée d'Akwa, non géolocalisée. Dix passants autonomes, dont deux groupes de conversation, saluent, discutent, continuent leur trajet ou réagissent à l'approche du joueur. Selon le contexte, un salut peut recevoir une réponse, une invitation, un refus ou rester sans réponse. Un modèle de conditions urbaines différencie trois secteurs, la demande de trafic et les interruptions temporaires d'eau et d'électricité. L'interface affiche les événements de test ; ils ne sont pas la reproduction d'événements réels.
 
-Les véhicules sont stationnés : trafic physique, intérieurs, horaires complets des activités, effets visuels des coupures et richesse de la population restent à construire. Les personnages sont stylisés. La sauvegarde Python existe séparément ; l'intégration de la sauvegarde persistante dans cette scène reste à faire. Aucun fichier de jeu tiers ou média issu du web n'est embarqué.
+L’horloge avance à raison d’une journée virtuelle par heure de jeu actif (hors pause). La circulation autonome sur deux voies utilise six véhicules génériques profilés, dont deux taxis, avec plaques de jeu uniques, roues animées, feux de freinage et arrêt devant les piétons. Les extrémités de l’îlot sont encore fermées ; les voitures sont réintroduites à distance du joueur. Conduite et appels de taxi, intérieurs, horaires complets des activités, effets visuels des coupures et richesse de la population restent à construire. Les personnages sont stylisés. La sauvegarde Python existe séparément ; l'intégration de la sauvegarde persistante dans cette scène reste à faire. Aucun fichier de jeu tiers ou média issu du web n'est embarqué.
 
 ## Contrôles automatisés
 
@@ -32,6 +32,7 @@ Les véhicules sont stationnés : trafic physique, intérieurs, horaires complet
 godot --headless --path prototypes/ville_3d --script verify.gd -- --verify
 godot --headless --path prototypes/ville_3d --script test_pedestrians.gd
 godot --headless --path prototypes/ville_3d --script test_city_conditions.gd
+godot --headless --path prototypes/ville_3d --script test_traffic.gd
 ```
 
 Le test lance la scène et la physique réelles, simule les commandes de déplacement et de téléphone, vérifie les changements de protagoniste, les collisions et les deux solutions sans second paiement. Les trajets jusqu'aux repères sont positionnés directement dans le test pour accélérer la vérification des interactions. Le rendu graphique interactif, les performances et le confort de la caméra en jeu doivent encore être examinés sur une machine disposant d'un affichage.
@@ -48,3 +49,7 @@ Les rendus utilisent la géométrie effective, les maillages et les textures de 
 La documentation de recherche est disponible dans [la veille de Douala](../../docs/VEILLE_DOUALA.md) et les activités prévues dans [la conception de la vie urbaine](../../docs/VIE_URBAINE.md).
 
 [Vue à hauteur du joueur](../../docs/visuels/akwa-3d-rue-amelioree.jpg) · [Vue générale de l'îlot](../../docs/visuels/akwa-3d-ilot-ameliore.jpg).
+
+### Contrôle circulation (25 décembre 2026)
+
+Le banc de tests vérifie le mouvement, les voies, les distances d'arrêt, la file, la reprise, les feux, les identifiants fictifs, le recyclage borné et un ralentissement lors d'un événement urbain. Le test d'intégration vérifie également que la circulation tourne pendant le déplacement et que l'horloge respecte 1 h active = 1 jour virtuel. Résultats locaux sur Godot 4.8 : 47 tests Python, 17 JS et 86 contrôles Godot (28 intégration, 25 passants, 11 conditions, 22 circulation), sans échec ni erreur moteur. Les textures régénérées sont identiques aux blobs GitHub. Le trafic reste une démonstration de rue à deux voies, sans conduite joueur, sans carrefour piloté ni simulation d'accident. Les carrosseries génériques ne sont pas photoréalistes ; le rendu hors moteur ne représente pas les performances en jeu.

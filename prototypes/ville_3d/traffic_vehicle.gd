@@ -1,0 +1,169 @@
+extends CharacterBody3D
+## Véhicule générique original, sans marque. Avant local +Z.
+## Les volumes profilés sont des maillages réels ; pas de texture de voiture externe.
+var wheels: Array[Node3D] = []
+var brake_material: StandardMaterial3D
+var plate_id := ""
+var speed := 0.0
+var direction := 1.0
+var lane := 0.0
+var is_taxi := false
+const HALF_LENGTH := 2.18
+const HALF_WIDTH := .92
+const WHEEL_RADIUS := .33
+
+func material(color: Color, roughness: float, metallic: float = 0.0) -> StandardMaterial3D:
+    var result := StandardMaterial3D.new()
+    result.albedo_color = color
+    result.roughness = roughness
+    result.metallic = metallic
+    return result
+
+func part(parent: Node3D, mesh: Mesh, at: Vector3, mat: Material) -> MeshInstance3D:
+    var instance := MeshInstance3D.new()
+    instance.mesh = mesh
+    instance.material_override = mat
+    instance.position = at
+    parent.add_child(instance)
+    return instance
+
+func box(parent: Node3D, at: Vector3, size: Vector3, mat: Material) -> MeshInstance3D:
+    var mesh := BoxMesh.new()
+    mesh.size = size
+    return part(parent,mesh,at,mat)
+
+func tire(parent: Node3D, radius: float, width: float, mat: Material, offset := 0.0) -> void:
+    var mesh := CylinderMesh.new()
+    mesh.top_radius = radius
+    mesh.bottom_radius = radius
+    mesh.height = width
+    mesh.radial_segments = 24
+    var node := part(parent,mesh,Vector3(offset,0,0),mat)
+    node.rotation.z = PI/2
+
+# Section Vector4(z, half width, bottom, top), octogonal for soft body edges.
+func shell(sections: Array[Vector4], mat: Material) -> void:
+    var rings: Array = []
+    for s in sections:
+        var w := s.y
+        var b := s.z
+        var t := s.w
+        var h := t-b
+        rings.append(PackedVector3Array([
+            Vector3(-w*.86,b,s.x),Vector3(w*.86,b,s.x),
+            Vector3(w,b+h*.23,s.x),Vector3(w,t-h*.24,s.x),
+            Vector3(w*.86,t,s.x),Vector3(-w*.86,t,s.x),
+            Vector3(-w,t-h*.24,s.x),Vector3(-w,b+h*.23,s.x)]))
+    var surface := SurfaceTool.new()
+    surface.begin(Mesh.PRIMITIVE_TRIANGLES)
+    surface.set_material(mat)
+    for i in range(rings.size()-1):
+        for j in 8:
+            var k := (j+1)%8
+            triangle(surface,rings[i][j],rings[i+1][j],rings[i+1][k])
+            triangle(surface,rings[i][j],rings[i+1][k],rings[i][k])
+    for j in range(1,7):
+        triangle(surface,rings[0][0],rings[0][j],rings[0][j+1])
+        var last: PackedVector3Array = rings[-1]
+        triangle(surface,last[0],last[j+1],last[j])
+    surface.generate_normals()
+    surface.index()
+    var mesh := surface.commit()
+    part(self,mesh,Vector3.ZERO,mat)
+
+func triangle(surface: SurfaceTool, a: Vector3, b: Vector3, c: Vector3) -> void:
+    surface.add_vertex(a)
+    surface.add_vertex(b)
+    surface.add_vertex(c)
+
+func configure(id: String, paint: Color, taxi: bool, lane_x: float, travel_direction: float) -> void:
+    plate_id = id
+    is_taxi = taxi
+    lane = lane_x
+    direction = travel_direction
+    name = id.replace(" ","_")
+    rotation.y = 0.0 if direction>0 else PI
+    # Layer 1: characters already collide with scenery. Layer 2: protagonists.
+    collision_layer = 1
+    collision_mask = 3
+    motion_mode = CharacterBody3D.MOTION_MODE_FLOATING
+    var shape := BoxShape3D.new()
+    shape.size = Vector3(1.84,1.42,4.36)
+    var collider := CollisionShape3D.new()
+    collider.shape = shape
+    collider.position.y = .84
+    add_child(collider)
+    var coat := material(paint,.34,.28)
+    var dark := material(Color("#242a2c"),.79)
+    var rubber := material(Color("#202020"),.94)
+    var glass := material(Color("#293c45"),.19,.25)
+    var chrome := material(Color("#a6abae"),.28,.65)
+    var light := material(Color("#e9e9dc"),.21)
+    brake_material = material(Color("#7d2525"),.35)
+    brake_material.emission_enabled = true
+    brake_material.emission = Color("#d63026")
+    brake_material.emission_energy_multiplier = .12
+    shell([Vector4(-2.18,.64,.40,.88),Vector4(-2.01,.85,.31,.99),
+        Vector4(-1.38,.92,.35,1.03),Vector4(-.50,.91,.36,1.06),
+        Vector4(.65,.92,.36,1.04),Vector4(1.42,.89,.34,.94),
+        Vector4(2.03,.82,.32,.82),Vector4(2.18,.62,.40,.75)],coat)
+    # Cabin silhouette: angled windshield, rear window, continuous roof.
+    shell([Vector4(-1.26,.69,.97,1.02),Vector4(-.73,.72,1.02,1.40),
+        Vector4(-.42,.73,1.03,1.50),Vector4(.48,.73,1.03,1.49),
+        Vector4(.94,.73,1.01,1.30),Vector4(1.27,.70,.97,1.02)],glass)
+    shell([Vector4(-.62,.65,1.40,1.43),Vector4(-.41,.67,1.47,1.52),
+        Vector4(.43,.67,1.46,1.52),Vector4(.67,.64,1.40,1.43)],coat)
+    for side in [-1.0,1.0]:
+        box(self,Vector3(side*.737,1.26,-.04),Vector3(.048,.48,.10),coat)
+        box(self,Vector3(side*.92,.89,-.35),Vector3(.035,.047,.16),dark)
+        box(self,Vector3(side*.92,.88,.61),Vector3(.035,.047,.16),dark)
+        box(self,Vector3(side*.93,.53,0),Vector3(.035,.038,2.25),dark)
+        box(self,Vector3(side*.91,1.10,.83),Vector3(.18,.15,.23),coat)
+        box(self,Vector3(side*.91,1.10,.72),Vector3(.13,.11,.015),chrome)
+        for z in [-1.32,1.32]:
+            var wheel := Node3D.new()
+            wheel.position = Vector3(side*.83,WHEEL_RADIUS,z)
+            add_child(wheel)
+            tire(wheel,WHEEL_RADIUS,.23,rubber)
+            tire(wheel,.217,.024,chrome,side*.12)
+            tire(wheel,.070,.035,dark,side*.137)
+            for i in 5:
+                var angle := i*TAU/5.0
+                var spoke := box(wheel,Vector3(side*.135,cos(angle)*.118,sin(angle)*.118),Vector3(.018,.21,.045),dark)
+                spoke.rotation.x = angle
+            wheels.append(wheel)
+        box(self,Vector3(side*.58,.73,2.135),Vector3(.42,.17,.045),light)
+        box(self,Vector3(side*.61,.80,-2.14),Vector3(.43,.19,.045),brake_material)
+    box(self,Vector3(0,.63,2.16),Vector3(.69,.17,.05),dark)
+    for y in [.58,.63,.68]:
+        box(self,Vector3(0,y,2.19),Vector3(.63,.017,.024),chrome)
+    box(self,Vector3(0,.45,2.15),Vector3(1.29,.08,.08),dark)
+    box(self,Vector3(0,.44,-2.15),Vector3(1.34,.08,.08),dark)
+    for facing in [-1.0,1.0]:
+        box(self,Vector3(0,.51,2.19*facing),Vector3(.36,.115,.025),light)
+        var plate := Label3D.new()
+        plate.text = plate_id
+        plate.font_size = 32
+        plate.pixel_size = .002
+        plate.modulate = Color("#182021")
+        plate.outline_size = 0
+        plate.position = Vector3(0,.51,2.208*facing)
+        plate.rotation.y = 0 if facing>0 else PI
+        add_child(plate)
+    if is_taxi:
+        box(self,Vector3(0,1.59,0),Vector3(.45,.14,.26),material(Color("#e9d57d"),.5))
+        for facing in [-1.0,1.0]:
+            var sign_label := Label3D.new()
+            sign_label.text = "TAXI"
+            sign_label.font_size = 40
+            sign_label.pixel_size = .0025
+            sign_label.outline_size = 0
+            sign_label.modulate = Color("#242b29")
+            sign_label.position = Vector3(0,1.59,.135*facing)
+            sign_label.rotation.y = 0 if facing>0 else PI
+            add_child(sign_label)
+
+func animate(distance: float, braking: bool) -> void:
+    for wheel in wheels:
+        wheel.rotate_x(distance/WHEEL_RADIUS)
+    brake_material.emission_energy_multiplier = 1.8 if braking else .12

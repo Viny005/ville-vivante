@@ -27,7 +27,7 @@ Orientation donnée par Merveil le 25 décembre. La conception doit se rapproche
 
 ## État de réalisation
 
-Le prototype d'Akwa possède déjà dix passants fictifs, des marcheurs et deux groupes de conversation. Les réactions de proximité sont testées : salutation, invitation à rejoindre, refus ou absence de réponse. Le joueur conserve ses commandes. Les conditions urbaines ont un modèle exécutable de demande de trafic et d'événements locaux, avec services et alternatives. L'interface affiche les coupures de test à l'heure prévue. Les effets complets sur la circulation, les véritables activités jouables, les bâtiments et les missions secondaires ci-dessus restent à programmer. Les situations ne constituent pas une carte réelle d'incidents.
+Le prototype d'Akwa possède déjà dix passants fictifs, des marcheurs et deux groupes de conversation. Les réactions de proximité sont testées : salutation, invitation à rejoindre, refus ou absence de réponse. Le joueur conserve ses commandes. Les conditions urbaines ont un modèle exécutable de demande de trafic et d'événements locaux, avec services et alternatives. L'interface affiche les coupures de test à l'heure prévue. La circulation motorisée de l’îlot fonctionne désormais au niveau expérimental (six véhicules, file, arrêt piéton, ralentissement selon événement). Les trajets taxi, feux et intersections, les véritables activités jouables, les bâtiments et les missions secondaires ci-dessus restent à programmer. Les situations ne constituent pas une carte réelle d'incidents.
 
 ## Élargissement demandé : école, travail, culture et institutions
 
