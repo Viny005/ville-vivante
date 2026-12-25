@@ -1,0 +1,71 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+OK • portefeuille neuf à zéro
+OK • compte inconnu signalé sans faux solde
+OK • initialisation incomplète rejetée
+OK • solde de départ négatif rejeté
+OK • montant flottant interdit en initialisation
+OK • initialisation des trois comptes en FCFA
+OK • réinitialisation gratuite impossible
+OK • portefeuilles de protagonistes isolés
+OK • récompense créditée
+OK • récompense idempotente
+OK • identifiant réutilisé avec montant différent rejeté
+OK • identifiant réutilisé sur un autre compte rejeté
+OK • identifiant réutilisé avec nature différente rejeté
+OK • paiement débité
+OK • paiement répété sans double débit
+OK • versement cash vers banque
+OK • retrait banque vers cash
+OK • transfert interne vers mobile money
+OK • transferts internes sans création ni destruction d'argent
+OK • transfert idempotent
+OK • transfert vers le même compte rejeté
+OK • transfert vers compte inconnu rejeté
+OK • paiement supérieur au solde rejeté
+OK • transfert supérieur au solde rejeté atomiquement
+OK • montant négatif rejeté
+OK • montant nul rejeté
+OK • fraction rejetée
+OK • flottant entier rejeté; l'API exige un int
+OK • montant sous forme de chaîne rejeté
+OK • booléen rejeté
+OK • infini rejeté
+OK • identifiant vide rejeté
+OK • identifiant à espace rejeté
+OK • identifiant trop long rejeté
+OK • rejet non journalisé; correction possible et paiement exact
+OK • rejeu identique même lorsque le compte source est désormais vide
+OK • plafond de compte accepté exactement
+OK • dépassement du plafond de compte rejeté
+OK • dépassement destination rejeté sans débiter source
+OK • solde peut atteindre exactement zéro
+OK • aller-retour JSON des soldes et du journal
+OK • idempotence survivant au rechargement
+OK • lecture du mouvement restauré
+OK • lecture de transaction indépendante
+OK • transaction absente signalée
+OK • initialisation verrouillée après restauration
+OK • copies profondes empêchent la modification indirecte
+OK • restauration sans référence aux données d'entrée
+OK • version inconnue rejetée sans changement
+OK • écart solde et journal rejeté
+OK • solde sauvegardé négatif rejeté
+OK • solde fractionnaire sauvegardé rejeté
+OK • solde infini sauvegardé rejeté
+OK • transaction négative sauvegardée rejetée
+OK • identifiant dupliqué dans le journal rejeté
+OK • nature transaction inconnue rejetée
+OK • compte journalisé inconnu rejeté
+OK • mouvement non canonique rejeté
+OK • propriété inconnue journalisée rejetée
+OK • rejeu dont débit dépasse fonds rejeté
+OK • compte additionnel sauvegardé rejeté
+OK • clé de sauvegarde inattendue rejetée
+OK • racine de sauvegarde non dictionnaire rejetée
+OK • sauvegarde nulle rejetée
+OK • journal accepte son nombre maximal de mouvements
+OK • journal plein refuse nouveau mouvement sans perte
+OK • rejeu idempotent autorisé même au plafond
+OK • journal sauvegardé trop long rejeté
+Portefeuilles : 68 contrôles réussis, 0 échecs.

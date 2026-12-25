@@ -1,0 +1,50 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+OK • jour non clôturé : aucun débit, crédit ou acquittement
+OK • clôture commerciale préalable
+OK • paie contractuelle intégrale depuis la caisse
+OK • caisse et bon compte employé mis à jour
+OK • créance acquittée une fois
+OK • conservation des fonds entre caisse et portefeuille
+OK • charge salariale distincte réduit le résultat
+OK • aucune vente, frais ni apport fictifs
+OK • appariement exact des mouvements
+OK • rejeu idempotent sans nouvelle charge
+OK • destination différente refusée
+OK • destination invalide refusée
+OK • restauration JSON des trois journaux
+OK • rejeu après restauration JSON
+OK • caisse insuffisante : jour clôturé
+OK • fonds insuffisants : atomicité et créance maintenue
+OK • créance réglée après rentrée de fonds
+OK • plafond portefeuille : jour clôturé
+OK • plafond destination : débit préparé non adopté
+OK • destination alternative choisie sans débit dupliqué
+OK • ouverture commerciale en cours de campagne
+OK • suspension pour frais impayés
+OK • paiement dette salariale possible même suspendu
+OK • validation d'identités : jour clôturé
+OK • identifiant inconnu refusé
+OK • contrats absents refusés
+OK • caisse employeur absente refusée
+OK • portefeuille employé absent refusé
+OK • alias de caisse refusé
+OK • alias de portefeuille refusé
+OK • crédit attribué ailleurs refusé
+OK • charge attribuée ailleurs refusée
+OK • état désynchronisé : jour clôturé
+OK • charge isolée injectée
+OK • débit orphelin : refus plutôt que création d'argent
+OK • contre-écriture correspondante injectée
+OK • double écriture déjà prouvée : acquittement seul, sans réexécution
+OK • crédit isolé injecté
+OK • crédit orphelin : rejet atomique
+OK • confirmation isolée injectée
+OK • confirmation sans mouvements : rejet atomique
+OK • charge et crédit incompatibles injectés
+OK • employé ne correspondant pas à la créance : rejet tripartite
+OK • montants incompatibles injectés
+OK • montant divergent : aucun acquittement automatique
+OK • collision d'identifiant non salarial injectée
+OK • apport non salarial non accepté comme paie
+BILAN PAIE COMMERCIALE : 47 réussis / 0 échecs

@@ -1,0 +1,44 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+OK • audit comptes résidents initialisés
+OK • population réordonnée initialisée
+OK • référence de trois jours
+OK • échec en cours de rattrapage : jours précédents préservés
+OK • jour invalide sans mutation partielle
+OK • reprise déterministe malgré ordre des profils et devis invalide
+OK • snapshots et comptes renvoyés sans alias
+OK • configuration F2 invalide atomique
+OK • JSON + profils réordonnables : reprise fidèle
+OK • booléen refusé à la place du solde
+OK • association profil et identifiant protégée
+OK • cumuls incompatibles avec jour -1 : rejet atomique, pas de rejeu
+OK • snapshot valide avant première clôture toujours compatible
+OK • commerce initialisé
+OK • 200 mouvements déterministes : conservation comptable et atomicité des rejets
+OK • clôture et conservation
+OK • rapport renvoyé sans alias
+OK • rejeu JSON des 200 mouvements
+OK • F2 incohérent ne modifie ni état ni paramètres
+OK • commerce refuse un type booléen dans la caisse
+OK • stock acquis sous ancienne configuration
+OK • abaissement du plafond conserve l'inventaire historique
+OK • reprise stock supérieur au nouveau plafond F2
+OK • le plafond s'applique aux acquisitions futures
+OK • retour sous plafond permet nouvel achat
+OK • préparation contrôle namespace
+OK • namespace restock: réservé aux approvisionnements au replay JSON
+OK • approvisionnement automatique avec mauvais jour rejeté
+OK • approvisionnement automatique avec mauvais article rejeté
+OK • commande automatique légitime non bloquée
+OK • ancien format valide : approvisionnement automatique rejoué sans duplication
+OK • commerce neuf avec origine mondiale jour 10
+OK • clôture d'un commerce fondé en cours de campagne
+OK • origine persistée et progression après restauration
+OK • achat bancaire : initialisation
+OK • paiement bancaire : conservation des caisses
+OK • même commande inaccessible depuis un autre compte
+OK • fonds insuffisants par compte, même avec stock
+OK • snapshot portefeuille chargé
+OK • snapshot commerce avant vente reconstruit
+OK • restauration asymétrique détectée sans débit/vente supplémentaire
+BILAN AUDIT ECONOMIE : 41 réussis / 0 échecs inattendus / 0 limites reproduites / 0 limites non reproduites

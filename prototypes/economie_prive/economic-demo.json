@@ -1,0 +1,223 @@
+{
+  "days": 7,
+  "employment": {
+    "contract": {
+      "age": 26,
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "employee": "slot_1",
+      "employer": "slot_0",
+      "id": "atelier1",
+      "shift_duration": 480,
+      "shift_start": 480,
+      "start": 0,
+      "wage_day": 3000
+    },
+    "paid": {
+      "amount": 3000,
+      "contract_id": "atelier1",
+      "day": 0,
+      "employee": "slot_1",
+      "employer": "slot_0",
+      "id": "paie:atelier1:0",
+      "paid": true,
+      "worked_minutes": 480
+    },
+    "pending": [
+      {
+        "amount": 1500,
+        "contract_id": "atelier1",
+        "day": 1,
+        "employee": "slot_1",
+        "employer": "slot_0",
+        "id": "paie:atelier1:1",
+        "worked_minutes": 240
+      }
+    ]
+  },
+  "financing": {
+    "apports": 10000,
+    "business_id": "boutique",
+    "operations": 1,
+    "owner_id": "slot_0",
+    "reserve": 10000,
+    "retraits": 0
+  },
+  "players": [
+    {
+      "accounts": {
+        "bank": 32000,
+        "cash": 14800,
+        "mobile": 5000
+      },
+      "label": "Protagoniste 1"
+    },
+    {
+      "accounts": {
+        "bank": 13000,
+        "cash": 7000,
+        "mobile": 100
+      },
+      "label": "Protagoniste 2"
+    },
+    {
+      "accounts": {
+        "bank": 15000,
+        "cash": 3950,
+        "mobile": 2000
+      },
+      "label": "Protagoniste 3"
+    }
+  ],
+  "population": 600,
+  "restored": true,
+  "series": [
+    {
+      "cash": 11418325,
+      "day": 1,
+      "external_spend": 112175,
+      "income": 446500,
+      "local": 21800,
+      "refused": 0
+    },
+    {
+      "cash": 11753050,
+      "day": 2,
+      "external_spend": 223950,
+      "income": 893000,
+      "local": 46700,
+      "refused": 0
+    },
+    {
+      "cash": 12079725,
+      "day": 3,
+      "external_spend": 343775,
+      "income": 1339500,
+      "local": 71600,
+      "refused": 0
+    },
+    {
+      "cash": 12417800,
+      "day": 4,
+      "external_spend": 452200,
+      "income": 1786000,
+      "local": 97150,
+      "refused": 0
+    },
+    {
+      "cash": 12745125,
+      "day": 5,
+      "external_spend": 571375,
+      "income": 2232500,
+      "local": 122700,
+      "refused": 0
+    },
+    {
+      "cash": 12866800,
+      "day": 6,
+      "external_spend": 625700,
+      "income": 2408500,
+      "local": 132050,
+      "refused": 0
+    },
+    {
+      "cash": 13004650,
+      "day": 7,
+      "external_spend": 641850,
+      "income": 2562500,
+      "local": 134500,
+      "refused": 0
+    }
+  ],
+  "shops": [
+    {
+      "name": "Boutique Akwa",
+      "report": {
+        "assets": 52244,
+        "cash": 18460,
+        "cogs": 3356,
+        "initial": 50000,
+        "inventory": {
+          "huile": {
+            "qty": 28,
+            "value": 22344
+          },
+          "riz": {
+            "qty": 26,
+            "value": 11440
+          }
+        },
+        "inventory_value": 33784,
+        "last_day": 0,
+        "overhead": 500,
+        "profit": 2244,
+        "purchases": 37140,
+        "revenue": 6100,
+        "suspended": false,
+        "unpaid_days": 0
+      }
+    },
+    {
+      "name": "Marché Deido",
+      "report": {
+        "assets": 49971,
+        "cash": 44760,
+        "cogs": 579,
+        "initial": 50000,
+        "inventory": {
+          "plat_rue": {
+            "qty": 27,
+            "value": 5211
+          }
+        },
+        "inventory_value": 5211,
+        "last_day": 0,
+        "overhead": 500,
+        "profit": -29,
+        "purchases": 5790,
+        "revenue": 1050,
+        "suspended": false,
+        "unpaid_days": 0
+      }
+    }
+  ],
+  "tests_verified": 393,
+  "transactions": [
+    {
+      "amount": 3200,
+      "kind": "debit",
+      "method": "Espèces",
+      "title": "Achat de riz · 4 unités"
+    },
+    {
+      "amount": 2900,
+      "kind": "debit",
+      "method": "Mobile Money",
+      "title": "Achat d’huile · 2 unités"
+    },
+    {
+      "amount": 1050,
+      "kind": "debit",
+      "method": "Espèces",
+      "title": "Repas · 3 unités"
+    },
+    {
+      "amount": 3000,
+      "kind": "transfer",
+      "method": "Banque",
+      "title": "Salaire versé · 8 h"
+    },
+    {
+      "amount": 10000,
+      "kind": "transfer",
+      "method": "Banque",
+      "title": "Apport à la réserve de capital"
+    }
+  ]
+}

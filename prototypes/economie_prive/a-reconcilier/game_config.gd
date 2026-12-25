@@ -1,0 +1,170 @@
+extends RefCounted
+## Configuration modifiable en jeu, indépendante des sauvegardes de progression.
+## Les slots et IDs de rencontre restent stables. Aucun code n'est exécuté
+## depuis le fichier. Toute valeur est validée avant écriture/application.
+const Director = preload("res://encounters.gd")
+const Conditions = preload("res://city_conditions.gd")
+const Weather = preload("res://weather.gd")
+const FILE := "user://ville_vivante_config.json"
+const DEFAULT_NAMES := ["Maya","Idriss","Nadia"]
+var data: Dictionary
+var last_error := ""
+
+func _init() -> void:
+    data = defaults()
+
+static func defaults() -> Dictionary:
+    var events: Array = Director.CATALOG.duplicate(true)
+    for event in events:
+        event["days"] = event.get("days",[0,1,2,3,4,5,6])
+        for option in ["dark","open","unique"]:
+            event[option] = event.get(option,false)
+        event["enabled"] = true
+    return {"version":3,"names":DEFAULT_NAMES.duplicate(),"day_minutes":60,
+        "probe_gap":Director.PROBE_GAP,"global_gap":Director.GLOBAL_GAP,
+        "speaker_gap":Director.SPEAKER_GAP,"events":events,"weather":Weather.defaults(),
+        "starting_wallets":[{"cash":5000,"bank":15000,"mobile":3000},{"cash":5000,"bank":15000,"mobile":3000},{"cash":5000,"bank":15000,"mobile":3000}],
+        "mission_reward":1500}
+
+func _number(value: Variant, lo: float, hi: float, integer: bool = true) -> bool:
+    return (value is int or value is float) and is_finite(float(value)) and float(value)>=lo and float(value)<=hi and (not integer or float(value)==floorf(float(value)))
+
+func _word(value: Variant, max_length: int) -> bool:
+    if not (value is String) or value.strip_edges().is_empty() or value.length()>max_length:
+        return false
+    for i in value.length():
+        if value.unicode_at(i)<32 or value.unicode_at(i)==127:
+            return false
+    return true
+
+func _upgrade(candidate: Dictionary) -> Dictionary:
+    var upgraded := candidate.duplicate(true)
+    if upgraded.get("version")==1:
+        upgraded["weather"] = Weather.defaults()
+        upgraded["version"] = 2
+    if upgraded.get("version")==2:
+        upgraded["starting_wallets"] = defaults().starting_wallets
+        upgraded["mission_reward"] = defaults().mission_reward
+        upgraded["version"] = 3
+    return upgraded
+
+func validate(candidate: Dictionary) -> String:
+    candidate = _upgrade(candidate)
+    if candidate.get("version")!=3:
+        return "Version de configuration inconnue."
+    var names: Variant = candidate.get("names")
+    if not (names is Array) or names.size()!=DEFAULT_NAMES.size():
+        return "Trois noms de protagonistes sont requis."
+    for name in names:
+        if not _word(name,40):
+            return "Chaque nom doit contenir 1 à 40 caractères, sans retour à la ligne."
+    if not _number(candidate.get("day_minutes"),15,240) or not _number(candidate.get("probe_gap"),1,1440) or not _number(candidate.get("global_gap"),0,10080) or not _number(candidate.get("speaker_gap"),0,10080):
+        return "Les durées sont hors limites."
+    var wallets: Variant = candidate.get("starting_wallets")
+    if not (wallets is Array) or wallets.size()!=DEFAULT_NAMES.size() or not _number(candidate.get("mission_reward"),0,100000000):
+        return "Les soldes initiaux ou la récompense sont invalides."
+    for wallet in wallets:
+        if not (wallet is Dictionary) or wallet.size()!=3:
+            return "Chaque portefeuille doit inclure cash, banque et MoMo."
+        for account in ["cash","bank","mobile"]:
+            if not _number(wallet.get(account),0,100000000):
+                return "Les soldes sont des francs CFA entiers non négatifs."
+    var weather: Variant = candidate.get("weather")
+    if not (weather is Dictionary) or weather.get("mode") not in Weather.MODES:
+        return "Mode météo invalide."
+    if not _number(weather.get("seed"),0,1000000) or not _number(weather.get("episode_minutes"),30,720) or not _number(weather.get("max_drops"),0,800):
+        return "Graine, durée de l'épisode ou nombre de gouttes invalides."
+    for field in ["rain_chance","storm_chance","intensity","wetness","wind"]:
+        if not _number(weather.get(field),0,1,false):
+            return "Les intensités météo doivent être comprises entre 0 et 100 %."
+    if not _number(weather.get("fog"),0,.03,false) or not _number(weather.get("traffic_factor"),.4,1,false):
+        return "Le brouillard ou le ralentissement est hors limites."
+    for flag in ["rain_visible","puddles"]:
+        if not (weather.get(flag) is bool):
+            return "Option visuelle météo invalide."
+    var events: Variant = candidate.get("events")
+    if not (events is Array) or events.size()!=Director.CATALOG.size():
+        return "Le catalogue des rencontres doit conserver ses identifiants."
+    for i in events.size():
+        var event: Variant = events[i]
+        if not (event is Dictionary) or event.get("id")!=Director.CATALOG[i].id or not Conditions.PROFILES.has(event.get("zone")):
+            return "Identifiant ou zone de rencontre invalide."
+        if not _number(event.get("start"),0,1439) or not _number(event.get("end"),0,1439) or not _number(event.get("gap"),0,525600) or not _number(event.get("chance"),0,1,false):
+            return "Horaires, fréquence ou probabilité de rencontre invalides."
+        var days: Variant = event.get("days")
+        if not (days is Array) or days.is_empty() or days.size()>7:
+            return "Sélectionner au moins un jour par rencontre."
+        var seen := {}
+        for day in days:
+            if not _number(day,0,6) or seen.has(int(day)):
+                return "Les jours doivent être uniques, de 0 à 6."
+            seen[int(day)] = true
+        for option in ["dark","open","unique","enabled"]:
+            if not (event.get(option) is bool):
+                return "Option de rencontre invalide."
+        for field in ["line","accept","decline"]:
+            if not _word(event.get(field),280):
+                return "Chaque réplique doit contenir 1 à 280 caractères."
+    return ""
+
+func apply(candidate: Dictionary) -> bool:
+    candidate = _upgrade(candidate)
+    last_error = validate(candidate)
+    if not last_error.is_empty():
+        return false
+    var normalized := defaults()
+    # N'enregistrer que les champs du schéma, pas de champs arbitraires.
+    normalized.names = candidate.names.map(func(value): return value.strip_edges())
+    for key in ["day_minutes","probe_gap","global_gap","speaker_gap"]:
+        normalized[key] = int(candidate[key])
+    for i in normalized.events.size():
+        for key in normalized.events[i]:
+            normalized.events[i][key] = candidate.events[i][key]
+        for key in ["start","end","gap"]:
+            normalized.events[i][key] = int(normalized.events[i][key])
+        normalized.events[i].days = normalized.events[i].days.map(func(day): return int(day))
+        normalized.events[i].chance = float(normalized.events[i].chance)
+    normalized.mission_reward = int(candidate.mission_reward)
+    for i in normalized.starting_wallets.size():
+        for account in ["cash","bank","mobile"]:
+            normalized.starting_wallets[i][account] = int(candidate.starting_wallets[i][account])
+    for key in normalized.weather:
+        normalized.weather[key] = candidate.weather[key]
+        if key in ["seed","episode_minutes","max_drops"]:
+            normalized.weather[key] = int(normalized.weather[key])
+        elif key in ["rain_chance","storm_chance","intensity","wetness","wind","fog","traffic_factor"]:
+            normalized.weather[key] = float(normalized.weather[key])
+    data = normalized.duplicate(true)
+    return true
+
+func load_file(path: String = FILE) -> bool:
+    if not FileAccess.file_exists(path):
+        return true
+    var stream := FileAccess.open(path,FileAccess.READ)
+    if stream==null or stream.get_length()>256000:
+        last_error = "Fichier de configuration inaccessible ou trop volumineux."
+        return false
+    var candidate: Variant = JSON.parse_string(stream.get_as_text())
+    stream.close()
+    if not (candidate is Dictionary):
+        last_error = "Fichier de configuration illisible."
+        return false
+    return apply(candidate)
+
+func save_file(path: String = FILE) -> bool:
+    # Ne pas effacer l'ancien fichier si l'écriture ou le remplacement échoue.
+    var temporary := path+".tmp"
+    var stream := FileAccess.open(temporary,FileAccess.WRITE)
+    if stream==null:
+        last_error = "Impossible d'écrire la configuration."
+        return false
+    stream.store_string(JSON.stringify(data,"  "))
+    stream.flush()
+    var error := stream.get_error()
+    stream.close()
+    if error!=OK or DirAccess.rename_absolute(temporary,path)!=OK:
+        DirAccess.remove_absolute(temporary)
+        last_error = "Échec de l'enregistrement ; ancien fichier conservé."
+        return false
+    last_error = ""
+    return true

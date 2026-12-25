@@ -1,0 +1,40 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+OK • schéma F2 autonome valide
+OK • population par identifiants stables
+OK • pas de double initialisation
+OK • aucun compte actif pour les mineurs
+OK • premier jour traité
+OK • revenu salarié et dépenses
+OK • vendeur et chauffeur reçoivent le paiement
+OK • pension et dépense extérieure
+OK • conservation monétaire globale
+OK • jour rejoué sans double paiement
+OK • retour temporel refusé
+OK • aller-retour JSON avec identifiants
+OK • continuité déterministe après reprise
+OK • week-end sans salaire ni trajet imposé
+OK • stabilité longue sans revenus ni achat
+OK • les mineurs restent hors des transactions
+OK • devis à un mineur refusé sans mutation partielle
+OK • vente à soi-même refusée
+OK • prix négatif refusé atomiquement
+OK • activité invalide sans effet
+OK • F2 modifie les règles futures et non les comptes existants
+OK • revenu F2 modifié au jour suivant
+OK • budget zéro permis
+OK • achat refusé sans solde négatif
+OK • rattrapage limité à 31 jours et simulation désactivable
+OK • rattrapage progressif sans duplication
+OK • solde incohérent refusé à la restauration
+OK • transfert déséquilibré refusé même si compte cohérent
+OK • profil différent refusé
+OK • configuration négative rejetée
+OK • sauvegarde disque des habitants
+OK • restauration disque à l'identique
+OK • 600 habitants synthétiques initialisés
+OK • 600 habitants, 30 jours de simulation
+Mesure isolée 600 habitants / 30 jours : 168 ms (pas un benchmark de scène)
+OK • invariant global à grande échelle
+OK • snapshot de 600 comptes compact
+BILAN ECONOMIE HABITANTS : 36 réussis / 0 échecs

@@ -1,0 +1,22 @@
+{
+  "valid": true,
+  "runtime_ready": false,
+  "summary": {
+    "arrondissements": 6,
+    "references_documentaires": 38,
+    "corridors_candidats": 9,
+    "demandes_non_resolues": 3,
+    "lieux_fictifs": 1,
+    "sources_declarees": 19,
+    "geometries_importees": 0,
+    "aretes_routables": 0
+  },
+  "errors": [],
+  "limitations": [
+    "Les URL, titres et qualifications sont contrôlés structurellement seulement : les documents distants n'ont pas été relus.",
+    "Aucune limite administrative géoréférencée, aucune coordonnée, aucun système de coordonnées importé.",
+    "Les corridors sont des références documentaires à examiner, pas des adjacences topographiques, ni un graphe routable.",
+    "La ville est limitée à Douala ; les groupes ne sont pas administratifs, PK30 et autres demandes restent non résolus.",
+    "Le contrat de streaming est une proposition technique non exécutée ; la fiction est distincte des lieux documentés."
+  ]
+}

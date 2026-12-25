@@ -1,0 +1,15 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+OK • paie contractuelle due
+OK • débit employeur et crédit employé cohérents
+OK • pas de création monétaire
+OK • paie idempotente
+OK • changement du compte refusé
+OK • deuxième journée travaillée
+OK • fonds insuffisants, créance préservée
+OK • auto-paiement refusé
+OK • restauration des trois journaux
+OK • rejeu après sauvegarde
+OK • confirmation sans mouvements refusée
+OK • débit orphelin détecté
+BILAN REGLEMENT PAIE : 12 réussis / 0 échecs

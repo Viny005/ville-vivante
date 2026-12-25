@@ -1,0 +1,16 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+OK • portefeuille et commerce
+OK • population commune de test
+OK • prix du service commun et coût de gros F2
+OK • vente et débit atomiques
+OK • conservation caisse client + commerce
+OK • achat rejoué sans double paiement
+OK • modification du prix du même achat refusée
+OK • stock insuffisant : aucun débit
+OK • solde insuffisant : aucune vente
+OK • paiement fictif Mobile Money
+OK • pas de double débit après restauration
+OK • vente existante sans débit correspondant refusée
+OK • produit trop grand refusé
+BILAN ACHATS COMMERCES : 13 réussis / 0 échecs

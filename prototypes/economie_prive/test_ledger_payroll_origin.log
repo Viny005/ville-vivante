@@ -1,0 +1,53 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+OK • origine invalide refusée : -1
+OK • origine invalide refusée : 1.0
+OK • origine invalide refusée : true
+OK • origine invalide refusée : 10
+OK • origine invalide refusée : 1000001
+OK • ouverture au jour mondial 10
+OK • origine immédiatement persistée en v3
+OK • pas de redémarrage avec une autre origine
+OK • clôture avant ouverture ou avec saut refusée
+OK • réapprovisionnement avant ouverture refusé
+OK • premier réapprovisionnement à la date mondiale
+OK • premier jour clôturé sans rétroactivité
+OK • rejeu première clôture
+OK • salaires hors période clôturée refusés
+OK • salaire réellement débité et charge séparée
+OK • deuxième jour et cumul salarial
+OK • snapshot v3 JSON restauré exactement
+OK • rejeu salaire après restauration
+OK • origine falsifiée incompatible avec le journal
+OK • cumul salarial falsifié refusé
+OK • salaire journalisé avant clôture du jour refusé
+OK • sauvegarde v3 sur disque
+OK • relecture v3 depuis disque
+OK • format v2 maintenu pour commerce historique sans salaire
+OK • jour en cours non payable
+OK • versement caisse jour clos
+OK • écriture de charge exploitable par coordinateur
+OK • migration automatique en v3 lors de la paie
+OK • même salaire rejoué exactement une fois
+OK • contradictions sur même ID refusées
+OK • conflit de nature et identifiants réservés
+OK • montant invalide sans effet : 0
+OK • montant invalide sans effet : -1
+OK • montant invalide sans effet : 1.0
+OK • montant invalide sans effet : true
+OK • montant invalide sans effet : 1000000000001
+OK • employé ou jour invalide refusé
+OK • pas de découvert ni paiement partiel
+OK • paiement exact du dernier franc
+OK • suspension et recapitalisation
+OK • dette salariale payable pendant suspension sans réactivation implicite
+OK • réactivation à la clôture suivante
+OK • plafond technique salarial exact
+OK • recette après paiement au plafond
+OK • plafond du compteur cumulé sans débordement
+OK • v2 historique relue à l'identique, origine 0 et aucun salaire
+OK • format v2 ne tolère pas compteur v3 ajouté
+OK • un salaire ne peut pas être déguisé dans un journal v2
+OK • migration v2 vers v3 lors du paiement sans perte de capital
+OK • relecture JSON de la migration v2 vers v3
+BILAN SALAIRES ET ORIGINE : 50 réussis / 0 échecs

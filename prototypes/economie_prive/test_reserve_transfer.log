@@ -1,0 +1,38 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+OK • initialisation séparée, compte banque saturé
+OK • réserve financée par portefeuille, ancien format compatible
+OK • réserve vers caisse sans mouvement de portefeuille
+OK • conservation et capital, pas de revenu ni bénéfice fictif
+OK • journal commercial identifiable
+OK • nouveau format de journal
+OK • rejeu exact sans double crédit
+OK • identifiant unique partagé par les quatre sortes de mouvements
+OK • réserve insuffisante
+OK • rejet entrées invalides
+OK • registre absent ou alias refusé
+OK • caisse historique liée, impossible de la remplacer à l'exécution
+OK • caisse vers réserve sans portefeuille intermédiaire
+OK • retour de capital sans frais ni revenu fictif
+OK • rapport des quatre flux de capital
+OK • retrait propriétaire après mouvements directs
+OK • caisse insuffisante
+OK • F2 restrictif : rejeu historique reste idempotent
+OK • F2 : mobilisation désactivée et plafond de réserve
+OK • F2 : plafond par opération des deux directions
+OK • relecture JSON coordonnée des trois journaux
+OK • rejeu d'un retour après restauration
+OK • réserve v2 exige caisse correcte appariée
+OK • v1 ne peut pas usurper un transfert direct
+OK • montant réserve falsifié malgré équilibre interne
+OK • mouvement caisse orphelin détecté
+OK • simulation écriture caisse externe
+OK • journaux désynchronisés : tous les nouveaux flux bloqués
+OK • réserve d'une caisse maximale
+OK • plafond grand livre : aucun débit de la réserve
+OK • retour limité au capital libéré, ne retire pas les bénéfices
+OK • recapitalisation de commerce suspendu
+OK • retrait de capital suspendu refusé
+OK • sauvegarde coordonnée sur disque
+OK • relecture coordonnée sur disque
+BILAN TRANSFERT RÉSERVE : 35 réussis / 0 échecs

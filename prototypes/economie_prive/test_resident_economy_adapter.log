@@ -1,0 +1,19 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+OK • population commune de 600 habitants
+OK • adaptateur sur la vraie population de la PR
+OK • seuls les jours terminés sont comptabilisés
+OK • premier jour réel clôturé
+OK • revenus et achats de la population réelle simulés
+OK • conservation comptable
+OK • mineurs exclus des comptes
+OK • tarifs exacts du service Claude, repas et trajets issus des routines
+Jour 0 : 298 travailleurs prévus, 161 devis repas, 135 devis transport
+OK • pas de double débit en boucle physique
+OK • reprise de la population commune après JSON
+OK • semaine autonome déterministe après restauration
+Mesure isolée 600 habitants et routines + tarifs, deux simulations sur 7 jours : 432 ms
+OK • tarifs modifiables depuis F2
+OK • jour validé avec tarifs modifiés
+OK • effet économique du changement de prix sans duplication de tarif
+BILAN ADAPTATEUR RESIDENTS : 14 réussis / 0 échecs

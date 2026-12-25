@@ -1,0 +1,25 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+OK • module F2 compatible avec le schéma commun
+OK • initialiser une nouvelle partie depuis F2
+OK • soldes indépendants par slot stable
+OK • état par défaut et slots invalides
+OK • F2 ne réinitialise pas une partie active
+OK • récompense créditée
+OK • récompense idempotente
+OK • récompense unique entre protagonistes
+OK • rejeu avec montant modifié refusé
+OK • récompenses malformées rejetées
+OK • dépense débitée une seule fois
+OK • rejeu du paiement sans double débit
+OK • paiement non autorisé ou sans provision ne modifie rien
+OK • dépôt cohérent
+OK • restauration JSON à l'identique
+OK • pas de double récompense après rechargement
+OK • restauration atomique : récompense dupliquée détectée
+OK • restauration atomique : portefeuille falsifié
+OK • solde initial négatif refusé par le schéma
+OK • écriture sur disque de l'économie
+OK • relecture sur disque de tous les comptes
+OK • récompense non redonnée après lecture disque
+BILAN SESSION ECONOMIE : 22 réussis / 0 échecs

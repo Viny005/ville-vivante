@@ -1,0 +1,41 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+OK • capital initial séparé et identité comptable
+OK • apport de capital : hausse de caisse mais aucun chiffre d'affaires
+OK • stock et bénéfice inchangés par la nature du capital
+OK • retrait : diminution de caisse et de capital uniquement
+OK • rejeu des apports et retraits sans duplication
+OK • même identifiant autre nature ou montant refusé
+OK • identifiants de clôture et réapprovisionnement réservés
+OK • montants invalides refusés sans effet
+OK • stock valorisé mais caisse insuffisante : retrait refusé
+OK • frais opérationnels impactent profit mais pas capital
+OK • F2 modifie les règles, pas l'historique du capital
+OK • bénéfice sans nouvel apport
+OK • retrait de capital limité au capital libéré et non aux bénéfices
+OK • retrait exact du capital initial laissé distinguer bénéfice
+OK • nouvel apport et retrait après capital nul
+OK • commerce suspendu pour frais insuffisants
+OK • retrait interdit pendant suspension
+OK • recapitalisation pendant suspension sans stock ni vente fictive
+OK • clôture après recapitalisation réactive avec frais réels
+OK • limite entière exacte du grand livre
+OK • plafond technique sans débordement
+OK • compteur cumulé borné même après retrait
+OK • relecture v2 avec capital et comptabilité
+OK • rejeu après restauration JSON
+OK • compteur capital falsifié rejeté avant mutation
+OK • compteur capital v2 absent rejeté
+OK • journal avec apport dupliqué refusé
+OK • apport négatif falsifié rejeté
+OK • ancienne sauvegarde v1 exacte restaurée
+OK • migration v1 sans perte ni modification des écritures historiques
+OK • idempotence ancienne vente après migration
+OK • écriture v2 sur commerce migré
+OK • v1 avec champ v2 inattendu refusée
+OK • v1 corrompue refusée avant mutation
+OK • nouvelle écriture déguisée en v1 refusée
+OK • version inconnue refusée
+OK • sauvegarde v2 sur disque
+OK • migration v1 puis sauvegarde v2 fidèle sur disque
+BILAN CAPITAL COMMERCIAL : 38 réussis / 0 échecs

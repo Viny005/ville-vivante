@@ -1,0 +1,23 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+OK • origine jour 10 commune
+OK • saut de jour refusé
+OK • activité invalide : aucun prélèvement de frais
+OK • clôture commune et suspension si caisse insuffisante
+OK • rejeu sans débit
+OK • retour temporel refusé
+OK • relecture origine et clôture
+OK • progression après restauration
+OK • désynchronisation simulée
+OK • désynchronisation refusée atomiquement
+OK • agrégat pour garde de sauvegarde
+OK • sauvegarde compatible
+OK • écriture de charge dissociée simulée
+OK • paie sans contrats et wallet : sauvegarde refusée
+OK • restauration dissociée refusée sans mutation
+OK • mouvement réserve dissocié simulé
+OK • réserve sans registre : sauvegarde refusée
+OK • crédit de paie dissocié simulé
+OK • crédit salarial non apparié refusé
+OK • la sauvegarde précédente reste intacte
+BILAN HORLOGE ECONOMIQUE : 20 réussis / 0 échecs

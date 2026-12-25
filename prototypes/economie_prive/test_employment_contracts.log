@@ -1,0 +1,54 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+OK • schéma F2 par défaut
+OK • configuration F2 valide
+OK • embauche adulte
+OK • clauses copiées du réglage
+OK • rejeu embauche identique
+OK • ID contrat déjà utilisé
+OK • mineur exclu
+OK • poste traversant minuit refusé
+OK • durée supérieure au réglage refusée
+OK • salaire sous le minimum fictif refusé
+OK • pas de chevauchement de contrats
+OK • jours dupliqués refusés
+OK • clause inconnue refusée
+OK • échecs d'embauche sans mutation
+OK • repos hebdomadaire distinct de fin du contrat
+OK • journée complète
+OK • salaire complet dû
+OK • rejeu présence sans nouvelle paie
+OK • présence déjà constatée autrement
+OK • repos et dépassement refusés
+OK • présence partielle
+OK • prorata entier arrondi inférieur
+OK • absence enregistrée sans dette
+OK • paies bornées par période et ordonnées
+OK • montant de paiement incorrect refusé
+OK • confirmation inconnue refusée
+OK • confirmation sort la paie de la liste des dettes
+OK • confirmation idempotente
+OK • confirmation différente rejetée
+OK • rupture rétroactive n'efface pas la présence
+OK • date exclusive de rupture
+OK • salaire acquis non perdu par rupture
+OK • rupture idempotente
+OK • rupture et travail ultérieur refusés
+OK • nouvel employeur après rupture
+OK • réglage F2 ne réécrit pas le passé
+OK • embauches désactivées
+OK • contrat existant conserve montant initial
+OK • rejeu exact malgré F2 désactivé
+OK • rejeu avec défaut F2 modifié conserve les clauses signées
+OK • rejeu explicite modifié refusé
+OK • configuration incohérente refusée atomiquement
+OK • restauration JSON du journal
+OK • dettes et paie payée conservées
+OK • rejeu journée après chargement
+OK • rejeu paie après chargement
+OK • contrat mineur sauvegardé refusé
+OK • journal avec contrat doublé refusé
+OK • confirmation falsifiée refusée
+OK • mise sur disque
+OK • relecture disque fidèle
+BILAN CONTRATS EMPLOI : 51 réussis / 0 échecs

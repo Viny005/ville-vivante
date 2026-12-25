@@ -1,0 +1,1017 @@
+{
+  "schema_version": 1,
+  "catalog_state": "documentation_only",
+  "city_id": "dla",
+  "scope": {
+    "country": "CM",
+    "city": "Douala",
+    "arrondissements": [
+      {
+        "id": "dla.admin.1",
+        "label": "Douala 1",
+        "source_ids": [
+          "minat_littoral",
+          "pdu_carte"
+        ],
+        "geometry": null
+      },
+      {
+        "id": "dla.admin.2",
+        "label": "Douala 2",
+        "source_ids": [
+          "minat_littoral",
+          "pdu_carte"
+        ],
+        "geometry": null
+      },
+      {
+        "id": "dla.admin.3",
+        "label": "Douala 3",
+        "source_ids": [
+          "minat_littoral",
+          "pdu_carte"
+        ],
+        "geometry": null
+      },
+      {
+        "id": "dla.admin.4",
+        "label": "Douala 4",
+        "source_ids": [
+          "minat_littoral",
+          "pdu_carte"
+        ],
+        "geometry": null
+      },
+      {
+        "id": "dla.admin.5",
+        "label": "Douala 5",
+        "source_ids": [
+          "minat_littoral",
+          "pdu_carte"
+        ],
+        "geometry": null
+      },
+      {
+        "id": "dla.admin.6",
+        "label": "Douala 6",
+        "source_ids": [
+          "minat_littoral",
+          "pdu_carte"
+        ],
+        "geometry": null
+      }
+    ],
+    "boundary_source": "not_imported",
+    "other_cities_enabled": false,
+    "groups_are_administrative": false
+  },
+  "provenance": {
+    "review_date": "2026-12-25",
+    "geometry_imported": false,
+    "osm_data_imported": false,
+    "coordinate_reference_system": null,
+    "sources": {
+      "minat_littoral": {
+        "url": "https://minat.gov.cm/presentation/carte-des-regions/littoral/",
+        "title": "MINAT — Région du Littoral",
+        "date": "non précisée",
+        "kind": "institutionnel",
+        "evidence": "Douala, communauté urbaine de six communes d’arrondissement."
+      },
+      "cud_voirie_2021": {
+        "url": "https://armp.cm/details?id_publication=30000&type_publication=AO",
+        "title": "CUD — appel d'offres 033/AONO/CUD/CIPM/2021, signalisation",
+        "date": "2021-07-12",
+        "kind": "marché_public",
+        "evidence": "Nomme Deïdo, Akwa, Bali, Bonanjo et Bonapriso. Ne prouve pas l'achèvement des travaux."
+      },
+      "cud_drains_2023": {
+        "url": "https://armp.cm/details?id_publication=41914&type_publication=AO",
+        "title": "CUD — appel d'offres 016/AONO/CUD/CIPM/2023, curage",
+        "date": "2023-05-23",
+        "kind": "marché_public",
+        "evidence": "Nomme notamment Akwa-nord, Bépenda, Ndokoti et Ndogbong."
+      },
+      "onu_profil_2024": {
+        "url": "https://unhabitat.org/sites/default/files/2024/02/profil_spatial_douala.pdf#page=56",
+        "title": "ONU-Habitat — Profil spatial de Douala, repères économiques",
+        "date": "2024",
+        "kind": "rapport_institutionnel",
+        "evidence": "Carte de repères et centres d'activité : Bonabéri, Deïdo, Akwa, Bonanjo, Marché Central/Koulouloum, Bonamoussadi, Ndokoti, Japoma, entre autres. Lecture documentaire de la page indexée, pas de géométrie extraite."
+      },
+      "pdu_min_hdu": {
+        "url": "https://minhdu.gov.cm/planification/study/36",
+        "title": "MINHDU — Plan directeur d'urbanisme de Douala",
+        "date": "non précisée",
+        "kind": "planification",
+        "evidence": "Référence de planification, non relevé de circulation actuel."
+      },
+      "pdu_carte": {
+        "url": "https://minhdu.gov.cm/planification/downloadfile?id=36&md=1&nm=Dla-PDU-Plan.pdf&pathdoc=%2Fvar%2Fwww%2Fdocuments%2F36%2FCartes%2FDla-PDU-Plan.pdf#page=1",
+        "title": "MINHDU — carte du PDU de Douala",
+        "date": "horizon 2025",
+        "kind": "planification",
+        "evidence": "Nomme six arrondissements, le Wouri, Manoka Plateau et distingue infrastructures projetées des autres. Carte non reproduite."
+      },
+      "afdwouri": {
+        "url": "https://www.afd.fr/fr/projets/construction-du-deuxieme-pont-sur-le-wouri-douala",
+        "title": "AFD — construction du deuxième pont sur le Wouri",
+        "date": "projet 2013–2017",
+        "kind": "rapport_institutionnel",
+        "evidence": "Documente le franchissement et ses voies de raccordement ; les conditions actuelles de circulation ne sont pas établies."
+      },
+      "mintp_pont_2026": {
+        "url": "https://mintp.cm/infrastructures-routieres-le-mintp-met-en-lumiere-les-projets-qui-contribuent-a-relever-le-reseau-routier-au-sago-2026/",
+        "title": "MINTP — ouvrages achevés présentés au SAGO 2026",
+        "date": "2026",
+        "kind": "institutionnel",
+        "evidence": "Cite le second pont du Wouri parmi les infrastructures achevées. Ne documente ni accès, ni voie par voie."
+      },
+      "cud_ouest": {
+        "url": "https://armp.cm/details?id_publication=50883&type_publication=AO",
+        "title": "CUD — travaux de voirie, pénétrante ouest et ancienne route",
+        "date": "2024",
+        "kind": "marché_public",
+        "evidence": "Liste Carrefour Bonassama–Carrefour Ndobo Rail et ancienne route Bonabéri."
+      },
+      "cud_bonassama": {
+        "url": "https://armp.cm/details?id_publication=29969&type_publication=AO",
+        "title": "CUD — appel d'offres 027/AONR/CUD/CIPM/2021, drains",
+        "date": "2021-07-07",
+        "kind": "marché_public",
+        "evidence": "Nomme Bonassama et la nouvelle et l'ancienne route."
+      },
+      "armp_lendi": {
+        "url": "https://armp.cm/AbonnesJDM/Jdm1212.pdf#page=28",
+        "title": "ARMP — Journal des marchés publics, liaison PK13–Logbessou–Lendi–Bangue",
+        "date": "2016",
+        "kind": "marché_public",
+        "evidence": "Documente l'intitulé de cette liaison dans un marché de travaux, sans prouver ouverture ni alignement actuels."
+      },
+      "armp_dechets": {
+        "url": "https://armp.cm/AbonnesJDM/Jdm1694.pdf#page=75",
+        "title": "ARMP — Journal des marchés publics, déchets de Douala",
+        "date": "2018",
+        "kind": "marché_public",
+        "evidence": "Nomme Kotto, Bangue, Logbessou, PK14, Logpom, Makepe, Ndogbong et Bonamoussadi."
+      },
+      "armp_pk30": {
+        "url": "https://armp.cm/details?id_publication=15273&type_publication=DEC-ATTR",
+        "title": "MINTP — décision 222, route PK30 Carrefour Tondé–Tondé village",
+        "date": "2023-07-26",
+        "kind": "marché_public",
+        "evidence": "Cet appel situe la liaison PK30–Tondé dans l'arrondissement de Yabassi, département du Nkam ; ce n'est pas une preuve de secteur à inclure dans Douala."
+      },
+      "bm_pmud_2026": {
+        "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00455239",
+        "title": "Banque mondiale — projet de mobilité urbaine de Douala, avis de travaux",
+        "date": "2026",
+        "kind": "marché_public",
+        "evidence": "Liste des lots, notamment Ndokoti–Ndogbong–Missoke–Rond-point Petit Pays ; PK14–PK17 ; PK12–passage à niveau Nyalla ; Total Logbaba–Ndokoti ; Tradex Yassa–Stade Japoma. Ne prouve pas la topologie routable actuelle."
+      },
+      "bm_newbell": {
+        "url": "https://documents1.worldbank.org/curated/en/766441468228595603/pdf/SFG2311-EA-FRENCH-P150999-Box396271B-PUBLIC-Disclosed-7-8-2016.pdf#page=73",
+        "title": "Banque mondiale — étude d'impact Douala, quartiers proches de l'aéroport",
+        "date": "2016",
+        "kind": "rapport_institutionnel",
+        "evidence": "Nomme New-Bell et Bonapriso ; aucune délimitation ou route extraite."
+      },
+      "osm_licence": {
+        "url": "https://www.openstreetmap.org/copyright/fr",
+        "title": "OSM — droits et attribution",
+        "date": "consulté le 25/12/2026",
+        "kind": "licence",
+        "evidence": "ODbL pour les données ; attribution nécessaire lors de la diffusion."
+      },
+      "osm_attribution": {
+        "url": "https://osmfoundation.org/wiki/Attribution_Guidelines",
+        "title": "OSMF — guide d'attribution",
+        "date": "2021-06-25",
+        "kind": "licence",
+        "evidence": "Guide d'attribution, à lire avec la licence."
+      },
+      "osm_tiles": {
+        "url": "https://operations.osmfoundation.org/policies/tiles/",
+        "title": "OSMF — politique d'utilisation des tuiles",
+        "date": "consulté le 25/12/2026",
+        "kind": "politique_technique",
+        "evidence": "Préfetchement massif/hors-ligne interdit sur le service standard de tuiles."
+      },
+      "geofabrik": {
+        "url": "https://download.geofabrik.de/africa/cameroon.html",
+        "title": "Geofabrik — extrait OSM Cameroun (public)",
+        "date": "consulté le 25/12/2026",
+        "kind": "source_geodata_candidate",
+        "evidence": "Propose un PBF public national ; aucune donnée téléchargée."
+      }
+    }
+  },
+  "reference_locations": [
+    {
+      "id": "dla.ref.akwa",
+      "label": "Akwa",
+      "aliases": [],
+      "group": "centre",
+      "kind": "quartier",
+      "status": "nom_documente",
+      "scope": "priorite_apres_prototype",
+      "source_ids": [
+        "cud_voirie_2021",
+        "onu_profil_2024"
+      ],
+      "geometry": null,
+      "navigable": false,
+      "tile_ids": []
+    },
+    {
+      "id": "dla.ref.akwa_nord",
+      "label": "Akwa-Nord",
+      "aliases": [
+        "Akwa Nord"
+      ],
+      "group": "centre",
+      "kind": "quartier",
+      "status": "nom_documente",
+      "scope": "nouveau_catalogue",
+      "source_ids": [
+        "cud_drains_2023"
+      ],
+      "geometry": null,
+      "navigable": false,
+      "tile_ids": []
+    },
+    {
+      "id": "dla.ref.deido",
+      "label": "Deïdo",
+      "aliases": [
+        "Deido"
+      ],
+      "group": "centre",
+      "kind": "quartier",
+      "status": "nom_documente",
+      "scope": "priorite_apres_prototype",
+      "source_ids": [
+        "cud_voirie_2021",
+        "onu_profil_2024"
+      ],
+      "geometry": null,
+      "navigable": false,
+      "tile_ids": []
+    },
+    {
+      "id": "dla.ref.rond_point_deido",
+      "label": "Rond-point Deïdo",
+      "aliases": [
+        "Rond Point Deido"
+      ],
+      "group": "centre",
+      "kind": "carrefour",
+      "status": "nom_documente",
+      "scope": "nouveau_catalogue",
+      "source_ids": [
+        "onu_profil_2024"
+      ],
+      "geometry": null,
+      "navigable": false,
+      "tile_ids": []
+    },
+    {
+      "id": "dla.ref.bonanjo",
+      "label": "Bonanjo",
+      "aliases": [],
+      "group": "centre",
+      "kind": "quartier",
+      "status": "nom_documente",
+      "scope": "priorite_apres_prototype",
+      "source_ids": [
+        "cud_voirie_2021",
+        "onu_profil_2024"
+      ],
+      "geometry": null,
+      "navigable": false,
+      "tile_ids": []
+    },
+    {
+      "id": "dla.ref.bonapriso",
+      "label": "Bonapriso",
+      "aliases": [],
+      "group": "centre_sud",
+      "kind": "quartier",
+      "status": "nom_documente",
+      "scope": "priorite_apres_prototype",
+      "source_ids": [
+        "cud_voirie_2021",
+        "bm_newbell"
+      ],
+      "geometry": null,
+      "navigable": false,
+      "tile_ids": []
+    },
+    {
+      "id": "dla.ref.bali",
+      "label": "Bali",
+      "aliases": [],
+      "group": "centre_sud",
+      "kind": "quartier",
+      "status": "nom_documente",
+      "scope": "nouveau_catalogue",
+      "source_ids": [
+        "cud_voirie_2021"
+      ],
+      "geometry": null,
+      "navigable": false,
+      "tile_ids": []
+    },
+    {
+      "id": "dla.ref.new_bell",
+      "label": "New Bell",
+      "aliases": [
+        "New-Bell"
+      ],
+      "group": "centre_sud",
+      "kind": "quartier",
+      "status": "nom_documente",
+      "scope": "priorite_apres_prototype",
+      "source_ids": [
+        "bm_newbell"
+      ],
+      "geometry": null,
+      "navigable": false,
+      "tile_ids": []
+    },
+    {
+      "id": "dla.ref.marche_central",
+      "label": "Marché Central/Koulouloum",
+      "aliases": [
+        "Marché Central",
+        "Koulouloum"
+      ],
+      "group": "centre_sud",
+      "kind": "repere_public",
+      "status": "nom_documente",
+      "scope": "nouveau_catalogue",
+      "source_ids": [
+        "onu_profil_2024"
+      ],
+      "geometry": null,
+      "navigable": false,
+      "tile_ids": []
+    },
+    {
+      "id": "dla.ref.wouri",
+      "label": "Wouri",
+      "aliases": [],
+      "group": "hydrographie",
+      "kind": "cours_eau",
+      "status": "nom_documente",
+      "scope": "nouveau_catalogue",
+      "source_ids": [
+        "pdu_carte",
+        "afdwouri"
+      ],
+      "geometry": null,
+      "navigable": false,
+      "tile_ids": []
+    },
+    {
+      "id": "dla.ref.pont_wouri_1",
+      "label": "Premier pont sur le Wouri",
+      "aliases": [],
+      "group": "franchissements",
+      "kind": "pont",
+      "status": "nom_documente",
+      "scope": "nouveau_catalogue",
+      "source_ids": [
+        "afdwouri"
+      ],
+      "geometry": null,
+      "navigable": false,
+      "tile_ids": []
+    },
+    {
+      "id": "dla.ref.pont_wouri_2",
+      "label": "Deuxième pont sur le Wouri",
+      "aliases": [],
+      "group": "franchissements",
+      "kind": "pont",
+      "status": "nom_documente",
+      "scope": "nouveau_catalogue",
+      "source_ids": [
+        "afdwouri",
+        "mintp_pont_2026"
+      ],
+      "geometry": null,
+      "navigable": false,
+      "tile_ids": []
+    },
+    {
+      "id": "dla.ref.bonaberi",
+      "label": "Bonabéri",
+      "aliases": [
+        "Bonaberi"
+      ],
+      "group": "rive_ouest",
+      "kind": "quartier",
+      "status": "nom_documente",
+      "scope": "nouveau_catalogue",
+      "source_ids": [
+        "onu_profil_2024",
+        "cud_ouest"
+      ],
+      "geometry": null,
+      "navigable": false,
+      "tile_ids": []
+    },
+    {
+      "id": "dla.ref.bonassama",
+      "label": "Bonassama",
+      "aliases": [],
+      "group": "rive_ouest",
+      "kind": "quartier",
+      "status": "nom_documente",
+      "scope": "nouveau_catalogue",
+      "source_ids": [
+        "cud_ouest",
+        "cud_bonassama"
+      ],
+      "geometry": null,
+      "navigable": false,
+      "tile_ids": []
+    },
+    {
+      "id": "dla.ref.ndobo_rail",
+      "label": "Carrefour Ndobo Rail",
+      "aliases": [],
+      "group": "rive_ouest",
+      "kind": "carrefour",
+      "status": "nom_documente",
+      "scope": "nouveau_catalogue",
+      "source_ids": [
+        "cud_ouest"
+      ],
+      "geometry": null,
+      "navigable": false,
+      "tile_ids": []
+    },
+    {
+      "id": "dla.ref.bonamoussadi",
+      "label": "Bonamoussadi",
+      "aliases": [],
+      "group": "nord_est",
+      "kind": "quartier",
+      "status": "nom_documente",
+      "scope": "nouveau_catalogue",
+      "source_ids": [
+        "onu_profil_2024",
+        "armp_dechets"
+      ],
+      "geometry": null,
+      "navigable": false,
+      "tile_ids": []
+    },
+    {
+      "id": "dla.ref.kotto",
+      "label": "Kotto",
+      "aliases": [],
+      "group": "nord_est",
+      "kind": "quartier",
+      "status": "nom_documente",
+      "scope": "nouveau_catalogue",
+      "source_ids": [
+        "armp_dechets"
+      ],
+      "geometry": null,
+      "navigable": false,
+      "tile_ids": []
+    },
+    {
+      "id": "dla.ref.logpom",
+      "label": "Logpom",
+      "aliases": [],
+      "group": "nord_est",
+      "kind": "quartier",
+      "status": "nom_documente",
+      "scope": "nouveau_catalogue",
+      "source_ids": [
+        "armp_dechets"
+      ],
+      "geometry": null,
+      "navigable": false,
+      "tile_ids": []
+    },
+    {
+      "id": "dla.ref.logbessou",
+      "label": "Logbessou",
+      "aliases": [],
+      "group": "nord_est",
+      "kind": "quartier",
+      "status": "nom_documente",
+      "scope": "nouveau_catalogue",
+      "source_ids": [
+        "armp_lendi",
+        "armp_dechets"
+      ],
+      "geometry": null,
+      "navigable": false,
+      "tile_ids": []
+    },
+    {
+      "id": "dla.ref.lendi",
+      "label": "Lendi",
+      "aliases": [],
+      "group": "nord_est",
+      "kind": "quartier",
+      "status": "nom_documente",
+      "scope": "nouveau_catalogue",
+      "source_ids": [
+        "armp_lendi"
+      ],
+      "geometry": null,
+      "navigable": false,
+      "tile_ids": []
+    },
+    {
+      "id": "dla.ref.bangue",
+      "label": "Bangué",
+      "aliases": [
+        "Bangue"
+      ],
+      "group": "nord_est",
+      "kind": "quartier",
+      "status": "nom_documente",
+      "scope": "nouveau_catalogue",
+      "source_ids": [
+        "armp_lendi",
+        "armp_dechets"
+      ],
+      "geometry": null,
+      "navigable": false,
+      "tile_ids": []
+    },
+    {
+      "id": "dla.ref.makepe",
+      "label": "Makepe",
+      "aliases": [
+        "Maképé"
+      ],
+      "group": "nord_est",
+      "kind": "quartier",
+      "status": "nom_documente",
+      "scope": "nouveau_catalogue",
+      "source_ids": [
+        "armp_dechets"
+      ],
+      "geometry": null,
+      "navigable": false,
+      "tile_ids": []
+    },
+    {
+      "id": "dla.ref.bepanda",
+      "label": "Bépenda",
+      "aliases": [
+        "Bepanda"
+      ],
+      "group": "nord_est",
+      "kind": "quartier",
+      "status": "nom_documente",
+      "scope": "nouveau_catalogue",
+      "source_ids": [
+        "cud_drains_2023"
+      ],
+      "geometry": null,
+      "navigable": false,
+      "tile_ids": []
+    },
+    {
+      "id": "dla.ref.ndogbong",
+      "label": "Ndogbong",
+      "aliases": [
+        "Ndogbon"
+      ],
+      "group": "est",
+      "kind": "quartier",
+      "status": "nom_documente",
+      "scope": "nouveau_catalogue",
+      "source_ids": [
+        "cud_drains_2023",
+        "bm_pmud_2026"
+      ],
+      "geometry": null,
+      "navigable": false,
+      "tile_ids": []
+    },
+    {
+      "id": "dla.ref.ndokoti",
+      "label": "Ndokoti",
+      "aliases": [],
+      "group": "est",
+      "kind": "quartier",
+      "status": "nom_documente",
+      "scope": "nouveau_catalogue",
+      "source_ids": [
+        "onu_profil_2024",
+        "bm_pmud_2026"
+      ],
+      "geometry": null,
+      "navigable": false,
+      "tile_ids": []
+    },
+    {
+      "id": "dla.ref.missoke",
+      "label": "Missoké",
+      "aliases": [
+        "Missoke"
+      ],
+      "group": "est",
+      "kind": "quartier",
+      "status": "nom_documente",
+      "scope": "nouveau_catalogue",
+      "source_ids": [
+        "bm_pmud_2026"
+      ],
+      "geometry": null,
+      "navigable": false,
+      "tile_ids": []
+    },
+    {
+      "id": "dla.ref.petit_pays",
+      "label": "Rond-point Petit Pays",
+      "aliases": [],
+      "group": "est",
+      "kind": "carrefour",
+      "status": "nom_documente",
+      "scope": "nouveau_catalogue",
+      "source_ids": [
+        "bm_pmud_2026"
+      ],
+      "geometry": null,
+      "navigable": false,
+      "tile_ids": []
+    },
+    {
+      "id": "dla.ref.logbaba",
+      "label": "Logbaba",
+      "aliases": [],
+      "group": "est",
+      "kind": "quartier",
+      "status": "nom_documente",
+      "scope": "nouveau_catalogue",
+      "source_ids": [
+        "bm_pmud_2026"
+      ],
+      "geometry": null,
+      "navigable": false,
+      "tile_ids": []
+    },
+    {
+      "id": "dla.ref.total_logbaba",
+      "label": "Total Logbaba",
+      "aliases": [],
+      "group": "est",
+      "kind": "repere_toponymique",
+      "status": "nom_documente",
+      "scope": "nouveau_catalogue",
+      "source_ids": [
+        "bm_pmud_2026"
+      ],
+      "geometry": null,
+      "navigable": false,
+      "tile_ids": []
+    },
+    {
+      "id": "dla.ref.nyalla_rail",
+      "label": "Passage à niveau Nyalla",
+      "aliases": [],
+      "group": "est",
+      "kind": "repere_public",
+      "status": "nom_documente",
+      "scope": "nouveau_catalogue",
+      "source_ids": [
+        "bm_pmud_2026"
+      ],
+      "geometry": null,
+      "navigable": false,
+      "tile_ids": []
+    },
+    {
+      "id": "dla.ref.pk12",
+      "label": "PK12",
+      "aliases": [],
+      "group": "points_pk",
+      "kind": "repere_pk",
+      "status": "nom_documente",
+      "scope": "nouveau_catalogue",
+      "source_ids": [
+        "bm_pmud_2026"
+      ],
+      "geometry": null,
+      "navigable": false,
+      "tile_ids": []
+    },
+    {
+      "id": "dla.ref.pk13",
+      "label": "PK13",
+      "aliases": [],
+      "group": "points_pk",
+      "kind": "repere_pk",
+      "status": "nom_documente",
+      "scope": "nouveau_catalogue",
+      "source_ids": [
+        "armp_lendi"
+      ],
+      "geometry": null,
+      "navigable": false,
+      "tile_ids": []
+    },
+    {
+      "id": "dla.ref.pk14",
+      "label": "PK14",
+      "aliases": [],
+      "group": "points_pk",
+      "kind": "repere_pk",
+      "status": "nom_documente",
+      "scope": "nouveau_catalogue",
+      "source_ids": [
+        "armp_dechets",
+        "bm_pmud_2026"
+      ],
+      "geometry": null,
+      "navigable": false,
+      "tile_ids": []
+    },
+    {
+      "id": "dla.ref.pk17",
+      "label": "PK17",
+      "aliases": [],
+      "group": "points_pk",
+      "kind": "repere_pk",
+      "status": "nom_documente",
+      "scope": "nouveau_catalogue",
+      "source_ids": [
+        "bm_pmud_2026"
+      ],
+      "geometry": null,
+      "navigable": false,
+      "tile_ids": []
+    },
+    {
+      "id": "dla.ref.yassa",
+      "label": "Yassa",
+      "aliases": [],
+      "group": "est",
+      "kind": "quartier",
+      "status": "nom_documente",
+      "scope": "nouveau_catalogue",
+      "source_ids": [
+        "bm_pmud_2026"
+      ],
+      "geometry": null,
+      "navigable": false,
+      "tile_ids": []
+    },
+    {
+      "id": "dla.ref.tradex_yassa",
+      "label": "Tradex Yassa",
+      "aliases": [],
+      "group": "est",
+      "kind": "repere_toponymique",
+      "status": "nom_documente",
+      "scope": "nouveau_catalogue",
+      "source_ids": [
+        "bm_pmud_2026"
+      ],
+      "geometry": null,
+      "navigable": false,
+      "tile_ids": []
+    },
+    {
+      "id": "dla.ref.stade_japoma",
+      "label": "Stade Japoma",
+      "aliases": [],
+      "group": "est",
+      "kind": "repere_public",
+      "status": "nom_documente",
+      "scope": "nouveau_catalogue",
+      "source_ids": [
+        "onu_profil_2024",
+        "bm_pmud_2026"
+      ],
+      "geometry": null,
+      "navigable": false,
+      "tile_ids": []
+    },
+    {
+      "id": "dla.ref.manoka_plateau",
+      "label": "Manoka Plateau",
+      "aliases": [],
+      "group": "douala_6",
+      "kind": "lieu",
+      "status": "nom_documente",
+      "scope": "nouveau_catalogue",
+      "source_ids": [
+        "pdu_carte"
+      ],
+      "geometry": null,
+      "navigable": false,
+      "tile_ids": []
+    }
+  ],
+  "corridor_candidates": [
+    {
+      "id": "dla.corridor.wouri_crossing",
+      "label": "Franchissements du Wouri",
+      "reference_ids": [
+        "dla.ref.wouri",
+        "dla.ref.pont_wouri_1",
+        "dla.ref.pont_wouri_2"
+      ],
+      "evidence_type": "documented_infrastructure",
+      "source_ids": [
+        "afdwouri",
+        "mintp_pont_2026"
+      ],
+      "note": "Deux ouvrages documentés ; liaison Deïdo–Bonabéri à géoréférencer, accès, sens et modes à vérifier.",
+      "geometry": null,
+      "navigable": false
+    },
+    {
+      "id": "dla.corridor.ouest_bonassama_ndobo",
+      "label": "Pénétrante ouest : Bonassama–Ndobo Rail",
+      "reference_ids": [
+        "dla.ref.bonassama",
+        "dla.ref.ndobo_rail"
+      ],
+      "evidence_type": "documented_procurement",
+      "source_ids": [
+        "cud_ouest"
+      ],
+      "note": "Intitulé d'un programme de travaux ; aucun axe routable ni continuité actuelle vérifiés.",
+      "geometry": null,
+      "navigable": false
+    },
+    {
+      "id": "dla.corridor.pk13_lendi",
+      "label": "Liaison PK13–Logbessou–Lendi–Bangué",
+      "reference_ids": [
+        "dla.ref.pk13",
+        "dla.ref.logbessou",
+        "dla.ref.lendi",
+        "dla.ref.bangue"
+      ],
+      "evidence_type": "documented_procurement",
+      "source_ids": [
+        "armp_lendi"
+      ],
+      "note": "Intitulé d'un programme de travaux ; aucun axe routable ni continuité actuelle vérifiés.",
+      "geometry": null,
+      "navigable": false
+    },
+    {
+      "id": "dla.corridor.ndokoti_petit_pays",
+      "label": "Ndokoti–Ndogbong–Missoké–Rond-point Petit Pays",
+      "reference_ids": [
+        "dla.ref.ndokoti",
+        "dla.ref.ndogbong",
+        "dla.ref.missoke",
+        "dla.ref.petit_pays"
+      ],
+      "evidence_type": "documented_procurement",
+      "source_ids": [
+        "bm_pmud_2026"
+      ],
+      "note": "Intitulé d'un programme de travaux ; aucun axe routable ni continuité actuelle vérifiés.",
+      "geometry": null,
+      "navigable": false
+    },
+    {
+      "id": "dla.corridor.pk14_pk17",
+      "label": "PK14–PK17",
+      "reference_ids": [
+        "dla.ref.pk14",
+        "dla.ref.pk17"
+      ],
+      "evidence_type": "documented_procurement",
+      "source_ids": [
+        "bm_pmud_2026"
+      ],
+      "note": "Intitulé d'un programme de travaux ; aucun axe routable ni continuité actuelle vérifiés.",
+      "geometry": null,
+      "navigable": false
+    },
+    {
+      "id": "dla.corridor.pk12_nyalla",
+      "label": "PK12–passage à niveau Nyalla",
+      "reference_ids": [
+        "dla.ref.pk12",
+        "dla.ref.nyalla_rail"
+      ],
+      "evidence_type": "documented_procurement",
+      "source_ids": [
+        "bm_pmud_2026"
+      ],
+      "note": "Intitulé d'un programme de travaux ; aucun axe routable ni continuité actuelle vérifiés.",
+      "geometry": null,
+      "navigable": false
+    },
+    {
+      "id": "dla.corridor.logbaba_ndokoti",
+      "label": "Total Logbaba–Ndokoti",
+      "reference_ids": [
+        "dla.ref.total_logbaba",
+        "dla.ref.ndokoti"
+      ],
+      "evidence_type": "documented_procurement",
+      "source_ids": [
+        "bm_pmud_2026"
+      ],
+      "note": "Intitulé d'un programme de travaux ; aucun axe routable ni continuité actuelle vérifiés.",
+      "geometry": null,
+      "navigable": false
+    },
+    {
+      "id": "dla.corridor.logbaba_yassa",
+      "label": "Total Logbaba–Tradex Yassa",
+      "reference_ids": [
+        "dla.ref.total_logbaba",
+        "dla.ref.tradex_yassa"
+      ],
+      "evidence_type": "documented_procurement",
+      "source_ids": [
+        "bm_pmud_2026"
+      ],
+      "note": "Intitulé d'un programme de travaux ; aucun axe routable ni continuité actuelle vérifiés.",
+      "geometry": null,
+      "navigable": false
+    },
+    {
+      "id": "dla.corridor.yassa_japoma",
+      "label": "Tradex Yassa–Stade Japoma",
+      "reference_ids": [
+        "dla.ref.tradex_yassa",
+        "dla.ref.stade_japoma"
+      ],
+      "evidence_type": "documented_procurement",
+      "source_ids": [
+        "bm_pmud_2026"
+      ],
+      "note": "Intitulé d'un programme de travaux ; aucun axe routable ni continuité actuelle vérifiés.",
+      "geometry": null,
+      "navigable": false
+    }
+  ],
+  "unresolved_requests": [
+    {
+      "id": "dla.pending.pk30",
+      "label": "PK30",
+      "status": "limite_a_verifier",
+      "issue": "Le marché PK30 Carrefour Tondé–Tondé village situe son chantier dans Yabassi (Nkam) ; le nom PK30 est ambigu. Vérifier référentiel PK, limite Wouri/Nkam et repère visé avant inclusion.",
+      "source_ids": [
+        "armp_pk30"
+      ],
+      "geometry": null,
+      "navigable": false
+    },
+    {
+      "id": "dla.pending.somewhere",
+      "label": "Somewhere / Someware",
+      "status": "identification_a_confirmer",
+      "issue": "Lieu évoqué par le propriétaire près du marché, côté ouest du Wouri. Demander l'adresse ou la photo de l'enseigne ; ne présumer ni nom, ni coordonnées, ni établissement.",
+      "source_ids": [],
+      "geometry": null,
+      "navigable": false
+    },
+    {
+      "id": "dla.pending.pk_network",
+      "label": "Autres points PK jusqu'aux limites vérifiées",
+      "status": "inventaire_a_completer",
+      "issue": "Ne pas confondre numéros PK relatifs à des axes différents, ni extrapoler PK manquants à partir de la distance nominale.",
+      "source_ids": [],
+      "geometry": null,
+      "navigable": false
+    }
+  ],
+  "fictional_game_locations": [
+    {
+      "id": "vv.test.akwa_block_01",
+      "label": "Îlot expérimental inspiré d'Akwa",
+      "status": "fiction",
+      "reference_hint": "dla.ref.akwa",
+      "georeferenced": false,
+      "notes": "Prototype 180 m existant ; aucune coordonnée géographique ou voie réelle n'est attestée, conserver distinct de la future carte."
+    }
+  ],
+  "streaming_contract": {
+    "status": "proposal_not_runtime",
+    "coordinate_system": null,
+    "anchor": null,
+    "tile_size_m": 128,
+    "simulation_ring_cells": 1,
+    "preload_ring_cells": 2,
+    "retain_ring_cells": 3,
+    "enable_origin_shift_only_after_benchmark": true,
+    "tile_id_format": "dla/tile/v1/{ix}/{iz}",
+    "runtime_tiles": [],
+    "runtime_nodes": [],
+    "runtime_edges": []
+  }
+}

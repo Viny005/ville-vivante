@@ -1,0 +1,44 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+OK • population commune de 600 habitants
+OK • population contient adultes et mineurs pour tester
+OK • association explicite employeurs et graine
+OK • graine incorrecte rejetée
+OK • deux employeurs non distingués refusés
+OK • lieu de travail inconnu refusé
+OK • identité mineure refusée malgré employeur
+OK • identités inexistantes refusées
+OK • employeur sans lieu compatible refusé sans mutation
+OK • embauche explicite d'un adulte de la population
+OK • identité stable et âge lus dans la population
+OK • rejeu d'embauche sans doublon
+OK • intersections horaires exactes, pause déjeuner exclue
+OK • lecture de présence sans nouvelle dette
+OK • jour de repos du contrat
+OK • revenu historique exclu même jour de repos contractuel
+OK • présence sans contrat signé refusée
+OK • option de paie estimée désactivée par défaut
+OK • journée courante non enregistrée
+OK • ancienne économie disponible en parallèle pour contrôle
+OK • opt-in explicite de la présence prévue après journée close
+OK • créance au prorata mais aucun paiement confirmé
+OK • aucune mutation des revenus de l'économie existante
+OK • rejeu de présence idempotent
+OK • jour de repos ne crée aucune absence rémunérée
+OK • rupture libère exclusion salaire historique à date effective
+OK • rupture conserve dette salariale
+OK • pas de présence après rupture
+OK • adaptateur population entière
+OK • adultes travailleurs de la population vérifiés, tous les mineurs rejetés
+OK • une exclusion explicite par contrat signé (jamais par métier seul)
+OK • présences sur population entière bornées par contrats
+OK • paies dues uniquement aux présences positives
+OK • aucune paie effectivement acquittée
+Population 600 : 298 contrats de test, 190 mineurs exclus, 102492 minutes prévues ; exécution 174 ms
+OK • restauration du journal emploi étendu
+OK • réattachement et exclusions après restauration
+OK • contrat brut signé avec identité inconnue détecté
+OK • âge signé incohérent détecté au raccord
+OK • contrat brut avec employeur incohérent détecté
+OK • régénération de ville détectée après attachement
+BILAN ADAPTATEUR EMPLOI HABITANTS : 40 réussis / 0 échecs

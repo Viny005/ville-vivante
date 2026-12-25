@@ -1,0 +1,21 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+OK • agrégat neuf avec deux boutiques
+OK • stocks initiaux séparés
+OK • achat joueur intégré
+OK • rejeu du même achat
+OK • même événement local, autre joueur
+OK • même événement local, autre boutique
+OK • commande modifiée refusée
+OK • restauration coordonnée des trois systèmes
+OK • rejeu après restauration globale
+OK • débit orphelin refuse la restauration entière
+OK • mauvaise boutique détectée
+OK • registre incomplet refusé
+OK • sauvegarde atomique économique
+OK • relecture complète depuis disque
+OK • version suivante et secours enregistré
+OK • simulation corruption sémantique du primaire
+OK • secours choisi selon validation sémantique
+OK • sauvegarde refusée si achat orphelin
+BILAN AGREGAT ECONOMIQUE : 18 réussis / 0 échecs

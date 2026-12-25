@@ -1,0 +1,37 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+OK • module F2 valide
+OK • réserve démarre à zéro, aucun capital fictif créé
+OK • apport atomique depuis banque
+OK • apport depuis Mobile Money fictif
+OK • retrait atomique vers espèces
+OK • apports et retraits rejouables sans duplication
+OK • identifiant réutilisé autrement refusé
+OK • fonds insuffisants refuser sans mutation
+OK • plafond de réserve et plafond par mouvement
+OK • mouvements mal formés refusés
+OK • aucune réinitialisation d'une réserve active
+OK • nouvelle réserve avec journal existant refusée
+OK • identifiants non ambigus
+OK • mêmes commandes isolées par entreprise
+OK • conservation totale de deux entreprises
+OK • F2 modifie les règles et non les soldes
+OK • anciens mouvements restent idempotents après F2
+OK • retraits désactivés et apports au-dessus du nouveau plafond refusés
+OK • F2 invalide laisse les anciennes règles
+OK • retrait possible pour diminuer la réserve au-dessus du plafond
+OK • restauration JSON couplée, journal historique conservé
+OK • pas de double retrait après chargement
+OK • solde de réserve falsifié refusé
+OK • duplicate dans le journal refusé
+OK • restauration pour mauvaise identité refusée
+OK • portefeuille sans écritures appariées refusé
+OK • écriture orpheline du portefeuille refusée
+OK • simulation écriture extérieure désynchronisée
+OK • transfert refusé si journal désynchronisé
+OK • réserve d'un propriétaire avec compte bancaire saturé
+OK • plafond du portefeuille : retrait atomiquement refusé
+OK • sauvegarde couplée sur disque
+OK • restauration couplée sur disque
+OK • rapport de réserve réconcilié
+BILAN FINANCEMENT : 34 réussis / 0 échecs

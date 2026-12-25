@@ -1,0 +1,47 @@
+test_arrondissement_manquant (test_validate_sectors.CatalogueTests.test_arrondissement_manquant) ... ok
+test_baseline_identique_acceptee (test_validate_sectors.CatalogueTests.test_baseline_identique_acceptee) ... ok
+test_catalogue_reel_documentaire_pas_routable (test_validate_sectors.CatalogueTests.test_catalogue_reel_documentaire_pas_routable) ... ok
+test_champ_runtime_ajoute_hors_contrat (test_validate_sectors.CatalogueTests.test_champ_runtime_ajoute_hors_contrat) ... ok
+test_cle_json_dupliquee_refusee_avant_validation (test_validate_sectors.CatalogueTests.test_cle_json_dupliquee_refusee_avant_validation) ... ok
+test_cle_racine_manquante (test_validate_sectors.CatalogueTests.test_cle_racine_manquante) ... ok
+test_cli_contrat_documentaire_et_runtime (test_validate_sectors.CatalogueTests.test_cli_contrat_documentaire_et_runtime) ... ok
+test_cli_fichier_invalide (test_validate_sectors.CatalogueTests.test_cli_fichier_invalide) ... ok
+test_corridor_au_moins_deux_references (test_validate_sectors.CatalogueTests.test_corridor_au_moins_deux_references) ... ok
+test_corridor_extremites_distinctes (test_validate_sectors.CatalogueTests.test_corridor_extremites_distinctes) ... ok
+test_corridor_ne_peut_devenir_routable (test_validate_sectors.CatalogueTests.test_corridor_ne_peut_devenir_routable) ... ok
+test_corridor_reference_inconnue (test_validate_sectors.CatalogueTests.test_corridor_reference_inconnue) ... ok
+test_date_consultation_iso (test_validate_sectors.CatalogueTests.test_date_consultation_iso) ... ok
+test_demande_pending_source_facultative_mais_jamais_routable (test_validate_sectors.CatalogueTests.test_demande_pending_source_facultative_mais_jamais_routable) ... ok
+test_fiction_reference_inconnue (test_validate_sectors.CatalogueTests.test_fiction_reference_inconnue) ... ok
+test_fiction_separee_georeferencee_interdite (test_validate_sectors.CatalogueTests.test_fiction_separee_georeferencee_interdite) ... ok
+test_groupes_ne_sont_pas_administratifs (test_validate_sectors.CatalogueTests.test_groupes_ne_sont_pas_administratifs) ... ok
+test_id_ancien_supprime_avec_baseline (test_validate_sectors.CatalogueTests.test_id_ancien_supprime_avec_baseline) ... ok
+test_id_avec_espaces_ou_accents (test_validate_sectors.CatalogueTests.test_id_avec_espaces_ou_accents) ... ok
+test_id_duplique (test_validate_sectors.CatalogueTests.test_id_duplique) ... ok
+test_id_hors_namespace (test_validate_sectors.CatalogueTests.test_id_hors_namespace) ... ok
+test_licence_n_est_pas_evidence_toponymique (test_validate_sectors.CatalogueTests.test_licence_n_est_pas_evidence_toponymique) ... ok
+test_limite_polygone_non_documentee (test_validate_sectors.CatalogueTests.test_limite_polygone_non_documentee) ... ok
+test_nan_et_infinis_refuses (test_validate_sectors.CatalogueTests.test_nan_et_infinis_refuses) ... ok
+test_nom_documente_sans_source (test_validate_sectors.CatalogueTests.test_nom_documente_sans_source) ... ok
+test_pas_de_crs_sans_import (test_validate_sectors.CatalogueTests.test_pas_de_crs_sans_import) ... ok
+test_pas_de_fausse_declaration_import_osm (test_validate_sectors.CatalogueTests.test_pas_de_fausse_declaration_import_osm) ... ok
+test_point_mondialement_impossible_aussi_refuse (test_validate_sectors.CatalogueTests.test_point_mondialement_impossible_aussi_refuse) ... ok
+test_point_valide_mondialement_mais_non_atteste (test_validate_sectors.CatalogueTests.test_point_valide_mondialement_mais_non_atteste) ... ok
+test_repere_non_navigable (test_validate_sectors.CatalogueTests.test_repere_non_navigable) ... ok
+test_schema_version_bool_rejete (test_validate_sectors.CatalogueTests.test_schema_version_bool_rejete) ... ok
+test_scope_autres_villes_interdit (test_validate_sectors.CatalogueTests.test_scope_autres_villes_interdit) ... ok
+test_source_id_duplique_dans_liste (test_validate_sectors.CatalogueTests.test_source_id_duplique_dans_liste) ... ok
+test_source_inadaptee_a_la_qualification_corridor (test_validate_sectors.CatalogueTests.test_source_inadaptee_a_la_qualification_corridor) ... ok
+test_source_reference_absente (test_validate_sectors.CatalogueTests.test_source_reference_absente) ... ok
+test_streaming_anneaux_non_monotones (test_validate_sectors.CatalogueTests.test_streaming_anneaux_non_monotones) ... ok
+test_streaming_pas_de_noeud_ni_arete_runtime (test_validate_sectors.CatalogueTests.test_streaming_pas_de_noeud_ni_arete_runtime) ... ok
+test_streaming_pas_de_tuile_ni_ancre_geographique (test_validate_sectors.CatalogueTests.test_streaming_pas_de_tuile_ni_ancre_geographique) ... ok
+test_streaming_taille_booleenne (test_validate_sectors.CatalogueTests.test_streaming_taille_booleenne) ... ok
+test_structure_liste_malformee_sans_crash (test_validate_sectors.CatalogueTests.test_structure_liste_malformee_sans_crash) ... ok
+test_tuiles_a_zero (test_validate_sectors.CatalogueTests.test_tuiles_a_zero) ... ok
+test_url_non_https_ou_identifiants (test_validate_sectors.CatalogueTests.test_url_non_https_ou_identifiants) ... ok
+
+----------------------------------------------------------------------
+Ran 42 tests in 0.287s
+
+OK

@@ -1,0 +1,46 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+OK • slot vide signalé
+OK • lecture d'un slot vide sans création de dossier
+OK • slots hors plage, flottants, booléens et chemin refusés
+OK • dossiers non autorisés et traversée refusés
+OK • payload vide/invalide refusé sans création de dossier
+OK • types non JSON, clés non textuelles et nombres hors limites refusés
+OK • structure cyclique refusée sans sérialisation
+OK • chaîne trop longue refusée
+OK • profondeur excessive refusée
+OK • validation sémantique optionnelle appliquée
+OK • nombre de nœuds excessif refusé
+OK • payload JSON trop volumineux refusé
+OK • première sauvegarde valide
+OK • première écriture sans copie inutile
+OK • aller-retour JSON et Unicode, nombres entiers normalisés
+OK • mutation du retour sans effet sur le fichier
+OK • remplacement du primaire valide
+OK • copie exacte de la précédente sauvegarde
+OK • slots 2 et 3 enregistrables
+OK • isolation des trois slots
+OK • entrée invalide préserve primaire et secours
+OK • simulation corruption syntaxique
+OK • copie de secours en lecture seule après corruption
+OK • aucun écrasement implicite d'un primaire corrompu
+OK • restauration de secours explicite
+OK • primaire réparé, secours conservé
+OK • pas de restauration sur un primaire valide
+OK • sauvegarde reprise après récupération
+OK • empreinte incohérente détectée
+OK • version future refusée, fallback
+OK • primaire absent, fallback
+OK • primaire absent et secours: restauration explicite
+OK • fichier trop volumineux ignoré
+OK • deux copies illisibles signalées
+OK • aucun secours incohérent ne peut être restauré
+OK • lecture sémantique invalide refusée
+OK • validation échouée sans mutation du slot
+OK • aucun fichier temporaire résiduel
+OK • nettoyage test slot-1.bak
+OK • nettoyage test slot-1.json
+OK • nettoyage test slot-2.json
+OK • nettoyage test slot-3.json
+OK • dossier jetable supprimé
+BILAN SAUVEGARDES : 43 réussis / 0 échecs

@@ -1,0 +1,46 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+OK • module F2 compatible
+OK • capital fictif initial
+OK • réapprovisionnement selon F2
+OK • deux achats à coûts différents
+OK • coût du stock exact
+OK • pas de réapprovisionnement inutile
+OK • vente avec prix fourni
+OK • coût moyen avec reliquat entier
+OK • rejeu vente sans double crédit
+OK • rejeu différent rejeté
+OK • pas de rupture de stock négative
+OK • plafond et caisse protégés
+OK • identifiant réservé et prix nul refusés
+OK • seuil atteint : quantité vers cible
+OK • dernier stock vend le reliquat
+OK • bénéfice égal à recettes moins coût exact
+OK • frais journaliers débités
+OK • F2 ne réinitialise pas le patrimoine
+OK • jour clos non redébité après F2
+OK • jour manquant détecté
+OK • nouveau coût au prochain jour
+OK • identité comptable actifs = capital + bénéfice
+OK • relecture JSON et replay du journal
+OK • rejeu de vente après chargement
+OK • caisse incohérente refusée atomiquement
+OK • doublon journal refusé
+OK • configuration incohérente rejetée
+OK • fonds insuffisants : suspension sans dette ni solde négatif
+OK • achat suspendu
+OK • reprise possible si les frais diminuent
+OK • vente à perte possible
+OK • perte comptabilisée correctement
+OK • stock gratuit et vente valide
+OK • mise sur disque
+OK • relecture disque fidèle
+OK • heure de réapprovisionnement respectée
+OK • commande partielle selon caisse
+OK • vente libère de la caisse
+OK • pas de seconde commande le même jour
+OK • rejeu réapprovisionnement après sauvegarde
+OK • identifiant automatique réservé
+OK • réapprovisionnement le lendemain
+OK • jours non clôturés refusés
+BILAN COMMERCES : 43 réussis / 0 échecs
