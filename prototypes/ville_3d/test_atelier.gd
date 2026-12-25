@@ -62,6 +62,18 @@ func settings() -> void:
     v2.version = 2
     v2.names[1] = "Nom gardé"
     check(c.apply(v2) and c.data.version==3 and c.data.names[1]=="Nom gardé" and c.data.modules==Registre.defaults(),"migration v2 vers v3 sans perte")
+    # Vrais fichiers enregistrés par les deux versions 2 qui ont existé.
+    var officiel := Config.new()
+    check(officiel.load_file("res://profils_anciens/v2_officiel.json") and officiel.data.names[1]=="Nom gardé" and is_equal_approx(officiel.data.weather.wind,.4) and officiel.data.modules==Registre.defaults(),"profil v2 officiel repris")
+    var ancien := Config.new()
+    check(ancien.load_file("res://profils_anciens/v2_intermediaire.json") and ancien.data.names[1]=="Nom gardé","profil v2 intermédiaire repris")
+    var flotte: Array = ancien.data.modules.vehicules.flotte
+    check(flotte[1].plaque=="DLA 12 A" and flotte[1].couleur=="#112233" and flotte[1].taxi and not flotte[2].taxi,"plaque, peinture et modèle transférés")
+    check(flotte.all(func(v): return is_equal_approx(v.vitesse,36.0) and v.solidite==200) and ancien.data.modules.joueur.champ==80,"vitesse, solidité et champ de vision transférés")
+    check(not ancien.data.visuals.has("cars") and not ancien.data.graphics.has("champ"),"anciennes clés retirées")
+    var brut: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://profils_anciens/v2_intermediaire.json"))
+    brut.visuals.cars[3].plate = brut.visuals.cars[2].plate
+    check(ancien.apply(brut) and ancien.data.modules.vehicules.flotte[3].plaque!=ancien.data.modules.vehicules.flotte[2].plaque,"anciennes plaques identiques départagées")
     var d: Dictionary = c.data.duplicate(true)
     d.modules.mission.recompense = 2250
     d.modules.secteurs.coupures.append({"id":"ligne_9","titre":"Travaux","secteur":"bureaux","genre":"road","jour":2,"debut":600,"duree":90,"chaque_semaine":true})
@@ -72,7 +84,8 @@ func settings() -> void:
     DirAccess.remove_absolute(chemin)
     var avant: Dictionary = c.data.duplicate(true)
     for faux in [["prix négatif",func(x): x.modules.mission.recompense = -5],["couleur invalide",func(x): x.modules.vehicules.flotte[0].couleur = "rouge"],
-            ["plaque en double",func(x): x.modules.vehicules.flotte[1].plaque = x.modules.vehicules.flotte[0].plaque],["heure impossible",func(x): x.modules.secteurs.secteurs[0].ouverture = -1],
+            ["plaque en double",func(x): x.modules.vehicules.flotte[1].plaque = x.modules.vehicules.flotte[0].plaque],["plaque en double à une espace près",func(x): x.modules.vehicules.flotte[1].plaque = " VV 0001"],["plaque en double à la casse près",func(x): x.modules.vehicules.flotte[1].plaque = "vv 0001"],
+            ["heure impossible",func(x): x.modules.secteurs.secteurs[0].ouverture = -1],
             ["fermeture avant ouverture",func(x): x.modules.secteurs.secteurs[0].fermeture = 10],["identifiant en double",func(x): x.modules.passants.personnes[1].id = "joel"],
             ["texte vide",func(x): x.modules.passants.personnes[0].nom = "  "],["type inattendu",func(x): x.modules.tarifs = 12],["flotte vide",func(x): x.modules.vehicules.flotte = []]]:
         var x: Dictionary = avant.duplicate(true)
@@ -91,6 +104,19 @@ func workshop() -> void:
     e.recherche.text = "récompense"
     e._filtrer("récompense")
     check(e.entrees.mission.visible and not e.entrees.vehicules.visible and e.page=="mission","recherche d'un réglage")
+    # Rétablir une page garde les saisies des autres, même invalides.
+    e.recherche.text = ""
+    e._filtrer("")
+    e.event_fields[0].start.text = "99:99"
+    e.name_fields[0].text = ""
+    e.duration_fields.day_minutes.value = 90
+    e.montrer("temps")
+    e._retablir_page()
+    check(e.duration_fields.day_minutes.value==60 and e.page=="temps" and e.event_fields[0].start.text=="99:99" and e.name_fields[0].text.is_empty(),"rétablir une page ne touche pas aux autres")
+    e.montrer("vehicules")
+    var avant_retour: int = e.collect().modules.vehicules.flotte.size()
+    e._retablir_page()
+    check(avant_retour==6 and JSON.stringify(e._extrait(e.collect(),"vehicules"))==JSON.stringify(e._extrait(Config.defaults(),"vehicules")) and e.collect().events[0].start<0,"page de module rétablie seule")
     world.close_config_editor()
     var passant: CharacterBody3D = world.pedestrians.par_id.joel
     var lieu: Vector3 = passant.position
@@ -125,6 +151,12 @@ func workshop() -> void:
     check(world.traffic.vehicles.size()==6 and world.traffic.vehicles[5].plate_id=="VV 0077","véhicule ajouté, véhicule retiré")
     await frames(60)
     check(world.traffic.vehicles.all(func(v): return absf(v.position.z)<=83.0),"nouvelle flotte en circulation")
+    # Un habitant sur la chaussée compte aussi quand la flotte est refaite.
+    var habitant: CharacterBody3D = world.residents.people[0]
+    habitant.position = Vector3(-2.15,habitant.position.y,-61)
+    var occupee: float = habitant.position.z
+    await edit(func(d): d.modules.vehicules.flotte[0].plaque = "VV 0099")
+    check(world.traffic.vehicles.all(func(v): return absf(v.position.x+2.15)>1.6 or absf(v.position.z-occupee)>4.0),"aucun véhicule posé sur un habitant")
     # Les tests tournent sans profil : rien n'a été écrit chez le joueur.
     await edit(func(d): d.modules = Registre.defaults())
 

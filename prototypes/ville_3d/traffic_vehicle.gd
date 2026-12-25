@@ -22,9 +22,20 @@ var direction := 1.0
 var lane := 0.0
 var is_taxi := false
 var solidite := 1.0   ## réglage F2 : 2.0 = deux fois moins de dégâts
+## Hors de la rue, faute de place libre : invisible, sans collision, ignoré.
+var en_attente := false
 const HALF_LENGTH := 2.18
 const HALF_WIDTH := .92
 const WHEEL_RADIUS := .33
+
+func attendre(oui: bool) -> void:
+    if oui==en_attente:
+        return
+    en_attente = oui
+    visible = not oui
+    speed = 0.0
+    for enfant in find_children("*","CollisionShape3D",true,false):
+        enfant.disabled = oui
 
 func material(color: Color, roughness: float, metallic: float = 0.0) -> StandardMaterial3D:
     var result := StandardMaterial3D.new()

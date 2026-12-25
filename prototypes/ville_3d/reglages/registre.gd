@@ -28,7 +28,9 @@ static func valider(valeurs: Variant, ou: Array = []) -> String:
             continue
         var faute := Schema.valider(m.schema(),valeurs[m.CLE],ou)
         if faute.is_empty() and m.has_method("coherence"):
-            faute = m.coherence(valeurs[m.CLE])
+            # Sur les valeurs telles qu'elles seront enregistrées : deux textes qui ne
+            # diffèrent que par une espace deviennent identiques.
+            faute = m.coherence(Schema.normaliser(m.schema(),m.defaults(),valeurs[m.CLE]))
         if not faute.is_empty():
             ou.push_front(m.CLE)
             return "%s. %s" % [m.TITRE,faute]

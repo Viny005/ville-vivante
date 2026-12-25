@@ -22,6 +22,8 @@ var sign_fields: Array[LineEdit] = []
 var event_fields: Array[Dictionary] = []
 var visual_fields: Dictionary = {}
 var lecteurs: Dictionary = {}        ## module -> fonction qui relit la page
+## Pages propres à l'atelier ; celles des modules viennent de Registre.
+const PAGES := {"protagonistes":"Personnages principaux","temps":"Temps et rythme","meteo":"Météo et ambiance","graphismes":"Graphismes","rue":"Rue et enseignes","modeles":"Modèles détaillés","rencontres":"Rencontres spontanées"}
 var pages: Dictionary = {}           ## clé -> VBoxContainer
 var entrees: Dictionary = {}         ## clé -> bouton du sommaire
 var page := "protagonistes"
@@ -474,29 +476,30 @@ func _arrondir(v: Variant) -> Variant:
         return res
     return v
 
+## Ne refait que la page affichée : les saisies des autres pages, même encore
+## invalides, restent telles quelles.
 func _retablir_page() -> void:
-    var d := collect()
     var neuf := Config.defaults()
     match page:
-        "protagonistes": d.names = neuf.names
+        "protagonistes": draft.names = neuf.names
         "temps":
             for k in ["day_minutes","probe_gap","global_gap","speaker_gap"]:
-                d[k] = neuf[k]
-        "meteo": d.weather = neuf.weather
-        "graphismes": d.graphics = neuf.graphics
-        "rue": d.architecture = neuf.architecture
-        "modeles": d.visuals = neuf.visuals
-        "rencontres": d.events = neuf.events
-        _: d.modules[page] = neuf.modules[page]
-    # Une heure mal saisie ailleurs ne doit pas empêcher de reconstruire la page.
-    for i in d.events.size():
-        for k in ["start","end"]:
-            if d.events[i][k]<0:
-                d.events[i][k] = base.events[i][k]
-    for m in Registre.modules():
-        if not Schema.valider(m.schema(),d.modules[m.CLE]).is_empty():
-            d.modules[m.CLE] = base.modules[m.CLE]
-    _remplir(d)
+                draft[k] = neuf[k]
+        "meteo": draft.weather = neuf.weather
+        "graphismes": draft.graphics = neuf.graphics
+        "rue": draft.architecture = neuf.architecture
+        "modeles": draft.visuals = neuf.visuals
+        "rencontres": draft.events = neuf.events
+        _: draft.modules[page] = neuf.modules[page]
+    _construction = true
+    for child in pages[page].get_children():
+        pages[page].remove_child(child)
+        child.queue_free()
+    feedback.text = ""
+    _garnir(page)
+    _construction = false
+    _filtrer(recherche.text)
+    _comparer()
 
 # --- Contenu ---------------------------------------------------------------
 
@@ -516,61 +519,73 @@ func _remplir(data: Dictionary) -> void:
     pages.clear()
     entrees.clear()
     lecteurs.clear()
-    name_fields.clear()
-    duration_fields.clear()
-    weather_fields.clear()
-    graphics_fields.clear()
-    architecture_fields.clear()
-    sign_fields.clear()
-    event_fields.clear()
-    visual_fields.clear()
     feedback.text = ""
-    _page("protagonistes","Personnages principaux")
-    for i in draft.names.size():
-        name_fields.append(_field(form,"Protagoniste %d" % (i+1),draft.names[i],40))
-    _page("temps","Temps et rythme")
-    duration_fields["day_minutes"] = _number(form,"Durée réelle d'une journée (minutes)",draft.day_minutes,15,240)
-    duration_fields["probe_gap"] = _number(form,"Intervalle de tirage (minutes du jeu)",draft.probe_gap,1,1440)
-    duration_fields["global_gap"] = _number(form,"Repos global entre rencontres (minutes du jeu)",draft.global_gap,0,10080)
-    duration_fields["speaker_gap"] = _number(form,"Repos d'un même passant (minutes du jeu)",draft.speaker_gap,0,10080)
-    _page("meteo","Météo et ambiance")
-    weather_fields["mode"] = _choix(form,"Météo du monde",{"auto":"Automatique","clear":"Ciel dégagé","rain":"Pluie","storm":"Orage"},draft.weather.mode)
-    weather_fields["seed"] = _number(form,"Graine de génération",draft.weather.seed,0,1000000)
-    weather_fields["episode_minutes"] = _number(form,"Durée d'un épisode (minutes du jeu)",draft.weather.episode_minutes,30,720)
-    var captions := {"rain_chance":"Chance de pluie par épisode (%)","storm_chance":"Chance d'orage si pluie (%)","intensity":"Intensité maximale (%)","wetness":"Humidité du sol (%)","wind":"Vent (%)","traffic_factor":"Vitesse relative des voitures sous forte pluie (%)"}
-    for field in captions:
-        weather_fields[field] = _number(form,captions[field],draft.weather[field]*100.0,40 if field=="traffic_factor" else 0,100,.1)
-    weather_fields["fog"] = _number(form,"Brouillard supplémentaire (×1000)",draft.weather.fog*1000.0,0,30,.1)
-    weather_fields["max_drops"] = _number(form,"Budget maximal de gouttes",draft.weather.max_drops,0,800)
-    weather_fields["rain_visible"] = _flag(form,"Afficher les gouttes",draft.weather.rain_visible)
-    weather_fields["puddles"] = _flag(form,"Afficher les flaques",draft.weather.puddles)
-    weather_fields["start_day"] = _number(form,"Jour de l'année au départ (1 à 365)",draft.weather.start_day,1,365)
-    weather_fields["season"] = _flag(form,"Pluies selon les saisons de Douala",draft.weather.season,"Remplace la chance de pluie")
-    _page("graphismes","Graphismes")
-    for key in Rendu.OPTIONS:
-        graphics_fields[key] = _flag(form,Rendu.OPTIONS[key].titre,draft.graphics[key])
-    for key in Rendu.CHAMPS:
-        var champ: Dictionary = Rendu.CHAMPS[key]
-        var facteur: float = champ.get("affichage",1.0)
-        graphics_fields[key] = _number(form,champ.titre,draft.graphics[key]*facteur,champ.min*facteur,champ.max*facteur,champ.pas)
-    _page("rue","Rue et enseignes")
-    architecture_fields["detailed"] = _flag(form,"Bâtiments et arbres détaillés",draft.architecture.detailed,"Au prochain lancement")
-    architecture_fields["grime"] = _number(form,"Usure des façades (%)",draft.architecture.grime*100.0,0,100,1)
-    for i in draft.architecture.signs.size():
-        sign_fields.append(_field(form,"Enseigne %d" % (i+1),draft.architecture.signs[i],32))
-    _page("modeles","Modèles détaillés")
-    _populate_visuals()
-    _page("rencontres","Rencontres spontanées")
-    _label(form,"Des heures identiques signifient toute la journée. La probabilité ne s'applique qu'aux tirages possibles.")
-    for i in draft.events.size():
-        _rencontre(i)
+    for cle in PAGES:
+        _page(cle,PAGES[cle])
+        _garnir(cle)
     for m in Registre.modules():
         _page(m.CLE,m.TITRE)
-        lecteurs[m.CLE] = _champs(form,m.schema(),draft.modules[m.CLE])
+        _garnir(m.CLE)
     montrer(page if pages.has(page) else "protagonistes")
     _construction = false
     _filtrer(recherche.text)
     _comparer()
+
+## Construit les champs d'une page à partir du brouillon.
+func _garnir(cle: String) -> void:
+    form = pages[cle]
+    match cle:
+        "protagonistes":
+            name_fields.clear()
+            for i in draft.names.size():
+                name_fields.append(_field(form,"Protagoniste %d" % (i+1),draft.names[i],40))
+        "temps":
+            duration_fields.clear()
+            duration_fields["day_minutes"] = _number(form,"Durée réelle d'une journée (minutes)",draft.day_minutes,15,240)
+            duration_fields["probe_gap"] = _number(form,"Intervalle de tirage (minutes du jeu)",draft.probe_gap,1,1440)
+            duration_fields["global_gap"] = _number(form,"Repos global entre rencontres (minutes du jeu)",draft.global_gap,0,10080)
+            duration_fields["speaker_gap"] = _number(form,"Repos d'un même passant (minutes du jeu)",draft.speaker_gap,0,10080)
+        "meteo":
+            weather_fields.clear()
+            weather_fields["mode"] = _choix(form,"Météo du monde",{"auto":"Automatique","clear":"Ciel dégagé","rain":"Pluie","storm":"Orage"},draft.weather.mode)
+            weather_fields["seed"] = _number(form,"Graine de génération",draft.weather.seed,0,1000000)
+            weather_fields["episode_minutes"] = _number(form,"Durée d'un épisode (minutes du jeu)",draft.weather.episode_minutes,30,720)
+            var captions := {"rain_chance":"Chance de pluie par épisode (%)","storm_chance":"Chance d'orage si pluie (%)","intensity":"Intensité maximale (%)","wetness":"Humidité du sol (%)","wind":"Vent (%)","traffic_factor":"Vitesse relative des voitures sous forte pluie (%)"}
+            for field in captions:
+                weather_fields[field] = _number(form,captions[field],draft.weather[field]*100.0,40 if field=="traffic_factor" else 0,100,.1)
+            weather_fields["fog"] = _number(form,"Brouillard supplémentaire (×1000)",draft.weather.fog*1000.0,0,30,.1)
+            weather_fields["max_drops"] = _number(form,"Budget maximal de gouttes",draft.weather.max_drops,0,800)
+            weather_fields["rain_visible"] = _flag(form,"Afficher les gouttes",draft.weather.rain_visible)
+            weather_fields["puddles"] = _flag(form,"Afficher les flaques",draft.weather.puddles)
+            weather_fields["start_day"] = _number(form,"Jour de l'année au départ (1 à 365)",draft.weather.start_day,1,365)
+            weather_fields["season"] = _flag(form,"Pluies selon les saisons de Douala",draft.weather.season,"Remplace la chance de pluie")
+        "graphismes":
+            graphics_fields.clear()
+            for key in Rendu.OPTIONS:
+                graphics_fields[key] = _flag(form,Rendu.OPTIONS[key].titre,draft.graphics[key])
+            for key in Rendu.CHAMPS:
+                var champ: Dictionary = Rendu.CHAMPS[key]
+                var facteur: float = champ.get("affichage",1.0)
+                graphics_fields[key] = _number(form,champ.titre,draft.graphics[key]*facteur,champ.min*facteur,champ.max*facteur,champ.pas)
+        "rue":
+            architecture_fields.clear()
+            sign_fields.clear()
+            architecture_fields["detailed"] = _flag(form,"Bâtiments et arbres détaillés",draft.architecture.detailed,"Au prochain lancement")
+            architecture_fields["grime"] = _number(form,"Usure des façades (%)",draft.architecture.grime*100.0,0,100,1)
+            for i in draft.architecture.signs.size():
+                sign_fields.append(_field(form,"Enseigne %d" % (i+1),draft.architecture.signs[i],32))
+        "modeles":
+            visual_fields.clear()
+            _populate_visuals()
+        "rencontres":
+            event_fields.clear()
+            _label(form,"Des heures identiques signifient toute la journée. La probabilité ne s'applique qu'aux tirages possibles.")
+            for i in draft.events.size():
+                _rencontre(i)
+        _:
+            for m in Registre.modules():
+                if m.CLE==cle:
+                    lecteurs[cle] = _champs(form,m.schema(),draft.modules[cle])
 
 func _rencontre(i: int) -> void:
     var event: Dictionary = draft.events[i]

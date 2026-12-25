@@ -3,7 +3,7 @@ extends RefCounted
 ## tout module décrit par ces champs, sans code propre à chaque domaine.
 ##
 ## Champ : {"id", "titre", "type", "aide" facultatif, ...}
-##   texte   : max (longueur), vide (autorise un texte vide)
+##   texte   : max (longueur), vide (autorise un texte vide), majuscules
 ##   nombre  : min, max, pas, entier (vrai par défaut)
 ##   pourcent: valeur de 0 à 1, saisie de 0 à 100
 ##   heure   : minute du jour, saisie HH:MM
@@ -94,7 +94,7 @@ static func normaliser(champs: Array, defauts: Dictionary, valeurs: Dictionary) 
             "nombre": v = int(v) if c.get("entier",true) else float(v)
             "heure": v = int(v)
             "pourcent": v = float(v)
-            "texte": v = v.strip_edges()
+            "texte": v = v.strip_edges().to_upper() if c.get("majuscules",false) else v.strip_edges()
             "jours":
                 v = v.map(func(j): return int(j))
                 v.sort()
