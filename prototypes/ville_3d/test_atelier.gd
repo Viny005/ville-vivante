@@ -71,6 +71,11 @@ func settings() -> void:
     check(flotte[1].plaque=="DLA 12 A" and flotte[1].couleur=="#112233" and flotte[1].taxi and not flotte[2].taxi,"plaque, peinture et modèle transférés")
     check(flotte.all(func(v): return is_equal_approx(v.vitesse,36.0) and v.solidite==200) and ancien.data.modules.joueur.champ==80,"vitesse, solidité et champ de vision transférés")
     check(not ancien.data.visuals.has("cars") and not ancien.data.graphics.has("champ"),"anciennes clés retirées")
+    var espaces: Dictionary = c.data.duplicate(true)
+    espaces.modules.vehicules.flotte[1].plaque = "dla  12 a"
+    espaces.modules.passants.personnes[0].reponse = "Bonjour  !"
+    var relue := Config.new()
+    check(relue.apply(espaces) and relue.data.modules.vehicules.flotte[1].plaque=="DLA 12 A" and relue.data.modules.passants.personnes[0].reponse=="Bonjour  !","espaces réduits dans les plaques seulement")
     var brut: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://profils_anciens/v2_intermediaire.json"))
     brut.visuals.cars[3].plate = brut.visuals.cars[2].plate
     check(ancien.apply(brut) and ancien.data.modules.vehicules.flotte[3].plaque!=ancien.data.modules.vehicules.flotte[2].plaque,"anciennes plaques identiques départagées")
@@ -84,7 +89,7 @@ func settings() -> void:
     DirAccess.remove_absolute(chemin)
     var avant: Dictionary = c.data.duplicate(true)
     for faux in [["prix négatif",func(x): x.modules.mission.recompense = -5],["couleur invalide",func(x): x.modules.vehicules.flotte[0].couleur = "rouge"],
-            ["plaque en double",func(x): x.modules.vehicules.flotte[1].plaque = x.modules.vehicules.flotte[0].plaque],["plaque en double à une espace près",func(x): x.modules.vehicules.flotte[1].plaque = " VV 0001"],["plaque en double à la casse près",func(x): x.modules.vehicules.flotte[1].plaque = "vv 0001"],
+            ["plaque en double",func(x): x.modules.vehicules.flotte[1].plaque = x.modules.vehicules.flotte[0].plaque],["plaque en double à une espace près",func(x): x.modules.vehicules.flotte[1].plaque = " VV 0001"],["plaque en double à deux espaces près",func(x): x.modules.vehicules.flotte[1].plaque = "VV  0001"],["plaque en double à la casse près",func(x): x.modules.vehicules.flotte[1].plaque = "vv 0001"],
             ["heure impossible",func(x): x.modules.secteurs.secteurs[0].ouverture = -1],
             ["fermeture avant ouverture",func(x): x.modules.secteurs.secteurs[0].fermeture = 10],["identifiant en double",func(x): x.modules.passants.personnes[1].id = "joel"],
             ["texte vide",func(x): x.modules.passants.personnes[0].nom = "  "],["type inattendu",func(x): x.modules.tarifs = 12],["flotte vide",func(x): x.modules.vehicules.flotte = []]]:

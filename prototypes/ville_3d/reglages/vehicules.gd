@@ -18,7 +18,7 @@ static func schema() -> Array:
         {"id":"facteur_pointe","titre":"Vitesse restante à l'heure de pointe","type":"pourcent"},
         {"id":"facteur_travaux","titre":"Vitesse restante si la route est gênée","type":"pourcent"},
         {"id":"flotte","titre":"Véhicules en circulation","type":"liste","nom":"plaque","ajout":true,"min_lignes":1,"max_lignes":10,"champs":[
-            {"id":"plaque","titre":"Plaque fictive","type":"texte","max":10,"majuscules":true,"defaut":"VV 0000","aide":"Lettres sans accent, chiffres et espaces"},
+            {"id":"plaque","titre":"Plaque fictive","type":"texte","max":10,"majuscules":true,"espaces_simples":true,"defaut":"VV 0000","aide":"Lettres sans accent, chiffres et espaces"},
             {"id":"couleur","titre":"Peinture","type":"couleur","defaut":"#8a8f8c","aide":"Le taxi détaillé reste jaune"},
             {"id":"taxi","titre":"Taxi","type":"bool"},
             {"id":"sens","titre":"Sens de circulation","type":"choix","choix":{"nord":"Aller","sud":"Retour"}},
@@ -47,7 +47,7 @@ static func reprendre(visuels: Variant) -> Dictionary:
             continue
         var ancienne: Dictionary = voitures[i]
         if Visuels.plaque_valide(ancienne.get("plate")):
-            fiche.plaque = ancienne.plate.strip_edges().to_upper()
+            fiche.plaque = " ".join(ancienne.plate.to_upper().split(" ",false))
         if ancienne.get("color") is String and Color.html_is_valid(ancienne.color):
             fiche.couleur = "#"+Color(ancienne.color).to_html(false)
         if Visuels.VEHICULES.has(ancienne.get("model")):

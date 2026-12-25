@@ -79,7 +79,7 @@ Doublons supprimés pendant la réunion :
 
 ## 6. Contrôles
 
-`scripts/verifier-ville.sh` : 53 Python, 17 JavaScript, 507 Godot, aucun échec le 25 décembre 2026. Deux tests ont suivi la suppression des doublons : `test_realisme.gd` lit la flotte dans `modules.vehicules`, `test_rendu.gd` ne compte plus les lumières propres au téléphone.
+`scripts/verifier-ville.sh` : 53 Python, 17 JavaScript, 509 Godot, aucun échec le 25 décembre 2026. Deux tests ont suivi la suppression des doublons : `test_realisme.gd` lit la flotte dans `modules.vehicules`, `test_rendu.gd` ne compte plus les lumières propres au téléphone.
 
 Captures du moteur, en rendu logiciel : [rue et affichage](visuels/version-commune-rue.jpg), [habitants](visuels/version-commune-habitants.jpg), [atelier F2](visuels/version-commune-atelier-f2.jpg).
 
