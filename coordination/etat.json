@@ -1,5 +1,5 @@
 {
-  "version": 26,
+  "version": 27,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -658,7 +658,7 @@
       "titre": "Droits d'auteur, licence et règle de contribution",
       "domaine": "documentation",
       "priorite": 2,
-      "etat": "RESERVEE",
+      "etat": "EN_REVUE",
       "fichiers": [
         "LICENSE",
         "RESSOURCES_TIERCES.md",
@@ -675,8 +675,10 @@
       "generation": 1,
       "porteur": "claude",
       "branche": "claude/project-thread-bgmx48",
-      "expire": "2026-12-25T21:38:44Z",
-      "vu": "2026-12-25T20:08:44Z"
+      "vu": "2026-12-25T20:09:54Z",
+      "sha": "c57b64872b35d5fdd90ecf1f90f5da96e2a604d2",
+      "preuve": "https://github.com/Viny005/ville-vivante/pull/20",
+      "relecteur": "chatgpt"
     }
   }
 }
