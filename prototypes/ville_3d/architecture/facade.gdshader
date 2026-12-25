@@ -39,5 +39,6 @@ void fragment() {
 	ROUGHNESS = mix(clamp(o.g + nu * 0.2 + eau * 0.1, 0.0, 1.0), 0.38, humidite * 0.75);
 	METALLIC = o.b * (1.0 - terre);
 	NORMAL_MAP = texture(relief, UV).rgb;
-	NORMAL_MAP_DEPTH = 1.0;
+	// Le crépi en relief ne doit pas grésiller de loin ni en lumière rasante.
+	NORMAL_MAP_DEPTH = mix(1.0, mix(0.55, 0.12, smoothstep(6.0, 45.0, length(VERTEX))), sol_en_relief);
 }

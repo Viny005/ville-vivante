@@ -14,7 +14,7 @@ const COULEURS := {"fer":["#26282a",.6,.4],"rouille":["#5a3322",.9,.2],"alu":["#
     "reservoir":["#16181a",.5,0.0],"porte_bleue":["#2f5f78",.55,.2],"porte_verte":["#33604a",.55,.2],"porte_brune":["#5b3a28",.7,0.0],"porte_rouge":["#7d2c26",.55,.2],
     "produit_a":["#b7352a",.45,0.0],"produit_b":["#d9a823",.45,0.0],"produit_c":["#2d6a9f",.45,0.0],"produit_d":["#d8d3c4",.5,0.0],
     "enseigne_0":["#1f4f86",.5,0.0],"enseigne_1":["#a8322a",.5,0.0],"enseigne_2":["#2e6b4a",.5,0.0],"enseigne_3":["#b8651d",.5,0.0],
-    "linge_a":["#b23f33",.95,0.0],"linge_b":["#d5d0c2",.95,0.0],"linge_c":["#345f8c",.95,0.0],"linge_d":["#c79a35",.95,0.0],
+    "linge_a":["#8c3b32",.95,0.0],"linge_b":["#c4beb0",.95,0.0],"linge_c":["#3c5470",.95,0.0],"linge_d":["#a8803a",.95,0.0],
     "bidon_a":["#d3a51d",.4,0.0],"bidon_b":["#2f63a0",.4,0.0],"bidon_c":["#cfcdc0",.45,0.0],"bassine_a":["#a83029",.35,0.0],"bassine_b":["#3f8f98",.35,0.0],
     "poteau":["#4b3d30",.95,0.0],"cable":["#0f1011",.8,0.0],"sable":["#a98a5c",1.0,0.0],"verre_lampe":["#e8e2cf",.3,0.0]}
 var fichier := "res://quartiers/donnees/bepanda.json"
@@ -44,6 +44,7 @@ var _demi := 0.0
 var _occupation: Dictionary = {}
 var _ampoules: StandardMaterial3D
 var _herbes: ShaderMaterial
+var _murets: Array[Vector3] = []
 
 func build() -> void:
     donnees = JSON.parse_string(FileAccess.get_file_as_string(fichier))
@@ -260,6 +261,7 @@ func _maisons(b: RefCounted) -> void:
             _occuper(p.x,p.z,r*1.12)
         if m.details:
             _solide(b.repere*Transform3D(Basis.IDENTITY,Vector3(0,h*.5-1.0,0)),Vector3(w,h+2.0,d))
+    _clotures(b,m)
     for lieu: Dictionary in m.boutiques:
         var panneau := Label3D.new()
         panneau.font_size = 72
@@ -269,6 +271,51 @@ func _maisons(b: RefCounted) -> void:
         panneau.visibility_range_end = 70.0
         _decor.add_child(panneau)
         enseignes.append(panneau)
+
+## Murs de clôture en parpaings devant les cours, là où aucun passage n'existe.
+func _clotures(b: RefCounted, m: RefCounted) -> void:
+    var g := RandomNumberGenerator.new()
+    g.seed = hash([int(reglages.graine),"clotures"])
+    var bord := float(donnees.demi_cote)
+    for q: Array in donnees.batiments:
+        var x := float(q[0])
+        var z := float(q[1])
+        if maxf(absf(x),absf(z))>bord or float(q[2])*float(q[3])<30.0 or g.randf()>.6:
+            continue
+        var recul := g.randf_range(2.0,3.4)
+        var haut := g.randf_range(1.25,2.0)
+        var portail := g.randf_range(-.25,.25)*float(q[2])
+        var peint: String = "parpaing" if g.randf()<.7 else m.MURS[g.randi()%m.MURS.size()]
+        var pose := Transform3D(Basis(Vector3.UP,float(q[4])),Vector3(x,0,z))
+        var face := float(q[3])*.5+recul
+        var demi := float(q[2])*.5+.6
+        for bout in [[Vector2(-demi,face),Vector2(portail-.6,face)],[Vector2(portail+.6,face),Vector2(demi,face)],[Vector2(-demi,float(q[3])*.5-.5),Vector2(-demi,face)],[Vector2(demi,float(q[3])*.5-.5),Vector2(demi,face)]]:
+            _pan_cloture(b,pose,bout[0],bout[1],haut,peint)
+        for o: Vector3 in _murets:
+            _occuper(o.x,o.y,o.z)
+        _murets.clear()
+
+func _pan_cloture(b: RefCounted, pose: Transform3D, p: Vector2, q: Vector2, haut: float, matiere: String) -> void:
+    var l := p.distance_to(q)
+    var n := maxi(1,ceili(l/.6))
+    if l<.8:
+        return
+    for k in n+1:
+        var v := p.lerp(q,float(k)/n)
+        var ici := pose*Vector3(v.x,0,v.y)
+        if passage(ici.x,ici.z)>.12 or distance_canal(ici.x,ici.z)<3.0 or not libre(ici.x,ici.z,.12):
+            return
+    var milieu := pose*Vector3((p.x+q.x)*.5,0,(p.y+q.y)*.5)
+    var u := (q-p).normalized()
+    var t := Transform3D(pose.basis*Basis(Vector3.UP,atan2(-u.y,u.x)),Vector3(milieu.x,hauteur(milieu.x,milieu.z),milieu.z))
+    b.repere = t
+    b.boite(matiere,Vector3(-l*.5,-.5,-.075),Vector3(l*.5,haut,.075),"gdar",.35)
+    b.boite("ciment",Vector3(-l*.5-.03,haut,-.10),Vector3(l*.5+.03,haut+.06,.10),"gdhabr")
+    _solide(t*Transform3D(Basis.IDENTITY,Vector3(0,haut*.5,0)),Vector3(l,haut+.4,.2))
+    for k in n+1:
+        var v := p.lerp(q,float(k)/n)
+        var ici := pose*Vector3(v.x,0,v.y)
+        _murets.append(Vector3(ici.x,ici.z,.12))
 
 # --- Canal -------------------------------------------------------------------
 
@@ -580,12 +627,12 @@ func _planter() -> void:
     var densite := float(reglages.vegetation)
     var bord := float(donnees.demi_cote)+25.0
     var arbres := 0
-    for essai in 1400:
-        if arbres>=int(46*densite):
+    for essai in 3000:
+        if arbres>=int(90*densite):
             break
         var x := g.randf_range(-bord,bord)
         var z := g.randf_range(-bord,bord)
-        var petit := arbres%2==1
+        var petit := arbres%3==2
         if passage(x,z)>.05 or distance_canal(x,z)<3.2 or not libre(x,z,1.0 if petit else 2.1):
             continue
         var modele: String = "bananier" if petit else ["manguier_a","palmier_b","manguier_b","badamier","palmier_a"][g.randi()%5]
@@ -597,6 +644,50 @@ func _planter() -> void:
             _solide(Transform3D(Basis.IDENTITY,Vector3(x,hauteur(x,z)+1.5,z)),Vector3(.5,3.4,.5))
         arbres += 1
     _herbe(g,densite)
+    _semis(g)
+
+## Cailloux, sachets et capsules écrasés dans la terre des ruelles.
+func _semis(g: RandomNumberGenerator) -> void:
+    var bord := float(donnees.demi_cote)
+    var teintes := ["#6d5a48","#6d5a48","#574636","#574636","#8b7a66","#c9c6bc","#2f4f78","#26282a","#a33a2e","#6d5a48"]
+    var cases := {}
+    for essai in 26000:
+        var x := g.randf_range(-bord,bord)
+        var z := g.randf_range(-bord,bord)
+        if distance_canal(x,z)<1.75 or not libre(x,z,.05) or g.randf()>.25+passage(x,z)*.5:
+            continue
+        var genre := g.randi()%teintes.size()
+        var plat := genre>=5 and genre<9
+        var e := g.randf_range(.03,.10)*(1.5 if plat else 1.0)
+        var t := Transform3D(Basis.from_euler(Vector3(0 if plat else g.randf()*3.0,g.randf()*TAU,0 if plat else g.randf()*3.0)).scaled(Vector3(e,e*(.08 if plat else .7),e)),Vector3(x,hauteur(x,z)+(.006 if plat else e*.1),z))
+        var cle := Vector2i(floori(x/40),floori(z/40))
+        if not cases.has(cle):
+            cases[cle] = []
+        cases[cle].append([t,Color(teintes[genre])])
+    var caillou := SphereMesh.new()
+    caillou.radius = .5
+    caillou.height = 1.0
+    caillou.radial_segments = 6
+    caillou.rings = 3
+    var matiere := StandardMaterial3D.new()
+    matiere.vertex_color_use_as_albedo = true
+    matiere.vertex_color_is_srgb = true
+    matiere.roughness = .9
+    caillou.material = matiere
+    for cle in cases:
+        var lot := MultiMesh.new()
+        lot.transform_format = MultiMesh.TRANSFORM_3D
+        lot.use_colors = true
+        lot.mesh = caillou
+        lot.instance_count = cases[cle].size()
+        for i in cases[cle].size():
+            lot.set_instance_transform(i,cases[cle][i][0])
+            lot.set_instance_color(i,cases[cle][i][1])
+        var noeud := MultiMeshInstance3D.new()
+        noeud.multimesh = lot
+        noeud.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+        noeud.visibility_range_end = 45.0
+        _decor.add_child(noeud)
 
 func _herbe(g: RandomNumberGenerator, densite: float) -> void:
     var places: Array[Transform3D] = []

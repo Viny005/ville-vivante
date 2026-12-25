@@ -12,9 +12,9 @@ void fragment() {
 	vec3 a = texture(vagues_tex, p * 0.35 + TIME * vec2(0.012, 0.02)).xyz * 2.0 - 1.0;
 	vec3 b = texture(vagues_tex, p.yx * 0.22 - TIME * vec2(0.015, 0.008)).xyz * 2.0 - 1.0;
 	vec4 t = texture(taches_tex, p * 0.09 + TIME * vec2(0.0015, 0.003));
-	float ecume = smoothstep(0.62, 0.80, t.g * 0.6 + texture(taches_tex, p * 0.6 + TIME * 0.004).r * 0.4);
+	float ecume = smoothstep(0.50, 0.66, t.g * 0.6 + texture(taches_tex, p * 0.6 + TIME * 0.004).r * 0.4);
 	ALBEDO = mix(vec3(0.042, 0.036, 0.020), vec3(0.13, 0.12, 0.075), ecume * 0.7);
-	ROUGHNESS = mix(0.06, 0.7, ecume);
-	SPECULAR = 0.5;
-	NORMAL_MAP = vec3((a.xy + b.xy) * 0.06 + 0.5, 1.0);
+	ROUGHNESS = mix(0.10, 0.75, ecume);
+	SPECULAR = 0.35;
+	NORMAL_MAP = vec3((a.xy + b.xy) * 0.16 + 0.5, 1.0);
 }

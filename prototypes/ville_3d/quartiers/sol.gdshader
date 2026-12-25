@@ -61,6 +61,12 @@ void fragment() {
 	vec3 relief = texture(terre_normal, uv).xyz;
 	// Le passage tasse et éclaircit la terre ; les cours restent plus brunes.
 	terre = mix(terre * vec3(0.80, 0.78, 0.78), terre * vec3(1.04, 1.04, 1.06), m.r);
+	// La latérite sèche est poudreuse et délavée, plus rouge là où elle est fraîche.
+	float gris = dot(terre, vec3(0.3, 0.6, 0.1));
+	terre = mix(terre, vec3(gris) * vec3(1.12, 0.98, 0.84), 0.18 + 0.38 * smoothstep(0.35, 0.7, large.r));
+	// Rigoles creusées par le ruissellement.
+	float rigole = smoothstep(0.10, 0.02, abs(texture(taches_tex, monde.xz * vec2(0.052, 0.047)).b - 0.5)) * (0.4 + 0.6 * m.r);
+	terre *= 1.0 - 0.30 * rigole;
 	terre *= mix(0.80, 1.14, moyen.g) * mix(0.90, 1.08, fin.r);
 
 	// Goudron rongé par les bords et par plaques.
