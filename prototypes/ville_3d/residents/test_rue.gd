@@ -103,10 +103,19 @@ func relations() -> void:
     var values: Dictionary = Life.defaults()
     for item in values.loisirs:
         item.actif = item.id == "jouer_ludo"
+    sim.advance(40*DAY+8*60)
+    var planned: Dictionary = sim._meetings.duplicate(true)
+    sim.configure_life(sim.life.duplicate(true))
+    check(not planned.is_empty() and sim._meetings == planned, "réappliquer les mêmes loisirs garde les rendez-vous (%d personnes)" % planned.size())
     sim.configure_life(values)
+    var kept := true
+    for id in sim._meetings:
+        var plan: Dictionary = sim._meetings[id]
+        kept = kept and plan.activite == "jouer_ludo" and sim._meetings[plan.avec].avec == id
+    check(kept and planned.values().any(func(plan): return plan.activite != "jouer_ludo"), "un loisir retiré quitte aussitôt les rendez-vous du jour")
     var others := 0
     for id in 600:
-        others += 1 if sim.state_at(id, 40*DAY+18*60).activite in ["boire_un_verre", "manger_poisson", "football"] and sim.meeting(id).is_empty() else 0
+        others += 1 if sim.state_at(id, 40*DAY+18*60).activite in ["boire_un_verre", "manger_poisson", "football"] else 0
     check(others == 0, "les loisirs se choisissent dans l'atelier")
 
 # --- Scène ---------------------------------------------------------------

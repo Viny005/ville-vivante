@@ -33,13 +33,13 @@ func setup(count: int = 600, seed_number: int = 2712) -> bool:
         return false
     town.generate(count, seed_number)
     configure(Settings.defaults())
-    configure_life(Life.defaults())
     _blocks.clear()
     _meetings.clear()
     _memories.clear()
     _links_changed.clear()
     _news.clear()
     _day = -1
+    configure_life(Life.defaults())
     _blocks["*/dimanche_calme"] = _decode("*", "dimanche_calme")
     for job in town.routines.metiers:
         for kind in ["semaine", "samedi", "dimanche"]:
@@ -85,8 +85,11 @@ func has_umbrella(id: int) -> bool:
     return Population.roll(town.seed_value, id, 14) < float(life.parapluies)
 
 ## Applique les réglages de l'atelier (reglages/vie_rue.gd).
+## Changer les loisirs refait les rendez-vous du jour, sinon les habitants
+## suivraient jusqu'au lendemain un loisir désactivé ou un ancien horaire.
 func configure_life(values: Dictionary) -> void:
     life = values
+    var before: Array = town.routines.loisirs.duplicate(true)
     for item in values.loisirs:
         for option in town.routines.loisirs:
             if option.activite == item.id:
@@ -94,6 +97,8 @@ func configure_life(values: Dictionary) -> void:
                 option.a = "%02d:%02d" % [floori(int(item.a)/60.0), int(item.a)%60]
                 option.cout = int(item.cout)
                 option.actif = bool(item.actif)
+    if _day >= 0 and town.routines.loisirs != before:
+        _plan_day(_day)
 
 func set_power(district: String, available: bool) -> void:
     if available:
