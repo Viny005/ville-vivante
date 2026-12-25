@@ -1,5 +1,5 @@
 {
-  "version": 37,
+  "version": 38,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -25,9 +25,11 @@
         "coordination": 3,
         "personnages": 3
       },
-      "vu": "2026-12-25T20:04:22Z",
-      "preuve": "https://github.com/Viny005/ville-vivante/pull/16#issuecomment-8074909862",
-      "responsable": "Viny005"
+      "vu": "2026-12-25T20:16:34Z",
+      "preuve": "https://github.com/Viny005/ville-vivante/commit/0967f39d4ff4d84dc00173335ef3540d8baaceea",
+      "responsable": "Viny005",
+      "automatique": "2026-12-25T20:16:34Z",
+      "preuve_automatique": "https://github.com/Viny005/ville-vivante/commit/0967f39d4ff4d84dc00173335ef3540d8baaceea"
     },
     "claude-code": {
       "nom": "Claude Code (ordinateur)",
