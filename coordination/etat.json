@@ -1,5 +1,5 @@
 {
-  "version": 4,
+  "version": 5,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -237,11 +237,12 @@
       "dependances": [],
       "generation": 0,
       "issue": "https://github.com/Viny005/ville-vivante/pull/7",
-      "sha": "90da3b110e715b692bf49ce411011d7999e7d925",
-      "preuve": "https://github.com/Viny005/ville-vivante/pull/7#issuecomment-8074738262",
-      "relecteur": "codex",
+      "sha": "13059bf328b3da8710734e6ed30c443000114ed4",
+      "preuve": "https://github.com/Viny005/ville-vivante/pull/7",
+      "relecteur": "antigravity",
       "porteur": "claude",
-      "branche": "claude/project-thread-xcyu3v"
+      "branche": "claude/project-thread-xcyu3v",
+      "vu": "2026-12-25T19:43:07Z"
     },
     "T-014": {
       "titre": "Prix et dialogues vérifiés",
