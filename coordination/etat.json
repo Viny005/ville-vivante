@@ -1,5 +1,5 @@
 {
-  "version": 47,
+  "version": 48,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -483,10 +483,10 @@
       "dependances": [],
       "generation": 0,
       "issue": "https://github.com/Viny005/ville-vivante/issues/17",
-      "vu": "2026-12-25T23:37:31Z",
+      "vu": "2026-12-25T23:37:55Z",
       "porteur": "claude",
       "branche": "claude/project-thread-ilo0s1",
-      "sha": "462c030787d27e0df81ced1d2b72bc5262bb0a76",
+      "sha": "b75cee58dbe9592f9be8bc0d315b299a4250f659",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/16",
       "relecteur": "chatgpt"
     },
@@ -1028,7 +1028,7 @@
       "titre": "Essai de fusion combinée",
       "domaine": "tests",
       "priorite": 2,
-      "etat": "PRETE",
+      "etat": "EN_REVUE",
       "fichiers": [
         "tools/essai_fusion.py",
         "tests/test_essai_fusion.py"
@@ -1037,14 +1037,23 @@
       "criteres": "Rejoue plusieurs fusions sans rien pousser, SHA et conflits affichés, tests réussis",
       "issue": null,
       "propose_par": "claude-fabrice",
-      "generation": 0,
-      "pour": "claude-fabrice"
+      "generation": 1,
+      "pour": "claude-fabrice",
+      "contributeurs": [
+        "claude-fabrice"
+      ],
+      "porteur": "claude-fabrice",
+      "branche": "fabrice/essai-fusion",
+      "vu": "2026-12-25T23:37:55Z",
+      "sha": "482384d299ccbd04a560953719fcdba6a0bc54ca",
+      "preuve": "https://github.com/Viny005/ville-vivante/pull/25",
+      "relecteur": "chatgpt"
     },
     "T-142": {
       "titre": "Sommaire des guides",
       "domaine": "documentation",
       "priorite": 2,
-      "etat": "PRETE",
+      "etat": "EN_REVUE",
       "fichiers": [
         "docs/README.md"
       ],
@@ -1052,8 +1061,17 @@
       "criteres": "Chaque guide présent une fois, liens valides, classé par usage",
       "issue": null,
       "propose_par": "claude-fabrice",
-      "generation": 0,
-      "pour": "claude-fabrice"
+      "generation": 1,
+      "pour": "claude-fabrice",
+      "contributeurs": [
+        "claude-fabrice"
+      ],
+      "porteur": "claude-fabrice",
+      "branche": "fabrice/sommaire-docs",
+      "vu": "2026-12-25T23:37:55Z",
+      "sha": "bb06c3ce4b4a51eaac2b978408624929c2e20dc7",
+      "preuve": "https://github.com/Viny005/ville-vivante/pull/24",
+      "relecteur": "chatgpt"
     },
     "T-143": {
       "titre": "Registre des réglages F2 lu depuis son dossier",
