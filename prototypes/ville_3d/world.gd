@@ -12,6 +12,8 @@ const Soleil = preload("res://soleil.gd")
 const RainVisual = preload("res://rain_visual.gd")
 const Rendu = preload("res://rendu.gd")
 var rendu: Node3D
+const Ambiance = preload("res://sons/ambiance.gd")
+var ambiance: Node3D
 var weather_model = Weather.new()
 var weather_state: Dictionary = {}
 var rain_visual: MultiMeshInstance3D
@@ -127,6 +129,9 @@ func _ready() -> void:
         rendu.installer(self)
     setup_marker()
     setup_hud()
+    ambiance = Ambiance.new()
+    add_child(ambiance)
+    ambiance.installer(self)
     apply_modules()
     update_camera(0)
     update_daylight()
@@ -558,6 +563,7 @@ func apply_modules() -> void:
     look_invert = m.joueur.inverser
     configure_residents()
     apply_visuals()
+    ambiance.regler(m.sons)
 
 func toggle_config_editor() -> void:
     if config_editor.visible:

@@ -201,6 +201,185 @@
           "sha256": "33306d0ae429d8e1a0a47dd9e5b41c370bfd62b17970d6eb47f0efde4d059cd5"
         }
       ]
+    },
+    {
+      "id": "ville-vivante:sons",
+      "genre": "son",
+      "usage": "ambiance sonore de la ville, véhicules, météo et pas",
+      "source": "tools/sons/generer.py",
+      "auteur": "projet Ville Vivante",
+      "licence": "projet, licence du dépôt",
+      "attribution_requise": false,
+      "modifications": "création originale par synthèse, sans enregistrement ni voix réelle",
+      "date_acces": "2026-12-26",
+      "dans_le_depot": true,
+      "fichiers": [
+        {
+          "chemin": "prototypes/ville_3d/sons/fichiers/chien.ogg",
+          "octets": 21704,
+          "sha256": "1dc03f6b17e84faf0a8dcbe5a129d2699ead856f0c217b0bf21366845585b1d0"
+        },
+        {
+          "chemin": "prototypes/ville_3d/sons/fichiers/coq.ogg",
+          "octets": 29947,
+          "sha256": "c2c83b70f044dc1fb673330178e6c7c629ec8dc3b902bc4db6385ef85baafa65"
+        },
+        {
+          "chemin": "prototypes/ville_3d/sons/fichiers/foule.ogg",
+          "octets": 184186,
+          "sha256": "dcd9aba6a94ca8f2646eec537d2cd67e9becb7b87c1fb823e5b90b3d8007d9ee"
+        },
+        {
+          "chemin": "prototypes/ville_3d/sons/fichiers/grenouilles.ogg",
+          "octets": 255278,
+          "sha256": "b41622397fd75f22c0d2661fee9fafe6a3c1a2175b3c4fc2a9797356de6ee163"
+        },
+        {
+          "chemin": "prototypes/ville_3d/sons/fichiers/groupe.ogg",
+          "octets": 93213,
+          "sha256": "f83d8edb2057f6b4085300f79d036994daaab5cb33f9785ec72b4e54c2c7301c"
+        },
+        {
+          "chemin": "prototypes/ville_3d/sons/fichiers/insectes.ogg",
+          "octets": 378245,
+          "sha256": "2c1473f44a8a2d3f941b63ccf63b9fde33a0ec4d9356b9e39131739f6f5cfd65"
+        },
+        {
+          "chemin": "prototypes/ville_3d/sons/fichiers/klaxon_1.ogg",
+          "octets": 10752,
+          "sha256": "a77e8730fa92bee0f3a06ae9364791017c56dac1b9b8ea994eb5aa0886ff5109"
+        },
+        {
+          "chemin": "prototypes/ville_3d/sons/fichiers/klaxon_2.ogg",
+          "octets": 11312,
+          "sha256": "3cba8710d4b5050c593cfc946b671cbb8dd0299ee5f9b37c56bdf5163ce1f6e8"
+        },
+        {
+          "chemin": "prototypes/ville_3d/sons/fichiers/klaxon_3.ogg",
+          "octets": 12515,
+          "sha256": "bde878d1fd8728b22770c4e237ed121b02a4fad5f9c695be8857b06333f4dfd2"
+        },
+        {
+          "chemin": "prototypes/ville_3d/sons/fichiers/marche.ogg",
+          "octets": 206611,
+          "sha256": "66ea67bcdaf507d4af1821c5cc0b04b08db13b4eb035d64fc0bc14dbc1bae0cf"
+        },
+        {
+          "chemin": "prototypes/ville_3d/sons/fichiers/moteur_camion.ogg",
+          "octets": 62513,
+          "sha256": "8c449eed5bd2a7a27f6d53f571f57f0150e74d22bb1c3082ef46861a7654a397"
+        },
+        {
+          "chemin": "prototypes/ville_3d/sons/fichiers/moteur_moto.ogg",
+          "octets": 47340,
+          "sha256": "18fa778f6a20380b03d2006f827193774ed72e4b85fc6aee980677133491fad9"
+        },
+        {
+          "chemin": "prototypes/ville_3d/sons/fichiers/moteur_voiture.ogg",
+          "octets": 52071,
+          "sha256": "707ac9827e4f53cc4b658cbb26d1c12fea33040cca794e3f17ff75aa2d7532b0"
+        },
+        {
+          "chemin": "prototypes/ville_3d/sons/fichiers/moto_passage.ogg",
+          "octets": 103265,
+          "sha256": "8573581aad4a5ed242bea7332660c0fb59480030f8cd6efef11a139373e03277"
+        },
+        {
+          "chemin": "prototypes/ville_3d/sons/fichiers/oiseaux.ogg",
+          "octets": 368639,
+          "sha256": "f35094d0aaf5c3e8ebf6fabdad4c6ceedd2c68361a2d5e55fba59d314ed940dc"
+        },
+        {
+          "chemin": "prototypes/ville_3d/sons/fichiers/pas_1.ogg",
+          "octets": 6247,
+          "sha256": "cda96df5d29c6b1d9672773e19bfec2bfb1b6175c2f99a82feacd1cf458d931c"
+        },
+        {
+          "chemin": "prototypes/ville_3d/sons/fichiers/pas_2.ogg",
+          "octets": 6054,
+          "sha256": "0af2b797392a5f3ac89599a8210a9486317139d108047af1e34e6bc0db9bd984"
+        },
+        {
+          "chemin": "prototypes/ville_3d/sons/fichiers/pas_3.ogg",
+          "octets": 6136,
+          "sha256": "0d4542012ceedc27ef213c1b483e2e0182b2e7771ea908365a91845c725404c7"
+        },
+        {
+          "chemin": "prototypes/ville_3d/sons/fichiers/pas_4.ogg",
+          "octets": 6138,
+          "sha256": "5917876923c3343539b0500790458e5bdcb7eba5eda988d0644581146b5ca262"
+        },
+        {
+          "chemin": "prototypes/ville_3d/sons/fichiers/pas_5.ogg",
+          "octets": 6114,
+          "sha256": "a3e4429674c660e7baef14fc5fc817b140f4e1393fe4f108e02f267e17526775"
+        },
+        {
+          "chemin": "prototypes/ville_3d/sons/fichiers/pas_6.ogg",
+          "octets": 5964,
+          "sha256": "de27182b869c5f4f1fe88485ca7b3eae2e9d17941c190838336114a82b877142"
+        },
+        {
+          "chemin": "prototypes/ville_3d/sons/fichiers/pas_mouille_1.ogg",
+          "octets": 6499,
+          "sha256": "1c33f3536b87acfc57e73defe8f8ed2cb86a02ded8e7fa7fbaa954a92e695a9f"
+        },
+        {
+          "chemin": "prototypes/ville_3d/sons/fichiers/pas_mouille_2.ogg",
+          "octets": 6528,
+          "sha256": "95eada5921c612cfaf54c0abfe47e2a4ab72b46fa61896e774ff5cf5ada4efa5"
+        },
+        {
+          "chemin": "prototypes/ville_3d/sons/fichiers/pas_mouille_3.ogg",
+          "octets": 6920,
+          "sha256": "6d646d11b2aec7c3ce678473cad2af9b964c62324ae60c3289921bca4cc51b0f"
+        },
+        {
+          "chemin": "prototypes/ville_3d/sons/fichiers/pas_mouille_4.ogg",
+          "octets": 6813,
+          "sha256": "86a6633201006f9404718e260cb003ee4fad666b498a8a7fa8e386c2fae8759d"
+        },
+        {
+          "chemin": "prototypes/ville_3d/sons/fichiers/pas_mouille_5.ogg",
+          "octets": 6534,
+          "sha256": "f6e126203d73a323668d07b7e81bc3f875f8e7a87ecc8b7aace2f3e8c60195c1"
+        },
+        {
+          "chemin": "prototypes/ville_3d/sons/fichiers/pas_mouille_6.ogg",
+          "octets": 6515,
+          "sha256": "2ee9c960f6e0c29f6e2f7df8667b3583a5f39dbbaacba3fc71f4b00ec290de9b"
+        },
+        {
+          "chemin": "prototypes/ville_3d/sons/fichiers/pluie_fine.ogg",
+          "octets": 251995,
+          "sha256": "b2ba4b392438a0ce8c28d582dc7f12473d7549e755bda55e069bc76b04b4d33f"
+        },
+        {
+          "chemin": "prototypes/ville_3d/sons/fichiers/pluie_forte.ogg",
+          "octets": 274925,
+          "sha256": "741763c10f3ed1fa57349c402e71c25765224ac4704d7417743bbbdcd7c651f8"
+        },
+        {
+          "chemin": "prototypes/ville_3d/sons/fichiers/tonnerre_1.ogg",
+          "octets": 102847,
+          "sha256": "bad8d127d4fb5f2391012c513ff53acecc3aa9dce5c18dc716baa274aeedda7c"
+        },
+        {
+          "chemin": "prototypes/ville_3d/sons/fichiers/tonnerre_2.ogg",
+          "octets": 133284,
+          "sha256": "d93b0d33a2d6140f7101cc79a9a54865f3e9b2f22db6123b50216b97aa33f94b"
+        },
+        {
+          "chemin": "prototypes/ville_3d/sons/fichiers/tonnerre_3.ogg",
+          "octets": 107068,
+          "sha256": "cbc25bc2aa8df620e74c2646884e849a803df8517e4c98324edff128a18cb5ed"
+        },
+        {
+          "chemin": "prototypes/ville_3d/sons/fichiers/ville.ogg",
+          "octets": 511569,
+          "sha256": "6fe58b986107431fb81106cd9d88ef7388126ddfee4f21b8038511509126ad53"
+        }
+      ]
     }
   ]
 }
