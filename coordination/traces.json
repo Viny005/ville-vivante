@@ -818,5 +818,155 @@
   "tache": "T-017",
   "titre": "Confier chaque pull request à l'IA la plus adaptée, avec transmission",
   "branche": "claude/project-thread-ilo0s1"
+ },
+ "4889ccb321813dd8632075fc22e38eb415f9769d": {
+  "date": "2026-12-25T23:36:15Z",
+  "personne": "nfabrice2011",
+  "verifie": true,
+  "agent": "claude-fabrice",
+  "deduit": false,
+  "tache": "T-130",
+  "titre": "Écrire l'état réel des quinze exigences",
+  "branche": "fabrice/etat-exigences"
+ },
+ "462c030787d27e0df81ced1d2b72bc5262bb0a76": {
+  "date": "2026-12-25T23:36:02Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-017",
+  "titre": "Rendre l'ordonnanceur sûr en cas de panne et de transmission",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "ebba4cb5d88b512f5ff1740a4ab30b47d1664444": {
+  "date": "2026-12-25T23:33:03Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-102",
+  "titre": "Fabriquer une version Windows jouable du jeu",
+  "branche": "claude/project-thread-fek69q"
+ },
+ "8e33683e0dc87b17f9245dfeddea6748af529347": {
+  "date": "2026-12-25T23:31:59Z",
+  "personne": "nfabrice2011",
+  "verifie": true,
+  "agent": "claude-fabrice",
+  "deduit": false,
+  "tache": "aucune",
+  "titre": "Corriger le nombre de fichiers en conflit par écrasement : 25",
+  "branche": "fabrice/structure-projet"
+ },
+ "482384d299ccbd04a560953719fcdba6a0bc54ca": {
+  "date": "2026-12-25T23:31:15Z",
+  "personne": "nfabrice2011",
+  "verifie": true,
+  "agent": "claude-fabrice",
+  "deduit": false,
+  "tache": "aucune",
+  "titre": "Ajouter l'essai de fusion combinée",
+  "branche": "fabrice/essai-fusion"
+ },
+ "e3d3b51aa21b516d05899ed341e8d64418e1f48a": {
+  "date": "2026-12-25T23:28:59Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "chatgpt",
+  "deduit": false,
+  "tache": "T-ECO",
+  "titre": "T-ECO: enforce coherent economic saves and preserve recovery backup",
+  "branche": "chatgpt/economie"
+ },
+ "bb06c3ce4b4a51eaac2b978408624929c2e20dc7": {
+  "date": "2026-12-25T22:21:34Z",
+  "personne": "nfabrice2011",
+  "verifie": true,
+  "agent": "claude-fabrice",
+  "deduit": false,
+  "tache": "aucune",
+  "titre": "Ajouter le sommaire des guides",
+  "branche": "fabrice/sommaire-docs"
+ },
+ "f8e737451e138c29df36457be8853a1caef10828": {
+  "date": "2026-12-25T22:15:20Z",
+  "personne": "nfabrice2011",
+  "verifie": true,
+  "agent": "claude-fabrice",
+  "deduit": false,
+  "tache": "aucune",
+  "titre": "Proposer une structure pour le dépôt, les branches et le code",
+  "branche": "fabrice/structure-projet"
+ },
+ "4e24e665e1e9bee31ee88390fb09db3ab50e5aa3": {
+  "date": "2026-12-25T20:55:00Z",
+  "personne": "nfabrice2011",
+  "verifie": true,
+  "agent": "claude-fabrice",
+  "deduit": false,
+  "tache": "aucune",
+  "titre": "Noter que la suite complète passe avec Godot 4.8",
+  "branche": "claude/determined-keller-3lgv4m"
+ },
+ "f00c964ca3a2a86e5371d2cf0528297f93855902": {
+  "date": "2026-12-25T20:38:37Z",
+  "personne": "nfabrice2011",
+  "verifie": true,
+  "agent": "claude-fabrice",
+  "deduit": false,
+  "tache": "aucune",
+  "titre": "Ajouter le lexique du français de Douala et du camfranglais du jeu",
+  "branche": "claude/determined-keller-3lgv4m"
+ },
+ "5e6a57b580339352e9beae6a71f0d64dba59903d": {
+  "date": "2026-12-25T20:18:41Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "copilot",
+  "deduit": false,
+  "tache": "T-105",
+  "titre": "[copilot] Corrige les cinq limites du guide du joueur T-105",
+  "branche": "copilot/local"
+ },
+ "1a2febb6e7a8ef63bc6ea3fec9a380a5c518e22a": {
+  "date": "2026-12-25T20:18:17Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-017",
+  "titre": "Règle de fusion, vérification avant fusion et compte exact de nfabrice2011",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "0967f39d4ff4d84dc00173335ef3540d8baaceea": {
+  "date": "2026-12-25T20:16:07Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-122",
+  "titre": "Contrôler le dernier commit de la PR 20",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "96015a5b00e989cd10796ac2bcb302bad815939d": {
+  "date": "2026-12-25T19:29:41Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "",
+  "deduit": false,
+  "tache": "",
+  "titre": "Coordination : plan de fiabilisation, disponibilité et maintenance",
+  "branche": "coordination/agents"
+ },
+ "9b705a7102ccf586e99cce486526089235fd13b1": {
+  "date": "2026-12-25T19:26:58Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "",
+  "deduit": false,
+  "tache": "",
+  "titre": "Coordination : continuité jusqu'à la livraison et maintenance durable",
+  "branche": "coordination/agents"
  }
 }

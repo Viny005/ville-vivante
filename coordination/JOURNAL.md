@@ -6,15 +6,33 @@ Qui a fait quoi, mis à jour chaque heure par la surveillance. Ne pas modifier �
 - **IA** : déclarée dans le commit. « déduit » : retrouvée d'après l'auteur ou le titre, pour les anciens envois.
 - Les écritures automatiques de l'ordonnanceur ne figurent pas ici : elles restent dans l'historique de `etat.json`.
 
+## 26/12/2026
+
+| Heure | Personne | IA | Tâche | Ce qui a été fait | Branche |
+|---|---|---|---|---|---|
+| 00:36 | nfabrice2011 ✓ | Claude de nfabrice2011 | T-130 | [Écrire l'état réel des quinze exigences](https://github.com/Viny005/ville-vivante/commit/4889ccb321813dd8632075fc22e38eb415f9769d) | fabrice/etat-exigences |
+| 00:36 | Viny005 ✓ | Claude (cloud) | T-017 | [Rendre l'ordonnanceur sûr en cas de panne et de transmission](https://github.com/Viny005/ville-vivante/commit/462c030787d27e0df81ced1d2b72bc5262bb0a76) | claude/project-thread-ilo0s1 |
+| 00:33 | Viny005 ✓ | Claude (cloud) | T-102 | [Fabriquer une version Windows jouable du jeu](https://github.com/Viny005/ville-vivante/commit/ebba4cb5d88b512f5ff1740a4ab30b47d1664444) | claude/project-thread-fek69q |
+| 00:31 | nfabrice2011 ✓ | Claude de nfabrice2011 | aucune | [Corriger le nombre de fichiers en conflit par écrasement : 25](https://github.com/Viny005/ville-vivante/commit/8e33683e0dc87b17f9245dfeddea6748af529347) | fabrice/structure-projet |
+| 00:31 | nfabrice2011 ✓ | Claude de nfabrice2011 | aucune | [Ajouter l'essai de fusion combinée](https://github.com/Viny005/ville-vivante/commit/482384d299ccbd04a560953719fcdba6a0bc54ca) | fabrice/essai-fusion |
+| 00:28 | Viny005 ✓ | ChatGPT | T-ECO | [T-ECO: enforce coherent economic saves and preserve recovery backup](https://github.com/Viny005/ville-vivante/commit/e3d3b51aa21b516d05899ed341e8d64418e1f48a) | chatgpt/economie |
+
 ## 25/12/2026
 
 | Heure | Personne | IA | Tâche | Ce qui a été fait | Branche |
 |---|---|---|---|---|---|
+| 23:21 | nfabrice2011 ✓ | Claude de nfabrice2011 | aucune | [Ajouter le sommaire des guides](https://github.com/Viny005/ville-vivante/commit/bb06c3ce4b4a51eaac2b978408624929c2e20dc7) | fabrice/sommaire-docs |
+| 23:15 | nfabrice2011 ✓ | Claude de nfabrice2011 | aucune | [Proposer une structure pour le dépôt, les branches et le code](https://github.com/Viny005/ville-vivante/commit/f8e737451e138c29df36457be8853a1caef10828) | fabrice/structure-projet |
+| 21:55 | nfabrice2011 ✓ | Claude de nfabrice2011 | aucune | [Noter que la suite complète passe avec Godot 4.8](https://github.com/Viny005/ville-vivante/commit/4e24e665e1e9bee31ee88390fb09db3ab50e5aa3) | claude/determined-keller-3lgv4m |
+| 21:38 | nfabrice2011 ✓ | Claude de nfabrice2011 | aucune | [Ajouter le lexique du français de Douala et du camfranglais du jeu](https://github.com/Viny005/ville-vivante/commit/f00c964ca3a2a86e5371d2cf0528297f93855902) | claude/determined-keller-3lgv4m |
+| 21:18 | Viny005 ✓ | GitHub Copilot | T-105 | [\[copilot\] Corrige les cinq limites du guide du joueur T-105](https://github.com/Viny005/ville-vivante/commit/5e6a57b580339352e9beae6a71f0d64dba59903d) | copilot/local |
+| 21:18 | Viny005 ✓ | Claude (cloud) | T-017 | [Règle de fusion, vérification avant fusion et compte exact de nfabrice2011](https://github.com/Viny005/ville-vivante/commit/1a2febb6e7a8ef63bc6ea3fec9a380a5c518e22a) | claude/project-thread-ilo0s1 |
+| 21:16 | Viny005 ✓ | Claude (cloud) | T-122 | [Contrôler le dernier commit de la PR 20](https://github.com/Viny005/ville-vivante/commit/0967f39d4ff4d84dc00173335ef3540d8baaceea) | claude/project-thread-ilo0s1 |
 | 21:14 | Viny005 ✓ | Claude (cloud) | T-017 | [Confier chaque pull request à l'IA la plus adaptée, avec transmission](https://github.com/Viny005/ville-vivante/commit/11bc16ee5cb8b56d3ab7fb2869ca0133db35c9c0) | claude/project-thread-ilo0s1 |
 | 21:13 | Viny005 ✓ | Claude (cloud) | T-017 | [Traçabilité des envois : signature commune, contrôle et journal lisible](https://github.com/Viny005/ville-vivante/commit/86d3364fecc89a85c0137492e6464653edb79c96) | claude/project-thread-ilo0s1 |
 | 21:11 | Viny005 ✓ | Claude (cloud) (déduit) | - | [Façades, fenêtres, boutiques et feuillages plus réalistes, immeubles allégés](https://github.com/Viny005/ville-vivante/commit/da72ae9e673f6b1031b9ba2354efa7543164aae8) | claude/rendu-akwa |
 | 21:11 | Viny005 ✓ | Claude (cloud) (déduit) | - | [Porter à vingt les propositions libres par agent](https://github.com/Viny005/ville-vivante/commit/bdfba317723f7ce14e8642ef2f05dbf9348d5b2d) | claude/project-thread-ilo0s1 |
-| 21:10 | Viny005 ✓ | Claude (cloud) (déduit) | - | [Propositions entre agents, transmission d'une tâche et arrivée autonome de nfabrice2011](https://github.com/Viny005/ville-vivante/commit/13067b356fd7ca049c884cf2c046187b47e3f3cb) | claude/project-thread-ilo0s1 |
+| 21:10 | Viny005 ✓ | Claude (cloud) (déduit) | - | [Propositions entre agents, transmission d'une tâche et arrivée autonome de nfabrice](https://github.com/Viny005/ville-vivante/commit/13067b356fd7ca049c884cf2c046187b47e3f3cb) | claude/project-thread-ilo0s1 |
 | 21:09 | Viny005 ✓ | Claude (cloud) (déduit) | - | [docs: protéger les droits d'auteur du jeu](https://github.com/Viny005/ville-vivante/commit/c57b64872b35d5fdd90ecf1f90f5da96e2a604d2) | claude/project-thread-bgmx48 |
 | 21:05 | Viny005 ✓ | Claude (cloud) (déduit) | - | [Contrôler les derniers commits des PR 7, 18 et 19](https://github.com/Viny005/ville-vivante/commit/7a3ea895fb2e04757e2b7bb8963ff9e855748ae9) | claude/project-thread-ilo0s1 |
 | 21:04 | Viny005 ✓ | Claude (cloud) (déduit) | - | [Guide d'arrivée pour une nouvelle personne et son assistant](https://github.com/Viny005/ville-vivante/commit/8abec1867d0dfc628bf06757096b9d69889d66e8) | claude/project-thread-ilo0s1 |
@@ -33,6 +51,8 @@ Qui a fait quoi, mis à jour chaque heure par la surveillance. Ne pas modifier �
 | 20:35 | Viny005 ✓ | Claude (cloud) (déduit) | - | [Garder l'agent du contrôle fixe à la fin d'une ronde](https://github.com/Viny005/ville-vivante/commit/90da3b110e715b692bf49ce411011d7999e7d925) | claude/project-thread-xcyu3v |
 | 20:32 | Viny005 ✓ | Claude (cloud) (déduit) | - | [Figer les actions GitHub, raccourcir les résultats et actualiser le suivi](https://github.com/Viny005/ville-vivante/commit/8c339dfb2a30d2f0a5fbdad538b39a466fbea7d8) | claude/project-thread-ilo0s1 |
 | 20:30 | Viny005 ✓ | Claude (cloud) (déduit) | - | [Bépanda : captures, guide et page F2 sans conflit avec les autres chantiers](https://github.com/Viny005/ville-vivante/commit/52f92a008823841f74acff34d46aa02edc282f76) | claude/quartier-populaire-douala |
+| 20:29 | Viny005 ✓ | non indiquée | - | [Coordination : plan de fiabilisation, disponibilité et maintenance](https://github.com/Viny005/ville-vivante/commit/96015a5b00e989cd10796ac2bcb302bad815939d) | coordination/agents |
+| 20:26 | Viny005 ✓ | non indiquée | - | [Coordination : continuité jusqu'à la livraison et maintenance durable](https://github.com/Viny005/ville-vivante/commit/9b705a7102ccf586e99cce486526089235fd13b1) | coordination/agents |
 | 20:25 | Viny005 ✓ | Claude (cloud) (déduit) | - | [Publier le suivi des agents et le registre des tâches](https://github.com/Viny005/ville-vivante/commit/c4d61ba8618fa8de30447212307d83c3a762eb2c) | claude/project-thread-ilo0s1 |
 | 20:23 | Viny005 ✓ | Claude (cloud) (déduit) | - | [Contrôler les branches avec Godot 4.8 dans le cloud](https://github.com/Viny005/ville-vivante/commit/14544f60c41f31a6215b31cd132d70f7ba3b5c34) | claude/project-thread-ilo0s1 |
 | 20:21 | Viny005 ✓ | Claude (cloud) (déduit) | - | [Créer missions, passants et objets dans F2, jouer à la manette, relier Gens et Sac](https://github.com/Viny005/ville-vivante/commit/39270c0d1844b7213d005a999d7efa930c54be74) | claude/project-thread-u0pwup |
