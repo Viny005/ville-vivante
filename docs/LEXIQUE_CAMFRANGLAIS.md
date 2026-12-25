@@ -136,7 +136,7 @@ Pour qui écrira des répliques en camfranglais. Tous viennent de [1], un lexiqu
 
 ## Limites
 
-- Document seul : aucun code, aucune réplique modifiés. Godot n'est pas installé dans l'environnement de rédaction ; la suite Godot n'a pas été lancée. Les contrôles Python (53) et JavaScript (17) passent.
+- Document seul : aucun code, aucune réplique modifiés. La suite complète (`scripts/verifier-ville.sh`, Godot 4.8) passe sur cette branche.
 - Les sources sont des lexiques collaboratifs, des blogs et des articles de presse. Deux études n'ont pas pu être relues : [12] (site indisponible) et [7] (accès refusé, extrait seulement). [1] a été lu de A à T ; [2] aux trois cinquièmes.
 - Les numéros de ligne valent pour le commit `29bf913`.
 - Le relevé couvre le code et les données, pas les images ni les textes des guides.
