@@ -1,6 +1,6 @@
 # CLAUDE.md — Point d'entrée Claude (Ville Vivante)
 
-Avant toute exploration ou modification sur `Viny005/ville-vivante`, lire **impérativement** la dernière version actualisée (toutes les 15 min) sur la branche `contexte/ia` (`git fetch origin contexte/ia && git show origin/contexte/ia:AGENTS.md`) :
+Avant toute exploration ou modification sur `Viny005/ville-vivante`, lire **impérativement** la dernière version actualisée (toutes les 10 min et à chaque push/PR) sur la branche `contexte/ia` (`git fetch origin contexte/ia && git show origin/contexte/ia:AGENTS.md`) :
 
 1. **[`AGENTS.md`](AGENTS.md)** — carte à jour des branches/PRs, zones de conflit inter-IA, règles non négociables et table de routage fichier/test (conçu pour économiser vos tokens : ne scannez pas toutes les branches ni tous les documents `docs/*.md`).
 2. **[`docs/CONTEXTE_IA.md`](docs/CONTEXTE_IA.md)** — uniquement si votre tâche requiert le détail des contrats GDScript/Python, les conventions 3D Blender 5.3 ↔ Godot 4.8, l'état des critères `VV-01` à `VV-15` ou l'ordre d'intégration des PRs.

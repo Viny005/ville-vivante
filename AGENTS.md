@@ -1,6 +1,6 @@
 # AGENTS.md — Contexte unifié pour toutes les IA (Ville Vivante)
 
-> **Dernière synchronisation :** `2026-12-25T18:40:00Z` · **Dépôt :** `Viny005/ville-vivante` · **Branche live (MAJ / 15 min) :** `contexte/ia`  
+> **Dernière synchronisation :** `2026-12-25T18:47:26Z` · **Dépôt :** `Viny005/ville-vivante` · **Branche live (MAJ / 10 min + chaque push/PR) :** `contexte/ia`  
 > **Si vous lisez ce fichier depuis `main` ou une branche ancienne :** récupérez toujours la version fraîche en 1 commande (`git fetch origin contexte/ia && git show origin/contexte/ia:AGENTS.md` ou `gh api "repos/Viny005/ville-vivante/contents/AGENTS.md?ref=contexte/ia" --jq .content | base64 -d`).  
 > **Protocole d'économie de tokens :** Lire `AGENTS.md` **en premier**. Ne **pas** scanner les 11+ branches ni lire les ~20 fichiers `docs/*.md` au hasard. Utiliser la **Table de routage (§4)** pour ouvrir uniquement les 2 ou 3 fichiers utiles à votre tâche, et consulter [`docs/CONTEXTE_IA.md`](docs/CONTEXTE_IA.md) seulement si vous avez besoin des contrats détaillés, conventions Blender↔Godot ou matrices VV.
 
@@ -8,28 +8,36 @@
 
 ## 1. Alerte immédiate sur le dépôt, les branches parallèles et les zones de conflit
 
-- **`main` (`b0bfdc5`) ne contient PAS encore le code du jeu** (seulement un `README.md` initial). Tout le projet vit dans les branches et PR ouvertes ci-dessous.
+- **`main` (`b0bfdc5`) ne contient PAS encore le code du jeu** (seulement un `README.md` initial tant que les PRs ne sont pas fusionnées). Tout le projet vit dans les branches et PR ouvertes ci-dessous.
 - **Piège du clone partiel :** certains environnements clonent uniquement `main` (`fetch = +refs/heads/main:refs/remotes/origin/main`). Pour inspecter ou récupérer une branche distante :
   `git fetch origin <nom-branche>:refs/remotes/origin/<nom-branche>` ou `gh api repos/Viny005/ville-vivante/...`.
-- **Zones chaudes de conflit inter-IA (4 branches actives en parallèle au-dessus de `20965ff` / PR #4) :**
-  `world.gd`, `monde_interface.gd`, `reglages/registre.gd` et `residents/street_cast.gd` sont modifiés simultanément par `ww9epe` (PR #5), `xcyu3v` (PR #7) et `quartier-populaire-douala`. **Toujours vérifier ces 4 fichiers avant d'y toucher ou de fusionner.**
 
-### État des 12 branches et 7 Pull Requests ouvertes
+<!-- AUTO-CONTEXT:START -->
+- **Zones chaudes de conflit inter-IA (fichiers code modifiés simultanément par rapport au tronc `developpement/regles-missions` / `6b97610`) :**
+  - `prototypes/ville_3d/monde_interface.gd` ← modifié par `claude/project-thread-xcyu3v`, `claude/quartier-populaire-douala`
+  - `prototypes/ville_3d/reglages/registre.gd` ← modifié par `claude/project-thread-xcyu3v`, `claude/quartier-populaire-douala`
+  - `prototypes/ville_3d/residents/street_cast.gd` ← modifié par `claude/project-thread-ww9epe`, `claude/project-thread-xcyu3v`
+  - `prototypes/ville_3d/world.gd` ← modifié par `claude/project-thread-ww9epe`, `claude/project-thread-xcyu3v`, `claude/quartier-populaire-douala`
+  - **Toujours vérifier ces fichiers avant d'y toucher ou de fusionner.**
 
-| Branche | PR | Base | SHA | Statut & rôle exact |
+### État live des 13 branches et 7 Pull Requests ouvertes (`2026-12-25T18:47:26Z`)
+
+| Branche | PR | Base | SHA | Rôle & dernier commit |
 |---|---|---|---|---|
-| `claude/project-thread-c84qu9` | **#4** | `developpement/regles-missions` | `20965ff` | **TRONC COMMUN V3 (« Version commune » — 585 fichiers)**. Réunit rendu Forward+ PBR, architecture Douala (25 GLB), banc Forward+ (`prototypes/banc_rendu/`), 15 humains riggés + véhicules détaillés, simulation de 600 habitants/police/tarifs (`residents/`), interface diégétique (`interface/`) et atelier F2 v3 (15 pages). **Base des 4 chantiers parallèles ci-dessous.** |
-| `claude/project-thread-ww9epe` | **#5** | `developpement/regles-missions` | `8e3f379` | **Véhicules, humains & aléas routiers** (+4 commits sur PR #4) : camion, vélo, 4x4, 2 motos-taxis, `gabarits.gd`, `regard.gd`, plis vêtements, visages + pannes, remorquage (`aleas_route.gd`), chutes 2-roues, rayures (`rayures.gdshader`) et scènes de rue. |
-| `claude/project-thread-xcyu3v` | **#7** | `claude/project-thread-c84qu9` | `7d93e42` | **Vie de rue, pluie, patrouilles & loisirs** (+1 commit sur PR #4) : parapluies et bâches d'étals sous la pluie (`street_props.gd`), rondes/contrôles de police dès niveau 2 (`residents/patrol.gd`), discussions amis/proches, pages F2 `patrouilles.gd` et `vie_rue.gd`, `residents/test_rue.gd`. |
-| `claude/quartier-populaire-douala` | *(WIP)* | *(sur PR #4)* | `12cd743` | **Quartier populaire de Bépanda (WIP)** (+1 commit sur PR #4) : scène séparée `prototypes/ville_3d/quartiers/bepanda.{tscn,gd}`, `batisseur.gd`, `maisons.gd`, `habitants_quartier.gd`, `donnees/bepanda.json`, shaders canal/herbe/sol, page F2 `reglages/bepanda.gd` + 4 accessoires GLB. |
-| `claude/project-thread-u0pwup` | *(en cours)* | *(sur PR #4)* | `b032d71` | **Outils carte/captures UI** (+1 commit sur PR #4) : `interface/outils/{capturer_jeu.gd,telecharger_carte.py}` et 9 nouvelles captures `docs/visuels/interface/*.jpg`. |
-| `chatgpt/economie` | *(créée)* | `developpement/regles-missions` | `d3331f1` | **Branche économie (ChatGPT)** créée depuis `d3331f1` (aucun commit propre pour l'instant). **Attention :** `residents/pricing.gd`, `reglages/tarifs.gd` et les maquettes `MoniSawa`/comptes du Carnet existent déjà sur PR #4 (`20965ff`) — s'appuyer dessus plutôt que de les recréer. |
-| `claude/project-thread-ii5vdy` | **#6** | `developpement/regles-missions` | `0ac2138` | **Direction artistique & sources Blender** (sur `d3331f1`, parallèle à PR #4) : `docs/DIRECTION_ARTISTIQUE_DOUALA.md`, `ressources/architecture/kit_architecture_douala.blend`, 6 accessoires GLB (`ressources/accessoires-glb/`), `tools/concepts_blender/`. |
-| `developpement/regles-missions` | **#2** | `conception/jeu-complet` | `d3331f1` | Socle technique antérieur (96 fichiers) : moteur Python de règles/missions/sauvegardes, prototype JS Akwa, premier prototype 3D Godot, météo dynamique et F2 v2. |
-| `veille-douala` | **#3** | `main` | `14afe87` | Veille documentaire sourcée sur Douala (`docs/observations-douala.md` : Youpwè–Manoka, Bonabéri, Lendi, crues, pistes `DLA-001`+). **Documentation seule**, séparée du code. |
-| `conception/jeu-complet` | **#1** | `main` | `b223f89` | Cahier des charges de référence (`VV-01` à `VV-15`, décisions critiques `D-01` à `D-05`, `docs/TRAVAIL_AUTONOME.md`). |
-| `livraison/pr4-archive-complete` | — | — | `cebdb65` | Archive zip en 4 parties du commit `20965ff`. **Transfert uniquement : NE JAMAIS FUSIONNER NI UTILISER COMME BASE.** |
-| `contexte/ia` | — | `main` | *(cette branche)* | Contexte unifié inter-IA (`AGENTS.md`, `CLAUDE.md`, `docs/CONTEXTE_IA.md`, `.context/state.json`), actualisé automatiquement toutes les 15 min. |
+| `developpement/regles-missions` | **#2** | `conception/jeu-complet` | `6b97610` | **TRONC D'INTÉGRATION ACTIF** (inclut désormais la PR #4 « Version commune » fusionnée) : Forward+ PBR, archi Douala 25 GLB, 15 humains + véhicules, 600 habitants/police/tarifs, UI diégétique, atelier F2 v3, règles Python & Akwa JS. *(Dernier commit : « Merge pull request #4 from Viny005/claude/project-thread-c84qu9 »)* |
+| `claude/project-thread-ww9epe` | **#5** | `developpement/regles-missions` | `6c04aaf` | **Véhicules, humains & aléas routiers** : camion, vélo, 4x4, 2 motos-taxis, `gabarits.gd`, `regard.gd`, plis/visages, pannes/remorquage (`aleas_route.gd`), chutes 2-roues, rayures. *(Dernier commit : « Régler le remorquage, les chutes et la place des grands conducteurs »)* |
+| `claude/project-thread-xcyu3v` | **#7** | `developpement/regles-missions` | `7d93e42` | **Vie de rue, pluie, patrouilles & loisirs** : parapluies/bâches sous la pluie (`street_props.gd`), patrouilles police niv. 2+ (`patrol.gd`), discussions proches, F2 `patrouilles` & `vie_rue`. *(Dernier commit : « VV-03/04/05/06/09 : pluie, patrouilles, loisirs et relations visibles dans la rue »)* |
+| `chatgpt/economie` | — | — | `de30f0b` | **Économie, paie, réserve & sauvegardes (ChatGPT)** — branche partie de `d3331f1` (avant fusion PR #4) : vérifier la compatibilité avec `residents/pricing.gd`, `reglages/tarifs.gd` et F2 v3 de `developpement/regles-missions`. *(Dernier commit : « feat(economie): checkpoint autonome, paie, réserve, horloge et sauvegardes (625 Godot + 42 Python) »)* |
+| `claude/quartier-populaire-douala` | — | — | `12cd743` | **Quartier populaire de Bépanda (WIP)** : scène `quartiers/bepanda.{tscn,gd}`, `batisseur.gd`, `maisons.gd`, shaders canal/herbe/sol, F2 `bepanda.gd`. *(Dernier commit : « Ajoute la scène séparée de Bépanda (travail en cours) »)* |
+| `claude/project-thread-u0pwup` | — | — | `b032d71` | **Outils carte & captures UI** : `interface/outils/{capturer_jeu.gd,telecharger_carte.py}` et captures d'interface. *(Dernier commit : « VV-09/11 : outils de capture et de téléchargement de la carte, images de la version commune »)* |
+| `claude/project-thread-ii5vdy` | **#6** | `developpement/regles-missions` | `0ac2138` | **Direction artistique & sources Blender** : `docs/DIRECTION_ARTISTIQUE_DOUALA.md`, `kit_architecture_douala.blend`, 6 accessoires GLB, `tools/concepts_blender/`. *(Dernier commit : « VV-03/04 : direction artistique, concepts et sources Blender »)* |
+| `claude/project-thread-c84qu9` | **#9** | `developpement/regles-missions` | `ad3850c` | **Version commune V3 (PR #4 fusionnée dans `developpement/regles-missions`)** : conservée comme point de départ historique des branches parallèles créées à `20965ff`. *(Dernier commit : « Traiter plusieurs espaces dans une plaque comme un seul »)* |
+| `veille-douala` | **#3** | `main` | `14afe87` | **Veille documentaire Douala** (`docs/observations-douala.md` : Youpwè–Manoka, Bonabéri, Lendi, crues). Documentation seule, séparée du code. *(Dernier commit : « Documenter les crues, la concertation de quartier et les exercices de secours »)* |
+| `conception/jeu-complet` | **#1** | `main` | `b223f89` | **Cahier des charges de référence** (`VV-01` à `VV-15`, décisions critiques `D-01` à `D-05`, `docs/TRAVAIL_AUTONOME.md`). *(Dernier commit : « docs: organiser la veille et le développement autonome »)* |
+| `livraison/pr4-archive-complete` | — | — | `cebdb65` | **Archive zip en 4 parties** de `20965ff`. **Transfert uniquement : NE JAMAIS FUSIONNER NI UTILISER COMME BASE.** *(Dernier commit : « Archive complète du commit 20965ff en quatre parties »)* |
+| `main` | — | — | `b0bfdc5` | **Branche par défaut** (ne contient pas encore le code du jeu tant que les PRs ne sont pas fusionnées). *(Dernier commit : « Initial commit »)* |
+| `contexte/ia` | **#8** | `main` | *(auto)* | Contexte unifié inter-IA (`AGENTS.md`, `CLAUDE.md`, `docs/CONTEXTE_IA.md`), actualisé automatiquement toutes les 10 min. |
+<!-- AUTO-CONTEXT:END -->
 
 ---
 
