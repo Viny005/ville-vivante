@@ -51,6 +51,9 @@ func _ready() -> void:
         choix.set_item_metadata(choix.item_count-1,["personne",id])
     choix.add_item("Junior, écolier")
     choix.set_item_metadata(choix.item_count-1,["personne","junior_ecolier"])
+    for id: String in Visuels.AGENTS:
+        choix.add_item(Visuels.AGENTS[id])
+        choix.set_item_metadata(choix.item_count-1,["personne",id])
     for id: String in Visuels.VEHICULES:
         choix.add_item(Visuels.VEHICULES[id])
         choix.set_item_metadata(choix.item_count-1,["vehicule",id])

@@ -148,7 +148,7 @@ func apply_visuals() -> void:
 ## évite un va-et-vient à la limite.
 func update_detail() -> void:
     var limit: float = configuration.data.visuals.distance
-    for body in characters+pedestrians.people+residents.people+traffic.vehicles:
+    for body in get_tree().get_nodes_in_group(&"corps")+traffic.vehicles:
         if body.realiste==null:
             continue
         var distance: float = body.global_position.distance_to(actor().global_position)
@@ -161,7 +161,7 @@ const PORTEE_REGARD := 3.6
 ## croise ainsi le regard des passants. Aucune décision sociale n'en dépend.
 func croiser_regards() -> void:
     var presents: Array = []
-    for body in characters+pedestrians.people+residents.people:
+    for body in get_tree().get_nodes_in_group(&"corps"):
         if body.realiste!=null and body.realiste.visible and body.visible:
             presents.append(body)
     for body in presents:

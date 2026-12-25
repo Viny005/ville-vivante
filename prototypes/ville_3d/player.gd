@@ -371,6 +371,10 @@ func arm(top: Node3D, shirt: Color, skin: Color, side: int) -> Node3D:
     return elbow
 
 ## Affiche un modèle détaillé ; une chaîne vide revient à la silhouette simple.
+## Tous les corps du groupe suivent la distance d'affichage et les regards de world.gd.
+func _enter_tree() -> void:
+    add_to_group(&"corps")
+
 func habiller(nom: String) -> bool:
     if nom==modele:
         return realiste!=null

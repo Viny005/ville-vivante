@@ -1,10 +1,11 @@
 import bpy, sys, os, json, math, struct, numpy as np
 from mathutils import Vector
 bpy.ops.wm.read_factory_settings(use_empty=True)
+import sys as _s; _s.modules.setdefault('cast', _s.modules[__name__])
 import char, anims, mh
 from char import OUT, TEX, wax, hexrgb, B3
 from PIL import Image
-import hair
+import hair, uniforme
 def pantalon(src, S):
     """masque du pantalon : pièces du patron (îlots UV) dont le centre est sous la taille"""
     from PIL import ImageDraw
@@ -38,6 +39,8 @@ def shoes(dst, skin):
     a = np.asarray(Image.open(TEX+'outfit_shoes04.jpg').convert('RGB')).copy(); h, w = a.shape[:2]; y, x = np.mgrid[0:h, 0:w]; m = (y < .29*h) & (x > .80*w); a[m] = skin; Image.fromarray(a).save(dst, quality=93); return dst
 def suit(dst):
     im = Image.open(TEX+'outfit_toigo_female_suit.png').convert('RGB'); a = np.asarray(im).copy(); h, w = a.shape[:2]; f = a[int(.5*h):int(.55*h), int(.3*w):int(.35*w)].mean((0, 1)); y, x = np.mgrid[0:h, 0:w]; m = (x > .78*w) & (y > .27*h) & (y < .88*h); a[m] = (150, 118, 60); Image.fromarray(a).save(dst, quality=94); return dst
+def bottines(dst):
+    a = np.asarray(Image.open(TEX+'outfit_shoes01.jpg').convert('L')).astype(np.float32)/255; Image.fromarray((np.clip(.03+a*.16, 0, 1)*255).astype(np.uint8)).convert('RGB').save(dst, quality=93); return dst
 V = lambda **k: {('/'.join([k2.split('__')[0], k2.split('__')[1].replace('_', '-')])): v for k2, v in k.items()}
 def lr(g, n, v): return {f'{g}/l-{n}': v, f'{g}/r-{n}': v}
 CAST = {
@@ -71,6 +74,10 @@ CAST = {
    peau=dict(base='young_african_male', teinte=(1.0, .92, .88)), sourcils='eyebrows_eyebrow001', pieces=['outfit_male_casualsuit04', 'shoes_shoes05'], T=lambda: {'outfit_male_casualsuit04': recolor('male_casualsuit04', OUT+'joel_tenue.jpg', '#6e7f5a', dgain=(.45, .48, .55))}),
  'passant_armand': dict(nom='Armand, mécanicien', afro=dict(height=.05), barbe=dict(height=.03), macro=(1, 38, .66, .58, .62, .5), cibles={**V(head__head_square=.5, nose__nose_flaring_incr=.3, neck__neck_scale_horiz_incr=.4)},
    peau=dict(base='middleage_african_male', teinte=(.72, .66, .63)), sourcils='eyebrows_eyebrow001', pieces=['outfit_male_casualsuit06', 'shoes_shoes01'], T=lambda: {'outfit_male_casualsuit06': recolor('male_casualsuit06', OUT+'armand_tenue.jpg', '#7a2f2a', dgain=(.9, .85, .8))}),
+ 'patrouille_homme': dict(nom='Agent de patrouille', macro=(1, 33, 0.62, 0.5, 0.6, 0.6), cibles={**V(head__head_square=.3, nose__nose_flaring_incr=.2, chin__chin_prominent_incr=.2)},
+   peau=dict(base='young_african_male', teinte=(.86, .79, .76)), sourcils='eyebrows_eyebrow001', afro=dict(height=.035), uniforme='AGENT 27', pieces=['outfit_male_casualsuit03', 'shoes_shoes01'], T=lambda: {'outfit_male_casualsuit03': uniforme.tissu(OUT+'patrouille_homme_tenue.jpg', (1, 33, 0.62, 0.5, 0.6, 0.6)), 'shoes_shoes01': bottines(OUT+'patrouille_homme_ch.jpg')}),
+ 'patrouille_femme': dict(nom='Agente de patrouille', macro=(0, 31, 0.58, 0.48, 0.6, 0.65), fem=.55, cibles={**V(head__head_oval=.4, nose__nose_width2_decr=.2), **lr('cheek', 'cheek-bones-incr', .3)},
+   peau=dict(base='young_african_female', bare=True, teinte=(.92, .92, .89), sat=.86), sourcils='eyebrows_eyebrow003', afro=dict(height=.035), chignon=True, uniforme='AGENT 14', pieces=['outfit_male_casualsuit03', 'shoes_shoes01'], T=lambda: {'outfit_male_casualsuit03': uniforme.tissu(OUT+'patrouille_femme_tenue.jpg', (0, 31, 0.58, 0.48, 0.6, 0.65)), 'shoes_shoes01': bottines(OUT+'patrouille_femme_ch.jpg')}),
 }
 def grid(name, P, uv, m, close=True):
     nr, nc = P.shape[:2]; F = [[i*nc+j, i*nc+j+1, (i+1)*nc+j+1, (i+1)*nc+j] for i in range(nr-1) for j in range(nc-1)]
@@ -136,6 +143,7 @@ def make(id, anim=True):
     if d.get('afro'): ex.append(hair.shells(id, c, arm, dn, col=(.030, .024, .022), name='afro', seed=len(id), **d['afro']))
     if d.get('barbe'): ex.append(hair.shells(id, c, arm, hair.beard()*.9, col=(.030, .024, .022), name='barbe', seed=len(id)+1, **d['barbe']))
     if d.get('nattes'): ex.append(hair.braids(id, c, arm, dn, **d['nattes']))
+    if d.get('uniforme'): ex += uniforme.equiper(id, c, arm, ob, d['uniforme'])+(uniforme.chignon(id, c, arm) if d.get('chignon') else [])
     if anim: anims.make(arm, d.get('fem', 0))
     return arm, list(ob.values())+ex, d
 def patch(path, d):

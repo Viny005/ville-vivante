@@ -28,7 +28,7 @@ func frames(count: int) -> void:
         await physics_frame
 
 func run() -> void:
-    for modele: String in Visuels.ADULTES.keys()+["junior_ecolier"]:
+    for modele: String in Visuels.ADULTES.keys()+Visuels.AGENTS.keys()+["junior_ecolier"]:
         var essai: Node3D = Personnage.new()
         root.add_child(essai)
         var complet: bool = Personnage.disponible(modele) and essai.installer(modele)
@@ -37,6 +37,10 @@ func run() -> void:
                 complet = complet and essai.lecteur.has_animation(nom)
             complet = complet and essai._visages.size()>=3 and essai.squelette.find_bone("hand_r")>=0 and essai.bras_telephone._poses.size()>=15
         check(complet,"modèle humain complet : "+modele)
+        if modele in Visuels.AGENTS:
+            var pieces := ["insigne","cocarde","matricule","ecusson_l","ecusson_r","casquette","ceinturon"].filter(func(nom):
+                return essai.squelette.find_children("*_"+{"casquette":"calotte"}.get(nom,nom)+"*","MeshInstance3D",true,false).is_empty())
+            check(pieces.is_empty(),"uniforme et insigne fictifs complets : "+modele)
         essai.free()
     test_vehicules()
     test_reglages()

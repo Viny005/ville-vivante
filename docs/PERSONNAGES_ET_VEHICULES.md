@@ -13,7 +13,7 @@
 
 ## Contenu
 
-- **15 personnages** (`modeles/personnages`) : Maya, Idriss, Nadia, onze adultes et Junior, 12 ans. Environ 50 000 à
+- **17 personnages** (`modeles/personnages`) : Maya, Idriss, Nadia, onze adultes, Junior, 12 ans, et deux agents. Environ 50 000 à
   87 000 triangles, squelette de 55 os, yeux mobiles, 11 formes de visage (clignement, sourire, surprise, colère,
   tristesse, douleur, peur, quatre positions de bouche).
 - **30 animations chacun** : deux marches, trot, course, marche blessée, repos, conversation, salut, téléphone, danse,
@@ -42,6 +42,18 @@
 
 Junior est séparé des systèmes adultes, conformément à `DECISIONS_RECENTES.md`. Il représente seulement les écoliers de
 13 ans ou moins du module habitants ; les autres mineurs gardent la silhouette simple, jamais un modèle d'adulte.
+
+## Agents de patrouille
+
+`patrouille_femme` et `patrouille_homme` : chemise bleu-vert à empiècement sombre, bande safran, casquette à frise,
+insigne en laiton, écussons d'épaule, matricule, ceinturon, radio et lampe. Aucune arme.
+
+- La « Garde urbaine » est **inventée** : écu avec soleil levant, vagues et pirogue. Les couleurs ont été choisies pour ne
+  pas imiter une tenue camerounaise ; un habitant doit encore confirmer qu'aucune confusion n'est possible.
+- Mêmes 30 animations et expressions que les autres. Ils ne figurent pas parmi les apparences des protagonistes.
+- Utilisation : `corps.habiller("patrouille_femme")`. Le branchement aux rondes se fait dans `residents/patrol.gd`
+  (pull request 7). Distance d'affichage et regards s'appliquent seuls à tout corps issu de `player.gd`.
+- Création : `tools/modeles/uniforme.py`.
 
 ## Incidents de la route et vie de la rue
 
@@ -86,7 +98,7 @@ cheveux et les cils en dépendent.
 
 ## Vérifications
 
-`bash scripts/verifier-ville.sh` réussit entièrement, dont 108 contrôles de `test_realisme.gd` et 57 de `test_traffic.gd` : contenu des
+`bash scripts/verifier-ville.sh` réussit entièrement, dont 112 contrôles de `test_realisme.gd` et 57 de `test_traffic.gd` : contenu des
 modèles, bris localisé, réparation, allures, téléphone, éloignement, réglages refusés ou appliqués. Vitesse du pied au
 sol mesurée à 1,04 à 1,05 m/s pour 1,05 attendu sur la marche lente des neuf premiers personnages.
 
