@@ -968,5 +968,85 @@
   "tache": "",
   "titre": "Coordination : continuité jusqu'à la livraison et maintenance durable",
   "branche": "coordination/agents"
+ },
+ "c1de6f00e82014cb267fb799aeae3c91c67e5fb6": {
+  "date": "2026-12-25T23:43:26Z",
+  "personne": "nfabrice2011",
+  "verifie": true,
+  "agent": "claude-fabrice",
+  "deduit": false,
+  "tache": "aucune",
+  "titre": "Remplacer la mesure par mots-clés par les dépendances réelles",
+  "branche": "fabrice/structure-projet"
+ },
+ "6813f7cd82a9099881b8f58bf25dcb3709d66058": {
+  "date": "2026-12-25T23:42:42Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-129",
+  "titre": "VV-13 : ambiance sonore selon le lieu, l'heure et la météo",
+  "branche": "claude/project-thread-w383el"
+ },
+ "44d765e5a7a2461d88c01f983353ce8aef919f81": {
+  "date": "2026-12-25T23:42:41Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-017",
+  "titre": "Confier les fusions aux IA qui ont accès à GitHub",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "6519b90052bfaafc42f346b9931d298cc3939fd0": {
+  "date": "2026-12-25T23:42:38Z",
+  "personne": "nfabrice2011",
+  "verifie": true,
+  "agent": "claude-fabrice",
+  "deduit": false,
+  "tache": "aucune",
+  "titre": "Contrôler les dépendances réelles entre les scripts du jeu",
+  "branche": "fabrice/dependances"
+ },
+ "913fdaa78a19d46b08957362fb0e277751c13710": {
+  "date": "2026-12-25T23:40:31Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "chatgpt",
+  "deduit": false,
+  "tache": "T-ECO",
+  "titre": "T-ECO — Sauvegarder un achat avant de publier le débit et la vente",
+  "branche": "chatgpt/economie"
+ },
+ "f23450bfb5fb8152cbe62055d3f4d391e225dbab": {
+  "date": "2026-12-25T23:40:26Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-102",
+  "titre": "Essayer le jeu en Direct3D 12 sur la machine Windows sans Vulkan",
+  "branche": "claude/project-thread-fek69q"
+ },
+ "c7cc1090cd93ce3c86ecab9285441e4d2d63682d": {
+  "date": "2026-12-25T23:40:23Z",
+  "personne": "nfabrice2011",
+  "verifie": true,
+  "agent": "claude-fabrice",
+  "deduit": false,
+  "tache": "T-132",
+  "titre": "Écrire la revue de sécurité des scripts et des contrôles GitHub",
+  "branche": "fabrice/revue-securite"
+ },
+ "5c92ad2391ec444fb24a9f7860fe7a909d6a347d": {
+  "date": "2026-12-25T23:38:03Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "chatgpt",
+  "deduit": false,
+  "tache": "T-ECO",
+  "titre": "T-ECO — Tester les contrats v1 et le paiement après reprise",
+  "branche": "chatgpt/economie"
  }
 }

@@ -10,6 +10,14 @@ Qui a fait quoi, mis à jour chaque heure par la surveillance. Ne pas modifier �
 
 | Heure | Personne | IA | Tâche | Ce qui a été fait | Branche |
 |---|---|---|---|---|---|
+| 00:43 | nfabrice2011 ✓ | Claude de nfabrice2011 | aucune | [Remplacer la mesure par mots-clés par les dépendances réelles](https://github.com/Viny005/ville-vivante/commit/c1de6f00e82014cb267fb799aeae3c91c67e5fb6) | fabrice/structure-projet |
+| 00:42 | Viny005 ✓ | Claude (cloud) | T-129 | [VV-13 : ambiance sonore selon le lieu, l'heure et la météo](https://github.com/Viny005/ville-vivante/commit/6813f7cd82a9099881b8f58bf25dcb3709d66058) | claude/project-thread-w383el |
+| 00:42 | Viny005 ✓ | Claude (cloud) | T-017 | [Confier les fusions aux IA qui ont accès à GitHub](https://github.com/Viny005/ville-vivante/commit/44d765e5a7a2461d88c01f983353ce8aef919f81) | claude/project-thread-ilo0s1 |
+| 00:42 | nfabrice2011 ✓ | Claude de nfabrice2011 | aucune | [Contrôler les dépendances réelles entre les scripts du jeu](https://github.com/Viny005/ville-vivante/commit/6519b90052bfaafc42f346b9931d298cc3939fd0) | fabrice/dependances |
+| 00:40 | Viny005 ✓ | ChatGPT | T-ECO | [T-ECO — Sauvegarder un achat avant de publier le débit et la vente](https://github.com/Viny005/ville-vivante/commit/913fdaa78a19d46b08957362fb0e277751c13710) | chatgpt/economie |
+| 00:40 | Viny005 ✓ | Claude (cloud) | T-102 | [Essayer le jeu en Direct3D 12 sur la machine Windows sans Vulkan](https://github.com/Viny005/ville-vivante/commit/f23450bfb5fb8152cbe62055d3f4d391e225dbab) | claude/project-thread-fek69q |
+| 00:40 | nfabrice2011 ✓ | Claude de nfabrice2011 | T-132 | [Écrire la revue de sécurité des scripts et des contrôles GitHub](https://github.com/Viny005/ville-vivante/commit/c7cc1090cd93ce3c86ecab9285441e4d2d63682d) | fabrice/revue-securite |
+| 00:38 | Viny005 ✓ | ChatGPT | T-ECO | [T-ECO — Tester les contrats v1 et le paiement après reprise](https://github.com/Viny005/ville-vivante/commit/5c92ad2391ec444fb24a9f7860fe7a909d6a347d) | chatgpt/economie |
 | 00:36 | nfabrice2011 ✓ | Claude de nfabrice2011 | T-130 | [Écrire l'état réel des quinze exigences](https://github.com/Viny005/ville-vivante/commit/4889ccb321813dd8632075fc22e38eb415f9769d) | fabrice/etat-exigences |
 | 00:36 | Viny005 ✓ | Claude (cloud) | T-017 | [Rendre l'ordonnanceur sûr en cas de panne et de transmission](https://github.com/Viny005/ville-vivante/commit/462c030787d27e0df81ced1d2b72bc5262bb0a76) | claude/project-thread-ilo0s1 |
 | 00:33 | Viny005 ✓ | Claude (cloud) | T-102 | [Fabriquer une version Windows jouable du jeu](https://github.com/Viny005/ville-vivante/commit/ebba4cb5d88b512f5ff1740a4ab30b47d1664444) | claude/project-thread-fek69q |
