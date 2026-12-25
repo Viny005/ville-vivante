@@ -1,12 +1,13 @@
 # Suivi des agents
 
-Mis à jour le 25 décembre 2026 à 20:40 (Paris). Heures de Paris.
+Mis à jour le 25 décembre 2026 à 20:50 (Paris). Heures de Paris.
 
 **Opérationnel** veut dire que l'agent a exécuté une tâche de lui-même, sans action humaine au moment où elle a tourné, et publié le résultat ici. Installé, connecté ou annoncé ne suffit pas.
 
 | Agent | Statut | Permissions sur le dépôt | Vérification | Ordinateur éteint | Dernière activité prouvée |
 |---|---|---|---|---|---|
-| Claude | Planifié, premier passage automatique à 21:05 | Lecture, écriture sur ses branches, issues et pull requests | Chaque heure à :05 | Oui | Pull requests 5, 6, 7, 9 et 14 |
+| Claude, dans le cloud | Planifié, premier passage automatique à 21:05 | Lecture, écriture sur ses branches, issues et pull requests | Chaque heure à :05 | Oui | Pull requests 5, 7, 9, 14, 15, 16 et 18 |
+| Claude Code, sur l'ordinateur | À automatiser | Celles du compte connecté sur l'ordinateur | :35 si l'ordinateur est allumé | Non | Aucune constatée |
 | ChatGPT | Actif, passage automatique à confirmer | Application GitHub d'OpenAI | Chaque heure à :30, selon ChatGPT | Oui, selon ChatGPT | [Revues du 25 décembre](https://github.com/Viny005/ville-vivante/pull/5#issuecomment-8073916435) |
 | Codex | Répond aux demandes ; passage automatique pas encore constaté. Les tâches lancées depuis une issue sont refusées | Application GitHub d'OpenAI | Sur demande `@codex review` ; à l'ouverture d'une pull request selon son réglage, à confirmer | Oui | [Défaut signalé sur la PR 7](https://github.com/Viny005/ville-vivante/pull/7#discussion_r5056755685), PR 9 et 14 relues |
 | Contrôle Godot 4.8 (GitHub Actions, sans IA) | **Opérationnel** | Lecture du code, commentaires de pull request | Demande dans `essais.json` ; à chaque pull request après fusion de la PR 16 | Oui | [PR 5](https://github.com/Viny005/ville-vivante/pull/5#issuecomment-8074648480), [7](https://github.com/Viny005/ville-vivante/pull/7#issuecomment-8074648677), [9](https://github.com/Viny005/ville-vivante/pull/9#issuecomment-8074648842) et [14](https://github.com/Viny005/ville-vivante/pull/14#issuecomment-8074648269) : suites réussies |
@@ -33,6 +34,21 @@ Documentation consultée le 25 décembre 2026. Les offres changent : revérifier
 - **OpenHands** : version libre à installer soi-même, avec sa propre clé de modèle ; plus d'offre individuelle dans le cloud ([tarifs](https://www.openhands.dev/pricing)).
 - **CodeRabbit** : relecture gratuite des dépôts publics, sans carte bancaire, de 1 à 10 relectures par heure ([offres](https://docs.coderabbit.ai/management/plans)).
 - **Écartés** : Jules, en lecture seule et arrêté le 31 décembre 2026 ([migration](https://antigravity.google/docs/migration/jules/)) ; GitHub Models, retiré le 30 juillet 2026 ([documentation](https://docs.github.com/en/github-models)) ; Qodo, réservé aux dépôts d'au moins 200 étoiles ([conditions](https://docs.qodo.ai/open-source-program.md)).
+
+Claude et Claude Code partagent le même abonnement. Claude Code ne démarre donc que s'il a une tâche à prendre ou à relire, et une seule à la fois.
+
+## Outils gratuits du dépôt
+
+| Outil | État le 25 décembre 2026 |
+|---|---|
+| GitHub Actions | En service : tests Godot 4.8, essais demandés |
+| Recherche de secrets et blocage à l'envoi | Déjà actifs sur le dépôt |
+| CodeQL (Python, JavaScript, workflows) | Lancé à chaque pull request vers `developpement/`. Ne lit pas GDScript |
+| Playwright | Essai d'Akwa sur ordinateur et téléphone, quand cette partie change |
+| Surveillance horaire sans IA, Dependabot, OpenSSF Scorecard | Prêts, inactifs : GitHub ne les lance que depuis la branche par défaut |
+| CodeRabbit | Réglé dans `.coderabbit.yaml`, application à installer par Merveil |
+| GitHub Projects | Hors de portée des accès de Claude ; le tableau en direct en tient lieu |
+| Signalement privé de failles | À activer par Merveil dans les réglages de sécurité du dépôt |
 
 ## Faire tester une branche avec Godot 4.8
 

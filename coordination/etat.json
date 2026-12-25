@@ -1,0 +1,475 @@
+{
+  "version": 1,
+  "commentaire": 8074786870,
+  "agents": {
+    "claude": {
+      "nom": "Claude (cloud)",
+      "famille": "claude",
+      "connecte": true,
+      "relit": true,
+      "simultanees": 6,
+      "cadence_min": 60,
+      "horaire": "Chaque heure à :05",
+      "ordinateur": false,
+      "competences": {
+        "vehicules": 3,
+        "habitants": 3,
+        "interface": 3,
+        "rendu": 3,
+        "architecture": 3,
+        "economie": 1,
+        "tests": 2,
+        "construction": 2,
+        "documentation": 2,
+        "securite": 2,
+        "coordination": 3
+      }
+    },
+    "claude-code": {
+      "nom": "Claude Code (ordinateur)",
+      "famille": "claude",
+      "connecte": false,
+      "relit": true,
+      "simultanees": 1,
+      "horaire": "À :35, ordinateur allumé",
+      "ordinateur": true,
+      "competences": {
+        "vehicules": 2,
+        "habitants": 2,
+        "interface": 2,
+        "rendu": 3,
+        "architecture": 2,
+        "economie": 1,
+        "tests": 3,
+        "construction": 3,
+        "documentation": 2,
+        "securite": 2,
+        "coordination": 2
+      }
+    },
+    "chatgpt": {
+      "nom": "ChatGPT",
+      "famille": "openai",
+      "connecte": true,
+      "relit": true,
+      "simultanees": 2,
+      "cadence_min": 60,
+      "horaire": "Chaque heure à :30",
+      "ordinateur": false,
+      "competences": {
+        "vehicules": 2,
+        "habitants": 2,
+        "interface": 2,
+        "rendu": 2,
+        "architecture": 2,
+        "economie": 3,
+        "tests": 2,
+        "construction": 2,
+        "documentation": 3,
+        "securite": 2,
+        "coordination": 3
+      }
+    },
+    "codex": {
+      "nom": "Codex",
+      "famille": "openai",
+      "connecte": true,
+      "relit": true,
+      "simultanees": 1,
+      "horaire": "Sur demande dans une pull request ; :15 à programmer dans son application",
+      "ordinateur": false,
+      "competences": {
+        "vehicules": 2,
+        "habitants": 2,
+        "interface": 2,
+        "rendu": 2,
+        "architecture": 2,
+        "economie": 2,
+        "tests": 3,
+        "construction": 3,
+        "documentation": 2,
+        "securite": 3,
+        "coordination": 2
+      }
+    },
+    "antigravity": {
+      "nom": "Antigravity",
+      "famille": "google",
+      "connecte": false,
+      "relit": true,
+      "simultanees": 1,
+      "horaire": "À :45, ordinateur allumé",
+      "ordinateur": true,
+      "competences": {
+        "vehicules": 2,
+        "habitants": 2,
+        "interface": 2,
+        "rendu": 2,
+        "architecture": 2,
+        "economie": 2,
+        "tests": 2,
+        "construction": 2,
+        "documentation": 2,
+        "securite": 2,
+        "coordination": 2
+      }
+    },
+    "gemini-cli": {
+      "nom": "Gemini CLI",
+      "famille": "google",
+      "connecte": false,
+      "relit": true,
+      "simultanees": 1,
+      "horaire": "À :10, seulement avec une clé API",
+      "ordinateur": true,
+      "competences": {
+        "habitants": 1,
+        "tests": 1,
+        "documentation": 2
+      }
+    },
+    "grok-build": {
+      "nom": "Cursor / Grok Build",
+      "famille": "xai",
+      "connecte": false,
+      "relit": true,
+      "simultanees": 1,
+      "horaire": "À :40, ordinateur allumé",
+      "ordinateur": true,
+      "competences": {
+        "vehicules": 2,
+        "habitants": 2,
+        "interface": 2,
+        "rendu": 2,
+        "architecture": 2,
+        "economie": 2,
+        "tests": 2,
+        "construction": 2,
+        "documentation": 2,
+        "securite": 2,
+        "coordination": 2
+      }
+    },
+    "openhands": {
+      "nom": "OpenHands",
+      "connecte": false,
+      "relit": true,
+      "simultanees": 1,
+      "horaire": "À :20, ordinateur allumé et clé de modèle",
+      "ordinateur": true,
+      "competences": {
+        "tests": 1,
+        "construction": 1,
+        "documentation": 1
+      }
+    },
+    "copilot": {
+      "nom": "GitHub Copilot",
+      "connecte": false,
+      "relit": true,
+      "simultanees": 1,
+      "horaire": "Sur demande, une fois activé",
+      "ordinateur": false,
+      "competences": {
+        "habitants": 1,
+        "interface": 1,
+        "tests": 2,
+        "construction": 2,
+        "documentation": 2
+      }
+    },
+    "devin": {
+      "nom": "Devin",
+      "connecte": false,
+      "relit": true,
+      "simultanees": 1,
+      "horaire": "Aucun avec l'offre gratuite",
+      "ordinateur": false,
+      "competences": {
+        "interface": 1,
+        "tests": 2,
+        "construction": 2
+      }
+    }
+  },
+  "taches": {
+    "T-005": {
+      "titre": "Véhicules, pannes, remorquage, chutes",
+      "domaine": "vehicules",
+      "priorite": 0,
+      "etat": "RESERVEE",
+      "fichiers": [
+        "prototypes/ville_3d/traffic*",
+        "prototypes/ville_3d/aleas_route.gd",
+        "prototypes/ville_3d/gabarits.gd",
+        "prototypes/ville_3d/vehicule_realiste.gd",
+        "prototypes/ville_3d/modeles/"
+      ],
+      "criteres": "Remorquage arrêté devant un obstacle et passager de moto retiré, avec tests",
+      "dependances": [],
+      "generation": 0,
+      "issue": "https://github.com/Viny005/ville-vivante/pull/5",
+      "expire": "2026-12-25T21:07:00Z",
+      "vu": "2026-12-25T19:37:00Z",
+      "porteur": "claude",
+      "branche": "claude/project-thread-ww9epe"
+    },
+    "T-007": {
+      "titre": "Pluie, patrouilles, loisirs, relations",
+      "domaine": "habitants",
+      "priorite": 0,
+      "etat": "EN_REVUE",
+      "fichiers": [
+        "prototypes/ville_3d/residents/patrol.gd",
+        "prototypes/ville_3d/residents/street_props.gd",
+        "prototypes/ville_3d/residents/resident_sim.gd"
+      ],
+      "criteres": "Défaut du contrôle fixe corrigé et relu",
+      "dependances": [],
+      "generation": 0,
+      "issue": "https://github.com/Viny005/ville-vivante/pull/7",
+      "sha": "90da3b110e715b692bf49ce411011d7999e7d925",
+      "preuve": "https://github.com/Viny005/ville-vivante/pull/7#issuecomment-8074738262",
+      "relecteur": "codex",
+      "porteur": "claude",
+      "branche": "claude/project-thread-xcyu3v"
+    },
+    "T-014": {
+      "titre": "Prix et dialogues vérifiés",
+      "domaine": "habitants",
+      "priorite": 1,
+      "etat": "VALIDEE",
+      "fichiers": [
+        "prototypes/ville_3d/residents/pricing.gd",
+        "prototypes/ville_3d/reglages/tarifs.gd"
+      ],
+      "criteres": "Tests réussis et relecture",
+      "dependances": [],
+      "generation": 0,
+      "issue": "https://github.com/Viny005/ville-vivante/pull/14",
+      "sha": "57eae147be2400fb43952df793400c55710b9e6f",
+      "revue": {
+        "par": "codex",
+        "sha": "57eae147be2400fb43952df793400c55710b9e6f",
+        "accepte": true,
+        "lien": "https://github.com/Viny005/ville-vivante/pull/14#issuecomment-8074501948"
+      },
+      "relecteur": "codex",
+      "porteur": "claude",
+      "branche": "claude/tarifs-dialogues-1798225424"
+    },
+    "T-009": {
+      "titre": "Espaces dans les plaques",
+      "domaine": "vehicules",
+      "priorite": 1,
+      "etat": "VALIDEE",
+      "fichiers": [
+        "prototypes/ville_3d/reglages/vehicules.gd"
+      ],
+      "criteres": "Tests réussis et relecture",
+      "dependances": [
+        "T-005"
+      ],
+      "generation": 0,
+      "issue": "https://github.com/Viny005/ville-vivante/pull/9",
+      "sha": "ad3850c8c9d3af1aac8bc5e68a53625f3b99a745",
+      "revue": {
+        "par": "codex",
+        "sha": "ad3850c8c9d3af1aac8bc5e68a53625f3b99a745",
+        "accepte": true,
+        "lien": "https://github.com/Viny005/ville-vivante/pull/9"
+      },
+      "relecteur": "codex",
+      "porteur": "claude",
+      "branche": "claude/project-thread-c84qu9"
+    },
+    "T-015": {
+      "titre": "Missions dans F2, manette, écrans Gens et Sac",
+      "domaine": "interface",
+      "priorite": 1,
+      "etat": "EN_REVUE",
+      "fichiers": [
+        "prototypes/ville_3d/interface/",
+        "prototypes/ville_3d/mission*",
+        "prototypes/ville_3d/inventaire.gd",
+        "prototypes/ville_3d/objets_rue.gd",
+        "prototypes/ville_3d/relations.gd",
+        "prototypes/ville_3d/config_editor.gd",
+        "prototypes/ville_3d/game_config.gd"
+      ],
+      "criteres": "Conflits avec T-005 et T-007 résolus, tests réussis",
+      "dependances": [
+        "T-005",
+        "T-007"
+      ],
+      "generation": 0,
+      "issue": "https://github.com/Viny005/ville-vivante/pull/15",
+      "sha": "39270c0d1844b7213d005a999d7efa930c54be74",
+      "preuve": "https://github.com/Viny005/ville-vivante/pull/15",
+      "relecteur": "chatgpt",
+      "porteur": "claude",
+      "branche": "claude/project-thread-u0pwup"
+    },
+    "T-018": {
+      "titre": "Quartier populaire de Bépanda",
+      "domaine": "architecture",
+      "priorite": 1,
+      "etat": "EN_REVUE",
+      "fichiers": [
+        "prototypes/ville_3d/quartiers/",
+        "prototypes/ville_3d/architecture/",
+        "prototypes/ville_3d/reglages/bepanda.gd",
+        "docs/QUARTIER_BEPANDA.md"
+      ],
+      "criteres": "Scène parcourable, tests réussis",
+      "dependances": [],
+      "generation": 0,
+      "issue": "https://github.com/Viny005/ville-vivante/pull/18",
+      "sha": "52f92a008823841f74acff34d46aa02edc282f76",
+      "preuve": "https://github.com/Viny005/ville-vivante/pull/18",
+      "relecteur": "chatgpt",
+      "porteur": "claude",
+      "branche": "claude/quartier-populaire-douala"
+    },
+    "T-006": {
+      "titre": "Direction artistique et sources Blender",
+      "domaine": "rendu",
+      "priorite": 1,
+      "etat": "INTEGREE",
+      "fichiers": [
+        "docs/DIRECTION_ARTISTIQUE_DOUALA.md",
+        "tools/concepts_blender/"
+      ],
+      "criteres": "Relecture",
+      "dependances": [],
+      "generation": 0,
+      "issue": "https://github.com/Viny005/ville-vivante/pull/6",
+      "sha": "0ac2138ee4b5fbc550a19971f22e33774c4a1d0b",
+      "revue": {
+        "par": "chatgpt",
+        "sha": "0ac2138ee4b5fbc550a19971f22e33774c4a1d0b",
+        "accepte": true,
+        "lien": "https://github.com/Viny005/ville-vivante/pull/6#issuecomment-8073931018"
+      },
+      "relecteur": "chatgpt",
+      "porteur": "claude",
+      "branche": "claude/project-thread-ii5vdy",
+      "fusion": "8a3f97a"
+    },
+    "T-ECO": {
+      "titre": "Économie, transactions, sauvegardes",
+      "domaine": "economie",
+      "priorite": 0,
+      "etat": "RESERVEE",
+      "fichiers": [
+        "prototypes/economie_prive/",
+        "tools/save_store.py"
+      ],
+      "criteres": "Tests Godot et Python réussis, branchement à la rue décrit",
+      "dependances": [],
+      "generation": 0,
+      "expire": "2026-12-25T21:07:00Z",
+      "vu": "2026-12-25T19:37:00Z",
+      "porteur": "chatgpt",
+      "branche": "chatgpt/economie"
+    },
+    "T-017": {
+      "titre": "Ordonnanceur, surveillance et outils gratuits",
+      "domaine": "coordination",
+      "priorite": 0,
+      "etat": "RESERVEE",
+      "fichiers": [
+        "tools/studio/",
+        "coordination/",
+        ".github/"
+      ],
+      "criteres": "Critères de l'issue 17 testés et première exécution réelle",
+      "dependances": [],
+      "generation": 0,
+      "issue": "https://github.com/Viny005/ville-vivante/issues/17",
+      "expire": "2026-12-25T21:07:00Z",
+      "vu": "2026-12-25T19:37:00Z",
+      "porteur": "claude",
+      "branche": "claude/project-thread-ilo0s1"
+    },
+    "T-008": {
+      "titre": "Contexte commun des IA",
+      "domaine": "documentation",
+      "priorite": 1,
+      "etat": "PRETE",
+      "fichiers": [
+        "AGENTS.md",
+        "CLAUDE.md",
+        "docs/CONTEXTE_IA.md",
+        "tools/verifier_contexte_ia.py"
+      ],
+      "criteres": "Quatre remarques de relecture traitées sur contexte/ia",
+      "dependances": [],
+      "generation": 0,
+      "issue": "https://github.com/Viny005/ville-vivante/pull/8",
+      "propose_par": "claude"
+    },
+    "T-101": {
+      "titre": "Protocole de mesure des performances",
+      "domaine": "tests",
+      "priorite": 1,
+      "etat": "PRETE",
+      "fichiers": [
+        "tools/performance/",
+        "docs/MESURE_PERFORMANCES.md"
+      ],
+      "criteres": "Script Godot 4.8 et mode d'emploi, aucun chiffre inventé",
+      "dependances": [],
+      "generation": 0,
+      "issue": "https://github.com/Viny005/ville-vivante/issues/11",
+      "propose_par": "chatgpt"
+    },
+    "T-102": {
+      "titre": "Construction reproductible pour Windows",
+      "domaine": "construction",
+      "priorite": 1,
+      "etat": "PRETE",
+      "fichiers": [
+        "prototypes/ville_3d/export_presets.cfg",
+        "scripts/construire-windows.sh"
+      ],
+      "criteres": "Archive produite dans GitHub Actions et ouverte sous Windows",
+      "dependances": [],
+      "generation": 0,
+      "issue": "https://github.com/Viny005/ville-vivante/issues/11",
+      "propose_par": "chatgpt"
+    },
+    "T-103": {
+      "titre": "Simulation longue et sauvegardes rejouables",
+      "domaine": "tests",
+      "priorite": 1,
+      "etat": "PRETE",
+      "fichiers": [
+        "prototypes/ville_3d/test_longue_duree.gd"
+      ],
+      "criteres": "Graine fixe, invariants vérifiés, fuite mémoire mesurée",
+      "dependances": [
+        "T-ECO"
+      ],
+      "generation": 0,
+      "issue": "https://github.com/Viny005/ville-vivante/issues/17",
+      "propose_par": "chatgpt"
+    },
+    "T-104": {
+      "titre": "Essai du jeu sous Windows avec une vraie manette",
+      "domaine": "tests",
+      "priorite": 2,
+      "etat": "PRETE",
+      "fichiers": [
+        "docs/ESSAI_WINDOWS.md"
+      ],
+      "criteres": "Rapport avec matériel, version et captures réelles",
+      "dependances": [
+        "T-102"
+      ],
+      "generation": 0,
+      "issue": "https://github.com/Viny005/ville-vivante/pull/15",
+      "propose_par": "claude"
+    }
+  }
+}

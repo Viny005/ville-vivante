@@ -1,0 +1,11 @@
+# Relecture gratuite des dépôts publics. Sans effet tant que l'application n'est pas installée.
+language: fr-FR
+reviews:
+  profile: chill
+  auto_review:
+    enabled: true
+    drafts: false
+    base_branches: ['developpement/.*']
+  path_filters: ['!**/*.glb', '!**/*.import', '!**/*.uid', '!docs/visuels/**', '!coordination/etat.json']
+chat:
+  auto_reply: false

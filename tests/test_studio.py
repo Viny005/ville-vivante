@@ -1,0 +1,222 @@
+import json
+import tempfile
+import threading
+import unittest
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from tools.studio import regles as r
+from tools.studio.stockage import Conflit, Fichier, GitHub, appliquer
+
+T0 = datetime(2026, 12, 25, 20, 0, tzinfo=timezone.utc)
+RACINE = Path(__file__).parents[1]
+
+
+def agent(nom, **plus):
+    return dict(nom=nom, connecte=True, relit=True, competences={"jeu": 2, "qa": 1}, **plus)
+
+
+def etat():
+    e = {"version": 1, "taches": {}, "agents": {"a": agent("A"), "b": agent("B"), "c": agent("C")}}
+    for code, fichiers in (("T-1", ["jeu/world.gd"]), ("T-2", ["jeu/"]), ("T-3", ["docs/"])):
+        r.proposer(e, T0, "a", code, code, "jeu", fichiers, "test")
+    return e
+
+
+class Memoire:
+    """Même contrat que GitHub ; `intrus` écrit entre la lecture et l'écriture."""
+    def __init__(self, e, intrus=None):
+        self.brut, self.n, self.intrus, self.verrou = json.dumps(e), 0, intrus, threading.Lock()
+
+    def lire(self):
+        with self.verrou:
+            return json.loads(self.brut), self.n
+
+    def ecrire(self, e, repere, message):
+        if self.intrus:
+            intrus, self.intrus = self.intrus, None
+            appliquer(self, intrus, "intrus")
+        with self.verrou:
+            if repere != self.n:
+                raise Conflit
+            self.brut, self.n = json.dumps(e), self.n + 1
+
+
+class ReservationTests(unittest.TestCase):
+    def test_deux_demandes_simultanees_un_seul_porteur(self):
+        m, gagnants = Memoire(etat()), []
+        def tenter(nom):
+            try:
+                appliquer(m, lambda e: r.reserver(e, T0, nom, "T-1", "x/" + nom), "", essais=20)
+                gagnants.append(nom)
+            except r.Refus:
+                pass
+        fils = [threading.Thread(target=tenter, args=(n,)) for n in "abc"]
+        [f.start() for f in fils]
+        [f.join() for f in fils]
+        self.assertEqual(len(gagnants), 1)
+        self.assertEqual(m.lire()[0]["taches"]["T-1"]["porteur"], gagnants[0])
+
+    def test_ecriture_perimee_revalidee(self):
+        m = Memoire(etat(), intrus=lambda e: r.reserver(e, T0, "b", "T-1", "b/x"))
+        with self.assertRaises(r.Refus):
+            appliquer(m, lambda e: r.reserver(e, T0, "a", "T-1", "a/x"), "")
+        self.assertEqual(m.lire()[0]["taches"]["T-1"]["porteur"], "b")
+
+    def test_perimetres(self):
+        e = etat()
+        r.reserver(e, T0, "a", "T-1", "a/x")
+        with self.assertRaisesRegex(r.Refus, "fichiers"):
+            r.reserver(e, T0, "b", "T-2", "b/x")
+        r.reserver(e, T0, "b", "T-3", "b/x")
+        for x, y, attendu in (("a/b", "a/bc", False), ("a/b", "a/b/c", True), ("a/tr*", "a/traffic.gd", True),
+                              ("a/tr*", "a/world.gd", False), ("a", "a/tr*", True), ("./a/", "a", True)):
+            self.assertEqual(r.chevauchent(x, y), attendu, (x, y))
+            self.assertEqual(r.chevauchent(y, x), attendu, (y, x))
+
+    def test_branche_dediee_et_charge(self):
+        e = etat()
+        with self.assertRaises(r.Refus):
+            r.reserver(e, T0, "a", "T-1", "main")
+        r.reserver(e, T0, "a", "T-1", "a/x")
+        with self.assertRaisesRegex(r.Refus, "nombre"):
+            r.reserver(e, T0, "a", "T-3", "a/y")
+
+    def test_ancien_porteur_ne_peut_plus_ecrire(self):
+        e = etat()
+        r.reserver(e, T0, "a", "T-1", "a/x")
+        ancienne = e["taches"]["T-1"]["generation"]
+        r.liberer(e, T0, "a", "T-1", reprise="commit abc")
+        r.reserver(e, T0, "a", "T-1", "a/x")
+        with self.assertRaisesRegex(r.Refus, "dépassée"):
+            r.terminer(e, T0, "a", "T-1", "abc", "lien", generation=ancienne)
+        self.assertEqual(e["taches"]["T-1"]["reprise"], "commit abc")
+
+
+class ChoixTests(unittest.TestCase):
+    def test_bloquantes_dabord_et_dependances(self):
+        e = etat()
+        r.proposer(e, T0, "a", "T-4", "suite", "jeu", ["x"], "test", priorite=0, dependances=["T-3"])
+        self.assertEqual(r.candidates(e, "a", T0)[0], "T-3")
+        self.assertNotIn("T-4", r.candidates(e, "a", T0))
+
+    def test_resultats_departagent(self):
+        e = etat()
+        e["taches"] = {"T-3": e["taches"]["T-3"]}
+        e["agents"]["c"]["resultats"] = {"jeu": {"valides": 4, "refuses": 0}}
+        self.assertEqual(r.repartir(e, T0), {"c": "T-3"})
+
+    def test_repartition_sans_conflit(self):
+        e = etat()
+        choix = r.repartir(e, T0)
+        self.assertEqual(len(choix), 2)
+        self.assertNotEqual({"T-1", "T-2"}, set(choix.values()))
+        self.assertTrue(all(t["etat"] == "PRETE" for t in e["taches"].values()))
+
+    def test_blocage_transmis_a_un_autre(self):
+        e = etat()
+        r.reserver(e, T0, "a", "T-1", "a/x")
+        r.liberer(e, T0, "a", "T-1", bloque="outil absent")
+        self.assertNotIn("T-1", r.candidates(e, "a", T0))
+        self.assertIn("T-1", r.candidates(e, "b", T0))
+
+    def test_quota_et_pause(self):
+        e = etat()
+        r.reserver(e, T0, "a", "T-1", "a/x")
+        r.quota(e, T0, "a", "2026-12-25T22:00:00Z")
+        self.assertEqual(e["taches"]["T-1"]["etat"], "PRETE")
+        self.assertEqual(r.candidates(e, "a", T0), [])
+        r.surveiller(e, T0 + timedelta(hours=3))
+        self.assertTrue(r.candidates(e, "a", T0 + timedelta(hours=3)))
+        e["agents"]["a"]["pause"] = True
+        self.assertEqual(r.candidates(e, "a", T0 + timedelta(hours=3)), [])
+
+
+class RelectureTests(unittest.TestCase):
+    def setUp(self):
+        self.e = etat()
+        r.reserver(self.e, T0, "a", "T-1", "a/x")
+        r.terminer(self.e, T0, "a", "T-1", "abc1234", "lien")
+
+    def test_jamais_par_soi_meme_ni_sur_un_autre_commit(self):
+        self.assertIn(self.e["taches"]["T-1"]["relecteur"], ("b", "c"))
+        with self.assertRaises(r.Refus):
+            r.relire(self.e, T0, "a", "T-1", "abc1234", True, "lien")
+        with self.assertRaisesRegex(r.Refus, "commit"):
+            r.relire(self.e, T0, "b", "T-1", "autre", True, "lien")
+
+    def test_accord_et_refus(self):
+        r.relire(self.e, T0, "b", "T-1", "abc1234", False, "lien")
+        self.assertEqual(self.e["taches"]["T-1"]["etat"], "RESERVEE")
+        r.terminer(self.e, T0, "a", "T-1", "def5678", "lien")
+        r.relire(self.e, T0, "b", "T-1", "def5678", True, "lien")
+        self.assertEqual(self.e["taches"]["T-1"]["etat"], "VALIDEE")
+        self.assertEqual(self.e["agents"]["a"]["resultats"]["jeu"], {"valides": 1, "refuses": 1})
+
+    def test_autre_famille_preferee_sans_exclure(self):
+        self.e["agents"]["a"]["famille"] = self.e["agents"]["b"]["famille"] = "f"
+        self.assertEqual(r.choisir_relecteur(self.e, "T-1", T0), "c")
+        self.e["agents"]["c"]["pause"] = True
+        self.assertEqual(r.choisir_relecteur(self.e, "T-1", T0), "b")
+
+
+class SurveillanceTests(unittest.TestCase):
+    def setUp(self):
+        self.e = etat()
+        r.reserver(self.e, T0, "a", "T-1", "a/x")
+
+    def genres(self, minutes, activite=None):
+        return [g for g, q, _ in r.surveiller(self.e, T0 + timedelta(minutes=minutes), activite) if q == "T-1"]
+
+    def test_silence_puis_confirmation_puis_reattribution(self):
+        self.assertEqual(self.genres(80), [])
+        self.assertEqual(self.genres(95), ["confirmer"])
+        self.assertEqual(self.genres(120), [])
+        self.assertEqual(self.genres(160), ["reattribuer"])
+        self.assertEqual(self.e["taches"]["T-1"]["etat"], "PRETE")
+        self.assertEqual(self.genres(161), [])
+
+    def test_un_commit_ou_un_message_prolonge(self):
+        self.assertEqual(self.genres(95, {"a/x": "2026-12-25T21:20:00Z"}), [])
+        self.assertEqual(self.genres(175), ["confirmer"])
+        r.renouveler(self.e, T0 + timedelta(minutes=180), "a", "T-1", reprise="étape 2")
+        self.assertEqual(self.genres(200), [])
+
+    def test_automatisation_muette(self):
+        self.e["agents"]["a"]["cadence_min"] = 60
+        genre = lambda m: [g for g, q, _ in r.surveiller(self.e, T0 + timedelta(minutes=m)) if q == "a"]
+        self.assertEqual(genre(0), ["automatisation"])
+        r.battement(self.e, T0, "a", "lien", automatique=True)
+        self.assertEqual(genre(120), [])
+        self.assertEqual(genre(140), ["automatisation"])
+
+    def test_relecteur_indisponible_remplace(self):
+        r.terminer(self.e, T0, "a", "T-1", "abc", "lien")
+        premier = self.e["taches"]["T-1"]["relecteur"]
+        self.e["agents"][premier]["pause"] = True
+        r.surveiller(self.e, T0)
+        self.assertNotIn(self.e["taches"]["T-1"]["relecteur"], (premier, "a"))
+
+
+class StockageTests(unittest.TestCase):
+    def test_reprise_depuis_le_fichier(self):
+        with tempfile.TemporaryDirectory() as d:
+            f = Fichier(Path(d) / "etat.json")
+            f.chemin.write_text(json.dumps(etat()), encoding="utf-8")
+            appliquer(f, lambda e: r.reserver(e, T0, "a", "T-1", "a/x"), "")
+            relu, version = Fichier(f.chemin).lire()
+            self.assertEqual((relu["taches"]["T-1"]["porteur"], version), ("a", 2))
+            appliquer(f, lambda e: None, "")
+            self.assertEqual(f.lire()[1], 2)
+
+    def test_etat_du_depot_coherent(self):
+        e = json.loads((RACINE / "coordination/etat.json").read_text(encoding="utf-8"))
+        for code, t in e["taches"].items():
+            self.assertIn(t["etat"], r.ETATS, code)
+            self.assertTrue(t["fichiers"] and t["criteres"], code)
+            self.assertTrue(set(t.get("dependances", [])) <= set(e["taches"]), code)
+            for role in ("porteur", "relecteur"):
+                self.assertIn(t.get(role), [None, *e["agents"]], code)
+
+
+if __name__ == "__main__":
+    unittest.main()

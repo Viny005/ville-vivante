@@ -1,0 +1,31 @@
+name: Surveillance des agents
+
+# GitHub ne lance un horaire que depuis la branche par défaut.
+on:
+  schedule:
+    - cron: '35 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: studio
+  cancel-in-progress: false
+
+jobs:
+  surveiller:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write        # coordination/etat.json, par comparaison de version
+      issues: write          # commentaire du tableau en direct
+      pull-requests: read
+      actions: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - run: python3 -m tools.studio --depot "$GITHUB_REPOSITORY" surveiller --commentaire "$(jq -r .commentaire coordination/etat.json)"

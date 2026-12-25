@@ -1,0 +1,332 @@
+"""Règles de l'ordonnanceur : fonctions pures sur l'état, sans réseau ni horloge.
+
+Toute écriture passe par stockage.py, qui rejoue la règle si l'état a changé entre-temps.
+"""
+from __future__ import annotations
+
+import copy
+from datetime import datetime, timedelta, timezone
+
+ETATS = ("PROPOSEE", "PRETE", "RESERVEE", "BLOQUEE", "EN_REVUE", "VALIDEE", "INTEGREE", "ABANDONNEE")
+ACTIFS = ("RESERVEE", "BLOQUEE", "EN_REVUE")
+FAITS = ("VALIDEE", "INTEGREE")
+BAIL = timedelta(minutes=90)
+GRACE = timedelta(minutes=60)
+
+
+class Refus(ValueError):
+    """La règle interdit l'opération ; l'état reste inchangé."""
+
+
+def lire_date(texte):
+    return datetime.fromisoformat(texte.replace("Z", "+00:00")) if texte else None
+
+
+def ecrire_date(date):
+    return date.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def _agent(etat, nom):
+    if nom not in etat["agents"]:
+        raise Refus(f"agent inconnu : {nom}")
+    return etat["agents"][nom]
+
+
+def _tache(etat, code):
+    if code not in etat["taches"]:
+        raise Refus(f"tâche inconnue : {code}")
+    return etat["taches"][code]
+
+
+def _porteur(tache, code, agent, generation):
+    if tache.get("porteur") != agent:
+        raise Refus(f"{code} appartient à {tache.get('porteur') or 'personne'}")
+    if generation is not None and tache.get("generation") != generation:
+        raise Refus(f"{code} : réservation dépassée, relire l'état avant d'écrire")
+
+
+# --- Conflits de fichiers -------------------------------------------------
+
+def chevauchent(a, b):
+    """Deux périmètres se gênent si l'un contient l'autre. `*` final : préfixe libre."""
+    def forme(chemin):
+        chemin = chemin.strip().lstrip("./")
+        return (chemin.split("*", 1)[0], True) if "*" in chemin else (chemin.rstrip("/"), False)
+    (pa, ja), (pb, jb) = forme(a), forme(b)
+    if ja and jb:
+        return pa.startswith(pb) or pb.startswith(pa)
+    if ja:
+        return pb.startswith(pa) or pa.startswith(pb + "/")
+    if jb:
+        return pa.startswith(pb) or pb.startswith(pa + "/")
+    return pa == pb or pa.startswith(pb + "/") or pb.startswith(pa + "/")
+
+
+def conflits(etat, code):
+    voulus = _tache(etat, code).get("fichiers", [])
+    return sorted(
+        autre for autre, t in etat["taches"].items()
+        if autre != code and t["etat"] in ACTIFS
+        and any(chevauchent(x, y) for x in voulus for y in t.get("fichiers", [])))
+
+
+# --- Choix ----------------------------------------------------------------
+
+def disponible(agent, maintenant):
+    fin = lire_date(agent.get("quota_jusqua"))
+    return agent.get("connecte", False) and not agent.get("pause") and not (fin and fin > maintenant)
+
+
+def charge(etat, nom):
+    return sum(t.get("porteur") == nom and t["etat"] == "RESERVEE" for t in etat["taches"].values())
+
+
+def attente(etat, code):
+    """Dépendances pas encore validées."""
+    return [d for d in _tache(etat, code).get("dependances", [])
+            if etat["taches"].get(d, {}).get("etat") not in FAITS]
+
+
+def debloque(etat, code):
+    """Nombre de tâches que celle-ci débloque, directement ou non."""
+    vus, pile = set(), [code]
+    while pile:
+        courant = pile.pop()
+        for autre, t in etat["taches"].items():
+            if courant in t.get("dependances", []) and autre not in vus and t["etat"] not in FAITS:
+                vus.add(autre)
+                pile.append(autre)
+    vus.discard(code)
+    return len(vus)
+
+
+def aptitude(etat, nom, domaine):
+    """Compétence déclarée (0 à 3), corrigée par les résultats relus dans ce domaine."""
+    bilan = _agent(etat, nom).get("resultats", {}).get(domaine, {})
+    ok, ko = bilan.get("valides", 0), bilan.get("refuses", 0)
+    return etat["agents"][nom].get("competences", {}).get(domaine, 0) + (ok - ko) / (ok + ko + 2)
+
+
+def prenable(etat, nom, code):
+    t = _tache(etat, code)
+    return (t["etat"] == "PRETE" and nom not in t.get("ecartes", [])
+            and etat["agents"][nom].get("competences", {}).get(t["domaine"], 0) > 0
+            and not attente(etat, code) and not conflits(etat, code))
+
+
+def candidates(etat, nom, maintenant):
+    """Tâches que cet agent peut prendre maintenant, la plus utile d'abord."""
+    agent = _agent(etat, nom)
+    if not disponible(agent, maintenant) or charge(etat, nom) >= agent.get("simultanees", 1):
+        return []
+    libres = [c for c in etat["taches"] if prenable(etat, nom, c)]
+    return sorted(libres, key=lambda c: (
+        etat["taches"][c].get("priorite", 1), -debloque(etat, c),
+        -aptitude(etat, nom, etat["taches"][c]["domaine"]), c))
+
+
+def repartir(etat, maintenant):
+    """Une proposition par agent libre. Chaque tâche va au plus apte, sans conflit entre elles."""
+    essai, propositions = copy.deepcopy(etat), {}
+    while True:
+        choix = []
+        for nom in essai["agents"]:
+            if nom in propositions:
+                continue
+            for c in candidates(essai, nom, maintenant):
+                t = essai["taches"][c]
+                choix.append((t.get("priorite", 1), -debloque(essai, c), -aptitude(essai, nom, t["domaine"]), c, nom))
+        if not choix:
+            return propositions
+        *_, code, nom = min(choix)
+        propositions[nom] = code
+        essai["taches"][code].update(etat="RESERVEE", porteur=nom)
+
+
+def choisir_relecteur(etat, code, maintenant):
+    """Jamais le porteur ; de préférence un agent d'une autre famille de modèles."""
+    t = _tache(etat, code)
+    porteur = t["porteur"]
+    famille = lambda n: etat["agents"][n].get("famille", n)
+    en_cours = lambda n: sum(x.get("relecteur") == n and x["etat"] == "EN_REVUE" for x in etat["taches"].values())
+    noms = [n for n, a in etat["agents"].items() if n != porteur and a.get("relit") and disponible(a, maintenant)]
+    return min(noms, key=lambda n: (famille(n) == famille(porteur), en_cours(n), -aptitude(etat, n, t["domaine"]), n),
+               default=None)
+
+
+# --- Opérations -----------------------------------------------------------
+
+def proposer(etat, maintenant, agent, code, titre, domaine, fichiers, criteres, priorite=2, dependances=(), issue=None):
+    _agent(etat, agent)
+    if code in etat["taches"]:
+        raise Refus(f"{code} existe déjà")
+    if not titre.strip() or not criteres.strip() or not fichiers:
+        raise Refus("titre, critère de fin et fichiers sont obligatoires")
+    if priorite not in (0, 1, 2):
+        raise Refus("priorité : 0, 1 ou 2")
+    inconnues = [d for d in dependances if d not in etat["taches"]]
+    if inconnues:
+        raise Refus("dépendances inconnues : " + ", ".join(inconnues))
+    etat["taches"][code] = dict(titre=titre, domaine=domaine, priorite=priorite, etat="PRETE",
+                               fichiers=list(fichiers), dependances=list(dependances), criteres=criteres,
+                               issue=issue, propose_par=agent, generation=0)
+
+
+def reserver(etat, maintenant, agent, code, branche):
+    a, t = _agent(etat, agent), _tache(etat, code)
+    if not disponible(a, maintenant):
+        raise Refus(f"{agent} n'est pas disponible")
+    if t["etat"] != "PRETE":
+        raise Refus(f"{code} n'est pas libre ({t['etat']}, {t.get('porteur') or 'sans porteur'})")
+    if charge(etat, agent) >= a.get("simultanees", 1):
+        raise Refus(f"{agent} a déjà atteint son nombre de tâches")
+    if attente(etat, code):
+        raise Refus(f"{code} attend : " + ", ".join(attente(etat, code)))
+    if conflits(etat, code):
+        raise Refus(f"{code} touche les fichiers de : " + ", ".join(conflits(etat, code)))
+    if not branche or branche in ("main", "developpement/regles-missions"):
+        raise Refus("une branche dédiée est obligatoire")
+    t.update(etat="RESERVEE", porteur=agent, branche=branche, generation=t.get("generation", 0) + 1,
+             expire=ecrire_date(maintenant + BAIL), vu=ecrire_date(maintenant))
+    t.pop("a_confirmer", None)
+
+
+def renouveler(etat, maintenant, agent, code, generation=None, reprise=None):
+    t = _tache(etat, code)
+    _porteur(t, code, agent, generation)
+    if t["etat"] != "RESERVEE":
+        raise Refus(f"{code} n'est pas en cours")
+    t.update(expire=ecrire_date(maintenant + BAIL), vu=ecrire_date(maintenant))
+    t.pop("a_confirmer", None)
+    if reprise:
+        t["reprise"] = reprise
+
+
+def liberer(etat, maintenant, agent, code, generation=None, reprise=None, bloque=None):
+    """Rend la tâche. Avec `bloque`, un autre agent devra la prendre."""
+    t = _tache(etat, code)
+    _porteur(t, code, agent, generation)
+    if t["etat"] not in ("RESERVEE", "BLOQUEE"):
+        raise Refus(f"{code} ne peut pas être libérée ({t['etat']})")
+    if bloque:
+        t["ecartes"] = sorted(set(t.get("ecartes", [])) | {agent})
+        t["blocage"] = bloque
+    _rendre(t, reprise)
+
+
+def _rendre(t, reprise=None):
+    if reprise:
+        t["reprise"] = reprise
+    t["dernier_porteur"] = t.get("porteur")
+    t["generation"] = t.get("generation", 0) + 1
+    t["etat"] = "PRETE"
+    for cle in ("porteur", "expire", "a_confirmer", "relecteur"):
+        t.pop(cle, None)
+
+
+def terminer(etat, maintenant, agent, code, sha, preuve, generation=None):
+    t = _tache(etat, code)
+    _porteur(t, code, agent, generation)
+    if t["etat"] != "RESERVEE":
+        raise Refus(f"{code} n'est pas en cours")
+    if not sha or not preuve:
+        raise Refus("commit et preuve sont obligatoires")
+    t.update(etat="EN_REVUE", sha=sha, preuve=preuve, vu=ecrire_date(maintenant),
+             relecteur=choisir_relecteur(etat, code, maintenant))
+    t.pop("expire", None)
+    t.pop("a_confirmer", None)
+
+
+def relire(etat, maintenant, agent, code, sha, accepte, lien):
+    """Verdict d'un autre agent, attaché au commit exact."""
+    t = _tache(etat, code)
+    a = _agent(etat, agent)
+    if t["etat"] != "EN_REVUE":
+        raise Refus(f"{code} n'est pas en relecture")
+    if agent == t["porteur"]:
+        raise Refus("un agent ne valide pas son propre travail")
+    if sha != t.get("sha"):
+        raise Refus(f"le verdict porte sur {sha[:7]}, le commit à relire est {t.get('sha', '')[:7]}")
+    bilan = etat["agents"][t["porteur"]].setdefault("resultats", {}).setdefault(t["domaine"], {"valides": 0, "refuses": 0})
+    t["revue"] = {"par": agent, "sha": sha, "accepte": accepte, "lien": lien}
+    if accepte:
+        bilan["valides"] += 1
+        t["etat"] = "VALIDEE"
+        t["relecteur"] = agent
+    else:
+        bilan["refuses"] += 1
+        t.update(etat="RESERVEE", expire=ecrire_date(maintenant + BAIL), vu=ecrire_date(maintenant))
+    a["vu"] = ecrire_date(maintenant)
+
+
+def integrer(etat, maintenant, code, fusion):
+    """Constate une fusion déjà faite avec l'accord de Merveil. Ne fusionne rien."""
+    t = _tache(etat, code)
+    if t["etat"] not in ("VALIDEE", "EN_REVUE"):
+        raise Refus(f"{code} n'est pas prête ({t['etat']})")
+    t.update(etat="INTEGREE", fusion=fusion)
+
+
+def battement(etat, maintenant, agent, lien, automatique=False):
+    a = _agent(etat, agent)
+    a.update(vu=ecrire_date(maintenant), preuve=lien)
+    if automatique:
+        a.update(automatique=ecrire_date(maintenant), preuve_automatique=lien)
+
+
+def quota(etat, maintenant, agent, jusqua):
+    """Quota épuisé : les tâches gardent leur point de reprise et redeviennent libres."""
+    fin = lire_date(jusqua)
+    if fin <= maintenant:
+        raise Refus("la date de reprise est déjà passée")
+    _agent(etat, agent)["quota_jusqua"] = ecrire_date(fin)
+    for t in etat["taches"].values():
+        if t.get("porteur") == agent and t["etat"] == "RESERVEE":
+            _rendre(t)
+
+
+# --- Surveillance ---------------------------------------------------------
+
+def surveiller(etat, maintenant, activite=None):
+    """Met à jour les réservations et rend la liste des constats.
+
+    `activite` : dernière activité vue par branche. Une branche muette ne suffit pas à conclure :
+    la réservation expire, puis l'agent a encore GRACE pour confirmer avant la réattribution.
+    """
+    activite = activite or {}
+    constats = []
+    for nom, a in etat["agents"].items():
+        fin = lire_date(a.get("quota_jusqua"))
+        if fin and fin <= maintenant:
+            a.pop("quota_jusqua")
+            constats.append(("reprise", nom, "quota de nouveau disponible"))
+        elif fin:
+            constats.append(("quota", nom, f"quota épuisé jusqu'au {a['quota_jusqua']}"))
+        if a.get("connecte") and a.get("cadence_min") and not fin:
+            vu = lire_date(a.get("automatique"))
+            if vu is None:
+                constats.append(("automatisation", nom, "aucun passage automatique constaté"))
+            elif maintenant - vu > timedelta(minutes=2 * a["cadence_min"] + 10):
+                constats.append(("automatisation", nom, f"dernier passage automatique le {a['automatique']}"))
+    for code, t in sorted(etat["taches"].items()):
+        if t["etat"] == "EN_REVUE":
+            relecteur = t.get("relecteur")
+            if not relecteur or not disponible(etat["agents"][relecteur], maintenant):
+                t["relecteur"] = choisir_relecteur(etat, code, maintenant)
+                constats.append(("relecture", code, f"à relire par {t['relecteur'] or 'personne de disponible'}"))
+        if t["etat"] != "RESERVEE":
+            continue
+        vu = lire_date(activite.get(t.get("branche")))
+        if vu and vu > lire_date(t["vu"]):
+            t["vu"] = ecrire_date(vu)
+            t["expire"] = max(t["expire"], ecrire_date(vu + BAIL))
+            t.pop("a_confirmer", None)
+        if lire_date(t["expire"]) > maintenant:
+            continue
+        if not t.get("a_confirmer"):
+            t["a_confirmer"] = ecrire_date(maintenant)
+            constats.append(("confirmer", code, f"{t['porteur']} doit confirmer qu'il continue"))
+        elif maintenant - lire_date(t["a_confirmer"]) >= GRACE:
+            constats.append(("reattribuer", code, f"{t['porteur']} n'a pas confirmé, tâche de nouveau libre"))
+            _rendre(t)
+    return constats

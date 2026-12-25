@@ -1,0 +1,176 @@
+"""Ordonnanceur et surveillance de l'équipe d'agents. Voir coordination/ORDONNANCEUR.md."""
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import sys
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+if __package__ in (None, ""):
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from tools.studio import regles as r
+from tools.studio.stockage import Fichier, GitHub, appliquer
+
+DEPOT = "Viny005/ville-vivante"
+BRANCHE = "claude/project-thread-ilo0s1"
+CHEMIN = "coordination/etat.json"
+NOMS = {"PROPOSEE": "Proposée", "PRETE": "Libre", "RESERVEE": "En cours", "BLOQUEE": "Bloquée",
+        "EN_REVUE": "À relire", "VALIDEE": "Validée, à fusionner"}
+LIMITE_CODEX = re.compile(r"(usage|rate) limit|limite d'utilisation", re.I)
+
+
+def observer(depot, etat, maintenant):
+    """Relève les preuves publiques : branches des tâches en cours, commentaires, contrôles."""
+    def lire(adresse):
+        rep = GitHub.api(adresse)
+        return json.loads(rep.stdout) if rep.returncode == 0 else None
+    activite, constats = {}, []
+    for t in etat["taches"].values():
+        if t["etat"] == "RESERVEE" and t.get("branche"):
+            b = lire(f"repos/{depot}/branches/{t['branche']}")
+            if b:
+                activite[t["branche"]] = b["commit"]["commit"]["committer"]["date"]
+    depuis = r.ecrire_date(maintenant - timedelta(hours=3))
+    for c in lire(f"repos/{depot}/issues/comments?since={depuis}&per_page=100") or []:
+        nom = None
+        if c["user"]["login"] == "chatgpt-codex-connector[bot]":
+            nom = "codex"
+            if LIMITE_CODEX.search(c["body"]) and c["created_at"] >= depuis:
+                constats.append(("quota", "codex", f"limite signalée : {c['html_url']}"))
+        elif c["user"]["login"] == depot.split("/")[0]:
+            m = re.match(r"\s*\[DE ([^\]]+)\]", c["body"])
+            nom = m.group(1).strip().lower().replace(" ", "-") if m else None
+        if nom in etat["agents"] and c["created_at"] > etat["agents"][nom].get("vu", ""):
+            etat["agents"][nom].update(vu=c["created_at"], preuve=c["html_url"])
+    vus = set()
+    for run in (lire(f"repos/{depot}/actions/runs?per_page=50") or {}).get("workflow_runs", []):
+        cle = (run["name"], run["head_branch"])
+        if run["status"] != "completed" or cle in vus:
+            continue
+        vus.add(cle)
+        if run["conclusion"] in ("failure", "timed_out", "startup_failure"):
+            constats.append(("controle", run["name"], f"{run['head_branch']} : {run['conclusion']}, {run['html_url']}"))
+    return activite, constats
+
+
+def rapport(etat, maintenant, constats):
+    """Tableau lisible, sans pourcentage ni estimation."""
+    titre = lambda c: f"{c} · {etat['taches'][c]['titre']}"
+    nom = lambda n: etat["agents"][n]["nom"]
+    lignes = [f"État relevé le {r.ecrire_date(maintenant)} (UTC), version {etat['version']}.", "",
+              "| Agent | État | Tâche en cours | Prochaine tâche proposée | Dernière preuve |", "|---|---|---|---|---|"]
+    suite = r.repartir(etat, maintenant)
+    for n, a in etat["agents"].items():
+        cours = [c for c, t in etat["taches"].items() if t.get("porteur") == n and t["etat"] == "RESERVEE"]
+        if not a.get("connecte"):
+            statut = "Non connecté"
+        elif a.get("pause"):
+            statut = "En pause"
+        elif a.get("quota_jusqua"):
+            statut = f"Quota épuisé jusqu'au {a['quota_jusqua']}"
+        elif any(etat["taches"][c].get("a_confirmer") for c in cours):
+            statut = "Doit confirmer"
+        else:
+            statut = "Au travail" if cours else "Disponible"
+        preuve = f"[{a['vu']}]({a['preuve']})" if a.get("preuve") else "Aucune"
+        lignes.append(f"| {a['nom']} | {statut} | {', '.join(map(titre, cours)) or '-'} | "
+                      f"{titre(suite[n]) if n in suite else '-'} | {preuve} |")
+    lignes += ["", "| Tâche | État | Porteur | Relecteur | Attend | Fichiers partagés avec |", "|---|---|---|---|---|---|"]
+    ordre = {e: i for i, e in enumerate(("RESERVEE", "EN_REVUE", "PRETE", "BLOQUEE", "PROPOSEE", "VALIDEE"))}
+    for c, t in sorted(etat["taches"].items(), key=lambda x: (ordre.get(x[1]["etat"], 9), x[1].get("priorite", 1), x[0])):
+        if t["etat"] in ("INTEGREE", "ABANDONNEE"):
+            continue
+        lignes.append(f"| {titre(c)} | {NOMS[t['etat']]} | {nom(t['porteur']) if t.get('porteur') else '-'} | "
+                      f"{nom(t['relecteur']) if t.get('relecteur') else '-'} | {', '.join(r.attente(etat, c)) or '-'} | "
+                      f"{', '.join(r.conflits(etat, c)) or '-'} |")
+    for c, t in etat["taches"].items():
+        if t["etat"] == "PRETE" and not r.attente(etat, c) and not r.conflits(etat, c) and not any(r.prenable(etat, n, c) for n in etat["agents"] if r.disponible(etat["agents"][n], maintenant)):
+            constats = constats + [("sans porteur", c, "aucun agent disponible ne peut la prendre")]
+    lignes += ["", "**À traiter**", ""] + ([f"- {g} · {q} : {d}" for g, q, d in constats] or ["- Rien."])
+    return "\n".join(lignes) + "\n"
+
+
+def publier(depot, commentaire, texte):
+    """Remplace un commentaire existant : le tableau reste à jour sans nouveau message."""
+    rep = GitHub.api("-X", "PATCH", f"repos/{depot}/issues/comments/{commentaire}", "--input", "-",
+                     entree=json.dumps({"body": texte}))
+    if rep.returncode:
+        raise RuntimeError(rep.stderr.strip())
+
+
+def lecteur():
+    p = argparse.ArgumentParser(prog="python -m tools.studio", description=__doc__)
+    p.add_argument("--depot", default=DEPOT)
+    p.add_argument("--branche-etat", default=BRANCHE)
+    p.add_argument("--fichier", help="état local au lieu de GitHub")
+    s = p.add_subparsers(dest="action", required=True)
+    def cmd(nom, *obligatoires, **options):
+        c = s.add_parser(nom)
+        for o in obligatoires:
+            c.add_argument("--" + o, required=True)
+        for o, reglage in options.items():
+            c.add_argument("--" + o, **reglage)
+    gen, rep = {"type": int}, {}
+    cmd("etat")
+    cmd("suivante", "agent")
+    cmd("reserver", "agent", "tache", "branche")
+    cmd("renouveler", "agent", "tache", generation=gen, reprise=rep)
+    cmd("liberer", "agent", "tache", generation=gen, reprise=rep, bloque=rep)
+    cmd("terminer", "agent", "tache", "sha", "preuve", generation=gen)
+    cmd("relire", "agent", "tache", "sha", "lien", verdict={"required": True, "choices": ["accepte", "refuse"]})
+    cmd("integrer", "tache", "fusion")
+    cmd("proposer", "agent", "tache", "titre", "domaine", "criteres", fichiers={"nargs": "+", "required": True},
+        priorite={"type": int, "default": 2}, dependances={"nargs": "*", "default": []}, issue=rep)
+    cmd("battement", "agent", "lien", automatique={"action": "store_true"})
+    cmd("quota", "agent", "jusqua")
+    cmd("surveiller", essai={"action": "store_true", "help": "n'écrit rien"},
+        commentaire={"help": "numéro du commentaire GitHub à remplacer par le tableau"})
+    return p
+
+
+def main(arguments=None):
+    a = lecteur().parse_args(arguments)
+    maintenant = datetime.now(timezone.utc).replace(microsecond=0)
+    lieu = Fichier(a.fichier) if a.fichier else GitHub(a.depot, a.branche_etat, CHEMIN)
+    options = {k: v for k, v in vars(a).items() if k not in ("depot", "branche_etat", "fichier", "action", "essai", "commentaire")}
+    if "tache" in options:
+        options["code"] = options.pop("tache")
+    try:
+        if a.action == "etat":
+            print(rapport(lieu.lire()[0], maintenant, []))
+        elif a.action == "suivante":
+            etat, _ = lieu.lire()
+            relectures = [c for c, t in etat["taches"].items() if t["etat"] == "EN_REVUE" and t.get("relecteur") == a.agent]
+            print(json.dumps({"a_relire": relectures, "a_prendre": r.candidates(etat, a.agent, maintenant)[:3]}, ensure_ascii=False))
+        elif a.action == "surveiller":
+            def passe(etat):
+                activite, vus = ({}, []) if a.fichier else observer(a.depot, etat, maintenant)
+                return r.surveiller(etat, maintenant, activite) + vus
+            if a.essai:
+                etat, _ = lieu.lire()
+                constats = passe(etat)
+            else:
+                etat, constats = appliquer(lieu, passe, "Surveillance des agents")
+            tableau = rapport(etat, maintenant, constats)
+            print(tableau)
+            if a.commentaire and not a.essai:
+                publier(a.depot, a.commentaire, "## Tableau en direct de l'équipe\n\n" + tableau
+                         + "\n---\n_Generated by [Claude Code](https://claude.ai/code)_")
+        else:
+            if a.action == "relire":
+                options["accepte"] = options.pop("verdict") == "accepte"
+            regle = getattr(r, a.action)
+            etat, _ = appliquer(lieu, lambda e: regle(e, maintenant, **options),
+                                f"Coordination : {a.action} {options.get('code', '')} {options.get('agent', '')}".rstrip())
+            t = etat["taches"].get(options.get("code"))
+            print(json.dumps(t or etat["agents"][options["agent"]], ensure_ascii=False))
+    except r.Refus as refus:
+        print(f"Refusé : {refus}", file=sys.stderr)
+        return 3
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
