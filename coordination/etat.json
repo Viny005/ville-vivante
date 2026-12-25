@@ -1,5 +1,5 @@
 {
-  "version": 40,
+  "version": 41,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -257,7 +257,7 @@
       "responsable": "Viny005"
     },
     "claude-fabrice": {
-      "nom": "Claude de nfabrice",
+      "nom": "Claude de nfabrice2011",
       "famille": "claude",
       "connecte": false,
       "relit": true,
@@ -278,9 +278,9 @@
         "coordination": 2,
         "personnages": 2
       },
-      "compte": "nfabrice",
+      "compte": "nfabrice2011",
       "a_activer": true,
-      "responsable": "nfabrice"
+      "responsable": "nfabrice2011"
     }
   },
   "taches": {
