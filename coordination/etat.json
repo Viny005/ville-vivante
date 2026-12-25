@@ -1,5 +1,5 @@
 {
-  "version": 16,
+  "version": 17,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -543,7 +543,7 @@
       "titre": "Guide du joueur",
       "domaine": "documentation",
       "priorite": 2,
-      "etat": "RESERVEE",
+      "etat": "EN_REVUE",
       "fichiers": [
         "docs/GUIDE_DU_JOUEUR.md"
       ],
@@ -554,8 +554,10 @@
       "generation": 1,
       "porteur": "copilot",
       "branche": "copilot/local",
-      "expire": "2026-12-25T21:27:48Z",
-      "vu": "2026-12-25T19:57:48Z"
+      "vu": "2026-12-25T20:04:20Z",
+      "sha": "6ccca94956384804cd79443b0f922c95e710c3c9",
+      "preuve": "https://github.com/Viny005/ville-vivante/commit/6ccca94956384804cd79443b0f922c95e710c3c9",
+      "relecteur": "claude"
     }
   }
 }
