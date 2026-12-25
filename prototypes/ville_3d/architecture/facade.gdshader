@@ -9,10 +9,12 @@ uniform vec3 teinte : source_color = vec3(1.0);
 uniform float encrassement : hint_range(0.0, 1.0) = 0.55;
 uniform float humidite : hint_range(0.0, 1.0) = 0.0;
 uniform float ecaillage : hint_range(0.0, 1.0) = 1.0;
+// 0 : sol à la hauteur 0 du monde. 1 : COLOR.g donne la hauteur au-dessus du terrain, / 4 m.
+uniform float sol_en_relief = 0.0;
 varying float hauteur;
 
 void vertex() {
-	hauteur = (MODEL_MATRIX * vec4(VERTEX, 1.0)).y;
+	hauteur = mix((MODEL_MATRIX * vec4(VERTEX, 1.0)).y, COLOR.g * 4.0, sol_en_relief);
 }
 
 void fragment() {
