@@ -1,5 +1,5 @@
 {
-  "version": 25,
+  "version": 26,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -658,7 +658,7 @@
       "titre": "Droits d'auteur, licence et règle de contribution",
       "domaine": "documentation",
       "priorite": 2,
-      "etat": "PRETE",
+      "etat": "RESERVEE",
       "fichiers": [
         "LICENSE",
         "RESSOURCES_TIERCES.md",
@@ -672,7 +672,11 @@
       "criteres": "Merveil Kamadjou seul titulaire, ressources de tiers exclues, contributions encadrées, aucune donnée personnelle",
       "issue": null,
       "propose_par": "claude",
-      "generation": 0
+      "generation": 1,
+      "porteur": "claude",
+      "branche": "claude/project-thread-bgmx48",
+      "expire": "2026-12-25T21:38:44Z",
+      "vu": "2026-12-25T20:08:44Z"
     }
   }
 }
