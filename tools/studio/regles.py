@@ -113,11 +113,17 @@ def aptitude(etat, nom, domaine):
     return etat["agents"][nom].get("competences", {}).get(domaine, 0) + (ok - ko) / (ok + ko + 2)
 
 
+def interdits(etat, nom, code):
+    """Fichiers de la tâche que cet agent n'a pas le droit de modifier."""
+    return [f for f in _tache(etat, code).get("fichiers", [])
+            if any(chevauchent(f, x) for x in _agent(etat, nom).get("interdits", []))]
+
+
 def prenable(etat, nom, code):
     t = _tache(etat, code)
     return (t["etat"] == "PRETE" and nom not in t.get("ecartes", [])
             and etat["agents"][nom].get("competences", {}).get(t["domaine"], 0) > 0
-            and not attente(etat, code) and not conflits(etat, code))
+            and not interdits(etat, nom, code) and not attente(etat, code) and not conflits(etat, code))
 
 
 def candidates(etat, nom, maintenant):
@@ -150,13 +156,13 @@ def repartir(etat, maintenant):
 
 
 def choisir_relecteur(etat, code, maintenant):
-    """Jamais le porteur ; de préférence un agent d'une autre famille de modèles."""
+    """Jamais le porteur ; de préférence une autre famille de modèles et un agent déjà vu à l'œuvre."""
     t = _tache(etat, code)
     porteur = t["porteur"]
     famille = lambda n: etat["agents"][n].get("famille", n)
     en_cours = lambda n: sum(x.get("relecteur") == n and x["etat"] == "EN_REVUE" for x in etat["taches"].values())
     noms = [n for n, a in etat["agents"].items() if n != porteur and peut_relire(a, maintenant)]
-    return min(noms, key=lambda n: (famille(n) == famille(porteur), en_cours(n), -aptitude(etat, n, t["domaine"]), n),
+    return min(noms, key=lambda n: (famille(n) == famille(porteur), not etat["agents"][n].get("vu"), en_cours(n), -aptitude(etat, n, t["domaine"]), n),
                default=None)
 
 
@@ -186,6 +192,8 @@ def reserver(etat, maintenant, agent, code, branche):
         raise Refus(f"{code} n'est pas libre ({t['etat']}, {t.get('porteur') or 'sans porteur'})")
     if agent in t.get("ecartes", []):
         raise Refus(f"{agent} a déjà signalé un blocage sur {code}, un autre agent doit la prendre")
+    if interdits(etat, agent, code):
+        raise Refus(f"{agent} ne peut pas modifier : " + ", ".join(interdits(etat, agent, code)))
     if charge(etat, agent) >= a.get("simultanees", 1):
         raise Refus(f"{agent} a déjà atteint son nombre de tâches")
     if attente(etat, code):

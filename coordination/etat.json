@@ -1,5 +1,5 @@
 {
-  "version": 6,
+  "version": 7,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -33,7 +33,7 @@
       "connecte": false,
       "relit": true,
       "simultanees": 1,
-      "horaire": "À :35, ordinateur allumé",
+      "horaire": "Chaque heure à :35, ordinateur allumé, si une tâche l'attend",
       "ordinateur": true,
       "competences": {
         "vehicules": 2,
@@ -47,7 +47,10 @@
         "documentation": 2,
         "securite": 2,
         "coordination": 2
-      }
+      },
+      "interdits": [
+        ".github/"
+      ]
     },
     "chatgpt": {
       "nom": "ChatGPT",
@@ -98,7 +101,10 @@
       "vu": "2026-12-25T19:42:24Z",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/16#issuecomment-8074857511",
       "cadence_min": 60,
-      "relecture_jusqua": "2026-12-26T00:45:00Z"
+      "relecture_jusqua": "2026-12-26T00:45:00Z",
+      "interdits": [
+        ".github/"
+      ]
     },
     "antigravity": {
       "nom": "Antigravity",
@@ -121,7 +127,10 @@
         "securite": 2,
         "coordination": 2
       },
-      "cadence_min": 60
+      "cadence_min": 60,
+      "interdits": [
+        ".github/"
+      ]
     },
     "gemini-cli": {
       "nom": "Gemini CLI",
@@ -135,7 +144,10 @@
         "habitants": 1,
         "tests": 1,
         "documentation": 2
-      }
+      },
+      "interdits": [
+        ".github/"
+      ]
     },
     "grok-build": {
       "nom": "Cursor / Grok Build",
@@ -157,7 +169,10 @@
         "documentation": 2,
         "securite": 2,
         "coordination": 2
-      }
+      },
+      "interdits": [
+        ".github/"
+      ]
     },
     "openhands": {
       "nom": "OpenHands",
@@ -170,7 +185,10 @@
         "tests": 1,
         "construction": 1,
         "documentation": 1
-      }
+      },
+      "interdits": [
+        ".github/"
+      ]
     },
     "copilot": {
       "nom": "GitHub Copilot",

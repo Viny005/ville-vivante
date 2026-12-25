@@ -83,6 +83,15 @@ class ReservationTests(unittest.TestCase):
         with self.assertRaisesRegex(r.Refus, "nombre"):
             r.reserver(e, T0, "a", "T-3", "a/y")
 
+    def test_fichiers_interdits_a_un_agent(self):
+        e = etat()
+        r.proposer(e, T0, "a", "T-4", "ci", "jeu", [".github/workflows/"], "test", priorite=0)
+        e["agents"]["a"]["interdits"] = [".github/"]
+        self.assertNotIn("T-4", r.candidates(e, "a", T0))
+        with self.assertRaisesRegex(r.Refus, "ne peut pas modifier"):
+            r.reserver(e, T0, "a", "T-4", "a/x")
+        self.assertEqual(r.candidates(e, "b", T0)[0], "T-4")
+
     def test_ancien_porteur_ne_peut_plus_ecrire(self):
         e = etat()
         r.reserver(e, T0, "a", "T-1", "a/x")
