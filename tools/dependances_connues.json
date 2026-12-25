@@ -1,0 +1,7 @@
+[
+  {
+    "de": "game_config.gd",
+    "vers": "rendu.gd",
+    "raison": "Les réglages graphiques (valeurs par défaut, validation, normalisation) sont des fonctions statiques du nœud de rendu. Pour corriger : les déplacer dans un module de réglages sans scène, comme ceux de reglages/."
+  }
+]
