@@ -1,5 +1,5 @@
 {
-  "version": 63,
+  "version": 64,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -25,7 +25,7 @@
         "coordination": 3,
         "personnages": 3
       },
-      "vu": "2026-12-25T23:54:06Z",
+      "vu": "2026-12-25T23:55:48Z",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/7#issuecomment-8079236355",
       "responsable": "Viny005",
       "automatique": "2026-12-25T23:38:47Z",
@@ -295,10 +295,14 @@
       "preuve": "https://github.com/Viny005/ville-vivante/issues/10#issuecomment-8079099574",
       "resultats": {
         "documentation": {
-          "valides": 2,
+          "valides": 3,
           "refuses": 0
         },
         "securite": {
+          "valides": 1,
+          "refuses": 0
+        },
+        "tests": {
           "valides": 1,
           "refuses": 0
         }
@@ -889,7 +893,7 @@
       "titre": "État réel des quinze exigences du jeu",
       "domaine": "documentation",
       "priorite": 1,
-      "etat": "EN_REVUE",
+      "etat": "VALIDEE",
       "fichiers": [
         "docs/ETAT_DES_EXIGENCES.md"
       ],
@@ -904,10 +908,16 @@
       ],
       "porteur": "claude-fabrice",
       "branche": "fabrice/etat-exigences",
-      "vu": "2026-12-25T23:44:29Z",
-      "sha": "4889ccb321813dd8632075fc22e38eb415f9769d",
+      "vu": "2026-12-25T23:55:48Z",
+      "sha": "35839d9ebb8423787b18d64e5885791ce0001a85",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/27",
-      "relecteur": "chatgpt"
+      "relecteur": "claude",
+      "revue": {
+        "par": "claude",
+        "sha": "35839d9ebb8423787b18d64e5885791ce0001a85",
+        "accepte": true,
+        "lien": "https://github.com/Viny005/ville-vivante/pull/27#issuecomment-8079526289"
+      }
     },
     "T-131": {
       "titre": "Six missions annexes originales écrites",
@@ -1210,7 +1220,7 @@
       "titre": "Contrôle des dépendances entre les scripts du jeu",
       "domaine": "tests",
       "priorite": 2,
-      "etat": "EN_REVUE",
+      "etat": "VALIDEE",
       "fichiers": [
         "tools/dependances_gd.py",
         "tools/dependances_connues.json",
@@ -1230,7 +1240,13 @@
       "vu": "2026-12-25T23:44:29Z",
       "sha": "6519b90052bfaafc42f346b9931d298cc3939fd0",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/29",
-      "relecteur": "chatgpt"
+      "relecteur": "claude",
+      "revue": {
+        "par": "claude",
+        "sha": "6519b90052bfaafc42f346b9931d298cc3939fd0",
+        "accepte": true,
+        "lien": "https://github.com/Viny005/ville-vivante/pull/29#issuecomment-8079526086"
+      }
     },
     "T-147": {
       "titre": "Durcir la surveillance et les essais demandés",
