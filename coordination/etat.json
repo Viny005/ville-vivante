@@ -1,5 +1,5 @@
 {
-  "version": 45,
+  "version": 46,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -531,7 +531,8 @@
       "branche": "antigravity/propositions",
       "expire": "2026-12-25T21:26:47Z",
       "vu": "2026-12-25T19:56:47Z",
-      "a_confirmer": "2026-12-25T23:36:43Z"
+      "a_confirmer": "2026-12-25T23:36:43Z",
+      "demande_publiee": "2026-12-25T23:36:43Z"
     },
     "T-102": {
       "titre": "Construction reproductible pour Windows",
@@ -670,7 +671,8 @@
       "branche": "claude/references-photos-douala",
       "expire": "2026-12-25T21:35:32Z",
       "vu": "2026-12-25T20:05:32Z",
-      "a_confirmer": "2026-12-25T23:36:43Z"
+      "a_confirmer": "2026-12-25T23:36:43Z",
+      "demande_publiee": "2026-12-25T23:36:43Z"
     },
     "T-121": {
       "titre": "Corriger les bâtiments d'après les photos de Douala",
