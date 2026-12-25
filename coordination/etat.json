@@ -1,5 +1,5 @@
 {
-  "version": 35,
+  "version": 36,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -302,7 +302,7 @@
       "branche": "claude/project-thread-ww9epe",
       "sha": "ef2eb2aa32f2c33267df00f9e25a50110293092a",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/5#issuecomment-8075023859",
-      "relecteur": "chatgpt"
+      "relecteur": "antigravity"
     },
     "T-007": {
       "titre": "Pluie, patrouilles, loisirs, relations",
@@ -623,7 +623,7 @@
       "branche": "claude/agents-patrouille",
       "sha": "eca0607121f6bc3e9501b2c3df1e6d0cd1a46a4c",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/19",
-      "relecteur": "claude-code"
+      "relecteur": "antigravity"
     },
     "T-106": {
       "titre": "Peau, yeux, cheveux et tissus des personnages",
@@ -706,7 +706,7 @@
       "vu": "2026-12-25T20:09:54Z",
       "sha": "c57b64872b35d5fdd90ecf1f90f5da96e2a604d2",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/20",
-      "relecteur": "chatgpt"
+      "relecteur": "claude-code"
     },
     "T-123": {
       "titre": "Écran Crédits et licences dans le jeu",
@@ -1004,6 +1004,116 @@
       "propose_par": "claude",
       "generation": 0,
       "pour": "devin"
+    }
+  },
+  "prs": {
+    "5": {
+      "ecartes": [],
+      "transferts": [],
+      "titre": "Ajouter camion, vélo, 4x4 et motos-taxis, améliorer les humains",
+      "branche": "claude/project-thread-ww9epe",
+      "sha": "ef2eb2aa32f2c33267df00f9e25a50110293092a",
+      "tache": "T-005",
+      "auteur": "claude",
+      "domaine": "vehicules",
+      "gerant": "antigravity",
+      "suite": "relire le dernier commit"
+    },
+    "7": {
+      "ecartes": [],
+      "transferts": [],
+      "titre": "Rendre la rue vivante : pluie, patrouilles, loisirs et relations",
+      "branche": "claude/project-thread-xcyu3v",
+      "sha": "508309932f3ec124aa4913b8bd99cb19a13151b9",
+      "tache": "T-007",
+      "auteur": "claude",
+      "domaine": "habitants",
+      "gerant": "chatgpt",
+      "suite": "relire le dernier commit"
+    },
+    "8": {
+      "ecartes": [],
+      "transferts": [],
+      "titre": "Contexte unifié inter-IA (AGENTS.md, CLAUDE.md, CONTEXTE_IA.md)",
+      "branche": "contexte/ia",
+      "sha": "4c626a4649e7601bee1f4ca3eeabc381ba19d51b",
+      "tache": null,
+      "auteur": null,
+      "domaine": "coordination",
+      "gerant": "claude",
+      "suite": "relire le dernier commit"
+    },
+    "9": {
+      "ecartes": [],
+      "transferts": [],
+      "titre": "Traiter plusieurs espaces dans une plaque comme un seul",
+      "branche": "claude/project-thread-c84qu9",
+      "sha": "ad3850c8c9d3af1aac8bc5e68a53625f3b99a745",
+      "tache": "T-009",
+      "auteur": "claude",
+      "domaine": "vehicules",
+      "gerant": "antigravity",
+      "suite": "accord de Merveil pour fusionner"
+    },
+    "15": {
+      "ecartes": [],
+      "transferts": [],
+      "titre": "Créer missions et passants dans F2, jouer à la manette, relier Gens et Sac",
+      "branche": "claude/project-thread-u0pwup",
+      "sha": "39270c0d1844b7213d005a999d7efa930c54be74",
+      "tache": "T-015",
+      "auteur": "claude",
+      "domaine": "interface",
+      "gerant": "chatgpt",
+      "suite": "relire le dernier commit"
+    },
+    "16": {
+      "ecartes": [],
+      "transferts": [],
+      "titre": "Coordonner les agents : tâches sans doublon, surveillance et tests dans le cloud",
+      "branche": "claude/project-thread-ilo0s1",
+      "sha": "2555b7b01e5e8d58d381afe2d577574f8b8778f6",
+      "tache": "T-017",
+      "auteur": "claude",
+      "domaine": "coordination",
+      "gerant": "chatgpt",
+      "suite": "relire le dernier commit"
+    },
+    "18": {
+      "ecartes": [],
+      "transferts": [],
+      "titre": "Ajouter Bépanda, deuxième quartier en scène séparée",
+      "branche": "claude/quartier-populaire-douala",
+      "sha": "9681809d233a3931b30566d84ddfc2cbf2dd6dd6",
+      "tache": "T-018",
+      "auteur": "claude",
+      "domaine": "architecture",
+      "gerant": "claude-code",
+      "suite": "relire le dernier commit"
+    },
+    "19": {
+      "ecartes": [],
+      "transferts": [],
+      "titre": "Agents de patrouille détaillés, femme et homme, en tenue fictive",
+      "branche": "claude/agents-patrouille",
+      "sha": "eca0607121f6bc3e9501b2c3df1e6d0cd1a46a4c",
+      "tache": "T-019",
+      "auteur": "claude",
+      "domaine": "habitants",
+      "gerant": "antigravity",
+      "suite": "relire le dernier commit"
+    },
+    "20": {
+      "ecartes": [],
+      "transferts": [],
+      "titre": "Protéger les droits d'auteur du jeu et encadrer les contributions",
+      "branche": "claude/project-thread-bgmx48",
+      "sha": "c57b64872b35d5fdd90ecf1f90f5da96e2a604d2",
+      "tache": "T-122",
+      "auteur": "claude",
+      "domaine": "documentation",
+      "gerant": "claude-code",
+      "suite": "relire le dernier commit"
     }
   }
 }
