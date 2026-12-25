@@ -1,5 +1,5 @@
 {
-  "version": 67,
+  "version": 68,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -25,8 +25,8 @@
         "coordination": 3,
         "personnages": 3
       },
-      "vu": "2026-12-25T23:55:48Z",
-      "preuve": "https://github.com/Viny005/ville-vivante/pull/7#issuecomment-8079236355",
+      "vu": "2026-12-25T23:56:38Z",
+      "preuve": "https://github.com/Viny005/ville-vivante/issues/10#issuecomment-8079540743",
       "responsable": "Viny005",
       "automatique": "2026-12-25T23:38:47Z",
       "preuve_automatique": "https://github.com/Viny005/ville-vivante/pull/22#issuecomment-8079220363"
@@ -291,8 +291,8 @@
       },
       "compte": "nfabrice2011",
       "responsable": "nfabrice2011",
-      "vu": "2026-12-25T23:31:59Z",
-      "preuve": "https://github.com/Viny005/ville-vivante/issues/10#issuecomment-8079099574",
+      "vu": "2026-12-25T23:55:37Z",
+      "preuve": "https://github.com/Viny005/ville-vivante/issues/10#issuecomment-8079523075",
       "resultats": {
         "documentation": {
           "valides": 3,
@@ -489,8 +489,8 @@
       "criteres": "Tests Godot et Python réussis, branchement à la rue décrit",
       "dependances": [],
       "generation": 0,
-      "expire": "2026-12-26T01:10:31Z",
-      "vu": "2026-12-25T23:40:31Z",
+      "expire": "2026-12-26T01:26:36Z",
+      "vu": "2026-12-25T23:56:36Z",
       "porteur": "chatgpt",
       "branche": "chatgpt/economie"
     },
@@ -1437,7 +1437,7 @@
       "transferts": [],
       "titre": "Coordonner les agents : tâches sans doublon, surveillance et tests dans le cloud",
       "branche": "claude/project-thread-ilo0s1",
-      "sha": "3d6f79d0f37ca92378eebcd09ed79303be74e722",
+      "sha": "8c2ac6eb4facb14d59a636eda0f0c8103220083a",
       "tache": "T-017",
       "auteur": "claude",
       "domaine": "coordination",
@@ -1533,7 +1533,7 @@
       "transferts": [],
       "titre": "Fabriquer une version Windows jouable",
       "branche": "claude/project-thread-fek69q",
-      "sha": "f23450bfb5fb8152cbe62055d3f4d391e225dbab",
+      "sha": "fdaac181168c7c632c3743733366fe0f98adb67b",
       "tache": "T-102",
       "auteur": "claude",
       "domaine": "construction",
@@ -1550,7 +1550,7 @@
       "auteur": "claude-fabrice",
       "domaine": "documentation",
       "gerant": "claude",
-      "suite": "relire le dernier commit"
+      "suite": "fusionner selon FUSIONS.md"
     },
     "28": {
       "ecartes": [],
@@ -1574,7 +1574,7 @@
       "auteur": "claude-fabrice",
       "domaine": "tests",
       "gerant": "claude",
-      "suite": "relire le dernier commit"
+      "suite": "fusionner selon FUSIONS.md"
     },
     "30": {
       "ecartes": [],
@@ -1582,9 +1582,9 @@
       "titre": "Rendre façades, boutiques et arbres d'Akwa plus réalistes, et alléger la rue",
       "branche": "claude/rendu-akwa",
       "sha": "e6d0aa226504984ad2e8ee69dcb1cbf1d23e4295",
-      "tache": null,
+      "tache": "T-152",
       "auteur": "claude",
-      "domaine": "coordination",
+      "domaine": "rendu",
       "gerant": "chatgpt",
       "suite": "relire le dernier commit"
     },
@@ -1597,6 +1597,18 @@
       "tache": "T-129",
       "auteur": "claude",
       "domaine": "rendu",
+      "gerant": "claude-fabrice",
+      "suite": "relire le dernier commit"
+    },
+    "32": {
+      "ecartes": [],
+      "transferts": [],
+      "titre": "Peau, yeux, poils et tissus plus réalistes",
+      "branche": "claude/visages-realistes",
+      "sha": "0bb484331ee0405f2038f3cfb5abe021de726e33",
+      "tache": "T-106",
+      "auteur": "claude",
+      "domaine": "personnages",
       "gerant": "claude-fabrice",
       "suite": "relire le dernier commit"
     }
