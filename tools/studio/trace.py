@@ -13,6 +13,8 @@ CHAMPS = ("Responsable", "Agent", "Tache")
 LIGNE = re.compile(r"^(responsable|agent|t[aâ]che)[ \t]*:[ \t]*(.+?)[ \t]*$", re.I | re.M)
 OUTIL = re.compile(r"^(Coordination|Journal) : |^Surveillance des agents")
 NEUTRE = re.compile(r"(@users\.noreply\.github\.com|^noreply@(github|anthropic)\.com)$", re.I)
+FICHIERS_ETAT = {"coordination/etat.json", "coordination/traces.json", "coordination/JOURNAL.md"}
+ACQUITTE = re.compile(r"^signe-pour[ \t]*:[ \t]*([0-9a-f]{40})[ \t]*$", re.I | re.M)
 HORS_REGISTRE = ("humain", "dependabot", "github-actions")
 
 
@@ -35,6 +37,8 @@ def manques(message, etat):
     """Ce qui empêche de savoir qui a fait quoi. Liste vide : tout est là."""
     s, defauts = lire_signature(message), []
     defauts += [f"ligne « {c}: » absente" for c in CHAMPS if not s[c]]
+    personnes = {a.get("responsable") for a in etat["agents"].values()} - {None}
+    defauts += ["responsable inconnu : compte GitHub autorisé attendu" for p in s["Responsable"] if p not in personnes]
     for a in s["Agent"]:
         connu = etat["agents"].get(a)
         if not connu and a not in HORS_REGISTRE:
@@ -47,14 +51,33 @@ def manques(message, etat):
 
 def commits(git, *selection):
     """`git` : fonction qui lance git et rend sa sortie. Les fusions de branches sans contenu propre sont écartées."""
-    brut = git("log", "--source", "--format=%x1e%H%x1f%cI%x1f%an%x1f%ae%x1f%S%x1f%P%x1f%B", *selection)
+    brut = git("log", "--source", "--name-only", "--no-renames", "--format=%x1e%H%x1f%cI%x1f%an%x1f%ae%x1f%S%x1f%P%x1f%B%x1f", *selection)
     for bloc in brut.split("\x1e")[1:]:
-        sha, date, auteur, adresse, source, parents, message = bloc.split("\x1f", 6)
+        sha, date, auteur, adresse, source, parents, message, fichiers = bloc.split("\x1f", 7)
         titre = message.strip().split("\n", 1)[0]
-        if " " in parents and not titre.startswith("Merge pull request"):
+        date = ecrire_date(lire_date(date))
+        # Une résolution de conflit ou un ajout pendant la fusion est un travail à signer.
+        vide = " " in parents and (date < DEPUIS or not git("show", "--remerge-diff", "--format=", sha).strip())
+        if vide and not titre.startswith("Merge pull request"):
             continue
-        yield dict(sha=sha, date=ecrire_date(lire_date(date)), auteur=auteur, neutre=bool(NEUTRE.search(adresse)),
+        yield dict(sha=sha, date=date, vide=vide, fichiers=set(fichiers.split("\n")) - {""}, auteur=auteur, parents=parents, neutre=bool(NEUTRE.search(adresse)),
                    branche=re.sub(r"^(refs/remotes/|refs/heads/)?(origin/)?", "", source), titre=titre, message=message)
+
+
+def ecriture_outil(c):
+    """Écriture de l'ordonnanceur, reconnue à ses fichiers et pas seulement à son titre."""
+    return bool(OUTIL.match(c["titre"])) and c["fichiers"] <= FICHIERS_ETAT and " " not in c["parents"]
+
+
+def dispense(c):
+    """Commits qu'on ne demande pas de signer : fusion sans contenu propre et mise à jour de Dependabot."""
+    return c["vide"] or (c["auteur"] == "dependabot[bot]" and bool(c["fichiers"])
+                         and all(f.startswith(".github/workflows/") for f in c["fichiers"]))
+
+
+def acquittes(liste, etat):
+    """Commits mal signés, repris par un commit suivant bien signé : `Signe-Pour: <commit complet>`."""
+    return {sha: c for c in liste if not manques(c["message"], etat) for sha in ACQUITTE.findall(c["message"])}
 
 
 def ligne(commit, pousse_par=None):
@@ -104,11 +127,23 @@ def relever(git, activite, traces, etat):
         for sha in liste.split():
             pousse.setdefault(sha, a["actor"]["login"])
     constats = []
-    for c in commits(git, "--remotes=origin", "--since=2026-12-24T00:00:00Z"):
-        if OUTIL.match(c["titre"]) or c["sha"] in traces:
+    liste = list(commits(git, "--remotes=origin", "--since=2026-12-24T00:00:00Z"))
+    repris = acquittes(liste, etat)
+    for c in liste:
+        if ecriture_outil(c):
+            continue
+        connue, personne = traces.get(c["sha"]), pousse.get(c["sha"])
+        if connue:
+            if personne and not connue["verifie"]:   # GitHub n'avait pas répondu au premier passage
+                declares = lire_signature(c["message"])["Responsable"]
+                if c["date"] >= DEPUIS and declares and personne not in declares:
+                    constats.append(("traçabilité", c["branche"], f"{c['sha'][:7]} : envoyé par {personne}, déclaré {', '.join(declares)}"))
+                connue.update(personne=personne, verifie=True)
+            if c["sha"] in repris and (not connue["agent"] or connue["deduit"]):
+                connue.update({k: v for k, v in ligne(repris[c["sha"]]).items() if k in ("agent", "deduit", "tache")})
             continue
         t = traces[c["sha"]] = ligne(c, pousse.get(c["sha"]))
-        if c["date"] < DEPUIS or c["titre"].startswith("Merge pull request") or c["auteur"].endswith("[bot]"):
+        if c["date"] < DEPUIS or dispense(c) or c["sha"] in repris:
             continue
         defauts = manques(c["message"], etat)
         declares = lire_signature(c["message"])["Responsable"]
@@ -121,10 +156,13 @@ def relever(git, activite, traces, etat):
 def controler(git, base, tete, corps, etat):
     """Contrôle d'une pull request : erreurs à corriger, puis simples avertissements."""
     erreurs, avertissements = [f"description : {d}" for d in manques(corps, etat)], []
-    for c in commits(git, f"{base}..{tete}"):
-        if c["date"] < DEPUIS or OUTIL.match(c["titre"]) or c["auteur"].endswith("[bot]"):
+    liste = list(commits(git, f"{base}..{tete}"))
+    repris = acquittes(liste, etat)
+    for c in liste:
+        if c["date"] < DEPUIS or ecriture_outil(c) or dispense(c):
             continue
-        erreurs += [f"{c['sha'][:7]} : {d}" for d in manques(c["message"], etat)]
+        if c["sha"] not in repris:
+            erreurs += [f"{c['sha'][:7]} : {d}" for d in manques(c["message"], etat)]
         if not c["neutre"]:
             avertissements.append(f"{c['sha'][:7]} : adresse e-mail visible, utiliser l'adresse « noreply » de GitHub")
     return erreurs, avertissements
@@ -134,7 +172,7 @@ def resume(git, base, tete):
     """Signature d'une fusion en un seul commit : toutes les personnes, IA et tâches, sans ligne d'auteur."""
     s = {c: [] for c in CHAMPS}
     for c in commits(git, "--reverse", f"{base}..{tete}"):
-        if OUTIL.match(c["titre"]):
+        if ecriture_outil(c):
             continue
         t, lu = ligne(c), lire_signature(c["message"])
         for champ, valeurs in (("Responsable", lu["Responsable"]), ("Agent", lu["Agent"] or t["agent"].split()), ("Tache", lu["Tache"])):

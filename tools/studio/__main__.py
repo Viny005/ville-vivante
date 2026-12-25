@@ -32,12 +32,14 @@ def observer(depot, etat, maintenant):
     def lire(adresse):
         rep = api(adresse)
         return json.loads(rep.stdout) if rep.returncode == 0 else None
-    activite, constats = {}, []
+    activite, constats = {}, []   # une branche à None n'a pas pu être lue
     for t in etat["taches"].values():
         if t["etat"] == "RESERVEE" and t.get("branche"):
-            b = lire(f"repos/{depot}/branches/{t['branche']}")
-            if b:
-                activite[t["branche"]] = b["commit"]["commit"]["committer"]["date"]
+            rep = api(f"repos/{depot}/branches/{t['branche']}")
+            if rep.returncode == 0:
+                activite[t["branche"]] = json.loads(rep.stdout)["commit"]["commit"]["committer"]["date"]
+            elif "HTTP 404" not in rep.stderr:
+                activite[t["branche"]] = None
     for nom, a in etat["agents"].items():
         fichier = lire(f"repos/{depot}/contents/{PROPOSITIONS}?ref={a['branche']}") if a.get("connecte") and a.get("branche") else None
         if fichier:
@@ -93,7 +95,22 @@ def observer(depot, etat, maintenant):
     return activite, constats
 
 
-ETAT_SEUL = {CHEMIN, TRACES, JOURNAL}
+APPLICATIONS = ("github-actions", "github-advanced-security")   # les avis des autres applications ne bloquent pas
+
+
+def lire_controles(depot, sha):
+    """Contrôles d'un commit. Une lecture en échec ou incomplète est une erreur, jamais une liste vide."""
+    rep = api(f"repos/{depot}/commits/{sha}/check-runs?per_page=100")
+    try:
+        lu = json.loads(rep.stdout) if rep.returncode == 0 else {}
+        liste = [dict(nom=c["name"], conclusion=c["conclusion"], id=c["id"], app=c["app"]["slug"]) for c in lu["check_runs"]]
+        complet = lu["total_count"] == len(liste)
+    except (ValueError, KeyError, TypeError):
+        complet = False
+    if not complet:
+        raise r.Refus(f"contrôles de {sha[:7]} illisibles sur GitHub, recommencer plus tard")
+    # « controler (18, …) / Suite complète » est un essai demandé pour une autre pull request.
+    return [c for c in liste if c["app"] in APPLICATIONS and not c["nom"].startswith("controler (")]
 
 
 def verifier_fusion(depot, lieu, etat, pr, agent):
@@ -105,14 +122,15 @@ def verifier_fusion(depot, lieu, etat, pr, agent):
     lieu.sur("fetch", "--quiet", "--no-tags", lieu.distant, detail["head"]["ref"], detail["base"]["ref"])
     def inchange(sha):
         r_ = lieu.git("diff", "--name-only", sha, tete) if sha else None
-        return bool(r_) and r_.returncode == 0 and set(r_.stdout.split()) <= ETAT_SEUL
+        return bool(r_) and r_.returncode == 0 and set(r_.stdout.split()) <= trace.FICHIERS_ETAT
     controles = {}
     for sha in lieu.sur("rev-list", "--max-count=60", f"{detail['base']['sha']}..{tete}").split():
         if not inchange(sha):
             break
-        for c in json.loads(api(f"repos/{depot}/commits/{sha}/check-runs?per_page=100").stdout or "{}").get("check_runs", []):
-            if c["name"] not in controles or c["head_sha"] == controles[c["name"]][2] and c["id"] > controles[c["name"]][1]:
-                controles[c["name"]] = (c["conclusion"], c["id"], sha)
+        for c in lire_controles(depot, sha):
+            ancien = controles.get(c["nom"])
+            if not ancien or sha == ancien[2] and c["id"] > ancien[1]:
+                controles[c["nom"]] = (c["conclusion"], c["id"], sha)
     raisons = r.empechements(etat, pr, agent, detail, [(n, c[0]) for n, c in controles.items()], inchange)
     raisons += ["description : " + d for d in trace.manques(detail["body"], etat)]
     return tete, raisons
@@ -124,10 +142,10 @@ def tenir_journal(depot, lieu, etat):
     repere = lieu.sur("rev-parse", f"refs/remotes/origin/{lieu.branche}").strip()
     ancien = lieu.git("show", f"{repere}:{TRACES}")
     traces = json.loads(ancien.stdout) if ancien.returncode == 0 else {}
-    avant = len(traces)
+    avant = json.dumps(traces, sort_keys=True)
     rep = api(f"repos/{depot}/activity?per_page=100")
     constats = trace.relever(lieu.sur, json.loads(rep.stdout) if rep.returncode == 0 else [], traces, etat)
-    if len(traces) != avant:
+    if json.dumps(traces, sort_keys=True) != avant:
         try:
             lieu.poser({TRACES: json.dumps(traces, ensure_ascii=False, indent=1) + "\n", JOURNAL: trace.journal(traces, depot, etat)},
                        repere, "Journal : nouveaux envois")
@@ -207,6 +225,7 @@ def lecteur():
     cmd("terminer", "agent", "tache", "sha", "preuve", generation=gen)
     cmd("relire", "agent", "tache", "sha", "lien", verdict={"required": True, "choices": ["accepte", "refuse"]})
     cmd("integrer", "tache", "fusion")
+    cmd("annuler", "tache", "annulation")
     cmd("proposer", "agent", "titre", "domaine", "criteres", tache={"help": "numéro choisi par l'outil si absent"},
         pour={"help": "agent souhaité, sans exclusivité"}, fichiers={"nargs": "+", "required": True},
         priorite={"type": int, "default": 2}, dependances={"nargs": "*", "default": []}, issue=rep)
@@ -272,6 +291,8 @@ def main(arguments=None):
             if a.commentaire and not a.essai:
                 publier(a.depot, a.commentaire, "## Tableau en direct de l'équipe\n\n" + tableau
                          + "\n---\n_Generated by [Claude Code](https://claude.ai/code)_")
+                if any(t.get("a_confirmer") and not t.get("demande_publiee") for t in etat["taches"].values()):
+                    appliquer(lieu, lambda e: r.demandes_publiees(e, maintenant), "Surveillance des agents : demandes publiées")
         else:
             if a.action == "relire":
                 options["accepte"] = options.pop("verdict") == "accepte"

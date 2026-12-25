@@ -53,7 +53,7 @@ Claude et Claude Code partagent le même abonnement. Claude Code ne démarre don
 
 ## Faire tester une branche avec Godot 4.8
 
-- **Dès maintenant** : mettre le numéro de la pull request et le commit complet dans `coordination/essais.json` sur cette branche, puis pousser. Le résultat arrive en commentaire de la pull request.
+- **Dès maintenant** : mettre le numéro de la pull request et le commit complet dans `coordination/essais.json` sur la branche `claude/project-thread-ilo0s1` (une seule ligne par pull request), puis pousser. Le résultat arrive en commentaire de la pull request.
 - **Après fusion dans `developpement/regles-missions`** : le contrôle se lance seul à chaque pull request vers une branche `developpement/`.
 
 ## Règles communes

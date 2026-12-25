@@ -22,7 +22,7 @@ jobs:
           sparse-checkout: coordination
       - id: lire
         run: |
-          jq -e '.essais | length > 0 and all((.pr|type=="number") and (.commit|test("^[0-9a-f]{40}$")))' coordination/essais.json
+          jq -e '.essais | length > 0 and all((.pr|type=="number") and (.commit|test("^[0-9a-f]{40}$"))) and (map(.pr) | length == (unique | length))' coordination/essais.json
           echo "essais=$(jq -c .essais coordination/essais.json)" >> "$GITHUB_OUTPUT"
 
   controler:
@@ -34,7 +34,7 @@ jobs:
     uses: ./.github/workflows/controle-godot.yml
     with:
       commit: ${{ matrix.essai.commit }}
-      nom: ${{ matrix.essai.pr }}
+      nom: ${{ format('{0}', matrix.essai.pr) }}
 
   publier:
     needs: [lire, controler]
@@ -42,6 +42,7 @@ jobs:
     runs-on: ubuntu-24.04
     permissions:
       pull-requests: write
+      actions: read
     steps:
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         continue-on-error: true
@@ -54,19 +55,27 @@ jobs:
           DEPOT: ${{ github.repository }}
           ESSAIS: ${{ needs.lire.outputs.essais }}
           LIEN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          EXECUTION: ${{ github.run_id }}
         run: |
+          # Le verdict vient de GitHub, pas d'un fichier écrit par le code testé.
+          gh api "repos/$DEPOT/actions/runs/$EXECUTION/jobs?per_page=100" > travaux.json
           jq -r '.[] | "\(.pr) \(.commit)"' <<< "$ESSAIS" | while read -r pr commit; do
-            d="resultats/resultat-$pr"; code=$(cat "$d/code.txt" 2>/dev/null || true)
-            case "$code" in
-              0) etat="réussi" ;;
-              '') etat="non terminé (annulé, délai dépassé ou installation en échec)" ;;
-              *) etat="en échec" ;;
+            d="resultats/resultat-$pr"
+            verdict=$(jq -r --arg n "controler ($pr, $commit) / Suite complète" '[.jobs[] | select(.name == $n) | .conclusion][0] // ""' travaux.json)
+            case "$verdict" in
+              success) etat="réussi" ;;
+              failure) etat="en échec" ;;
+              *) etat="non terminé (annulé, délai dépassé ou contrôle introuvable)" ;;
             esac
+            if [ "$(cat "$d/commit.txt" 2>/dev/null || true)" != "$commit" ]; then
+              d=absent
+              [ "$verdict" != success ] || etat="non établi : le journal ne porte pas sur ce commit"
+            fi
             {
               echo "**Contrôle automatique Godot 4.8 : $etat**"
               echo
               echo "Commit \`$commit\`, \`scripts/verifier-ville.sh\` complet. [Journal]($LIEN)"
-              if [ -n "$code" ]; then
+              if [ -f "$d/journal.txt" ]; then
                 echo
                 echo '~~~~text'
                 grep -aE 'BILAN|RÉSULTAT •|contrôles, |^Ran |^(ℹ|#) (pass|fail)|ERROR:|ÉCHEC|^FAIL' "$d/journal.txt" | cut -c1-200 | tail -n 50 || true

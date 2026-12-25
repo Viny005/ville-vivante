@@ -33,7 +33,8 @@ Les lignes ajoutées par un outil, comme `Co-Authored-By`, se placent dans le m�
 
 - **Pull request** : le contrôle « Traçabilité » échoue et nomme chaque commit incomplet, agent inconnu ou mauvaise personne. Une adresse personnelle donne un avertissement, sans l'afficher.
 - **Toutes les branches** : la surveillance horaire met à jour le journal et signale les manques dans le [tableau en direct](https://github.com/Viny005/ville-vivante/issues/10#issuecomment-8074786870). Elle compare la personne déclarée au compte GitHub qui a réellement poussé.
-- Un commit déjà poussé ne se réécrit pas. Le suivant est signé correctement, et la pull request indique ce qui manquait.
+- **Commit déjà poussé sans signature** : il ne se réécrit pas. Le commit suivant, signé correctement, ajoute une ligne `Signe-Pour: <commit complet>` par commit oublié. Le contrôle accepte alors ces commits et le journal reprend l'IA et la tâche.
+- Seules exceptions : les écritures de l'ordonnanceur limitées à ses trois fichiers, Dependabot sur les workflows, et une fusion qui n'ajoute rien. Une fusion qui résout un conflit se signe.
 - Les commits antérieurs au 25 décembre 2026, 22 h (Paris), restent tels quels.
 
 ## Fusion en un seul commit

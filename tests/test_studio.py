@@ -4,8 +4,10 @@ import subprocess
 import tempfile
 import threading
 import unittest
+from unittest import mock
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from tools.studio import __main__ as outil
 from tools.studio import regles as r
 from tools.studio import trace
 from tools.studio.stockage import Conflit, Fichier, Git, appliquer
@@ -35,6 +37,8 @@ class TraceTests(unittest.TestCase):
         self.assertEqual(len(trace.manques("Titre", self.etat)), 3)
         for texte, motif in ((trace.signature("nfabrice2011", "a", None), "dépend de Viny005"),
                              (trace.signature("Viny005", "zz", None), "agent inconnu"),
+                             (trace.signature("personne@exemple.org", "humain", None), "responsable inconnu"),
+                             (trace.signature("Viny005, personne@exemple.org", "a", None), "responsable inconnu"),
                              (trace.signature("Viny005", "a", "T-999"), "tâche inconnue")):
             self.assertIn(motif, " ".join(trace.manques(texte, self.etat)))
         self.assertEqual(len(trace.manques("Responsable: \nAgent: \nTache: \n\n## Suite", self.etat)), 3)
@@ -70,6 +74,48 @@ class TraceTests(unittest.TestCase):
             self.assertIn("Bon \\| titre", texte)
             self.assertNotIn("exemple.org", texte)
             self.assertEqual(trace.resume(git, base, nu), "Responsable: Viny005\nAgent: a\nTache: T-1")
+
+            # GitHub absent au premier passage, puis de retour.
+            traces = {}
+            trace.relever(git, [], traces, self.etat)
+            self.assertFalse(traces[bon]["verifie"])
+            self.assertIn("envoyé par nfabrice2011", str(trace.relever(git, envoi, traces, self.etat)))
+            self.assertTrue(traces[bon]["verifie"])
+
+            # Le titre de l'ordonnanceur ne dispense pas un commit de jeu.
+            corps = trace.signature("Viny005", "a", "T-1")
+            Path(d, "jeu.gd").write_text("un\n")
+            git("add", ".")
+            faux = commit("Coordination : ajouter les oiseaux")
+            self.assertEqual(len(trace.controler(git, nu, faux, corps, self.etat)[0]), 3)
+
+            # Un commit suivant bien signé reprend les commits oubliés, un commit mal signé non.
+            pour = f"\nSigne-Pour: {nu}\nSigne-Pour: {faux}"
+            self.assertTrue(trace.controler(git, base, commit("Reprise" + pour), corps, self.etat)[0])
+            reprise = commit("Reprise\n\n" + corps + pour)
+            git("update-ref", "refs/remotes/origin/a/x", reprise)
+            self.assertEqual(len(trace.controler(git, base, reprise, corps, self.etat)[0]), 3)   # reste la fausse reprise
+            trace.relever(git, [], traces, self.etat)
+            self.assertEqual(traces[nu]["agent"], "a")
+
+            # Une fusion vide est ignorée, une résolution de conflit doit être signée.
+            def fusionner(contenu):
+                git("checkout", "-q", "-B", "cote", reprise)
+                Path(d, "jeu.gd").write_text("deux\n")
+                git("commit", "-q", "-am", "Côté\n\n" + corps, GIT_AUTHOR_NAME="N", GIT_COMMITTER_NAME="N", GIT_AUTHOR_EMAIL="x", GIT_COMMITTER_EMAIL="x")
+                cote = git("rev-parse", "HEAD").strip()
+                git("checkout", "-q", "-B", "tronc", reprise)
+                Path(d, "jeu.gd" if contenu else "autre.gd").write_text("trois\n")
+                git("add", ".")
+                commit("Tronc\n\n" + corps)
+                subprocess.run(["git", "-C", d, "merge", "-q", "--no-commit", "--no-ff", cote], capture_output=True,
+                               env={**os.environ, "GIT_COMMITTER_NAME": "N", "GIT_COMMITTER_EMAIL": "x"})
+                if contenu:
+                    Path(d, "jeu.gd").write_text(contenu)
+                git("add", ".")
+                return trace.controler(git, reprise, commit("Merge branch 'cote'"), corps, self.etat)[0]
+            self.assertEqual(fusionner(None), [])
+            self.assertEqual(len(fusionner("quatre\n")), 3)
 
 
 class Memoire:
@@ -119,7 +165,8 @@ class ReservationTests(unittest.TestCase):
             r.reserver(e, T0, "b", "T-2", "b/x")
         r.reserver(e, T0, "b", "T-3", "b/x")
         for x, y, attendu in (("a/b", "a/bc", False), ("a/b", "a/b/c", True), ("a/tr*", "a/traffic.gd", True),
-                              ("a/tr*", "a/world.gd", False), ("a", "a/tr*", True), ("./a/", "a", True)):
+                              ("a/tr*", "a/world.gd", False), ("a", "a/tr*", True), ("./a/", "a", True), (".", "jeu/world.gd", True),
+                              ("./", "a/tr*", True), (".github/", "github/", False), (".github/x", ".github/", True)):
             self.assertEqual(r.chevauchent(x, y), attendu, (x, y))
             self.assertEqual(r.chevauchent(y, x), attendu, (y, x))
 
@@ -223,12 +270,14 @@ class ChoixTests(unittest.TestCase):
         r.relire(e, T0, "b", "T-1", "s" * 40, True, "lien")
         r.suivre_prs(e, T0, [vue])
         self.assertEqual(pr["suite"], "fusionner selon FUSIONS.md")
-        ouverte, vert = {"state": "open", "mergeable": True}, [("Suite complète", "success"), ("Scorecard", "skipped")]
+        ouverte, vert = {"state": "open", "mergeable": True, "base": {"ref": "developpement/x"}}, [("Suite complète", "success"), ("Scorecard", "skipped")]
         juste = lambda sha: sha == "s" * 40
         self.assertEqual(r.empechements(e, 7, "b", ouverte, vert, juste), [])
         for agent_, detail, controles, meme, motif in (
                 ("a", ouverte, vert, juste, "son propre travail"), ("b", {**ouverte, "mergeable": None}, vert, juste, "conflit"),
-                ("b", ouverte, [("CodeQL", "success")], juste, "Godot"), ("b", ouverte, vert + [("CodeQL", None)], juste, "en cours"),
+                ("b", ouverte, [("CodeQL", "success")], juste, "Godot"),
+                ("b", {**ouverte, "base": {"ref": "main"}}, vert, juste, "version commune"),
+                ("b", ouverte, [("controler (20, abc) / Suite complète", "success")], juste, "Godot"), ("b", ouverte, vert + [("CodeQL", None)], juste, "en cours"),
                 ("b", ouverte, vert, lambda sha: False, "dernier code")):
             self.assertIn(motif, " ".join(r.empechements(e, 7, agent_, detail, controles, meme)))
         r.suivre_prs(e, T0, [{**vue, "sha": "z" * 40, "conflit": True}])
@@ -290,6 +339,35 @@ class RelectureTests(unittest.TestCase):
         with self.assertRaisesRegex(r.Refus, "commit"):
             r.relire(self.e, T0, "b", "T-1", "autre", True, "lien")
 
+    def test_un_ancien_porteur_ne_relit_pas_son_travail_transmis(self):
+        e = etat()
+        r.reserver(e, T0, "a", "T-1", "a/x")
+        r.transmettre(e, T0, "a", "T-1", "bloqué", vers="b", generation=1, reprise="abc1234")
+        r.reserver(e, T0, "b", "T-1", "b/x")
+        t = e["taches"]["T-1"]
+        r.terminer(e, T0, "b", "T-1", "abc1234", "lien", t["generation"])
+        self.assertEqual(t["relecteur"], "c")
+        r.suivre_prs(e, T0, [dict(numero=7, titre="PR", branche="b/x", sha="abc1234", auteur="a")])
+        self.assertEqual((e["prs"]["7"]["auteur"], e["prs"]["7"]["gerant"]), ("a", "c"))
+        for ancien in "ab":
+            with self.assertRaisesRegex(r.Refus, "propre travail"):
+                r.relire(e, T0, ancien, "T-1", "abc1234", True, "lien")
+            with self.assertRaisesRegex(r.Refus, "ne peut pas suivre"):
+                r.transmettre_pr(e, T0, "c", 7, "autre", vers=ancien)
+        r.relire(e, T0, "c", "T-1", "abc1234", True, "lien")
+        self.assertEqual(t["etat"], "VALIDEE")
+
+    def test_fusion_annulee_rouvre_et_bloque_les_dependantes(self):
+        r.proposer(self.e, T0, "a", "suite", "jeu", ["x"], "test", code="T-4", dependances=["T-1"])
+        r.relire(self.e, T0, "b", "T-1", "abc1234", True, "lien")
+        r.integrer(self.e, T0, "T-1", "f" * 40)
+        self.assertEqual(r.attente(self.e, "T-4"), [])
+        with self.assertRaisesRegex(r.Refus, "commit d'annulation"):
+            r.annuler(self.e, T0, "T-1", "f" * 40)
+        r.annuler(self.e, T0, "T-1", "e" * 40)
+        self.assertEqual((r.attente(self.e, "T-4"), self.e["taches"]["T-1"]["etat"]), (["T-1"], "PRETE"))
+        self.assertNotIn("revue", self.e["taches"]["T-1"])
+
     def test_accord_et_refus(self):
         r.relire(self.e, T0, "b", "T-1", "abc1234", False, "lien")
         self.assertEqual(self.e["taches"]["T-1"]["etat"], "RESERVEE")
@@ -305,6 +383,22 @@ class RelectureTests(unittest.TestCase):
         self.assertEqual(r.choisir_relecteur(self.e, "T-1", T0), "b")
 
 
+class LectureDesControlesTests(unittest.TestCase):
+    def lire(self, code=0, **corps):
+        rep = subprocess.CompletedProcess([], code, json.dumps(corps), "")
+        with mock.patch.object(outil, "api", return_value=rep):
+            return outil.lire_controles("o/d", "a" * 40)
+
+    def test_une_lecture_en_echec_refuse(self):
+        essai = lambda nom, app: dict(name=nom, conclusion="success", id=1, app={"slug": app})
+        for echec in (dict(code=1), dict(message="indisponible"), dict(total_count=2, check_runs=[essai("x", "github-actions")])):
+            with self.assertRaisesRegex(r.Refus, "illisibles"):
+                self.lire(**echec)
+        lus = self.lire(total_count=3, check_runs=[essai("Suite complète", "github-actions"), essai("Suite complète", "intrus"),
+                                                    essai("controler (20, abc) / Suite complète", "github-actions")])
+        self.assertEqual([(c["nom"], c["app"]) for c in lus], [("Suite complète", "github-actions")])
+
+
 class SurveillanceTests(unittest.TestCase):
     def setUp(self):
         self.e = etat()
@@ -316,10 +410,14 @@ class SurveillanceTests(unittest.TestCase):
     def test_silence_puis_confirmation_puis_reattribution(self):
         self.assertEqual(self.genres(80), [])
         self.assertEqual(self.genres(95), ["confirmer"])
-        self.assertEqual(self.genres(120), [])
-        self.assertEqual(self.genres(160), ["reattribuer"])
+        self.assertEqual(self.genres(300), ["confirmer"])   # demande jamais publiée : le délai ne court pas
+        r.demandes_publiees(self.e, T0 + timedelta(minutes=300))
+        self.assertEqual(self.genres(330), ["confirmer"])
+        self.assertEqual(self.genres(365, {"a/x": None}), ["lecture"])   # GitHub ne répond pas
+        self.assertEqual(self.e["taches"]["T-1"]["porteur"], "a")
+        self.assertEqual(self.genres(365), ["reattribuer"])
         self.assertEqual(self.e["taches"]["T-1"]["etat"], "PRETE")
-        self.assertEqual(self.genres(161), [])
+        self.assertEqual(self.genres(366), [])
 
     def test_un_commit_ou_un_message_prolonge(self):
         self.assertEqual(self.genres(95, {"a/x": "2026-12-25T21:20:00Z"}), [])

@@ -12,20 +12,21 @@ Règle de Merveil : ce qui est fini et figé peut avancer, et l'IA qui fusionne 
    python -m tools.studio verifier-fusion --pr 18 --agent antigravity
    ```
 
-   Elle exige : pull request prête et sans conflit, contrôles du dernier code réussis, suite Godot 4.8 comprise, avis favorable d'une autre IA que l'auteur sur ce même code, dépendances déjà intégrées, personne, IA et tâche indiquées.
+   Si GitHub ne répond pas, elle refuse. Elle exige : pull request prête et sans conflit, contrôles du dernier code réussis, suite Godot 4.8 comprise, avis favorable d'une IA qui n'a jamais porté la tâche, sur ce même code, dépendances déjà intégrées, personne, IA et tâche indiquées.
 2. Lire toute la différence, pas seulement l'avis des autres.
 3. Écrire dans la pull request un commentaire `[DE NOM] Fusion` :
    - ce qui change pour le joueur, en deux phrases ;
    - les fichiers sensibles et ce qui pourrait casser ;
    - les contrôles lus, avec leur lien ;
    - le moyen de revenir en arrière.
-4. Fusionner **une seule pull request à la fois**, sur le commit vérifié :
+4. Fusionner **une seule pull request à la fois**, sur le commit vérifié. La vérification est relancée juste avant, car le suivi peut avoir changé pendant la lecture :
 
    ```sh
-   gh api -X PUT repos/Viny005/ville-vivante/pulls/18/merge -f merge_method=squash -f sha=<commit vérifié> \
+   python -m tools.studio verifier-fusion --pr 18 --agent antigravity && gh api -X PUT repos/Viny005/ville-vivante/pulls/18/merge -f merge_method=squash -f sha=<commit vérifié> \
      -f commit_title="Bépanda, deuxième quartier (#18)" -f commit_message="$(python -m tools.studio resumer --base origin/developpement/regles-missions --tete <commit>)"
    ```
 
+   `merge_method=squash` par défaut. Prendre `merge_method=merge` si une autre pull request ouverte est construite sur cette branche (la 19 sur la 5 et la 7) : un squash y créerait des conflits. Vérifier d'abord que ses commits ne montrent aucune adresse personnelle.
 5. Enregistrer : `integrer --tache T-018 --fusion <commit>`. Attendre le contrôle Godot de la version commune avant la fusion suivante.
 
 **Toujours réservé à Merveil** : achat ou abonnement, accès et réglages du dépôt, licence du projet, suppression d'une fonction, changement du but du jeu.
@@ -55,7 +56,9 @@ Jamais de force push. Annuler par un nouveau commit, dans une pull request suivi
 
 ```sh
 git switch -c <agent>/annuler-18 origin/developpement/regles-missions
-git revert <commit de fusion>
+git revert <commit de fusion>      # ajouter -m 1 pour un commit de fusion
 ```
+
+Une fois l'annulation fusionnée, l'enregistrer : `annuler --tache T-018 --annulation <commit>`. La tâche redevient libre et celles qui en dépendent attendent de nouveau.
 
 Si la version commune ne passe plus ses contrôles après une fusion, l'IA qui a fusionné annule ou corrige avant toute autre tâche, et aucune autre fusion n'a lieu entre-temps.

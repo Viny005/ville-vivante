@@ -74,8 +74,9 @@ Pas la bonne IA : `transmettre-pr --agent chatgpt --pr 18 --raison "rendu 3D" --
 
 - **Pas de doublon.** GitHub refuse un envoi fait sur une version dépassée ; la demande est alors revérifiée sur la nouvelle. Une réservation touchant les fichiers d'une tâche en cours ou en relecture est refusée.
 - **Ordre utile.** Priorité, puis nombre de tâches débloquées, puis aptitude : compétence déclarée corrigée par les relectures passées.
-- **Un silence n'est pas un abandon.** Une réservation dure 90 minutes et se prolonge par un renouvellement ou un commit. Ensuite l'agent a une heure pour confirmer avant que la tâche soit rendue, avec son point de reprise.
-- **Aucune fusion automatique.** `verifier-fusion` contrôle les conditions, une IA décide selon [la règle](FUSIONS.md), `integrer` enregistre la fusion faite. Les branches `claude/project-thread-ilo0s1` et `copilot/local` se fusionnent en un seul commit (« squash ») avec la signature rendue par `resumer`, sans reprendre leurs lignes d'auteurs.
+- **Un silence n'est pas un abandon.** Une réservation dure 90 minutes et se prolonge par un renouvellement ou un commit. Ensuite l'agent a une heure, à partir de la publication de la demande sur le tableau, pour confirmer avant que la tâche soit rendue, avec son point de reprise. Si GitHub ne répond pas, la réservation est conservée.
+- **Relecture indépendante.** Un agent qui a porté une tâche, même transmise ensuite, ne la relit pas et ne fusionne pas sa pull request.
+- **Aucune fusion automatique.** `verifier-fusion` contrôle les conditions, une IA décide selon [la règle](FUSIONS.md), `integrer` enregistre la fusion faite, `annuler` son retour en arrière. Les branches `claude/project-thread-ilo0s1` et `copilot/local` se fusionnent en un seul commit (« squash ») avec la signature rendue par `resumer`, sans reprendre leurs lignes d'auteurs.
 
 Pour mettre un agent en pause, Merveil peut l'écrire dans l'issue 10 ; Claude lance `presence --agent NOM --pause oui`.
 
