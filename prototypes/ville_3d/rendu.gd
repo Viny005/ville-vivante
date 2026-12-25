@@ -96,7 +96,7 @@ static func forward_plus() -> bool:
 func installer(monde: Node3D) -> void:
     world = monde
     var env: Environment = world.scene_environment
-    for propriete in ["ambient_light_source","ambient_light_energy","tonemap_mode","tonemap_exposure","glow_enabled","adjustment_enabled","fog_sky_affect","fog_aerial_perspective"]:
+    for propriete in ["ambient_light_source","ambient_light_energy","ambient_light_sky_contribution","ambient_light_color","tonemap_mode","tonemap_exposure","glow_enabled","adjustment_enabled","fog_sky_affect","fog_aerial_perspective"]:
         _origine[propriete] = env.get(propriete)
     _origine["soleil"] = world.sun.rotation
     _origine["soleil_couleur"] = world.sun.light_color
@@ -383,7 +383,8 @@ func _qualite(env: Environment) -> void:
     if actif:
         env.ambient_light_source = Environment.AMBIENT_SOURCE_SKY if avance else Environment.AMBIENT_SOURCE_COLOR
         # Sans lumière indirecte ni occlusion, le ciel éclairait aussi les recoins.
-        env.ambient_light_energy = _origine.ambient_light_energy*(.5 if avance and niveau==0 else 1.0)
+        env.ambient_light_sky_contribution = .45 if avance and niveau==0 else 1.0
+        env.ambient_light_color = _origine.ambient_light_color.darkened(.8) if avance and niveau==0 else _origine.ambient_light_color
         env.tonemap_mode = Environment.TONE_MAPPER_AGX if avance else Environment.TONE_MAPPER_ACES
         env.tonemap_agx_contrast = 1.25
         env.adjustment_enabled = true
@@ -409,15 +410,13 @@ func _qualite(env: Environment) -> void:
     vue.mesh_lod_threshold = [2.0,1.5,1.0,1.0][niveau] if actif else 1.0
     if avance:
         # FSR 2 agrandit et supprime le crénelage en même temps, mais il coûte
-        # cher aux petites cartes : la qualité basse prend FSR 1 et FXAA.
-        vue.scaling_3d_mode = Viewport.SCALING_3D_MODE_FSR2 if niveau>=1 else Viewport.SCALING_3D_MODE_FSR
-        vue.screen_space_aa = Viewport.SCREEN_SPACE_AA_DISABLED if niveau>=1 else Viewport.SCREEN_SPACE_AA_FXAA
+        # cher aux petites cartes : la qualité basse agrandit simplement l'image.
+        vue.scaling_3d_mode = Viewport.SCALING_3D_MODE_FSR2 if niveau>=1 else Viewport.SCALING_3D_MODE_BILINEAR
         vue.scaling_3d_scale = reglages.echelle
         # Cheveux, cils et feuilles découpés gardent des bords doux avec MSAA.
-        vue.msaa_3d = Viewport.MSAA_2X if niveau>=1 else Viewport.MSAA_DISABLED
+        vue.msaa_3d = Viewport.MSAA_2X
     else:
         vue.scaling_3d_mode = Viewport.SCALING_3D_MODE_BILINEAR
-        vue.screen_space_aa = Viewport.SCREEN_SPACE_AA_DISABLED
         vue.scaling_3d_scale = reglages.echelle if actif else 1.0
         vue.msaa_3d = Viewport.MSAA_4X if actif and niveau>=1 else Viewport.MSAA_DISABLED
 
