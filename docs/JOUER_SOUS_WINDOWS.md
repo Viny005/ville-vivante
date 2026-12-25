@@ -45,3 +45,8 @@ Installer d'abord les modèles d'export de Godot 4.8 : éditeur Godot, menu « �
 |---|---|
 | Chaque modèle, texture, police, script et donnée s'ouvre depuis le fichier exporté | Linux, sans affichage |
 | Le jeu exporté tourne 300 images sans erreur | Linux, sans affichage |
+| Le même fichier démarre sous Windows, puis y dessine la rue en Direct3D 12, sans erreur | Windows Server 2025, sans carte graphique |
+
+L'image prise sous Windows est jointe à chaque exécution, sous le nom `essai-sous-windows`.
+
+**Restent à vérifier sur un vrai ordinateur** : la fluidité, le rendu sur une carte graphique avec Vulkan, le son, la souris, la manette et l'avertissement de Windows.

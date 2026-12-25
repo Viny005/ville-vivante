@@ -97,11 +97,11 @@ jobs:
           Get-Content essai\sans-affichage.log
           if ($p.ExitCode -ne 0) { throw "Code de sortie $($p.ExitCode)" }
           if (Select-String -Path essai\sans-affichage.log -Pattern '(^|\s)(SCRIPT ERROR|ERROR):') { throw 'Erreur dans le journal' }
-      # Ces machines n'ont pas de carte graphique : Windows dessine avec le processeur (WARP).
+      # Ces machines n'ont ni carte graphique ni Vulkan : Direct3D 12 y dessine avec le processeur (WARP).
       - name: Démarrer avec affichage et photographier la rue
         shell: pwsh
         run: |
-          $p = Start-Process "$PWD\jeu\VilleVivante.exe" -PassThru -ArgumentList '--audio-driver','Dummy','--resolution','960x540','--log-file',"$PWD\essai\affichage.log",'--write-movie',"$PWD\essai\image.png",'--fixed-fps','10','--quit-after','4'
+          $p = Start-Process "$PWD\jeu\VilleVivante.exe" -PassThru -ArgumentList '--rendering-driver','d3d12','--audio-driver','Dummy','--resolution','960x540','--log-file',"$PWD\essai\affichage.log",'--write-movie',"$PWD\essai\image.png",'--fixed-fps','10','--quit-after','4'
           $fini = $p.WaitForExit(900000)
           if (-not $fini) { $p.Kill() }
           Get-Content essai\affichage.log
