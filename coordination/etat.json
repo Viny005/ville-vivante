@@ -1,5 +1,5 @@
 {
-  "version": 60,
+  "version": 61,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -25,7 +25,7 @@
         "coordination": 3,
         "personnages": 3
       },
-      "vu": "2026-12-25T23:44:29Z",
+      "vu": "2026-12-25T23:54:06Z",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/7#issuecomment-8079236355",
       "responsable": "Viny005",
       "automatique": "2026-12-25T23:38:47Z",
@@ -148,7 +148,13 @@
       ],
       "branche": "antigravity/propositions",
       "responsable": "Viny005",
-      "fusionne": false
+      "fusionne": false,
+      "resultats": {
+        "tests": {
+          "valides": 0,
+          "refuses": 1
+        }
+      }
     },
     "gemini-cli": {
       "nom": "Gemini CLI",
@@ -534,7 +540,7 @@
       "titre": "Protocole de mesure des performances",
       "domaine": "tests",
       "priorite": 1,
-      "etat": "EN_REVUE",
+      "etat": "RESERVEE",
       "fichiers": [
         "docs/PROTOCOLE_PERFORMANCES.md",
         "prototypes/ville_3d/mesure_performances.gd",
@@ -549,11 +555,18 @@
       "propose_par": "chatgpt",
       "porteur": "antigravity",
       "branche": "antigravity/propositions",
-      "vu": "2026-12-25T23:49:13Z",
+      "vu": "2026-12-25T23:54:06Z",
       "reprise": "travail termine sur le poste local, publication en cours",
       "sha": "9819fb0c78fee073f1b01e65302c840de59a07be",
       "preuve": "https://github.com/Viny005/ville-vivante/commit/9819fb0c78fee073f1b01e65302c840de59a07be",
-      "relecteur": "claude"
+      "relecteur": "claude",
+      "revue": {
+        "par": "claude",
+        "sha": "9819fb0c78fee073f1b01e65302c840de59a07be",
+        "accepte": false,
+        "lien": "https://github.com/Viny005/ville-vivante/issues/11#issuecomment-8079495443"
+      },
+      "expire": "2026-12-26T01:24:06Z"
     },
     "T-102": {
       "titre": "Construction reproductible pour Windows",
