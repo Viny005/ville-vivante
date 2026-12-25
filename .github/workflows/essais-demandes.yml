@@ -1,0 +1,72 @@
+name: Essais demandés par les agents
+
+# Un agent sans Godot demande un contrôle en modifiant coordination/essais.json.
+# Le résultat est publié en commentaire de la pull request concernée.
+on:
+  push:
+    branches: [claude/project-thread-ilo0s1, coordination/agents]
+    paths: [coordination/essais.json]
+
+permissions:
+  contents: read
+
+jobs:
+  lire:
+    runs-on: ubuntu-24.04
+    outputs:
+      essais: ${{ steps.lire.outputs.essais }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: coordination
+      - id: lire
+        run: |
+          jq -e '.essais | length > 0 and all((.pr|type=="number") and (.commit|test("^[0-9a-f]{40}$")))' coordination/essais.json
+          echo "essais=$(jq -c .essais coordination/essais.json)" >> "$GITHUB_OUTPUT"
+
+  controler:
+    needs: lire
+    strategy:
+      fail-fast: false
+      matrix:
+        essai: ${{ fromJSON(needs.lire.outputs.essais) }}
+    uses: ./.github/workflows/controle-godot.yml
+    with:
+      commit: ${{ matrix.essai.commit }}
+      nom: ${{ matrix.essai.pr }}
+
+  publier:
+    needs: [lire, controler]
+    if: always() && needs.lire.result == 'success'
+    runs-on: ubuntu-24.04
+    permissions:
+      pull-requests: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: resultat-*
+          path: resultats
+      - name: Publier chaque résultat sur sa pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DEPOT: ${{ github.repository }}
+          LIEN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          for d in resultats/resultat-*; do
+            pr=$(cat "$d/nom.txt"); code=$(cat "$d/code.txt")
+            [[ "$pr" =~ ^[0-9]+$ ]] || continue
+            if [ "$code" = 0 ]; then etat="réussi"; else etat="en échec (code $code)"; fi
+            {
+              echo "**Contrôle automatique Godot 4.8 : $etat**"
+              echo
+              echo "Commit \`$(cat "$d/commit.txt")\`, \`scripts/verifier-ville.sh\` complet, $(cat "$d/duree.txt") s dans GitHub Actions. [Journal complet]($LIEN)"
+              echo
+              echo '~~~~text'
+              grep -aE 'réussi|échec|passed|failed|^OK|^Ran|^# (pass|fail)|ERROR:' "$d/journal.txt" | cut -c1-200 | tail -n 50 || true
+              echo '~~~~'
+              echo
+              echo "Ce contrôle ne remplace pas la relecture par un autre agent et n'autorise aucune fusion."
+            } > corps.md
+            gh api "repos/$DEPOT/issues/$pr/comments" -F body=@corps.md --jq .html_url
+          done
