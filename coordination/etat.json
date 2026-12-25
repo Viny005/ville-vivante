@@ -1,5 +1,5 @@
 {
-  "version": 15,
+  "version": 16,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -30,10 +30,10 @@
     "claude-code": {
       "nom": "Claude Code (ordinateur)",
       "famille": "claude",
-      "connecte": false,
+      "connecte": true,
       "relit": true,
       "simultanees": 1,
-      "horaire": "Chaque heure à :35, ordinateur allumé, si une tâche l'attend",
+      "horaire": "Chaque heure à :35, ordinateur allumé, si une tâche l'attend ; ne lance aucun test",
       "ordinateur": true,
       "competences": {
         "vehicules": 2,
@@ -42,15 +42,16 @@
         "rendu": 3,
         "architecture": 2,
         "economie": 1,
-        "tests": 3,
-        "construction": 3,
-        "documentation": 2,
-        "securite": 2,
+        "tests": 1,
+        "construction": 1,
+        "documentation": 3,
+        "securite": 3,
         "coordination": 2
       },
       "interdits": [
         ".github/"
-      ]
+      ],
+      "cadence_min": 60
     },
     "chatgpt": {
       "nom": "ChatGPT",
@@ -225,6 +226,28 @@
         "scripts/",
         "prototypes/"
       ]
+    },
+    "claude-fabrice": {
+      "nom": "Claude de nfabrice",
+      "famille": "claude",
+      "connecte": false,
+      "relit": true,
+      "simultanees": 2,
+      "horaire": "Selon nfabrice, avec son propre abonnement",
+      "ordinateur": true,
+      "competences": {
+        "vehicules": 2,
+        "habitants": 2,
+        "interface": 2,
+        "rendu": 2,
+        "architecture": 2,
+        "economie": 2,
+        "tests": 2,
+        "construction": 2,
+        "documentation": 2,
+        "securite": 2,
+        "coordination": 2
+      }
     }
   },
   "taches": {
