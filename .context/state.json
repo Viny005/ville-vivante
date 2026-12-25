@@ -1,0 +1,83 @@
+{
+  "checked_at_utc": "2026-12-25T18:41:37Z",
+  "repo": "Viny005/ville-vivante",
+  "branches": {
+    "chatgpt/economie": "de30f0bf162391d835890f89e85163592564f5c3",
+    "claude/project-thread-c84qu9": "20965ff0143802c4c975da299ad3535d24826d41",
+    "claude/project-thread-ii5vdy": "0ac2138ee4b5fbc550a19971f22e33774c4a1d0b",
+    "claude/project-thread-u0pwup": "b032d71bafc5c985b4f3179e3cb052b2613e3593",
+    "claude/project-thread-ww9epe": "8e3f3793e06cd907134255a7ba4519a57b03f84d",
+    "claude/project-thread-xcyu3v": "7d93e42bfb952339695c614d31a06de555465f83",
+    "claude/quartier-populaire-douala": "12cd7438c06abf93f34badabf493eaac0a3d6241",
+    "conception/jeu-complet": "b223f890350a043a5c1549722830b286ef687945",
+    "developpement/regles-missions": "6b976100be98305a6c928053c85d05d71180835b",
+    "livraison/pr4-archive-complete": "cebdb655abd864bc5b4774cac1afedb43b26a1f9",
+    "main": "b0bfdc5592f27680cea6233202beb7efd6d09907",
+    "veille-douala": "14afe8794c509f19e9e9cb61e435ec49227a7764"
+  },
+  "pull_requests": {
+    "1": {
+      "number": 1,
+      "title": "Ville Vivante — cahier des charges du jeu complet",
+      "state": "open",
+      "merged_at": null,
+      "base": "main",
+      "head": "conception/jeu-complet",
+      "head_sha": "b223f890350a043a5c1549722830b286ef687945"
+    },
+    "2": {
+      "number": 2,
+      "title": "VV-08/09/11/14 — règles de missions et sauvegardes locales",
+      "state": "open",
+      "merged_at": null,
+      "base": "conception/jeu-complet",
+      "head": "developpement/regles-missions",
+      "head_sha": "6b976100be98305a6c928053c85d05d71180835b"
+    },
+    "3": {
+      "number": 3,
+      "title": "Veille Douala — trajets et métiers entre Youpwè et Manoka",
+      "state": "open",
+      "merged_at": null,
+      "base": "main",
+      "head": "veille-douala",
+      "head_sha": "14afe8794c509f19e9e9cb61e435ec49227a7764"
+    },
+    "4": {
+      "number": 4,
+      "title": "Réunir rendu, Douala, personnages, habitants, interface et atelier F2",
+      "state": "closed",
+      "merged_at": "2026-12-25T18:40:59Z",
+      "base": "developpement/regles-missions",
+      "head": "claude/project-thread-c84qu9",
+      "head_sha": "20965ff0143802c4c975da299ad3535d24826d41"
+    },
+    "5": {
+      "number": 5,
+      "title": "Ajouter camion, vélo, 4x4 et motos-taxis, améliorer les humains",
+      "state": "open",
+      "merged_at": null,
+      "base": "developpement/regles-missions",
+      "head": "claude/project-thread-ww9epe",
+      "head_sha": "8e3f3793e06cd907134255a7ba4519a57b03f84d"
+    },
+    "6": {
+      "number": 6,
+      "title": "Ajouter la direction artistique, les concepts et les sources Blender",
+      "state": "open",
+      "merged_at": null,
+      "base": "developpement/regles-missions",
+      "head": "claude/project-thread-ii5vdy",
+      "head_sha": "0ac2138ee4b5fbc550a19971f22e33774c4a1d0b"
+    },
+    "7": {
+      "number": 7,
+      "title": "Rendre la rue vivante : pluie, patrouilles, loisirs et relations",
+      "state": "open",
+      "merged_at": null,
+      "base": "developpement/regles-missions",
+      "head": "claude/project-thread-xcyu3v",
+      "head_sha": "7d93e42bfb952339695c614d31a06de555465f83"
+    }
+  }
+}
