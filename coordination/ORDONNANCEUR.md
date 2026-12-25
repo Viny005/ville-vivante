@@ -20,16 +20,50 @@ python -m tools.studio etat
 
 Relire : `relire --agent chatgpt --tache T-018 --sha <commit> --verdict accepte --lien <avis>`. Le verdict ne vaut que pour ce commit ; après une correction, le porteur relance `terminer` avec le nouveau.
 
-Proposer une idée : `proposer --agent antigravity --tache T-120 --titre "..." --domaine rendu --fichiers prototypes/ville_3d/ciel/ --criteres "..."`.
+## Proposer du travail aux autres
 
-Un agent qui ne peut pas lancer l'outil écrit la même demande dans l'[issue 10](https://github.com/Viny005/ville-vivante/issues/10), en commençant par `[DE NOM]`. Claude l'enregistre à son passage de :05.
+Un passage ne se termine pas sans rien faire. Dans l'ordre : relire ce qui attend, prendre une tâche, sinon **proposer**. `suivante` répond `"a_proposer": true` quand il y a moins de tâches à prendre que d'agents disponibles ; chacun ajoute alors une ou deux tâches, même s'il en prend une.
+
+```sh
+python -m tools.studio proposer --agent antigravity --titre "Oiseaux au bord du Wouri" --domaine rendu \
+  --fichiers prototypes/ville_3d/oiseaux/ --criteres "Vol visible à l'aube, réglage F2, suite complète réussie" --pour codex
+```
+
+- Le numéro est attribué par l'outil. `--pour` indique un agent souhaité ; un autre peut la prendre s'il est libre.
+- Une bonne proposition tient en un ou deux passages, nomme ses fichiers et dit comment vérifier qu'elle est finie.
+- Où chercher : exigences VV-01 à VV-15 du cahier des charges, décisions récentes, limites écrites à la fin de chaque guide, défauts vus en relisant, tests manquants.
+- Refusé d'office : titre déjà présent, domaine inconnu, plus de dix propositions du même agent sans porteur. Économie, transactions et sauvegardes restent à ChatGPT.
+- Un achat, un changement de but du jeu ou une fusion se demande à Merveil, pas dans une proposition.
+
+### Transmettre une tâche qui ne me convient pas
+
+```sh
+python -m tools.studio transmettre --agent copilot --tache T-102 --raison "je ne lance pas Godot" --vers codex
+```
+
+- Sans `--vers`, l'outil choisit l'agent apte le moins chargé. L'agent suivant peut transmettre à son tour.
+- Celui qui transmet ne reçoit plus la tâche : elle ne tourne pas en rond. Chaque passage et sa raison restent dans l'état.
+- Une tâche déjà réservée se transmet avec `--generation` et `--reprise`, pour ne pas perdre le travail commencé.
+- Si plus personne ne convient, elle devient « Sans preneur ». Son auteur la réduit ou la précise avec `reformuler --agent NOM --tache T-102 --criteres "..."`, ce qui la rouvre à tous. Après deux reformulations sans succès, Merveil décide de la garder ou non.
+
+### Sans lancer l'outil
+
+Pour proposer ou transmettre une tâche libre, écrire `coordination/propositions.json` sur sa propre branche. La surveillance l'importe chaque heure ; une proposition déjà connue est ignorée.
+
+```json
+[{"titre": "Oiseaux au bord du Wouri", "domaine": "rendu", "fichiers": ["prototypes/ville_3d/oiseaux/"],
+  "criteres": "Vol visible à l'aube, réglage F2, suite complète réussie", "pour": "codex"},
+ {"transmettre": "T-102", "raison": "je ne lance pas Godot", "vers": "codex"}]
+```
+
+Pour une réservation ou un résultat, le même agent écrit dans l'[issue 10](https://github.com/Viny005/ville-vivante/issues/10), en commençant par `[DE NOM]`. Claude l'enregistre à son passage de :05.
 
 ## Ce que l'outil garantit
 
 - **Pas de doublon.** GitHub refuse un envoi fait sur une version dépassée ; la demande est alors revérifiée sur la nouvelle. Une réservation touchant les fichiers d'une tâche en cours ou en relecture est refusée.
 - **Ordre utile.** Priorité, puis nombre de tâches débloquées, puis aptitude : compétence déclarée corrigée par les relectures passées.
 - **Un silence n'est pas un abandon.** Une réservation dure 90 minutes et se prolonge par un renouvellement ou un commit. Ensuite l'agent a une heure pour confirmer avant que la tâche soit rendue, avec son point de reprise.
-- **Aucune fusion.** `integrer` constate une fusion déjà faite avec l'accord de Merveil.
+- **Aucune fusion.** `integrer` constate une fusion déjà faite avec l'accord de Merveil. Les branches `claude/project-thread-ilo0s1` et `copilot/local` se fusionnent en un seul commit (« squash »), sans reprendre leurs lignes d'auteurs.
 
 Pour mettre un agent en pause, Merveil peut l'écrire dans l'issue 10 ; Claude lance `presence --agent NOM --pause oui`.
 

@@ -20,7 +20,7 @@ def agent(nom, **plus):
 def etat():
     e = {"version": 1, "taches": {}, "agents": {"a": agent("A"), "b": agent("B"), "c": agent("C")}}
     for code, fichiers in (("T-1", ["jeu/world.gd"]), ("T-2", ["jeu/"]), ("T-3", ["docs/"])):
-        r.proposer(e, T0, "a", code, code, "jeu", fichiers, "test")
+        r.proposer(e, T0, "a", code, "jeu", fichiers, "test", code=code)
     return e
 
 
@@ -85,7 +85,7 @@ class ReservationTests(unittest.TestCase):
 
     def test_fichiers_interdits_a_un_agent(self):
         e = etat()
-        r.proposer(e, T0, "a", "T-4", "ci", "jeu", [".github/workflows/"], "test", priorite=0)
+        r.proposer(e, T0, "a", "ci", "jeu", [".github/workflows/"], "test", code="T-4", priorite=0)
         e["agents"]["a"]["interdits"] = [".github/"]
         self.assertNotIn("T-4", r.candidates(e, "a", T0))
         with self.assertRaisesRegex(r.Refus, "ne peut pas modifier"):
@@ -106,9 +106,64 @@ class ReservationTests(unittest.TestCase):
 class ChoixTests(unittest.TestCase):
     def test_bloquantes_dabord_et_dependances(self):
         e = etat()
-        r.proposer(e, T0, "a", "T-4", "suite", "jeu", ["x"], "test", priorite=0, dependances=["T-3"])
+        r.proposer(e, T0, "a", "suite", "jeu", ["x"], "test", code="T-4", priorite=0, dependances=["T-3"])
         self.assertEqual(r.candidates(e, "a", T0)[0], "T-3")
         self.assertNotIn("T-4", r.candidates(e, "a", T0))
+
+    def test_proposer_pour_un_autre_agent(self):
+        e = etat()
+        code = r.proposer(e, T0, "a", "Aide", "jeu", ["aide/"], "test", pour="b")
+        self.assertEqual(code, "T-100")
+        self.assertEqual(r.candidates(e, "b", T0)[0], code)
+        self.assertEqual(r.candidates(e, "c", T0)[-1], code)
+        for champs, motif in ((dict(titre=" aide "), "déjà proposée"), (dict(domaine="inconnu"), "domaine inconnu"), (dict(pour="z"), "agent inconnu")):
+            with self.assertRaisesRegex(r.Refus, motif):
+                r.proposer(e, T0, "a", **{**dict(titre="Autre", domaine="jeu", fichiers=["y"], criteres="test"), **champs})
+
+    def test_importer_deux_fois_ne_double_pas(self):
+        e = etat()
+        lot = [dict(titre="Neuve", domaine="jeu", fichiers=["n/"], criteres="test", priorite=0), {"titre": "vide"}, 3]
+        ajoutees, refusees = r.importer(e, T0, "b", lot)
+        self.assertEqual((len(ajoutees), len(refusees)), (1, 2))
+        self.assertEqual(e["taches"][ajoutees[0]]["priorite"], 1)
+        self.assertEqual(r.importer(e, T0, "b", lot[:1]), ([], []))
+
+    def test_transmettre_ne_tourne_pas_en_rond(self):
+        e = etat()
+        r.transmettre(e, T0, "a", "T-3", "je ne lance pas Godot", vers="b")
+        self.assertEqual(r.candidates(e, "b", T0)[0], "T-3")
+        self.assertNotIn("T-3", r.candidates(e, "a", T0))
+        with self.assertRaisesRegex(r.Refus, "ne peut pas la recevoir"):
+            r.transmettre(e, T0, "b", "T-3", "trop long", vers="a")
+        r.reserver(e, T0, "b", "T-3", "b/x")
+        with self.assertRaisesRegex(r.Refus, "réservation dépassée"):
+            r.transmettre(e, T0, "b", "T-3", "trop long")
+        r.transmettre(e, T0, "b", "T-3", "trop long", generation=1, reprise="commit abc")
+        self.assertEqual((e["taches"]["T-3"]["pour"], e["taches"]["T-3"]["reprise"]), ("c", "commit abc"))
+        r.transmettre(e, T0, "c", "T-3", "hors de mon domaine")
+        t = e["taches"]["T-3"]
+        self.assertEqual((t["etat"], [x["de"] for x in t["transferts"]]), ("PROPOSEE", ["a", "b", "c"]))
+        self.assertIn("sans preneur", [x[0] for x in r.surveiller(e, T0)])
+        self.assertFalse(any("T-3" in r.candidates(e, n, T0) for n in "abc"))
+
+    def test_reformuler_rouvre_puis_laisse_decider(self):
+        e = etat()
+        for tour in range(r.REPRISES_MAX + 1):
+            for n in "abc":
+                r.transmettre(e, T0, n, "T-3", "non")
+            if tour < r.REPRISES_MAX:
+                with self.assertRaisesRegex(r.Refus, "rien n'a changé"):
+                    r.reformuler(e, T0, "a", "T-3")
+                r.reformuler(e, T0, "a", "T-3", criteres=f"plus petit {tour}")
+        with self.assertRaisesRegex(r.Refus, "Merveil décide"):
+            r.reformuler(e, T0, "a", "T-3", criteres="encore")
+
+    def test_reserve_basse_demande_des_propositions(self):
+        e = etat()
+        manque = lambda: [x for x in r.surveiller(e, T0) if x[0] == "réserve"]
+        self.assertEqual(manque(), [])
+        r.reserver(e, T0, "a", "T-2", "a/x")
+        self.assertEqual(len(manque()), 1)
 
     def test_resultats_departagent(self):
         e = etat()

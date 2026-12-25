@@ -12,6 +12,8 @@ ACTIFS = ("RESERVEE", "BLOQUEE", "EN_REVUE")
 FAITS = ("VALIDEE", "INTEGREE")
 BAIL = timedelta(minutes=90)
 GRACE = timedelta(minutes=60)
+PROPOSITIONS_MAX = 10  # tâches libres proposées par un même agent
+REPRISES_MAX = 2       # reformulations d'une tâche que tout le monde a transmise
 
 
 class Refus(ValueError):
@@ -126,15 +128,25 @@ def prenable(etat, nom, code):
             and not interdits(etat, nom, code) and not attente(etat, code) and not conflits(etat, code))
 
 
+def rang(etat, nom, code):
+    """Plus petit = plus utile : priorité, tâches débloquées, destinataire souhaité, aptitude."""
+    t = _tache(etat, code)
+    souhait = 1 if not t.get("pour") else 0 if t["pour"] == nom else 2
+    return (t.get("priorite", 1), -debloque(etat, code), souhait, -aptitude(etat, nom, t["domaine"]), code, nom)
+
+
 def candidates(etat, nom, maintenant):
     """Tâches que cet agent peut prendre maintenant, la plus utile d'abord."""
     agent = _agent(etat, nom)
     if not disponible(agent, maintenant) or charge(etat, nom) >= agent.get("simultanees", 1):
         return []
-    libres = [c for c in etat["taches"] if prenable(etat, nom, c)]
-    return sorted(libres, key=lambda c: (
-        etat["taches"][c].get("priorite", 1), -debloque(etat, c),
-        -aptitude(etat, nom, etat["taches"][c]["domaine"]), c))
+    return sorted((c for c in etat["taches"] if prenable(etat, nom, c)), key=lambda c: rang(etat, nom, c))
+
+
+def reserve(etat, maintenant):
+    """Tâches que quelqu'un peut prendre, et agents disponibles. Moins de tâches que d'agents : il faut proposer."""
+    agents = [n for n, a in etat["agents"].items() if disponible(a, maintenant)]
+    return sum(any(prenable(etat, n, c) for n in agents) for c in etat["taches"]), len(agents)
 
 
 def repartir(etat, maintenant):
@@ -145,9 +157,7 @@ def repartir(etat, maintenant):
         for nom in essai["agents"]:
             if nom in propositions:
                 continue
-            for c in candidates(essai, nom, maintenant):
-                t = essai["taches"][c]
-                choix.append((t.get("priorite", 1), -debloque(essai, c), -aptitude(essai, nom, t["domaine"]), c, nom))
+            choix += [rang(essai, nom, c) for c in candidates(essai, nom, maintenant)]
         if not choix:
             return propositions
         *_, code, nom = min(choix)
@@ -168,20 +178,61 @@ def choisir_relecteur(etat, code, maintenant):
 
 # --- Opérations -----------------------------------------------------------
 
-def proposer(etat, maintenant, agent, code, titre, domaine, fichiers, criteres, priorite=2, dependances=(), issue=None):
+def proposer(etat, maintenant, agent, titre, domaine, fichiers, criteres, code=None, priorite=2, dependances=(), issue=None, pour=None):
+    """Ajoute une tâche que tout agent apte peut prendre. `pour` : agent souhaité, sans exclusivité."""
     _agent(etat, agent)
     if code in etat["taches"]:
         raise Refus(f"{code} existe déjà")
-    if not titre.strip() or not criteres.strip() or not fichiers:
+    if not titre.strip() or not criteres.strip() or not fichiers or not all(f.strip() for f in fichiers):
         raise Refus("titre, critère de fin et fichiers sont obligatoires")
     if priorite not in (0, 1, 2):
         raise Refus("priorité : 0, 1 ou 2")
+    domaines = sorted({d for a in etat["agents"].values() for d in a.get("competences", {})})
+    if domaine not in domaines:
+        raise Refus("domaine inconnu, choisir parmi : " + ", ".join(domaines))
+    if pour is not None:
+        _agent(etat, pour)
     inconnues = [d for d in dependances if d not in etat["taches"]]
     if inconnues:
         raise Refus("dépendances inconnues : " + ", ".join(inconnues))
+    forme = lambda texte: " ".join(texte.casefold().split())
+    for autre, t in etat["taches"].items():
+        if forme(t["titre"]) == forme(titre):
+            raise Refus(f"déjà proposée : {autre}")
+    if sum(t.get("propose_par") == agent and t["etat"] == "PRETE" for t in etat["taches"].values()) >= PROPOSITIONS_MAX:
+        raise Refus(f"{PROPOSITIONS_MAX} propositions de {agent} attendent déjà un porteur")
+    if code is None:
+        code = "T-%d" % (max([99] + [int(c[2:]) for c in etat["taches"] if c[2:].isdigit()]) + 1)
     etat["taches"][code] = dict(titre=titre, domaine=domaine, priorite=priorite, etat="PRETE",
                                fichiers=list(fichiers), dependances=list(dependances), criteres=criteres,
                                issue=issue, propose_par=agent, generation=0)
+    if pour:
+        etat["taches"][code]["pour"] = pour
+    return code
+
+
+def importer(etat, maintenant, agent, propositions):
+    """Propositions écrites dans un fichier par un agent qui ne lance pas l'outil. Déjà connues : ignorées."""
+    ajoutees, refusees = [], []
+    for p in propositions if isinstance(propositions, list) else []:
+        try:
+            if "transmettre" in p:
+                t = _tache(etat, p["transmettre"])
+                if t["etat"] == "PRETE" and not any(x["de"] == agent for x in t.get("transferts", [])):
+                    transmettre(etat, maintenant, agent, p["transmettre"], p["raison"], p.get("vers"))
+                continue
+            champs = {k: p[k] for k in ("titre", "domaine", "fichiers", "criteres")}
+            if not isinstance(champs["fichiers"], list):
+                raise Refus("`fichiers` doit être une liste")
+            if any(t["titre"] == champs["titre"] and t.get("propose_par") == agent for t in etat["taches"].values()):
+                continue
+            ajoutees.append(proposer(etat, maintenant, agent, **champs, priorite=max(1, p.get("priorite", 2)),
+                                     dependances=p.get("dependances", []), pour=p.get("pour")))
+        except Refus as refus:
+            refusees.append(str(refus))
+        except (KeyError, TypeError, AttributeError):
+            refusees.append("proposition incomplète ou mal formée")
+    return ajoutees, refusees
 
 
 def reserver(etat, maintenant, agent, code, branche):
@@ -191,7 +242,7 @@ def reserver(etat, maintenant, agent, code, branche):
     if t["etat"] != "PRETE":
         raise Refus(f"{code} n'est pas libre ({t['etat']}, {t.get('porteur') or 'sans porteur'})")
     if agent in t.get("ecartes", []):
-        raise Refus(f"{agent} a déjà signalé un blocage sur {code}, un autre agent doit la prendre")
+        raise Refus(f"{agent} a déjà transmis {code} ou signalé un blocage, un autre agent doit la prendre")
     if interdits(etat, agent, code):
         raise Refus(f"{agent} ne peut pas modifier : " + ", ".join(interdits(etat, agent, code)))
     if charge(etat, agent) >= a.get("simultanees", 1):
@@ -228,6 +279,59 @@ def liberer(etat, maintenant, agent, code, generation, reprise=None, bloque=None
         t["ecartes"] = sorted(set(t.get("ecartes", [])) | {agent})
         t["blocage"] = bloque
     _rendre(t, reprise)
+
+
+def _aptes(etat, code):
+    """Agents connectés qui peuvent encore recevoir la tâche. Un quota épuisé est passager, il n'exclut pas."""
+    t = _tache(etat, code)
+    noms = [n for n, a in etat["agents"].items()
+            if a.get("connecte") and not a.get("pause") and n not in t.get("ecartes", [])
+            and a.get("competences", {}).get(t["domaine"], 0) > 0 and not interdits(etat, n, code)]
+    return sorted(noms, key=lambda n: (charge(etat, n), -aptitude(etat, n, t["domaine"]), n))
+
+
+def transmettre(etat, maintenant, agent, code, raison, vers=None, generation=None, reprise=None):
+    """Passe la tâche à un agent mieux placé. Celui qui transmet ne la reçoit plus : elle ne tourne pas en rond."""
+    _agent(etat, agent)
+    t = _tache(etat, code)
+    if not raison or not raison.strip():
+        raise Refus("la raison est obligatoire")
+    if agent in t.get("ecartes", []):
+        raise Refus(f"{agent} a déjà transmis {code}")
+    if t["etat"] == "RESERVEE":
+        _porteur(t, code, agent, generation)
+    elif t["etat"] != "PRETE":
+        raise Refus(f"{code} ne peut pas être transmise ({t['etat']})")
+    aptes = [n for n in _aptes(etat, code) if n != agent]
+    if vers is not None and vers not in aptes:
+        raise Refus(f"{vers} ne peut pas la recevoir, choisir parmi : " + (", ".join(aptes) or "personne"))
+    if t["etat"] == "RESERVEE":
+        _rendre(t, reprise)
+    vers = vers or (aptes[0] if aptes else None)
+    t["ecartes"] = sorted(set(t.get("ecartes", [])) | {agent})
+    t.setdefault("transferts", []).append(dict(de=agent, vers=vers, raison=raison.strip(), le=ecrire_date(maintenant)))
+    t.pop("pour", None)
+    if vers:
+        t["pour"] = vers
+    else:
+        t["etat"] = "PROPOSEE"
+
+
+def reformuler(etat, maintenant, agent, code, titre=None, criteres=None, fichiers=None, domaine=None):
+    """Rouvre une tâche dont personne ne veut, après l'avoir précisée ou réduite."""
+    _agent(etat, agent)
+    t = _tache(etat, code)
+    if t["etat"] != "PROPOSEE":
+        raise Refus(f"{code} n'est pas à reformuler ({t['etat']})")
+    if t.get("reformulations", 0) >= REPRISES_MAX:
+        raise Refus(f"{code} a déjà été reformulée {REPRISES_MAX} fois : Merveil décide de la garder ou non")
+    if domaine and not any(domaine in a.get("competences", {}) for a in etat["agents"].values()):
+        raise Refus(f"domaine inconnu : {domaine}")
+    champs = {k: v for k, v in dict(titre=titre, criteres=criteres, fichiers=fichiers, domaine=domaine).items() if v}
+    if all(t.get(k) == v for k, v in champs.items()):
+        raise Refus("rien n'a changé : préciser le titre, le critère, les fichiers ou le domaine")
+    t.update(champs, etat="PRETE", reformulations=t.get("reformulations", 0) + 1)
+    t.pop("ecartes", None)
 
 
 def _rendre(t, reprise=None):
@@ -349,6 +453,11 @@ def surveiller(etat, maintenant, activite=None):
             if not relecteur or not peut_relire(etat["agents"][relecteur], maintenant):
                 t["relecteur"] = choisir_relecteur(etat, code, maintenant)
                 constats.append(("relecture", code, f"à relire par {t['relecteur'] or 'personne de disponible'}"))
+        if t["etat"] == "PRETE" and t.get("transferts") and not _aptes(etat, code):
+            t["etat"] = "PROPOSEE"
+        if t["etat"] == "PROPOSEE":
+            suite = "à reformuler par " + t.get("propose_par", "claude") if t.get("reformulations", 0) < REPRISES_MAX else "Merveil décide de la garder ou non"
+            constats.append(("sans preneur", code, f"{len(t.get('transferts', []))} transfert(s), {suite}"))
         if t["etat"] != "RESERVEE":
             continue
         vu = lire_date(activite.get(t.get("branche")))
@@ -364,4 +473,7 @@ def surveiller(etat, maintenant, activite=None):
         elif maintenant - lire_date(t["a_confirmer"]) >= GRACE:
             constats.append(("reattribuer", code, f"{t['porteur']} n'a pas confirmé, tâche de nouveau libre"))
             _rendre(t)
+    libres, agents = reserve(etat, maintenant)
+    if libres < agents:
+        constats.append(("réserve", "équipe", f"{libres} tâche(s) à prendre pour {agents} agents : proposer de nouvelles tâches"))
     return constats

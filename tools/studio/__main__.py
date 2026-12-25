@@ -2,6 +2,8 @@
 from __future__ import annotations
 
 import argparse
+import base64
+import binascii
 import json
 import re
 import sys
@@ -16,8 +18,9 @@ from tools.studio.stockage import Fichier, Git, api, appliquer
 DEPOT = "Viny005/ville-vivante"
 BRANCHE = "claude/project-thread-ilo0s1"
 CHEMIN = "coordination/etat.json"
-NOMS = {"PROPOSEE": "Proposée", "PRETE": "Libre", "RESERVEE": "En cours", "BLOQUEE": "Bloquée",
+NOMS = {"PROPOSEE": "Sans preneur, à reformuler", "PRETE": "Libre", "RESERVEE": "En cours", "BLOQUEE": "Bloquée",
         "EN_REVUE": "À relire", "VALIDEE": "Validée, à fusionner"}
+PROPOSITIONS = "coordination/propositions.json"
 LIMITE_CODEX = re.compile(r"(usage|rate) limit|limite d'utilisation", re.I)
 
 
@@ -32,6 +35,17 @@ def observer(depot, etat, maintenant):
             b = lire(f"repos/{depot}/branches/{t['branche']}")
             if b:
                 activite[t["branche"]] = b["commit"]["commit"]["committer"]["date"]
+    for nom, a in etat["agents"].items():
+        fichier = lire(f"repos/{depot}/contents/{PROPOSITIONS}?ref={a['branche']}") if a.get("connecte") and a.get("branche") else None
+        if fichier:
+            try:
+                contenu = json.loads(base64.b64decode(fichier["content"]))
+            except (KeyError, ValueError, binascii.Error):
+                constats.append(("proposition", nom, "fichier illisible"))
+                continue
+            ajoutees, refusees = r.importer(etat, maintenant, nom, contenu)
+            constats += [("proposition", nom, f"{c} ajoutée") for c in ajoutees] + [("proposition", nom, x) for x in refusees]
+    comptes = {a["compte"]: n for n, a in etat["agents"].items() if a.get("compte")}
     depuis = r.ecrire_date(maintenant - timedelta(hours=3))
     for c in lire(f"repos/{depot}/issues/comments?since={depuis}&per_page=100") or []:
         nom = None
@@ -39,6 +53,11 @@ def observer(depot, etat, maintenant):
             nom = "codex"
             if LIMITE_CODEX.search(c["body"]) and c["created_at"] >= depuis:
                 constats.append(("quota", "codex", f"limite signalée : {c['html_url']}"))
+        elif c["user"]["login"] in comptes:
+            nom = comptes[c["user"]["login"]]
+            if etat["agents"][nom].pop("a_activer", False):
+                etat["agents"][nom]["connecte"] = True
+                constats.append(("arrivée", nom, f"première activité : {c['html_url']}"))
         elif c["user"]["login"] == depot.split("/")[0]:
             m = re.match(r"\s*\[DE ([^\]]+)\]", c["body"])
             nom = m.group(1).strip().lower().replace(" ", "-") if m else None
@@ -121,8 +140,12 @@ def lecteur():
     cmd("terminer", "agent", "tache", "sha", "preuve", generation=gen)
     cmd("relire", "agent", "tache", "sha", "lien", verdict={"required": True, "choices": ["accepte", "refuse"]})
     cmd("integrer", "tache", "fusion")
-    cmd("proposer", "agent", "tache", "titre", "domaine", "criteres", fichiers={"nargs": "+", "required": True},
+    cmd("proposer", "agent", "titre", "domaine", "criteres", tache={"help": "numéro choisi par l'outil si absent"},
+        pour={"help": "agent souhaité, sans exclusivité"}, fichiers={"nargs": "+", "required": True},
         priorite={"type": int, "default": 2}, dependances={"nargs": "*", "default": []}, issue=rep)
+    cmd("transmettre", "agent", "tache", "raison", vers={"help": "agent souhaité ; sinon le plus apte"},
+        generation={"type": int, "help": "obligatoire si la tâche est réservée"}, reprise=rep)
+    cmd("reformuler", "agent", "tache", titre=rep, criteres=rep, domaine=rep, fichiers={"nargs": "+"})
     cmd("battement", "agent", "lien", automatique={"action": "store_true"})
     cmd("presence", "agent", connecte={"choices": ["oui", "non"]}, pause={"choices": ["oui", "non"]})
     cmd("quota", "agent", "jusqua", relecture={"action": "store_true"})
@@ -144,7 +167,9 @@ def main(arguments=None):
         elif a.action == "suivante":
             etat, _ = lieu.lire()
             relectures = [c for c, t in etat["taches"].items() if t["etat"] == "EN_REVUE" and t.get("relecteur") == a.agent]
-            print(json.dumps({"a_relire": relectures, "a_prendre": r.candidates(etat, a.agent, maintenant)[:3]}, ensure_ascii=False))
+            libres, agents = r.reserve(etat, maintenant)
+            print(json.dumps({"a_relire": relectures, "a_prendre": r.candidates(etat, a.agent, maintenant)[:3],
+                              "a_proposer": libres < agents}, ensure_ascii=False))
         elif a.action == "surveiller":
             def passe(etat):
                 activite, vus = ({}, []) if a.fichier else observer(a.depot, etat, maintenant)
@@ -163,10 +188,12 @@ def main(arguments=None):
             if a.action == "relire":
                 options["accepte"] = options.pop("verdict") == "accepte"
             regle = getattr(r, a.action)
-            etat, _ = appliquer(lieu, lambda e: regle(e, maintenant, **options),
+            etat, rendu = appliquer(lieu, lambda e: regle(e, maintenant, **options),
                                 f"Coordination : {a.action} {options.get('code', '')} {options.get('agent', '')}".rstrip())
+            if a.action == "proposer":
+                options["code"] = rendu
             t = etat["taches"].get(options.get("code"))
-            print(json.dumps(t or etat["agents"][options["agent"]], ensure_ascii=False))
+            print(json.dumps({"code": options["code"], **t} if t else etat["agents"][options["agent"]], ensure_ascii=False))
     except r.Refus as refus:
         print(f"Refusé : {refus}", file=sys.stderr)
         return 3
