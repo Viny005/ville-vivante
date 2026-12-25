@@ -86,6 +86,11 @@ def peut_relire(agent, maintenant):
     return bool(agent.get("relit")) and disponible(agent, maintenant) and not (fin and fin > maintenant)
 
 
+def peut_suivre(agent, maintenant):
+    """Suivre une pull request mène à la fusionner : il faut un accès à GitHub (`fusionne`)."""
+    return agent.get("fusionne", True) and peut_relire(agent, maintenant)
+
+
 def charge(etat, nom):
     return sum(t.get("porteur") == nom and t["etat"] == "RESERVEE" for t in etat["taches"].values())
 
@@ -404,7 +409,7 @@ def choisir_gerant(etat, pr, maintenant):
         return aptitude(etat, n, pr["domaine"]) - 0.5 * charge_pr - (0.5 if famille(n) == famille(pr["auteur"]) else 0)
     exclus = _auteurs(etat, pr) | set(pr["ecartes"])
     noms = [n for n, a in etat["agents"].items()
-            if n not in exclus and peut_relire(a, maintenant)
+            if n not in exclus and peut_suivre(a, maintenant)
             and a.get("competences", {}).get(pr["domaine"], 0) > 0]
     return min(noms, key=lambda n: (-note(n), n), default=None)
 
@@ -421,10 +426,12 @@ def suivre_prs(etat, maintenant, vues):
         pr.update(titre=v["titre"], branche=v["branche"], sha=v["sha"], tache=code if t else None,
                   auteur=v.get("auteur") or pr.get("auteur") or t.get("porteur"), domaine=t.get("domaine", "coordination"))
         gerant = etat["agents"].get(pr.get("gerant"))
-        if not gerant or pr["gerant"] in _auteurs(etat, pr) or not peut_relire(gerant, maintenant):
+        if not gerant or pr["gerant"] in _auteurs(etat, pr) or not peut_suivre(gerant, maintenant):
             pr["gerant"] = choisir_gerant(etat, pr, maintenant)
             constats.append(("pull request", f"PR {v['numero']}", f"suivie par {pr['gerant'] or 'personne de disponible'}"))
-        if t.get("etat") == "EN_REVUE" and pr["gerant"]:
+        relecteur = etat["agents"].get(t.get("relecteur"))
+        if t.get("etat") == "EN_REVUE" and pr["gerant"] and not (
+                relecteur and t["relecteur"] not in _auteurs(etat, pr) and peut_relire(relecteur, maintenant)):
             t["relecteur"] = pr["gerant"]
         revue = t.get("revue", {})
         a_jour = revue.get("sha") == v["sha"]
@@ -474,7 +481,7 @@ def transmettre_pr(etat, maintenant, agent, pr, raison, vers=None):
         raise Refus("la raison est obligatoire")
     if vers is not None:
         a = _agent(etat, vers)
-        if vers == agent or vers in _auteurs(etat, p) or vers in p["ecartes"] or not peut_relire(a, maintenant):
+        if vers == agent or vers in _auteurs(etat, p) or vers in p["ecartes"] or not peut_suivre(a, maintenant):
             raise Refus(f"{vers} ne peut pas suivre la PR {pr}")
     p["ecartes"] = sorted(set(p["ecartes"]) | {agent})
     p["gerant"] = vers or choisir_gerant(etat, p, maintenant)

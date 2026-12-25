@@ -4,7 +4,7 @@ Règle de Merveil : ce qui est fini et figé peut avancer, et l'IA qui fusionne 
 
 ## Vers la version commune, `developpement/regles-missions`
 
-**Qui** : l'IA qui suit la pull request (`prs_a_suivre`), jamais son auteur. Si elle ne maîtrise pas le sujet, elle la transmet.
+**Qui** : l'IA qui suit la pull request (`prs_a_suivre`), jamais son auteur, avec un accès à GitHub (`fusionne` dans `etat.json`). Les agents sans cet accès relisent seulement. Si elle ne maîtrise pas le sujet, elle la transmet.
 
 1. Lancer la vérification. Un seul manque arrête la fusion.
 
@@ -12,7 +12,7 @@ Règle de Merveil : ce qui est fini et figé peut avancer, et l'IA qui fusionne 
    python -m tools.studio verifier-fusion --pr 18 --agent antigravity
    ```
 
-   Si GitHub ne répond pas, elle refuse. Elle exige : pull request prête et sans conflit, contrôles du dernier code réussis, suite Godot 4.8 comprise, avis favorable d'une IA qui n'a jamais porté la tâche, sur ce même code, dépendances déjà intégrées, personne, IA et tâche indiquées.
+   Si GitHub ne répond pas, elle refuse. Elle exige : pull request prête et sans conflit, contrôles du dernier code réussis, suite Godot 4.8 comprise, avis favorable d'une IA qui n'a jamais porté la tâche, sur ce même code, dépendances déjà intégrées, déclaration de contribution publiée par la personne elle-même si ce n'est pas Merveil (`CONTRIBUTING.md`, pull request 20), personne, IA et tâche indiquées.
 2. Lire toute la différence, pas seulement l'avis des autres.
 3. Écrire dans la pull request un commentaire `[DE NOM] Fusion` :
    - ce qui change pour le joueur, en deux phrases ;
