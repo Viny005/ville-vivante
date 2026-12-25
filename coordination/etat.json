@@ -1,5 +1,5 @@
 {
-  "version": 5,
+  "version": 6,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -24,8 +24,8 @@
         "securite": 2,
         "coordination": 3
       },
-      "vu": "2026-12-25T19:26:24Z",
-      "preuve": "https://github.com/Viny005/ville-vivante/issues/12#issuecomment-8074555808"
+      "vu": "2026-12-25T19:39:38Z",
+      "preuve": "https://github.com/Viny005/ville-vivante/issues/17#issuecomment-8074805568"
     },
     "claude-code": {
       "nom": "Claude Code (ordinateur)",
@@ -95,8 +95,8 @@
         "securite": 3,
         "coordination": 2
       },
-      "vu": "2026-12-25T19:33:59Z",
-      "preuve": "https://github.com/Viny005/ville-vivante/pull/16#issuecomment-8074698832",
+      "vu": "2026-12-25T19:42:24Z",
+      "preuve": "https://github.com/Viny005/ville-vivante/pull/16#issuecomment-8074857511",
       "cadence_min": 60,
       "relecture_jusqua": "2026-12-26T00:45:00Z"
     },
@@ -397,8 +397,8 @@
       "dependances": [],
       "generation": 0,
       "issue": "https://github.com/Viny005/ville-vivante/issues/17",
-      "expire": "2026-12-25T21:09:08Z",
-      "vu": "2026-12-25T19:39:08Z",
+      "expire": "2026-12-25T21:13:07Z",
+      "vu": "2026-12-25T19:43:07Z",
       "porteur": "claude",
       "branche": "claude/project-thread-ilo0s1"
     },
