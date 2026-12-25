@@ -21,3 +21,7 @@ Synthèse de la discussion avec le propriétaire le 25 décembre 2026. Ce regist
 - PR #2 : développement prototype, branche `developpement/regles-missions`. Au commit `47493c1`, tests et contrôles locaux réussis : 47 Python, 17 JS et 86 Godot (150 au total). Les fonctionnalités restent partielles.
 - PR #3 : observations sourcées, branche `veille-douala`, sans média incorporé. Les observations des sources décrites et les tests réellement exécutés ne doivent pas être confondus.
 - Prochaines dépendances recommandées : géographie autorisée/tuiles et graphe routier, cycle lumière/météo, capacités de déplacement et navigation, modèles et animations originaux, économie et missions intégrées à la sauvegarde, puis activités et secteurs supplémentaires. L'ordre est révisable en fonction des tests et opportunités.
+
+### Réalisme graphique et mécanique — 25 décembre
+
+Priorité confirmée : qualité visuelle réaliste du genre monde ouvert, véhicules reconnaissables, interactions physiques cohérentes et conséquences d'accidents et de blessures non graphiques, avec un monde, des personnages et des assets originaux/licenciés. Les systèmes et dépôts open source sont des sources d'inspiration technique, pas une autorisation de reproduire un jeu propriétaire. Voir [étude technique physique et réalisme](PHYSIQUE_ET_REALISME.md), avec distinction entre implantation testée, recherche et objectifs futurs.

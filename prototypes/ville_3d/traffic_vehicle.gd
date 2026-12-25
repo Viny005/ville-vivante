@@ -1,6 +1,13 @@
 extends CharacterBody3D
 ## Véhicule générique original, sans marque. Avant local +Z.
 ## Les volumes profilés sont des maillages réels ; pas de texture de voiture externe.
+const Damage = preload("res://vehicle_damage.gd")
+var damage = Damage.new()
+var contact_latched := false
+var shell_parts: Array[Dictionary] = []
+var trim_positions: Dictionary = {}
+var front_lights: Array[MeshInstance3D] = []
+var rear_lights: Array[MeshInstance3D] = []
 var wheels: Array[Node3D] = []
 var brake_material: StandardMaterial3D
 var plate_id := ""
@@ -43,6 +50,10 @@ func tire(parent: Node3D, radius: float, width: float, mat: Material, offset := 
 
 # Section Vector4(z, half width, bottom, top), octogonal for soft body edges.
 func shell(sections: Array[Vector4], mat: Material) -> void:
+    var node := part(self,make_shell(sections,mat),Vector3.ZERO,mat)
+    shell_parts.append({"node":node,"sections":sections,"material":mat})
+
+func make_shell(sections: Array[Vector4], mat: Material) -> ArrayMesh:
     var rings: Array = []
     for s in sections:
         var w := s.y
@@ -68,13 +79,12 @@ func shell(sections: Array[Vector4], mat: Material) -> void:
         triangle(surface,last[0],last[j+1],last[j])
     surface.generate_normals()
     surface.index()
-    var mesh := surface.commit()
-    part(self,mesh,Vector3.ZERO,mat)
+    return surface.commit()
 
 func triangle(surface: SurfaceTool, a: Vector3, b: Vector3, c: Vector3) -> void:
-    surface.add_vertex(a)
-    surface.add_vertex(b)
-    surface.add_vertex(c)
+    surface.add_vertex(damage.deform(a))
+    surface.add_vertex(damage.deform(b))
+    surface.add_vertex(damage.deform(c))
 
 func configure(id: String, paint: Color, taxi: bool, lane_x: float, travel_direction: float) -> void:
     plate_id = id
@@ -132,8 +142,8 @@ func configure(id: String, paint: Color, taxi: bool, lane_x: float, travel_direc
                 var spoke := box(wheel,Vector3(side*.135,cos(angle)*.118,sin(angle)*.118),Vector3(.018,.21,.045),dark)
                 spoke.rotation.x = angle
             wheels.append(wheel)
-        box(self,Vector3(side*.58,.73,2.135),Vector3(.42,.17,.045),light)
-        box(self,Vector3(side*.61,.80,-2.14),Vector3(.43,.19,.045),brake_material)
+        front_lights.append(box(self,Vector3(side*.58,.73,2.135),Vector3(.42,.17,.045),light))
+        rear_lights.append(box(self,Vector3(side*.61,.80,-2.14),Vector3(.43,.19,.045),brake_material))
     box(self,Vector3(0,.63,2.16),Vector3(.69,.17,.05),dark)
     for y in [.58,.63,.68]:
         box(self,Vector3(0,y,2.19),Vector3(.63,.017,.024),chrome)
@@ -162,6 +172,46 @@ func configure(id: String, paint: Color, taxi: bool, lane_x: float, travel_direc
             sign_label.position = Vector3(0,1.59,.135*facing)
             sign_label.rotation.y = 0 if facing>0 else PI
             add_child(sign_label)
+    # Fixations visuelles : ne pas déformer les roues, la capsule ou les nœuds
+    # contenant un maillage de carrosserie déjà modifié par ses sommets.
+    var shells: Array = shell_parts.map(func(entry): return entry.node)
+    for child in get_children():
+        if (child is MeshInstance3D or child is Label3D) and child not in shells:
+            trim_positions[child] = child.position
+
+func refresh_damage() -> void:
+    for entry in shell_parts:
+        entry.node.mesh = make_shell(entry.sections,entry.material)
+    for node in trim_positions:
+        node.position = damage.deform(trim_positions[node])
+    for lamp in front_lights:
+        lamp.visible = damage.level(&"front")<.72
+    for lamp in rear_lights:
+        lamp.visible = damage.level(&"rear")<.72
+
+func apply_impact(local_point: Vector3, intensity: float) -> bool:
+    if not damage.apply_impact(local_point,intensity):
+        return false
+    refresh_damage()
+    return true
+
+func register_contact(local_point: Vector3, intensity: float) -> bool:
+    if contact_latched or not apply_impact(local_point,intensity):
+        return false
+    contact_latched = true
+    return true
+
+func repair_damage() -> void:
+    damage.repair()
+    contact_latched = false
+    refresh_damage()
+
+func restore_damage(state: Dictionary) -> bool:
+    if not damage.restore(state):
+        return false
+    contact_latched = false
+    refresh_damage()
+    return true
 
 func animate(distance: float, braking: bool) -> void:
     for wheel in wheels:

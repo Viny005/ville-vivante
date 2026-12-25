@@ -33,6 +33,7 @@ godot --headless --path prototypes/ville_3d --script verify.gd -- --verify
 godot --headless --path prototypes/ville_3d --script test_pedestrians.gd
 godot --headless --path prototypes/ville_3d --script test_city_conditions.gd
 godot --headless --path prototypes/ville_3d --script test_traffic.gd
+godot --headless --path prototypes/ville_3d --script test_incidents.gd
 ```
 
 Le test lance la scène et la physique réelles, simule les commandes de déplacement et de téléphone, vérifie les changements de protagoniste, les collisions et les deux solutions sans second paiement. Les trajets jusqu'aux repères sont positionnés directement dans le test pour accélérer la vérification des interactions. Le rendu graphique interactif, les performances et le confort de la caméra en jeu doivent encore être examinés sur une machine disposant d'un affichage.
@@ -53,3 +54,7 @@ La documentation de recherche est disponible dans [la veille de Douala](../../do
 ### Contrôle circulation (25 décembre 2026)
 
 Le banc de tests vérifie le mouvement, les voies, les distances d'arrêt, la file, la reprise, les feux, les identifiants fictifs, le recyclage borné et un ralentissement lors d'un événement urbain. Le test d'intégration vérifie également que la circulation tourne pendant le déplacement et que l'horloge respecte 1 h active = 1 jour virtuel. Résultats locaux sur Godot 4.8 : 47 tests Python, 17 JS et 86 contrôles Godot (28 intégration, 25 passants, 11 conditions, 22 circulation), sans échec ni erreur moteur. Les textures régénérées sont identiques aux blobs GitHub. Le trafic reste une démonstration de rue à deux voies, sans conduite joueur, sans carrefour piloté ni simulation d'accident. Les carrosseries génériques ne sont pas photoréalistes ; le rendu hors moteur ne représente pas les performances en jeu.
+
+### Incidents, carrosserie et mobilité
+
+Les collisions imprévues de voitures appliquent désormais des dégâts fictifs localisés aux maillages de carrosserie. Les phares, la vitesse et les états de mobilité des adultes peuvent être affectés. Une réparation restaure le modèle original ; un soin fictif restaure la mobilité. Ces systèmes restent des prototypes : le collider original ne se déforme pas, aucune animation ragdoll ni conduite du joueur n'est livrée et les méthodes d'état ne sont pas encore reliées à une sauvegarde du monde. Le freinage anticipé devant les passants reste actif. Voir [physique et réalisme](../../docs/PHYSIQUE_ET_REALISME.md) pour les sources libres de recherche, les critères et les limites.

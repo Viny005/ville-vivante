@@ -52,6 +52,10 @@ func tick(delta: float, player: Vector3, people: Array, conditions, minute: int)
     for i in vehicles.size():
         var car := vehicles[i]
         var at_end: bool = car.position.z*car.direction >= EDGE-.12
+        if car.damage.speed_factor()==0.0:
+            car.speed = 0.0
+            car.animate(0,true)
+            continue
         if at_end:
             car.speed = 0.0
             var entry := Vector3(car.lane,.035,-EDGE*car.direction)
@@ -60,7 +64,7 @@ func tick(delta: float, player: Vector3, people: Array, conditions, minute: int)
             car.animate(0,true)
             continue
         var local: Dictionary = conditions.conditions(conditions.sector(car.position),minute)
-        var limit := MAX_SPEED*(.72 if local.get("rush",false) else 1.0)
+        var limit: float = MAX_SPEED*(.72 if local.get("rush",false) else 1.0)*car.damage.speed_factor()
         if local.get("road_event",false):
             limit *= .48
         var gap := gaps[i]
@@ -75,6 +79,21 @@ func tick(delta: float, player: Vector3, people: Array, conditions, minute: int)
         var prior: Vector3 = car.position
         var collision := car.move_and_collide(Vector3(0,0,distance*car.direction))
         var travelled := absf(car.position.z-prior.z)
+        if collision!=null and distance>0.0:
+            # Impulsion normalisée pour le jeu, pas un modèle de sécurité routière.
+            var other := collision.get_collider()
+            var relative: Vector3 = Vector3(0,0,car.direction*car.speed) - collision.get_collider_velocity()
+            if other is Vehicle:
+                relative = Vector3(0,0,car.direction*car.speed-other.direction*other.speed)
+            var intensity := clampf(-relative.dot(collision.get_normal())/MAX_SPEED,0.0,1.0)
+            if car.register_contact(car.to_local(collision.get_position()),intensity):
+                if other is Vehicle:
+                    other.register_contact(other.to_local(collision.get_position()),intensity)
+                elif is_instance_valid(other) and other.has_method("apply_incident") and intensity>.26:
+                    # Evenement abstrait, uniquement sur les adultes du prototype.
+                    other.apply_incident(1 if intensity<.55 else 2 if intensity<.85 else 3)
+        elif travelled>.04:
+            car.contact_latched = false
         if collision!=null or distance<car.speed*delta-.001:
             car.speed = 0.0
         car.animate(travelled,car.speed<before-.01 or car.speed<.05)

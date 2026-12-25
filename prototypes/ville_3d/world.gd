@@ -327,6 +327,8 @@ func update_hud() -> void:
         return
     var owner_name: String = characters[mission.owner].identity if mission.owner>=0 else ""
     status_label.text = actor().identity + ("  •  Mission de "+owner_name if mission.owner>=0 and mission.owner!=player_index and mission.stage!="completed" else "")
+    if not actor().condition.status_text().is_empty():
+        status_label.text += "  •  "+actor().condition.status_text()
     phone_panel.visible = phone_open
     balance_label.text = str(mission.reward if mission.owner==player_index else 0)+" FCFA"
     var visible_goal: bool = mission.owner==player_index and Errand.TARGETS.has(mission.stage)

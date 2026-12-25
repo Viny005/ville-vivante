@@ -25,3 +25,4 @@ run_godot --headless --path prototypes/ville_3d --script verify.gd -- --verify
 run_godot --headless --path prototypes/ville_3d --script test_pedestrians.gd
 run_godot --headless --path prototypes/ville_3d --script test_city_conditions.gd
 run_godot --headless --path prototypes/ville_3d --script test_traffic.gd
+run_godot --headless --path prototypes/ville_3d --script test_incidents.gd

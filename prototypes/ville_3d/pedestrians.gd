@@ -203,6 +203,8 @@ func _passer_greetings(delta: float) -> void:
             var key := str(i)+"-"+str(j)
             if float(_encounter_cooldown.get(key,0.0))>0.0 or ai.sign==bi.sign:
                 continue
+            if a.condition.mobility()==0.0 or b.condition.mobility()==0.0:
+                continue
             if _reactions[a].left>0.0 or _reactions[b].left>0.0:
                 continue
             if signf(a.position.x)==signf(b.position.x) and _within(a.global_position,b.global_position,1.9):
@@ -211,6 +213,9 @@ func _passer_greetings(delta: float) -> void:
 
 func _walk(state: Dictionary, delta: float) -> void:
     var body: CharacterBody3D = state.body
+    if body.condition.mobility()==0.0:
+        body.drive(Vector2.ZERO,0.0,false,delta,false)
+        return
     if _reactions[body].left > 0.0:
         body.direction = _reactions[body].heading
         body.drive(Vector2.ZERO,0.0,false,delta,false)

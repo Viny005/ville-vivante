@@ -2,6 +2,8 @@ extends CharacterBody3D
 ## Capsule physique, vêtements profilés et personnage articulé.
 ## Surfaces originales, générées sans ressources externes.
 
+const Condition = preload("res://character_condition.gd")
+var condition = Condition.new()
 var identity := ""
 var active := false
 var direction := 0.0
@@ -342,10 +344,13 @@ func arm(top: Node3D, shirt: Color, skin: Color, side: int) -> Node3D:
     thumb.rotation.z = -side*.36
     return elbow
 
+func apply_incident(grade: int) -> bool:
+    return condition.apply_incident(grade)
+
 func drive(input: Vector2, camera_yaw: float, running: bool, delta: float, phone_open: bool) -> void:
     if active:
         var movement := Vector3(input.x,0,input.y).rotated(Vector3.UP,camera_yaw)
-        var speed := 5.6 if running else 3.2
+        var speed := (5.6 if running and condition.can_run() else 3.2)*condition.mobility()
         velocity.x = move_toward(velocity.x,movement.x*speed,delta*24)
         velocity.z = move_toward(velocity.z,movement.z*speed,delta*24)
         if movement.length() > .1:
@@ -369,12 +374,24 @@ func drive(input: Vector2, camera_yaw: float, running: bool, delta: float, phone
     right_foot.rotation.x = lerpf(right_foot.rotation.x,-right_shin.rotation.x*.26,smoothing)
     left_arm.rotation.x = lerpf(left_arm.rotation.x,-swing*.70,smoothing)
     left_arm.rotation.z = -.095
-    right_arm.rotation.z = .095 if not (active and phone_open) else .16
+    right_arm.rotation.z = .16 if active and phone_open and condition.mobility()>0.0 else .095
     left_forearm.rotation.x = lerpf(left_forearm.rotation.x,.075+maxf(0.0,-swing)*.2,smoothing)
-    var using_phone := active and phone_open
+    var using_phone := active and phone_open and condition.mobility()>0.0
     right_arm.rotation.x = lerpf(right_arm.rotation.x,.60 if using_phone else swing*.7,smoothing)
     right_forearm.rotation.x = lerpf(right_forearm.rotation.x,1.32 if using_phone else .075+maxf(0.0,swing)*.2,smoothing)
     phone.rotation.x = -right_arm.rotation.x-right_forearm.rotation.x-.28
     phone.visible = using_phone
     head.rotation.x = lerpf(head.rotation.x,-.16 if using_phone else .0,smoothing)
     hips.position.y = HIP_HEIGHT + absf(sin(phase))*minf(.022,pace*.005)
+    # Feedback d'animation provisoire : appui asymétrique en mouvement,
+    # posture immobile penchée lorsqu'un personnage a besoin de secours.
+    var tilt := 0.0
+    var bend := 0.0
+    if condition.state()==Condition.State.NEEDS_HELP:
+        tilt = .10
+        bend = .24
+    elif not condition.can_run():
+        tilt = .09+.035*sin(phase)*minf(pace,1.0)
+        bend = .08
+    figure.rotation.z = lerpf(figure.rotation.z,tilt,smoothing)
+    figure.rotation.x = lerpf(figure.rotation.x,bend,smoothing)
