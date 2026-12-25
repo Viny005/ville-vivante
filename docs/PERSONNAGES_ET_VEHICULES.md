@@ -43,6 +43,8 @@
 Junior est séparé des systèmes adultes, conformément à `DECISIONS_RECENTES.md`. Il représente seulement les écoliers de
 13 ans ou moins du module habitants ; les autres mineurs gardent la silhouette simple, jamais un modèle d'adulte.
 
+Matières de peau, yeux, cheveux et tissus : `docs/APPARENCE_PERSONNAGES.md`.
+
 ## Agents de patrouille
 
 `patrouille_femme` et `patrouille_homme` : chemise bleu-vert à empiècement sombre, bande safran, casquette à frise,
@@ -99,7 +101,7 @@ cheveux et les cils en dépendent.
 
 ## Vérifications
 
-`bash scripts/verifier-ville.sh` réussit entièrement, dont 112 contrôles de `test_realisme.gd` et 57 de `test_traffic.gd` : contenu des
+`bash scripts/verifier-ville.sh` réussit entièrement, dont 116 contrôles de `test_realisme.gd` et 57 de `test_traffic.gd` : contenu des
 modèles, bris localisé, réparation, allures, téléphone, éloignement, réglages refusés ou appliqués. Vitesse du pied au
 sol mesurée à 1,04 à 1,05 m/s pour 1,05 attendu sur la marche lente des neuf premiers personnages.
 

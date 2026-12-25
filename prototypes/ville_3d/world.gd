@@ -33,6 +33,7 @@ const ResidentSim = preload("res://residents/resident_sim.gd")
 const Standing = preload("res://residents/standing.gd")
 const ConsequenceSettings = preload("res://reglages/consequences.gd")
 const LifeSettings = preload("res://reglages/vie_rue.gd")
+const Matieres = preload("res://apparence/matieres.gd")
 const PatrolSettings = preload("res://reglages/patrouilles.gd")
 const Patrol = preload("res://residents/patrol.gd")
 const PriceSettings = preload("res://reglages/tarifs.gd")
@@ -581,6 +582,7 @@ func configure_residents() -> void:
     residents.pricing.setup(residents.sim,modules.get(PriceSettings.CLE,PriceSettings.defaults()))
     residents.sim.configure_life(modules.get(LifeSettings.CLE,LifeSettings.defaults()))
     patrol.settings = modules.get(PatrolSettings.CLE,PatrolSettings.defaults())
+    Matieres.regler(modules.get(Matieres.Reglages.CLE,Matieres.Reglages.defaults()),get_tree())
     residents.minutes_per_second = 1440.0/(configuration.data.day_minutes*60.0)
 
 ## Transmet à chaque système ses réglages F2, au lancement et à l'enregistrement.

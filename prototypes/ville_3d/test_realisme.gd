@@ -164,6 +164,29 @@ func test_monde() -> void:
     var voiture = world.traffic.vehicles[1]
     check(is_equal_approx(world.traffic.reglages.flotte[1].vitesse,36.0) and voiture.plate_labels[0].text=="VV 777","vitesse et plaque modifiées depuis l'atelier")
     check(voiture.realiste!=null and world.traffic.vehicles.size()==world.traffic.reglages.flotte.size(),"nouvelle flotte habillée avec les modèles détaillés")
+    # Matières détaillées : posées sur chaque personnage, dosées et coupées depuis F2.
+    var Matieres = preload("res://apparence/matieres.gd")
+    var apparence: Dictionary = Matieres.Reglages.defaults()
+    var portees := func(corps: Node3D) -> Dictionary:
+        var vues := {}
+        for maille: MeshInstance3D in corps.find_children("*","MeshInstance3D",true,false):
+            for i in maille.get_surface_override_material_count():
+                var m := maille.get_surface_override_material(i) as ShaderMaterial
+                if m!=null:
+                    vues[m.shader] = m
+        return vues
+    maya = world.characters[0]
+    maya.habiller("maya")
+    var vues: Dictionary = portees.call(maya.realiste)
+    check([Matieres.PEAU,Matieres.OEIL,Matieres.CHEVEUX,Matieres.TISSU].all(func(s): return vues.has(s)),"peau, yeux, sourcils et tissu détaillés")
+    apparence.grain_peau = 1.5
+    Matieres.regler(apparence,world.get_tree())
+    check(is_equal_approx(vues[Matieres.PEAU].get_shader_parameter("grain"),1.5),"grain de peau réglable")
+    apparence.actif = false
+    Matieres.regler(apparence,world.get_tree())
+    check(portees.call(maya.realiste).is_empty(),"matières d'origine rendues quand l'option est coupée")
+    Matieres.regler(Matieres.Reglages.defaults(),world.get_tree())
+    check(portees.call(maya.realiste).size()==vues.size(),"matières détaillées remises")
     # « Conducteurs visibles » : le client de la moto-taxi suit l'option, dans les deux sens.
     var visuels: Dictionary = world.configuration.data.visuals.duplicate(true)
     var moto = world.traffic.vehicles.filter(func(v): return v.genre=="moto_taxi" and v.direction>0)[0]

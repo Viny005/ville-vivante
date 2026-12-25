@@ -5,6 +5,7 @@ extends Node3D
 const DOSSIER := "res://modeles/personnages/%s.glb"
 const Telephone = preload("res://geste_telephone.gd")
 const Regard = preload("res://regard.gd")
+const Matieres = preload("res://apparence/matieres.gd")
 const EXPRESSIONS: Array[StringName] = [&"sourire",&"surprise",&"colere",&"tristesse",&"douleur",&"peur",
     &"parle_A",&"parle_O",&"parle_E",&"parle_M"]
 ## Vitesse nominale (m/s) de chaque allure. La cadence suit la vitesse réelle,
@@ -58,6 +59,7 @@ func installer(modele: String) -> bool:
             if matiere!=null and matiere.transparency==BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR:
                 # Bords des cheveux et cils adoucis avec l'anticrénelage MSAA.
                 matiere.alpha_antialiasing_mode = BaseMaterial3D.ALPHA_ANTIALIASING_ALPHA_TO_COVERAGE
+    Matieres.habiller(racine)
     bras_telephone = Telephone.new()
     bras_telephone.source = lecteur.get_animation(&"Telephone_main_droite")
     squelette.add_child(bras_telephone)

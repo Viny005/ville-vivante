@@ -1,0 +1,15 @@
+extends RefCounted
+## Matières détaillées des personnages. Affichage seulement, sans effet sur les règles.
+const CLE := "apparence"
+const TITRE := "Peau, yeux et tissus"
+
+static func defaults() -> Dictionary:
+    return {"actif":true,"grain_peau":1.0,"brillance_peau":1.0,"eclat_yeux":1.0,"eclat_cheveux":1.0,"grain_tissu":1.0}
+
+static func schema() -> Array:
+    return [{"id":"actif","titre":"Matières détaillées","type":"bool","aide":"À couper sur une machine modeste"},
+        _n("grain_peau","Pores et nuances de la peau"),_n("brillance_peau","Brillance de la peau"),
+        _n("eclat_yeux","Reflets des yeux"),_n("eclat_cheveux","Reflets des cheveux"),_n("grain_tissu","Fils des tissus")]
+
+static func _n(id: String, titre: String) -> Dictionary:
+    return {"id":id,"titre":titre,"type":"nombre","min":0.0,"max":2.0,"pas":.1,"entier":false}

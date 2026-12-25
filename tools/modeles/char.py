@@ -17,7 +17,8 @@ def groups():
     return _groups
 def hexrgb(h): return np.array([int(h[i:i+2], 16)/255 for i in (1, 3, 5)])
 def tint(src, dst, col=(1, 1, 1), gamma=1., sat=1., size=None, seed=0):
-    im = Image.open(src); al = im.getchannel('A') if im.mode in ('RGBA', 'LA') else None
+    im = Image.open(src); im = im.convert('RGBA') if im.mode == 'P' and 'transparency' in im.info else im   # sinon la découpe des poils est perdue
+    al = im.getchannel('A') if im.mode in ('RGBA', 'LA') else None
     if size: im = im.resize((size, size), Image.LANCZOS); al = al.resize((size, size)) if al else None
     a = np.asarray(im.convert('RGB')).astype(np.float32)/255
     l = a.mean(2, keepdims=True); a = l+(a-l)*sat
@@ -158,6 +159,11 @@ def build(d):
     bpy.ops.object.mode_set(mode='OBJECT')
     # corps
     s = d['peau']; jpg = tint(TEX+f"skin_{s['base']}{'_bare' if s.get('bare') else ''}.jpg", OUT+n+'_peau', s.get('teinte', (1, 1, 1)), s.get('gamma', 1), s.get('sat', 1))
+    if d.get('barbe'):
+        import hair, poils; poils.fond(jpg, hair.beard(), .40*(1-.6*d['barbe'].get('gris', 0)))
+    import poils as _p
+    pb = P0[d['sourcils']][0]; ds = np.zeros(len(c)); iv = np.nonzero(np.abs(c[:13380]-pb.mean(0)).max(1) < 1.2)[0]; ds[iv] = np.exp(-(np.linalg.norm(c[iv, None]-pb[None], axis=2).min(1)/.055)**2)
+    _p.fond(jpg, ds, .42*(1-.7*(d.get('poil', (0,))[0] > 1)))   # base des sourcils
     nm, orm = skin_maps(jpg, n, d['macro'][1])
     keep = np.zeros(19158, bool); keep[:13380] = True
     for k in d['pieces']: keep[fitp[k][1]['deleteVerts']] = False
