@@ -222,3 +222,34 @@ func recover_slot(store: Store,slot: int,population: Array,resident_config: Dict
     if not store.recover_slot(slot,_validator(population,resident_config,shop_configs)):
         return _fail(store.last_error)
     return _ok()
+
+## Achat durable sur un emplacement économique initialisé, à écrivain unique.
+## Le dernier état enregistré doit correspondre à la session courante.
+## Après succès, résoudre à nouveau les références des modules depuis l'agrégat.
+func purchase_saved(store: Store, save_slot: int, slot: Variant, shop_id: Variant, event_id: Variant, article: Variant, qty: Variant, quote: Variant, account: Variant = "cash") -> bool:
+    if store == null:
+        return _fail("Service de sauvegarde absent.")
+    var before := snapshot()
+    if before.is_empty():
+        return _fail("État économique non initialisé.")
+    var configs := {}
+    for id in _shops:
+        configs[id] = _shops[id].settings()
+    var staged := get_script().new() as RefCounted
+    if not staged.load_slot(store,save_slot,before.residents.profiles.values(),residents._settings,configs):
+        return _fail(staged.last_error)
+    if store.last_recovered:
+        return _fail("Restaurer explicitement la copie de secours avant achat.")
+    if staged.snapshot() != before:
+        return _fail("La session et la sauvegarde divergent. Réconcilier avant achat.")
+    if not staged.purchase(slot,shop_id,event_id,article,qty,quote,account):
+        return _fail(staged.last_error)
+    # Un rejeu ne doit pas faire tourner la copie de secours.
+    if staged.snapshot() == before:
+        return _ok()
+    if not staged.save(store,save_slot):
+        return _fail(staged.last_error)
+    player = staged.player
+    residents = staged.residents
+    _shops = staged._shops
+    return _ok()

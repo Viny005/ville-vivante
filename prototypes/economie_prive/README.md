@@ -306,3 +306,19 @@ des contrats/réserves restent à réaliser.
 `test_bundle_integrity.gd` reproduit le défaut de la version précédente
 (7 échecs sur 14 contrôles) et vérifie le refus atomique, le secours, la
 récupération explicite et la sauvegarde suivante (18 contrôles après correction).
+
+### Achat avec sauvegarde immédiate
+
+Pour un emplacement économique dédié, initialisé par save et utilisé par
+un seul écrivain, appeler purchase_saved(store, save_slot, slot, shop_id,
+event_id, article, qty, quote, account). Le premier numéro désigne le fichier,
+le second le protagoniste. Réutiliser le même identifiant lors d'une reprise.
+La session courante doit correspondre au disque. En cas de divergence, comparer
+les états avant de choisir lequel conserver. Un secours exige recover_slot
+puis un rechargement. Après succès, reprendre les références depuis l'agrégat.
+
+Le chargement et la validation sont synchrones. Cette méthode convient aux
+points de transaction du prototype. Elle ne verrouille pas le fichier entre
+processus et ne couvre ni l'inventaire 3D ni la position. Mesurer son coût
+avant raccordement à la scène principale. test_purchase_saved.gd simule
+notamment le refus d'écriture du primaire après rotation de la sauvegarde.
