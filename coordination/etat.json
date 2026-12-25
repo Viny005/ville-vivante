@@ -1,5 +1,5 @@
 {
-  "version": 36,
+  "version": 40,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -25,9 +25,11 @@
         "coordination": 3,
         "personnages": 3
       },
-      "vu": "2026-12-25T20:04:22Z",
-      "preuve": "https://github.com/Viny005/ville-vivante/pull/16#issuecomment-8074909862",
-      "responsable": "Viny005"
+      "vu": "2026-12-25T20:16:34Z",
+      "preuve": "https://github.com/Viny005/ville-vivante/commit/0967f39d4ff4d84dc00173335ef3540d8baaceea",
+      "responsable": "Viny005",
+      "automatique": "2026-12-25T20:16:34Z",
+      "preuve_automatique": "https://github.com/Viny005/ville-vivante/commit/0967f39d4ff4d84dc00173335ef3540d8baaceea"
     },
     "claude-code": {
       "nom": "Claude Code (ordinateur)",
@@ -114,7 +116,8 @@
       "interdits": [
         ".github/"
       ],
-      "responsable": "Viny005"
+      "responsable": "Viny005",
+      "quota_jusqua": "2026-12-25T23:39:00Z"
     },
     "antigravity": {
       "nom": "Antigravity",
@@ -499,9 +502,12 @@
       ],
       "criteres": "Quatre remarques de relecture traitées sur contexte/ia",
       "dependances": [],
-      "generation": 0,
+      "generation": 2,
       "issue": "https://github.com/Viny005/ville-vivante/pull/8",
-      "propose_par": "claude"
+      "propose_par": "claude",
+      "branche": "codex/qualite-integration",
+      "vu": "2026-12-25T20:15:42Z",
+      "dernier_porteur": "codex"
     },
     "T-101": {
       "titre": "Protocole de mesure des performances",
