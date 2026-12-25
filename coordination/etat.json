@@ -1,5 +1,5 @@
 {
-  "version": 28,
+  "version": 29,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -693,6 +693,31 @@
         "T-122"
       ],
       "criteres": "Copyright, crédit de la carte, notices MIT, OFL et Godot lisibles en jeu, d'après RESSOURCES_TIERCES.md, avec test",
+      "issue": "https://github.com/Viny005/ville-vivante/pull/20",
+      "propose_par": "claude",
+      "generation": 0
+    },
+    "T-124": {
+      "titre": "Remplacer l'étiquette de marque de la bouteille d'eau",
+      "domaine": "rendu",
+      "priorite": 2,
+      "etat": "PRETE",
+      "fichiers": [
+        "prototypes/ville_3d/interface/objets/WaterBottle.glb",
+        "prototypes/ville_3d/interface/objets/WaterBottle.glb.import",
+        "prototypes/ville_3d/interface/objets/WaterBottle_0.jpg",
+        "prototypes/ville_3d/interface/objets/WaterBottle_0.jpg.import",
+        "prototypes/ville_3d/interface/objets/WaterBottle_1.jpg",
+        "prototypes/ville_3d/interface/objets/WaterBottle_1.jpg.import",
+        "prototypes/ville_3d/interface/objets/WaterBottle_2.jpg",
+        "prototypes/ville_3d/interface/objets/WaterBottle_2.jpg.import",
+        "prototypes/ville_3d/interface/objets/WaterBottle_3.jpg",
+        "prototypes/ville_3d/interface/objets/WaterBottle_3.jpg.import"
+      ],
+      "dependances": [
+        "T-015"
+      ],
+      "criteres": "Étiquette originale, aucune marque visible, provenance notée",
       "issue": "https://github.com/Viny005/ville-vivante/pull/20",
       "propose_par": "claude",
       "generation": 0
