@@ -1,5 +1,5 @@
 {
-  "version": 30,
+  "version": 31,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -734,6 +734,23 @@
         "T-122"
       ],
       "criteres": "Image originale rendue avec le kit du projet, captures de docs/visuels refaites, tests réussis",
+      "issue": "https://github.com/Viny005/ville-vivante/pull/20",
+      "propose_par": "claude",
+      "generation": 0
+    },
+    "T-126": {
+      "titre": "Inscrire toutes les ressources de tiers au registre",
+      "domaine": "documentation",
+      "priorite": 2,
+      "etat": "PRETE",
+      "fichiers": [
+        "ressources/registre.json"
+      ],
+      "dependances": [
+        "T-122",
+        "T-005"
+      ],
+      "criteres": "Une fiche par ressource de RESSOURCES_TIERCES.md, avec source, version et empreinte, contrôlée par un test",
       "issue": "https://github.com/Viny005/ville-vivante/pull/20",
       "propose_par": "claude",
       "generation": 0
