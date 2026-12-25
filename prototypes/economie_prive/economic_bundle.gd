@@ -97,6 +97,15 @@ static func _pairs(p: Dictionary, shops: Dictionary) -> String:
         return "Des paiements joueurs n'ont aucune vente correspondante."
     return ""
 
+## Deux états individuellement valides ne forment pas forcément un instantané
+## cohérent. Tous les commerces de cet agrégat v1 partagent le dernier jour
+## clos des habitants, même après une restauration ou un nouvel enregistrement.
+static func _integrity(p: Dictionary,r: Dictionary,shops: Dictionary) -> String:
+    for shop_id in shops:
+        if shops[shop_id].state.last_day!=r.last_day:
+            return "Horloges désynchronisées : restaurer un état cohérent."
+    return _pairs(p,shops)
+
 ## Clôture commune d'un seul jour, atomique entre les comptes autonomes
 ## et les caisses. Les fournisseurs doivent être des fonctions de lecture :
 ## leurs effets externes éventuels ne peuvent pas être annulés.
@@ -107,16 +116,13 @@ func close_day(day: Variant,activity: Callable,quote: Callable) -> bool:
     if state.is_empty() or not W._whole_number(day,Residents.MAX_DAY) or not activity.is_valid() or not quote.is_valid():
         return _fail("Jour, état ou fournisseurs économiques invalides.")
     var previous := residents.last_day()
-    for id in _shops:
-        if _shops[id].report().last_day!=previous:
-            return _fail("Horloges désynchronisées : restaurer un état cohérent.")
+    var error := _integrity(state.player,state.residents,state.shops)
+    if not error.is_empty():
+        return _fail(error)
     if day==previous:
         return _ok()
     if day!=previous+1:
         return _fail("La clôture commune doit suivre le jour précédent.")
-    var error := _pairs(state.player,state.shops)
-    if not error.is_empty():
-        return _fail(error)
     var r := Residents.new()
     if not r.restore(state.residents,state.residents.profiles.values(),residents._settings):
         return _fail(r.last_error)
@@ -162,7 +168,7 @@ func restore(state: Variant,population: Array,resident_config: Dictionary,shop_c
             return _fail(b.last_error)
         shops[id] = b
         normalized[id] = b.snapshot()
-    var error := _pairs(p.snapshot(),normalized)
+    var error := _integrity(p.snapshot(),r.snapshot(),normalized)
     if not error.is_empty():
         return _fail(error)
     player = p
@@ -176,24 +182,43 @@ func save(store: Store, slot: int) -> bool:
     var state := snapshot()
     if state.is_empty():
         return _fail("État économique non initialisé.")
-    var error := _pairs(state.player,state.shops)
+    var error := _integrity(state.player,state.residents,state.shops)
     if not error.is_empty():
         return _fail(error)
-    if not store.save(slot,{"economic_bundle":state}):
+    # Contrôler aussi le primaire existant AVANT sa copie vers le secours.
+    # Sans ce validateur, une enveloppe valide mais un agrégat incohérent
+    # pourrait remplacer la dernière sauvegarde saine.
+    var configs := {}
+    for id in _shops:
+        configs[id] = _shops[id].settings()
+    var validator := _validator(state.residents.profiles.values(),residents._settings,configs)
+    if not store.save(slot,{"economic_bundle":state},validator):
         return _fail(store.last_error)
     return _ok()
 
-func load_slot(store: Store,slot: int,population: Array,resident_config: Dictionary,shop_configs: Dictionary) -> bool:
-    if store==null:
-        return _fail("Service de sauvegarde absent.")
-    # Le validateur sémantique permet au service de sélectionner le secours si
-    # la copie primaire est valide au niveau de l'empreinte mais incohérente.
-    var validator := func(payload: Dictionary):
+## Même validation sémantique pour écriture, chargement et récupération.
+func _validator(population: Array,resident_config: Dictionary,shop_configs: Dictionary) -> Callable:
+    return func(payload: Dictionary):
         if not W._exact_keys(payload,["economic_bundle"]):
             return false
         var probe = get_script().new()
         return probe.restore(payload.economic_bundle,population,resident_config,shop_configs)
-    var document := store.load_slot(slot,validator)
+
+func load_slot(store: Store,slot: int,population: Array,resident_config: Dictionary,shop_configs: Dictionary) -> bool:
+    if store==null:
+        return _fail("Service de sauvegarde absent.")
+    var document := store.load_slot(slot,_validator(population,resident_config,shop_configs))
     if document.is_empty():
         return _fail(store.last_error)
     return restore(document.economic_bundle,population,resident_config,shop_configs)
+
+
+## Après chargement depuis le secours, réparation explicite du primaire
+## avec EXACTEMENT les mêmes invariants que le chargement. Ne modifie pas
+## la session en mémoire : appeler load_slot pour l'adopter si nécessaire.
+func recover_slot(store: Store,slot: int,population: Array,resident_config: Dictionary,shop_configs: Dictionary) -> bool:
+    if store==null:
+        return _fail("Service de sauvegarde absent.")
+    if not store.recover_slot(slot,_validator(population,resident_config,shop_configs)):
+        return _fail(store.last_error)
+    return _ok()

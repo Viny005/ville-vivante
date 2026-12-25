@@ -285,3 +285,24 @@ La PR #4 a été fusionnée par Merveil dans `developpement/regles-missions`
 `chatgpt/economie` récupère cette base tout en conservant le prototype
 autonome dans son propre dossier. Aucun raccord à la scène ni fusion d'une
 autre PR n'est effectué par cette opération.
+
+## Durcissement de la sauvegarde agrégée
+
+Le même invariant temporel (dernier jour clos des habitants et de chaque
+commerce) et le rapprochement des achats sont désormais appliqués lors de la
+clôture, y compris au rejeu du jour, de la restauration et de l'écriture. La
+validation sémantique contrôle aussi l'ancien primaire avant de le copier en
+secours. Une ancienne enveloppe valide mais contenant des horloges divergentes
+ne peut donc plus remplacer la dernière copie cohérente.
+
+Après un chargement depuis le secours, appeler explicitement
+`bundle.recover_slot(store, slot, population, resident_config, shop_configs)`
+pour réparer le primaire par le même validateur, puis poursuivre la partie.
+Aucun changement de version de format : les instantanés v1 cohérents restent
+lisibles. Le registre de population et de commerces doit toujours correspondre à
+la partie sauvegardée ; les migrations de registre et l'agrégation persistante
+des contrats/réserves restent à réaliser.
+
+`test_bundle_integrity.gd` reproduit le défaut de la version précédente
+(7 échecs sur 14 contrôles) et vérifie le refus atomique, le secours, la
+récupération explicite et la sauvegarde suivante (18 contrôles après correction).
