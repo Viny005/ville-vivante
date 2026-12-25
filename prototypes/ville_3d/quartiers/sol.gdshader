@@ -87,7 +87,7 @@ void fragment() {
 	// Eau dans les creux des ruelles.
 	float mouille = clamp(humidite * (0.75 + 0.5 * moyen.g), 0.0, 1.0);
 	float fond = m.b * 0.62 + large.g * 0.28 + moyen.g * 0.22 - herbe * 0.3;
-	float seuil = mix(1.05, 0.50, flaques);
+	float seuil = mix(1.05, 0.44, flaques);
 	float flaque = smoothstep(seuil, seuil + 0.05, fond) * step(0.02, flaques);
 	couleur *= mix(1.0, 0.50, max(mouille, flaque));
 	couleur = mix(couleur, vec3(0.085, 0.045, 0.024), flaque * 0.75 * (1.0 - goudron));

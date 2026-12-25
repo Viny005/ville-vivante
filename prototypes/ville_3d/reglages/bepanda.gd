@@ -11,13 +11,14 @@ static func defaults() -> Dictionary:
     var enseignes := []
     for i in NOMS.size():
         enseignes.append({"id":"boutique_%d" % (i+1),"texte":NOMS[i]})
-    return {"nom":"Bépanda","lieu":"Bord du canal","habitants":14,"graine":2612,
+    return {"nom":"Bépanda","lieu":"Bord du canal","ruelles":"Ruelles de Bépanda","habitants":14,"graine":2612,
         "parpaing":.34,"etages":.30,"commerces":.45,"etals":9,"vegetation":.7,"lampadaires":.5,"enseignes":enseignes}
 
 static func schema() -> Array:
     return [
         {"id":"nom","titre":"Quartier affiché","type":"texte","max":40},
-        {"id":"lieu","titre":"Rue affichée","type":"texte","max":60},
+        {"id":"lieu","titre":"Lieu affiché près du canal","type":"texte","max":60},
+        {"id":"ruelles","titre":"Lieu affiché ailleurs","type":"texte","max":60},
         {"id":"habitants","titre":"Habitants visibles au maximum","type":"nombre","min":0,"max":24,"pas":1},
         {"id":"parpaing","titre":"Maisons en parpaing nu","type":"pourcent"},
         {"id":"etages","titre":"Grandes parcelles bâties à étages","type":"pourcent"},

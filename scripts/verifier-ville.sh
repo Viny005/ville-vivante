@@ -37,4 +37,5 @@ run_godot --headless --path prototypes/ville_3d --script test_realisme.gd -- --v
 run_godot --headless --path prototypes/ville_3d --script residents/test_residents.gd -- --verify
 run_godot --headless --path prototypes/ville_3d --script residents/test_tarifs.gd
 run_godot --headless --path prototypes/ville_3d --script test_atelier.gd -- --verify
+run_godot --headless --path prototypes/ville_3d --script test_quartier.gd -- --verify
 run_godot --headless --path prototypes/ville_3d --script interface/test_interface.gd

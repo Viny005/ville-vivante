@@ -22,6 +22,8 @@ class SansCirculation extends Node3D:
     func regler_nuit(_nuit: bool) -> void: pass
     func tick(_delta: float, _ici: Vector3, _personnes: Array, _conditions, _minute: int) -> void: pass
 
+var _lieu := ""
+
 func _ready() -> void:
     test_mode = "--verify" in OS.get_cmdline_user_args()
     if not test_mode:
@@ -96,7 +98,8 @@ func apply_modules() -> void:
     super()
     var r := _reglages()
     residents.limit = int(r.habitants)
-    ui.etat.definir({"rue":r.lieu,"quartier":r.nom})
+    _lieu = ""
+    _afficher_lieu()
     var reconstruire: bool = Reglages.STRUCTURE.any(func(cle): return city.reglages[cle]!=r[cle])
     city.reglages = r.duplicate(true)
     if reconstruire:
@@ -106,8 +109,17 @@ func apply_modules() -> void:
     else:
         city.regler(r)
 
+func _afficher_lieu() -> void:
+    var ici: Vector3 = actor().position
+    var r := _reglages()
+    var lieu: String = r.lieu if city.distance_canal(ici.x,ici.z)<8.0 else r.ruelles
+    if lieu!=_lieu:
+        _lieu = lieu
+        ui.etat.definir({"rue":lieu,"quartier":r.nom})
+
 func _physics_process(delta: float) -> void:
     super(delta)
+    _afficher_lieu()
     # Le courant de Bépanda suit le secteur « Habitat », pas les commerces d'Akwa.
     residents.sim.set_power(quartier,conditions.conditions("cour",game_minute()).power)
 

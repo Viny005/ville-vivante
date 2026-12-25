@@ -14,9 +14,9 @@ const COULEURS := {"fer":["#26282a",.6,.4],"rouille":["#5a3322",.9,.2],"alu":["#
     "reservoir":["#16181a",.5,0.0],"porte_bleue":["#2f5f78",.55,.2],"porte_verte":["#33604a",.55,.2],"porte_brune":["#5b3a28",.7,0.0],"porte_rouge":["#7d2c26",.55,.2],
     "produit_a":["#b7352a",.45,0.0],"produit_b":["#d9a823",.45,0.0],"produit_c":["#2d6a9f",.45,0.0],"produit_d":["#d8d3c4",.5,0.0],
     "enseigne_0":["#1f4f86",.5,0.0],"enseigne_1":["#a8322a",.5,0.0],"enseigne_2":["#2e6b4a",.5,0.0],"enseigne_3":["#b8651d",.5,0.0],
-    "linge_a":["#8c3b32",.95,0.0],"linge_b":["#c4beb0",.95,0.0],"linge_c":["#3c5470",.95,0.0],"linge_d":["#a8803a",.95,0.0],
+    "linge_a":["#8c3b32",.95,0.0],"linge_b":["#c4beb0",.95,0.0],"linge_c":["#3c5470",.95,0.0],"linge_d":["#a8803a",.95,0.0],"linge_e":["#23272c",.95,0.0],"linge_f":["#7d8f7c",.95,0.0],
     "bidon_a":["#d3a51d",.4,0.0],"bidon_b":["#2f63a0",.4,0.0],"bidon_c":["#cfcdc0",.45,0.0],"bassine_a":["#a83029",.35,0.0],"bassine_b":["#3f8f98",.35,0.0],
-    "poteau":["#4b3d30",.95,0.0],"cable":["#0f1011",.8,0.0],"sable":["#a98a5c",1.0,0.0],"verre_lampe":["#e8e2cf",.3,0.0]}
+    "poteau":["#4b3d30",.95,0.0],"cable":["#0f1011",.8,0.0],"sable":["#8a6f4a",1.0,0.0],"verre_lampe":["#e8e2cf",.3,0.0]}
 var fichier := "res://quartiers/donnees/bepanda.json"
 var reglages: Dictionary
 var decor: Dictionary = {}
@@ -56,7 +56,6 @@ func build() -> void:
     architecture.encrassement = float(decor.get("grime",.55))
     add_child(architecture)
     _relief()
-    _tracer_reseau()
     reconstruire()
 
 ## Tout ce qui dépend des réglages F2. Les rues, le relief et le canal ne bougent pas.
@@ -77,12 +76,14 @@ func reconstruire() -> void:
     var b := Batisseur.new()
     b.matieres = _matieres()
     _maisons(b)
+    _tracer_reseau()
     _canal(b)
     _poteaux(b)
     _ancrer()
     _etals(b)
     b.terminer(_decor,["fer","alu","vitre_a","vitre_b","vitre_c","interieur","cable","sombre"])
     _planter()
+    ancrages = ancrages.filter(func(p): return libre(p.x,p.z,.3))
     regler(reglages)
     set_wetness(wetness)
 
@@ -446,6 +447,7 @@ func _echantillonner(ligne: Array, pas: float) -> Array[Vector2]:
     return points
 
 func _tracer_reseau() -> void:
+    reseau.clear()
     var bord := float(donnees.demi_cote)-3.0
     var id := 0
     for rue: Dictionary in donnees.rues:
@@ -481,6 +483,75 @@ func _tracer_reseau() -> void:
                     meilleur = i
             if meilleur>=0 and reseau.get_point_position(meilleur).distance_to(reseau.get_point_position(bout))<9.0:
                 reseau.connect_points(meilleur,bout)
+
+    _relier()
+
+## La carte laisse des groupes de ruelles sans lien : les relier par le chemin le
+## plus court entre les maisons, comme le font les piétons.
+func _relier() -> void:
+    const PAS := 1.5
+    var demi := int((float(donnees.demi_cote)-3.0)/PAS)
+    var grille := AStarGrid2D.new()
+    grille.region = Rect2i(-demi,-demi,demi*2+1,demi*2+1)
+    grille.diagonal_mode = AStarGrid2D.DIAGONAL_MODE_ONLY_IF_NO_OBSTACLES
+    grille.update()
+    for i in range(-demi,demi+1):
+        for j in range(-demi,demi+1):
+            if distance_canal(i*PAS,j*PAS)<2.1 or not libre(i*PAS,j*PAS,.55):
+                grille.set_point_solid(Vector2i(i,j))
+    for tour in 12:
+        var groupes := _groupes()
+        var paires := []
+        for i in reseau.get_point_ids():
+            for j in reseau.get_point_ids():
+                if j<i and groupes[i]!=groupes[j]:
+                    paires.append([reseau.get_point_position(i).distance_to(reseau.get_point_position(j)),i,j])
+        if paires.is_empty():
+            return
+        paires.sort()
+        var trouve := false
+        # Une paire sur sept suffit : les voisines donnent presque le même chemin.
+        for rang in range(0,mini(paires.size(),2100),7):
+            if _sentier(grille,PAS,paires[rang][1],paires[rang][2]):
+                trouve = true
+                break
+        if not trouve:
+            return
+
+func _sentier(grille: AStarGrid2D, pas: float, depart: int, arrivee: int) -> bool:
+    var bouts: Array[Vector2i] = []
+    for id in [depart,arrivee]:
+        var p := reseau.get_point_position(id)
+        var case := Vector2i(roundi(p.x/pas),roundi(p.z/pas))
+        if not grille.is_in_boundsv(case) or grille.is_point_solid(case):
+            return false
+        bouts.append(case)
+    var chemin := grille.get_id_path(bouts[0],bouts[1])
+    if chemin.is_empty():
+        return false
+    var avant := depart
+    for k in range(2,chemin.size()-1,2):
+        var id := reseau.get_available_point_id()
+        var p := Vector2(chemin[k])*pas
+        reseau.add_point(id,Vector3(p.x,hauteur(p.x,p.y),p.y))
+        reseau.connect_points(avant,id)
+        avant = id
+    reseau.connect_points(avant,arrivee)
+    return true
+
+func _groupes() -> Dictionary:
+    var groupes := {}
+    for depart in reseau.get_point_ids():
+        if groupes.has(depart):
+            continue
+        var file := [depart]
+        groupes[depart] = depart
+        while not file.is_empty():
+            for voisin in reseau.get_point_connections(file.pop_back()):
+                if not groupes.has(voisin):
+                    groupes[voisin] = depart
+                    file.append(voisin)
+    return groupes
 
 func _traverse_canal(i: int, j: int) -> bool:
     var a := reseau.get_point_position(i)
@@ -649,7 +720,7 @@ func _planter() -> void:
 ## Cailloux, sachets et capsules écrasés dans la terre des ruelles.
 func _semis(g: RandomNumberGenerator) -> void:
     var bord := float(donnees.demi_cote)
-    var teintes := ["#6d5a48","#6d5a48","#574636","#574636","#8b7a66","#c9c6bc","#2f4f78","#26282a","#a33a2e","#6d5a48"]
+    var teintes := ["#6d5a48","#6d5a48","#574636","#574636","#8b7a66","#c9c6bc","#4a5a6e","#26282a","#7a4238","#6d5a48"]
     var cases := {}
     for essai in 26000:
         var x := g.randf_range(-bord,bord)
@@ -658,7 +729,7 @@ func _semis(g: RandomNumberGenerator) -> void:
             continue
         var genre := g.randi()%teintes.size()
         var plat := genre>=5 and genre<9
-        var e := g.randf_range(.03,.10)*(1.5 if plat else 1.0)
+        var e := g.randf_range(.02,.07)*(1.25 if plat else 1.0)
         var t := Transform3D(Basis.from_euler(Vector3(0 if plat else g.randf()*3.0,g.randf()*TAU,0 if plat else g.randf()*3.0)).scaled(Vector3(e,e*(.08 if plat else .7),e)),Vector3(x,hauteur(x,z)+(.006 if plat else e*.1),z))
         var cle := Vector2i(floori(x/40),floori(z/40))
         if not cases.has(cle):

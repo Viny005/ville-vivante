@@ -19,6 +19,8 @@ void vertex() {
 
 void fragment() {
 	vec3 c = texture(couleur, UV).rgb * teinte;
+	// Sur de grands murs nus, les cloques de l'enduit ne doivent pas dessiner un motif.
+	c = mix(c, textureLod(couleur, UV, 5.0).rgb * teinte, 0.55 * sol_en_relief * ecaillage);
 	vec3 o = texture(orm, UV).rgb;
 	float coule = texture(salissure, UV * vec2(0.45, 0.31)).r;
 	float tache = texture(salissure, UV * 0.071 + vec2(0.31, 0.07)).g;

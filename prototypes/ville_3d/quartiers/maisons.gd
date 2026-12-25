@@ -4,7 +4,7 @@ extends RefCounted
 const MURS := ["mur_creme","mur_ocre","mur_bleu","mur_vert","mur_rose","mur_blanc","mur_saumon"]
 const TOLES := ["tole_grise","tole_grise","tole_rouille","tole_brune","tole_neuve"]
 const PORTES := ["porte_bleue","porte_verte","porte_brune","porte_rouge"]
-const LINGE := ["linge_a","linge_b","linge_c","linge_d"]
+const LINGE := ["linge_a","linge_b","linge_c","linge_d","linge_e","linge_f","linge_b"]
 var b                          ## batisseur.gd
 var g := RandomNumberGenerator.new()
 var reglages: Dictionary
@@ -305,12 +305,55 @@ func _fil_linge(a: Vector3, c: Vector3) -> void:
     var s := .15
     var longueur := a.distance_to(c)
     var dir := (c-a).normalized()
-    while s<longueur-.7:
-        var l := g.randf_range(.35,.75)
-        var h := g.randf_range(.45,.95)
+    var dehors := dir.cross(Vector3.UP).normalized()
+    while s<longueur-.8:
         var p := a+dir*s
-        b.feuille(LINGE[g.randi()%LINGE.size()],p-Vector3.UP*h,p+dir*l-Vector3.UP*h,p+dir*l,p)
-        s += l+g.randf_range(.04,.25)
+        var m: String = LINGE[g.randi()%LINGE.size()]
+        var genre := g.randf()
+        if genre<.40:
+            s += _maillot(m,p,dir,dehors)
+        elif genre<.62:
+            s += _pantalon(m,p,dir,dehors)
+        else:
+            s += _pagne(m,p,dir,dehors,g.randf_range(.45,.75),g.randf_range(.55,1.0))
+        s += g.randf_range(.05,.45)
+
+func _maillot(m: String, p: Vector3, dir: Vector3, dehors: Vector3) -> float:
+    var l := g.randf_range(.36,.50)
+    var h := l*1.25
+    var bat: Vector3 = dehors*g.randf_range(-.10,.10)
+    _drap(m,p+dir*.12,dir*l,Vector3.DOWN*h+bat,dehors)
+    for cote in [0.0,1.0]:
+        var epaule: Vector3 = p+dir*(.12+l*cote)
+        var bras: Vector3 = dir*(-.13 if cote==0.0 else .13)+Vector3.DOWN*.17+bat*.3
+        b.feuille(m,epaule+Vector3.DOWN*.17,epaule+bras+Vector3.DOWN*.06,epaule+bras,epaule)
+    return l+.24
+
+func _pantalon(m: String, p: Vector3, dir: Vector3, dehors: Vector3) -> float:
+    var l := g.randf_range(.34,.42)
+    var h := g.randf_range(.5,.98)
+    var bat: Vector3 = dehors*g.randf_range(-.08,.08)
+    _drap(m,p,dir*l,Vector3.DOWN*.24,dehors)
+    for cote in [0.0,.53]:
+        _drap(m,p+dir*l*cote+Vector3.DOWN*.24,dir*l*.47,Vector3.DOWN*(h-.24)+bat*(1.0 if cote==0.0 else .4),dehors)
+    return l
+
+func _pagne(m: String, p: Vector3, dir: Vector3, dehors: Vector3, l: float, h: float) -> float:
+    _drap(m,p,dir*l,Vector3.DOWN*h+dehors*g.randf_range(-.12,.12),dehors)
+    return l
+
+## Tissu suspendu, plissé et un peu creusé entre les pinces.
+func _drap(m: String, p: Vector3, large: Vector3, chute: Vector3, dehors: Vector3) -> void:
+    var n := maxi(2,int(large.length()/.09))
+    var phase := g.randf()*TAU
+    for k in n:
+        var bords := []
+        for i in [k,k+1]:
+            var t := float(i)/n
+            var pli := dehors*sin(phase+t*n*1.9)*.022
+            var creux := Vector3.DOWN*.035*sin(t*PI)
+            bords.append([p+large*t+creux+pli*.3,p+large*t+creux+chute*(1.0+.05*sin(phase+t*4.0))+pli])
+        b.feuille(m,bords[0][1],bords[1][1],bords[1][0],bords[0][0])
 
 ## Vie devant la maison : bidons, bassines, marmites, linge, réserve de parpaings.
 func _abords(w: float, d: float) -> void:
