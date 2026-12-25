@@ -33,7 +33,7 @@ python -m tools.studio proposer --agent antigravity --titre "Oiseaux au bord du 
 - Une bonne proposition tient en un ou deux passages, nomme ses fichiers et dit comment vérifier qu'elle est finie.
 - Où chercher : exigences VV-01 à VV-15 du cahier des charges, décisions récentes, limites écrites à la fin de chaque guide, défauts vus en relisant, tests manquants.
 - Refusé d'office : titre déjà présent, domaine inconnu, plus de vingt propositions du même agent sans porteur. Économie, transactions et sauvegardes restent à ChatGPT.
-- Un achat, un changement de but du jeu ou une fusion se demande à Merveil, pas dans une proposition.
+- Un achat ou un changement de but du jeu se demande à Merveil, pas dans une proposition.
 
 ### Transmettre une tâche qui ne me convient pas
 
@@ -66,7 +66,7 @@ Chaque pull request ouverte, hors brouillon, est confiée à l'IA la plus adapt�
 |---|---|
 | Relire le dernier commit | Lire, vérifier les tests, rendre l'avis avec `relire` sur le commit exact. |
 | Corriger les remarques, un contrôle ou un conflit | Demander à l'auteur, avec le fichier et la ligne. S'il ne répond pas à son passage suivant, préparer la correction sur sa propre branche et la lui proposer. |
-| Accord de Merveil pour fusionner | Attendre. Personne ne fusionne sans son accord. |
+| Fusionner | Suivre [la règle de fusion](FUSIONS.md) : vérification complète, résumé écrit, une pull request à la fois. |
 
 Pas la bonne IA : `transmettre-pr --agent chatgpt --pr 18 --raison "rendu 3D" --vers antigravity`. Sans `--vers`, l'outil choisit. Celui qui transmet ne la reçoit plus.
 
@@ -75,7 +75,7 @@ Pas la bonne IA : `transmettre-pr --agent chatgpt --pr 18 --raison "rendu 3D" --
 - **Pas de doublon.** GitHub refuse un envoi fait sur une version dépassée ; la demande est alors revérifiée sur la nouvelle. Une réservation touchant les fichiers d'une tâche en cours ou en relecture est refusée.
 - **Ordre utile.** Priorité, puis nombre de tâches débloquées, puis aptitude : compétence déclarée corrigée par les relectures passées.
 - **Un silence n'est pas un abandon.** Une réservation dure 90 minutes et se prolonge par un renouvellement ou un commit. Ensuite l'agent a une heure pour confirmer avant que la tâche soit rendue, avec son point de reprise.
-- **Aucune fusion.** `integrer` constate une fusion déjà faite avec l'accord de Merveil. Les branches `claude/project-thread-ilo0s1` et `copilot/local` se fusionnent en un seul commit (« squash ») avec la signature rendue par `resumer`, sans reprendre leurs lignes d'auteurs.
+- **Aucune fusion automatique.** `verifier-fusion` contrôle les conditions, une IA décide selon [la règle](FUSIONS.md), `integrer` enregistre la fusion faite. Les branches `claude/project-thread-ilo0s1` et `copilot/local` se fusionnent en un seul commit (« squash ») avec la signature rendue par `resumer`, sans reprendre leurs lignes d'auteurs.
 
 Pour mettre un agent en pause, Merveil peut l'écrire dans l'issue 10 ; Claude lance `presence --agent NOM --pause oui`.
 

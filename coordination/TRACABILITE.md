@@ -14,7 +14,7 @@ Tache: T-101
 
 | Ligne | Valeur |
 |---|---|
-| `Responsable` | Compte GitHub de la personne : `Viny005` ou `nfabrice`. Jamais une adresse e-mail. |
+| `Responsable` | Compte GitHub de la personne : `Viny005` ou `nfabrice2011`. Jamais une adresse e-mail. |
 | `Agent` | Nom exact de l'IA dans `etat.json` : `claude`, `claude-code`, `chatgpt`, `codex`, `antigravity`, `copilot`, `devin`, `grok-build`, `claude-fabrice`. `humain` pour un travail fait à la main. |
 | `Tache` | Numéro de la tâche réservée, ou `aucune`. |
 

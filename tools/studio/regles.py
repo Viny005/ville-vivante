@@ -413,9 +413,36 @@ def suivre_prs(etat, maintenant, vues):
         revue = t.get("revue", {})
         a_jour = revue.get("sha") == v["sha"]
         pr["suite"] = ("résoudre le conflit" if v.get("conflit") else "corriger le contrôle en échec" if v.get("echec")
-                       else "accord de Merveil pour fusionner" if a_jour and revue.get("accepte")
+                       else "fusionner selon FUSIONS.md" if a_jour and revue.get("accepte")
                        else "corriger les remarques" if a_jour else "relire le dernier commit")
     return constats
+
+
+def empechements(etat, pr, agent, detail, controles, inchange):
+    """Raisons de ne pas fusionner. `inchange(sha)` : le code n'a pas bougé depuis ce commit."""
+    p = etat.get("prs", {}).get(str(pr))
+    if not p:
+        return ["pull request inconnue de la surveillance"]
+    t = etat["taches"].get(p.get("tache"), {})
+    revue, raisons = t.get("revue", {}), []
+    if p["gerant"] != agent:
+        raisons.append(f"suivie par {p['gerant'] or 'personne'}, pas par {agent}")
+    if agent == p["auteur"]:
+        raisons.append("l'auteur ne fusionne pas son propre travail")
+    if detail.get("draft") or detail.get("state") != "open":
+        raisons.append("pull request fermée ou en brouillon")
+    if detail.get("mergeable") is not True:
+        raisons.append("conflit, ou calcul de GitHub pas terminé")
+    if not t:
+        raisons.append("aucune tâche liée")
+    if not revue.get("accepte") or revue.get("par") == p["auteur"] or not inchange(revue.get("sha", "")):
+        raisons.append("pas d'avis favorable d'une autre IA sur le dernier code")
+    reussis = {nom for nom, r in controles if r == "success"}
+    raisons += [f"contrôle non réussi : {nom} ({r or 'en cours'})" for nom, r in controles if r not in ("success", "skipped", "neutral")]
+    if not any("Suite complète" in nom for nom in reussis):
+        raisons.append("suite Godot 4.8 absente pour ce code")
+    raisons += [f"dépendance pas encore intégrée : {d}" for d in t.get("dependances", []) if etat["taches"].get(d, {}).get("etat") != "INTEGREE"]
+    return raisons
 
 
 def transmettre_pr(etat, maintenant, agent, pr, raison, vers=None):

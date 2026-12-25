@@ -33,7 +33,7 @@ class TraceTests(unittest.TestCase):
     def test_signature_complete_ou_signalee(self):
         self.assertEqual(trace.manques("Titre\n\n" + trace.signature("Viny005", "a", "T-1"), self.etat), [])
         self.assertEqual(len(trace.manques("Titre", self.etat)), 3)
-        for texte, motif in ((trace.signature("nfabrice", "a", None), "dépend de Viny005"),
+        for texte, motif in ((trace.signature("nfabrice2011", "a", None), "dépend de Viny005"),
                              (trace.signature("Viny005", "zz", None), "agent inconnu"),
                              (trace.signature("Viny005", "a", "T-999"), "tâche inconnue")):
             self.assertIn(motif, " ".join(trace.manques(texte, self.etat)))
@@ -60,13 +60,13 @@ class TraceTests(unittest.TestCase):
             self.assertEqual((len(erreurs), len(avertissements)), (3, 1))
             self.assertNotIn("prive", " ".join(erreurs + avertissements))
             traces = {}
-            envoi = [{"before": base, "after": nu, "ref": "refs/heads/a/x", "actor": {"login": "nfabrice"}}]
+            envoi = [{"before": base, "after": nu, "ref": "refs/heads/a/x", "actor": {"login": "nfabrice2011"}}]
             constats = trace.relever(git, envoi, traces, self.etat)
             self.assertEqual(set(traces), {base, bon, nu})
-            self.assertTrue(any("envoyé par nfabrice" in x[2] for x in constats))
+            self.assertTrue(any("envoyé par nfabrice2011" in x[2] for x in constats))
             self.assertEqual(trace.relever(git, envoi, traces, self.etat), [])
             texte = trace.journal(traces, "o/d", self.etat)
-            self.assertIn("nfabrice ✓", texte)
+            self.assertIn("nfabrice2011 ✓", texte)
             self.assertIn("Bon \\| titre", texte)
             self.assertNotIn("exemple.org", texte)
             self.assertEqual(trace.resume(git, base, nu), "Responsable: Viny005\nAgent: a\nTache: T-1")
@@ -222,7 +222,15 @@ class ChoixTests(unittest.TestCase):
         self.assertEqual(r.suivre_prs(e, T0, [vue]), [])
         r.relire(e, T0, "b", "T-1", "s" * 40, True, "lien")
         r.suivre_prs(e, T0, [vue])
-        self.assertEqual(pr["suite"], "accord de Merveil pour fusionner")
+        self.assertEqual(pr["suite"], "fusionner selon FUSIONS.md")
+        ouverte, vert = {"state": "open", "mergeable": True}, [("Suite complète", "success"), ("Scorecard", "skipped")]
+        juste = lambda sha: sha == "s" * 40
+        self.assertEqual(r.empechements(e, 7, "b", ouverte, vert, juste), [])
+        for agent_, detail, controles, meme, motif in (
+                ("a", ouverte, vert, juste, "son propre travail"), ("b", {**ouverte, "mergeable": None}, vert, juste, "conflit"),
+                ("b", ouverte, [("CodeQL", "success")], juste, "Godot"), ("b", ouverte, vert + [("CodeQL", None)], juste, "en cours"),
+                ("b", ouverte, vert, lambda sha: False, "dernier code")):
+            self.assertIn(motif, " ".join(r.empechements(e, 7, agent_, detail, controles, meme)))
         r.suivre_prs(e, T0, [{**vue, "sha": "z" * 40, "conflit": True}])
         self.assertEqual(pr["suite"], "résoudre le conflit")
         r.suivre_prs(e, T0, [])

@@ -93,6 +93,31 @@ def observer(depot, etat, maintenant):
     return activite, constats
 
 
+ETAT_SEUL = {CHEMIN, TRACES, JOURNAL}
+
+
+def verifier_fusion(depot, lieu, etat, pr, agent):
+    """Relit GitHub au moment de fusionner ; les écritures de l'ordonnanceur ne périment pas un contrôle."""
+    detail = json.loads(api(f"repos/{depot}/pulls/{pr}").stdout or "{}")
+    if "head" not in detail:
+        return None, ["pull request introuvable"]
+    tete = detail["head"]["sha"]
+    lieu.sur("fetch", "--quiet", "--no-tags", lieu.distant, detail["head"]["ref"], detail["base"]["ref"])
+    def inchange(sha):
+        r_ = lieu.git("diff", "--name-only", sha, tete) if sha else None
+        return bool(r_) and r_.returncode == 0 and set(r_.stdout.split()) <= ETAT_SEUL
+    controles = {}
+    for sha in lieu.sur("rev-list", "--max-count=60", f"{detail['base']['sha']}..{tete}").split():
+        if not inchange(sha):
+            break
+        for c in json.loads(api(f"repos/{depot}/commits/{sha}/check-runs?per_page=100").stdout or "{}").get("check_runs", []):
+            if c["name"] not in controles or c["head_sha"] == controles[c["name"]][2] and c["id"] > controles[c["name"]][1]:
+                controles[c["name"]] = (c["conclusion"], c["id"], sha)
+    raisons = r.empechements(etat, pr, agent, detail, [(n, c[0]) for n, c in controles.items()], inchange)
+    raisons += ["description : " + d for d in trace.manques(detail["body"], etat)]
+    return tete, raisons
+
+
 def tenir_journal(depot, lieu, etat):
     """Ajoute les nouveaux envois au journal. Une écriture concurrente reporte simplement la mise à jour."""
     lieu.sur("fetch", "--quiet", "--no-tags", "--prune", lieu.distant, "+refs/heads/*:refs/remotes/origin/*")
@@ -189,6 +214,7 @@ def lecteur():
         generation={"type": int, "help": "obligatoire si la tâche est réservée"}, reprise=rep)
     cmd("transmettre-pr", "agent", "pr", "raison", vers=rep)
     cmd("reformuler", "agent", "tache", titre=rep, criteres=rep, domaine=rep, fichiers={"nargs": "+"})
+    cmd("verifier-fusion", "agent", "pr")
     cmd("controler", "base", "tete")
     cmd("resumer", "base", "tete")
     cmd("battement", "agent", "lien", automatique={"action": "store_true"})
@@ -218,6 +244,11 @@ def main(arguments=None):
                               "a_proposer": libres < agents}, ensure_ascii=False))
         elif a.action == "resumer":
             print(trace.resume(lieu.sur, a.base, a.tete))
+        elif a.action == "verifier-fusion":
+            tete, raisons = verifier_fusion(a.depot, lieu, lieu.lire()[0], a.pr, a.agent)
+            print("\n".join(["Ne pas fusionner :"] + ["- " + x for x in raisons]) if raisons
+                  else f"Contrôles réunis pour {tete}. Lire la différence, écrire le résumé, puis fusionner ce commit : coordination/FUSIONS.md")
+            return 1 if raisons else 0
         elif a.action == "controler":
             erreurs, avertissements = trace.controler(lieu.sur, a.base, a.tete, os.environ.get("CORPS", ""), lieu.lire()[0])
             for niveau, liste in (("error", erreurs), ("warning", avertissements)):
