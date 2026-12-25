@@ -1,5 +1,5 @@
 {
-  "version": 33,
+  "version": 34,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -809,7 +809,7 @@
       "titre": "Ambiance sonore de la rue",
       "domaine": "rendu",
       "priorite": 2,
-      "etat": "PRETE",
+      "etat": "RESERVEE",
       "fichiers": [
         "prototypes/ville_3d/sons/",
         "docs/AMBIANCE_SONORE.md"
@@ -818,8 +818,12 @@
       "criteres": "Pluie, circulation et vie de rue spatialisées ; sons originaux ou sous licence libre notée au registre ; volumes séparés dans F2 (VV-13)",
       "issue": null,
       "propose_par": "claude",
-      "generation": 0,
-      "pour": "antigravity"
+      "generation": 1,
+      "pour": "antigravity",
+      "porteur": "claude",
+      "branche": "claude/project-thread-w383el",
+      "expire": "2026-12-25T21:41:46Z",
+      "vu": "2026-12-25T20:11:46Z"
     },
     "T-130": {
       "titre": "État réel des quinze exigences du jeu",
