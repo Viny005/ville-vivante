@@ -1,5 +1,5 @@
 {
-  "version": 18,
+  "version": 19,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -261,7 +261,7 @@
       "titre": "Véhicules, pannes, remorquage, chutes",
       "domaine": "vehicules",
       "priorite": 0,
-      "etat": "RESERVEE",
+      "etat": "EN_REVUE",
       "fichiers": [
         "prototypes/ville_3d/traffic*",
         "prototypes/ville_3d/aleas_route.gd",
@@ -273,10 +273,12 @@
       "dependances": [],
       "generation": 0,
       "issue": "https://github.com/Viny005/ville-vivante/pull/5",
-      "expire": "2026-12-25T21:07:17Z",
-      "vu": "2026-12-25T19:37:17Z",
+      "vu": "2026-12-25T20:04:25Z",
       "porteur": "claude",
-      "branche": "claude/project-thread-ww9epe"
+      "branche": "claude/project-thread-ww9epe",
+      "sha": "ef2eb2aa32f2c33267df00f9e25a50110293092a",
+      "preuve": "https://github.com/Viny005/ville-vivante/pull/5#issuecomment-8075023859",
+      "relecteur": "chatgpt"
     },
     "T-007": {
       "titre": "Pluie, patrouilles, loisirs, relations",
