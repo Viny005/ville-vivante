@@ -54,3 +54,25 @@ Six fiches vidéo YouTube indexées (titre, date, description), pas les séquenc
 **DLA-009 · P2 · VV-02/04/06/08 · T4 — Culture et repères publics.** Le musée maritime de Bonanjo sert de candidat pour un repère public à vérifier géographiquement et une activité culturelle indépendante, sans copier les expositions ni l'architecture intérieure. Test proposé : visite facultative, attente si lieu fermé, possibilité de continuer la journée.
 
 À poursuivre : vérification cartographique de la rive ouest, de Somewhere/Bonassama, du corridor PK14–PK30 et des limites des quartiers ; accès effectif aux plateformes vidéo et aux commentaires publics ; aucune copie de publication ou de personnage réel.
+
+## 25 décembre 2026 — Ndobo, berges de Bonabéri et Parcours Vita
+
+### Éléments consultés
+
+Cinq nouvelles fiches YouTube en français et en anglais. Titres et descriptions indexés uniquement. Aucune image, séquence, transcription ni réaction vérifiée. Les dates indiquent la publication.
+
+- Y12 · [PAD TV Officiel, 28/09/2025](https://www.youtube.com/watch?v=sa4neUSSu7Q) annonce les demi-finales d’un tournoi lié aux 150 ans du port de Douala-Bonabéri. Terrain non précisé.
+- Y13 · [Africa 24, 20/02/2026](https://www.youtube.com/watch?v=Ni9Avt_GP_A) décrit une fan zone en plein air et de petits commerces au Parcours Vita de Douala V lors de matchs du Cameroun.
+- Y14 · [Flavine Tabe, 21/05/2021](https://www.youtube.com/watch?v=2kqwK2HAzs4) présente une sortie au calme au bord du Wouri à Bonabéri et invite son public à réagir. Appréciation personnelle, fréquentation inconnue.
+- Y15 · [coudiaexplore, 09/06/2022](https://www.youtube.com/watch?v=sIMRTxvqcso) décrit un itinéraire sportif au Parcours Vita. Distance non recoupée.
+- Y16 · [Sébastien Oyebe, 15/08/2023](https://www.youtube.com/watch?v=q-eVf242hu8) présente le même lieu comme espace de détente.
+- T7 · [Cameroon Tribune, 22/09/2026](https://www.cameroon-tribune.cm/article.html/80862/fr.html/bonaberi-en-mode-sport-etudes), texte consulté. Le 13 septembre, au stade du marché Ndobo à Douala IV, une finale de vacances a précédé une remise de fournitures scolaires. Événement distinct de Y12.
+- T8 · [Mapcarta, fiche de Bonabéri](https://mapcarta.com/fr/16813086), texte cartographique consulté. Bonabéri se situe sur la rive droite du Wouri. Ce repère ne valide ni limites de parcelles ni accès public aux berges.
+
+### Propositions originales à tester
+
+**DLA-010 · P1 · VV-02, VV-04, VV-13 · Y13, Y15, Y16 — Courir pendant le match.** Au Parcours Vita, un espace de repos accueille un écran fictif et des vendeurs mobiles. Les coureurs contournent les files, les promeneurs peuvent s’arrêter. Test proposé — déclencher le match au milieu d’un tour, puis le terminer. Le coureur retrouve son circuit sans perdre sa progression, les stands libèrent le passage et les clameurs originales décroissent à distance. Implantation et coexistence des usages hypothétiques.
+
+**DLA-011 · P1 · VV-06, VV-08, VV-11 · T7, Y12 — Après le coup de sifflet.** À Ndobo, un bénévole adulte doit convertir la table de marque en point de retrait de cartons de rentrée. Le calendrier distingue demi-finale et finale. Test proposé — terminer une demi-finale sans activer la distribution, puis sauvegarder après le premier carton de la finale et reprendre. Le décor reste converti et seuls les cartons restants peuvent être retirés. Mission fictive, sans bénéficiaire identifiable.
+
+**DLA-012 · P2 · VV-04, VV-09, VV-10 · Y14, T8 — Le calme a changé d’heure.** Une publication fictive vantant une terrasse tranquille attire des visiteurs autonomes. Le journal distingue l’heure de la visite initiale de l’affluence actuelle. Un partenaire propose de décaler les réservations. Test proposé — comparer une publication peu diffusée et une publication virale à capacité identique. Dans le second cas, les visiteurs excédentaires choisissent un autre créneau ou repartent. Seules les commandes servies génèrent des recettes. Aucun effet réel sur un établissement n’est établi.
