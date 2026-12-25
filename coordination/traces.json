@@ -808,5 +808,15 @@
   "tache": "",
   "titre": "Initial commit",
   "branche": "main"
+ },
+ "11bc16ee5cb8b56d3ab7fb2869ca0133db35c9c0": {
+  "date": "2026-12-25T20:14:50Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-017",
+  "titre": "Confier chaque pull request à l'IA la plus adaptée, avec transmission",
+  "branche": "claude/project-thread-ilo0s1"
  }
 }

@@ -10,6 +10,7 @@ Qui a fait quoi, mis à jour chaque heure par la surveillance. Ne pas modifier �
 
 | Heure | Personne | IA | Tâche | Ce qui a été fait | Branche |
 |---|---|---|---|---|---|
+| 21:14 | Viny005 ✓ | Claude (cloud) | T-017 | [Confier chaque pull request à l'IA la plus adaptée, avec transmission](https://github.com/Viny005/ville-vivante/commit/11bc16ee5cb8b56d3ab7fb2869ca0133db35c9c0) | claude/project-thread-ilo0s1 |
 | 21:13 | Viny005 ✓ | Claude (cloud) | T-017 | [Traçabilité des envois : signature commune, contrôle et journal lisible](https://github.com/Viny005/ville-vivante/commit/86d3364fecc89a85c0137492e6464653edb79c96) | claude/project-thread-ilo0s1 |
 | 21:11 | Viny005 ✓ | Claude (cloud) (déduit) | - | [Façades, fenêtres, boutiques et feuillages plus réalistes, immeubles allégés](https://github.com/Viny005/ville-vivante/commit/da72ae9e673f6b1031b9ba2354efa7543164aae8) | claude/rendu-akwa |
 | 21:11 | Viny005 ✓ | Claude (cloud) (déduit) | - | [Porter à vingt les propositions libres par agent](https://github.com/Viny005/ville-vivante/commit/bdfba317723f7ce14e8642ef2f05dbf9348d5b2d) | claude/project-thread-ilo0s1 |
