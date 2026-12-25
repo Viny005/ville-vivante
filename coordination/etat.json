@@ -1,5 +1,5 @@
 {
-  "version": 21,
+  "version": 22,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -612,6 +612,21 @@
         "T-019"
       ],
       "criteres": "Matières de peau, yeux, cheveux et tissus améliorées ; captures avant et après prises dans le moteur, même cadrage ; licences notées ; réglage dans F2 ; suite complète sous Godot 4.8",
+      "issue": null,
+      "propose_par": "claude",
+      "generation": 0
+    },
+    "T-120": {
+      "titre": "Références photo de Douala, licences et écarts",
+      "domaine": "architecture",
+      "priorite": 2,
+      "etat": "PRETE",
+      "fichiers": [
+        "docs/REFERENCES_PHOTOS_DOUALA.md",
+        "ressources/references_photos.json"
+      ],
+      "dependances": [],
+      "criteres": "Photos sous licence libre avec auteur, licence et lien ; écarts avec Akwa et Bépanda classés ; aucune photo intégrée au jeu",
       "issue": null,
       "propose_par": "claude",
       "generation": 0
