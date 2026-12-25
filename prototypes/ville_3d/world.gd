@@ -29,7 +29,9 @@ const Residents = preload("res://residents/street_cast.gd")
 const ResidentSim = preload("res://residents/resident_sim.gd")
 const Consequences = preload("res://residents/consequences.gd")
 var residents: Node3D
-var consequences = Consequences.new()
+## Attention publique propre à chaque protagoniste ; consequences suit le joueur.
+var consequences_by := [Consequences.new(),Consequences.new(),Consequences.new()]
+var consequences = consequences_by[0]
 var traffic: Node3D
 var characters: Array[CharacterBody3D] = []
 var pedestrians
@@ -187,6 +189,8 @@ func switch_person() -> void:
     characters[player_index].active = false
     player_index = (player_index + 1) % characters.size()
     characters[player_index].active = true
+    consequences = consequences_by[player_index]
+    residents.play_as(player_index,consequences)
     heading = characters[player_index].direction
     pitch = -.18
     update_camera(0)
@@ -250,6 +254,8 @@ func _physics_process(delta: float) -> void:
     pedestrians.tick(delta)
     # Le secteur des commerces représente Akwa dans la simulation des habitants.
     residents.sim.set_power("akwa",conditions.conditions("commerces",game_minute()).power)
+    for rules in consequences_by:
+        rules.tick(game_minute())
     residents.tick(delta,game_minute(),actor())
     if not residents.last_line.is_empty():
         social_reply = residents.last_line

@@ -28,7 +28,8 @@ const POSES := {
 }
 
 var sim: Simulation
-var consequences: Conditions
+var consequences: Conditions   # celles du protagoniste joué
+var who := 0                   # protagoniste joué
 var district := "akwa"
 var limit := 14
 var people: Array[CharacterBody3D] = []
@@ -56,6 +57,11 @@ func setup(simulation: Simulation, rules: Conditions, minute: int, maximum: int 
         if waiting.is_empty():
             break
         _embody(waiting[0], true)
+
+## Au changement de protagoniste : sa réputation et ses propres conséquences.
+func play_as(index: int, rules: Conditions) -> void:
+    who = index
+    consequences = rules
 
 func _watch(id: int) -> void:
     var state := sim.state_at(id, _minute)
@@ -163,7 +169,7 @@ func greet(at: Vector3) -> String:
         _react(id, "discuter", 3.0, at)
         last_social_outcome = "accepted"
         return str(body.identity)+" : C'est bon, ça arrive. Fais seulement attention."
-    var answer := sim.approach(id, _minute)
+    var answer := sim.approach(id, _minute, who)
     last_social_outcome = answer.issue
     if answer.issue in ["accepted", "joined"]:
         _react(id, "discuter", 4.0, at)
@@ -181,7 +187,7 @@ func incident(kind: String, at: Vector3, by_player: bool, victim: int = -1) -> A
         if _flat(at, cast[id].body.global_position) <= WITNESS_DISTANCE and cast[id].body.condition.mobility() > 0.0:
             near.append(id)
     near.sort_custom(func(a, b): return _flat(at, cast[a].body.global_position) < _flat(at, cast[b].body.global_position))
-    var reactions := sim.incident(kind, _minute, near, by_player, victim)
+    var reactions := sim.incident(kind, _minute, near, by_player, victim, who)
     for item in reactions:
         var pose := "discuter"
         var target := at
@@ -209,7 +215,6 @@ func tick(delta: float, minute: int, player: CharacterBody3D) -> void:
         return
     _minute = minute
     sim.advance(minute)
-    consequences.tick(minute)
     for _i in mini(SWEEP, sim.size()):
         _watch(_cursor)
         _cursor = (_cursor+1) % sim.size()

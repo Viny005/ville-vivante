@@ -5,10 +5,11 @@ extends RefCounted
 ## Minute 0 = lundi 00:00. Même horloge que world.game_minute().
 const Population = preload("res://residents/population.gd")
 const DAY := 1440
-const VERSION := 1
+const VERSION := 2
 const RAIN_LIMIT := .35
 const FRIEND := 40.0
-const MEMORY_MAX := 6
+const MEMORY_MAX := 6         # par habitant et par protagoniste
+const PLAYERS := 3            # Maya, Idriss, Nadia : chacun sa réputation
 const EVOLVING := ["voisin", "collegue", "ami"]
 
 var town := Population.new()
@@ -16,7 +17,7 @@ var rain := 0.0
 var _power_cut := {}
 var _day := -1
 var _meetings := {}     # habitant -> {"avec", "de", "a", "activite", "lieu"} pour _day
-var _memories := {}     # habitant -> [{"type", "poids", "jour", "source", "relais"}]
+var _memories := {}     # habitant -> [{"type", "poids", "jour", "source", "relais", "qui"}]
 var _blocks := {}       # métier/type de jour -> blocs horaires décodés
 var _links_changed := {}
 
@@ -346,31 +347,37 @@ func _single(id: int) -> bool:
 # --- Ce que les habitants pensent du joueur ------------------------------
 
 ## weight > 0 : bon souvenir. "vu" vient d'un témoin, "entendu" d'une rumeur.
-func remember(id: int, kind: String, weight: float, day: int, source: String = "vu", hops: int = 0) -> void:
-    if id < 0 or id >= size() or not is_finite(weight) or weight == 0.0:
+func remember(id: int, kind: String, weight: float, day: int, source: String = "vu", hops: int = 0, who: int = 0) -> void:
+    if id < 0 or id >= size() or not is_finite(weight) or weight == 0.0 or who < 0 or who >= PLAYERS:
         return
     var list: Array = _memories.get_or_add(id, [])
-    list.append({"type":kind, "poids":weight, "jour":day, "source":source, "relais":hops})
-    if list.size() > MEMORY_MAX:
-        list.sort_custom(func(a, b): return absf(a.poids) > absf(b.poids))
-        list.resize(MEMORY_MAX)
+    list.append({"type":kind, "poids":weight, "jour":day, "source":source, "relais":hops, "qui":who})
+    # Le souvenir le plus faible s'efface, sans toucher à ceux d'un autre protagoniste.
+    var same := list.filter(func(item): return int(item.qui) == who)
+    if same.size() > MEMORY_MAX:
+        same.sort_custom(func(a, b): return absf(a.poids) < absf(b.poids))
+        list.remove_at(list.find(same[0]))
 
 func memories(id: int) -> Array:
     return _memories.get(id, [])
 
 ## Le souvenir s'estompe : moitié moins fort après dix jours.
-func opinion(id: int, day: int) -> float:
+func opinion(id: int, day: int, who: int = 0) -> float:
     var total := 0.0
     for item in memories(id):
+        if int(item.qui) != who:
+            continue
         total += float(item.poids)*pow(.5, maxf(0.0, float(day-int(item.jour)))/10.0)
     return clampf(total, -100, 100)
 
-func reputation(district: String, day: int) -> float:
+func reputation(district: String, day: int, who: int = 0) -> float:
     var total := 0.0
     var known := 0
     for id in _memories:
+        if not _memories[id].any(func(item): return int(item.qui) == who):
+            continue
         if town.residents[id].quartier == district or str(town.residents[id].travail).begins_with(district+"/"):
-            total += opinion(id, day)
+            total += opinion(id, day, who)
             known += 1
     # Trois personnes au moins doivent te connaître pour que le quartier ait un avis.
     return total/maxf(3.0, known)
@@ -390,23 +397,23 @@ func _spread_news(day: int) -> void:
                     heard.append([other, item])
     for entry in heard:
         if not _knows(entry[0], entry[1]):
-            remember(entry[0], entry[1].type, float(entry[1].poids)*.5, day, "entendu", int(entry[1].relais)+1)
+            remember(entry[0], entry[1].type, float(entry[1].poids)*.5, day, "entendu", int(entry[1].relais)+1, int(entry[1].qui))
 
 func _knows(id: int, item: Dictionary) -> bool:
     for known in memories(id):
-        if known.type == item.type and absi(int(known.jour)-int(item.jour)) <= 3:
+        if known.type == item.type and int(known.qui) == int(item.qui) and absi(int(known.jour)-int(item.jour)) <= 3:
             return true
     return false
 
 # --- Aborder quelqu'un ---------------------------------------------------
 
 ## Issues identiques à pedestrians.gd : accepted, joined, declined, ignored.
-func approach(id: int, minute: int) -> Dictionary:
+func approach(id: int, minute: int, who: int = 0) -> Dictionary:
     var state := state_at(id, minute)
     if state.is_empty():
         return {}
     var r: Dictionary = town.residents[id]
-    var view := opinion(id, floori(float(minute)/DAY))
+    var view := opinion(id, floori(float(minute)/DAY), who)
     var outcome := "accepted"
     var tone := "neutre"
     if view <= -15.0:
@@ -438,7 +445,7 @@ func approach(id: int, minute: int) -> Dictionary:
 ## witnesses : identifiants présents, du plus proche au plus éloigné.
 ## author/victim : identifiant d'un habitant, ou -1 (joueur ou inconnu).
 ## Renvoie une réaction par témoin. Les mineurs s'éloignent toujours.
-func incident(kind: String, minute: int, witnesses: Array, by_player: bool, victim: int = -1) -> Array[Dictionary]:
+func incident(kind: String, minute: int, witnesses: Array, by_player: bool, victim: int = -1, who: int = 0) -> Array[Dictionary]:
     var result: Array[Dictionary] = []
     if not town.social.incidents.has(kind):
         return result
@@ -450,14 +457,14 @@ func incident(kind: String, minute: int, witnesses: Array, by_player: bool, vict
         var id: int = witnesses[rank]
         if id < 0 or id >= size():
             continue
-        var reaction := _reaction(id, kind, info, minute, victim, by_player, helpers, callers)
+        var reaction := _reaction(id, kind, info, minute, victim, by_player, helpers, callers, who)
         if reaction in ["aider", "s_interposer"]:
             helpers += 1
         elif reaction == "appeler":
             callers += 1
         if by_player and float(info.memoire) != 0.0 and not town.residents[id].mineur:
             var closeness := 1.5 if id == victim or town.links[id].has(victim) else 1.0
-            remember(id, kind, float(info.memoire)*closeness, day)
+            remember(id, kind, float(info.memoire)*closeness, day, "vu", 0, who)
         var sheet: Dictionary = town.social.reactions[reaction]
         var lines: Array = sheet.repliques
         result.append({"id":id, "reaction":reaction, "animation":sheet.animation,
@@ -466,7 +473,7 @@ func incident(kind: String, minute: int, witnesses: Array, by_player: bool, vict
             "alerte":reaction == "appeler" and int(info.gravite) > 0})
     return result
 
-func _reaction(id: int, kind: String, info: Dictionary, minute: int, victim: int, by_player: bool, helpers: int, callers: int) -> String:
+func _reaction(id: int, kind: String, info: Dictionary, minute: int, victim: int, by_player: bool, helpers: int, callers: int, who: int) -> String:
     var r: Dictionary = town.residents[id]
     if r.mineur:
         return "s_eloigner"
@@ -485,7 +492,7 @@ func _reaction(id: int, kind: String, info: Dictionary, minute: int, victim: int
         if id == victim:
             return "protester"
         # Un habitué bien vu bénéficie du doute.
-        if by_player and opinion(id, floori(float(minute)/DAY)) > 15.0:
+        if by_player and opinion(id, floori(float(minute)/DAY), who) > 15.0:
             return "observer"
         return "s_interposer" if close and helpers == 0 else "observer"
     if gravity >= 4:
@@ -539,14 +546,15 @@ func restore(data: Dictionary) -> bool:
         copy._links_changed[key] = true
     for key in data.souvenirs:
         var id := int(str(key)) if str(key).is_valid_int() else -1
-        if copy.resident(id).is_empty() or not data.souvenirs[key] is Array or data.souvenirs[key].size() > MEMORY_MAX:
+        if copy.resident(id).is_empty() or not data.souvenirs[key] is Array or data.souvenirs[key].size() > MEMORY_MAX*PLAYERS:
             return false
         for item in data.souvenirs[key]:
-            if not item is Dictionary or not item.has_all(["type", "poids", "jour", "source", "relais"]) \
+            if not item is Dictionary or not item.has_all(["type", "poids", "jour", "source", "relais", "qui"]) \
                     or not copy.town.social.incidents.has(item.type) or not (item.poids is float or item.poids is int) \
-                    or not (item.jour is float or item.jour is int) or not (item.relais is float or item.relais is int):
+                    or not (item.jour is float or item.jour is int) or not (item.relais is float or item.relais is int) \
+                    or not (item.qui is float or item.qui is int) or int(item.qui) < 0 or int(item.qui) >= PLAYERS:
                 return false
-            copy.remember(id, item.type, item.poids, int(item.jour), str(item.source), int(item.relais))
+            copy.remember(id, item.type, item.poids, int(item.jour), str(item.source), int(item.relais), int(item.qui))
     town = copy.town
     _blocks = copy._blocks
     _memories = copy._memories

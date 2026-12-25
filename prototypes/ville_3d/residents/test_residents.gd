@@ -188,12 +188,18 @@ func reactions() -> void:
         for item in sim.memories(id):
             heard = heard or item.source == "entendu"
     check(sim._memories.size() > seen and heard, "la nouvelle circule entre proches (%d puis %d personnes)" % [seen, sim._memories.size()])
+    var shared := false
+    for id in sim._memories:
+        shared = shared or sim.opinion(id, 2, 1) != 0.0
+    check(not shared and sim.reputation("akwa", 2, 1) == 0.0 and sim.reputation("akwa", 2, 0) < 0.0, "le vol de l'un ne ternit pas la réputation des autres")
     var witness: int = -1
     for id in crowd:
         if not sim.resident(id).mineur:
             witness = id
             break
-    check(sim.approach(witness, 2*DAY+10*60).issue == "declined", "un témoin méfiant refuse de parler")
+    var noon := 2*DAY+10*60
+    check(sim.approach(witness, noon).issue == "declined", "un témoin méfiant refuse de parler")
+    check(sim.approach(witness, noon, 1).ton != "mefiant", "le même témoin n'est pas méfiant envers un autre protagoniste")
     check(absf(sim.opinion(witness, 60)) < absf(sim.opinion(witness, 2))*.1, "le souvenir s'estompe avec le temps")
     var help := sim.incident("malaise", minute, crowd, false)
     var helped := help.any(func(item): return item.reaction == "aider")
@@ -236,13 +242,14 @@ func saving() -> void:
     for day in 5:
         sim.advance(day*DAY)
     sim.incident("vol", 4*DAY+600, range(0, 25), true)
+    sim.incident("secours", 4*DAY+610, range(0, 25), true, -1, 2)
     # Passage réel par JSON : les entiers deviennent des flottants.
     var data = JSON.parse_string(JSON.stringify(sim.snapshot()))
     var other := Sim.new()
     check(other.restore(data), "sauvegarde relue")
     var same := true
     for id in 400:
-        same = same and str(other.state_at(id, 4*DAY+1130)) == str(sim.state_at(id, 4*DAY+1130)) and is_equal_approx(other.opinion(id, 5), sim.opinion(id, 5))
+        same = same and str(other.state_at(id, 4*DAY+1130)) == str(sim.state_at(id, 4*DAY+1130)) and is_equal_approx(other.opinion(id, 5), sim.opinion(id, 5)) and is_equal_approx(other.opinion(id, 5, 2), sim.opinion(id, 5, 2))
     check(same, "mêmes activités, rendez-vous et opinions après rechargement")
     print("MESURE • sauvegarde de 400 habitants : %.1f Ko" % (JSON.stringify(sim.snapshot()).length()/1024.0))
     var bad: Dictionary = data.duplicate(true)
@@ -282,6 +289,12 @@ func street() -> void:
     cast.cast[id].repos = 0.0
     player.position = target.position+Vector3(-.4, 0, 0)
     check(not cast.greet(player.position).is_empty() and world.consequences.pending.is_empty() and world.consequences.level == 0, "s'excuser règle l'affaire")
+    world.consequences.escalate(2, world.game_minute())
+    world.switch_person()
+    check(world.consequences.level == 0 and world.consequences_by[0].level == 2 and cast.who == 1, "changer de protagoniste change de conséquences")
+    world.switch_person()
+    world.switch_person()
+    check(world.consequences.level == 2 and cast.who == 0, "le premier retrouve les siennes")
     target.condition.apply_incident(3)
     target.condition.apply_incident(3)
     check(target.condition.mobility() == 0.0, "une personne a besoin de secours")

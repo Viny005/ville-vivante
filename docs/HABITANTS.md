@@ -15,7 +15,7 @@ Module GDScript dans `prototypes/ville_3d/residents/`, relié à la scène d'Akw
 | `data/routines.json` | Quartiers, lieux, métiers, horaires, loisirs, temps de trajet | données |
 | `data/activities.json` | Une fiche par activité : animation, pose, disponibilité, effet de la pluie et des coupures | données |
 | `data/social.json` | Prénoms, répliques, incidents, réactions | données |
-| `test_residents.gd` | 60 contrôles, inclus dans `scripts/verifier-ville.sh` | test |
+| `test_residents.gd` | 64 contrôles, inclus dans `scripts/verifier-ville.sh` | test |
 
 ## Principe : calculer au lieu de déplacer
 
@@ -40,14 +40,15 @@ Mesure locale sans affichage, sur la machine de test : environ 20 µs par habita
 |---|---|
 | Météo | `sim.set_rain(0.0 à 1.0)`. Au-dessus de 0,35, les étals se couvrent et les motos attendent. **La scène n'a pas encore de météo : à brancher.** |
 | Électricité | `sim.set_power("akwa", false)`. Déjà relié aux conditions du secteur commerces. |
-| Dialogue | `sim.approach(id, minute)` renvoie `issue`, `ton`, `replique`. Les issues sont celles de `pedestrians.gd`. |
+| Dialogue | `sim.approach(id, minute, protagoniste)` renvoie `issue`, `ton`, `replique`. Les issues sont celles de `pedestrians.gd`. |
 | Incident | `residents.incident("vol", position, true, id_victime)` choisit les témoins, leurs réactions et les alertes. |
 | Bonne action | Même appel avec `coup_de_main`, `objet_rendu` ou `secours`. |
-| Réputation | `sim.reputation("akwa", jour)`, de -100 à 100. |
+| Réputation | `sim.reputation("akwa", jour, protagoniste)`, de -100 à 100. |
 | Interface | `consequences.level`, `.info()`, puis `.quote(méthode, argent, réputation)` avant d'afficher un choix. |
 | Démarche | `.resolve(...)` change le niveau. **L'appelant débite `cout_fcfa` et avance l'horloge de `duree_min`.** |
+| Changement de protagoniste | `residents.play_as(index, consequences_by[index])`, déjà appelé par `switch_person()`. |
 | Police et taxis | `consequences.info()` donne `patrouilles`, `controles`, `taxis`, `commerces`. |
-| Sauvegarde | `snapshot()` et `restore()` sur `sim` et sur `consequences`. Un état invalide est refusé sans rien modifier. |
+| Sauvegarde | `snapshot()` et `restore()` sur `sim` et sur chacun des trois `world.consequences_by`. Un état invalide est refusé sans rien modifier. |
 
 ## Conséquences, de 0 à 5
 
@@ -63,6 +64,10 @@ Rien ne monte sans témoin. Un appel met quelques minutes de jeu à partir, ce q
 | 5 | Recherche générale | jamais seul | se présenter, retour à 2 |
 
 La gravité d'un fait fixe un plafond : une bousculade ne dépasse jamais le niveau 2. Sans argent, se présenter reste possible et prend deux fois plus de temps, donc le joueur n'est jamais bloqué. La médiation exige une réputation locale d'au moins 10. Montants et durées sont fictifs et se règlent en tête de `consequences.gd`.
+
+## Une réputation par protagoniste
+
+Maya, Idriss et Nadia (indices 0, 1, 2) ont chacun leurs souvenirs chez les habitants, leur réputation et leur niveau de 0 à 5. Une faute de l'un ne touche pas les autres. Les alertes et le retour au calme continuent pour ceux qu'on ne joue pas. Ce choix de coordination reste modifiable par le propriétaire. L'argument `protagoniste` vaut 0 s'il est omis : toujours le passer.
 
 ## Remplacer les corps provisoires
 
