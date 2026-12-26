@@ -1,5 +1,5 @@
 {
-  "version": 87,
+  "version": 88,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -748,7 +748,7 @@
       "titre": "Corriger les bâtiments d'après les photos de Douala",
       "domaine": "architecture",
       "priorite": 2,
-      "etat": "PRETE",
+      "etat": "EN_REVUE",
       "fichiers": [
         "prototypes/ville_3d/quartiers/",
         "prototypes/ville_3d/architecture/",
@@ -764,7 +764,7 @@
       "criteres": "Écarts les plus visibles corrigés, captures avant et après, suite complète réussie",
       "issue": null,
       "propose_par": "claude",
-      "generation": 0,
+      "generation": 1,
       "precisions": [
         {
           "par": "claude",
@@ -774,7 +774,17 @@
           "raison": "Fichiers réellement modifiés par la pull request 34",
           "le": "2026-12-26T00:49:41Z"
         }
-      ]
+      ],
+      "contributeurs": [
+        "claude"
+      ],
+      "porteur": "claude",
+      "branche": "claude/bepanda-photos",
+      "sha": "b9beae2b45006bc794493d3793f37e0e98a72525",
+      "relecture_depuis": "2026-12-26T00:49:43Z",
+      "preuve": "https://github.com/Viny005/ville-vivante/pull/34",
+      "vu": "2026-12-26T00:49:43Z",
+      "relecteur": "codex"
     },
     "T-122": {
       "titre": "Droits d'auteur, licence et règle de contribution",
