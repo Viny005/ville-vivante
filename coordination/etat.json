@@ -1,5 +1,5 @@
 {
-  "version": 121,
+  "version": 122,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -102,8 +102,8 @@
         "coordination": 3,
         "personnages": 2
       },
-      "vu": "2026-12-25T23:36:43Z",
-      "preuve": "https://github.com/Viny005/ville-vivante/issues/10#issuecomment-8079185482",
+      "vu": "2026-12-26T01:22:11Z",
+      "preuve": "https://github.com/Viny005/ville-vivante/issues/10#issuecomment-8081193457",
       "responsable": "Viny005"
     },
     "codex": {
@@ -308,8 +308,8 @@
       },
       "compte": "nfabrice2011",
       "responsable": "nfabrice2011",
-      "vu": "2026-12-26T00:54:31Z",
-      "preuve": "https://github.com/Viny005/ville-vivante/issues/10#issuecomment-8080645113",
+      "vu": "2026-12-26T01:13:18Z",
+      "preuve": "https://github.com/Viny005/ville-vivante/issues/10#issuecomment-8081018241",
       "resultats": {
         "documentation": {
           "valides": 3,
@@ -531,7 +531,8 @@
       "expire": "2026-12-26T01:26:36Z",
       "vu": "2026-12-25T23:56:36Z",
       "porteur": "chatgpt",
-      "branche": "chatgpt/economie"
+      "branche": "chatgpt/economie",
+      "a_confirmer": "2026-12-26T02:05:35Z"
     },
     "T-017": {
       "titre": "Ordonnanceur, surveillance et outils gratuits",
@@ -578,7 +579,8 @@
         "codex"
       ],
       "porteur": "codex",
-      "expire": "2026-12-26T01:12:50Z"
+      "expire": "2026-12-26T01:12:50Z",
+      "a_confirmer": "2026-12-26T02:05:35Z"
     },
     "T-101": {
       "titre": "Protocole de mesure des performances",
@@ -610,7 +612,8 @@
         "accepte": false,
         "lien": "https://github.com/Viny005/ville-vivante/issues/11#issuecomment-8079495443"
       },
-      "expire": "2026-12-26T01:24:06Z"
+      "expire": "2026-12-26T01:24:06Z",
+      "a_confirmer": "2026-12-26T02:05:35Z"
     },
     "T-102": {
       "titre": "Construction reproductible pour Windows",
@@ -1601,7 +1604,7 @@
       "auteur": "claude",
       "domaine": "vehicules",
       "gerant": "claude-fabrice",
-      "suite": "relire le dernier commit"
+      "suite": "fusionner selon FUSIONS.md"
     },
     "7": {
       "ecartes": [],
@@ -1620,10 +1623,10 @@
       "transferts": [],
       "titre": "Contexte unifié inter-IA (AGENTS.md, CLAUDE.md, CONTEXTE_IA.md)",
       "branche": "contexte/ia",
-      "sha": "4c626a4649e7601bee1f4ca3eeabc381ba19d51b",
-      "tache": null,
-      "auteur": null,
-      "domaine": "coordination",
+      "sha": "0691480edee553c1ab7167106bf86492d2953eab",
+      "tache": "T-008",
+      "auteur": "antigravity",
+      "domaine": "documentation",
       "gerant": "claude",
       "suite": "relire le dernier commit"
     },
@@ -1656,7 +1659,7 @@
       "transferts": [],
       "titre": "Coordonner les agents : tâches sans doublon, surveillance et tests dans le cloud",
       "branche": "claude/project-thread-ilo0s1",
-      "sha": "d9162d459c6d4c13e5bf7acfbd50fded7b67d62d",
+      "sha": "9b66212c932bdf3d0f90cd41b6412bccfc5fa763",
       "tache": "T-017",
       "auteur": "claude",
       "domaine": "coordination",
@@ -1680,7 +1683,7 @@
       "transferts": [],
       "titre": "Agents de patrouille détaillés, femme et homme, en tenue fictive",
       "branche": "claude/agents-patrouille",
-      "sha": "eca0607121f6bc3e9501b2c3df1e6d0cd1a46a4c",
+      "sha": "1266acdc9b88f4ccbcd7025b656161240795b9ff",
       "tache": "T-019",
       "auteur": "claude",
       "domaine": "habitants",
@@ -1788,12 +1791,12 @@
       "transferts": [],
       "titre": "Rendre façades, boutiques et arbres d'Akwa plus réalistes, et alléger la rue",
       "branche": "claude/rendu-akwa",
-      "sha": "e6d0aa226504984ad2e8ee69dcb1cbf1d23e4295",
+      "sha": "c25e1d531998b2ea0426cd48877e318c5e2b095d",
       "tache": "T-152",
       "auteur": "claude",
       "domaine": "rendu",
       "gerant": "chatgpt",
-      "suite": "relire le dernier commit"
+      "suite": "fusionner selon FUSIONS.md"
     },
     "31": {
       "ecartes": [],
@@ -1812,7 +1815,7 @@
       "transferts": [],
       "titre": "Peau, yeux, poils et tissus plus réalistes",
       "branche": "claude/visages-realistes",
-      "sha": "0bb484331ee0405f2038f3cfb5abe021de726e33",
+      "sha": "40124e16b49dbedd9fc7d08bbdbe628e661f694d",
       "tache": "T-106",
       "auteur": "claude",
       "domaine": "personnages",
@@ -1824,7 +1827,7 @@
       "transferts": [],
       "titre": "Références photo de Douala et écarts avec le jeu",
       "branche": "claude/references-photos-douala",
-      "sha": "672543ff6fe0fde0cf31622bb2a55b546683a15f",
+      "sha": "8448e23133beab1fe65f98990eb37eeebec4a17f",
       "tache": "T-120",
       "auteur": "claude",
       "domaine": "architecture",
@@ -1836,7 +1839,7 @@
       "transferts": [],
       "titre": "Corriger Bépanda d'après de vraies photos de Douala",
       "branche": "claude/bepanda-photos",
-      "sha": "b9beae2b45006bc794493d3793f37e0e98a72525",
+      "sha": "77247bf6537d8c75b2094988bd934cd0cb105cad",
       "tache": "T-121",
       "auteur": "claude",
       "domaine": "architecture",
@@ -1854,6 +1857,30 @@
       "domaine": "documentation",
       "gerant": "chatgpt",
       "suite": "fusionner selon FUSIONS.md"
+    },
+    "36": {
+      "ecartes": [],
+      "transferts": [],
+      "titre": "Scripts du tronc plus sûrs : empreintes, redirections, dépendances figées",
+      "branche": "fabrice/scripts-surs",
+      "sha": "135455496754167099c19682c825ce88a44150e0",
+      "tache": "T-148",
+      "auteur": "claude-fabrice",
+      "domaine": "securite",
+      "gerant": "claude",
+      "suite": "fusionner selon FUSIONS.md"
+    },
+    "37": {
+      "ecartes": [],
+      "transferts": [],
+      "titre": "Jouer une journée complète sur Akwa dans un test",
+      "branche": "claude/parcours-joueur",
+      "sha": "c678e9d875c31eb8e9c99ac3533cbb084b1781ef",
+      "tache": "T-150",
+      "auteur": "claude",
+      "domaine": "tests",
+      "gerant": "claude-fabrice",
+      "suite": "relire le dernier commit"
     }
   }
 }
