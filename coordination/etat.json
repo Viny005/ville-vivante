@@ -1,5 +1,5 @@
 {
-  "version": 140,
+  "version": 141,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -1239,7 +1239,7 @@
       "titre": "Guide de dépannage pour l'installation",
       "domaine": "documentation",
       "priorite": 2,
-      "etat": "RESERVEE",
+      "etat": "EN_REVUE",
       "fichiers": [
         "docs/DEPANNAGE.md"
       ],
@@ -1254,8 +1254,11 @@
       ],
       "porteur": "devin",
       "branche": "devin/local",
-      "expire": "2026-12-26T03:48:44Z",
-      "vu": "2026-12-26T02:18:44Z"
+      "vu": "2026-12-26T02:21:21Z",
+      "sha": "689e567c64210dee8241948d5b40f8b6af12bbf5",
+      "relecture_depuis": "2026-12-26T02:21:21Z",
+      "preuve": "https://github.com/Viny005/ville-vivante/commit/689e567c64210dee8241948d5b40f8b6af12bbf5",
+      "relecteur": "claude"
     },
     "T-141": {
       "titre": "Essai de fusion combinée",
