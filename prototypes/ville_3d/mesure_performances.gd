@@ -12,6 +12,9 @@ const SCHEMA_VERSION := 1
 const SCENE_DEFAUT := "res://main.tscn"
 const SORTIE_DEFAUT := "mesure_performances.json"
 const SCENARIOS_ORDRE := ["jour_clair", "marche_rue", "orage_jour", "nuit_orage"]
+const CHAUFFE_MIN_S := 1.5
+const ECHANTILLONS_CPU_MIN := 2
+const NON_MESURE := "non mesuré"
 
 ## Scénarios fixes couvrant jour clair, déplacement en rue animée, orage et nuit.
 const SCENARIOS := {
@@ -210,6 +213,42 @@ static func calculer_statistiques(echantillons: Array[float]) -> Dictionary:
 	}
 
 
+static func filtrer_releves_renouveles(valeurs: Array[float], valeur_initiale: float = NAN) -> Array[float]:
+	var releves: Array[float] = []
+	var derniere := valeur_initiale
+	var a_derniere := not is_nan(valeur_initiale)
+	for v in valeurs:
+		if not a_derniere:
+			derniere = v
+			a_derniere = true
+			continue
+		if v != derniere:
+			releves.append(v)
+			derniere = v
+	return releves
+
+
+static func calculer_statistiques_cpu(releves: Array[float]) -> Dictionary:
+	if releves.size() < ECHANTILLONS_CPU_MIN:
+		return {
+			"echantillons": releves.size(),
+			"min": NON_MESURE,
+			"moyenne": NON_MESURE,
+			"p50": NON_MESURE,
+			"p95": NON_MESURE,
+			"p99": NON_MESURE,
+			"max": NON_MESURE
+		}
+	return calculer_statistiques(releves)
+
+
+static func _formater_stat_cpu(stats: Dictionary, cle: String) -> String:
+	var val: Variant = stats.get(cle, NON_MESURE)
+	if val is String:
+		return val
+	return "%.2f ms" % float(val)
+
+
 static func moyenne_entiers(valeurs: Array[int]) -> float:
 	if valeurs.is_empty():
 		return 0.0
@@ -377,13 +416,20 @@ func _mesurer_scenario(qualite: int, nom_scenario: String, opts: Dictionary) -> 
 	_relacher_entrees()
 	_appliquer_scenario(qualite, nom_scenario, opts)
 
-	for i in range(int(opts.warmup)):
-		_piloter_trame(spec, i)
+	var chauffe_min_us := int(CHAUFFE_MIN_S * 1000000.0)
+	var debut_chauffe_us := Time.get_ticks_usec()
+	var trames_chauffe := 0
+	while trames_chauffe < int(opts.warmup) or (Time.get_ticks_usec() - debut_chauffe_us) < chauffe_min_us:
+		_piloter_trame(spec, trames_chauffe)
 		await process_frame
+		trames_chauffe += 1
+	var duree_chauffe_reelle_s := snappedf(float(Time.get_ticks_usec() - debut_chauffe_us) / 1000000.0, 0.001)
 
 	var frame_ms: Array[float] = []
 	var cpu_process_ms: Array[float] = []
 	var cpu_physics_ms: Array[float] = []
+	var dernier_proc_ms := Performance.get_monitor(Performance.TIME_PROCESS) * 1000.0
+	var dernier_phys_ms := Performance.get_monitor(Performance.TIME_PHYSICS_PROCESS) * 1000.0
 	var appels_dessin: Array[int] = []
 	var primitives: Array[int] = []
 	var objets_rendus: Array[int] = []
@@ -399,7 +445,7 @@ func _mesurer_scenario(qualite: int, nom_scenario: String, opts: Dictionary) -> 
 	var indice := 0
 
 	while true:
-		_piloter_trame(spec, indice + int(opts.warmup))
+		_piloter_trame(spec, indice + trames_chauffe)
 		await process_frame
 		var maintenant_us := Time.get_ticks_usec()
 		var dt_ms := float(maintenant_us - precedent_us) / 1000.0
@@ -407,6 +453,15 @@ func _mesurer_scenario(qualite: int, nom_scenario: String, opts: Dictionary) -> 
 
 		var proc_ms := Performance.get_monitor(Performance.TIME_PROCESS) * 1000.0
 		var phys_ms := Performance.get_monitor(Performance.TIME_PHYSICS_PROCESS) * 1000.0
+		var proc_renouvele := proc_ms != dernier_proc_ms
+		if proc_renouvele:
+			cpu_process_ms.append(proc_ms)
+			dernier_proc_ms = proc_ms
+		var phys_renouvele := phys_ms != dernier_phys_ms
+		if phys_renouvele:
+			cpu_physics_ms.append(phys_ms)
+			dernier_phys_ms = phys_ms
+
 		var draw_calls := int(Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME))
 		var prims := int(Performance.get_monitor(Performance.RENDER_TOTAL_PRIMITIVES_IN_FRAME))
 		var objs := int(Performance.get_monitor(Performance.RENDER_TOTAL_OBJECTS_IN_FRAME))
@@ -416,8 +471,6 @@ func _mesurer_scenario(qualite: int, nom_scenario: String, opts: Dictionary) -> 
 		var noeuds := int(Performance.get_monitor(Performance.OBJECT_NODE_COUNT))
 
 		frame_ms.append(dt_ms)
-		cpu_process_ms.append(proc_ms)
-		cpu_physics_ms.append(phys_ms)
 		appels_dessin.append(draw_calls)
 		primitives.append(prims)
 		objets_rendus.append(objs)
@@ -427,8 +480,10 @@ func _mesurer_scenario(qualite: int, nom_scenario: String, opts: Dictionary) -> 
 		noeuds_max = maxi(noeuds_max, noeuds)
 
 		if not str(opts.csv).is_empty():
-			_lignes_csv.append("%d,%s,%d,%.3f,%.3f,%.3f,%d,%d,%d,%.2f,%.2f" % [
-				qualite, nom_scenario, indice + 1, dt_ms, proc_ms, phys_ms,
+			var proc_csv := "%.3f" % proc_ms if proc_renouvele else ""
+			var phys_csv := "%.3f" % phys_ms if phys_renouvele else ""
+			_lignes_csv.append("%d,%s,%d,%.3f,%s,%s,%d,%d,%d,%.2f,%.2f" % [
+				qualite, nom_scenario, indice + 1, dt_ms, proc_csv, phys_csv,
 				draw_calls, prims, objs, mem_s, mem_v
 			])
 
@@ -442,8 +497,8 @@ func _mesurer_scenario(qualite: int, nom_scenario: String, opts: Dictionary) -> 
 	_relacher_entrees()
 	var duree_reelle_s := snappedf(float(Time.get_ticks_usec() - debut_mesure_us) / 1000000.0, 0.001)
 	var stats_trame := calculer_statistiques(frame_ms)
-	var stats_proc := calculer_statistiques(cpu_process_ms)
-	var stats_phys := calculer_statistiques(cpu_physics_ms)
+	var stats_proc := calculer_statistiques_cpu(cpu_process_ms)
+	var stats_phys := calculer_statistiques_cpu(cpu_physics_ms)
 	var stats_mem := calculer_statistiques(mem_statique_mo)
 	var fps_moyen := snappedf(1000.0 / float(stats_trame.moyenne), 0.1) if float(stats_trame.moyenne) > 0.0 else 0.0
 	var fps_1_bas := snappedf(1000.0 / float(stats_trame.p99), 0.1) if float(stats_trame.p99) > 0.0 else 0.0
@@ -465,7 +520,8 @@ func _mesurer_scenario(qualite: int, nom_scenario: String, opts: Dictionary) -> 
 		},
 		"meteo": str(spec.meteo),
 		"heure_virtuelle": "%02d:%02d" % [int(int(spec.minute) / 60) % 24, int(spec.minute) % 60],
-		"trames_chauffe": int(opts.warmup),
+		"trames_chauffe": trames_chauffe,
+		"duree_chauffe_reelle_s": duree_chauffe_reelle_s,
 		"trames_mesurees": indice,
 		"duree_reelle_s": duree_reelle_s,
 		"fps_moyen": fps_moyen,
@@ -560,6 +616,7 @@ func _construire_rapport(opts: Dictionary, headless: bool, demarrage_ms: float, 
 		},
 		"parametres_protocole": {
 			"warmup": int(opts.warmup),
+			"chauffe_min_s": CHAUFFE_MIN_S,
 			"frames": int(opts.frames),
 			"duree_s": float(opts.duree),
 			"qualites": opts.qualites,
@@ -601,9 +658,11 @@ func _afficher_resume(rapport: Dictionary) -> void:
 		env.godot_version, env.rendering_method, str(env.headless), str(env.rendu_valide_gpu), float(rapport.demarrage_ms)
 	])
 	for m in rapport.mesures:
-		print("PERF • [%s / %s] trames=%d | frame p50=%.2f ms p95=%.2f ms p99=%.2f ms | fps_moy=%.1f | draw_max=%d | mem_pic=%.1f Mo" % [
+		print("PERF • [%s / %s] trames=%d | frame p50=%.2f ms p95=%.2f ms p99=%.2f ms | cpu_proc p95=%s cpu_phys p95=%s | fps_moy=%.1f | draw_max=%d | mem_pic=%.1f Mo" % [
 			m.qualite_nom, m.scenario, int(m.trames_mesurees),
 			float(m.frame_ms.p50), float(m.frame_ms.p95), float(m.frame_ms.p99),
+			_formater_stat_cpu(m.cpu_process_ms, "p95"),
+			_formater_stat_cpu(m.cpu_physics_ms, "p95"),
 			float(m.fps_moyen), int(m.rendu.appels_dessin_max), float(m.memoire.pic_max_mo)
 		])
 	for msg in rapport.avertissements:

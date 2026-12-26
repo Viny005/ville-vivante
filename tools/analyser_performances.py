@@ -15,6 +15,8 @@ from typing import Any
 
 SCHEMA_VERSION_ATTENDUE = 1
 CHAMPS_STATS = ("min", "moyenne", "p50", "p95", "p99", "max")
+VALEUR_NON_MESURE = "non mesuré"
+ECHANTILLONS_CPU_MIN = 2
 VERDICTS_GPU_VALIDES = {"OK_60FPS", "OK_30FPS", "HORS_CIBLE", "NON_MESURE_HEADLESS", "NON_MESURE_LOGICIEL"}
 
 
@@ -22,12 +24,34 @@ def _est_nombre_fini(valeur: Any) -> bool:
     return isinstance(valeur, (int, float)) and not isinstance(valeur, bool) and math.isfinite(float(valeur))
 
 
-def _valider_stats(bloc: Any, nom: str, erreurs: list[str]) -> None:
+def _valider_stats(
+    bloc: Any,
+    nom: str,
+    erreurs: list[str],
+    *,
+    autoriser_non_mesure: bool = False,
+) -> None:
     if not isinstance(bloc, dict):
         erreurs.append(f"{nom} doit être un objet.")
         return
-    if not isinstance(bloc.get("echantillons"), int) or isinstance(bloc.get("echantillons"), bool) or bloc["echantillons"] < 1:
+    ech = bloc.get("echantillons")
+    if not isinstance(ech, int) or isinstance(ech, bool):
+        erreurs.append(f"{nom}.echantillons doit être un entier.")
+        return
+    if autoriser_non_mesure:
+        if ech < 0:
+            erreurs.append(f"{nom}.echantillons doit être un entier >= 0.")
+            return
+        if ech < ECHANTILLONS_CPU_MIN:
+            for cle in CHAMPS_STATS:
+                if bloc.get(cle) != VALEUR_NON_MESURE:
+                    erreurs.append(
+                        f"{nom}.{cle} doit être {VALEUR_NON_MESURE!r} avec moins de {ECHANTILLONS_CPU_MIN} relevés renouvelés."
+                    )
+            return
+    elif ech < 1:
         erreurs.append(f"{nom}.echantillons doit être un entier >= 1.")
+
     valeurs: dict[str, float] = {}
     for cle in CHAMPS_STATS:
         val = bloc.get(cle)
@@ -138,8 +162,15 @@ def valider_rapport(rapport: Any) -> list[str]:
                 if not _est_nombre_fini(m.get(cle)) or float(m[cle]) < 0.0:
                     erreurs.append(f"{prefixe}.{cle} doit être un nombre fini >= 0.")
             _valider_stats(m.get("frame_ms"), f"{prefixe}.frame_ms", erreurs)
-            _valider_stats(m.get("cpu_process_ms"), f"{prefixe}.cpu_process_ms", erreurs)
-            _valider_stats(m.get("cpu_physics_ms"), f"{prefixe}.cpu_physics_ms", erreurs)
+            _valider_stats(m.get("cpu_process_ms"), f"{prefixe}.cpu_process_ms", erreurs, autoriser_non_mesure=True)
+            _valider_stats(m.get("cpu_physics_ms"), f"{prefixe}.cpu_physics_ms", erreurs, autoriser_non_mesure=True)
+            if isinstance(tm, int) and not isinstance(tm, bool) and tm >= 1:
+                for cle_cpu in ("cpu_process_ms", "cpu_physics_ms"):
+                    bloc_cpu = m.get(cle_cpu)
+                    if isinstance(bloc_cpu, dict):
+                        ech_cpu = bloc_cpu.get("echantillons")
+                        if isinstance(ech_cpu, int) and not isinstance(ech_cpu, bool) and ech_cpu > tm:
+                            erreurs.append(f"{prefixe}.{cle_cpu}.echantillons ({ech_cpu}) dépasse trames_mesurees ({tm}).")
 
             rendu = m.get("rendu")
             if not isinstance(rendu, dict):
@@ -166,6 +197,13 @@ def charger_rapport(chemin: str | Path) -> dict[str, Any]:
     if erreurs:
         raise ValueError("Rapport invalide :\n- " + "\n- ".join(erreurs))
     return contenu
+
+
+def _formater_cpu_cellule(bloc: dict[str, Any], cle: str = "p95") -> str:
+    val = bloc.get(cle)
+    if val == VALEUR_NON_MESURE:
+        return VALEUR_NON_MESURE
+    return f"{float(val):.2f}"
 
 
 def formater_markdown(rapport: dict[str, Any]) -> str:
@@ -196,14 +234,15 @@ def formater_markdown(rapport: dict[str, Any]) -> str:
         lignes.append("")
 
     lignes.extend([
-        "| Qualité F2 | Scénario | Trames | p50 (ms) | p95 (ms) | p99 (ms) | FPS moy. | FPS 1 % bas | Draw max | Mémoire pic (Mo) |",
-        "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|",
+        "| Qualité F2 | Scénario | Trames | p50 (ms) | p95 (ms) | p99 (ms) | CPU proc p95 (ms) | CPU phys p95 (ms) | FPS moy. | FPS 1 % bas | Draw max | Mémoire pic (Mo) |",
+        "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
     ])
     for m in rapport["mesures"]:
         fms = m["frame_ms"]
         lignes.append(
             f"| {m['qualite_nom']} | `{m['scenario']}` | {m['trames_mesurees']} "
             f"| {fms['p50']:.2f} | {fms['p95']:.2f} | {fms['p99']:.2f} "
+            f"| {_formater_cpu_cellule(m['cpu_process_ms'])} | {_formater_cpu_cellule(m['cpu_physics_ms'])} "
             f"| {m['fps_moyen']:.1f} | {m['fps_1_pourcent_bas']:.1f} "
             f"| {int(m['rendu']['appels_dessin_max'])} | {m['memoire']['pic_max_mo']:.1f} |"
         )

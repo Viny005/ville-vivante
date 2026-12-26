@@ -26,7 +26,7 @@ Par défaut, quatre scénarios couvrent les situations critiques décrites dans 
 Pour chaque couple `(qualité F2, scénario)`, le script enregistre :
 
 - **Temps de trame (`frame_ms`)** : `min`, `moyenne`, `p50`, `p95`, `p99`, `max`, plus `fps_moyen` et `fps_1_pourcent_bas`.
-- **Temps CPU moteur** : `cpu_process_ms` (`TIME_PROCESS`) et `cpu_physics_ms` (`TIME_PHYSICS_PROCESS`).
+- **Temps CPU moteur** : `cpu_process_ms` (`TIME_PROCESS`) et `cpu_physics_ms` (`TIME_PHYSICS_PROCESS`). **Cadence Godot (~1 Hz)** : Godot ne renouvelle ces deux compteurs qu'environ une fois par seconde, et non à chaque trame. La chauffe de chaque scénario dure donc au moins **1,5 s réelle** (en plus de `--warmup`) pour écarter le chargement et le scénario précédent, et seuls les relevés renouvelés pendant la mesure sont retenus. S'il y a moins de deux relevés renouvelés (par exemple sur un essai court en `--frames`), le rapport écrit `"non mesuré"` au lieu d'un percentile. Pour obtenir des percentiles CPU chiffrés, utiliser `--duree` (au moins quelques secondes, par exemple `--duree=10` ou `--duree=150`).
 - **Charge de rendu** : appels de dessin (`RENDER_TOTAL_DRAW_CALLS_IN_FRAME`), primitives et objets rendus (moyenne et maximum).
 - **Mémoire et scène** : mémoire statique moyenne/max, pic mémoire (`MEMORY_STATIC_MAX`), mémoire vidéo max (`RENDER_VIDEO_MEM_USED`), nombre maximal de nœuds et évolution des nœuds orphelins (`orphelins_debut` → `orphelins_fin`).
 - **Démarrage** : temps de chargement et d'initialisation de la scène (`demarrage_ms`).
@@ -75,9 +75,11 @@ python -m tools.analyser_performances perf_qualites.json
 ### Contrôle sans affichage (CPU, mémoire et validité du protocole uniquement)
 
 ```sh
-"$GODOT" --headless --path prototypes/ville_3d --script mesure_performances.gd --quit-after 1800 -- --verify --warmup=5 --frames=30 --out=perf_headless.json
+"$GODOT" --headless --path prototypes/ville_3d --script mesure_performances.gd --quit-after 1800 -- --verify --warmup=5 --duree=5 --out=perf_headless.json
 python -m tools.analyser_performances perf_headless.json
 ```
+
+Sur un essai très court par nombre de trames (`--frames=30`), `frame_ms` et la mémoire sont mesurés normalement, mais `cpu_process_ms` et `cpu_physics_ms` affichent `"non mesuré"` dès que moins de deux relevés renouvelés (~1 par seconde) ont eu lieu pendant le scénario ; utiliser `--duree` pour les mesurer.
 
 ### Comparer deux rapports (détection de régression)
 
@@ -90,10 +92,10 @@ Code retour : `0` si tout reste sous les seuils (`+15 %` p95 avec au moins `+0,5
 ### Options principales de `mesure_performances.gd`
 
 - `--out=<chemin.json>` : chemin du rapport JSON (défaut : `mesure_performances.json`).
-- `--csv=<chemin.csv>` : export détaillé trame par trame (optionnel).
-- `--warmup=<N>` : trames de chauffe ignorées avant la mesure (défaut : `30`).
-- `--frames=<N>` : nombre de trames mesurées par scénario (défaut : `180`).
-- `--duree=<secondes>` : durée réelle minimale par scénario (remplace `--frames` si `> 0`, au moins 10 trames).
+- `--csv=<chemin.csv>` : export détaillé trame par trame (optionnel ; les colonnes `cpu_process_ms` et `cpu_physics_ms` ne sont remplies que sur les trames où Godot renouvelle la valeur).
+- `--warmup=<N>` : trames de chauffe ignorées avant la mesure (défaut : `30`), en plus d'une durée réelle minimale obligatoire de **1,5 s** par scénario pour purger le chargement et le scénario précédent.
+- `--frames=<N>` : nombre de trames mesurées par scénario (défaut : `180`). Utile pour un contrôle rapide de `frame_ms`, mais souvent trop court pour renouveler au moins deux fois les temps CPU.
+- `--duree=<secondes>` : durée réelle minimale par scénario (remplace `--frames` si `> 0`, au moins 10 trames). **Requis pour obtenir des percentiles fiables sur `cpu_process_ms` et `cpu_physics_ms`**, relevés environ une fois par seconde par Godot.
 - `--qualites=<0,1,2,3>` : niveaux F2 à exécuter (`0` Basse, `1` Moyenne, `2` Élevée, `3` Ultra ; défaut : `1`).
 - `--scenarios=<liste>` : sous-ensemble parmi `jour_clair,marche_rue,orage_jour,nuit_orage`.
 - `--rendu-realiste=oui|non` : active ou coupe la couche `rendu.gd` (défaut : `oui`).
@@ -113,4 +115,5 @@ python -m unittest tests/test_analyser_performances.py -v
 
 - **Aucune mesure GPU matérielle réalisée ici** : les essais automatisés tournent en `--headless`. Les chiffres GPU de référence restent à produire sur le PC cible Windows (ou une machine avec carte graphique dédiée).
 - Le rendu Forward+ peut se figer sur certains environnements virtuels sans carte graphique matérielle ; ne pas interpréter un essai logiciel comme mesure jouable.
+- **Temps CPU relevés à ~1 Hz** : Godot actualise `TIME_PROCESS` et `TIME_PHYSICS_PROCESS` environ une fois par seconde. Les essais courts avec `--frames` indiquent `"non mesuré"` pour ces deux blocs s'ils reçoivent moins de deux relevés renouvelés ; utiliser `--duree` pour obtenir des percentiles CPU représentatifs.
 - Le protocole couvre aujourd'hui la scène d'Akwa (`main.tscn`), sans conduite par le joueur ni streaming entre secteurs (non encore présents sur la base commune).

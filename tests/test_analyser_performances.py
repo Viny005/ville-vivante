@@ -40,6 +40,7 @@ def _exemple_rapport(*, headless: bool = False, p95: float = 18.0, mem: float = 
         },
         "parametres_protocole": {
             "warmup": 10,
+            "chauffe_min_s": 1.5,
             "frames": 60,
             "duree_s": 0.0,
             "qualites": [1],
@@ -74,6 +75,7 @@ def _exemple_rapport(*, headless: bool = False, p95: float = 18.0, mem: float = 
                 "meteo": "clear",
                 "heure_virtuelle": "12:30",
                 "trames_chauffe": 10,
+                "duree_chauffe_reelle_s": 1.52,
                 "trames_mesurees": 60,
                 "duree_reelle_s": 1.0,
                 "fps_moyen": round(1000.0 / (p95 * 0.85), 1),
@@ -88,7 +90,7 @@ def _exemple_rapport(*, headless: bool = False, p95: float = 18.0, mem: float = 
                     "max": round(p95 * 1.2, 3),
                 },
                 "cpu_process_ms": {
-                    "echantillons": 60,
+                    "echantillons": 3,
                     "min": 1.0,
                     "moyenne": 2.0,
                     "p50": 2.0,
@@ -97,7 +99,7 @@ def _exemple_rapport(*, headless: bool = False, p95: float = 18.0, mem: float = 
                     "max": 4.0,
                 },
                 "cpu_physics_ms": {
-                    "echantillons": 60,
+                    "echantillons": 3,
                     "min": 0.5,
                     "moyenne": 1.2,
                     "p50": 1.1,
@@ -162,6 +164,51 @@ class AnalyserPerformancesTests(unittest.TestCase):
         erreurs = valider_rapport(rapport)
         self.assertTrue(any("schema_version" in e for e in erreurs))
         self.assertTrue(any("non monotone" in e for e in erreurs))
+
+    def test_validation_cpu_non_mesure_et_rejets(self):
+        non_mesure_0 = {
+            "echantillons": 0,
+            "min": "non mesuré",
+            "moyenne": "non mesuré",
+            "p50": "non mesuré",
+            "p95": "non mesuré",
+            "p99": "non mesuré",
+            "max": "non mesuré",
+        }
+        non_mesure_1 = dict(non_mesure_0, echantillons=1)
+
+        rapport = _exemple_rapport(headless=True)
+        rapport["mesures"][0]["cpu_process_ms"] = non_mesure_0
+        rapport["mesures"][0]["cpu_physics_ms"] = non_mesure_1
+        self.assertEqual(valider_rapport(rapport), [])
+        md = formater_markdown(rapport)
+        self.assertIn("non mesuré", md)
+
+        # Un seul relevé CPU ne doit pas prétendre à des percentiles chiffrés.
+        invalide_1 = _exemple_rapport(headless=True)
+        invalide_1["mesures"][0]["cpu_process_ms"] = {
+            "echantillons": 1,
+            "min": 2.0,
+            "moyenne": 2.0,
+            "p50": 2.0,
+            "p95": 2.0,
+            "p99": 2.0,
+            "max": 2.0,
+        }
+        erreurs_1 = valider_rapport(invalide_1)
+        self.assertTrue(any("non mesuré" in e for e in erreurs_1))
+
+        # frame_ms ne peut pas être "non mesuré".
+        invalide_frame = _exemple_rapport(headless=True)
+        invalide_frame["mesures"][0]["frame_ms"] = non_mesure_0
+        erreurs_frame = valider_rapport(invalide_frame)
+        self.assertTrue(any("frame_ms.echantillons" in e for e in erreurs_frame))
+
+        # Plus de relevés CPU que de trames mesurées : incohérent.
+        invalide_trop = _exemple_rapport(headless=True)
+        invalide_trop["mesures"][0]["cpu_physics_ms"]["echantillons"] = 61
+        erreurs_trop = valider_rapport(invalide_trop)
+        self.assertTrue(any("dépasse trames_mesurees" in e for e in erreurs_trop))
 
     def test_markdown_avertit_en_headless(self):
         md = formater_markdown(_exemple_rapport(headless=True))
