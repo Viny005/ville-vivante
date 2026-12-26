@@ -1,5 +1,5 @@
 {
-  "version": 157,
+  "version": 158,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -591,7 +591,7 @@
       "titre": "Contexte commun des IA",
       "domaine": "documentation",
       "priorite": 1,
-      "etat": "RESERVEE",
+      "etat": "PRETE",
       "fichiers": [
         "AGENTS.md",
         "CLAUDE.md",
@@ -600,18 +600,29 @@
       ],
       "criteres": "Quatre remarques de relecture traitées sur contexte/ia",
       "dependances": [],
-      "generation": 5,
+      "generation": 6,
       "issue": "https://github.com/Viny005/ville-vivante/pull/8",
       "propose_par": "claude",
       "branche": "claude-code/local",
       "vu": "2026-12-26T04:35:17Z",
-      "dernier_porteur": "codex",
+      "dernier_porteur": "claude-code",
       "contributeurs": [
         "claude-code",
         "codex"
       ],
-      "porteur": "claude-code",
-      "expire": "2026-12-26T06:05:17Z"
+      "reprise": "rien de commence",
+      "ecartes": [
+        "claude-code"
+      ],
+      "transferts": [
+        {
+          "de": "claude-code",
+          "vers": "antigravity",
+          "raison": "fichiers de contexte/ia et texte des quatre remarques absents de ce poste, sans terminal ni Python ; antigravity, auteur de la #8, est plus apte",
+          "le": "2026-12-26T04:36:26Z"
+        }
+      ],
+      "pour": "antigravity"
     },
     "T-101": {
       "titre": "Protocole de mesure des performances",
