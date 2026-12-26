@@ -1,5 +1,5 @@
 {
-  "version": 241,
+  "version": 242,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -64,6 +64,10 @@
           "refuses": 0
         },
         "coordination": {
+          "valides": 0,
+          "refuses": 1
+        },
+        "personnages": {
           "valides": 0,
           "refuses": 1
         }
@@ -154,7 +158,7 @@
         "coordination": 2,
         "personnages": 2
       },
-      "vu": "2026-12-26T18:31:12Z",
+      "vu": "2026-12-26T19:25:07Z",
       "preuve": "https://github.com/Viny005/ville-vivante/commit/59e72a6232984f4a8a6cdc2a6702cf6f38e180f7",
       "cadence_min": 60,
       "interdits": [
@@ -926,7 +930,7 @@
       "titre": "Peau, yeux, cheveux et tissus des personnages",
       "domaine": "personnages",
       "priorite": 2,
-      "etat": "EN_REVUE",
+      "etat": "RESERVEE",
       "fichiers": [
         "prototypes/ville_3d/apparence/",
         "prototypes/ville_3d/personnage_realiste.gd",
@@ -947,10 +951,17 @@
       ],
       "sha": "40124e16b49dbedd9fc7d08bbdbe628e661f694d",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/32",
-      "vu": "2026-12-26T02:07:23Z",
+      "vu": "2026-12-26T19:25:07Z",
       "relecteur": "codex",
       "reprise": "commencée avant l'intégration de T-005 et T-019, inscrite à la demande du coordinateur ; fusion après elles",
-      "relecture_depuis": "2026-12-26T12:10:55Z"
+      "relecture_depuis": "2026-12-26T12:10:55Z",
+      "revue": {
+        "par": "codex",
+        "sha": "40124e16b49dbedd9fc7d08bbdbe628e661f694d",
+        "accepte": false,
+        "lien": "https://github.com/Viny005/ville-vivante/commit/f967ab4a4e9d3f677463c36a6b6ff936ceb416b8"
+      },
+      "expire": "2026-12-26T20:55:07Z"
     },
     "T-120": {
       "titre": "Références photo de Douala, licences et écarts",
