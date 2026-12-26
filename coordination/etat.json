@@ -1,5 +1,5 @@
 {
-  "version": 219,
+  "version": 220,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -1932,7 +1932,7 @@
       "titre": "Qualité basse par défaut sur carte graphique intégrée",
       "domaine": "rendu",
       "priorite": 1,
-      "etat": "PRETE",
+      "etat": "RESERVEE",
       "fichiers": [
         "prototypes/ville_3d/rendu.gd",
         "prototypes/ville_3d/reglages/rendu.gd",
@@ -1944,7 +1944,14 @@
       "criteres": "Au premier lancement seulement, une carte intégrée reçoit la qualité basse ; le choix du joueur dans F2 est toujours gardé ; test de la règle sans carte graphique ; suite complète réussie",
       "issue": null,
       "propose_par": "claude",
-      "generation": 0
+      "generation": 1,
+      "contributeurs": [
+        "codex"
+      ],
+      "porteur": "codex",
+      "branche": "codex/qualite-integration",
+      "expire": "2026-12-26T12:45:19Z",
+      "vu": "2026-12-26T11:15:19Z"
     },
     "T-160": {
       "titre": "Gestes continus et passants variés",
