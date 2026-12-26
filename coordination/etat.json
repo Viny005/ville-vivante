@@ -1,5 +1,5 @@
 {
-  "version": 239,
+  "version": 240,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -53,7 +53,7 @@
         },
         "habitants": {
           "valides": 0,
-          "refuses": 1
+          "refuses": 2
         },
         "interface": {
           "valides": 0,
@@ -154,7 +154,7 @@
         "coordination": 2,
         "personnages": 2
       },
-      "vu": "2026-12-26T11:51:02Z",
+      "vu": "2026-12-26T18:30:59Z",
       "preuve": "https://github.com/Viny005/ville-vivante/commit/b6c5b5ab38582613907558ca1cd8af1b4dcf3f98",
       "cadence_min": 60,
       "interdits": [
@@ -895,7 +895,7 @@
       "titre": "Agents de patrouille détaillés",
       "domaine": "habitants",
       "priorite": 1,
-      "etat": "EN_REVUE",
+      "etat": "RESERVEE",
       "fichiers": [
         "tools/modeles/uniforme.py"
       ],
@@ -913,7 +913,14 @@
       "preuve": "https://github.com/Viny005/ville-vivante/pull/19",
       "relecteur": "codex",
       "relecture_depuis": "2026-12-26T12:10:55Z",
-      "vu": "2026-12-26T01:51:50Z"
+      "vu": "2026-12-26T18:30:59Z",
+      "revue": {
+        "par": "codex",
+        "sha": "1266acdc9b88f4ccbcd7025b656161240795b9ff",
+        "accepte": false,
+        "lien": "https://github.com/Viny005/ville-vivante/commit/59e72a6232984f4a8a6cdc2a6702cf6f38e180f7"
+      },
+      "expire": "2026-12-26T20:00:59Z"
     },
     "T-106": {
       "titre": "Peau, yeux, cheveux et tissus des personnages",
