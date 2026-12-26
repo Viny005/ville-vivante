@@ -39,6 +39,10 @@ taille, nuance de peau, couleur, usure et clarté des vêtements. Les uniformes,
 changent pas. Tout passe par des valeurs propres à chaque personne dans les programmes de matière : aucune matière en plus.
 Réglage « Différences entre habitants » dans F2, page « Peau, yeux et tissus » (0 : tous identiques).
 
+![Même modèle, habitantes différentes](visuels/personnages-vehicules/habitants-varies.jpg)
+
+Vraie capture Godot 4.8 sur un banc d'essai.
+
 Rang de 24 personnes, mode Compatibility : 545 appels de dessin sans ces différences, de 540 à 549 avec.
 
 Quatre modèles ajoutés : `mireille_ecoliere`, `lyceen_boris`, `lyceenne_aicha`, `mami_rose`.
@@ -47,6 +51,11 @@ Quatre modèles ajoutés : `mireille_ecoliere`, `lyceen_boris`, `lyceenne_aicha`
 
 `a_la_parole()` donne la parole à tour de rôle. La personne qui parle fait des gestes et des phrases ; l'autre écoute,
 sourit et hoche la tête. Téléphone en main, le regard descend vers l'écran.
+
+![Images de la séquence](visuels/personnages-vehicules/sequence-gestes.jpg)
+
+Vidéo : `visuels/personnages-vehicules/sequence-gestes.mp4`, vraies images du jeu en mode Compatibility, 15 images par
+seconde calculées une à une. Ce n'est pas une mesure de fluidité. Les deux moitiés ont été rendues en deux passages.
 
 `sequence_gestes.gd` joue 25 secondes dans la vraie rue : téléphone, marche, arrêt, salut, conversation, au revoir, départ.
 Les deux personnes sont placées et dirigées pour la prise ; les passants trop proches sont masqués.
@@ -69,5 +78,6 @@ Vingt personnages dont seize barbus, un soleil avec ombres, mode Compatibility, 
 - Les cheveux crépus courts gardent des coques, avec un bord irrégulier aux tempes.
 - Une barbe complète ajoute jusqu'à 33 000 triangles et 5 Mo par modèle. Images par seconde non mesurées.
 - La lumière diffusée sous la peau n'existe qu'en Forward+. En mode Compatibility, le reste s'affiche.
+- Défauts visibles dans la vidéo : cuir chevelu apparent entre les tresses vu de dessus, et départ d'Estelle trop près de Joël.
 - Les vêtements suivent le corps mais ne flottent pas : aucune simulation de tissu.
 - Les lèvres bougent pendant la parole sans suivre des mots précis. Aucune voix enregistrée.
