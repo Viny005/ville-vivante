@@ -1,5 +1,5 @@
 {
-  "version": 128,
+  "version": 129,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -1117,7 +1117,7 @@
       "titre": "Audit d'accessibilité du jeu",
       "domaine": "documentation",
       "priorite": 1,
-      "etat": "PRETE",
+      "etat": "RESERVEE",
       "fichiers": [
         "docs/ACCESSIBILITE.md"
       ],
@@ -1125,8 +1125,15 @@
       "criteres": "Contraste, taille du texte, sous-titres, touches, secousses : état avec fichier et ligne, puis corrections classées (VV-12)",
       "issue": null,
       "propose_par": "claude",
-      "generation": 0,
-      "pour": "claude-code"
+      "generation": 1,
+      "pour": "claude-code",
+      "contributeurs": [
+        "devin"
+      ],
+      "porteur": "devin",
+      "branche": "devin/local",
+      "expire": "2026-12-26T03:43:20Z",
+      "vu": "2026-12-26T02:13:20Z"
     },
     "T-136": {
       "titre": "Mode photo",
