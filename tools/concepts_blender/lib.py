@@ -268,7 +268,7 @@ def table(x,y,rz=0,c='#b3261e',z=0,bottles=3,seed=0):
     gl=paint('#3a2410',.08,0.,0.)
     for i in range(bottles): 
         p=T@Vector((g.uniform(-.3,.3),g.uniform(-.3,.3),.725)); cyl(p,.036,.17,gl,n=16); cyl(p+Vector((0,0,.17)),.036,.06,gl,.014,16); cyl(p+Vector((0,0,.23)),.014,.06,gl,n=12)
-# ---------- pirogue monoxyle (utilisee par wouri.py et accessoires.py)
+# ---------- pirogue monoxyle (utilisee par accessoires.py ; wouri.py garde encore sa copie)
 def pirogue(x,y,rz,L=8.,c='#2f6f8f',z=0,seed=0):
     T=Matrix.Translation((x,y,z))@Matrix.Rotation(rz,4,'Z'); v=[];f=[]; N=30; K=11
     for i in range(N+1):
