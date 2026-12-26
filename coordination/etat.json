@@ -1,5 +1,5 @@
 {
-  "version": 96,
+  "version": 97,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -957,11 +957,12 @@
       "pour": "antigravity",
       "porteur": "claude",
       "branche": "claude/project-thread-w383el",
-      "vu": "2026-12-25T23:48:59Z",
+      "vu": "2026-12-26T01:01:10Z",
       "reprise": "code dans sons/ambiance.gd et reglages/sons.gd, choix des sons sur Commons en cours",
-      "sha": "347ca9ea2502df299878cdd7fc84cb31f7c08956",
+      "sha": "3c4e202b6777542e0d031562d01bf007c2dc7cb9",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/31",
-      "relecteur": "claude-fabrice"
+      "relecteur": "claude-fabrice",
+      "relecture_depuis": "2026-12-26T01:01:10Z"
     },
     "T-130": {
       "titre": "État réel des quinze exigences du jeu",
