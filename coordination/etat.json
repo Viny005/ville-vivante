@@ -1,5 +1,5 @@
 {
-  "version": 126,
+  "version": 127,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -1243,8 +1243,8 @@
       "vu": "2026-12-26T00:46:25Z",
       "sha": "8563ab321283af4d080175e0bf7f2b424b43aaf1",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/25",
-      "relecteur": "codex",
-      "relecture_depuis": "2026-12-26T00:46:25Z"
+      "relecteur": "chatgpt",
+      "relecture_depuis": "2026-12-26T02:07:28Z"
     },
     "T-142": {
       "titre": "Sommaire des guides",
@@ -1469,9 +1469,9 @@
       "branche": "claude/parcours-joueur",
       "vu": "2026-12-26T01:59:23Z",
       "sha": "c678e9d875c31eb8e9c99ac3533cbb084b1781ef",
-      "relecture_depuis": "2026-12-26T01:59:23Z",
+      "relecture_depuis": "2026-12-26T02:07:28Z",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/37",
-      "relecteur": "codex"
+      "relecteur": "claude-fabrice"
     },
     "T-151": {
       "titre": "Séparer les réglages graphiques du nœud de rendu",
@@ -1662,7 +1662,7 @@
       "transferts": [],
       "titre": "Coordonner les agents : tâches sans doublon, surveillance et tests dans le cloud",
       "branche": "claude/project-thread-ilo0s1",
-      "sha": "9b66212c932bdf3d0f90cd41b6412bccfc5fa763",
+      "sha": "e886c4cc6bb22075a8c215e6037cbef38c685e4f",
       "tache": "T-017",
       "auteur": "claude",
       "domaine": "coordination",
