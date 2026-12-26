@@ -4,7 +4,7 @@ extends RefCounted
 const CLE := "bepanda"
 const TITRE := "Quartier Bépanda"
 ## Champs qui obligent à reconstruire le décor. Les autres s'appliquent en direct.
-const STRUCTURE := ["graine","parpaing","etages","commerces","etals","vegetation","lampadaires"]
+const STRUCTURE := ["graine","parpaing","baraques","etages","commerces","etals","vegetation","lampadaires"]
 const NOMS := ["ALIMENTATION","CALL BOX","COIFFURE","CHEZ MAMAN ROSE","QUINCAILLERIE","COUTURE","BEIGNETS HARICOT","PRESSING","CYBER","MOULIN À ÉCRASER","PHOTO MINUTE","PIÈCES MOTO"]
 
 static func defaults() -> Dictionary:
@@ -12,7 +12,7 @@ static func defaults() -> Dictionary:
     for i in NOMS.size():
         enseignes.append({"id":"boutique_%d" % (i+1),"texte":NOMS[i]})
     return {"nom":"Bépanda","lieu":"Bord du canal","ruelles":"Ruelles de Bépanda","habitants":14,"graine":2612,
-        "parpaing":.34,"etages":.30,"commerces":.45,"etals":9,"vegetation":.7,"lampadaires":.5,"enseignes":enseignes}
+        "parpaing":.34,"baraques":.65,"etages":.30,"commerces":.45,"etals":9,"vegetation":.7,"lampadaires":.5,"enseignes":enseignes}
 
 static func schema() -> Array:
     return [
@@ -21,6 +21,7 @@ static func schema() -> Array:
         {"id":"ruelles","titre":"Lieu affiché ailleurs","type":"texte","max":60},
         {"id":"habitants","titre":"Habitants visibles au maximum","type":"nombre","min":0,"max":24,"pas":1},
         {"id":"parpaing","titre":"Maisons en parpaing nu","type":"pourcent"},
+        {"id":"baraques","titre":"Baraques en planches et tôle près du canal","type":"pourcent"},
         {"id":"etages","titre":"Grandes parcelles bâties à étages","type":"pourcent"},
         {"id":"commerces","titre":"Rez-de-chaussée commerciaux au bord des ruelles","type":"pourcent"},
         {"id":"etals","titre":"Étals et parasols","type":"nombre","min":0,"max":24,"pas":1},

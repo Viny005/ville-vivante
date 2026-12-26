@@ -6,17 +6,17 @@ const Batisseur = preload("res://quartiers/batisseur.gd")
 const Maisons = preload("res://quartiers/maisons.gd")
 const Architecture = preload("res://architecture/architecture.gd")
 const TEXTURES := "res://architecture/textures/"
-const FACADES := {"mur_creme":["mur","#d8c397"],"mur_ocre":["mur","#c08a4a"],"mur_bleu":["mur","#8fb0bb"],"mur_vert":["mur","#93b094"],
-    "mur_rose":["mur","#cf9c8c"],"mur_blanc":["mur","#dcd6c6"],"mur_saumon":["mur","#d59a6c"],"socle":["mur","#6e4a38"],
-    "parpaing":["parpaing","#e6e1d6"],"ciment":["beton","#d6d0c2"],"beton":["beton","#b9b2a4"],"bois":["bois","#d8c8b4"],"rideau":["rideau","#7f9695"],
-    "tole_grise":["tole","#b3b5b1"],"tole_rouille":["tole","#a8694a"],"tole_brune":["tole","#7d5a47"],"tole_neuve":["tole","#e0e4e4"]}
+const FACADES := {"mur_creme":["mur","#d2c6a8"],"mur_ocre":["mur","#b8985f"],"mur_bleu":["mur","#a5b5ba"],"mur_vert":["mur","#a3ae9b"],"mur_ciment":["mur","#9d998f"],
+    "mur_rose":["mur","#c6a698"],"mur_blanc":["mur","#d6d3c9"],"mur_saumon":["mur","#c79f7c"],"socle":["mur","#75665a"],
+    "parpaing":["parpaing","#e6e1d6"],"ciment":["beton","#d6d0c2"],"beton":["beton","#b9b2a4"],"bois":["bois","#d8c8b4"],"bois_gris":["bois","#a39d93"],"rideau":["rideau","#7f9695"],
+    "tole_grise":["tole","#b0b0aa"],"tole_rouille":["tole","#94705a"],"tole_brune":["tole","#6d5c50"],"tole_neuve":["tole","#d6d9d8"],"tole_rouge":["tole","#a9685a"]}
 const COULEURS := {"fer":["#26282a",.6,.4],"rouille":["#5a3322",.9,.2],"alu":["#8f989a",.4,.6],"sombre":["#0c0d0d",1.0,0.0],"pneu":["#141414",.9,0.0],
     "reservoir":["#16181a",.5,0.0],"porte_bleue":["#2f5f78",.55,.2],"porte_verte":["#33604a",.55,.2],"porte_brune":["#5b3a28",.7,0.0],"porte_rouge":["#7d2c26",.55,.2],
     "produit_a":["#b7352a",.45,0.0],"produit_b":["#d9a823",.45,0.0],"produit_c":["#2d6a9f",.45,0.0],"produit_d":["#d8d3c4",.5,0.0],
     "enseigne_0":["#1f4f86",.5,0.0],"enseigne_1":["#a8322a",.5,0.0],"enseigne_2":["#2e6b4a",.5,0.0],"enseigne_3":["#b8651d",.5,0.0],
     "linge_a":["#8c3b32",.95,0.0],"linge_b":["#c4beb0",.95,0.0],"linge_c":["#3c5470",.95,0.0],"linge_d":["#a8803a",.95,0.0],"linge_e":["#23272c",.95,0.0],"linge_f":["#7d8f7c",.95,0.0],
     "bidon_a":["#d3a51d",.4,0.0],"bidon_b":["#2f63a0",.4,0.0],"bidon_c":["#cfcdc0",.45,0.0],"bassine_a":["#a83029",.35,0.0],"bassine_b":["#3f8f98",.35,0.0],
-    "poteau":["#4b3d30",.95,0.0],"cable":["#0f1011",.8,0.0],"sable":["#8a6f4a",1.0,0.0],"verre_lampe":["#e8e2cf",.3,0.0]}
+    "poteau":["#5a5046",.95,0.0],"parabole":["#c9c8c2",.6,0.0],"cable":["#0f1011",.8,0.0],"sable":["#8a6f4a",1.0,0.0],"verre_lampe":["#e8e2cf",.3,0.0]}
 var fichier := "res://quartiers/donnees/bepanda.json"
 var reglages: Dictionary
 var decor: Dictionary = {}
@@ -195,6 +195,8 @@ func _matieres() -> Dictionary:
     var m := {}
     for nom in FACADES:
         m[nom] = architecture._facade(FACADES[nom][0],Color(FACADES[nom][1]),true)
+        var lissage: float = {"tole":.62,"beton":.75}.get(FACADES[nom][0],0.0)
+        m[nom].set_shader_parameter("attenuation",lissage)
     for nom in COULEURS:
         var c: Array = COULEURS[nom]
         var matiere := StandardMaterial3D.new()
@@ -252,7 +254,7 @@ func _maisons(b: RefCounted) -> void:
         m.g.seed = hash([int(reglages.graine),i])
         m.details = maxf(absf(x),absf(z))<bord
         b.repere = Transform3D(Basis(Vector3.UP,float(q[4])),Vector3(x,hauteur(x,z)+.10,z))
-        var h: float = m.maison(w,d,float(q[5])<5.0)
+        var h: float = m.maison(w,d,float(q[5])<5.0,distance_canal(x,z)<10.0)
         # Occupation : cercles le long du plus grand côté.
         var r := minf(w,d)*.5
         var n := maxi(1,ceili((maxf(w,d)-2*r)/maxf(r,.5))+1)
@@ -350,30 +352,37 @@ func _canal(b: RefCounted) -> void:
             flot.quad("eau",v.call(Vector2.ZERO,np,-1.32,0),v.call(Vector2.ZERO,np,1.32,0),v.call(bout,nq,1.32,0),v.call(bout,nq,-1.32,0))
             b.quad("beton",v.call(Vector2.ZERO,np,-1.32,-1.6),v.call(Vector2.ZERO,np,1.32,-1.6),v.call(bout,nq,1.32,-1.6),v.call(bout,nq,-1.32,-1.6))
             for s in [-1.0,1.0]:
-                var hp := _rive(p,np*s)
-                var hq := _rive(q,nq*s)
+                # Paroi de béton nu qui dépasse du sol, ouverte au droit des passerelles.
+                var muret := .02 if _pres_passerelle(p,2.0) or _pres_passerelle(q,2.0) else .42+.10*sin(i*.35+s)
+                var hp := _rive(p,np*s)+muret
+                var hq := _rive(q,nq*s)+muret
                 var a: Vector3 = v.call(Vector2.ZERO,np,s*1.3,-1.6)
                 var c: Vector3 = v.call(bout,nq,s*1.3,-1.6)
                 var ah: Vector3 = v.call(Vector2.ZERO,np,s*1.3,hp)
                 var ch: Vector3 = v.call(bout,nq,s*1.3,hq)
-                var ae: Vector3 = v.call(Vector2.ZERO,np,s*1.62,hp)
-                var ce: Vector3 = v.call(bout,nq,s*1.62,hq)
-                var ab := ae+Vector3.DOWN*.7
-                var cb := ce+Vector3.DOWN*.7
+                var ae: Vector3 = v.call(Vector2.ZERO,np,s*1.52,hp)
+                var ce: Vector3 = v.call(bout,nq,s*1.52,hq)
                 # Paroi vue depuis l'eau.
                 if s<0:
                     b.quad("ciment",a,c,ch,ah,1.0,0.0)
                 else:
                     b.quad("ciment",c,a,ah,ch,1.0,0.0)
                 _double(b,"ciment",ah,ch,ce,ae)
-                _double(b,"ciment",ab,cb,ce,ae)
-                if maxf(absf(p.x),absf(p.y))<bord and not _pres_passerelle(p,2.2) and not _pres_passerelle(q,2.2):
-                    _garde_corps(b,ah.lerp(ae,.5),ch.lerp(ce,.5),i)
+                _double(b,"ciment",ae+Vector3.DOWN*1.1,ce+Vector3.DOWN*1.1,ce,ae)
                 if maxf(absf(p.x),absf(p.y))<bord:
+                    if i%3==0 and muret>.1:
+                        # Barbacane : tuyau qui vide le talus dans le canal.
+                        var trou := (ah+ch)*.5+Vector3.DOWN*(muret+.22)
+                        b.barre("fer",trou,trou-Vector3(n.x*s,.25,n.y*s)*.16,.07)
                     # Rive porteuse : le relief physique plonge sous le canal.
-                    var milieu := Vector3(p.x,0,p.y)+(ah+ch)*.5
+                    var sol := Vector3(p.x,0,p.y)+(ah+ch)*.5+Vector3.DOWN*muret
                     var dehors := Vector3(n.x*s,0,n.y*s)
-                    _solide(Transform3D(Basis(Vector3.UP,atan2(-u.y,u.x)),milieu+dehors*.62+Vector3.DOWN*.98),Vector3(p.distance_to(q)+.2,1.9,1.3))
+                    var axe := Basis(Vector3.UP,atan2(-u.y,u.x))
+                    var long := p.distance_to(q)+.2
+                    _solide(Transform3D(axe,sol+dehors*.62+Vector3.DOWN*.98),Vector3(long,1.9,1.3))
+                    if muret>.1:
+                        # Un peu plus haut que le muret : personne ne tombe à l'eau en marchant.
+                        _solide(Transform3D(axe,sol+dehors*.11+Vector3.UP*.45),Vector3(long,.95,.24))
     flot.terminer(_plan_eau,["eau"])
     for q: Array in donnees.passerelles:
         _passerelle(b,q)
@@ -392,21 +401,7 @@ func _pres_passerelle(p: Vector2, r: float) -> bool:
             return true
     return false
 
-## Garde-corps en tubes, remplacé par endroits par un muret.
-func _garde_corps(b: RefCounted, a: Vector3, c: Vector3, i: int) -> void:
-    if int(i/9.0)%3==1:
-        var axe := (c-a).normalized()
-        var cote := Vector3(-axe.z,0,axe.x)*.09
-        for s in [-1.0,1.0]:
-            _double(b,"ciment",a+cote*s,c+cote*s,c+cote*s+Vector3.UP*.72,a+cote*s+Vector3.UP*.72)
-        _double(b,"ciment",a-cote+Vector3.UP*.72,c-cote+Vector3.UP*.72,c+cote+Vector3.UP*.72,a+cote+Vector3.UP*.72)
-    else:
-        for y in [.48,.92]:
-            b.barre("rouille",a+Vector3.UP*y,c+Vector3.UP*y,.05)
-        b.barre("rouille",a,a+Vector3.UP*.95,.06)
-    var t := Transform3D(Basis(Vector3.UP,atan2(-(c-a).z,(c-a).x)),b.repere*((a+c)*.5+Vector3.UP*.45))
-    _solide(t,Vector3(a.distance_to(c)+.1,.95,.16))
-
+## Dalle à parapets pleins en béton, comme sur les grands drains de Douala.
 func _passerelle(b: RefCounted, q: Array) -> void:
     var u := Vector2(cos(float(q[2])),-sin(float(q[2])))
     var n := Vector2(-u.y,u.x)
@@ -415,12 +410,9 @@ func _passerelle(b: RefCounted, q: Array) -> void:
     b.repere = Transform3D(Basis(Vector3.UP,float(q[2])),Vector3(p.x,y,p.y))
     b.decalage = Vector2.ZERO
     b.boite("ciment",Vector3(-.85,-.20,-2.0),Vector3(.85,0,2.0),"gdhabr")
-    for x in [-.82,.82]:
-        for h in [.5,.95]:
-            b.barre("rouille",Vector3(x,h,-1.9),Vector3(x,h,1.9),.05)
-        for z in [-1.9,0.0,1.9]:
-            b.barre("rouille",Vector3(x,0,z),Vector3(x,.97,z),.06)
-        _solide(b.repere*Transform3D(Basis.IDENTITY,Vector3(x,.5,0)),Vector3(.1,1,3.9))
+    for x in [-.93,.93]:
+        b.boite("ciment",Vector3(x-.10,-.20,-2.15),Vector3(x+.10,.72,2.15),"gdhar",.4)
+        _solide(b.repere*Transform3D(Basis.IDENTITY,Vector3(x,.45,0)),Vector3(.2,1.1,4.3))
     _solide(b.repere*Transform3D(Basis.IDENTITY,Vector3(0,-.10,0)),Vector3(1.7,.2,4.0))
     # Rampes : aucune marche bloquante aux deux bouts.
     for s in [-1.0,1.0]:
@@ -604,16 +596,17 @@ func _poteaux(b: RefCounted) -> void:
                 i += 1
                 continue
             var y := hauteur(lieu.x,lieu.y)
-            var tete := Vector3(lieu.x,y+7.6,lieu.y)
-            b.repere = Transform3D(Basis(Vector3.UP,atan2(-u.y,u.x)),Vector3(lieu.x,y,lieu.y))
+            # Poteaux de bois rarement d'aplomb, sans traverse.
+            var penche := Basis.from_euler(Vector3(g.randf_range(-.07,.07),g.randf()*TAU,g.randf_range(-.07,.07)))
+            var tete := Vector3(lieu.x,y,lieu.y)+penche*Vector3(0,7.8,0)
+            b.repere = Transform3D(penche,Vector3(lieu.x,y,lieu.y))
             b.rond("poteau",Vector3(0,-.4,0),.14,.09,8.5,8)
-            b.boite("poteau",Vector3(-.05,7.35,-.75),Vector3(.05,7.47,.75),"gdhabr")
             _occuper(lieu.x,lieu.y,.2)
             _solide(Transform3D(Basis.IDENTITY,Vector3(lieu.x,y+2,lieu.y)),Vector3(.28,4.6,.28))
             if avant.is_finite():
                 b.repere = Transform3D(Basis.IDENTITY,avant)
                 for k in 4:
-                    _fil(b,Vector3(n.x,0,n.y)*(k*.42-.63)+Vector3.UP*(.15 if k%3 else .12),tete-avant+Vector3(n.x,0,n.y)*(k*.42-.63)+Vector3.UP*.12,.5+.12*k)
+                    _fil(b,Vector3.DOWN*k*.22,tete-avant+Vector3.DOWN*k*.22,g.randf_range(.35,1.1))
             _branchements(b,tete,g)
             if g.randf()<float(reglages.lampadaires) and maxf(absf(tete.x),absf(tete.z))<float(donnees.demi_cote):
                 var vers := points[i]-lieu
@@ -650,18 +643,29 @@ func _branchements(b: RefCounted, tete: Vector3, g: RandomNumberGenerator) -> vo
     var tires := 0
     for q: Array in donnees.batiments:
         var ecart := Vector3(float(q[0])-tete.x,0,float(q[1])-tete.z)
-        if tires<5 and ecart.length()<17.0 and float(q[2])*float(q[3])>18.0 and g.randf()<.6:
+        if tires<7 and ecart.length()<22.0 and float(q[2])*float(q[3])>18.0 and g.randf()<.6:
             tires += 1
             var bout := ecart*(1.0-minf(float(q[2]),float(q[3]))*.5/ecart.length())
             _fil(b,Vector3.ZERO,Vector3(bout.x,hauteur(tete.x+bout.x,tete.z+bout.z)+2.7-tete.y,bout.z),g.randf_range(.2,.7))
 
 # --- Étals et végétation -----------------------------------------------------
 
-func _accessoire(nom: String, t: Transform3D) -> void:
+## Toiles unies et passées, parfois une simple bâche blanche.
+const TOILES := ["#c9c5b8","#7d8fae","#c79a3c","#b06a58","#c9c5b8","#5f7f86"]
+
+func _accessoire(nom: String, t: Transform3D, toile := "") -> void:
     var noeud: Node3D = load("res://quartiers/accessoires/%s.glb" % nom).instantiate()
     noeud.transform = t
     for maille: MeshInstance3D in noeud.find_children("*","MeshInstance3D",true,false):
         maille.visibility_range_end = 75.0
+        for i in maille.mesh.get_surface_count() if not toile.is_empty() else 0:
+            var origine := maille.get_active_material(i) as BaseMaterial3D
+            if origine!=null and (origine.albedo_color.s>.4 or origine.albedo_color.v>.75):
+                var tissu := StandardMaterial3D.new()
+                tissu.albedo_color = Color(toile)
+                tissu.roughness = .95
+                tissu.cull_mode = BaseMaterial3D.CULL_DISABLED
+                maille.set_surface_override_material(i,tissu)
     _decor.add_child(noeud)
 
 func _etals(b: RefCounted) -> void:
@@ -678,7 +682,7 @@ func _etals(b: RefCounted) -> void:
         var a := atan2(voie.x-p.x,voie.z-p.z)
         var t := Transform3D(Basis(Vector3.UP,a),p)
         _accessoire("etal_fruits" if poses%3!=2 else "table_bar",t)
-        _accessoire("parasol_marche",t*Transform3D(Basis(Vector3.UP,g.randf()*TAU),Vector3(-.2,0,-.45)))
+        _accessoire("parasol_marche",t*Transform3D(Basis(Vector3.UP,g.randf()*TAU),Vector3(-.2,0,-.45)),TOILES[g.randi()%TOILES.size()])
         _accessoire("chaise_plastique",t*Transform3D(Basis(Vector3.UP,g.randf_range(-.5,.5)),Vector3(.5,0,-.95)))
         _solide(t*Transform3D(Basis.IDENTITY,Vector3(0,.5,0)),Vector3(1.8,1,.8))
         _occuper(p.x,p.z,1.3)
@@ -704,7 +708,7 @@ func _planter() -> void:
             break
         var x := g.randf_range(-bord,bord)
         var z := g.randf_range(-bord,bord)
-        var petit := arbres%3==2
+        var petit := arbres%3==2 or distance_canal(x,z)<9.0
         if passage(x,z)>.05 or distance_canal(x,z)<3.2 or not libre(x,z,1.0 if petit else 2.1):
             continue
         var modele: String = "bananier" if petit else ["manguier_a","palmier_b","manguier_b","badamier","palmier_a"][g.randi()%5]
@@ -726,7 +730,7 @@ func _semis(g: RandomNumberGenerator) -> void:
     for essai in 26000:
         var x := g.randf_range(-bord,bord)
         var z := g.randf_range(-bord,bord)
-        if distance_canal(x,z)<1.75 or not libre(x,z,.05) or g.randf()>.25+passage(x,z)*.5:
+        if distance_canal(x,z)<1.75 or not libre(x,z,.05) or g.randf()>.25+passage(x,z)*.5+(.5 if distance_canal(x,z)<5.0 else 0.0):
             continue
         var genre := g.randi()%teintes.size()
         var plat := genre>=5 and genre<9
@@ -769,8 +773,9 @@ func _herbe(g: RandomNumberGenerator, densite: float) -> void:
             break
         var x := g.randf_range(-bord,bord)
         var z := g.randf_range(-bord,bord)
-        if g.randf()*255.0<_lire(x,z,4) and distance_canal(x,z)>1.7 and libre(x,z,.12):
-            var e := g.randf_range(.45,1.25)
+        var berge := distance_canal(x,z)<7.0 and passage(x,z)<.2
+        if (berge or g.randf()*255.0<_lire(x,z,4)) and distance_canal(x,z)>1.7 and libre(x,z,.12):
+            var e := g.randf_range(.45,1.25)*(1.9 if berge else 1.0)
             places.append(Transform3D(Basis(Vector3.UP,g.randf()*TAU).scaled(Vector3(e,e*g.randf_range(.7,1.3),e)),Vector3(x,hauteur(x,z)-.02,z)))
     if places.is_empty():
         return

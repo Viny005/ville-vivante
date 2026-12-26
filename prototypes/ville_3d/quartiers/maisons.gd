@@ -1,8 +1,9 @@
 extends RefCounted
 ## Maisons de quartier populaire, bâties sur leurs emprises réelles. Repère d'une
 ## maison : origine au centre au niveau du sol, façade vers +Z, largeur selon X.
-const MURS := ["mur_creme","mur_ocre","mur_bleu","mur_vert","mur_rose","mur_blanc","mur_saumon"]
-const TOLES := ["tole_grise","tole_grise","tole_rouille","tole_brune","tole_neuve"]
+## Proportions relevées sur docs/REFERENCES_PHOTOS_DOUALA.md : surtout ciment, blanc et crème.
+const MURS := ["mur_blanc","mur_ciment","mur_creme","mur_blanc","mur_ciment","mur_creme","mur_ocre","mur_saumon","mur_rose","mur_bleu","mur_vert"]
+const TOLES := ["tole_grise","tole_grise","tole_neuve","tole_grise","tole_grise","tole_brune","tole_rouge"]
 const PORTES := ["porte_bleue","porte_verte","porte_brune","porte_rouge"]
 const LINGE := ["linge_a","linge_b","linge_c","linge_d","linge_e","linge_f","linge_b"]
 var b                          ## batisseur.gd
@@ -145,10 +146,10 @@ func _percer(large: float, facade: bool, etage: bool, boutique: bool) -> Array:
                 trous.append(ouverture(c-l,c+l,.98,2.05,"fenetre"))
     return trous
 
-func maison(w: float, d: float, pres_rue: bool) -> float:
+func maison(w: float, d: float, pres_rue: bool, pres_canal := false) -> float:
     var aire := w*d
     b.decalage = Vector2(g.randf(),g.randf())*7.0
-    if aire<15.0:
+    if aire<15.0 or pres_canal and aire<60.0 and g.randf()<float(reglages.baraques):
         return cabane(w,d)
     if aire>95.0 and minf(w,d)>6.5 and g.randf()<float(reglages.etages):
         return immeuble(w,d,1+g.randi()%2+(1 if g.randf()<.25 else 0),pres_rue)
@@ -171,6 +172,8 @@ func maison(w: float, d: float, pres_rue: bool) -> float:
         deux_pans(w,d,h,"parpaing" if nu else peinture)
     if details:
         _abords(w,d)
+        if g.randf()<.30:
+            parabole(Vector3(w*g.randf_range(-.35,.35),h+.35,d*.5-.25))
     return h
 
 func _enseigne(w: float, d: float, h: float) -> void:
@@ -193,7 +196,7 @@ func deux_pans(w: float, d: float, h: float, pignon: String) -> void:
         var e := w
         w = d
         d = e
-    var f := g.randf_range(.26,.40)*d*.5
+    var f := g.randf_range(.17,.29)*d*.5
     var o := g.randf_range(.35,.60)
     var pente := f/(d*.5)
     var t: String = TOLES[g.randi()%TOLES.size()]
@@ -205,6 +208,14 @@ func deux_pans(w: float, d: float, h: float, pignon: String) -> void:
     b.feuille(t,Vector3(-x,y,z),Vector3(x,y,z),Vector3(x,h+f,0),Vector3(-x,h+f,0))
     b.feuille(TOLES[g.randi()%TOLES.size()] if g.randf()<.3 else t,Vector3(x,y,-z),Vector3(-x,y,-z),Vector3(-x,h+f,0),Vector3(x,h+f,0))
     b.boite(t,Vector3(-x,h+f+.005,-.16),Vector3(x,h+f+.03,.16),"gdhar")
+    # Panneaux dépareillés, posés par-dessus les anciens.
+    for k in g.randi_range(0,3):
+        var l := g.randf_range(.9,2.6)
+        var c := g.randf_range(-x,maxf(-x,x-l))
+        var s := 1.0 if g.randf()<.5 else -1.0
+        var bas := Vector3(c if s>0 else c+l,y+.025,s*z)
+        var fin := Vector3(c+l if s>0 else c,y+.025,s*z)
+        b.quad(TOLES[g.randi()%TOLES.size()],bas,fin,Vector3(fin.x,h+f+.025,0),Vector3(bas.x,h+f+.025,0))
     if details:
         for s in [-1.0,1.0]:
             b.boite("bois",Vector3(-x,y-.13,s*z-.012),Vector3(x,y-.005,s*z+.012),"gdabr")
@@ -239,7 +250,7 @@ func _lest(w: float, d: float, h: float, f: float) -> void:
 
 func cabane(w: float, d: float) -> float:
     var h := g.randf_range(2.1,2.4)
-    var m: String = ["tole_brune","tole_rouille","bois","parpaing","parpaing"][g.randi()%5]
+    var m: String = ["bois_gris","bois_gris","bois_gris","tole_rouille","tole_grise","parpaing"][g.randi()%6]
     var i := 0
     for c in cotes(w,d):
         var trous := [ouverture(c[1]*.5-.4,c[1]*.5+.4,.05,1.9,"porte")] if i==0 and c[1]>1.6 else []
@@ -372,6 +383,15 @@ func _abords(w: float, d: float) -> void:
         for x in [-w*.4,w*.35]:
             b.barre("bois",Vector3(x,-.2,c),Vector3(x,y+.06,c),.06)
         _fil_linge(Vector3(-w*.4,y,c),Vector3(w*.35,y,c))
+
+## Antenne parabolique tournée vers le ciel, sur un petit bras.
+func parabole(p: Vector3) -> void:
+    var avant: Transform3D = b.repere
+    b.barre("fer",p-Vector3.UP*.45,p,.04)
+    b.repere = avant*Transform3D(Basis.from_euler(Vector3(deg_to_rad(38),g.randf()*TAU,0)),p)
+    b.rond("parabole",Vector3.ZERO,.06,.42,.13,16)
+    b.barre("fer",Vector3(0,.10,0),Vector3(0,.50,.10),.02)
+    b.repere = avant
 
 func bidon(p: Vector3) -> void:
     var m: String = "bidon_"+["a","b","c"][g.randi()%3]

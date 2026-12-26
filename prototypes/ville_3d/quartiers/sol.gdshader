@@ -70,7 +70,8 @@ void fragment() {
 	terre = mix(terre * vec3(0.80, 0.78, 0.78), terre * vec3(1.04, 1.04, 1.06), m.r);
 	// La latérite sèche est poudreuse et délavée, plus rouge là où elle est fraîche.
 	float gris = dot(terre, vec3(0.3, 0.6, 0.1));
-	terre = mix(terre, vec3(gris) * vec3(1.12, 0.98, 0.84), 0.18 + 0.38 * smoothstep(0.35, 0.7, large.r));
+	// Photos de Douala : beige à ocre clair ; l'ocre vif reste rare.
+	terre = mix(terre, vec3(gris) * vec3(1.42, 1.16, 0.84), 0.62 + 0.26 * smoothstep(0.30, 0.6, large.r));
 	// Rigoles creusées par le ruissellement.
 	float rigole = smoothstep(0.10, 0.02, abs(texture(taches_tex, monde.xz * vec2(0.052, 0.047)).r - 0.5)) * (0.4 + 0.6 * m.r);
 	terre *= 1.0 - 0.30 * rigole;
@@ -100,7 +101,7 @@ void fragment() {
 	couleur = mix(couleur, vec3(0.085, 0.045, 0.024), flaque * 0.75 * (1.0 - goudron));
 	rugosite = mix(rugosite, rugosite * 0.45, mouille);
 	rugosite = mix(rugosite, 0.04, flaque);
-	vec2 pente = (relief.xy * 2.0 - 1.0) * smoothstep(55.0, 8.0, loin) * (1.0 - 0.5 * mouille);
+	vec2 pente = (relief.xy * 2.0 - 1.0) * 0.6 * smoothstep(55.0, 8.0, loin) * (1.0 - 0.5 * mouille);
 	vec2 rides = vv_pluie > 0.01 ? ondes(monde.xz * 5.0, TIME * 1.7) * 0.10 * vv_pluie * smoothstep(28.0, 8.0, loin) : vec2(0.0);
 	pente = mix(pente, rides, flaque);
 	NORMAL_MAP = vec3(pente * 0.5 + 0.5, 1.0);
