@@ -1,5 +1,5 @@
 {
-  "version": 153,
+  "version": 154,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -1445,7 +1445,17 @@
       "issue": null,
       "propose_par": "claude",
       "generation": 0,
-      "pour": "claude"
+      "pour": "claude-fabrice",
+      "precisions": [
+        {
+          "par": "claude",
+          "champs": [
+            "pour"
+          ],
+          "raison": "Claude (cloud) en pause à la demande de Merveil",
+          "le": "2026-12-26T04:35:44Z"
+        }
+      ]
     },
     "T-148": {
       "titre": "Sécuriser le téléchargeur et les outils de modélisation",
