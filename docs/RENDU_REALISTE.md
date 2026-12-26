@@ -4,6 +4,14 @@ Le rendu Forward+ étudié dans `prototypes/banc_rendu` tourne maintenant dans l
 
 Captures réelles du moteur, sans retouche : [avant](visuels/ville-rendu-avant.jpg), [jour](visuels/ville-rendu-jour.jpg), [nuit d'orage](visuels/ville-rendu-nuit.jpg). Les personnages, les véhicules et les volumes d'immeubles sont ceux du prototype.
 
+## Qualité au premier lancement
+
+Au premier lancement avec affichage, sans fichier de configuration F2, le jeu choisit « Basse » si Godot identifie la carte active comme intégrée. Il conserve « Moyenne » pour les autres types, y compris les cartes non identifiées. Il enregistre ce premier choix même si le joueur n’ouvre pas F2.
+
+Pour changer de niveau, ouvrir **F2 → Graphismes → Qualité graphique** puis enregistrer. Un fichier existant empêche tout ajustement automatique, même après un changement de carte. Si la première écriture échoue, le jeu émet un avertissement et réessaie au prochain lancement sans fichier.
+
+Depuis la racine, lancer `godot --headless --path prototypes/ville_3d --script reglages/rendu.gd --quit-after 60`. Ce test simule trois types de cartes et recharge les quatre niveaux F2 dans un fichier temporaire.
+
 ## Fonctionnement
 
 `rendu.gd` est une couche posée par-dessus la ville. `city.gd` garde ses matériaux et ses instances ; la couche les recouvre avec `material_override` ou les masque. Décocher « Rendu réaliste » dans F2 rend l'ancien aspect immédiatement.
@@ -41,5 +49,5 @@ Pour passer à des photos libres (Poly Haven, ambientCG), remplacer les fichiers
 
 ## Limites
 
-- Images par seconde non mesurées : aucune carte graphique ici. La vue de rue demande environ 3 100 appels de dessin, comme avant. Commencer en qualité « moyenne » et mesurer sur la machine cible.
+- La vue de rue demande environ 3 100 appels de dessin, comme avant. Mesurer les images par seconde sur la machine cible avec le niveau initial puis comparer les niveaux dans F2.
 - Les textures sont procédurales. Des photographies de vraies rues de Douala apporteraient davantage de vérité.

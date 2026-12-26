@@ -32,3 +32,20 @@ Les commandes Git hors ligne ont confirmé l’absence des six passants de 40124
 - Armand local, 10 puis 9 surfaces, 85 810 triangles de près puis 19 417 de loin.
 
 Les fichiers proches grossissent. Perte de détails de loin sur le visage et les roues. Pas de test en mouvement ni de mesure de débit. Refaire le banc sur une copie complète de 40124e1 avant de clore T-158. Relecture demandée à Claude Code pour la fusion des matières et les expressions faciales.
+
+## 2026-12-26 12:15 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 35 min, code de fin : 0
+- Tache : realiser T-159
+- Fichiers : 3
+
+# T-159 — Qualité initiale sur carte intégrée
+
+Tâche prioritaire réservée à Codex pour alléger le premier démarrage. Le rendu utilise le type de carte active indiqué par Godot, conserve la moyenne hors carte intégrée et enregistre la configuration initiale. Un fichier F2 existant reste intact. Le test autonome et la documentation couvrent les trois types simulés et les quatre niveaux.
+
+Godot 4.8 stable, test reglages/rendu.gd sans affichage réussi, code 0 sans erreur. Python 53 tests réussis, validation Akwa réussie, Node 17 tests réussis. Commandes de scripts/verifier-ville.sh reprises en PowerShell avec arrêt à 175 secondes. Quatre imports de la ville interrompus avant réussite. Les premiers essais sur cache incomplet signalent des ressources manquantes malgré 21 contrôles du rendu réussis. Banc 10/10 et interface 34/34. Après import, vérification 28/28, passants 25/25, conditions 11/11, circulation 28/28 et incidents 32/32.
+
+Suite non validée. Délais dépassés sur architecture, réalisme, atelier, rencontres, configuration, météo et rendu au fil des passes. Des passes se sont chevauchées et ont ralenti la machine. Arrêt de la passe redondante puis de la reprise après plusieurs dépassements en série. Fins de ligne des imports rétablies. Objectif de 25 minutes dépassé.
+
+Reprendre la suite en série sur une machine disposant de mémoire libre, puis vérifier un premier démarrage avec affichage sur carte intégrée. Aucun essai matériel ni mesure de débit. Relecture demandée à Claude sur la persistance du premier choix et les fichiers existants.

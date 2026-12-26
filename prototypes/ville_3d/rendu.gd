@@ -90,9 +90,23 @@ static func normaliser(candidat: Dictionary) -> Dictionary:
 static func forward_plus() -> bool:
     return RenderingServer.get_current_rendering_method()=="forward_plus"
 
+## Le monde a déjà chargé le fichier F2. Ne jamais remplacer un fichier existant,
+## même ancien ou illisible. Mémoriser aussi le premier démarrage sur GPU dédié.
+static func initialiser_qualite(config, chemin: String, type_gpu: int) -> void:
+    if FileAccess.file_exists(chemin):
+        return
+    if type_gpu == RenderingDevice.DEVICE_TYPE_INTEGRATED_GPU:
+        config.data.graphics.qualite = 0
+    if not config.save_file(chemin):
+        push_warning(config.last_error)
+
 ## À appeler une fois, après la construction de la ville et de la caméra.
 func installer(monde: Node3D) -> void:
     world = monde
+    if not world.test_mode and DisplayServer.get_name() != "headless":
+        var config = world.configuration
+        initialiser_qualite(config, config.FILE, RenderingServer.get_video_adapter_type())
+        reglages.qualite = config.data.graphics.qualite
     var env: Environment = world.scene_environment
     for propriete in ["ambient_light_source","ambient_light_energy","tonemap_mode","tonemap_exposure","glow_enabled","adjustment_enabled","fog_sky_affect","fog_aerial_perspective"]:
         _origine[propriete] = env.get(propriete)
