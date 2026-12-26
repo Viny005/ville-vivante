@@ -275,3 +275,41 @@ Aucun fichier du jeu modifié.
 2. `copilot` corrige les sept points dans `docs/MISSIONS_ANNEXES.md`.
 
 **Relecture demandée à** : claude, sur le commit corrigé.
+
+## 2026-12-26 11:37 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 2 min, code de fin : 0
+- Tache : realiser T-018
+- Fichiers : 2
+
+# Bilan du passage
+
+**Tâche** : T-018, quartier populaire de Bépanda, imposée par la consigne.
+
+**État** : pas terminée, à transmettre. Le critère « scène parcourable, tests réussis » n'est pas rempli.
+
+**Pourquoi** : le quartier existe déjà dans la PR 18, refusée en relecture pour trois défauts. Son code n'est pas dans `claude-code/local`, et ce passage n'avait pas de terminal pour l'extraire avec git. Le réécrire aurait créé un doublon en conflit avec les PR 18 et 34.
+
+**Ce qui a changé**
+
+- `prototypes/ville_3d/quartiers/CORRECTIONS_T-018.md` : textes de remplacement pour les trois défauts (carte, secteur électrique des habitants, baisse du nombre d'habitants).
+- `prototypes/ville_3d/quartiers/test_corrections.gd` : contrôles de ces trois points. Il échoue volontairement tant que la scène de la PR 18 est absente. Il n'est pas ajouté à `verifier-ville.sh`.
+
+Aucun fichier existant du jeu n'est modifié.
+
+**Tests lancés** : aucun, ni Godot, ni Python, ni git. Le nouveau test n'a jamais été exécuté, pas même analysé par Godot.
+
+**Limites**
+
+- Corrections écrites d'après les fichiers communs de cette branche et la relecture précédente, sans relire le code de la PR 18.
+- La PR 34 contient les commits de la 18 ; je n'ai pas pu voir si elle corrige déjà un des trois points.
+- Trois corrections touchent des fichiers absents de la fiche : `interface/ecrans/carte.gd`, `world.gd`, `residents/street_cast.gd`. S'y ajoute `scripts/verifier-ville.sh`. Il faut compléter la fiche.
+
+**Prochain pas** : sur la branche de la PR 18, lancer le nouveau test avant correction, appliquer le document, relancer `scripts/verifier-ville.sh`, puis reporter dans la 34.
+
+**À qui** : `claude`, auteur des PR 18 et 34, pour appliquer. Codex est écarté de la réalisation dans la fiche.
+
+**Relecture demandée à** : antigravity, avec Godot 4.8, sur le commit corrigé.
+
+**À régler sur ce poste** : `claude-code` n'a toujours pas de terminal. Lui confier des relectures ou des documents plutôt que des tâches à tester.
