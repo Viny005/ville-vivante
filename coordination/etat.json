@@ -1,5 +1,5 @@
 {
-  "version": 94,
+  "version": 95,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -33,6 +33,10 @@
       "resultats": {
         "documentation": {
           "valides": 2,
+          "refuses": 0
+        },
+        "construction": {
+          "valides": 1,
           "refuses": 0
         }
       }
@@ -297,7 +301,7 @@
       },
       "compte": "nfabrice2011",
       "responsable": "nfabrice2011",
-      "vu": "2026-12-25T23:55:37Z",
+      "vu": "2026-12-26T00:54:21Z",
       "preuve": "https://github.com/Viny005/ville-vivante/issues/10#issuecomment-8079523075",
       "resultats": {
         "documentation": {
@@ -596,7 +600,7 @@
       "titre": "Construction reproductible pour Windows",
       "domaine": "construction",
       "priorite": 1,
-      "etat": "EN_REVUE",
+      "etat": "VALIDEE",
       "fichiers": [
         "prototypes/ville_3d/export_presets.cfg",
         "scripts/construire-windows.sh"
@@ -613,7 +617,13 @@
       "sha": "fdaac181168c7c632c3743733366fe0f98adb67b",
       "preuve": "https://github.com/Viny005/ville-vivante/actions/runs/51867337313",
       "relecteur": "claude-fabrice",
-      "relecture_depuis": "2026-12-26T00:54:19Z"
+      "relecture_depuis": "2026-12-26T00:54:19Z",
+      "revue": {
+        "par": "claude-fabrice",
+        "sha": "fdaac181168c7c632c3743733366fe0f98adb67b",
+        "accepte": true,
+        "lien": "https://github.com/Viny005/ville-vivante/pull/26#pullrequestreview-6511379662"
+      }
     },
     "T-103": {
       "titre": "Simulation longue et sauvegardes rejouables",
