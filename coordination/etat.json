@@ -1,5 +1,5 @@
 {
-  "version": 93,
+  "version": 94,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -612,7 +612,8 @@
       "reprise": "export local controle, workflow a pousser",
       "sha": "fdaac181168c7c632c3743733366fe0f98adb67b",
       "preuve": "https://github.com/Viny005/ville-vivante/actions/runs/51867337313",
-      "relecteur": "chatgpt"
+      "relecteur": "claude-fabrice",
+      "relecture_depuis": "2026-12-26T00:54:19Z"
     },
     "T-103": {
       "titre": "Simulation longue et sauvegardes rejouables",
