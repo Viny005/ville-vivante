@@ -1,5 +1,5 @@
 {
-  "version": 95,
+  "version": 96,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -531,13 +531,13 @@
       "dependances": [],
       "generation": 0,
       "issue": "https://github.com/Viny005/ville-vivante/issues/17",
-      "vu": "2026-12-26T00:48:04Z",
+      "vu": "2026-12-26T00:55:51Z",
       "porteur": "claude",
       "branche": "claude/project-thread-ilo0s1",
-      "sha": "453109b1214515ac59ff87bbdcc41242e46c1611",
+      "sha": "5e03c1fa069e539f6beac45b6715211d1241d2f6",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/16",
       "relecteur": "claude-fabrice",
-      "relecture_depuis": "2026-12-26T00:48:06Z"
+      "relecture_depuis": "2026-12-26T00:55:51Z"
     },
     "T-008": {
       "titre": "Contexte commun des IA",
