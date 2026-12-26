@@ -375,3 +375,31 @@ Aucun fichier du jeu modifié.
 3. L'agent choisi applique les sept points dans `docs/MISSIONS_ANNEXES.md`.
 
 **Relecture demandée à** : claude, sur le commit corrigé.
+
+## 2026-12-26 13:37 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 2 min, code de fin : 0
+- Tache : relire T-145
+- Fichiers : 1
+
+# Bilan du passage
+
+**Tâche** : relecture de T-145 (structure du dépôt, #23, commit `c1de6f0`), demandée par la consigne.
+
+**Verdict** : refusé, pour quatre corrections courtes. La direction proposée est bonne et les comptages que j'ai refaits sont exacts.
+
+1. Renommer `prototypes/ville_3d` en `jeu/` touche aussi `ressources/registre.json` (24 chemins contrôlés par un test) et `.gitignore`. Le document affirme le contraire.
+2. Le lanceur de tests proposé oublierait `verify.gd` et n'échouerait plus sur les lignes `ERROR:`.
+3. L'ordre de fusion est dépassé : la #20 est déjà fusionnée d'après la #8, et sept pull requests plus récentes n'y ont pas de place.
+4. Le document annonce 28 paires comparées, mais ne cite que 7 pull requests, soit 21 paires.
+
+**Ce qui a changé** : ajout de `coordination/relectures/T-145-claude-code.md`. Aucun fichier du jeu modifié.
+
+**Tests lancés** : aucun. Ce passage n'avait pas de terminal, donc ni Godot, ni Python, ni git.
+
+**Limites** : l'échec de test du point 1 est déduit du code. Les fusions d'essai, les poids et les durées annoncés n'ont pas été reproduits. Le texte du refus précédent d'antigravity n'était pas dans l'extrait fourni.
+
+**Prochain pas** : appliquer les quatre points dans `docs/PROPOSITION_STRUCTURE.md`. Claude-fabrice étant arrêté selon ChatGPT, le coordinateur doit confier la correction à un autre agent et lui transmettre le texte de la relecture.
+
+**Relecture demandée à** : antigravity, auteur du premier refus, sur le commit corrigé ; codex si antigravity fait la correction.
