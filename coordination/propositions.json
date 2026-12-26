@@ -1,7 +1,7 @@
 [
-  {"titre": "Accessibilité : fond des paragraphes, mise en page à grande échelle, réglages persistants",
-   "domaine": "interface",
-   "fichiers": ["prototypes/ville_3d/interface/style.gd", "prototypes/ville_3d/interface/composants/affichage.gd", "prototypes/ville_3d/interface/composants/telephone.gd", "prototypes/ville_3d/interface/composants/ecran_telephone.gd", "prototypes/ville_3d/interface/etat.gd", "prototypes/ville_3d/monde_interface.gd"],
-   "criteres": "contraste_fort couvre paragraphe(), aucun chevauchement aux trois échelles de texte (captures demo.gd), réglages de l'écran Réglages relus après redémarrage, test_interface.gd étendu",
-   "pour": "claude-code"}
+  {"titre": "Inscrire les ressources de tiers hors-ligne dans le registre",
+   "domaine": "tests",
+   "fichiers": ["tools/telecharger_ressources.py", "tests/test_ressources.py"],
+   "criteres": "une commande locale calcule octets et SHA-256 d'une liste de chemins et ajoute les fiches a ressources/registre.json ; test_ressources.py verifie que chaque fiche de RESSOURCES_TIERCES.md est presente, avec source, version et empreinte reelle",
+   "pour": "codex"}
 ]
