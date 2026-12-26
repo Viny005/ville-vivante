@@ -4,7 +4,9 @@ name: Essais demandés par les agents
 # Le résultat est publié en commentaire de la pull request concernée.
 on:
   push:
-    branches: [claude/project-thread-ilo0s1, coordination/agents]
+    # La nouvelle autorité est coordination/etat. Les anciennes branches
+    # gardent leurs essais transitoires, mais le registre ne les valide plus.
+    branches: [coordination/etat, claude/project-thread-ilo0s1, coordination/agents]
     paths: [coordination/essais.json]
 
 permissions:

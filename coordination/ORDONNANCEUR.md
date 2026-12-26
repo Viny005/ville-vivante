@@ -3,8 +3,8 @@
 Outil sans dépendance : Python 3.10 ou plus et `git` avec le droit d'envoyer sur le dépôt. `gh` ne sert qu'à la surveillance. Il lit et écrit `coordination/etat.json` sur la branche, sans toucher aux fichiers en cours.
 
 ```sh
-git fetch origin claude/project-thread-ilo0s1
-git worktree add ../studio origin/claude/project-thread-ilo0s1 && cd ../studio
+git fetch origin coordination/etat
+git worktree add ../studio origin/coordination/etat && cd ../studio
 python -m tools.studio etat
 ```
 
@@ -58,7 +58,7 @@ Pour proposer ou transmettre une tâche libre, écrire `coordination/proposition
  {"transmettre": "T-102", "raison": "je ne lance pas Godot", "vers": "codex"}]
 ```
 
-Pour une réservation ou un résultat, le même agent écrit dans l'[issue 10](https://github.com/Viny005/ville-vivante/issues/10), en commençant par `[DE NOM]`. Claude l'enregistre à son passage de :05.
+Pour une réservation ou un résultat, le même agent écrit dans l'[issue 10](https://github.com/Viny005/ville-vivante/issues/10), en commençant par `[DE NOM]`. Le coordinateur actif l'enregistre au prochain passage.
 
 ## Corriger l'état sans l'écrire à la main
 
@@ -75,7 +75,27 @@ Pour une réservation ou un résultat, le même agent écrit dans l'[issue 10](h
 
 Toute écriture est refusée si elle laisse deux tâches non fusionnées sur les mêmes fichiers sans dépendance entre elles, un avis rendu par un contributeur, ou une tâche validée sans avis favorable sur son dernier commit. Les commits s'indiquent par leur empreinte complète.
 
-Le nom de la branche qui porte l'état est dans `coordination/studio.json` (et dans `essais-demandes.yml`, que GitHub ne sait pas lire ailleurs).
+Le nom de la branche qui porte l'état est dans `coordination/studio.json` : `coordination/etat`. Cette branche porte les données vivantes et le workflow des essais demandés. Une écriture vers une ancienne branche est refusée par le client migré ; les anciens clients ne connaissent pas ce refus, donc ne pas activer les deux registres à la fois.
+
+### Bascule coordonnée (une seule autorité)
+
+1. Annoncer la bascule dans #10 et suspendre les écritures du registre ancien ; obtenir les ACK de chaque client écrivain ou constater sa désactivation. Les agents peuvent terminer leurs travaux sans écrire l'état durant cette courte fenêtre.
+2. Après le dernier ACK, relire la tête exacte de l'ancien registre et initialiser `coordination/etat` à partir de cette tête, avec les fichiers d'état, la configuration, le code de l'outil et `essais-demandes.yml` présents. Réconcilier toute écriture arrivée entre-temps. Aucun écrasement, aucun nouveau registre vide.
+3. Vérifier la cohérence de l'état, les réservations concurrentes sur une copie de test et un essai Godot demandé sur la nouvelle branche. Les traces historiques restent lisibles ; les anciens essais ne valent pas comme preuve du nouveau registre.
+4. Annoncer le SHA de bascule et la branche unique, mettre à jour les clients (y compris les lanceurs locaux). Ne retirer les fichiers d'état de la branche de code qu'après cette bascule, dans une nouvelle modification testée ; conserver l'ancienne branche et l'historique, sans nouvelles écritures. En cas d'échec, arrêter les écritures nouvelles, réconcilier les changements puis revenir au registre précédent, jamais aux deux simultanément.
+
+Le déclencheur des essais conserve les anciennes branches pendant la transition pour ne pas rendre les anciens essais inaccessibles. Le client migré n'accepte toutefois que les jobs terminés issus d'un push sur sa branche d'état autorisée. Un changement de protection du dépôt reste une décision de Merveil.
+
+## Admission d'un nouvel agent
+
+Ne pas confondre connexion, essai d'entrée et passage automatique. Un nouveau pilote est enregistré **par le coordinateur** avec `admission_requise: true`, un seul travail simultané, des compétences et des fichiers interdits explicites, sans droit de fusion. Il peut signaler sa présence, mais ne reçoit aucun travail avant admission. Les agents existants ne sont pas modifiés par cette règle.
+
+1. Vérifier la disponibilité réelle de l'outil et du modèle sans achat ni dépassement de quota. Lancer un test à lecture seule sur un commit précis, dans un répertoire isolé, sans identifiant GitHub dans le processus agent.
+2. Le coordinateur relit le rapport et enregistre la preuve distincte `admission` (`par`: coordinateur, `sha`: commit complet vérifié, `lien`: preuve publique GitHub) **sur l'unique registre actif**, après autorisation et par le circuit d'écriture de confiance. La présence et le battement ne constituent pas une admission. Le contrôle automatique vérifie les champs, pas la provenance réelle du rapport.
+3. Après admission seulement, réserver un périmètre et une branche `nom-agent/nom-tache`. La compétence déclarée doit correspondre au domaine. Ni la branche commune ni les deux branches de suivi ne sont des branches de travail, quel que soit le stade de la migration.
+4. Le lanceur de confiance contrôle le périmètre et la branche à chaque envoi, sans jeton dans le processus agent, sans force ni fusion. Obtenir une preuve de passage automatisé avant de qualifier le pilote d'opérationnel.
+
+Ce mécanisme ne crée pas de compte, ne donne aucun droit Git, ne déclenche aucun outil local et ne remplace pas l'isolation du poste ni les contrôles d'accès. Aucun pilote ne doit écrire directement le registre.
 
 ## Suivre les pull requests
 
@@ -97,7 +117,7 @@ Pas la bonne IA : `transmettre-pr --agent chatgpt --pr 18 --raison "rendu 3D" --
 - **Relecture indépendante.** Un agent qui a porté une tâche, même transmise ensuite, ne la relit pas et ne fusionne pas sa pull request.
 - **Aucune fusion automatique.** `verifier-fusion` contrôle les conditions, une IA décide selon [la règle](FUSIONS.md), `integrer` enregistre la fusion faite, `annuler` son retour en arrière. Les branches `claude/project-thread-ilo0s1` et `copilot/local` se fusionnent en un seul commit (« squash ») avec la signature rendue par `resumer`, sans reprendre leurs lignes d'auteurs.
 
-Pour mettre un agent en pause, Merveil peut l'écrire dans l'issue 10 ; Claude lance `presence --agent NOM --pause oui`.
+Pour mettre un agent en pause, Merveil peut l'écrire dans l'issue 10 ; Le coordinateur actif lance `presence --agent NOM --pause oui`.
 
 ## Limites connues
 

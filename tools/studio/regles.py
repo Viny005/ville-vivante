@@ -22,6 +22,9 @@ COORDINATEUR = "claude"   # tient la liste des tâches libres ; sans droit parti
 PARTAGES = ("prototypes/ville_3d/reglages/registre.gd", "prototypes/ville_3d/world.gd", "prototypes/ville_3d/monde_interface.gd",
             "scripts/verifier-ville.sh", "ressources/registre.json", ".gitignore")
 REPRISES_MAX = 2       # reformulations d'une tâche que tout le monde a transmise
+# Les deux branches restent exclues du travail, avant, pendant et après la bascule.
+BRANCHES_RESERVEES = frozenset(("main", "developpement/regles-missions",
+                              "claude/project-thread-ilo0s1", "coordination/etat"))
 
 
 class Refus(ValueError):
@@ -154,9 +157,31 @@ def valider(etat):
 
 # --- Choix ----------------------------------------------------------------
 
+def admission_constatee(agent):
+    """Les nouveaux agents sont ajoutés avec admission_requise par le coordinateur.
+
+    La preuve distincte est enregistrée par celui-ci, après vérification de l'essai
+    d'entrée. Ce contrôle de forme ne remplace ni cette vérification ni les droits Git.
+    Les agents historiques restent compatibles, sans modifier le registre existant.
+    """
+    if not agent.get("admission_requise"):
+        return True
+    preuve = agent.get("admission")
+    if not isinstance(preuve, dict):
+        return False
+    try:
+        commit_complet(preuve.get("sha"))
+    except Refus:
+        return False
+    par, lien = preuve.get("par"), preuve.get("lien")
+    return (isinstance(par, str) and bool(par.strip()) and isinstance(lien, str)
+            and bool(re.fullmatch(r"https://github\.com/[^/\s]+/[^/\s]+/(?:commit|issues|pull)/[^\s]+", lien)))
+
+
 def disponible(agent, maintenant):
     fin = lire_date(agent.get("quota_jusqua"))
-    return agent.get("connecte", False) and not agent.get("pause") and not (fin and fin > maintenant)
+    return (agent.get("connecte", False) and admission_constatee(agent)
+            and not agent.get("pause") and not (fin and fin > maintenant))
 
 
 def peut_relire(agent, maintenant):
@@ -206,10 +231,15 @@ def interdits(etat, nom, code):
             if any(chevauchent(f, x) for x in _agent(etat, nom).get("interdits", []))]
 
 
+def competent(agent, tache):
+    """Même critère pour la sélection et pour une demande explicite."""
+    return agent.get("competences", {}).get(tache["domaine"], 0) > 0
+
+
 def prenable(etat, nom, code):
-    t = _tache(etat, code)
+    a, t = _agent(etat, nom), _tache(etat, code)
     return (t["etat"] == "PRETE" and nom not in t.get("ecartes", [])
-            and etat["agents"][nom].get("competences", {}).get(t["domaine"], 0) > 0
+            and admission_constatee(a) and competent(a, t)
             and not interdits(etat, nom, code) and not attente(etat, code) and not conflits(etat, code))
 
 
@@ -270,7 +300,8 @@ def choisir_relecteur(etat, code, maintenant, sauf=None):
 
 def proposer(etat, maintenant, agent, titre, domaine, fichiers, criteres, code=None, priorite=2, dependances=(), issue=None, pour=None):
     """Ajoute une tâche que tout agent apte peut prendre. `pour` : agent souhaité, sans exclusivité."""
-    _agent(etat, agent)
+    if not admission_constatee(_agent(etat, agent)):
+        raise Refus(f"{agent} attend son admission")
     if code in etat["taches"]:
         raise Refus(f"{code} existe déjà")
     if not titre.strip() or not criteres.strip():
@@ -327,8 +358,14 @@ def importer(etat, maintenant, agent, propositions):
 
 
 def _branche(etat, agent, code, branche, branche_etat):
-    if not branche or branche in ("main", "developpement/regles-missions", branche_etat):
+    interdites = BRANCHES_RESERVEES | ({branche_etat.casefold()} if branche_etat else set())
+    if (not isinstance(branche, str) or not branche or branche != branche.strip()
+            or branche.casefold() in interdites or branche.casefold().startswith("refs/")):
         raise Refus("une branche dédiée est obligatoire")
+    if _agent(etat, agent).get("admission_requise"):
+        prefixe = agent + "/"
+        if not branche.startswith(prefixe) or not branche[len(prefixe):]:
+            raise Refus(f"une branche dédiée sous {prefixe} est obligatoire")
     for autre, t in etat["taches"].items():
         if autre != code and t.get("branche") == branche and t["etat"] in TENUS and t.get("porteur") != agent:
             raise Refus(f"la branche {branche} sert déjà à {autre}")
@@ -342,6 +379,8 @@ def reserver(etat, maintenant, agent, code, branche, branche_etat=None):
         raise Refus(f"{code} n'est pas libre ({t['etat']}, {t.get('porteur') or 'sans porteur'})")
     if agent in t.get("ecartes", []):
         raise Refus(f"{agent} a déjà transmis {code} ou signalé un blocage, un autre agent doit la prendre")
+    if not competent(a, t):
+        raise Refus(f"{agent} n'a pas la compétence requise pour {t['domaine']}")
     if interdits(etat, agent, code):
         raise Refus(f"{agent} ne peut pas modifier : " + ", ".join(interdits(etat, agent, code)))
     if charge(etat, agent) >= a.get("simultanees", 1):
@@ -386,14 +425,15 @@ def _aptes(etat, code):
     """Agents connectés qui peuvent encore recevoir la tâche. Un quota épuisé est passager, il n'exclut pas."""
     t = _tache(etat, code)
     noms = [n for n, a in etat["agents"].items()
-            if a.get("connecte") and not a.get("pause") and n not in t.get("ecartes", [])
-            and a.get("competences", {}).get(t["domaine"], 0) > 0 and not interdits(etat, n, code)]
+            if a.get("connecte") and admission_constatee(a) and not a.get("pause") and n not in t.get("ecartes", [])
+            and competent(a, t) and not interdits(etat, n, code)]
     return sorted(noms, key=lambda n: (charge(etat, n), -aptitude(etat, n, t["domaine"]), n))
 
 
 def transmettre(etat, maintenant, agent, code, raison, vers=None, generation=None, reprise=None):
     """Passe la tâche à un agent mieux placé. Celui qui transmet ne la reçoit plus : elle ne tourne pas en rond."""
-    _agent(etat, agent)
+    if not admission_constatee(_agent(etat, agent)):
+        raise Refus(f"{agent} attend son admission")
     t = _tache(etat, code)
     if not raison or not raison.strip():
         raise Refus("la raison est obligatoire")
@@ -499,6 +539,8 @@ def inscrire(etat, maintenant, agent, code, branche, sha, preuve, branche_etat=N
         raise Refus(f"{agent} n'est pas disponible")
     if agent in t.get("ecartes", []):
         raise Refus(f"{agent} a déjà transmis {code} ou signalé un blocage, un autre agent doit la prendre")
+    if not competent(a, t):
+        raise Refus(f"{agent} n'a pas la compétence requise pour {t['domaine']}")
     if charge(etat, agent) >= a.get("simultanees", 1):
         raise Refus(f"{agent} a déjà atteint son nombre de tâches")
     if conflits(etat, code):

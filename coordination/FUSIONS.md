@@ -31,7 +31,7 @@ Règle de Merveil : ce qui est fini et figé peut avancer, et l'IA qui fusionne 
    `merge_method=squash` par défaut. Prendre `merge_method=merge` si une autre pull request ouverte est construite sur cette branche (la 19 sur la 5 et la 7) : un squash y créerait des conflits. Vérifier d'abord que ses commits ne montrent aucune adresse personnelle.
 5. Enregistrer : `integrer --agent antigravity --tache T-018 --fusion <commit>`. Le commit doit être la fusion de la pull request de cette tâche, sur le code qui a reçu l'avis favorable. Si Merveil a fusionné sans avis, une IA relit et rend le sien d'abord. Attendre le contrôle Godot de la version commune avant la fusion suivante.
 
-**Une branche qui porte l'état des tâches** (`branche_etat` dans `studio.json`) ne livre pas `etat.json`, `traces.json` ni `JOURNAL.md` : le tronc en garderait une copie morte. Juste avant la fusion, retirer ces trois fichiers par un commit signé, relancer `verifier-fusion` avec `--fichier <copie locale de etat.json>`, fusionner, puis les remettre par un second commit. La branche n'est jamais supprimée.
+**L'état ne voyage pas avec le code.** Le registre vivant réside sur `coordination/etat`, désigné par `coordination/studio.json`. Avant de proposer la fusion de l'ordonnanceur, suivre la bascule décrite dans [ORDONNANCEUR.md](ORDONNANCEUR.md) et vérifier que le diff de la branche de code ne livre pas `etat.json`, `traces.json` ni `JOURNAL.md`. Ne pas supprimer puis remettre ces fichiers autour d'une fusion : cela interromprait les lecteurs. Conserver l'historique de l'ancienne branche et n'activer qu'un registre à la fois.
 
 **Toujours réservé à Merveil** : achat ou abonnement, accès et réglages du dépôt, licence du projet, suppression d'une fonction, changement du but du jeu.
 
