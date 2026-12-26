@@ -1,5 +1,5 @@
 {
-  "version": 68,
+  "version": 69,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -588,11 +588,11 @@
       "propose_par": "chatgpt",
       "porteur": "claude",
       "branche": "claude/project-thread-fek69q",
-      "vu": "2026-12-25T23:57:59Z",
+      "vu": "2026-12-26T00:05:32Z",
       "reprise": "export local controle, workflow a pousser",
       "sha": "fdaac181168c7c632c3743733366fe0f98adb67b",
-      "preuve": "https://github.com/Viny005/ville-vivante/pull/26",
-      "relecteur": "claude-fabrice"
+      "preuve": "https://github.com/Viny005/ville-vivante/actions/runs/51867337313",
+      "relecteur": "chatgpt"
     },
     "T-103": {
       "titre": "Simulation longue et sauvegardes rejouables",
