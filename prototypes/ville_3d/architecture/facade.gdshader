@@ -29,8 +29,8 @@ void fragment() {
 	float grain = texture(salissure, UV * 0.53).b;
 	c *= mix(1.0, 0.84, tache * encrassement);
 	// Peinture écaillée jusqu'au ciment.
-	float nu = smoothstep(1.02, 1.06, tache * 0.75 + grain * 0.42 - 0.16 * sol_en_relief) * ecaillage * encrassement;
-	c = mix(c, vec3(0.27, 0.25, 0.21), nu);
+	float nu = smoothstep(1.02, 1.06, tache * 0.75 + grain * 0.42 - 0.24 * sol_en_relief) * ecaillage * encrassement;
+	c = mix(c, vec3(0.27, 0.25, 0.21), nu * mix(1.0, 0.55, sol_en_relief));
 	// Eau noire sous les dalles.
 	float eau = coule * smoothstep(0.05, 1.0, COLOR.r) * encrassement;
 	// Longues coulures verticales des saisons des pluies.
@@ -39,10 +39,11 @@ void fragment() {
 	c = mix(c, vec3(0.055, 0.050, 0.040), eau * 0.55);
 	// Terre rouge projetée par la pluie sur le premier mètre.
 	float terre = smoothstep(1.15, 0.05, hauteur + (grain - 0.5) * 0.9);
-	c = mix(c, vec3(0.20, 0.085, 0.040), terre * 0.60 * encrassement);
+	c = mix(c, vec3(0.20, 0.085, 0.040), terre * 0.60 * encrassement * (1.0 - 0.7 * attenuation));
 	c *= mix(1.0, 0.66, humidite);
 	ALBEDO = c;
-	AO = o.r;
+	// En façade à l'ombre, l'occlusion des cloques et des pores ferait des points noirs.
+	AO = mix(o.r, 1.0, max(attenuation, 0.85 * sol_en_relief * ecaillage));
 	ROUGHNESS = mix(clamp(o.g + nu * 0.2 + eau * 0.1, 0.0, 1.0), 0.38, humidite * 0.75);
 	METALLIC = o.b * (1.0 - terre);
 	NORMAL_MAP = texture(relief, UV).rgb;

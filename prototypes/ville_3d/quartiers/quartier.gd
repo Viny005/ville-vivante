@@ -195,8 +195,10 @@ func _matieres() -> Dictionary:
     var m := {}
     for nom in FACADES:
         m[nom] = architecture._facade(FACADES[nom][0],Color(FACADES[nom][1]),true)
-        var lissage: float = {"tole":.62,"beton":.75}.get(FACADES[nom][0],0.0)
+        var lissage: float = {"tole":.62,"beton":.93}.get(FACADES[nom][0],.35 if nom=="bois_gris" else 0.0)
         m[nom].set_shader_parameter("attenuation",lissage)
+    # Planches grisées par le soleil et la pluie : la texture de base est brune et neuve.
+    m["bois_gris"].set_shader_parameter("teinte",Color(1.35,1.75,2.2))
     for nom in COULEURS:
         var c: Array = COULEURS[nom]
         var matiere := StandardMaterial3D.new()
