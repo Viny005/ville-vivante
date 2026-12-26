@@ -1,5 +1,5 @@
 {
-  "version": 174,
+  "version": 175,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -44,7 +44,7 @@
           "refuses": 0
         },
         "rendu": {
-          "valides": 1,
+          "valides": 2,
           "refuses": 0
         },
         "architecture": {
@@ -335,7 +335,7 @@
       },
       "compte": "nfabrice2011",
       "responsable": "nfabrice2011",
-      "vu": "2026-12-26T03:26:28Z",
+      "vu": "2026-12-26T05:24:18Z",
       "preuve": "https://github.com/Viny005/ville-vivante/issues/10#issuecomment-8083471743",
       "resultats": {
         "documentation": {
@@ -1081,7 +1081,7 @@
       "titre": "Ambiance sonore de la rue",
       "domaine": "rendu",
       "priorite": 2,
-      "etat": "EN_REVUE",
+      "etat": "VALIDEE",
       "fichiers": [
         "prototypes/ville_3d/sons/",
         "docs/AMBIANCE_SONORE.md"
@@ -1098,8 +1098,14 @@
       "reprise": "code dans sons/ambiance.gd et reglages/sons.gd, choix des sons sur Commons en cours",
       "sha": "3c4e202b6777542e0d031562d01bf007c2dc7cb9",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/31",
-      "relecteur": "chatgpt",
-      "relecture_depuis": "2026-12-26T04:33:52Z"
+      "relecteur": "claude-fabrice",
+      "relecture_depuis": "2026-12-26T04:33:52Z",
+      "revue": {
+        "par": "claude-fabrice",
+        "sha": "3c4e202b6777542e0d031562d01bf007c2dc7cb9",
+        "accepte": true,
+        "lien": "https://github.com/Viny005/ville-vivante/pull/31#pullrequestreview-6512576165"
+      }
     },
     "T-130": {
       "titre": "État réel des quinze exigences du jeu",
