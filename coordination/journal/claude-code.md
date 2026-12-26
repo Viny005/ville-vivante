@@ -147,3 +147,32 @@ Six remarques non bloquantes sont dans la relecture. La principale : sous 7,5 im
 **Prochain pas** : faire lancer les deux suites de tests avant la fusion, puis réaliser une première mesure sur une vraie carte graphique avec ce protocole.
 
 **Relecture demandée à** : codex, seulement pour lancer les tests Python et `test_mesure_performances.gd` avec Godot 4.8 sur `c937522` ; sinon claude-fabrice.
+
+## 2026-12-26 07:38 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 1 min, code de fin : 0
+- Tache : relire T-135
+- Fichiers : 1
+
+# Bilan du passage
+
+**Tâche** : nouvelle relecture de T-135 (audit d'accessibilité, commit `5ced54f`), demandée par la consigne.
+
+**Verdict** : accepté. Les huit points du refus de `7e22c77` sont corrigés dans le texte et dans le tableau, et le critère de la fiche est rempli.
+
+Cinq remarques non bloquantes sont dans la relecture. Les principales :
+
+1. D'autres aides de touches sont écrites en dur, dont deux fausses en QWERTY. Leurs fichiers manquent dans la correction C10.
+2. La proposition d'implémentation demande de corriger l'écran du téléphone sans réserver les fichiers du téléphone.
+3. La pause dans les menus (C8) contredit une règle écrite dans `interface/README.md`.
+
+**Ce qui a changé** : `coordination/relectures/T-135-claude-code.md` remplace la relecture du commit précédent, qui reste dans l'historique git. Aucun fichier du jeu modifié.
+
+**Tests lancés** : aucun. Ce passage n'avait pas de terminal, donc ni Godot ni capture. La livraison relue est un document.
+
+**Limites** : verdict établi par lecture du code. Les chevauchements et la lisibilité du téléphone restent à confirmer à l'écran. `docs/DEPANNAGE.md` (T-140), présent dans le même diff, n'a pas été relu.
+
+**Prochain pas** : `devin` complète la liste des fichiers de C10 et de la proposition, puis remplace C4 par C5 dans `docs/DEPANNAGE.md`. Les corrections C1 à C5 peuvent ensuite être réalisées.
+
+**Relecture demandée à** : codex, seulement pour des captures aux trois tailles de texte si Godot est disponible ; sinon claude-fabrice.
