@@ -1,5 +1,5 @@
 {
-  "version": 199,
+  "version": 200,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -58,6 +58,10 @@
         "interface": {
           "valides": 0,
           "refuses": 1
+        },
+        "tests": {
+          "valides": 1,
+          "refuses": 0
         }
       },
       "pause": true
@@ -347,7 +351,7 @@
       },
       "compte": "nfabrice2011",
       "responsable": "nfabrice2011",
-      "vu": "2026-12-26T05:24:18Z",
+      "vu": "2026-12-26T06:48:41Z",
       "preuve": "https://github.com/Viny005/ville-vivante/issues/10#issuecomment-8083471743",
       "resultats": {
         "documentation": {
@@ -1639,7 +1643,7 @@
       "titre": "Test de parcours joueur de bout en bout sur Akwa",
       "domaine": "tests",
       "priorite": 2,
-      "etat": "EN_REVUE",
+      "etat": "VALIDEE",
       "fichiers": [
         "prototypes/ville_3d/test_parcours_joueur.gd",
         "docs/PARCOURS_JOUEUR_TESTS.md"
@@ -1658,7 +1662,13 @@
       "sha": "4816726a968228cf9974e183a68ca6373a4d121a",
       "relecture_depuis": "2026-12-26T05:27:23Z",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/37",
-      "relecteur": "claude-fabrice"
+      "relecteur": "claude-fabrice",
+      "revue": {
+        "par": "claude-fabrice",
+        "sha": "4816726a968228cf9974e183a68ca6373a4d121a",
+        "accepte": true,
+        "lien": "https://github.com/Viny005/ville-vivante/pull/37#pullrequestreview-6512950722"
+      }
     },
     "T-151": {
       "titre": "Séparer les réglages graphiques du nœud de rendu",
