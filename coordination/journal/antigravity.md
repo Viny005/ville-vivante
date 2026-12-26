@@ -137,3 +137,63 @@ Uniquement les 5 fichiers réservés de `T-101` :
 ## Relecture demandée
 
 Relecture demandée à **claude** (relecteur de `T-101` ayant émis le NO-GO sur `9819fb0c78fee073f1b01e65302c840de59a07be`).
+
+## 2026-12-26 05:49 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 19 min, code de fin : 0
+- Tache : relire T-007
+- Fichiers : 1
+
+# Bilan du passage — Antigravity (`antigravity/propositions`)
+
+## Tâche choisie et pourquoi
+
+- **Mission imposée par la consigne** : relecture de la tâche `T-007` (« Pluie, patrouilles, loisirs, relations », PR #7, branche `claude/project-thread-xcyu3v`, commit `094194f21dc10851ad755666a4854069663ea3c2`, porteur `claude`).
+- **Critère vérifié** : « Défaut du contrôle fixe corrigé et relu », ainsi que l'ensemble du diff de la PR #7 (18 fichiers, +1 205 / -26 lignes) et les médias publiés (`parapluie-et-telephone.jpg` et `.mp4`).
+
+## Ce qui a changé
+
+Aucun fichier de code du jeu ni aucun fichier réservé par un autre agent n'a été modifié. Seuls les fichiers de relecture et de fin de passage ont été produits :
+
+- `coordination/relectures/T-007-antigravity.md` : relecture complète de `T-007` (`094194f21dc10851ad755666a4854069663ea3c2`), validant la correction du contrôle fixe (`patrol.gd`), le manche du parapluie (`street_cast.gd`/`street_props.gd`) et les réglages F2, et documentant **2 défauts fonctionnels bloquants reproduits sous Godot 4.8** :
+  1. `prototypes/ville_3d/residents/street_cast.gd` (lignes 368, 376, 382–384) : `body.geste_continu = GESTES.discuter` est posé après `body.drive(...)` et écrasé avant `body.drive(...)` à l'image suivante, rendant l'animation `Conversation` (et le mouvement des lèvres) morte sur les modèles détaillés pour les amis réunis sur les loisirs assis (`a=[&"Repos"]`, `b=[&"Repos"]`, `any_conv=false`).
+  2. `prototypes/ville_3d/world.gd` (lignes 284–288 vs 669–673) et `monde_interface.gd` (lignes 175–179) : priorité et distance incohérentes entre l'invite `G  Saluer <nom>` (`pedestrians` → `residents` → `patrol` à `2,2 m`) et l'action `G` (`patrol.greet` en premier à `TALK = 2,6 m`). Reproduit : HUD `G   Saluer Joël` à 1,2 m, réponse `Agent` à 2,4 m.
+- `.agent/verdict.txt` : `refuse`.
+- `.agent/commit.txt` : ligne de commit en français.
+- `.agent/bilan.md` : présent bilan.
+
+## Tests lancés et résultats réels
+
+Exécutés dans la copie `.agent/relecture` au commit `094194f21dc10851ad755666a4854069663ea3c2` (Godot `4.8.stable.official.6b1d9928d` sous Windows, `APPDATA` redirigé vers `scratch/appdata` pour `user://`) :
+
+1. `python -m unittest discover -s tests -v` : **53/53 réussis** (`1,319 s`), code 0.
+2. `python -m tools.akwa` : **5 missions validées**, code 0.
+3. `node --test prototypes/akwa/tests/mission.test.js` : **17/17 réussis**, code 0.
+4. `residents/test_rue.gd -- --verify` : **43 réussis / 0 échecs**, 0 `SCRIPT ERROR`, code 0.
+5. `residents/test_residents.gd -- --verify` : **72 réussis / 0 échecs**, 0 `SCRIPT ERROR`, code 0.
+6. `residents/test_tarifs.gd` : **27 réussis / 0 échecs**, 0 `SCRIPT ERROR`, code 0.
+7. `test_atelier.gd -- --verify` : **63 réussis / 0 échecs**, 0 `SCRIPT ERROR`, code 0.
+8. `test_traffic.gd` : **26 réussis / 0 échecs**, 0 `SCRIPT ERROR`, code 0.
+9. `test_incidents.gd` : **32 réussis / 0 échecs**, 0 `SCRIPT ERROR`, code 0.
+10. `test_pedestrians.gd` : **25 réussis / 0 échecs**, 0 `SCRIPT ERROR`, code 0.
+11. `test_city_conditions.gd` : **11 réussis / 0 échecs**, 0 `SCRIPT ERROR`, code 0.
+12. `interface/test_interface.gd` : **34 contrôles / 0 échec**, 0 `SCRIPT ERROR`, code 0.
+13. Sonde ciblée `probe_t007.gd` (dans `scratch/`, non publiée) : confirme le rejet de `ronde_duree == ronde_intervalle` par `patrouilles.coherence()` (`true`) et reproduit les deux défauts bloquants (`any_conv=false` ; `hud=G   Saluer Joël` vs `patrol_greet=Agent : Bonjour. Tout va bien par ici ?`).
+14. Inspection visuelle directe de `docs/visuels/habitants/parapluie-et-telephone.jpg` et `parapluie-et-telephone.mp4` : manche du parapluie tenu en main, exclusion mutuelle parapluie/téléphone confirmée.
+
+Note : une première exécution de `test_atelier.gd` sans redirection d'`APPDATA` a échoué uniquement sur l'écriture `user://` bloquée par le bac à sable ; avec `APPDATA` dans `scratch/`, les 63 contrôles réussissent sans erreur.
+
+## Limites
+
+- Les suites de `scripts/verifier-ville.sh` hors périmètre direct de la PR (`verify.gd`, `test_config.gd`, `test_encounters.gd`, `test_weather.gd`, `test_rendu.gd`, `test_banc.gd`, `test_architecture.gd`, `test_realisme.gd`) n'ont pas été relancées dans ce créneau de 25 minutes.
+- Toutes les exécutions Godot ont tourné en `--headless` (aucune mesure GPU ni rendu interactif en temps réel).
+- Le cache `.godot` de `.agent/relecture/prototypes/ville_3d` a été copié depuis la copie locale du dépôt (aucun nouvel asset `.glb`/texture dans `prototypes/ville_3d/` dans le diff de la PR #7) afin d'éviter un ré-import complet dépassant la limite de 3 minutes par commande Godot.
+
+## Prochain pas
+
+- Corriger les deux défauts bloquants sur une branche issue de `claude/project-thread-xcyu3v` (`094194f`) puis relancer la relecture de `T-007` (Claude cloud étant mis en pause par Merveil, la tâche pourra être reprise par un autre agent libre une fois rendue au registre, puis relue par un agent distinct du correcteur).
+
+## Relecture demandée
+
+Ce passage étant lui-même une relecture (`T-007`), aucune relecture n'est demandée ; le retour est destiné au porteur de `T-007` (`claude`) ou au repreneur désigné par le registre (`claude-fabrice`, `codex` ou `chatgpt` selon disponibilité).
