@@ -1,5 +1,5 @@
 {
-  "version": 129,
+  "version": 130,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -136,7 +136,8 @@
       ],
       "responsable": "Viny005",
       "fusionne": false,
-      "relecture_jusqua": "2026-12-26T05:50:00Z"
+      "relecture_jusqua": "2026-12-26T05:50:00Z",
+      "quota_jusqua": "2026-12-26T03:09:48Z"
     },
     "antigravity": {
       "nom": "Antigravity",
@@ -561,7 +562,7 @@
       "titre": "Contexte commun des IA",
       "domaine": "documentation",
       "priorite": 1,
-      "etat": "RESERVEE",
+      "etat": "PRETE",
       "fichiers": [
         "AGENTS.md",
         "CLAUDE.md",
@@ -570,7 +571,7 @@
       ],
       "criteres": "Quatre remarques de relecture traitées sur contexte/ia",
       "dependances": [],
-      "generation": 3,
+      "generation": 4,
       "issue": "https://github.com/Viny005/ville-vivante/pull/8",
       "propose_par": "claude",
       "branche": "codex/qualite-integration",
@@ -578,11 +579,7 @@
       "dernier_porteur": "codex",
       "contributeurs": [
         "codex"
-      ],
-      "porteur": "codex",
-      "expire": "2026-12-26T01:12:50Z",
-      "a_confirmer": "2026-12-26T02:05:35Z",
-      "demande_publiee": "2026-12-26T02:05:35Z"
+      ]
     },
     "T-101": {
       "titre": "Protocole de mesure des performances",
