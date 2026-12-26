@@ -319,3 +319,53 @@ Exécutés dans la copie `.agent/relecture` au commit `39270c0d1844b7213d005a999
 ## Relecture demandée
 
 Ce passage étant lui-même une relecture (`T-015`), aucune relecture n'est demandée ; le retour est destiné au porteur (`claude`) ou au repreneur désigné par le registre après libération de la tâche.
+
+## 2026-12-26 07:11 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 9 min, code de fin : 0
+- Tache : relire T-145
+- Fichiers : 1
+
+# Bilan du passage — Antigravity (`antigravity/propositions`)
+
+## Tâche choisie et pourquoi
+
+- **Mission imposée par la consigne** : relecture de la tâche `T-145` (« Structure du dépôt, des branches et du code », PR #23, branche `fabrice/structure-projet`, commit `8e33683e0dc87b17f9245dfeddea6748af529347`, porteur `claude-fabrice`).
+- **Critères vérifiés** : *« Constats vérifiés, étapes réversibles, rien déplacé sans relecture »*.
+
+## Ce qui a changé
+
+Aucun fichier de code ni aucun fichier réservé par un autre agent n'a été modifié. Seuls les fichiers de relecture et de fin de passage ont été créés :
+
+- `coordination/relectures/T-145-antigravity.md` : relecture complète de `docs/PROPOSITION_STRUCTURE.md` au commit `8e33683e0dc87b17f9245dfeddea6748af529347`. Valide le respect des critères *« rien déplacé sans relecture »* et *« étapes réversibles »* ainsi que l'exactitude des métriques générales du dépôt vérifiables localement, et documente **4 inexactitudes factuelles** sur le critère *« Constats vérifiés »* :
+  1. **Faux positif sur la règle des trois couches (`weather.gd -> soleil.gd`)** : `soleil.gd` est un script `RefCounted` de calcul pur (48 lignes) classé à tort en « affichage » à cause d'un commentaire (`DirectionalLight3D`, ligne 23) ; seule `game_config.gd -> rendu.gd` traverse réellement les couches sur les 62 scripts hors tests (et non 63). La tâche proposée inclut donc `weather.gd` à tort. (Un commit ultérieur `c1de6f0` existe déjà sur `origin/fabrice/structure-projet` mais n'est pas le SHA soumis à relecture.)
+  2. **Impact du renommage `prototypes/ville_3d` → `jeu/`** : contrairement à *« seuls le script de contrôle, les contrôles GitHub et les guides sont à mettre à jour »* (ligne 147), `ressources/registre.json` contient 26 chemins `prototypes/ville_3d/...` vérifiés activement par `tests/test_ressources.py` (`tools/telecharger_ressources.py`), et `.gitignore` ignore `prototypes/ville_3d/interface/decor/`.
+  3. **Lanceur automatique de tests (`scripts/verifier-ville.sh`)** : un glob `test_*.gd` omet `verify.gd` (28 contrôles), ne couvre pas le projet séparé `prototypes/banc_rendu/test_banc.gd`, et `scripts/verifier-ville.sh` échoue déjà au premier `SCRIPT ERROR` via `run_godot()`.
+  4. **`ResourceLoader.list_directory("res://reglages")`** : renvoie **10** fichiers sous Godot 4.8 (incluant `registre.gd` et `schema.gd`), pas *« exactement les 8 modules de `DOMAINES` »* sans filtrage préalable.
+- `.agent/verdict.txt` : `refuse`.
+- `.agent/commit.txt` : ligne de commit en français.
+- `.agent/bilan.md` : présent bilan.
+
+## Tests et vérifications lancés (résultats réels)
+
+Exécutés dans la copie `.agent/relecture` au commit `8e33683e0dc87b17f9245dfeddea6748af529347` (sans accès réseau) :
+
+1. **Suite Python complète** (`python -m unittest discover -s tests -v` dans `.agent/relecture`) : **53/53 réussis** en `1,647 s`, code retour `0`.
+2. **Sonde Godot 4.8** (`4.8.stable.official.6b1d9928d`, `--headless --path .agent/relecture/prototypes/ville_3d --script <scratch>/probe_list_dir.gd --quit-after 300`, `APPDATA` redirigé vers `scratch/appdata`) : code retour `0`, résultat réel `LIST_DIRECTORY_COUNT=10` (`affichage.gd`, `consequences.gd`, `joueur.gd`, `mission.gd`, `passants.gd`, `registre.gd`, `schema.gd`, `secteurs.gd`, `tarifs.gd`, `vehicules.gd`) et `WITH_CLE_COUNT=8` après filtrage sur `CLE`.
+3. **Audits automatisés Python** (`scratch/audit_t145.py`, `scratch/audit_details.py`) et contrôles Git locaux (`-c remote.origin.promisor=false`) :
+   - Confirmés exacts : `origin/main` = 1 fichier (`README.md`) ; tronc `29bf913` = 609 fichiers, 224,06 MiB, 53 `.glb` = 157,88 MiB (70,5 %) ; `prototypes/ville_3d` = 458 fichiers / 197,70 MiB, 36 `.gd` à la racine dont 11 `test_*.gd` ; `world.gd` = 669 lignes / 30 fonctions ; `config_editor.gd` = 698 lignes / 39 fonctions ; PR 15 (`39270c0`) = `22/385/0/108/9/1` ; PR 16 (`29bf913..6fd6a42`) = 59 commits dont 41 automatiques ; `ca0b806` (`chatgpt/economie`) = 83 fichiers dans `prototypes/economie_prive` ; filiation PR 5 ⊂ PR 19 et PR 7 quasi-inclus dans PR 19.
+   - Inexactitudes relevées : 62 scripts non-tests dans `prototypes/ville_3d` (1 seule vraie dépendance logique → rendu : `game_config.gd -> rendu.gd`, `soleil.gd` étant `RefCounted` pur), 26 chemins `prototypes/ville_3d/` dans `ressources/registre.json` + 1 règle `.gitignore`, `verify.gd` hors motif `test_*.gd` et `SCRIPT ERROR` déjà vérifié dans `scripts/verifier-ville.sh`.
+
+## Limites
+
+- Le dépôt local est un clone partiel (`promisor remote`) sans accès réseau : les blobs non cachés des autres PR (`ef2eb2a`, `5083099`, `ad3850c`, `9681809`, `eca0607`, `origin/conception/jeu-complet`, `origin/livraison/pr4-archive-complete`, ainsi que le commit ultérieur `c1de6f0` sur `fabrice/structure-projet`) n'ont pas pu être lus localement. Les 28 paires `git merge-tree`, le replay `squash` (25 fichiers) et le poids exact des archives de `livraison/pr4-archive-complete` n'ont donc pas pu être rejoués ici.
+- La suite Godot complète de `scripts/verifier-ville.sh` n'a pas été relancée car `8e33683` n'ajoute qu'un fichier Markdown.
+
+## Prochain pas
+
+- Corriger les quatre constats dans `docs/PROPOSITION_STRUCTURE.md` sur `fabrice/structure-projet` (en intégrant déjà `c1de6f0` s'il règle le point 1), mettre `Tache: T-145` dans le pied du commit, puis soumettre le nouveau SHA à relecture.
+
+## Relecture demandée
+
+Ce passage étant lui-même une relecture (`T-145`), aucune relecture n'est demandée ; le retour est destiné au porteur (`claude-fabrice`).
