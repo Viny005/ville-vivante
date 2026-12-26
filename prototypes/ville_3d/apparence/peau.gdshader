@@ -8,6 +8,8 @@ uniform sampler2D orm : hint_default_white, filter_linear_mipmap;
 uniform sampler2D pores : hint_default_black, filter_linear_mipmap_anisotropic, repeat_enable; // xy pente, z creux, w nuance
 uniform float repetition = 58.0;
 uniform float grain : hint_range(0, 2) = 1.0;
+// Carnation propre à chaque personne, sans matière de plus.
+instance uniform float carnation : hint_range(.5, 1.5) = 1.0;
 uniform float brillance : hint_range(0, 2) = 1.0;
 
 void fragment() {
@@ -26,7 +28,7 @@ void fragment() {
     // Marbrures : ni plus claires ni plus foncées en moyenne.
     base *= 1.0 + (large.w - .5) * vec3(.16, .22, .24) * grain;
     base *= 1.0 - creux * .16;
-    ALBEDO = base;
+    ALBEDO = base * mix(vec3(1.0), vec3(carnation), vec3(.85, 1.0, 1.08));
     NORMAL_MAP = vec3(r.xy + pente * grain, r.z);
     NORMAL_MAP_DEPTH = 1.0;
     ROUGHNESS = clamp(rugosite * 1.04 + (large.w - .5) * .22 * grain - .06 * (brillance - 1.0), .28, .9);

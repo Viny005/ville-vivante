@@ -28,7 +28,7 @@ func frames(count: int) -> void:
         await physics_frame
 
 func run() -> void:
-    for modele: String in Visuels.ADULTES.keys()+Visuels.AGENTS.keys()+["junior_ecolier"]:
+    for modele: String in Visuels.ADULTES.keys()+Visuels.AGENTS.keys()+Visuels.HABITANTS.keys():
         var essai: Node3D = Personnage.new()
         root.add_child(essai)
         var complet: bool = Personnage.disponible(modele) and essai.installer(modele)
@@ -179,6 +179,30 @@ func test_monde() -> void:
     maya.habiller("maya")
     var vues: Dictionary = portees.call(maya.realiste)
     check([Matieres.PEAU,Matieres.OEIL,Matieres.CHEVEUX,Matieres.TISSU].all(func(s): return vues.has(s)),"peau, yeux, sourcils et tissu détaillés")
+    var Cast = preload("res://residents/street_cast.gd")
+    var qui := func(corps: String, age: int) -> String: return Cast.modele_pour({"id":1,"corps":corps,"age":age,"niveau":1,"mineur":age<18})
+    check([qui.call("f",10),qui.call("h",10),qui.call("f",16),qui.call("h",16),qui.call("f",70)]==["mireille_ecoliere","junior_ecolier","lyceenne_aicha","lyceen_boris","mami_rose"],"un modèle de son âge pour chaque habitant")
+    var jumeaux: Array = []
+    for i in 3:
+        var p: Node3D = preload("res://personnage_realiste.gd").new()
+        world.add_child(p)
+        p.installer("lyceen_boris" if i==2 else "passant_joel")
+        p.varier(5+i)
+        jumeaux.append(p)
+    var vu := func(p: Node3D, quoi: StringName) -> float: return p.squelette.find_children("*","MeshInstance3D",true,false)[0].get_instance_shader_parameter(quoi)
+    check(vu.call(jumeaux[0],&"virage")!=vu.call(jumeaux[1],&"virage") and jumeaux[0].scale!=jumeaux[1].scale,"deux habitants du même modèle se distinguent")
+    check(vu.call(jumeaux[2],&"virage")==0.0,"l'uniforme scolaire garde ses couleurs")
+    var bouches: Array = [jumeaux[0],jumeaux[1]]
+    bouches[1].position = Vector3(1.2,0,0)
+    for i in 2:
+        bouches[i].regarder(bouches[1-i].global_position)
+        bouches[i].suivre(0.0,&"Conversation",false,false,false)
+    check(bouches[0].a_la_parole()!=bouches[1].a_la_parole(),"en conversation, une personne parle et l'autre écoute")
+    bouches[0].suivre(0.0,&"Repos",false,false,true)
+    bouches[0].regarder(Vector3(9,1,9))
+    check(bouches[0].regard.cible.distance_to(bouches[0].global_position)<2.0,"téléphone en main, le regard descend vers l'écran")
+    for p in jumeaux:
+        p.free()
     var barbu: Node3D = preload("res://personnage_realiste.gd").new()
     world.add_child(barbu)
     barbu.installer("idriss")

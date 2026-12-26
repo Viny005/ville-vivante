@@ -8,6 +8,8 @@ const TANGAGE_MAX := .42
 const CHAMP := 1.75
 var cible: Variant = null   ## Vector3 du monde, ou null
 var poids := 0.0
+var acquiesce := 0.0   ## 0 à 1 : hochements de tête de celui qui écoute
+var _temps := 0.0
 var _lacet := 0.0
 var _tangage := 0.0
 var _saccade := Vector2.ZERO
@@ -48,6 +50,11 @@ func _process_modification_with_delta(delta: float) -> void:
     if part>0.0:
         _tourner(squelette,_cou,_lacet*.25*part,_tangage*.25*part)
         _tourner(squelette,_tete,_lacet*.50*part,_tangage*.50*part)
+    _temps += delta
+    # Deux ou trois petits hochements, puis une pause.
+    var hoche := acquiesce*maxf(0.0,sin(_temps*1.1))*sin(_temps*7.5)*.045
+    if absf(hoche)>.0005:
+        _tourner(squelette,_tete,0.0,hoche)
     for os in _yeux:
         _tourner(squelette,os,_lacet*.25*part+_saccade.x,_tangage*.25*part+_saccade.y)
 

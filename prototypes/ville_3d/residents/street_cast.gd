@@ -177,16 +177,23 @@ func _embody(id: int, already_there: bool, player_position := Vector3.INF) -> vo
     body.collision_layer = 0
     body.active = true
     people.append(body)
+    body.graine = id+1
+    if r.mineur:
+        body.stature = clampf(lerpf(.80, 1.0, (float(r.age)-6.0)/5.0), .80, 1.0)
     if detaille:
         body.habiller(modele_pour(r))
     cast[id] = {"body":body, "but":goal, "lieu":_present[id].lieu, "sens":-signf(start.z) if start.z != 0.0 else 1.0, "part":false, "reaction":"", "reste":0.0, "vers":Vector3.INF, "repos":0.0, "bloque":0.0, "abri":Vector3.INF, "parapluie":null, "etal":null}
 
-## Les filles et les plus de 13 ans gardent la silhouette simple : le seul modèle
-## d'enfant est un écolier, et un modèle d'adulte ne représente jamais un mineur.
+## Un modèle d'adulte ne représente jamais un mineur : écoliers jusqu'à 13 ans,
+## lycéens ensuite.
 static func modele_pour(r: Dictionary) -> String:
     if r.mineur:
-        return "junior_ecolier" if r.corps == "h" and int(r.age) <= 13 else ""
+        if int(r.age) <= 13:
+            return "mireille_ecoliere" if r.corps == "f" else "junior_ecolier"
+        return "lyceenne_aicha" if r.corps == "f" else "lyceen_boris"
     if r.corps == "f":
+        if int(r.age) >= 62:
+            return "mami_rose"
         return "ngo_vendeuse" if int(r.age) >= 45 else FEMMES[int(r.id)%FEMMES.size()]
     if int(r.age) >= 60:
         return "eboa_notable"

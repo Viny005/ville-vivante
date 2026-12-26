@@ -33,6 +33,16 @@ var _expression: StringName
 var _force := 0.0
 var _syllabe := 0.0
 var _demande: StringName
+## Personne représentée : deux habitants qui partagent un modèle diffèrent par la
+## taille, la carnation et les couleurs. 0 : le modèle tel quel.
+var graine := 0
+var stature := 1.0
+## Uniforme scolaire : mêmes couleurs pour tous.
+const UNIFORMES := ["junior_ecolier","mireille_ecoliere","lyceen_boris","lyceenne_aicha"]
+var _nom := ""
+var _ecoute := 0.0   ## retombe vite dès que la conversation s'arrête
+const TOUR := 5.5   ## durée d'un tour de parole, en secondes
+var _lit := false   ## téléphone en main : le regard y descend
 
 static func disponible(modele: String) -> bool:
     return not modele.is_empty() and ResourceLoader.exists(DOSSIER % modele)
@@ -43,6 +53,7 @@ func installer(modele: String) -> bool:
         return false
     var racine := scene.instantiate()
     add_child(racine)
+    _nom = modele
     lecteur = racine.find_children("*","AnimationPlayer",true,false)[0]
     squelette = racine.find_children("*","Skeleton3D",true,false)[0]
     var diffusion := RenderingServer.get_current_rendering_method()=="forward_plus"
@@ -71,6 +82,23 @@ func installer(modele: String) -> bool:
     lecteur.seek(randf()*lecteur.current_animation_length,true)
     _clin = randf_range(.5,5.0)
     return true
+
+## Sans matière ni maillage de plus : le coût d'affichage ne change pas.
+func varier(nouvelle: int) -> void:
+    graine = nouvelle
+    var part: float = Matieres.valeurs.variete if graine>0 else 0.0
+    var alea := RandomNumberGenerator.new()
+    alea.seed = hash(graine)
+    var taille := 1.0+alea.randf_range(-.045,.045)*part
+    var carrure := taille*(1.0+alea.randf_range(-.035,.05)*part)
+    scale = Vector3(carrure,taille,carrure)*stature
+    var reglages := {&"virage":alea.randf_range(-PI,PI)*part,&"passe":alea.randf_range(.12,.72)*part,&"clarte":1.0+alea.randf_range(-.28,.18)*part,&"carnation":1.0+alea.randf_range(-.24,.20)*part}
+    if _nom in UNIFORMES:
+        reglages[&"virage"] = 0.0
+        reglages[&"passe"] = 0.0
+    for maille: MeshInstance3D in squelette.find_children("*","MeshInstance3D",true,false):
+        for nom: StringName in reglages:
+            maille.set_instance_shader_parameter(nom,reglages[nom])
 
 func _creer_telephone() -> void:
     var main := BoneAttachment3D.new()
@@ -104,6 +132,7 @@ func jouer(nom: StringName, fondu: float = .25, cadence: float = 1.0) -> void:
 func suivre(vitesse: float, geste: StringName, blesse: bool, secours: bool, au_telephone: bool) -> void:
     bras_telephone.cible = 1.0 if au_telephone else 0.0
     telephone.visible = au_telephone
+    _lit = au_telephone and not secours
     if secours:
         jouer(&"Besoin_de_secours",.4)
         exprimer(&"douleur",.7)
@@ -111,7 +140,13 @@ func suivre(vitesse: float, geste: StringName, blesse: bool, secours: bool, au_t
     if vitesse<.08 and _rit>0.0 and geste==&"Conversation":
         jouer(&"Rire",.3)
     elif vitesse<.08:
-        jouer(geste if lecteur.has_animation(geste) else &"Repos",.35)
+        # Chacun son tour : celui qui écoute laisse retomber ses mains.
+        if geste==&"Conversation" and not a_la_parole():
+            geste = &"Repos"
+            _ecoute = 1.0
+            jouer(geste,.7)
+        else:
+            jouer(geste if lecteur.has_animation(geste) else &"Repos",.35)
     elif blesse:
         jouer(&"Marche_blesse",.3,vitesse/VITESSE_BLESSE)
     elif _charge and vitesse<1.8:
@@ -121,7 +156,7 @@ func suivre(vitesse: float, geste: StringName, blesse: bool, secours: bool, au_t
         for nom: StringName in ALLURES:
             if absf(ALLURES[nom]-vitesse)<absf(ALLURES[allure]-vitesse):
                 allure = nom
-        jouer(allure,.25,vitesse/ALLURES[allure])
+        jouer(allure,.25,vitesse/(ALLURES[allure]*scale.y))
     if blesse:
         exprimer(&"douleur",.4)
     elif geste==&"Salut" or _demande==&"Rire":
@@ -132,7 +167,17 @@ func suivre(vitesse: float, geste: StringName, blesse: bool, secours: bool, au_t
 ## Point du monde à regarder, ou null pour laisser l'animation seule.
 func regarder(point: Variant) -> void:
     # Une charge sur la tête garde la nuque droite.
-    regard.cible = null if _charge else point
+    regard.cible = null if _charge else telephone.global_position if _lit else point
+
+## Deux personnes face à face se répondent sans se coordonner : elles lisent la
+## même horloge, décalée selon l'endroit, et leur position départage les rôles.
+func a_la_parole() -> bool:
+    if regard.cible==null or _lit:
+        return true
+    var ici := global_position.x+global_position.z*1.7
+    var la: float = regard.cible.x+regard.cible.z*1.7
+    var tour := floori(float(Engine.get_physics_frames())/Engine.physics_ticks_per_second/TOUR+(ici+la)*.13)
+    return posmod(tour,2)==(0 if ici<la else 1)
 
 ## Bassine de marchandises portée sur la tête.
 func porter(oui: bool) -> void:
@@ -229,6 +274,18 @@ func _process(delta: float) -> void:
         _clin = randf_range(2.0,6.0)
     var paupiere := sin(clampf(-_clin/DUREE_CLIN,0.0,1.0)*PI)*AMPLITUDE_CLIN
     var parle := StringName(lecteur.current_animation) in PARLE
+    _ecoute = maxf(0.0,_ecoute-delta*4.0)
+    regard.acquiesce = _ecoute
+    # Une phrase, un silence : la bouche ne bouge pas en continu.
+    var souffle := smoothstep(-.55,.1,sin(_syllabe*.27)+.35*sin(_syllabe*.11)) if parle else 0.0
+    var humeur := _expression
+    var intensite := _force
+    if humeur==&"" and _ecoute>0.0:
+        humeur = &"sourire"
+        intensite = .30+.15*sin(_syllabe*.09)
+    elif humeur==&"" and parle:
+        humeur = &"surprise" if sin(_syllabe*.13)>0.0 else &"sourire"
+        intensite = .28*absf(sin(_syllabe*.13))
     _rit -= delta
     _avant_rire -= delta
     if _avant_rire<0.0:
@@ -241,9 +298,9 @@ func _process(delta: float) -> void:
             var i := visage.find_blend_shape_by_name(nom)
             if i<0:
                 continue
-            var but := _force if nom==_expression else 0.0
+            var but := intensite if nom==humeur else 0.0
             if parle and nom==&"parle_A":
-                but = maxf(0.0,sin(_syllabe))*.6
+                but = maxf(0.0,sin(_syllabe))*.6*souffle
             elif parle and nom==&"parle_O":
-                but = maxf(0.0,sin(_syllabe*.63+1.3))*.45
+                but = maxf(0.0,sin(_syllabe*.63+1.3))*.45*souffle
             visage.set_blend_shape_value(i,move_toward(visage.get_blend_shape_value(i),but,delta*5.0))

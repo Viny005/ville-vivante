@@ -34,6 +34,8 @@ static func regler(nouvelles: Dictionary, arbre: SceneTree = null) -> void:
                 habiller(racine)
             else:
                 _eloigner(racine)
+            if racine.get_parent().has_method("varier") and racine.get_parent().graine>0:
+                racine.get_parent().varier(racine.get_parent().graine)
     for matiere: ShaderMaterial in _faites.values():
         _doser(matiere)
 
@@ -86,6 +88,9 @@ static func _pour(origine: BaseMaterial3D) -> ShaderMaterial:
         m.set_shader_parameter("repetition",genre[1])
         m.set_shader_parameter("duvet",genre[2])
         m.set_shader_parameter("rugosite",genre[3])
+        m.set_shader_parameter("decolore",.35 if genre[0]==TOILE and not "casualsuit" in nom else 1.0)
+        m.set_shader_parameter("garde_jean",1.0 if "casualsuit" in nom else 0.0)
+        m.set_shader_parameter("teinte_gris",.30 if nom.ends_with("suit") and not "casualsuit" in nom else 0.0)
     m.set_shader_parameter("couleur",origine.albedo_texture)
     m.resource_name = nom
     _doser(m)
