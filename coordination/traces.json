@@ -1158,5 +1158,365 @@
   "tache": "aucune",
   "titre": "Fiabiliser l'essai de fusion : distant, numéros, suite, codes de sortie",
   "branche": "fabrice/essai-fusion"
+ },
+ "25abcc04cf89c3539e4aa99a1be3b9862f1dff94": {
+  "date": "2026-12-26T01:00:42Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-005",
+  "titre": "Corriger les gestes des conducteurs et les pannes qui se combinent",
+  "branche": "claude/project-thread-ww9epe"
+ },
+ "3c4e202b6777542e0d031562d01bf007c2dc7cb9": {
+  "date": "2026-12-26T01:00:18Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-129",
+  "titre": "Sons : tester chaque réglage F2, tonnerre en mono, licence du projet",
+  "branche": "claude/project-thread-w383el"
+ },
+ "00f3accdebfcdfddc7cce784d134b0c3e384d038": {
+  "date": "2026-12-26T00:58:00Z",
+  "personne": "nfabrice2011",
+  "verifie": true,
+  "agent": "claude-fabrice",
+  "deduit": false,
+  "tache": "T-148",
+  "titre": "Ignorer .env, *.pem et *.key",
+  "branche": "fabrice/scripts-surs"
+ },
+ "6f3059f42027d147e4c36392443cf0579f53d254": {
+  "date": "2026-12-26T00:58:00Z",
+  "personne": "nfabrice2011",
+  "verifie": true,
+  "agent": "claude-fabrice",
+  "deduit": false,
+  "tache": "T-148",
+  "titre": "Accessoires Blender : pirogue importée de lib.py, plus d'exec",
+  "branche": "fabrice/scripts-surs"
+ },
+ "0ce66fd0502d92f01203ac2022f5fbf88252c6a1": {
+  "date": "2026-12-26T00:58:00Z",
+  "personne": "nfabrice2011",
+  "verifie": true,
+  "agent": "claude-fabrice",
+  "deduit": false,
+  "tache": "T-148",
+  "titre": "Import Douala : dépendances Python figées",
+  "branche": "fabrice/scripts-surs"
+ },
+ "7c88ca88f9a0107e0a8e448e79adb2a14b80b76d": {
+  "date": "2026-12-26T00:57:59Z",
+  "personne": "nfabrice2011",
+  "verifie": true,
+  "agent": "claude-fabrice",
+  "deduit": false,
+  "tache": "T-148",
+  "titre": "Téléchargeur : empreinte du registre, redirections et taille contrôlées",
+  "branche": "fabrice/scripts-surs"
+ },
+ "5e03c1fa069e539f6beac45b6715211d1241d2f6": {
+  "date": "2026-12-26T00:55:19Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-017",
+  "titre": "Laisser un ancien relecteur reprendre une tâche rendue",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "094194f21dc10851ad755666a4854069663ea3c2": {
+  "date": "2026-12-26T00:52:26Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "Mettre le manche du parapluie dans la main affichée",
+  "branche": "claude/project-thread-xcyu3v"
+ },
+ "1dd65fa83cbfb53d5edc404df393604d87546213": {
+  "date": "2026-12-26T00:48:26Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-153",
+  "titre": "docs: exclure les ressources de tiers de la déclaration de contribution",
+  "branche": "claude/declaration-tiers-179824609930887"
+ },
+ "104da71be69ca4ead9ab30c54e9306bc8840a6d1": {
+  "date": "2026-12-26T00:47:59Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-122",
+  "titre": "Protéger les droits d'auteur du jeu et encadrer les contributions (#20)",
+  "branche": "developpement/regles-missions"
+ },
+ "453109b1214515ac59ff87bbdcc41242e46c1611": {
+  "date": "2026-12-26T00:47:09Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-017",
+  "titre": "Fermer les contournements de l'ordonnanceur relevés par claude-fabrice",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "b9beae2b45006bc794493d3793f37e0e98a72525": {
+  "date": "2026-12-26T00:45:17Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-121",
+  "titre": "Bépanda : étiquette « Après » lisible sur la comparaison",
+  "branche": "claude/bepanda-photos"
+ },
+ "0ad0fe8b7f6280ad31985024f78feab058af5fb8": {
+  "date": "2026-12-26T00:44:58Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-121",
+  "titre": "Bépanda : captures avant et après, guide des corrections",
+  "branche": "claude/bepanda-photos"
+ },
+ "fa205ebb3660ca772cf82a3def5046b8a38cfdd5": {
+  "date": "2026-12-26T00:30:16Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-121",
+  "titre": "Bépanda : gris des planches plus sobre",
+  "branche": "claude/bepanda-photos"
+ },
+ "1cdeb0f6440969668dd8593bfca87f7d911b95a9": {
+  "date": "2026-12-26T00:24:58Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-121",
+  "titre": "Bépanda : béton et murs sans points noirs, planches grisées",
+  "branche": "claude/bepanda-photos"
+ },
+ "0aa41b6d79eec20e6ddb21f384b951325dff1a54": {
+  "date": "2026-12-26T00:14:37Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-121",
+  "titre": "Bépanda : premières corrections d'après les photos",
+  "branche": "claude/bepanda-photos"
+ },
+ "bb221368590ae4faeac933a2b4292a80fd5ca28b": {
+  "date": "2026-12-26T00:12:38Z",
+  "personne": "nfabrice2011",
+  "verifie": true,
+  "agent": "claude-fabrice",
+  "deduit": false,
+  "tache": "aucune",
+  "titre": "Ne plus sous-estimer ce qu'un script charge : surestimer ou lister",
+  "branche": "fabrice/dependances"
+ },
+ "8563ab321283af4d080175e0bf7f2b424b43aaf1": {
+  "date": "2026-12-26T00:10:21Z",
+  "personne": "nfabrice2011",
+  "verifie": true,
+  "agent": "claude-fabrice",
+  "deduit": false,
+  "tache": "T-141",
+  "titre": "Essai de fusion : origin/nom lu sur le distant, noms de fichiers non UTF-8",
+  "branche": "fabrice/essai-fusion"
+ },
+ "1a6425503029c924d1aad27fbef0137a9302d41e": {
+  "date": "2026-12-26T00:08:09Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-017",
+  "titre": "Coordination : relectures de la reprise de 01h05",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "672543ff6fe0fde0cf31622bb2a55b546683a15f": {
+  "date": "2026-12-26T00:06:14Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-120",
+  "titre": "Ajouter les photos de référence de Douala et les écarts constatés",
+  "branche": "claude/references-photos-douala"
+ },
+ "8c2ac6eb4facb14d59a636eda0f0c8103220083a": {
+  "date": "2026-12-25T23:58:00Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-017",
+  "titre": "Coordination : PR 26, 30, 31 et 32 au registre, relecteurs répartis",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "9b6facc1d1e378533189b0a0a64a8be8341974ba": {
+  "date": "2026-12-25T23:56:36Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-017",
+  "titre": "Coordination : T-151 attend T-015",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "4f81de02dcd2257ef8456961e52e466d485a4a79": {
+  "date": "2026-12-25T23:56:24Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-017",
+  "titre": "Coordination : suites demandées par claude-fabrice",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "a8440f44cd8ac3752e296c860f2bf73ef0233ae0": {
+  "date": "2026-12-25T23:55:49Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-017",
+  "titre": "Coordination : T-130 et T-146 relues",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "8413ae193f2791307733e9293c7f19955cd10a40": {
+  "date": "2026-12-25T23:55:05Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-017",
+  "titre": "Coordination : T-149 écartée, doublon de T-146",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "3b0b49e95239a5083a4f8e579bda281790041c1e": {
+  "date": "2026-12-25T23:44:29Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-017",
+  "titre": "Coordination : PR 27 à 29 au registre, suites de la revue de sécurité",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "1e4ac2e5e4c2aca741e93f90d4334510a1990f45": {
+  "date": "2026-12-25T23:43:25Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-017",
+  "titre": "Coordination : accès GitHub des agents, PR 23 au registre",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "220516728c256b130adf7633f4319fd9b4bc25fb": {
+  "date": "2026-12-25T23:37:56Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-017",
+  "titre": "Coordination : T-141 et T-142 de claude-fabrice à relire",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "16512bccce73fc140cb638e43a3a3304fca3238d": {
+  "date": "2026-12-25T23:37:31Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-017",
+  "titre": "Coordination : demandes de claude-fabrice, T-105 acceptée, T-017 à relire",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "469e088ed3c00e1f1dc59a080851ff5c785ace06": {
+  "date": "2026-12-25T20:18:41Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-017",
+  "titre": "Coordination : compte GitHub exact de nfabrice2011",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "2555b7b01e5e8d58d381afe2d577574f8b8778f6": {
+  "date": "2026-12-25T20:14:53Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-017",
+  "titre": "Coordination : huit idées de jeu proposées",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "ac7c8f0c08dc1db72f5669e2a55811e94ef9995a": {
+  "date": "2026-12-25T20:11:08Z",
+  "personne": "",
+  "verifie": false,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "Coordination : six tâches proposées, arrivée de nfabrice prévue",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "11194fdc9e90efc1960c6bbe8cbef0640f8aa5ad": {
+  "date": "2026-12-25T20:05:01Z",
+  "personne": "",
+  "verifie": false,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "Coordination : T-014 intégrée, T-019 ajoutée, commits à relire mis à jour",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "dc9d51b87a6dae09aa215ad79cb3158a07197955": {
+  "date": "2026-12-25T20:04:06Z",
+  "personne": "",
+  "verifie": false,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "Coordination : Claude Code connecté, Claude de nfabrice prévu",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "7d348b690923f1d615d341838b9bfac7d55879bb": {
+  "date": "2026-12-25T20:02:13Z",
+  "personne": "",
+  "verifie": false,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "Coordination : Devin connecté, fichiers de T-101 précisés",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "61159b6e05c8360349717c04807879d2e5465f24": {
+  "date": "2026-12-25T19:47:23Z",
+  "personne": "",
+  "verifie": false,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "Coordination : Copilot connecté, guide du joueur proposé",
+  "branche": "claude/project-thread-ilo0s1"
  }
 }
