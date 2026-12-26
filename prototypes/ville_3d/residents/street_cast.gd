@@ -266,10 +266,10 @@ func tick(delta: float, minute: int, player: CharacterBody3D) -> void:
         var waiting := _candidates()
         if not waiting.is_empty():
             _embody(waiting[0], false, player.global_position)
-    _alleger(player.global_position)
     for id in cast.keys():
         _drive(id, delta, player.global_position)
     _check_bump(player)
+    _alleger(player.global_position)
     _check_rescue(delta)
 
 ## Quand la limite baisse, les derniers arrivés s'en vont. Ceux que le joueur ne voit
