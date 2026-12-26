@@ -1,5 +1,5 @@
 {
-  "version": 73,
+  "version": 74,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -1147,10 +1147,11 @@
       ],
       "porteur": "claude-fabrice",
       "branche": "fabrice/essai-fusion",
-      "vu": "2026-12-26T00:08:08Z",
-      "sha": "c12b258fb8e7211a860182d2bd28144c0b6805d8",
+      "vu": "2026-12-26T00:46:25Z",
+      "sha": "8563ab321283af4d080175e0bf7f2b424b43aaf1",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/25",
-      "relecteur": "chatgpt"
+      "relecteur": "codex",
+      "relecture_depuis": "2026-12-26T00:46:25Z"
     },
     "T-142": {
       "titre": "Sommaire des guides",
