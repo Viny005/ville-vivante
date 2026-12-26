@@ -31,13 +31,13 @@ func mesurer() -> void:
 	lignes.append("vue ; qualité ; images/s ; pire image (ms) ; processeur (ms) ; carte graphique (ms) ; appels ; triangles ; mémoire vidéo (Mo)")
 	var monde = load("res://main.tscn").instantiate()
 	root.add_child(monde)
-	monde.set_physics_process(false)
 	await process_frame
 	var vue := root.get_viewport_rid()
 	RenderingServer.viewport_set_measure_render_time(vue,true)
 	for reglage: Array in VUES:
-		_placer(monde,reglage)
 		for niveau: int in niveaux:
+			# Même départ pour chaque qualité ; circulation, passants et pluie continuent.
+			_placer(monde,reglage)
 			var valeurs := Rendu.defaults()
 			valeurs.qualite = niveau
 			monde.rendu.regler(valeurs)

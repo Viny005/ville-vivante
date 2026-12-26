@@ -400,7 +400,7 @@ func _qualite(env: Environment) -> void:
     soleil.shadow_bias = .04 if actif else .1
     soleil.shadow_normal_bias = 1.2 if actif else 2.0
     if world.city.architecture!=null:
-        world.city.architecture.regler_rendu(niveau if actif else 3,actif and niveau>=1 and reglages.facades_detaillees,reglages.relief_murs)
+        world.city.architecture.regler_rendu(niveau if actif else 3,actif and niveau>=1 and reglages.facades_detaillees,reglages.relief_murs if actif else 1.0)
     if DisplayServer.get_name()!="headless":
         RenderingServer.directional_shadow_atlas_set_size([2048,3072,4096,4096][niveau] if actif else 4096,true)
     var vue := get_viewport()

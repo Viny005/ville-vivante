@@ -50,9 +50,9 @@ L'outil de mesure commun du projet est `mesure_performances.gd` (tâche T-101, b
 godot --path prototypes/ville_3d --script res://mesurer_fluidite.gd -- --verify
 ```
 
-L'outil essaie les quatre qualités de jour et sous la pluie de nuit, puis écrit `user://fluidite.txt` : images par seconde, pire image, temps du processeur et de la carte graphique, appels, triangles, mémoire vidéo. Les réglages du joueur ne sont pas touchés.
+L'outil essaie les quatre qualités de jour et sous la pluie de nuit, puis écrit `user://fluidite.txt` : images par seconde, pire image, temps du processeur et de la carte graphique, appels, triangles, mémoire vidéo. Les réglages du joueur ne sont pas touchés. Passants, circulation et pluie continuent pendant la mesure ; appels et triangles varient donc un peu d'un passage à l'autre.
 
-Travail demandé, rue de jour en 1280 × 720 :
+Travail demandé, rue de jour en 1280 × 720, scène figée pour comparer à l'identique :
 
 | Qualité | Appels avant | Appels maintenant | Triangles avant | Triangles maintenant | Mémoire vidéo |
 |---|---|---|---|---|---|
@@ -60,6 +60,8 @@ Travail demandé, rue de jour en 1280 × 720 :
 | Moyenne (défaut) | 3 648 | 3 320 | 2,17 M | 1,96 M | 1,9 Go |
 | Élevée | 4 064 | 3 706 | 2,44 M | 2,44 M | 2,0 Go |
 | Ultra | 4 344 | 3 941 | 2,57 M | 2,57 M | 2,0 Go |
+
+Avec la rue animée, le total est nettement plus haut : environ 2 800 appels en qualité basse et 6 000 en moyenne sur le même point de vue. L'écart vient surtout des personnages et véhicules détaillés affichés près du joueur : c'est le prochain poste à alléger.
 
 La qualité basse coupe l'occlusion, la lumière indirecte, les détails calculés des façades et les ombres des petites pièces, et remplace FSR 2 par un agrandissement simple. Ses murs sont plus plats et plus clairs.
 

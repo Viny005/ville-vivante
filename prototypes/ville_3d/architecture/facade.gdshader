@@ -22,7 +22,8 @@ void vertex() {
 void fragment() {
 	vec3 brute = texture(couleur, UV).rgb;
 	vec3 o = texture(orm, UV).rgb;
-	float force = 1.0;
+	// Le relief s'efface au loin : il scintillait et noircissait les murs.
+	float force = force_relief * smoothstep(55.0, 6.0, length(VERTEX));
 	float pan = 1.0;
 	if (detail > 0.5) {
 		// Seconde lecture, tournée et plus grande : la répétition disparaît.
@@ -32,8 +33,6 @@ void fragment() {
 		// La peinture couvre la matière ; elle passe au soleil par grands pans.
 		brute = mix(fond, brute, grain_matiere);
 		pan = mix(0.88, 1.10, large.r);
-		// Le relief s'efface au loin : il scintillait et noircissait les murs.
-		force = force_relief * smoothstep(55.0, 6.0, length(VERTEX));
 	}
 	vec3 c = brute * teinte * pan;
 	float coule = texture(salissure, UV * vec2(0.45, 0.31)).r;
