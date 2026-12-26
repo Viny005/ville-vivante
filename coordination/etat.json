@@ -1,5 +1,5 @@
 {
-  "version": 159,
+  "version": 160,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -572,8 +572,28 @@
       "etat": "EN_REVUE",
       "fichiers": [
         "tools/studio/",
-        "coordination/",
-        ".github/"
+        "tests/test_studio.py",
+        "tests/navigateur/",
+        ".coderabbit.yaml",
+        ".github/dependabot.yml",
+        ".github/pull_request_template.md",
+        ".github/workflows/controle-godot.yml",
+        ".github/workflows/essai-navigateur.yml",
+        ".github/workflows/essais-demandes.yml",
+        ".github/workflows/securite.yml",
+        ".github/workflows/studio.yml",
+        ".github/workflows/tracabilite.yml",
+        "coordination/ACCUEIL.md",
+        "coordination/FUSIONS.md",
+        "coordination/JOURNAL.md",
+        "coordination/ORDONNANCEUR.md",
+        "coordination/REGISTRE_TACHES.md",
+        "coordination/SUIVI_AGENTS.md",
+        "coordination/TRACABILITE.md",
+        "coordination/essais.json",
+        "coordination/etat.json",
+        "coordination/studio.json",
+        "coordination/traces.json"
       ],
       "criteres": "Critères de l'issue 17 testés et première exécution réelle",
       "dependances": [],
@@ -585,7 +605,17 @@
       "sha": "d950ec98176daa5073ff95292d52535eb35c176a",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/16",
       "relecteur": "claude-fabrice",
-      "relecture_depuis": "2026-12-26T04:38:10Z"
+      "relecture_depuis": "2026-12-26T04:38:13Z",
+      "precisions": [
+        {
+          "par": "claude",
+          "champs": [
+            "fichiers"
+          ],
+          "raison": "Périmètre exact, pour ne pas bloquer les autres workflows",
+          "le": "2026-12-26T04:38:13Z"
+        }
+      ]
     },
     "T-008": {
       "titre": "Contexte commun des IA",
