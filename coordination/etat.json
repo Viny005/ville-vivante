@@ -1,5 +1,5 @@
 {
-  "version": 71,
+  "version": 72,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -25,11 +25,11 @@
         "coordination": 3,
         "personnages": 3
       },
-      "vu": "2026-12-25T23:58:50Z",
-      "preuve": "https://github.com/Viny005/ville-vivante/issues/10#issuecomment-8079579382",
+      "vu": "2026-12-26T00:08:08Z",
+      "preuve": "https://github.com/Viny005/ville-vivante/pull/29#issuecomment-8079753426",
       "responsable": "Viny005",
-      "automatique": "2026-12-25T23:38:47Z",
-      "preuve_automatique": "https://github.com/Viny005/ville-vivante/pull/22#issuecomment-8079220363"
+      "automatique": "2026-12-26T00:08:08Z",
+      "preuve_automatique": "https://github.com/Viny005/ville-vivante/pull/29#issuecomment-8079753426"
     },
     "claude-code": {
       "nom": "Claude Code (ordinateur)",
@@ -299,12 +299,12 @@
           "refuses": 0
         },
         "securite": {
-          "valides": 1,
+          "valides": 2,
           "refuses": 0
         },
         "tests": {
           "valides": 1,
-          "refuses": 0
+          "refuses": 1
         }
       }
     }
@@ -965,15 +965,15 @@
       ],
       "porteur": "claude-fabrice",
       "branche": "fabrice/revue-securite",
-      "vu": "2026-12-25T23:44:29Z",
-      "sha": "c7cc1090cd93ce3c86ecab9285441e4d2d63682d",
+      "vu": "2026-12-26T00:08:08Z",
+      "sha": "39f8e5eebaad7ac783aa4abf50dbe02fa0337f23",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/28",
       "relecteur": "claude",
       "revue": {
         "par": "claude",
-        "sha": "c7cc1090cd93ce3c86ecab9285441e4d2d63682d",
+        "sha": "39f8e5eebaad7ac783aa4abf50dbe02fa0337f23",
         "accepte": true,
-        "lien": "https://github.com/Viny005/ville-vivante/pull/28#issuecomment-8079323403"
+        "lien": "https://github.com/Viny005/ville-vivante/pull/28#issuecomment-8079753678"
       }
     },
     "T-133": {
@@ -1135,8 +1135,8 @@
       ],
       "porteur": "claude-fabrice",
       "branche": "fabrice/essai-fusion",
-      "vu": "2026-12-25T23:37:55Z",
-      "sha": "482384d299ccbd04a560953719fcdba6a0bc54ca",
+      "vu": "2026-12-26T00:08:08Z",
+      "sha": "c12b258fb8e7211a860182d2bd28144c0b6805d8",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/25",
       "relecteur": "chatgpt"
     },
@@ -1232,7 +1232,7 @@
       "titre": "Contrôle des dépendances entre les scripts du jeu",
       "domaine": "tests",
       "priorite": 2,
-      "etat": "VALIDEE",
+      "etat": "RESERVEE",
       "fichiers": [
         "tools/dependances_gd.py",
         "tools/dependances_connues.json",
@@ -1249,16 +1249,17 @@
       ],
       "porteur": "claude-fabrice",
       "branche": "fabrice/dependances",
-      "vu": "2026-12-25T23:44:29Z",
-      "sha": "6519b90052bfaafc42f346b9931d298cc3939fd0",
+      "vu": "2026-12-26T00:08:08Z",
+      "sha": "1b981ae4bf85364b93c51849ce1387bff830e2fa",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/29",
-      "relecteur": "claude",
+      "relecteur": "chatgpt",
       "revue": {
         "par": "claude",
-        "sha": "6519b90052bfaafc42f346b9931d298cc3939fd0",
-        "accepte": true,
-        "lien": "https://github.com/Viny005/ville-vivante/pull/29#issuecomment-8079526086"
-      }
+        "sha": "1b981ae4bf85364b93c51849ce1387bff830e2fa",
+        "accepte": false,
+        "lien": "https://github.com/Viny005/ville-vivante/pull/29#issuecomment-8079753426"
+      },
+      "expire": "2026-12-26T01:38:08Z"
     },
     "T-147": {
       "titre": "Durcir la surveillance et les essais demandés",
