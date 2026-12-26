@@ -1,5 +1,5 @@
 {
-  "version": 81,
+  "version": 82,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -531,8 +531,8 @@
       "branche": "claude/project-thread-ilo0s1",
       "sha": "453109b1214515ac59ff87bbdcc41242e46c1611",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/16",
-      "relecteur": "codex",
-      "relecture_depuis": "2026-12-26T00:48:04Z"
+      "relecteur": "claude-fabrice",
+      "relecture_depuis": "2026-12-26T00:48:06Z"
     },
     "T-008": {
       "titre": "Contexte commun des IA",
