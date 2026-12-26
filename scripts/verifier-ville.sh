@@ -22,6 +22,7 @@ python -m tools.akwa
 node --test prototypes/akwa/tests/mission.test.js
 run_godot --headless --editor --path prototypes/ville_3d --import --quit
 run_godot --headless --path prototypes/ville_3d --script verify.gd -- --verify
+run_godot --headless --fixed-fps 60 --path prototypes/ville_3d --script test_parcours_joueur.gd -- --verify
 run_godot --headless --path prototypes/ville_3d --script test_pedestrians.gd
 run_godot --headless --path prototypes/ville_3d --script test_city_conditions.gd
 run_godot --headless --path prototypes/ville_3d --script test_traffic.gd
