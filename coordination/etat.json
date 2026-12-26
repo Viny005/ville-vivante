@@ -1,5 +1,5 @@
 {
-  "version": 113,
+  "version": 114,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -1003,7 +1003,7 @@
       "titre": "Six missions annexes originales écrites",
       "domaine": "documentation",
       "priorite": 2,
-      "etat": "PRETE",
+      "etat": "RESERVEE",
       "fichiers": [
         "docs/MISSIONS_ANNEXES.md"
       ],
@@ -1011,8 +1011,15 @@
       "criteres": "Étapes, choix, refus possible, lieux fictifs et dialogues ; compatibles avec MISSION_REFERENCE.md ; montants marqués à valider par ChatGPT (VV-08)",
       "issue": null,
       "propose_par": "claude",
-      "generation": 0,
-      "pour": "copilot"
+      "generation": 1,
+      "pour": "copilot",
+      "contributeurs": [
+        "copilot"
+      ],
+      "porteur": "copilot",
+      "branche": "copilot/missions-annexes",
+      "expire": "2026-12-26T03:23:07Z",
+      "vu": "2026-12-26T01:53:07Z"
     },
     "T-132": {
       "titre": "Revue de sécurité des scripts et des contrôles GitHub",
