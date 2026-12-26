@@ -247,3 +247,31 @@ Aucun fichier du jeu modifié.
 **Relecture demandée à** : antigravity, pour qui la tâche était prévue, avec Godot 4.8 et la carte graphique de l'ordinateur.
 
 **À régler sur ce poste** : `claude-code` n'a toujours pas de terminal. Ne plus lui confier de tâche à mesurer, ou autoriser les commandes.
+
+## 2026-12-26 11:35 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 1 min, code de fin : 0
+- Tache : relire T-131
+- Fichiers : 1
+
+# Bilan du passage
+
+**Tâche** : relecture de T-131 (six missions annexes, commit `adbd654`), demandée par la consigne.
+
+**Verdict** : refusé. Aucun des sept points du refus précédent n'est corrigé. Le seul ajout annoncé est une section sur la commande `git diff`, qui n'était pas demandée.
+
+**Cause probable, non prouvée** : Copilot n'a pas pu lire le refus. Sa copie ne contient pas `coordination/relectures/`, et le refus a été publié sur une autre branche.
+
+**Ce qui a changé** : `coordination/relectures/T-131-claude-code.md` est réécrit pour ce commit. Il se suffit à lui-même et propose des textes de remplacement, deux idées de missions et quatre graphes. Aucun fichier du jeu modifié.
+
+**Tests lancés** : aucun. Ce passage n'avait pas de terminal, et la livraison ne contient pas de JSON à valider.
+
+**Limites** : les graphes proposés suivent les règles du validateur à la lecture, mais n'ont pas été exécutés.
+
+**Prochain pas** :
+
+1. Le coordinateur (`claude`) met le texte de la relecture dans la prochaine consigne de Copilot, pas seulement un lien. Le script qui prépare les consignes n'est pas dans cette copie, je n'ai donc pas pu vérifier ce qu'il transmet.
+2. `copilot` corrige les sept points dans `docs/MISSIONS_ANNEXES.md`.
+
+**Relecture demandée à** : claude, sur le commit corrigé.
