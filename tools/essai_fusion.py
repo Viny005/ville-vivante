@@ -5,13 +5,23 @@
     python -m tools.essai_fusion --paires 5 7 9 15 18 19
     python -m tools.essai_fusion --suite 5 7 19         # puis scripts/verifier-ville.sh sur le résultat
 
-Un nombre désigne une pull request ; tout autre mot, une branche ou un commit.
+Un nombre désigne toujours une pull request ; un nom commençant par refs/ est
+pris tel quel (refs/heads/7 pour une branche nommée « 7 ») ; tout autre mot est
+une branche ou un commit. Chaque nom est lu sur le dépôt distant : si celui-ci ne
+répond pas, l'essai s'arrête. Avec --sans-fetch, seules les références locales
+servent, la branche de suivi avant la branche locale.
+
 Les fusions sont calculées en mémoire (git merge-tree). Avec --suite, le résultat
-est posé dans un dossier temporaire, contrôlé, puis effacé. Aucune branche n'est
-créée, déplacée ni envoyée.
+est posé dans un dossier temporaire, contrôlé, puis effacé. Aucune branche, locale
+ou de suivi, n'est créée, déplacée ni envoyée. Seuls changent dans .git : FETCH_HEAD,
+réécrit à chaque lecture du distant, et des objets sans référence (commits d'essai).
+
+Codes de sortie : 0 tout fusionne (et la suite réussit), 1 conflit, 2 erreur de
+l'outil ou de ses arguments, 3 suite en échec.
 """
 import argparse
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -30,6 +40,7 @@ IDENTITE = {
 class Depot:
     def __init__(self, chemin=RACINE, distant="origin"):
         self.chemin, self.distant = Path(chemin), distant
+        self.avis = []  # ce que le rapport doit signaler sur l'origine des commits
 
     def git(self, *args, verifier=True):
         r = subprocess.run(["git", *args], cwd=self.chemin, env={**os.environ, **IDENTITE},
@@ -38,30 +49,64 @@ class Depot:
             raise RuntimeError(f"git {' '.join(args)} : {r.stderr.strip() or r.stdout.strip()}")
         return r
 
-    def resoudre(self, nom, recuperer=True):
-        """Rend le commit d'une pull request (« 5 », « #5 »), d'une branche ou d'un commit."""
-        numero = nom.lstrip("#")
-        if numero.isdigit():
-            source = f"refs/pull/{numero}/head"
-        else:
-            source = f"refs/heads/{nom}"
-        if recuperer and self.distant:
-            r = self.git("fetch", "--quiet", "--no-tags", self.distant, source, verifier=False)
-            if r.returncode == 0:
-                return self.git("rev-parse", "FETCH_HEAD").stdout.strip()
-        for ref in (nom, f"{self.distant}/{nom}"):
+    def locale(self, *refs):
+        """Rend le commit de la première référence locale qui existe, ou None."""
+        for ref in refs:
             r = self.git("rev-parse", "--verify", "--quiet", f"{ref}^{{commit}}", verifier=False)
             if r.returncode == 0:
                 return r.stdout.strip()
-        raise RuntimeError(f"« {nom} » introuvable : ni pull request, ni branche, ni commit")
+        return None
+
+    def resoudre(self, nom, recuperer=True):
+        """Rend le commit d'une pull request (« 5 », « #5 »), d'une branche ou d'un commit.
+
+        Un nombre n'est jamais lu comme un début de SHA : sans pull request, c'est une erreur.
+        """
+        numero = nom.lstrip("#")
+        pr = numero.isdigit()
+        suivi = f"refs/remotes/{self.distant}/" if self.distant else None
+        if pr:
+            source = f"refs/pull/{numero}/head"
+            locales = [source] + ([f"{suivi}pull/{numero}/head", f"{suivi}pr/{numero}"] if suivi else [])
+        elif nom.startswith("refs/"):
+            source, locales = nom, [nom]
+        else:
+            source = f"refs/heads/{nom}"
+            locales = ([suivi + nom] if suivi else []) + [nom]
+        quoi = f"pull request {numero}" if pr else f"« {nom} »"
+
+        if not (recuperer and self.distant):
+            sha = self.locale(*locales)
+            if sha is None:
+                raise RuntimeError(f"{quoi} introuvable dans les références locales")
+            return sha
+        # --refmap= : seul FETCH_HEAD est écrit, aucune branche de suivi ne bouge.
+        r = self.git("-c", f"remote.{self.distant}.followRemoteHEAD=never", "fetch", "--quiet", "--no-tags",
+                     "--refmap=", self.distant, source, verifier=False)
+        if r.returncode == 0:
+            return self.git("rev-parse", "--verify", "FETCH_HEAD^{commit}").stdout.strip()
+        # Référence absente du distant (code 2), ou distant qui n'a pas répondu ?
+        v = self.git("ls-remote", "--exit-code", self.distant, source, verifier=False)
+        if v.returncode != 2:
+            cause = (v.stderr if v.returncode else r.stderr).strip().splitlines()
+            raise RuntimeError(f"{quoi} : le distant « {self.distant} » n'a pas pu être lu"
+                               f" ({cause[0] if cause else 'sans message'}) ;"
+                               " --sans-fetch pour s'en tenir aux références locales")
+        # Le distant a répondu : reste un commit ou une branche jamais envoyée, jamais une branche de suivi.
+        sha = None if pr else self.locale(nom)
+        if sha is None:
+            raise RuntimeError(f"{quoi} introuvable sur « {self.distant} »")
+        self.avis.append(f"« {nom} » est absent de « {self.distant} » : référence locale `{court(sha)}`")
+        return sha
 
     def fusionner(self, base, tete):
         """Fusion en mémoire. Rend (arbre, fichiers en conflit)."""
-        r = self.git("merge-tree", "--write-tree", "--name-only", "--no-messages", base, tete, verifier=False)
-        lignes = r.stdout.splitlines()
-        if r.returncode not in (0, 1) or not lignes:
+        # -z : noms séparés par NUL, sans guillemets ni échappements pour les accents.
+        r = self.git("merge-tree", "--write-tree", "--name-only", "--no-messages", "-z", base, tete, verifier=False)
+        champs = [c for c in r.stdout.split("\0") if c.strip()]
+        if r.returncode not in (0, 1) or not champs:
             raise RuntimeError(f"git merge-tree : {r.stderr.strip()}")
-        return lignes[0], lignes[1:] if r.returncode else []
+        return champs[0].strip(), champs[1:] if r.returncode else []
 
     def commit(self, arbre, parents, message):
         args = ["commit-tree", arbre, "-m", message]
@@ -130,55 +175,81 @@ def rapport_paires(tetes, en_conflit):
     return "\n".join(lignes)
 
 
+def trouver_godot(godot):
+    """Rend le chemin absolu de Godot : la suite tourne dans un autre dossier."""
+    godot = godot or "godot"
+    if os.sep in godot or "/" in godot:
+        trouve = godot if os.path.isfile(godot) and os.access(godot, os.X_OK) else None
+    else:
+        trouve = shutil.which(godot)
+    if not trouve:
+        raise RuntimeError(f"Godot introuvable ou non exécutable : « {godot} » (--godot ou GODOT)")
+    return os.path.abspath(trouve)
+
+
 def lancer_suite(depot, commit, godot):
     """Pose le commit dans un dossier temporaire, lance la suite, efface. Rend le code de sortie."""
+    godot = trouver_godot(godot)
     with tempfile.TemporaryDirectory(prefix="essai-fusion-") as tmp:
         copie = Path(tmp) / "depot"
-        depot.git("worktree", "add", "--quiet", "--detach", str(copie), commit)
+        # Sans les hooks du dépôt : post-checkout n'a rien à faire d'un dossier d'essai.
+        depot.git("-c", f"core.hooksPath={os.devnull}", "worktree", "add", "--quiet", "--detach", str(copie), commit)
+        fiche = Path((copie / ".git").read_text(encoding="utf-8").partition("gitdir:")[2].strip())
         try:
-            env = {**os.environ, **({"GODOT": godot} if godot else {})}
-            return subprocess.run(["bash", "scripts/verifier-ville.sh"], cwd=copie, env=env).returncode
+            return subprocess.run(["bash", "scripts/verifier-ville.sh"], cwd=copie,
+                                  env={**os.environ, "GODOT": godot}).returncode
         finally:
-            depot.git("worktree", "remove", "--force", str(copie), verifier=False)
-            depot.git("worktree", "prune", verifier=False)
+            # Pas de « worktree prune » : il effacerait aussi les autres dossiers de travail absents.
+            r = depot.git("worktree", "remove", "--force", str(copie), verifier=False)
+            if r.returncode and fiche.parent.name == "worktrees":
+                shutil.rmtree(fiche, ignore_errors=True)
 
 
 def nom_lisible(nom):
     return f"#{nom.lstrip('#')}" if nom.lstrip("#").isdigit() else nom
 
 
-def main(argv=None):
+def main(argv=None, depot=None):
     p = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     p.add_argument("tetes", nargs="+", help="pull requests (numéros), branches ou commits, dans l'ordre de fusion")
-    p.add_argument("--base", default=BASE, help=f"branche de départ (défaut : {BASE})")
-    p.add_argument("--methode", choices=("merge", "squash"), default="merge",
-                   help="merge : commit de fusion ; squash : un seul commit par fusion, comme merge_method=squash")
-    p.add_argument("--paires", action="store_true", help="essayer les têtes deux à deux au lieu de les enchaîner")
+    p.add_argument("--base", help=f"branche de départ (défaut : {BASE})")
+    p.add_argument("--methode", choices=("merge", "squash"),
+                   help="merge (défaut) : commit de fusion ; squash : un seul commit par fusion, comme merge_method=squash")
+    p.add_argument("--paires", action="store_true",
+                   help="essayer les têtes deux à deux au lieu de les enchaîner (sans --base, --methode ni --suite)")
     p.add_argument("--suite", action="store_true", help="si tout fusionne, lancer scripts/verifier-ville.sh sur le résultat")
     p.add_argument("--godot", default=os.environ.get("GODOT"), help="chemin de Godot 4.8 pour --suite")
     p.add_argument("--sans-fetch", action="store_true", help="ne pas interroger le dépôt distant")
     a = p.parse_args(argv)
+    if a.paires and (a.suite or a.methode or a.base):
+        p.error("--paires compare les têtes deux à deux : --base, --methode et --suite n'y ont pas de sens")
+    base_nom, methode = a.base or BASE, a.methode or "merge"
 
-    depot = Depot()
+    depot = depot or Depot()
     try:
-        tetes = [(nom_lisible(n), depot.resoudre(n, not a.sans_fetch)) for n in a.tetes]
+        godot = trouver_godot(a.godot) if a.suite else None
+        try:
+            tetes = [(nom_lisible(n), depot.resoudre(n, not a.sans_fetch)) for n in a.tetes]
+            base = None if a.paires else depot.resoudre(base_nom, not a.sans_fetch)
+        finally:
+            for avis in depot.avis:
+                print(f"Attention : {avis}", file=sys.stderr)
         if a.paires:
             en_conflit = paires(depot, tetes)
             print(rapport_paires(tetes, en_conflit))
             return 1 if en_conflit else 0
-        base = depot.resoudre(a.base, not a.sans_fetch)
-        etapes, final = rejouer(depot, base, tetes, a.methode)
-    except RuntimeError as e:
+        etapes, final = rejouer(depot, base, tetes, methode)
+        print(rapport_ordre(base_nom, base, etapes, methode), flush=True)
+        if final is None:
+            return 1
+        if not a.suite:
+            return 0
+        code = lancer_suite(depot, final, godot)
+    except (RuntimeError, OSError) as e:
         print(f"Erreur : {e}", file=sys.stderr)
         return 2
-    print(rapport_ordre(a.base, base, etapes, a.methode))
-    if final is None:
-        return 1
-    if a.suite:
-        code = lancer_suite(depot, final, a.godot)
-        print(f"\nSuite complète sur le résultat : {'réussie' if code == 0 else f'en échec (code {code})'}.")
-        return code
-    return 0
+    print(f"\nSuite complète sur le résultat : {'réussie' if code == 0 else f'en échec (code {code})'}.")
+    return 3 if code else 0
 
 
 if __name__ == "__main__":
