@@ -1,5 +1,5 @@
 {
-  "version": 221,
+  "version": 222,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -527,7 +527,7 @@
       "titre": "Quartier populaire de Bépanda",
       "domaine": "architecture",
       "priorite": 1,
-      "etat": "PRETE",
+      "etat": "EN_REVUE",
       "fichiers": [
         "prototypes/ville_3d/quartiers/",
         "prototypes/ville_3d/architecture/",
@@ -538,11 +538,11 @@
       "dependances": [
         "T-152"
       ],
-      "generation": 5,
+      "generation": 6,
       "issue": "https://github.com/Viny005/ville-vivante/pull/18",
-      "sha": "9681809d233a3931b30566d84ddfc2cbf2dd6dd6",
+      "sha": "8555fadb7de191ccabd696316fc0bdc59797e2ba",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/18",
-      "branche": "claude-code/local",
+      "branche": "claude/quartier-populaire-douala",
       "precisions": [
         {
           "par": "claude",
@@ -553,7 +553,7 @@
           "le": "2026-12-26T00:46:22Z"
         }
       ],
-      "vu": "2026-12-26T10:37:32Z",
+      "vu": "2026-12-26T11:15:53Z",
       "reprise": "commit bb77827083f5a47cb10f0e163a61ab14db361185",
       "dernier_porteur": "claude-code",
       "revue_passee": {
@@ -580,7 +580,10 @@
           "le": "2026-12-26T10:40:22Z"
         }
       ],
-      "pour": "antigravity"
+      "pour": "antigravity",
+      "porteur": "claude",
+      "relecture_depuis": "2026-12-26T11:15:53Z",
+      "relecteur": "antigravity"
     },
     "T-006": {
       "titre": "Direction artistique et sources Blender",
