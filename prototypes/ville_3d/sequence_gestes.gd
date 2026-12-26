@@ -83,7 +83,7 @@ func cadrer() -> void:
     var a: Vector3 = arrivante.realiste.hauteur_yeux()
     var b: Vector3 = attend.realiste.hauteur_yeux()
     var milieu := LIEU+Vector3(0,1.25,.6)
-    exposer(1.35 if temps>=9.5 and temps<13.5 else 1.0)   # visage à contre-jour
+    exposer(1.7 if temps>=9.5 and temps<13.5 else 1.0)   # visage à contre-jour
     if temps<2.6:
         var devant := Vector3(-sin(attend.direction),0,-cos(attend.direction))
         voir(b+devant*1.9+Vector3(0,.05,-.55),b+Vector3(0,-.22,0),32.0)

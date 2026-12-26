@@ -1,6 +1,6 @@
 # Peau, yeux, cheveux et tissus
 
-Matières détaillées des 17 personnages, dans `prototypes/ville_3d/apparence/`. Elles se posent par-dessus les matières des
+Matières détaillées des 21 personnages, dans `prototypes/ville_3d/apparence/`. Elles se posent par-dessus les matières des
 modèles et s'enlèvent dans F2, page « Peau, yeux et tissus ». Aucune règle du jeu n'en dépend.
 
 ![Avant et après au soleil, à l'ombre et le soir](visuels/personnages-vehicules/visages-soleil-ombre-soir.jpg)
@@ -32,6 +32,27 @@ banc volontairement forte sur cette image. « Avant » y désigne la première v
 - Les pores et les fils s'effacent dès qu'ils sont plus fins qu'un pixel, pour éviter le moirage.
 - Fabrication : `tools/modeles/grains.py` (textures), `poils.py` (barbes), `char.py` et `cast.py` (modèles).
 
+## Des habitants différents
+
+Un même modèle sert à plusieurs habitants. Chacun reçoit une graine tirée de son numéro, donc toujours la même apparence :
+taille, nuance de peau, couleur, usure et clarté des vêtements. Les uniformes, les agents et les trois protagonistes ne
+changent pas. Tout passe par des valeurs propres à chaque personne dans les programmes de matière : aucune matière en plus.
+Réglage « Différences entre habitants » dans F2, page « Peau, yeux et tissus » (0 : tous identiques).
+
+Rang de 24 personnes, mode Compatibility : 545 appels de dessin sans ces différences, de 540 à 549 avec.
+
+Quatre modèles ajoutés : `mireille_ecoliere`, `lyceen_boris`, `lyceenne_aicha`, `mami_rose`.
+
+## Gestes et expressions en continu
+
+`a_la_parole()` donne la parole à tour de rôle. La personne qui parle fait des gestes et des phrases ; l'autre écoute,
+sourit et hoche la tête. Téléphone en main, le regard descend vers l'écran.
+
+`sequence_gestes.gd` joue 25 secondes dans la vraie rue : téléphone, marche, arrêt, salut, conversation, au revoir, départ.
+Les deux personnes sont placées et dirigées pour la prise ; les passants trop proches sont masqués.
+
+    godot --path prototypes/ville_3d --fixed-fps 24 --write-movie sortie.avi --script res://sequence_gestes.gd
+
 ## Coût mesuré
 
 Vingt personnages dont seize barbus, un soleil avec ombres, mode Compatibility, sans carte graphique :
@@ -48,4 +69,5 @@ Vingt personnages dont seize barbus, un soleil avec ombres, mode Compatibility, 
 - Les cheveux crépus courts gardent des coques, avec un bord irrégulier aux tempes.
 - Une barbe complète ajoute jusqu'à 33 000 triangles et 5 Mo par modèle. Images par seconde non mesurées.
 - La lumière diffusée sous la peau n'existe qu'en Forward+. En mode Compatibility, le reste s'affiche.
-- Expressions, gestes et vêtements en mouvement : pas encore montrés par une séquence continue.
+- Les vêtements suivent le corps mais ne flottent pas : aucune simulation de tissu.
+- Les lèvres bougent pendant la parole sans suivre des mots précis. Aucune voix enregistrée.

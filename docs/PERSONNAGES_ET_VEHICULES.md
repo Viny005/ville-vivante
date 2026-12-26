@@ -13,7 +13,7 @@
 
 ## Contenu
 
-- **17 personnages** (`modeles/personnages`) : Maya, Idriss, Nadia, onze adultes, Junior, 12 ans, et deux agents. Environ 50 000 à
+- **21 personnages** (`modeles/personnages`) : Maya, Idriss, Nadia, douze adultes, deux enfants, deux adolescents et deux agents. Environ 50 000 à
   87 000 triangles, squelette de 55 os, yeux mobiles, 11 formes de visage (clignement, sourire, surprise, colère,
   tristesse, douleur, peur, quatre positions de bouche).
 - **30 animations chacun** : deux marches, trot, course, marche blessée, repos, conversation, salut, téléphone, danse,
@@ -40,8 +40,8 @@
 - **Nuit** : chaque véhicule détaillé, sauf le vélo, éclaire la route.
 - **Planche de bord** : les surfaces jaunes ont disparu, compteurs et radio sont dessinés.
 
-Junior est séparé des systèmes adultes, conformément à `DECISIONS_RECENTES.md`. Il représente seulement les écoliers de
-13 ans ou moins du module habitants ; les autres mineurs gardent la silhouette simple, jamais un modèle d'adulte.
+Junior est séparé des systèmes adultes, conformément à `DECISIONS_RECENTES.md`. Les mineurs du module habitants ont leurs
+propres modèles (`junior_ecolier`, `mireille_ecoliere`, `lyceen_boris`, `lyceenne_aicha`), jamais un modèle d'adulte.
 
 Matières de peau, yeux, cheveux et tissus : `docs/APPARENCE_PERSONNAGES.md`.
 
@@ -101,7 +101,7 @@ cheveux et les cils en dépendent.
 
 ## Vérifications
 
-`bash scripts/verifier-ville.sh` réussit entièrement, dont 118 contrôles de `test_realisme.gd` et 69 de `test_traffic.gd` : contenu des
+`bash scripts/verifier-ville.sh` réussit entièrement, dont 127 contrôles de `test_realisme.gd` et 69 de `test_traffic.gd` : contenu des
 modèles, bris localisé, réparation, allures, téléphone, éloignement, réglages refusés ou appliqués. Vitesse du pied au
 sol mesurée à 1,04 à 1,05 m/s pour 1,05 attendu sur la marche lente des neuf premiers personnages.
 
