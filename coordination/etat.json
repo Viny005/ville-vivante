@@ -1,5 +1,5 @@
 {
-  "version": 75,
+  "version": 76,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -1265,14 +1265,14 @@
       "vu": "2026-12-26T00:46:27Z",
       "sha": "bb221368590ae4faeac933a2b4292a80fd5ca28b",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/29",
-      "relecteur": "codex",
+      "relecteur": "claude",
       "revue": {
         "par": "claude",
         "sha": "1b981ae4bf85364b93c51849ce1387bff830e2fa",
         "accepte": false,
         "lien": "https://github.com/Viny005/ville-vivante/pull/29#issuecomment-8079753426"
       },
-      "relecture_depuis": "2026-12-26T00:46:27Z"
+      "relecture_depuis": "2026-12-26T00:46:30Z"
     },
     "T-147": {
       "titre": "Durcir la surveillance et les essais demandés",
