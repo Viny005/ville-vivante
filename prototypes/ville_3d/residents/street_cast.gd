@@ -374,7 +374,6 @@ func _drive(id: int, delta: float, player_position: Vector3) -> void:
     if actor.bloque > .8:
         step = Vector2(signf(body.position.x)*WALK_X-body.position.x, signf(step.y)).limit_length(1.0)
     body.drive(step*pace, 0.0, false, delta, false)
-    _show_props(id, step == Vector2.ZERO)
     if step == Vector2.ZERO:
         var mate := _mate(id) if actor.reste == 0.0 else -1
         if mate >= 0 and _flat(cast[mate].body.position, body.position) < 2.2:
@@ -390,6 +389,15 @@ func _drive(id: int, delta: float, player_position: Vector3) -> void:
         _pose(body, pose)
     elif pose in ["porter", "proteger", "parapluie"]:
         _pose(body, pose)
+    _show_props(id, step == Vector2.ZERO)   # après la pose : la main est à sa place
+
+## Où se trouve la main droite affichée. Sur le modèle détaillé, le bras levé est
+## ajouté après l'animation : seule l'attache de la main le suit, pas la pose
+## lue dans le squelette.
+static func _right_hand(body: CharacterBody3D) -> Vector3:
+    if body.realiste != null and body.realiste.visible and body.realiste.squelette.find_bone("hand_r") >= 0:
+        return body.realiste.telephone.get_parent().global_position
+    return body.right_forearm.global_transform*Vector3(0, -.29, 0)
 
 ## Parapluie à la main, étal devant le vendeur et bâche sous la pluie.
 func _show_props(id: int, still: bool) -> void:
@@ -403,15 +411,21 @@ func _show_props(id: int, still: bool) -> void:
     if actor.parapluie != null:
         actor.parapluie.visible = open
         if open:
-            var hand: Vector3 = body.right_forearm.global_transform*Vector3(0, -.29, 0)
-            if body.realiste != null and body.realiste.visible:
+            if body.realiste != null:
                 body.realiste.bras_telephone.cible = 1.0   # même bras levé que pour le téléphone
-                var bones: Skeleton3D = body.realiste.squelette
-                hand = bones.global_transform*bones.get_bone_global_pose(bones.find_bone("hand_r")).origin
-            # Le manche penche vers l'épaule : la toile reste au-dessus de la tête.
-            var top: Vector3 = body.global_position+Vector3(0, 1.80*body.figure.scale.y+.24, 0)
+            var hand := _right_hand(body)
+            # Le manche penche un peu vers l'épaule : la toile couvre la tête sans
+            # se coucher en arrière, même quand le bras est tendu devant.
+            var top: Vector3 = body.global_position.lerp(hand, .55)
+            top.y = body.global_position.y+1.80*body.figure.scale.y+.24
             var up := (top-hand).normalized()
             actor.parapluie.global_transform = Transform3D(Basis(Quaternion(Vector3.UP, up)), top-up*Props.CANOPY)
+            Props.fit_shaft(actor.parapluie, top.distance_to(hand))
+    # Le téléphone n'apparaît qu'avec le geste, donc jamais avec le parapluie.
+    var calling: bool = body.geste_continu == GESTES.telephone and not open
+    body.phone.visible = calling
+    if body.realiste != null:
+        body.realiste.telephone.visible = calling
     var selling: bool = still and sim.life.etals and state.get("activite", "") in SELLING
     if selling and actor.etal == null:
         actor.etal = Props.stall(id)

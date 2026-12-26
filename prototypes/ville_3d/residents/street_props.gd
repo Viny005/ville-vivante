@@ -27,8 +27,9 @@ static func umbrella(id: int) -> Node3D:
     var shaft := CylinderMesh.new()
     shaft.top_radius = .008
     shaft.bottom_radius = .008
-    shaft.height = 1.14
-    _mesh(root, shaft, Vector3(0, .47, 0), Color("#3b3b3b"))
+    shaft.height = 1.0
+    _mesh(root, shaft, Vector3(0, .54, 0), Color("#3b3b3b"))
+    root.get_child(0).name = "Manche"
     var cloth := CylinderMesh.new()
     cloth.top_radius = .02
     cloth.bottom_radius = .56
@@ -38,6 +39,14 @@ static func umbrella(id: int) -> Node3D:
     cloth.cap_bottom = false
     _mesh(root, cloth, Vector3(0, CANOPY, 0), CLOTHS[id%CLOTHS.size()])
     return root
+
+## Le manche dépasse à peine sous la main, à reach mètres sous la toile. La main
+## n'est pas à la même hauteur d'un modèle à l'autre.
+static func fit_shaft(root: Node3D, reach: float) -> void:
+    var bottom := CANOPY-reach-.08
+    var shaft: Node3D = root.get_node("Manche")
+    shaft.position.y = (bottom+CANOPY+.10)*.5
+    shaft.scale.y = CANOPY+.10-bottom
 
 ## Bâche souple : bombée sur la marchandise, tombante et froissée au bord.
 static func _tarp(id: int) -> ArrayMesh:

@@ -160,10 +160,54 @@ func rain_in_street() -> void:
     cast._embody(walker, true)
     cast._drive(walker, 1.0/60.0, world.actor().global_position)
     check(cast.cast[walker].parapluie != null and cast.cast[walker].parapluie.visible, "le parapluie est ouvert")
+    await umbrella_hand(walker)
     cast._release(walker)
     cast.sim.set_rain(0.0)
     await street(3.0)
     check(cast.cast.values().all(func(a): return a.parapluie == null or not a.parapluie.visible), "les parapluies se ferment quand la pluie cesse")
+
+func act(id: int, seconds: float, change: Dictionary, still: bool = false) -> void:
+    var cast = world.residents
+    cast._present[id].merge(change, true)
+    if still:
+        cast.cast[id].but = cast.cast[id].body.position
+    for _i in int(seconds*60.0):
+        cast._drive(id, 1.0/60.0, world.actor().global_position)
+        await process_frame
+        await physics_frame
+
+## Écart entre la main affichée et le manche.
+func grip(id: int) -> float:
+    var actor: Dictionary = world.residents.cast[id]
+    var shaft: Transform3D = actor.parapluie.get_node("Manche").global_transform
+    var hand: Vector3 = world.residents._right_hand(actor.body)
+    return hand.distance_to(Geometry3D.get_closest_point_to_segment(hand, shaft*Vector3(0, -.5, 0), shaft*Vector3(0, .5, 0)))
+
+## Le modèle détaillé lève le bras après l'animation : le manche doit le suivre.
+func umbrella_hand(id: int) -> void:
+    var cast = world.residents
+    var body: CharacterBody3D = cast.cast[id].body
+    check(body.habiller(cast.modele_pour(cast.sim.resident(id))), "modèle détaillé chargé")
+    var arm = body.realiste.bras_telephone
+    var phone = body.realiste.telephone
+    await act(id, 1.0, {})
+    var walking := grip(id)
+    var bones: Skeleton3D = body.realiste.squelette
+    var attached: Vector3 = phone.get_parent().global_position
+    var raw: Vector3 = bones.global_transform*bones.get_bone_global_pose(bones.find_bone("hand_r")).origin
+    check(walking < .03 and attached.distance_to(raw) > .1 and not phone.visible, "la main affichée tient le manche en marchant (%.3f m)" % walking)
+    body.montrer_detail(false)
+    await act(id, .5, {})
+    var far := grip(id)
+    body.montrer_detail(true)
+    await act(id, .5, {})
+    check(far < .03 and grip(id) < .03, "le manche reste en main quand le niveau de détail change")
+    await act(id, .5, {"activite":"tenir_callbox", "pose":"telephone", "parapluie":false}, true)
+    check(not cast.cast[id].parapluie.visible and phone.visible and arm.melange == 0.0, "le téléphone remplace le parapluie, jamais les deux")
+    await act(id, .5, {"activite":"trajet", "pose":"aucune"})
+    check(not phone.visible and arm.melange == 0.0, "l'appel fini, le bras revient au repos")
+    await act(id, .5, {"activite":"trajet_parapluie", "pose":"parapluie", "parapluie":true})
+    check(grip(id) < .03 and not phone.visible, "la pluie revient, le parapluie aussi")
 
 func friends_in_street() -> void:
     var cast = world.residents
