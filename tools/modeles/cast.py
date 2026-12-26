@@ -5,12 +5,24 @@ import char, anims, mh
 from char import OUT, TEX, wax, hexrgb, B3
 from PIL import Image
 import hair
+def pantalon(src, S):
+    """masque du pantalon : pièces du patron (îlots UV) dont le centre est sous la taille"""
+    from PIL import ImageDraw
+    from scipy.sparse import coo_matrix
+    from scipy.sparse.csgraph import connected_components
+    from scipy.ndimage import distance_transform_edt
+    m, a = mh.pack(f'proxies/outfit_{src}.pack'); uv = a['uvs'].reshape(-1, 2); f = np.array(a['faceUVs']).reshape(-1, 4).astype(int); fv = np.array(a['faceVerts']).reshape(-1, 4).astype(int); n = len(uv)
+    _, lab = connected_components(coo_matrix((np.ones(f.size), (f.ravel(), np.roll(f, 1, 1).ravel())), (n, n)), directed=False)
+    p, _, _ = mh.fit(m, a, mh.body(mh.macro(.5, 27, .5, .5, .5, .5))); y = p[:, 1]; im = Image.new('L', (S, S)); d = ImageDraw.Draw(im); hip = char.groups()['joint-pelvis']; yh = mh.body(mh.macro(.5, 27, .5, .5, .5, .5))[hip].mean(0)[1]
+    for k in np.unique(lab[f[:, 0]]):
+        q = lab[f[:, 0]] == k; bas = y[fv[q]].mean() < yh-1.
+        for t in uv[f[q]]: d.polygon([(float(u*S), float((1-v)*S)) for u, v in t], fill=2 if bas else 1)
+    g = np.asarray(im); return g[tuple(distance_transform_edt(g == 0, return_distances=False, return_indices=True))] == 2
 def recolor(srcname, dst, shirt=None, pants=None, kind='A', denim=True, dgain=(1,1,1)):
     s = np.asarray(Image.open(TEX+f'outfit_{srcname}_solid.jpg').convert('RGB').resize((2048, 2048), Image.LANCZOS)).astype(np.float32)/255
     o = np.asarray(Image.open(TEX+f'outfit_{srcname}.jpg').convert('RGB').resize((2048, 2048), Image.LANCZOS)).astype(np.float32)/255
     h, w = s.shape[:2]; y, x = np.mgrid[0:h, 0:w]; y = y/h; x = x/w
-    P = {'A': (y > .42) & (x < .76) & ~((x > .705) & (y > .56)), 'B': (y < .59) & (x < .815) & (x > .05) & ~((x < .125) & (y > .24)) & ~((x > .425) & (x < .475) & (y > .26)) & ~((x > .77) & (y > .19)) & ~((x > .53) & (y > .553)) }[kind]
-    if kind == 'A': sat = (o.max(2)-o.min(2))/np.maximum(o.max(2), .01); P |= (y > .5) & (x > .66) & (x < .78) & (sat < .62) & (o.max(2) > .1); P &= ~((x > .69) & (y > .5) & (sat > .7))
+    P = pantalon(srcname, h)
     l = s.mean(2, keepdims=True); l = l/np.median(l[~P]); l = np.where(l > .9, 1+(l-1)*(.0 if kind == 'A' else 1.), l)
     r = np.random.default_rng(1).random((h, w, 1))*.06+.97
     out = l*hexrgb(shirt)*r if shirt else o.copy()
@@ -106,15 +118,18 @@ def kaba(n, c, arm, tex):
         w = np.zeros((len(ob.data.vertices), len(char.WN)), np.float32); w[:, I('head')] = 1; char.bind(ob, w, arm)
     return [o]+objs
 def make(id, anim=True):
-    d = dict(CAST[id]); d['id'] = id; r = np.random.default_rng(sum(map(ord, id))*7); ci = dict(d['cibles'])
+    d = dict(CAST[id]); d['id'] = id; r = np.random.default_rng(sum(map(ord, id))*7); ci = dict(d['cibles']); r2 = np.random.default_rng(sum(map(ord, id))*13)
     PAIRS = [('nose/nose-scale-horiz', 'decr', 'incr'), ('nose/nose-scale-vert', 'decr', 'incr'), ('nose/nose-point', 'down', 'up'), ('nose/nose-width3', 'decr', 'incr'), ('nose/nose-hump', 'decr', 'incr'), ('nose/nose-trans', 'down', 'up'), ('mouth/mouth-scale-horiz', 'decr', 'incr'), ('mouth/mouth-scale-vert', 'decr', 'incr'), ('mouth/mouth-lowerlip-volume', 'decr', 'incr'), ('mouth/mouth-trans', 'down', 'up'), ('chin/chin-height', 'decr', 'incr'), ('chin/chin-prominent', 'decr', 'incr'), ('chin/chin-width', 'decr', 'incr'), ('forehead/forehead-scale-vert', 'decr', 'incr'), ('eyebrows/eyebrows-angle', 'down', 'up'), ('eyebrows/eyebrows-trans', 'down', 'up'), ('head/head-scale-vert', 'decr', 'incr'), ('neck/neck-scale-horiz', 'decr', 'incr')]
     for a, lo, hi in PAIRS:
         v = float(np.clip(r.normal(0, .38), -.75, .75)); k = f'{a}-{hi if v > 0 else lo}'
+        if a == 'eyebrows/eyebrows-angle': v = float(np.clip(v, -.15, .15))   # pas de colère au repos
         if a+'-'+lo not in ci and a+'-'+hi not in ci: ci[k] = abs(v)
     for a, lo, hi in [('eyes/%s-eye-corner1', 'down', 'up'), ('eyes/%s-eye-height2', 'decr', 'incr'), ('eyes/%s-eye-trans', 'in', 'out'), ('eyes/%s-eye-scale', 'decr', 'incr'), ('cheek/%s-cheek-bones', 'decr', 'incr'), ('cheek/%s-cheek-volume', 'decr', 'incr'), ('ears/%s-ear-wing', 'decr', 'incr')]:
         v = float(np.clip(r.normal(0, .34), -.6, .6))
-        for sd in 'lr': k = f'{a % sd}-{hi if v > 0 else lo}'; ci.setdefault(k, abs(v))
-    e = 'expression/units/african/'; ci[e+'mouth-corner-puller'] = d.get('humeur', .16); ci[e+'eyebrows-left-inner-up'] = ci[e+'eyebrows-right-inner-up'] = .22
+        for sd in 'lr':   # deux côtés proches, jamais identiques
+            v2 = v+float(r2.normal(0, .16)); k = f'{a % sd}-{hi if v2 > 0 else lo}'; ci.setdefault(k, abs(v2))
+    e = 'expression/units/african/'; ci[e+'mouth-corner-puller'] = d.get('humeur', .26); ci[e+'eyebrows-left-inner-up'] = .48+float(r2.normal(0, .05)); ci[e+'eyebrows-right-inner-up'] = .48+float(r2.normal(0, .05))
+    ci[e+'eye-left-closure'] = .17+float(r2.normal(0, .02)); ci[e+'eye-right-closure'] = .17+float(r2.normal(0, .02))   # paupières au repos, pas écarquillées
     m = d['macro']; d['cibles'] = ci; d['tex'] = d['T'](); arm, ob = char.build(d); c = ob.pop('_c')
     ex = kaba(id, c, arm, W[d['kaba']]()) if d.get('kaba') else []
     dn = hair.scalp()
