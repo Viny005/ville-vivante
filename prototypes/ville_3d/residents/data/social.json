@@ -7,13 +7,13 @@
   "aborder": {
     "occupe": ["Désolé, je suis en plein travail.", "Pardon, repasse un peu plus tard.", "Là là, je ne peux pas."],
     "presse": ["Pardon, je suis en retard !", "On se voit après, le taxi m'attend."],
-    "neutre": ["Bonjour. Ça va un peu ?", "Oui, bonjour. On est là.", "Bonjour, bonne journée."],
+    "neutre": ["Bonjour. Ça va un peu ?", "Oui, bonjour. On est là.", "Bonjour, bonne journée.", "C'est comment ? Ça va un peu ?"],
     "ami": ["Ah, te voilà ! Assieds-toi un peu.", "Mon ami, on dit quoi ? Viens, on cause.", "Toi aussi, tu nous as laissés ! Prends place."],
     "mefiant": ["Je n'ai rien à te dire.", "On m'a parlé de toi. Laisse-moi tranquille."],
-    "vendre": ["Bonjour, approche ! Tu prends pour combien ?", "Asso, regarde, c'est frais de ce matin.", "Viens d'abord voir, on va s'arranger."],
+    "vendre": ["Bonjour, approche ! Tu prends pour combien ?", "Asso, regarde ! C'est frais de ce matin.", "Viens d'abord voir, on va s'arranger."],
     "attendre": ["On va où, chef ? On discute le prix d'abord.", "C'est calme aujourd'hui. Et toi, ça donne ?"],
     "pluie": ["Mets-toi à l'abri, ça va durer.", "La pluie-là n'a pas pitié."],
-    "coupure": ["Le courant est parti. On attend seulement.", "Ils ont encore coupé. Viens, on cause en attendant."]
+    "coupure": ["Le courant est parti. On va faire comment ?", "Ils ont encore coupé. Viens, on cause en attendant."]
   },
   "incidents": {
     "accident": {"secours": true},
@@ -27,7 +27,7 @@
     "filmer": {"animation": "phone_film", "delai_s": 2.5, "repliques": ["Attends, je filme."]},
     "appeler": {"animation": "phone_call_urgent", "delai_s": 3.0, "repliques": ["Allô ? Venez vite, il y a un problème ici."]},
     "s_interposer": {"animation": "separate_people", "delai_s": 1.0, "repliques": ["Calmez-vous ! On peut parler."]},
-    "aider": {"animation": "kneel_help", "delai_s": 1.0, "repliques": ["Laissez passer ! Donnez-lui de l'air."]},
+    "aider": {"animation": "kneel_help", "delai_s": 1.0, "repliques": ["Laissez passer ! Donnez-lui de l'air.", "Assia ! On est là, ça va aller."]},
     "remercier": {"animation": "greet_hand_heart", "delai_s": 0.8, "repliques": ["Merci hein, que Dieu te bénisse.", "Merci, tu m'as vraiment aidé."]}
   }
 }
