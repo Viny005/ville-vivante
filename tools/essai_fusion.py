@@ -8,13 +8,18 @@
 Un nombre désigne toujours une pull request ; un nom commençant par refs/ est
 pris tel quel (refs/heads/7 pour une branche nommée « 7 ») ; tout autre mot est
 une branche ou un commit. Chaque nom est lu sur le dépôt distant : si celui-ci ne
-répond pas, l'essai s'arrête. Avec --sans-fetch, seules les références locales
-servent, la branche de suivi avant la branche locale.
+répond pas, l'essai s'arrête. origin/nom et refs/remotes/origin/nom y désignent la
+branche « nom » du distant, jamais la branche de suivi locale (pour une branche
+réellement nommée « origin/nom » : refs/heads/origin/nom). Un nom que le distant
+n'a pas est cherché en local, avec un avertissement : un commit ou une branche
+jamais envoyée conviennent, une branche de suivi est refusée. Avec --sans-fetch,
+seules les références locales servent, la branche de suivi avant la branche locale.
 
 Les fusions sont calculées en mémoire (git merge-tree). Avec --suite, le résultat
 est posé dans un dossier temporaire, contrôlé, puis effacé. Aucune branche, locale
 ou de suivi, n'est créée, déplacée ni envoyée. Seuls changent dans .git : FETCH_HEAD,
 réécrit à chaque lecture du distant, et des objets sans référence (commits d'essai).
+Un nom de fichier qui n'est pas en UTF-8 s'affiche avec « � » à la place des octets illisibles.
 
 Codes de sortie : 0 tout fusionne (et la suite réussit), 1 conflit, 2 erreur de
 l'outil ou de ses arguments, 3 suite en échec.
@@ -44,7 +49,7 @@ class Depot:
 
     def git(self, *args, verifier=True):
         r = subprocess.run(["git", *args], cwd=self.chemin, env={**os.environ, **IDENTITE},
-                           capture_output=True, text=True)
+                           capture_output=True, encoding="utf-8", errors="replace")
         if verifier and r.returncode:
             raise RuntimeError(f"git {' '.join(args)} : {r.stderr.strip() or r.stdout.strip()}")
         return r
@@ -65,11 +70,16 @@ class Depot:
         numero = nom.lstrip("#")
         pr = numero.isdigit()
         suivi = f"refs/remotes/{self.distant}/" if self.distant else None
+        traduit = False  # nom d'une branche de suivi, lu sur le distant comme la branche qu'elle suit
         if pr:
             source = f"refs/pull/{numero}/head"
             locales = [source] + ([f"{suivi}pull/{numero}/head", f"{suivi}pr/{numero}"] if suivi else [])
         elif nom.startswith("refs/"):
             source, locales = nom, [nom]
+            if recuperer and suivi and nom.startswith(suivi):
+                source, traduit = "refs/heads/" + nom[len(suivi):], True
+        elif recuperer and suivi and nom.startswith(self.distant + "/"):
+            source, locales, traduit = "refs/heads/" + nom[len(self.distant) + 1:], [], True
         else:
             source = f"refs/heads/{nom}"
             locales = ([suivi + nom] if suivi else []) + [nom]
@@ -93,9 +103,13 @@ class Depot:
                                f" ({cause[0] if cause else 'sans message'}) ;"
                                " --sans-fetch pour s'en tenir aux références locales")
         # Le distant a répondu : reste un commit ou une branche jamais envoyée, jamais une branche de suivi.
-        sha = None if pr else self.locale(nom)
+        sha = None if pr or traduit else self.locale(nom)
         if sha is None:
-            raise RuntimeError(f"{quoi} introuvable sur « {self.distant} »")
+            raise RuntimeError(f"{quoi} introuvable sur « {self.distant} »" + (f" (cherché : {source})" if traduit else ""))
+        complet = self.git("rev-parse", "--symbolic-full-name", nom, verifier=False).stdout.strip()
+        if complet.startswith("refs/remotes/"):
+            raise RuntimeError(f"{quoi} est une branche de suivi ({complet}), que « {self.distant} » ne peut pas"
+                               " confirmer ; --sans-fetch pour s'en tenir aux références locales")
         self.avis.append(f"« {nom} » est absent de « {self.distant} » : référence locale `{court(sha)}`")
         return sha
 

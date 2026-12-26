@@ -6,6 +6,8 @@ import subprocess
 import tempfile
 import unittest
 from pathlib import Path
+from types import SimpleNamespace
+from unittest import mock
 
 from tools.essai_fusion import (Depot, IDENTITE, main, nom_lisible, paires, rapport_ordre, rapport_paires,
                                 rejouer, trouver_godot)
@@ -104,6 +106,13 @@ class EssaiFusionTests(Labo):
         orphelin = self.git("commit-tree", "-m", "seul", self.git("rev-parse", "tronc^{tree}"))
         with self.assertRaisesRegex(RuntimeError, "merge-tree"):
             self.depot.fusionner(self.base(), orphelin)
+
+    def test_code_de_retour_de_merge_tree(self):
+        # Un échec de git qui laisse pourtant un arbre sur la sortie n'est pas un résultat.
+        faux = SimpleNamespace(returncode=128, stdout="0123abc\0jeu.txt\0", stderr="fatal: cassé")
+        with mock.patch.object(self.depot, "git", return_value=faux):
+            with self.assertRaisesRegex(RuntimeError, "merge-tree : fatal: cassé"):
+                self.depot.fusionner("a", "b")
 
     def test_nom_lisible(self):
         self.assertEqual([nom_lisible(n) for n in ("5", "#5", "pluie")], ["#5", "#5", "pluie"])
@@ -239,6 +248,32 @@ class DistantTests(Labo):
         with self.assertRaisesRegex(RuntimeError, "introuvable sur « origin »"):
             self.depot.resoudre("quartier")
 
+    def test_nom_de_branche_de_suivi_lu_sur_le_distant(self):
+        # origin/nom désigne la branche du distant : la branche de suivi du clone, périmée, ne sert pas.
+        neuf = self.avancer("vehicules")
+        self.assertNotEqual(self.sha("origin/vehicules", self.clone), neuf)
+        for nom in ("origin/vehicules", "refs/remotes/origin/vehicules"):
+            self.assertEqual(self.depot.resoudre(nom), neuf)
+        self.assertEqual(self.depot.avis, [])
+        code, sortie, erreurs = self.lancer("origin/vehicules")
+        self.assertEqual((code, erreurs), (0, ""))
+        self.assertIn(f"| 1 | origin/vehicules | `{neuf[:7]}` | sans conflit |", sortie)
+        self.git("push", "--quiet", str(self.nu), ":refs/heads/quartier")
+        for nom in ("origin/quartier", "refs/remotes/origin/quartier"):
+            with self.assertRaisesRegex(RuntimeError, r"introuvable sur « origin » \(cherché : refs/heads/quartier\)"):
+                self.depot.resoudre(nom)
+        self.assertEqual(self.depot.avis, [])
+        self.assertEqual(self.depot.resoudre("origin/quartier", recuperer=False), self.sha("quartier"))
+
+    def test_branche_de_suivi_d_un_autre_distant_refusee(self):
+        self.git("remote", "add", "miroir", str(self.nu), dans=self.clone)
+        self.git("fetch", "--quiet", "miroir", dans=self.clone)
+        for nom in ("miroir/pluie", "refs/remotes/miroir/pluie"):
+            with self.assertRaisesRegex(RuntimeError, "branche de suivi"):
+                self.depot.resoudre(nom)
+            self.assertEqual(self.depot.resoudre(nom, recuperer=False), self.sha("pluie"))
+        self.assertEqual(self.depot.avis, [])
+
     def test_distant_injoignable(self):
         self.git("branch", "--quiet", "vehicules", "origin/vehicules", dans=self.clone)
         self.couper()
@@ -279,6 +314,21 @@ class DistantTests(Labo):
         code, sortie, _ = self.lancer("--paires", "8", "9", "7")
         self.assertEqual(code, 1)
         self.assertIn("| #8 et #9 | `véhicule.txt` |", sortie)
+
+    def test_nom_de_fichier_non_utf8(self):
+        # « véhicule.txt » en Latin-1 : é est l'octet 0xE9, illisible en UTF-8.
+        latin = os.fsdecode(b"v\xe9hicule.txt")
+        try:
+            self.branche("la", "tronc", latin, "moto\n")
+            self.branche("lb", "tronc", latin, "taxi\n")
+        except OSError as e:
+            self.skipTest(f"ce système de fichiers refuse le nom : {e}")
+        self.git("push", "--quiet", str(self.nu), "refs/heads/la", "refs/heads/lb")
+        self.assertEqual(self.depot.fusionner(self.depot.resoudre("la"), self.depot.resoudre("lb"))[1], ["v\ufffdhicule.txt"])
+        code, sortie, erreurs = self.lancer("la", "lb")
+        self.assertEqual((code, erreurs), (1, ""))
+        self.assertIn("**conflit** sur 1 fichier(s) : `v\ufffdhicule.txt`", sortie)
+        self.assertEqual(self.lancer("--paires", "la", "lb")[0], 1)
 
     def test_codes_de_sortie(self):
         code, sortie, erreurs = self.lancer("5", "#7")
