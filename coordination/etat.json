@@ -1,5 +1,5 @@
 {
-  "version": 160,
+  "version": 161,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -858,10 +858,11 @@
       "fichiers": [
         "prototypes/ville_3d/quartiers/",
         "prototypes/ville_3d/architecture/",
-        "prototypes/ville_3d/monde_interface.gd",
         "prototypes/ville_3d/reglages/bepanda.gd",
+        "prototypes/ville_3d/test_quartier.gd",
+        "tools/quartiers/",
         "docs/QUARTIER_BEPANDA.md",
-        "docs/visuels/"
+        "docs/visuels/bepanda*"
       ],
       "dependances": [
         "T-018",
@@ -879,6 +880,14 @@
           ],
           "raison": "Fichiers réellement modifiés par la pull request 34",
           "le": "2026-12-26T00:49:41Z"
+        },
+        {
+          "par": "claude",
+          "champs": [
+            "fichiers"
+          ],
+          "raison": "docs/visuels/ était trop large",
+          "le": "2026-12-26T04:38:16Z"
         }
       ],
       "contributeurs": [
@@ -887,7 +896,7 @@
       "porteur": "claude",
       "branche": "claude/bepanda-photos",
       "sha": "77247bf6537d8c75b2094988bd934cd0cb105cad",
-      "relecture_depuis": "2026-12-26T01:51:58Z",
+      "relecture_depuis": "2026-12-26T04:38:16Z",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/34",
       "vu": "2026-12-26T01:51:58Z",
       "relecteur": "chatgpt"
