@@ -671,8 +671,8 @@
  },
  "00ecc89726e8a42ca5f57b932df7ea1177f5452f": {
   "date": "2026-12-25T09:18:32Z",
-  "personne": "",
-  "verifie": false,
+  "personne": "Viny005",
+  "verifie": true,
   "agent": "",
   "deduit": false,
   "tache": "",
@@ -681,8 +681,8 @@
  },
  "0eae488a6f881aa61f2148977e2f4472d925cf03": {
   "date": "2026-12-25T08:53:45Z",
-  "personne": "",
-  "verifie": false,
+  "personne": "Viny005",
+  "verifie": true,
   "agent": "",
   "deduit": false,
   "tache": "",
@@ -701,8 +701,8 @@
  },
  "47493c1b07e04c0be90a70bbf51706ae71b15fb2": {
   "date": "2026-12-25T08:49:22Z",
-  "personne": "",
-  "verifie": false,
+  "personne": "Viny005",
+  "verifie": true,
   "agent": "",
   "deduit": false,
   "tache": "",
@@ -721,8 +721,8 @@
  },
  "c380c8f94723c5cfa768d2bd227443f55b8c1a2d": {
   "date": "2026-12-25T03:46:55Z",
-  "personne": "",
-  "verifie": false,
+  "personne": "Viny005",
+  "verifie": true,
   "agent": "",
   "deduit": false,
   "tache": "",
@@ -731,8 +731,8 @@
  },
  "4d0646a497a1b5d7c726a84a51431ae18d1db173": {
   "date": "2026-12-25T03:33:04Z",
-  "personne": "",
-  "verifie": false,
+  "personne": "Viny005",
+  "verifie": true,
   "agent": "",
   "deduit": false,
   "tache": "",
@@ -741,8 +741,8 @@
  },
  "dc38a4753e9f688f7d06bbc7df7bc3ad09cf20a4": {
   "date": "2026-12-25T03:31:59Z",
-  "personne": "",
-  "verifie": false,
+  "personne": "Viny005",
+  "verifie": true,
   "agent": "",
   "deduit": false,
   "tache": "",
@@ -751,8 +751,8 @@
  },
  "c8b09af13a424c14d60deedb5e706b154851b1aa": {
   "date": "2026-12-25T03:16:54Z",
-  "personne": "",
-  "verifie": false,
+  "personne": "Viny005",
+  "verifie": true,
   "agent": "",
   "deduit": false,
   "tache": "",
@@ -761,8 +761,8 @@
  },
  "058ef856589c24114b30237db197ac1bafac4e6d": {
   "date": "2026-12-25T03:14:27Z",
-  "personne": "",
-  "verifie": false,
+  "personne": "Viny005",
+  "verifie": true,
   "agent": "",
   "deduit": false,
   "tache": "",
@@ -771,8 +771,8 @@
  },
  "d73dde6e046669e8dd55d001a0d662d8d13c8569": {
   "date": "2026-12-25T03:06:52Z",
-  "personne": "",
-  "verifie": false,
+  "personne": "Viny005",
+  "verifie": true,
   "agent": "",
   "deduit": false,
   "tache": "",
@@ -781,8 +781,8 @@
  },
  "b223f890350a043a5c1549722830b286ef687945": {
   "date": "2026-12-24T20:11:41Z",
-  "personne": "",
-  "verifie": false,
+  "personne": "Viny005",
+  "verifie": true,
   "agent": "",
   "deduit": false,
   "tache": "",
@@ -791,8 +791,8 @@
  },
  "6929cfc52428da7ca860a98131a0b3e2dea6b9f1": {
   "date": "2026-12-24T19:51:03Z",
-  "personne": "",
-  "verifie": false,
+  "personne": "Viny005",
+  "verifie": true,
   "agent": "",
   "deduit": false,
   "tache": "",
@@ -1518,5 +1518,185 @@
   "tache": "",
   "titre": "Coordination : Copilot connecté, guide du joueur proposé",
   "branche": "claude/project-thread-ilo0s1"
+ },
+ "0749e2ea21d750cbf097578b22eddddc8d0cb267": {
+  "date": "2026-12-26T01:58:51Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-017",
+  "titre": "Demander l'essai Godot de la pull request 37",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "c678e9d875c31eb8e9c99ac3533cbb084b1781ef": {
+  "date": "2026-12-26T01:58:21Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-150",
+  "titre": "Jouer une journée complète sur Akwa dans un test",
+  "branche": "claude/parcours-joueur"
+ },
+ "40124e16b49dbedd9fc7d08bbdbe628e661f694d": {
+  "date": "2026-12-26T01:58:10Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-106",
+  "titre": "Donner une vraie pupille aux yeux et une ombre qui suit la tête",
+  "branche": "claude/visages-realistes"
+ },
+ "6574cd3e6b6a4a7b96677b329288dd40271b648d": {
+  "date": "2026-12-26T01:58:06Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "copilot",
+  "deduit": false,
+  "tache": "T-131",
+  "titre": "[copilot] Documenter six missions annexes originales compatibles avec la reference",
+  "branche": "copilot/missions-annexes"
+ },
+ "90cdda28db88cd2e9405f4d57ea7c0dca3db4ed2": {
+  "date": "2026-12-26T01:52:32Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-017",
+  "titre": "Demander les essais Godot des pull requests 5, 19, 30 et 32",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "c24bc174cf586e7173feed1cd9c6e05eb2acc6e9": {
+  "date": "2026-12-26T01:49:50Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-106",
+  "titre": "Rendre le regard lisible et alléger les personnages éloignés",
+  "branche": "claude/visages-realistes"
+ },
+ "b43d9485b6db539c7e4d6a335f76a7c09d058858": {
+  "date": "2026-12-26T01:49:48Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-106",
+  "titre": "Reprendre les corrections des pull requests 5 et 19",
+  "branche": "claude/visages-realistes"
+ },
+ "77247bf6537d8c75b2094988bd934cd0cb105cad": {
+  "date": "2026-12-26T01:27:26Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-121",
+  "titre": "Bépanda : préciser les limites des photos de référence",
+  "branche": "claude/bepanda-photos"
+ },
+ "c25e1d531998b2ea0426cd48877e318c5e2b095d": {
+  "date": "2026-12-26T01:25:04Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "aucune",
+  "titre": "Réserver la trame de mur-rideau à la tour de bureaux",
+  "branche": "claude/rendu-akwa"
+ },
+ "1266acdc9b88f4ccbcd7025b656161240795b9ff": {
+  "date": "2026-12-26T01:23:47Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-019",
+  "titre": "Garder les agents en mémoire et suivre l'équipe choisie dans F2",
+  "branche": "claude/agents-patrouille"
+ },
+ "131b0f1b468fb65960b02d699a57136c99015e1c": {
+  "date": "2026-12-26T01:19:30Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-017",
+  "titre": "Réserver chaque correction de l'état à qui y a droit",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "0691480edee553c1ab7167106bf86492d2953eab": {
+  "date": "2026-12-26T01:18:40Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "antigravity",
+  "deduit": false,
+  "tache": "T-008",
+  "titre": "Passer l'intervalle d'actualisation au minimum GitHub (5 min)",
+  "branche": "contexte/ia"
+ },
+ "a54e955be6ca12d3a7450beaa752e6ffc978d87b": {
+  "date": "2026-12-26T01:16:52Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "aucune",
+  "titre": "Mesurer le poids de chaque poste de la rue animée",
+  "branche": "claude/rendu-akwa"
+ },
+ "5f853a25d7a1976cce1928562f35f00afb056558": {
+  "date": "2026-12-26T01:15:34Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "antigravity",
+  "deduit": false,
+  "tache": "T-008",
+  "titre": "Corriger les remarques de relecture (#8) et le constat 6 de sécurité (#28)",
+  "branche": "contexte/ia"
+ },
+ "135455496754167099c19682c825ce88a44150e0": {
+  "date": "2026-12-26T01:13:06Z",
+  "personne": "nfabrice2011",
+  "verifie": true,
+  "agent": "claude-fabrice",
+  "deduit": false,
+  "tache": "T-148",
+  "titre": "Commentaire exact sur la pirogue de lib.py",
+  "branche": "fabrice/scripts-surs"
+ },
+ "79073954b91a9c7a64d7a10b8a51a003c1781c10": {
+  "date": "2026-12-26T01:12:31Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "aucune",
+  "titre": "Respecter le relief des façades dans toutes les qualités et mesurer la rue animée",
+  "branche": "claude/rendu-akwa"
+ },
+ "9ae46f5332ad2001473e679bef9300c2b3e795a6": {
+  "date": "2026-12-26T01:08:39Z",
+  "personne": "nfabrice2011",
+  "verifie": true,
+  "agent": "claude-fabrice",
+  "deduit": false,
+  "tache": "T-148",
+  "titre": "Téléchargeur : empreinte inscrite jamais retirée en silence, lecture bornée à la taille annoncée",
+  "branche": "fabrice/scripts-surs"
+ },
+ "8448e23133beab1fe65f98990eb37eeebec4a17f": {
+  "date": "2026-12-26T01:07:29Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-120",
+  "titre": "Références photo : quartier de chaque photo, version comparée, preuves précisées",
+  "branche": "claude/references-photos-douala"
  }
 }
