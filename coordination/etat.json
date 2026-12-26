@@ -1,5 +1,5 @@
 {
-  "version": 69,
+  "version": 70,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -25,8 +25,8 @@
         "coordination": 3,
         "personnages": 3
       },
-      "vu": "2026-12-25T23:56:38Z",
-      "preuve": "https://github.com/Viny005/ville-vivante/issues/10#issuecomment-8079540743",
+      "vu": "2026-12-25T23:58:50Z",
+      "preuve": "https://github.com/Viny005/ville-vivante/issues/10#issuecomment-8079579382",
       "responsable": "Viny005",
       "automatique": "2026-12-25T23:38:47Z",
       "preuve_automatique": "https://github.com/Viny005/ville-vivante/pull/22#issuecomment-8079220363"
@@ -1437,7 +1437,7 @@
       "transferts": [],
       "titre": "Coordonner les agents : tâches sans doublon, surveillance et tests dans le cloud",
       "branche": "claude/project-thread-ilo0s1",
-      "sha": "8c2ac6eb4facb14d59a636eda0f0c8103220083a",
+      "sha": "c7bfd4d8b94dae9ca401cf7063cdcd922bc104e8",
       "tache": "T-017",
       "auteur": "claude",
       "domaine": "coordination",
@@ -1521,7 +1521,7 @@
       "transferts": [],
       "titre": "Ajouter l'essai de fusion combinée",
       "branche": "fabrice/essai-fusion",
-      "sha": "482384d299ccbd04a560953719fcdba6a0bc54ca",
+      "sha": "c12b258fb8e7211a860182d2bd28144c0b6805d8",
       "tache": "T-141",
       "auteur": "claude-fabrice",
       "domaine": "tests",
@@ -1569,12 +1569,12 @@
       "transferts": [],
       "titre": "Contrôler les dépendances réelles entre les scripts du jeu",
       "branche": "fabrice/dependances",
-      "sha": "6519b90052bfaafc42f346b9931d298cc3939fd0",
+      "sha": "1b981ae4bf85364b93c51849ce1387bff830e2fa",
       "tache": "T-146",
       "auteur": "claude-fabrice",
       "domaine": "tests",
       "gerant": "claude",
-      "suite": "fusionner selon FUSIONS.md"
+      "suite": "relire le dernier commit"
     },
     "30": {
       "ecartes": [],
