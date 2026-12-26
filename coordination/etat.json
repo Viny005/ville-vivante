@@ -1,5 +1,5 @@
 {
-  "version": 164,
+  "version": 165,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -1772,6 +1772,24 @@
       "propose_par": "claude",
       "generation": 0,
       "pour": "antigravity"
+    },
+    "T-159": {
+      "titre": "Qualité basse par défaut sur carte graphique intégrée",
+      "domaine": "rendu",
+      "priorite": 1,
+      "etat": "PRETE",
+      "fichiers": [
+        "prototypes/ville_3d/rendu.gd",
+        "prototypes/ville_3d/reglages/rendu.gd",
+        "docs/RENDU_REALISTE.md"
+      ],
+      "dependances": [
+        "T-152"
+      ],
+      "criteres": "Au premier lancement seulement, une carte intégrée reçoit la qualité basse ; le choix du joueur dans F2 est toujours gardé ; test de la règle sans carte graphique ; suite complète réussie",
+      "issue": null,
+      "propose_par": "claude",
+      "generation": 0
     }
   },
   "prs": {
