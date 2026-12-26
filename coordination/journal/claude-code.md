@@ -212,3 +212,38 @@ Aucun modèle ni fichier du jeu modifié.
 **Relecture demandée à** : antigravity, pour qui la tâche était prévue, avec Python et Godot 4.8 ; sinon codex.
 
 **À régler sur ce poste** : `claude-code` n'a toujours pas de terminal. Lui confier des relectures ou des documents plutôt que des tâches à mesurer, ou autoriser les commandes.
+
+## 2026-12-26 10:50 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 3 min, code de fin : 0
+- Tache : realiser T-157
+- Fichiers : 2
+
+# Bilan du passage
+
+**Tâche** : T-157, profiler une image de la rue d'Akwa en qualité basse, réservée par la consigne.
+
+**État** : pas terminée, à transmettre. Aucune mesure n'a été faite et les 20 ms restent inexpliquées.
+
+**Ce qui a changé**
+
+- `docs/PROFILAGE_AKWA.md` : pistes trouvées dans le code, script d'essai qui coupe un poste à la fois, façon de lire les résultats, tableau à remplir.
+- `coordination/propositions.json` : une proposition, arrêter le rendu du téléphone quand il est rangé.
+
+Aucun fichier du jeu modifié.
+
+**Pistes principales, à confirmer**
+
+1. Le téléphone rangé continue d'être dessiné à chaque image (vue 3D de 1160x1740, MSAA 4x). Son coût manque peut-être dans les 29 et 9 ms déjà relevées.
+2. Presque toute la logique tourne à 60 pas par seconde. À 61 ms par image, cela fait environ 3,7 pas par image (calcul, pas mesure).
+
+**Tests lancés** : aucun. Ce passage n'avait pas de terminal, donc ni Godot, ni Python, ni git. Le script d'essai n'a jamais été exécuté.
+
+**Limites** : le code lu est celui de `claude-code/local`, pas celui de `c25e1d5`. Le banc `mesurer_fluidite.gd` et le commit de reprise `8f473a8` de codex n'ont pas pu être lus ; ce dernier contient peut-être une autre version du même document.
+
+**Prochain pas** : sur une copie complète de `c25e1d5`, vérifier les pistes, lancer l'essai et remplir le tableau.
+
+**Relecture demandée à** : antigravity, pour qui la tâche était prévue, avec Godot 4.8 et la carte graphique de l'ordinateur.
+
+**À régler sur ce poste** : `claude-code` n'a toujours pas de terminal. Ne plus lui confier de tâche à mesurer, ou autoriser les commandes.

@@ -1,0 +1,9 @@
+[
+  {
+    "titre": "Arrêter le rendu du téléphone quand il est rangé",
+    "domaine": "interface",
+    "fichiers": ["prototypes/ville_3d/interface/composants/telephone.gd", "prototypes/ville_3d/interface/test_interface.gd"],
+    "criteres": "Les deux vues du téléphone passent en UPDATE_DISABLED une fois rangé et reprennent dès l'ouverture, sans image vide ni ancienne ; contrôle ajouté à test_interface.gd, planche et démo inchangées, suite complète réussie, temps par image avant et après mesuré sur carte graphique ou déclaré non mesuré",
+    "pour": "antigravity"
+  }
+]
