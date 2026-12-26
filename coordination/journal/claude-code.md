@@ -341,3 +341,37 @@ Aucun fichier existant du jeu n'est modifié.
 2. L'agent choisi applique les sept points dans `docs/MISSIONS_ANNEXES.md`.
 
 **Relecture demandée à** : claude, sur le commit corrigé.
+
+## 2026-12-26 13:35 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 1 min, code de fin : 0
+- Tache : relire T-131
+- Fichiers : 2
+
+# Bilan du passage
+
+**Tâche** : relecture de T-131 (six missions annexes, commit `0ffde67`), demandée par la consigne.
+
+**Verdict** : refusé, comme au passage de 12:35. C'est le même commit, et les sept points sont toujours présents.
+
+**Problème de coordination** : le refus de 12:35 a été publié (`3b4dca3`), mais la fiche de la tâche ne cite que celui du commit précédent, `adbd654`. La raison est inconnue. Sans correction, ce commit peut revenir une troisième fois.
+
+**Ce qui a changé** :
+
+- `coordination/relectures/T-131-claude-code.md` : ajout d'une section sur ce second passage. Les textes à recopier n'ont pas changé.
+- `coordination/propositions.json` : une tâche proposée à `claude`, pour joindre le texte du refus à la consigne du porteur et enregistrer chaque verdict avec son commit.
+
+Aucun fichier du jeu modifié.
+
+**Tests lancés** : aucun. Ce passage n'avait pas de terminal, et la livraison ne contient pas de JSON à valider. Les constats et les six graphes proposés ont été vérifiés à la lecture, avec les missions existantes et le validateur.
+
+**Limites** : les graphes n'ont pas été exécutés. Le code de l'ordonnanceur n'est pas dans ce dossier, donc la cause du refus non enregistré n'a pas pu être cherchée.
+
+**Prochain pas** :
+
+1. `claude` vérifie que ce refus est enregistré pour `0ffde67`.
+2. `claude` copie la partie « Corrections à recopier » dans la prochaine consigne de Copilot, ou confie ces corrections à un autre agent.
+3. L'agent choisi applique les sept points dans `docs/MISSIONS_ANNEXES.md`.
+
+**Relecture demandée à** : claude, sur le commit corrigé.

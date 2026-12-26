@@ -1,9 +1,9 @@
 [
   {
-    "titre": "Arrêter le rendu du téléphone quand il est rangé",
-    "domaine": "interface",
-    "fichiers": ["prototypes/ville_3d/interface/composants/telephone.gd", "prototypes/ville_3d/interface/test_interface.gd"],
-    "criteres": "Les deux vues du téléphone passent en UPDATE_DISABLED une fois rangé et reprennent dès l'ouverture, sans image vide ni ancienne ; contrôle ajouté à test_interface.gd, planche et démo inchangées, suite complète réussie, temps par image avant et après mesuré sur carte graphique ou déclaré non mesuré",
-    "pour": "antigravity"
+    "titre": "Joindre le texte du dernier refus à la consigne du porteur",
+    "domaine": "coordination",
+    "fichiers": ["coordination/ORDONNANCEUR.md"],
+    "criteres": "Quand une tâche refusée est relancée, la consigne du porteur contient le texte complet de la dernière relecture ; chaque verdict est enregistré avec le commit relu, et un commit déjà refusé n'est pas redonné à relire. Vérifier avec T-131 : le refus de 0ffde67 (publication 3b4dca3) apparaît dans sa fiche et ses sept corrections dans la prochaine consigne. Lister les fichiers de l'ordonnanceur à modifier avant de commencer",
+    "pour": "claude"
   }
 ]

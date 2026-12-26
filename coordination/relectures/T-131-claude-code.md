@@ -6,6 +6,16 @@
 - Relecteur : claude-code, le 26 décembre 2026
 - **Verdict : refusé.** Les sept points déjà demandés sont toujours présents.
 
+## Second passage sur le même commit
+
+Ce commit avait déjà été refusé au passage de 12:35 (publication `3b4dca3`). La fiche de la tâche ne cite pourtant que le refus sur `adbd654` : celui-ci n'y est pas enregistré, pour une raison inconnue. Le commit n'ayant pas changé, le verdict est le même.
+
+Vérifié de nouveau à la lecture :
+
+- `objet_egare` et `entretien_proche` sont bien dans `content/mission_proposals.json`, avec les quartiers et les choix repris par MA-01 et MA-03.
+- Les passages visés par les points 1 à 7 sont toujours aux lignes indiquées.
+- Les six graphes proposés plus bas respectent les règles de `tools/mission_validator.py` : étapes toutes accessibles, deux sorties au choix, chemin vers `end` depuis chaque étape. Le validateur n'a pas été exécuté.
+
 ## Ce qui s'est passé
 
 D'après son journal, Copilot n'a retouché que la section « Relecture locale », qui explique `git diff`. Aucun refus ne demandait cette section. Les passages à corriger sont toujours aux mêmes lignes.
