@@ -1,5 +1,5 @@
 {
-  "version": 103,
+  "version": 104,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -1492,6 +1492,23 @@
         "accepte": true,
         "lien": "https://github.com/Viny005/ville-vivante/pull/35#issuecomment-8080553485"
       }
+    },
+    "T-154": {
+      "titre": "Téléchargeur : refuser une fiche vide et un chemin en double",
+      "domaine": "securite",
+      "priorite": 2,
+      "etat": "PRETE",
+      "fichiers": [
+        "tools/telecharger_ressources.py"
+      ],
+      "dependances": [
+        "T-148"
+      ],
+      "criteres": "Une texture sans carte à la résolution demandée échoue avec un message clair ; deux entrées au même chemin sont refusées ; tests sans réseau",
+      "issue": null,
+      "propose_par": "claude-fabrice",
+      "generation": 0,
+      "pour": "claude-fabrice"
     }
   },
   "prs": {
