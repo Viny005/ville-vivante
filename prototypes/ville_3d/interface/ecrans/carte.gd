@@ -26,9 +26,18 @@ func construire() -> void:
     if trajet.is_empty():
         return
     choix = trajet.get("choix",0)
-    var pts: Array = maquette.donnees.itineraires[trajet.itineraire].points
+    var pts := _trace()
+    if pts.is_empty():
+        return
     maquette.ruban(pts,.52,Color(.05,.05,.03,.9),.15)
     maquette.ruban(pts,.32,VV.TAXI,.17)
+
+## Points du trajet à dessiner. Vide quand le quartier n'a pas d'itinéraire tracé :
+## la carte garde alors les prix, les noms et les crédits.
+func _trace() -> Array:
+    var connus: Dictionary = maquette.donnees.itineraires
+    var nom := str(trajet.get("itineraire",""))
+    return connus[nom].points if connus.has(nom) else []
 
 func naviguer(sens: Vector2i) -> void:
     if not trajet.is_empty():
@@ -38,8 +47,9 @@ func dessiner(c: Control) -> void:
     VV.degrade(c,Rect2(0,0,820,size.y),Color(.02,.03,.03,.86),Color(.02,.03,.03,0))
     var occupes: Array[Rect2] = [Rect2(0,0,640,size.y),Rect2(0,0,size.x,110),Rect2(size.x-680,size.y-90,680,90)]
     var reperes := [[maquette.ecran(etat.lire("position"),.2),"Toi",VV.CRAIE]]
-    if not trajet.is_empty():
-        var fin: Array = maquette.donnees.itineraires[trajet.itineraire].points[-1]
+    var pts := _trace()
+    if not pts.is_empty():
+        var fin: Array = pts[-1]
         reperes.append([maquette.ecran(Vector2(fin[0],fin[1]),.2),trajet.arrivee,VV.TAXI])
     for q in reperes:
         c.draw_line(q[0],q[0]-Vector2(0,54),q[2],4,true)
