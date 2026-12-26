@@ -1,3 +1,4 @@
+import copy
 import json
 import os
 import subprocess
@@ -834,6 +835,92 @@ class RelectureDeClaudeFabriceTests(unittest.TestCase):
                 essai(liste)
         with self.assertRaisesRegex(r.Refus, "autre code"):
             essai([bonne], meme=False)
+
+
+class AdmissionTests(unittest.TestCase):
+    def test_branches_de_travail_protegees_pour_les_deux_operations(self):
+        for action in (r.reserver, r.inscrire):
+            apres_branche = () if action == r.reserver else (ABC, "lien")
+            for autorite in (None, "suivi/personnalise", "coordination/etat", "claude/project-thread-ilo0s1"):
+                for branche in ("main", "developpement/regles-missions", "claude/project-thread-ilo0s1", "coordination/etat",
+                                "COORDINATION/ETAT", "refs/heads/coordination/etat", *((autorite,) if autorite else ())):
+                    e = etat()
+                    avant = copy.deepcopy(e)
+                    with self.subTest(action=action.__name__, autorite=autorite, branche=branche):
+                        with self.assertRaisesRegex(r.Refus, "branche dédiée"):
+                            action(e, T0, "a", "T-1", branche, *apres_branche, branche_etat=autorite)
+                        self.assertEqual(e, avant)
+            e = etat()
+            action(e, T0, "a", "T-1", "a/travail", *apres_branche)
+            self.assertEqual(e["taches"]["T-1"]["porteur"], "a")
+            self.assertEqual(r.valider(e), [])
+
+    def test_competence_identique_pour_choix_reservation_et_inscription(self):
+        for competences in ({"qa": 1}, {"jeu": 0}, {"jeu": -1}):
+            for action in (r.reserver, r.inscrire):
+                e = etat()
+                e["agents"]["b"]["competences"] = competences
+                avant = copy.deepcopy(e)
+                self.assertNotIn("T-1", r.candidates(e, "b", T0))
+                args = () if action == r.reserver else (ABC, "lien")
+                with self.subTest(action=action.__name__, competences=competences):
+                    with self.assertRaisesRegex(r.Refus, "compétence requise"):
+                        action(e, T0, "b", "T-1", "b/x", *args)
+                    self.assertEqual(e, avant)
+
+    def pilote(self):
+        e = etat()
+        e["agents"]["pilote"] = agent("Pilote", admission_requise=True, fusionne=False)
+        return e
+
+    def test_premier_battement_n_est_pas_une_admission(self):
+        e = self.pilote()
+        a = e["agents"]["pilote"]
+        a["connecte"] = False
+        r.presence(e, T0, "pilote", connecte="oui")
+        r.battement(e, T0, "pilote", "https://github.com/o/d/issues/1", automatique=True)
+        self.assertTrue(a["connecte"])
+        self.assertFalse(r.admission_constatee(a))
+        self.assertFalse(r.disponible(a, T0))
+        self.assertFalse(r.peut_relire(a, T0))
+        self.assertFalse(r.peut_suivre(a, T0))
+        self.assertFalse(r.prenable(e, "pilote", "T-1"))
+        self.assertEqual(r.candidates(e, "pilote", T0), [])
+        self.assertNotIn("pilote", r.repartir(e, T0))
+        self.assertIn("| Pilote | Admission à vérifier |", outil.rapport(e, T0, []))
+        avant = copy.deepcopy(e)
+        for op, args in ((r.reserver, ("pilote", "T-1", "pilote/x")),
+                         (r.inscrire, ("pilote", "T-1", "pilote/x", ABC, "lien")),
+                         (r.transmettre, ("a", "T-1", "pilote à essayer", "pilote")),
+                         (r.transmettre, ("pilote", "T-1", "travail à faire", "b")),
+                         (r.proposer, ("pilote", "Sans admission", "jeu", ["ailleurs/"], "test"))):
+            with self.subTest(op=op.__name__, args=args), self.assertRaises(r.Refus):
+                op(e, T0, *args)
+            self.assertEqual(e, avant)
+
+    def test_admission_sur_preuve_distincte_et_branche_du_pilote(self):
+        bonne = dict(par="coordinateur", sha=ABC, lien="https://github.com/o/d/issues/1#issuecomment-1")
+        for mauvaise in (None, [], {}, dict(bonne, sha="court"), dict(bonne, par=" "), dict(bonne, lien="http://github.com/o/d/issues/1"),
+                         dict(bonne, lien="https://autre.example/o/d/issues/1")):
+            e = self.pilote()
+            e["agents"]["pilote"]["admission"] = mauvaise
+            self.assertFalse(r.disponible(e["agents"]["pilote"], T0))
+        for action in (r.reserver, r.inscrire):
+            e = self.pilote()
+            # Le coordinateur a vérifié la preuve, pas un battement déclaré par le pilote.
+            e["agents"]["pilote"]["admission"] = bonne.copy()
+            self.assertTrue(r.disponible(e["agents"]["pilote"], T0))
+            self.assertIn("T-1", r.candidates(e, "pilote", T0))
+            self.assertFalse(r.peut_suivre(e["agents"]["pilote"], T0))
+            args = () if action == r.reserver else (ABC, "lien")
+            avant = copy.deepcopy(e)
+            for branche in ("autre/travail", "pilote", "pilote/", "pilote-bis/travail"):
+                with self.subTest(action=action.__name__, branche=branche), self.assertRaisesRegex(r.Refus, "branche dédiée"):
+                    action(e, T0, "pilote", "T-1", branche, *args)
+                self.assertEqual(e, avant)
+            action(e, T0, "pilote", "T-1", "pilote/travail", *args)
+            self.assertEqual(e["taches"]["T-1"]["porteur"], "pilote")
+            self.assertEqual(r.valider(e), [])
 
 
 if __name__ == "__main__":

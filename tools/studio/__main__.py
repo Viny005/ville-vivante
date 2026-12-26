@@ -42,7 +42,7 @@ def observer(depot, etat, maintenant):
             elif "HTTP 404" not in rep.stderr:
                 activite[t["branche"]] = None
     for nom, a in etat["agents"].items():
-        fichier = lire(f"repos/{depot}/contents/{PROPOSITIONS}?ref={a['branche']}") if a.get("connecte") and a.get("branche") else None
+        fichier = lire(f"repos/{depot}/contents/{PROPOSITIONS}?ref={a['branche']}") if a.get("connecte") and r.admission_constatee(a) and a.get("branche") else None
         if fichier:
             try:
                 contenu = json.loads(base64.b64decode(fichier["content"]))
@@ -289,6 +289,8 @@ def rapport(etat, maintenant, constats):
             statut = "Non connecté"
         elif a.get("pause"):
             statut = "En pause"
+        elif not r.admission_constatee(a):
+            statut = "Admission à vérifier"
         elif a.get("quota_jusqua"):
             statut = f"Quota épuisé jusqu'au {a['quota_jusqua']}"
         elif any(etat["taches"][c].get("a_confirmer") for c in cours):

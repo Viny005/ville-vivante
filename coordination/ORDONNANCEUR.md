@@ -86,6 +86,17 @@ Le nom de la branche qui porte l'état est dans `coordination/studio.json` : `co
 
 Le déclencheur des essais conserve les anciennes branches pendant la transition pour ne pas rendre les anciens essais inaccessibles. Le client migré n'accepte toutefois que les jobs terminés issus d'un push sur sa branche d'état autorisée. Un changement de protection du dépôt reste une décision de Merveil.
 
+## Admission d'un nouvel agent
+
+Ne pas confondre connexion, essai d'entrée et passage automatique. Un nouveau pilote est enregistré **par le coordinateur** avec `admission_requise: true`, un seul travail simultané, des compétences et des fichiers interdits explicites, sans droit de fusion. Il peut signaler sa présence, mais ne reçoit aucun travail avant admission. Les agents existants ne sont pas modifiés par cette règle.
+
+1. Vérifier la disponibilité réelle de l'outil et du modèle sans achat ni dépassement de quota. Lancer un test à lecture seule sur un commit précis, dans un répertoire isolé, sans identifiant GitHub dans le processus agent.
+2. Le coordinateur relit le rapport et enregistre la preuve distincte `admission` (`par`: coordinateur, `sha`: commit complet vérifié, `lien`: preuve publique GitHub) **sur l'unique registre actif**, après autorisation et par le circuit d'écriture de confiance. La présence et le battement ne constituent pas une admission. Le contrôle automatique vérifie les champs, pas la provenance réelle du rapport.
+3. Après admission seulement, réserver un périmètre et une branche `nom-agent/nom-tache`. La compétence déclarée doit correspondre au domaine. Ni la branche commune ni les deux branches de suivi ne sont des branches de travail, quel que soit le stade de la migration.
+4. Le lanceur de confiance contrôle le périmètre et la branche à chaque envoi, sans jeton dans le processus agent, sans force ni fusion. Obtenir une preuve de passage automatisé avant de qualifier le pilote d'opérationnel.
+
+Ce mécanisme ne crée pas de compte, ne donne aucun droit Git, ne déclenche aucun outil local et ne remplace pas l'isolation du poste ni les contrôles d'accès. Aucun pilote ne doit écrire directement le registre.
+
 ## Suivre les pull requests
 
 Chaque pull request ouverte, hors brouillon, est confiée à l'IA la plus adaptée : compétence dans le domaine, capacité de relire, peu d'autres suivis, jamais l'auteur. `suivante` donne la liste dans `prs_a_suivre`, avec la prochaine action ; elle passe avant une nouvelle tâche.
