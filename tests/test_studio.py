@@ -694,6 +694,24 @@ class RelectureDeClaudeFabriceTests(unittest.TestCase):
         for f in ("jeu/?.gd", "jeu/[ab].gd"):
             self.refuse("périmètre", r.proposer, "a", "Motif", "jeu", [f], "test")
 
+    def test_l_ancien_relecteur_peut_reprendre_la_tache(self):
+        r.terminer(self.e, T0, "a", "T-1", ABC, "lien", 1)
+        r.confier(self.e, T0, "a", "T-1", "b")
+        r.relire(self.e, T0, "b", "T-1", ABC, False, "lien")
+        r.liberer(self.e, T0, "a", "T-1", self.e["taches"]["T-1"]["generation"])
+        r.reserver(self.e, T0, "b", "T-1", "b/x")
+        self.assertEqual(r.valider(self.e), [])
+        self.assertEqual(self.e["taches"]["T-1"]["revue_passee"]["par"], "b")
+        r.terminer(self.e, T0, "b", "T-1", DEF, "lien", self.e["taches"]["T-1"]["generation"])
+        self.assertNotIn(self.e["taches"]["T-1"]["relecteur"], ("a", "b"))
+
+    def test_le_relecteur_choisi_suit_les_corrections(self):
+        r.terminer(self.e, T0, "a", "T-1", ABC, "lien", 1)
+        autre = next(n for n in self.e["agents"] if n not in ("a", self.e["taches"]["T-1"]["relecteur"]) and r.peut_relire(self.e["agents"][n], T0))
+        r.confier(self.e, T0, "a", "T-1", autre)
+        r.terminer(self.e, T0, "a", "T-1", DEF, "lien", 1)
+        self.assertEqual(self.e["taches"]["T-1"]["relecteur"], autre)
+
     def test_10_date_de_quota(self):
         for faux in ("2030-01-01", "2030-01-01T00:00:00", "demain", ""):
             self.refuse("date attendue", r.quota, "a", faux)

@@ -483,6 +483,8 @@ def _rendre(t, reprise=None):
     t["dernier_porteur"] = t.get("porteur")
     t["generation"] = t.get("generation", 0) + 1
     t["etat"] = "PRETE"
+    if "revue" in t:   # l'ancien relecteur peut reprendre le travail ; son avis reste lisible, sans valoir pour la suite
+        t["revue_passee"] = t.pop("revue")
     for cle in ("porteur", "expire", "a_confirmer", "demande_publiee", "relecteur", "relecture_depuis"):
         t.pop(cle, None)
 
@@ -494,8 +496,11 @@ def terminer(etat, maintenant, agent, code, sha, preuve, generation):
         raise Refus(f"{code} n'est pas en cours")
     if not preuve:
         raise Refus("la preuve est obligatoire")
+    relecteur = t.get("relecteur")   # celui qui a commencé suit les corrections, s'il peut encore relire
+    if not relecteur or relecteur in contributeurs(t) or not peut_relire(_agent(etat, relecteur), maintenant):
+        relecteur = choisir_relecteur(etat, code, maintenant)
     t.update(etat="EN_REVUE", sha=commit_complet(sha), relecture_depuis=ecrire_date(maintenant), preuve=preuve, vu=ecrire_date(maintenant),
-             relecteur=choisir_relecteur(etat, code, maintenant))
+             relecteur=relecteur)
     t.pop("expire", None)
     t.pop("a_confirmer", None)
     t.pop("demande_publiee", None)
