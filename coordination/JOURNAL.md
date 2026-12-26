@@ -10,6 +10,13 @@ Qui a fait quoi, mis à jour chaque heure par la surveillance. Ne pas modifier �
 
 | Heure | Personne | IA | Tâche | Ce qui a été fait | Branche |
 |---|---|---|---|---|---|
+| 05:33 | Viny005 ✓ | Claude (cloud) | T-106 | [Varier les habitants et ajouter une séquence continue de gestes (en cours)](https://github.com/Viny005/ville-vivante/commit/def5c970ed40ff4063a600581952f1548936680a) | claude/gestes-et-passants |
+| 03:35 | Viny005 ✓ | Antigravity | T-101 | [\[antigravity\] Corriger la mesure des temps CPU du protocole de performances (T-101)](https://github.com/Viny005/ville-vivante/commit/b571d40cc3537dbdc1eb5172ffc4ff320450b919) | antigravity/propositions |
+| 03:27 | Viny005 ✓ | Devin | T-126 | [\[devin\] T-126 bloquee : empreintes SHA-256 incalculables, aucune commande de hachage ni d'interpreteur autorisee sur ce poste](https://github.com/Viny005/ville-vivante/commit/7acd7d00013282885a234efb2577c8a74665d333) | devin/local |
+| 03:21 | Viny005 ✓ | Devin | T-140 | [\[devin\] Ajouter un guide de dépannage de l'installation et du jeu (T-140)](https://github.com/Viny005/ville-vivante/commit/689e567c64210dee8241948d5b40f8b6af12bbf5) | devin/local |
+| 03:17 | Viny005 ✓ | Devin | T-135 | [\[devin\] Audit d'accessibilité (T-135) : état par axe avec fichier et ligne, neuf corrections classées dans docs/ACCESSIBILITE.md](https://github.com/Viny005/ville-vivante/commit/7e22c7747f2bd238ecad0b465bcaba304ff74840) | devin/local |
+| 03:17 | Viny005 ✓ | Claude Code (ordinateur) | T-018 | [\[claude-code\] Relire T-018 (Bépanda) : refus, la carte provoque une erreur de script dans ce quartier](https://github.com/Viny005/ville-vivante/commit/6bebb2585bcb9334c776470d36fd95ba5f94cd12) | claude-code/local |
+| 03:16 | Viny005 ✓ | GitHub Copilot | T-131 | [\[copilot\] Corrige les choix, dialogues et nœuds des six missions annexes](https://github.com/Viny005/ville-vivante/commit/c6fffc5091b5ea6184f9dcacfd4f792b8bc1642c) | copilot/missions-annexes |
 | 03:06 | Viny005 ✓ | Claude (cloud) | T-017 | [Demander l'essai Godot de la pull request 32](https://github.com/Viny005/ville-vivante/commit/f6fb2f651258025c54cc63356080753bfa43c545) | claude/project-thread-ilo0s1 |
 | 02:58 | Viny005 ✓ | Claude (cloud) | T-017 | [Demander l'essai Godot de la pull request 37](https://github.com/Viny005/ville-vivante/commit/0749e2ea21d750cbf097578b22eddddc8d0cb267) | claude/project-thread-ilo0s1 |
 | 02:58 | Viny005 ✓ | Claude (cloud) | T-150 | [Jouer une journée complète sur Akwa dans un test](https://github.com/Viny005/ville-vivante/commit/c678e9d875c31eb8e9c99ac3533cbb084b1781ef) | claude/parcours-joueur |
