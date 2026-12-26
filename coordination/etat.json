@@ -1,5 +1,5 @@
 {
-  "version": 130,
+  "version": 131,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -137,7 +137,7 @@
       "responsable": "Viny005",
       "fusionne": false,
       "relecture_jusqua": "2026-12-26T05:50:00Z",
-      "quota_jusqua": "2026-12-26T03:09:48Z"
+      "quota_jusqua": "2026-12-26T05:27:00Z"
     },
     "antigravity": {
       "nom": "Antigravity",
