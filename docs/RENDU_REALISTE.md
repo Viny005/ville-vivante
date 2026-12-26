@@ -61,7 +61,24 @@ Travail demandé, rue de jour en 1280 × 720, scène figée pour comparer à l'i
 | Élevée | 4 064 | 3 706 | 2,44 M | 2,44 M | 2,0 Go |
 | Ultra | 4 344 | 3 941 | 2,57 M | 2,57 M | 2,0 Go |
 
-Avec la rue animée, le total est nettement plus haut : environ 2 800 appels en qualité basse et 6 000 en moyenne sur le même point de vue. L'écart vient surtout des personnages et véhicules détaillés affichés près du joueur : c'est le prochain poste à alléger.
+### Ce qui pèse dans la rue animée
+
+```sh
+godot --path prototypes/ville_3d --script res://mesurer_fluidite.gd -- --verify --postes
+```
+
+L'outil laisse la rue s'animer cinq images, la fige, puis masque chaque poste tour à tour. Qualité moyenne, rue de jour, 26 décembre 2026 :
+
+| Poste | Appels de dessin |
+|---|---|
+| Habitants | 1 500 |
+| Passants | 1 036 |
+| Circulation | 970 |
+| Protagonistes | 483 |
+| Toute la ville, sans eux | 792 |
+| Total | 4 781 |
+
+Personnages et véhicules font plus de 80 % du total : c'est le prochain poste à alléger. Le résultat change à peine avec la taille de la fenêtre (4 783 en 320 × 180). La mesure des quatre qualités donne d'autres totaux, car la rue y reste en mouvement.
 
 La qualité basse coupe l'occlusion, la lumière indirecte, les détails calculés des façades et les ombres des petites pièces, et remplace FSR 2 par un agrandissement simple. Ses murs sont plus plats et plus clairs.
 

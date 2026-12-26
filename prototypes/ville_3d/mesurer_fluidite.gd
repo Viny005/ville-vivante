@@ -3,6 +3,8 @@ extends SceneTree
 ## godot --path prototypes/ville_3d --script res://mesurer_fluidite.gd -- --verify
 ## Options après « -- » : --images=120 (images mesurées par qualité), --attente=60,
 ## --qualites=0,2 (seulement ces niveaux).
+## --postes : compte plutôt les appels de dessin de chaque poste (passants,
+## habitants, circulation, protagonistes), en qualité moyenne, rue de jour.
 ## Les réglages enregistrés ne sont ni lus ni modifiés grâce à --verify.
 const Rendu = preload("res://rendu.gd")
 const RAPPORT := "user://fluidite.txt"
@@ -20,7 +22,10 @@ func _initialize() -> void:
 			attente = maxi(1,int(argument.get_slice("=",1)))
 		if argument.begins_with("--qualites="):
 			niveaux = Array(argument.get_slice("=",1).split(",")).map(func(n: String) -> int: return clampi(int(n),0,3))
-	mesurer.call_deferred()
+	if "--postes" in OS.get_cmdline_user_args():
+		compter_postes.call_deferred()
+	else:
+		mesurer.call_deferred()
 
 func mesurer() -> void:
 	var lignes: Array[String] = []
@@ -73,6 +78,37 @@ func mesurer() -> void:
 		fichier.close()
 		print("Rapport : ",ProjectSettings.globalize_path(RAPPORT))
 	quit()
+
+## Laisse la rue s'animer cinq images, la fige, puis masque les postes un à un.
+func compter_postes() -> void:
+	var monde = load("res://main.tscn").instantiate()
+	root.add_child(monde)
+	await process_frame
+	var valeurs := Rendu.defaults()
+	valeurs.qualite = 1
+	monde.rendu.regler(valeurs)
+	_placer(monde,VUES[0])
+	for _i in 5:
+		await process_frame
+	monde.set_physics_process(false)
+	var reste := await _appels()
+	print("Total : ",reste)
+	var postes := {"Passants":monde.pedestrians.people,"Habitants":monde.residents.people,
+		"Circulation":[monde.traffic],"Protagonistes":monde.characters}
+	for nom: String in postes:
+		for noeud: Node3D in postes[nom]:
+			noeud.visible = false
+		var suite := await _appels()
+		print(nom," : ",reste-suite)
+		reste = suite
+	print("Ville seule : ",reste)
+	quit()
+
+func _appels() -> int:
+	await process_frame
+	await process_frame
+	await RenderingServer.frame_post_draw
+	return int(Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME))
 
 func _placer(monde: Node3D, reglage: Array) -> void:
 	monde.configuration.data.weather.mode = reglage[2]
