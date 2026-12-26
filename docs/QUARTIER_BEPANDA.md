@@ -77,6 +77,8 @@ Un gestionnaire de secteurs peut donc l'instancier, appeler `build()` puis le li
 
 Écarts relevés dans `REFERENCES_PHOTOS_DOUALA.md` (pull request 33). Aucune photo n'est dans le jeu ; elles ont servi à regarder.
 
+Une seule photo est située à Bépanda. Les autres viennent d'autres quartiers de Douala, et celle des passerelles à parapets pleins n'a pas de lieu renseigné : ces choix restent à confirmer par des habitants.
+
 ![Avant et après, captures du prototype Godot](visuels/bepanda-avant-apres-photos.jpg)
 
 | Avant | Maintenant |
