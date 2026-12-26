@@ -1,5 +1,5 @@
 {
-  "version": 97,
+  "version": 98,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -25,8 +25,8 @@
         "coordination": 3,
         "personnages": 3
       },
-      "vu": "2026-12-26T00:49:11Z",
-      "preuve": "https://github.com/Viny005/ville-vivante/pull/29#issuecomment-8079753426",
+      "vu": "2026-12-26T00:55:55Z",
+      "preuve": "https://github.com/Viny005/ville-vivante/pull/16#issuecomment-8080674981",
       "responsable": "Viny005",
       "automatique": "2026-12-26T00:08:08Z",
       "preuve_automatique": "https://github.com/Viny005/ville-vivante/pull/29#issuecomment-8079753426",
@@ -120,10 +120,9 @@
         "coordination": 2,
         "personnages": 2
       },
-      "vu": "2026-12-26T00:50:00Z",
-      "preuve": "https://github.com/Viny005/ville-vivante/pull/16#issuecomment-8074857511",
+      "vu": "2026-12-26T00:51:27Z",
+      "preuve": "https://github.com/Viny005/ville-vivante/pull/35#issuecomment-8080583296",
       "cadence_min": 60,
-      "relecture_jusqua": "2026-12-26T00:45:00Z",
       "interdits": [
         ".github/"
       ],
@@ -301,8 +300,8 @@
       },
       "compte": "nfabrice2011",
       "responsable": "nfabrice2011",
-      "vu": "2026-12-26T00:54:21Z",
-      "preuve": "https://github.com/Viny005/ville-vivante/issues/10#issuecomment-8079523075",
+      "vu": "2026-12-26T00:54:31Z",
+      "preuve": "https://github.com/Viny005/ville-vivante/issues/10#issuecomment-8080645113",
       "resultats": {
         "documentation": {
           "valides": 3,
@@ -341,7 +340,8 @@
       "branche": "claude/project-thread-ww9epe",
       "sha": "ef2eb2aa32f2c33267df00f9e25a50110293092a",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/5#issuecomment-8075023859",
-      "relecteur": "antigravity"
+      "relecteur": "antigravity",
+      "relecture_depuis": "2026-12-26T01:05:35Z"
     },
     "T-007": {
       "titre": "Pluie, patrouilles, loisirs, relations",
@@ -440,7 +440,8 @@
       "preuve": "https://github.com/Viny005/ville-vivante/pull/15",
       "relecteur": "chatgpt",
       "porteur": "claude",
-      "branche": "claude/project-thread-u0pwup"
+      "branche": "claude/project-thread-u0pwup",
+      "relecture_depuis": "2026-12-26T01:05:35Z"
     },
     "T-018": {
       "titre": "Quartier populaire de Bépanda",
@@ -473,7 +474,8 @@
           "raison": "PR 30 puis PR 18 dans l'ordre de fusion : elles modifient facade.gdshader",
           "le": "2026-12-26T00:46:22Z"
         }
-      ]
+      ],
+      "relecture_depuis": "2026-12-26T01:05:35Z"
     },
     "T-006": {
       "titre": "Direction artistique et sources Blender",
@@ -703,7 +705,8 @@
       "branche": "claude/agents-patrouille",
       "sha": "eca0607121f6bc3e9501b2c3df1e6d0cd1a46a4c",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/19",
-      "relecteur": "antigravity"
+      "relecteur": "antigravity",
+      "relecture_depuis": "2026-12-26T01:05:35Z"
     },
     "T-106": {
       "titre": "Peau, yeux, cheveux et tissus des personnages",
@@ -732,7 +735,8 @@
       "preuve": "https://github.com/Viny005/ville-vivante/pull/32",
       "vu": "2026-12-25T23:57:59Z",
       "relecteur": "chatgpt",
-      "reprise": "commencée avant l'intégration de T-005 et T-019, inscrite à la demande du coordinateur ; fusion après elles"
+      "reprise": "commencée avant l'intégration de T-005 et T-019, inscrite à la demande du coordinateur ; fusion après elles",
+      "relecture_depuis": "2026-12-26T01:05:35Z"
     },
     "T-120": {
       "titre": "Références photo de Douala, licences et écarts",
@@ -1290,7 +1294,8 @@
       "vu": "2026-12-25T23:43:25Z",
       "sha": "8e33683e0dc87b17f9245dfeddea6748af529347",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/23",
-      "relecteur": "chatgpt"
+      "relecteur": "chatgpt",
+      "relecture_depuis": "2026-12-26T01:05:35Z"
     },
     "T-146": {
       "titre": "Contrôle des dépendances entre les scripts du jeu",
@@ -1376,8 +1381,8 @@
       ],
       "porteur": "claude-fabrice",
       "branche": "fabrice/scripts-surs",
-      "expire": "2026-12-26T02:17:01Z",
-      "vu": "2026-12-26T00:47:01Z"
+      "expire": "2026-12-26T02:28:00Z",
+      "vu": "2026-12-26T00:58:00Z"
     },
     "T-149": {
       "titre": "Contrôle automatique du graphe de dépendances GDScript",
@@ -1453,7 +1458,8 @@
       "sha": "e6d0aa226504984ad2e8ee69dcb1cbf1d23e4295",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/30",
       "vu": "2026-12-25T23:57:59Z",
-      "relecteur": "antigravity"
+      "relecteur": "antigravity",
+      "relecture_depuis": "2026-12-26T01:05:35Z"
     },
     "T-153": {
       "titre": "Déclaration de contribution : exclure les ressources de tiers",
@@ -1491,7 +1497,7 @@
       "transferts": [],
       "titre": "Ajouter camion, vélo, 4x4 et motos-taxis, améliorer les humains",
       "branche": "claude/project-thread-ww9epe",
-      "sha": "ef2eb2aa32f2c33267df00f9e25a50110293092a",
+      "sha": "25abcc04cf89c3539e4aa99a1be3b9862f1dff94",
       "tache": "T-005",
       "auteur": "claude",
       "domaine": "vehicules",
@@ -1503,7 +1509,7 @@
       "transferts": [],
       "titre": "Rendre la rue vivante : pluie, patrouilles, loisirs et relations",
       "branche": "claude/project-thread-xcyu3v",
-      "sha": "508309932f3ec124aa4913b8bd99cb19a13151b9",
+      "sha": "094194f21dc10851ad755666a4854069663ea3c2",
       "tache": "T-007",
       "auteur": "claude",
       "domaine": "habitants",
@@ -1551,7 +1557,7 @@
       "transferts": [],
       "titre": "Coordonner les agents : tâches sans doublon, surveillance et tests dans le cloud",
       "branche": "claude/project-thread-ilo0s1",
-      "sha": "c7bfd4d8b94dae9ca401cf7063cdcd922bc104e8",
+      "sha": "d9162d459c6d4c13e5bf7acfbd50fded7b67d62d",
       "tache": "T-017",
       "auteur": "claude",
       "domaine": "coordination",
@@ -1579,18 +1585,6 @@
       "tache": "T-019",
       "auteur": "claude",
       "domaine": "habitants",
-      "gerant": "chatgpt",
-      "suite": "relire le dernier commit"
-    },
-    "20": {
-      "ecartes": [],
-      "transferts": [],
-      "titre": "Protéger les droits d'auteur du jeu et encadrer les contributions",
-      "branche": "claude/project-thread-bgmx48",
-      "sha": "c57b64872b35d5fdd90ecf1f90f5da96e2a604d2",
-      "tache": "T-122",
-      "auteur": "claude",
-      "domaine": "documentation",
       "gerant": "chatgpt",
       "suite": "relire le dernier commit"
     },
@@ -1635,7 +1629,7 @@
       "transferts": [],
       "titre": "Ajouter l'essai de fusion combinée",
       "branche": "fabrice/essai-fusion",
-      "sha": "c12b258fb8e7211a860182d2bd28144c0b6805d8",
+      "sha": "8563ab321283af4d080175e0bf7f2b424b43aaf1",
       "tache": "T-141",
       "auteur": "claude-fabrice",
       "domaine": "tests",
@@ -1652,7 +1646,7 @@
       "auteur": "claude",
       "domaine": "construction",
       "gerant": "claude-fabrice",
-      "suite": "relire le dernier commit"
+      "suite": "fusionner selon FUSIONS.md"
     },
     "27": {
       "ecartes": [],
@@ -1676,19 +1670,19 @@
       "auteur": "claude-fabrice",
       "domaine": "securite",
       "gerant": "claude",
-      "suite": "relire le dernier commit"
+      "suite": "fusionner selon FUSIONS.md"
     },
     "29": {
       "ecartes": [],
       "transferts": [],
       "titre": "Contrôler les dépendances réelles entre les scripts du jeu",
       "branche": "fabrice/dependances",
-      "sha": "1b981ae4bf85364b93c51849ce1387bff830e2fa",
+      "sha": "bb221368590ae4faeac933a2b4292a80fd5ca28b",
       "tache": "T-146",
       "auteur": "claude-fabrice",
       "domaine": "tests",
       "gerant": "claude",
-      "suite": "relire le dernier commit"
+      "suite": "corriger les remarques"
     },
     "30": {
       "ecartes": [],
@@ -1707,7 +1701,7 @@
       "transferts": [],
       "titre": "Donner une ambiance sonore à la rue, réglable dans F2",
       "branche": "claude/project-thread-w383el",
-      "sha": "347ca9ea2502df299878cdd7fc84cb31f7c08956",
+      "sha": "3c4e202b6777542e0d031562d01bf007c2dc7cb9",
       "tache": "T-129",
       "auteur": "claude",
       "domaine": "rendu",
@@ -1725,6 +1719,42 @@
       "domaine": "personnages",
       "gerant": "claude-fabrice",
       "suite": "relire le dernier commit"
+    },
+    "33": {
+      "ecartes": [],
+      "transferts": [],
+      "titre": "Références photo de Douala et écarts avec le jeu",
+      "branche": "claude/references-photos-douala",
+      "sha": "672543ff6fe0fde0cf31622bb2a55b546683a15f",
+      "tache": "T-120",
+      "auteur": "claude",
+      "domaine": "architecture",
+      "gerant": "chatgpt",
+      "suite": "relire le dernier commit"
+    },
+    "34": {
+      "ecartes": [],
+      "transferts": [],
+      "titre": "Corriger Bépanda d'après de vraies photos de Douala",
+      "branche": "claude/bepanda-photos",
+      "sha": "b9beae2b45006bc794493d3793f37e0e98a72525",
+      "tache": "T-121",
+      "auteur": "claude",
+      "domaine": "architecture",
+      "gerant": "claude-fabrice",
+      "suite": "relire le dernier commit"
+    },
+    "35": {
+      "ecartes": [],
+      "transferts": [],
+      "titre": "Exclure les ressources de tiers de la déclaration de contribution",
+      "branche": "claude/declaration-tiers-179824609930887",
+      "sha": "1dd65fa83cbfb53d5edc404df393604d87546213",
+      "tache": "T-153",
+      "auteur": "claude",
+      "domaine": "documentation",
+      "gerant": "chatgpt",
+      "suite": "fusionner selon FUSIONS.md"
     }
   }
 }
