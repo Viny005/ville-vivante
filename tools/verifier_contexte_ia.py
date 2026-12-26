@@ -1,14 +1,19 @@
 #!/usr/bin/env python3
-"""Détection incrémentale et actualisation automatique du contexte inter-IA.
+"""Détection incrémentale et actualisation factuelle du contexte inter-IA.
 
-Permet de vérifier et d'actualiser l'état live du dépôt Viny005/ville-vivante
-(branches, Pull Requests, derniers commits et détection automatique des fichiers
-modifiés simultanément en parallèle) en quelques secondes et 0 token IA.
+Sécurité et économie de tokens :
+- Ne modifie JAMAIS `AGENTS.md` ni `CLAUDE.md` (lus comme consignes système par les IA).
+- N'insère AUCUN titre de commit, titre de PR ou texte libre externe dans les fichiers
+  générés afin d'empêcher toute injection d'instructions (prompt injection).
+- N'embarque aucun dictionnaire figé de rôles de branches : le suivi des tâches et des
+  porteurs vit dans l'ordonnanceur (`coordination/etat.json`, `REGISTRE_TACHES.md`, issue #10).
+- Met uniquement à jour `.context/state.json` et le bloc d'inventaire factuel balisé
+  dans `docs/CONTEXTE_IA.md` (SHAs, numéros/états de PR et fichiers en conflit parallèle).
 
 Modes :
   python3 tools/verifier_contexte_ia.py               # Vérifie s'il y a un changement (0 = non, 2 = oui)
   python3 tools/verifier_contexte_ia.py --write-state # Met uniquement à jour .context/state.json
-  python3 tools/verifier_contexte_ia.py --auto-update # Met à jour AGENTS.md, docs/CONTEXTE_IA.md et .context/state.json si changement
+  python3 tools/verifier_contexte_ia.py --auto-update # Met à jour docs/CONTEXTE_IA.md et .context/state.json si changement
 """
 
 from __future__ import annotations
@@ -31,45 +36,72 @@ IGNORED_BRANCHES = {"contexte/ia"}
 STATE_REL_PATH = Path(".context/state.json")
 TRUNK_CANDIDATES = [
     "developpement/regles-missions",
-    "claude/project-thread-c84qu9",
     "main",
 ]
 
 MARKER_START = "<!-- AUTO-CONTEXT:START -->"
 MARKER_END = "<!-- AUTO-CONTEXT:END -->"
 
-KNOWN_ROLES = {
-    "developpement/regles-missions": "**TRONC D'INTÉGRATION ACTIF** (inclut désormais la PR #4 « Version commune » fusionnée) : Forward+ PBR, archi Douala 25 GLB, 15 humains + véhicules, 600 habitants/police/tarifs, UI diégétique, atelier F2 v3, règles Python & Akwa JS.",
-    "claude/project-thread-c84qu9": "**Version commune V3 (PR #4 fusionnée dans `developpement/regles-missions`)** : conservée comme point de départ historique des branches parallèles créées à `20965ff`.",
-    "claude/project-thread-ww9epe": "**Véhicules, humains & aléas routiers** : camion, vélo, 4x4, 2 motos-taxis, `gabarits.gd`, `regard.gd`, plis/visages, pannes/remorquage (`aleas_route.gd`), chutes 2-roues, rayures.",
-    "claude/project-thread-xcyu3v": "**Vie de rue, pluie, patrouilles & loisirs** : parapluies/bâches sous la pluie (`street_props.gd`), patrouilles police niv. 2+ (`patrol.gd`), discussions proches, F2 `patrouilles` & `vie_rue`.",
-    "claude/quartier-populaire-douala": "**Quartier populaire de Bépanda (WIP)** : scène `quartiers/bepanda.{tscn,gd}`, `batisseur.gd`, `maisons.gd`, shaders canal/herbe/sol, F2 `bepanda.gd`.",
-    "claude/project-thread-u0pwup": "**Outils carte & captures UI** : `interface/outils/{capturer_jeu.gd,telecharger_carte.py}` et captures d'interface.",
-    "chatgpt/economie": "**Économie, paie, réserve & sauvegardes (ChatGPT)** — branche partie de `d3331f1` (avant fusion PR #4) : vérifier la compatibilité avec `residents/pricing.gd`, `reglages/tarifs.gd` et F2 v3 de `developpement/regles-missions`.",
-    "claude/project-thread-ii5vdy": "**Direction artistique & sources Blender** : `docs/DIRECTION_ARTISTIQUE_DOUALA.md`, `kit_architecture_douala.blend`, 6 accessoires GLB, `tools/concepts_blender/`.",
-    "veille-douala": "**Veille documentaire Douala** (`docs/observations-douala.md` : Youpwè–Manoka, Bonabéri, Lendi, crues). Documentation seule, séparée du code.",
-    "conception/jeu-complet": "**Cahier des charges de référence** (`VV-01` à `VV-15`, décisions critiques `D-01` à `D-05`, `docs/TRAVAIL_AUTONOME.md`).",
-    "livraison/pr4-archive-complete": "**Archive zip en 4 parties** de `20965ff`. **Transfert uniquement : NE JAMAIS FUSIONNER NI UTILISER COMME BASE.**",
-    "main": "**Branche par défaut** (ne contient pas encore le code du jeu tant que les PRs ne sont pas fusionnées).",
-}
+SAFE_REF_RE = re.compile(r"[^A-Za-z0-9._/-]")
+SAFE_PATH_RE = re.compile(r"[^A-Za-z0-9._/ -]")
+SAFE_SHA_RE = re.compile(r"^[0-9a-f]{7,40}$")
+SAFE_STATE_VALUES = {"open", "closed", "merged"}
+
+
+def nettoyer_identifiant(valeur: str, max_len: int = 80) -> str:
+    """Neutralise un nom de branche ou d'état pour empêcher toute injection Markdown/prompt."""
+    propre = SAFE_REF_RE.sub("", str(valeur or "")).strip("/")
+    return propre[:max_len] or "inconnu"
+
+
+def nettoyer_chemin(valeur: str, max_len: int = 140) -> str:
+    """Neutralise un chemin de fichier issu d'un diff GitHub."""
+    propre = SAFE_PATH_RE.sub("", str(valeur or "")).strip()
+    return propre[:max_len] or "chemin-inconnu"
+
+
+def nettoyer_sha(valeur: str) -> str:
+    s = str(valeur or "").strip().lower()
+    if SAFE_SHA_RE.match(s):
+        return s[:7]
+    return "0000000"
+
+
+def _parse_next_link(link_header: str | None) -> str | None:
+    if not link_header:
+        return None
+    for part in link_header.split(","):
+        section = part.strip().split(";")
+        if len(section) >= 2 and 'rel="next"' in section[1]:
+            url = section[0].strip()
+            if url.startswith("<") and url.endswith(">"):
+                return url[1:-1]
+    return None
 
 
 def api_get(endpoint: str, paginate: bool = False):
-    """Lit l'API GitHub via GITHUB_TOKEN (en CI) ou via `gh api` (en local/VM)."""
+    """Lit l'API GitHub via GITHUB_TOKEN (en CI) ou via `gh api` (en local/VM), sans shell."""
     token = os.environ.get("GITHUB_TOKEN")
-    if token and not paginate:
-        url = f"https://api.github.com/{endpoint.lstrip('/')}"
-        req = urllib.request.Request(
-            url,
-            headers={
-                "Accept": "application/vnd.github+json",
-                "Authorization": f"Bearer {token}",
-                "X-GitHub-Api-Version": "2022-11-28",
-                "User-Agent": "ville-vivante-context-updater",
-            },
-        )
-        with urllib.request.urlopen(req, timeout=20) as resp:
-            return json.loads(resp.read().decode("utf-8"))
+    if token:
+        url: str | None = f"https://api.github.com/{endpoint.lstrip('/')}"
+        acc: list = []
+        while url:
+            req = urllib.request.Request(
+                url,
+                headers={
+                    "Accept": "application/vnd.github+json",
+                    "Authorization": f"Bearer {token}",
+                    "X-GitHub-Api-Version": "2022-11-28",
+                    "User-Agent": "ville-vivante-context-updater",
+                },
+            )
+            with urllib.request.urlopen(req, timeout=20) as resp:
+                data = json.loads(resp.read().decode("utf-8"))
+                if not paginate or not isinstance(data, list):
+                    return data
+                acc.extend(data)
+                url = _parse_next_link(resp.headers.get("Link"))
+        return acc
 
     cmd = ["gh", "api", endpoint]
     if paginate:
@@ -87,130 +119,136 @@ def fetch_live_state(repo: str) -> dict:
         name = b["name"]
         if name in IGNORED_BRANCHES:
             continue
-        branches[name] = b["commit"]["sha"]
+        branches[nettoyer_identifiant(name)] = str(b["commit"]["sha"]).lower()
 
     prs: dict[str, dict] = {}
-    for pr in sorted(prs_raw, key=lambda x: x["number"]):
-        if pr["head"]["ref"] in IGNORED_BRANCHES:
+    for pr in sorted(prs_raw, key=lambda x: int(x["number"])):
+        head_ref = nettoyer_identifiant(pr["head"]["ref"])
+        if head_ref in IGNORED_BRANCHES:
             continue
-        prs[str(pr["number"])] = {
-            "number": pr["number"],
-            "title": pr["title"],
-            "state": pr["state"],
-            "merged_at": pr.get("merged_at"),
-            "base": pr["base"]["ref"],
-            "head": pr["head"]["ref"],
-            "head_sha": pr["head"]["sha"],
+        num = int(pr["number"])
+        merged = bool(pr.get("merged_at"))
+        raw_state = str(pr.get("state", "open")).lower()
+        eff_state = "merged" if merged else (raw_state if raw_state in SAFE_STATE_VALUES else "open")
+        prs[str(num)] = {
+            "number": num,
+            "state": eff_state,
+            "base": nettoyer_identifiant(pr["base"]["ref"]),
+            "head": head_ref,
+            "head_sha": str(pr["head"]["sha"]).lower(),
         }
 
     return {
-        "repo": repo,
+        "repo": nettoyer_identifiant(repo),
         "branches": branches,
         "pull_requests": prs,
     }
 
 
-def summarize_branch_update(repo: str, branch: str, old_sha: str | None, new_sha: str) -> list[str]:
-    lines = []
-    enc_branch = urllib.parse.quote(new_sha, safe="")
-    if old_sha is None:
-        c = api_get(f"repos/{repo}/commits/{enc_branch}")
-        msg = c["commit"]["message"].splitlines()[0]
-        lines.append(f"- **Nouvelle branche `{branch}`** (`{new_sha[:7]}`) : {msg}")
-        return lines
-
-    try:
-        cmp_data = api_get(f"repos/{repo}/compare/{old_sha}...{new_sha}")
-        status = cmp_data.get("status", "unknown")
-        ahead = cmp_data.get("ahead_by", 0)
-        behind = cmp_data.get("behind_by", 0)
-        lines.append(
-            f"- **Branche modifiée `{branch}`** : `{old_sha[:7]}` -> `{new_sha[:7]}` "
-            f"({status}, +{ahead}/-{behind} commits)"
-        )
-        for c in cmp_data.get("commits", [])[-10:]:
-            msg = c["commit"]["message"].splitlines()[0]
-            lines.append(f"  - `{c['sha'][:7]}` {msg}")
-        files = [f["filename"] for f in cmp_data.get("files", [])]
-        if files:
-            preview = ", ".join(f"`{p}`" for p in files[:15])
-            extra = f" (+{len(files) - 15} autres)" if len(files) > 15 else ""
-            lines.append(f"  - Fichiers touchés ({len(files)}) : {preview}{extra}")
-    except Exception as exc:
-        lines.append(f"- **Branche modifiée `{branch}`** : `{old_sha[:7]}` -> `{new_sha[:7]}` ({exc})")
-    return lines
-
-
-def compute_delta(repo: str, old: dict, new: dict) -> list[str]:
+def compute_delta(old: dict, new: dict) -> list[str]:
+    """Calcule un delta purement factuel (sans titres externes)."""
     report: list[str] = []
     old_b = old.get("branches", {})
     new_b = new.get("branches", {})
 
     for name in sorted(set(old_b) | set(new_b)):
+        safe_name = nettoyer_identifiant(name)
         if name not in old_b:
-            report.extend(summarize_branch_update(repo, name, None, new_b[name]))
+            report.append(f"- Nouvelle branche `{safe_name}` (`{nettoyer_sha(new_b[name])}`)")
         elif name not in new_b:
-            report.append(f"- **Branche supprimée `{name}`** (était `{old_b[name][:7]}`)")
+            report.append(f"- Branche supprimée `{safe_name}` (était `{nettoyer_sha(old_b[name])}`)")
         elif old_b[name] != new_b[name]:
-            report.extend(summarize_branch_update(repo, name, old_b[name], new_b[name]))
+            report.append(
+                f"- Branche modifiée `{safe_name}` : `{nettoyer_sha(old_b[name])}` -> `{nettoyer_sha(new_b[name])}`"
+            )
 
     old_prs = old.get("pull_requests", {})
     new_prs = new.get("pull_requests", {})
     for num in sorted(set(old_prs) | set(new_prs), key=lambda x: int(x)):
+        int_num = int(num)
         if num not in old_prs:
             pr = new_prs[num]
             report.append(
-                f"- **Nouvelle PR #{num}** [{pr['state']}] `{pr['head']}` (`{pr['head_sha'][:7]}`) -> `{pr['base']}` : {pr['title']}"
+                f"- Nouvelle PR #{int_num} [{pr['state']}] `{nettoyer_identifiant(pr['head'])}` "
+                f"(`{nettoyer_sha(pr['head_sha'])}`) -> `{nettoyer_identifiant(pr['base'])}`"
             )
         elif num not in new_prs:
-            report.append(f"- **PR #{num} absente** de la réponse API")
-        elif old_prs[num] != new_prs[num]:
-            o, n = old_prs[num], new_prs[num]
-            report.append(
-                f"- **PR #{num} mise à jour** : état `{o['state']}`->`{n['state']}`, "
-                f"merged=`{n['merged_at']}`, head `{o['head_sha'][:7]}`->`{n['head_sha'][:7]}` ({n['title']})"
-            )
+            report.append(f"- PR #{int_num} absente de la réponse API")
+        else:
+            o = {k: old_prs[num].get(k) for k in ("state", "base", "head", "head_sha")}
+            n = {k: new_prs[num].get(k) for k in ("state", "base", "head", "head_sha")}
+            # Compatibilité avec d'anciens state.json où merged_at était stocké à part
+            if old_prs[num].get("merged_at") and o["state"] == "closed":
+                o["state"] = "merged"
+            if o != n:
+                report.append(
+                    f"- PR #{int_num} mise à jour : état `{o['state']}`->`{n['state']}`, "
+                    f"tête `{nettoyer_sha(o['head_sha'])}`->`{nettoyer_sha(n['head_sha'])}`"
+                )
 
     return report
 
 
-def detect_parallel_hotspots(repo: str, live: dict) -> tuple[str | None, dict[str, list[str]]]:
+def detect_parallel_hotspots(
+    repo: str,
+    live: dict,
+    compare_fn=None,
+) -> tuple[str | None, dict[str, list[str]], dict[str, tuple[int, int]]]:
+    """Détecte les fichiers code touchés simultanément par >=2 branches actives par rapport au tronc."""
     branches = live["branches"]
     trunk = next((c for c in TRUNK_CANDIDATES if c in branches), None)
     if not trunk:
-        return None, {}
+        return None, {}, {}
 
     trunk_sha = branches[trunk]
     file_to_branches: dict[str, list[str]] = collections.defaultdict(list)
+    divergence: dict[str, tuple[int, int]] = {}
     skip_branches = {
         trunk,
         "main",
         "veille-douala",
         "conception/jeu-complet",
-        "developpement/regles-missions",
         "livraison/pr4-archive-complete",
+        "coordination/agents",
     }
+    ignored_exts = (".import", ".uid", ".jpg", ".png", ".webp", ".glb", ".mp4", ".ogg", ".zip", ".blend")
+
+    inactive_pr_branches: set[str] = set()
+    by_head: dict[str, list[dict]] = collections.defaultdict(list)
+    for pr in live.get("pull_requests", {}).values():
+        by_head[pr["head"]].append(pr)
+    for bhead, pr_list in by_head.items():
+        latest = sorted(pr_list, key=lambda x: int(x["number"]))[-1]
+        if latest.get("state") in {"merged", "closed"} and latest.get("head_sha") == branches.get(bhead):
+            inactive_pr_branches.add(bhead)
 
     for bname, bsha in branches.items():
-        if bname in skip_branches or bsha == trunk_sha:
+        if bname in skip_branches or bname in inactive_pr_branches or bsha == trunk_sha:
             continue
         try:
-            cmp_data = api_get(f"repos/{repo}/compare/{trunk_sha}...{bsha}")
-            if cmp_data.get("ahead_by", 0) > 0:
+            if compare_fn is not None:
+                cmp_data = compare_fn(trunk_sha, bsha)
+            else:
+                enc_base = urllib.parse.quote(trunk_sha, safe="")
+                enc_head = urllib.parse.quote(bsha, safe="")
+                cmp_data = api_get(f"repos/{repo}/compare/{enc_base}...{enc_head}")
+            ahead = int(cmp_data.get("ahead_by", 0))
+            behind = int(cmp_data.get("behind_by", 0))
+            divergence[bname] = (ahead, behind)
+            if ahead > 0:
                 for f in cmp_data.get("files", []):
-                    fname = f["filename"]
-                    if not fname.endswith((".import", ".uid", ".jpg", ".png", ".webp", ".glb")):
-                        file_to_branches[fname].append(bname)
-        except urllib.error.URLError:
-            continue
-        except Exception:
+                    fname = str(f.get("filename", ""))
+                    if fname and not fname.endswith(ignored_exts):
+                        file_to_branches[nettoyer_chemin(fname)].append(nettoyer_identifiant(bname))
+        except (urllib.error.URLError, Exception):
             continue
 
-    hotspots = {f: sorted(bs) for f, bs in sorted(file_to_branches.items()) if len(bs) >= 2}
-    return trunk, hotspots
+    hotspots = {f: sorted(set(bs)) for f, bs in sorted(file_to_branches.items()) if len(set(bs)) >= 2}
+    return trunk, hotspots, divergence
 
 
-def build_live_markdown_block(repo: str, live: dict, now_utc: str) -> str:
+def build_live_markdown_block(repo: str, live: dict, now_utc: str, compare_fn=None) -> str:
+    """Construit un inventaire strictement factuel (zéro texte libre / zéro message de commit)."""
     branches = live["branches"]
     prs = live["pull_requests"]
 
@@ -218,72 +256,69 @@ def build_live_markdown_block(repo: str, live: dict, now_utc: str) -> str:
     for pr in prs.values():
         pr_by_head[pr["head"]].append(pr)
 
-    trunk, hotspots = detect_parallel_hotspots(repo, live)
+    trunk, hotspots, divergence = detect_parallel_hotspots(repo, live, compare_fn=compare_fn)
 
-    lines: list[str] = []
+    lines: list[str] = [
+        "> **Données factuelles d'inventaire** (générées automatiquement depuis l'API GitHub : identifiants techniques uniquement, aucun message de commit ni titre libre). Pour connaître le porteur, l'objectif et la relecture de chaque tâche, consulter l'[Issue #10](https://github.com/Viny005/ville-vivante/issues/10) et `coordination/etat.json`.",
+        "",
+    ]
+
     if hotspots and trunk:
         lines.append(
-            f"- **Zones chaudes de conflit inter-IA (fichiers code modifiés simultanément par rapport au tronc `{trunk}` / `{branches[trunk][:7]}`) :**"
+            f"#### Fichiers modifiés simultanément par plusieurs branches actives (par rapport à `{trunk}` / `{nettoyer_sha(branches[trunk])}`)"
         )
-        for fname, bnames in list(hotspots.items())[:12]:
+        lines.append("")
+        for fname, bnames in list(hotspots.items())[:20]:
             b_str = ", ".join(f"`{b}`" for b in bnames)
-            lines.append(f"  - `{fname}` ← modifié par {b_str}")
-        lines.append("  - **Toujours vérifier ces fichiers avant d'y toucher ou de fusionner.**")
+            lines.append(f"- `{fname}` ← {b_str}")
+        if len(hotspots) > 20:
+            lines.append(f"- *(+{len(hotspots) - 20} autres fichiers partagés)*")
         lines.append("")
 
     open_prs = sum(1 for p in prs.values() if p["state"] == "open")
-    lines.append(f"### État live des {len(branches) + 1} branches et {open_prs} Pull Requests ouvertes (`{now_utc}`)")
+    lines.append(f"#### Inventaire des branches ({len(branches) + 1}) et Pull Requests ouvertes ({open_prs}) au `{now_utc}`")
     lines.append("")
-    lines.append("| Branche | PR | Base | SHA | Rôle & dernier commit |")
-    lines.append("|---|---|---|---|---|")
+    lines.append("| Branche | Dernière PR liée | État PR | Base PR | SHA | Écart vs tronc |")
+    lines.append("|---|---|---|---|---|---|")
 
-    priority_order = [
-        "developpement/regles-missions",
-        "claude/project-thread-ww9epe",
-        "claude/project-thread-xcyu3v",
-        "chatgpt/economie",
-        "claude/quartier-populaire-douala",
-        "claude/project-thread-u0pwup",
-        "claude/project-thread-ii5vdy",
-        "claude/project-thread-c84qu9",
-        "veille-douala",
-        "conception/jeu-complet",
-        "livraison/pr4-archive-complete",
-        "main",
-    ]
-    ordered = [b for b in priority_order if b in branches] + [b for b in sorted(branches) if b not in priority_order]
+    ordered = sorted(
+        branches.keys(),
+        key=lambda b: (0 if b == "developpement/regles-missions" else (2 if b == "main" else 1), b),
+    )
 
     for bname in ordered:
-        sha = branches[bname]
-        linked_prs = pr_by_head.get(bname, [])
+        safe_b = nettoyer_identifiant(bname)
+        sha_short = nettoyer_sha(branches[bname])
+        linked_prs = pr_by_head.get(safe_b, [])
         if linked_prs:
-            pr = sorted(linked_prs, key=lambda x: x["number"])[-1]
-            state_badge = "" if pr["state"] == "open" else f" ({'fusionnée' if pr.get('merged_at') else pr['state']})"
-            pr_col = f"**#{pr['number']}**{state_badge}"
-            base_col = f"`{pr['base']}`"
+            pr = sorted(linked_prs, key=lambda x: int(x["number"]))[-1]
+            pr_col = f"#{int(pr['number'])}"
+            state_col = pr["state"] if pr["state"] in SAFE_STATE_VALUES else "open"
+            base_col = f"`{nettoyer_identifiant(pr['base'])}`"
         else:
             pr_col = "—"
+            state_col = "—"
             base_col = "—"
 
-        try:
-            c = api_get(f"repos/{repo}/commits/{sha}")
-            last_msg = c["commit"]["message"].splitlines()[0].replace("|", "\\|")
-        except Exception:
-            last_msg = ""
+        if trunk and bname == trunk:
+            div_col = "tronc"
+        elif bname in divergence:
+            a, bh = divergence[bname]
+            div_col = f"`+{a}/-{bh}`"
+        else:
+            div_col = "—"
 
-        role = KNOWN_ROLES.get(bname, "Branche de travail active.")
-        desc = f"{role} *(Dernier commit : « {last_msg} »)*" if last_msg else role
-        lines.append(f"| `{bname}` | {pr_col} | {base_col} | `{sha[:7]}` | {desc} |")
+        lines.append(f"| `{safe_b}` | {pr_col} | `{state_col}` | {base_col} | `{sha_short}` | {div_col} |")
 
-    lines.append("| `contexte/ia` | **#8** | `main` | *(auto)* | Contexte unifié inter-IA (`AGENTS.md`, `CLAUDE.md`, `docs/CONTEXTE_IA.md`), actualisé automatiquement toutes les 10 min. |")
+    lines.append("| `contexte/ia` | #8 | `open` | `developpement/regles-missions` | *(branche contexte)* | — |")
     return "\n".join(lines)
 
 
 def replace_marked_section(file_path: Path, new_block: str, now_utc: str) -> None:
     text = file_path.read_text(encoding="utf-8")
     text = re.sub(
-        r"\*\*Dernière synchronisation :\*\* `[^`]+`",
-        f"**Dernière synchronisation :** `{now_utc}`",
+        r"\*\*Dernière synchronisation inventaire :\*\* `[^`]+`",
+        f"**Dernière synchronisation inventaire :** `{now_utc}`",
         text,
     )
     replacement = f"{MARKER_START}\n{new_block}\n{MARKER_END}"
@@ -303,7 +338,7 @@ def write_state_file(state_path: Path, live: dict, now_utc: str) -> None:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Vérifie ou actualise automatiquement l'état GitHub du contexte IA.")
+    parser = argparse.ArgumentParser(description="Vérifie ou actualise l'inventaire factuel GitHub du contexte IA.")
     parser.add_argument("--repo", default=DEFAULT_REPO, help="Dépôt owner/repo")
     parser.add_argument(
         "--state-file",
@@ -318,12 +353,12 @@ def main() -> int:
     parser.add_argument(
         "--auto-update",
         action="store_true",
-        help="Met à jour AGENTS.md, docs/CONTEXTE_IA.md et .context/state.json si un changement est détecté (ou avec --force)",
+        help="Met uniquement à jour docs/CONTEXTE_IA.md et .context/state.json si un changement est détecté",
     )
     parser.add_argument(
         "--force",
         action="store_true",
-        help="Force la régénération du bloc live même sans changement détecté",
+        help="Force la régénération du bloc factuel dans docs/CONTEXTE_IA.md même sans changement détecté",
     )
     args = parser.parse_args()
 
@@ -342,7 +377,7 @@ def main() -> int:
         delta = ["Initialisation de .context/state.json"]
     else:
         previous = json.loads(state_path.read_text(encoding="utf-8"))
-        delta = compute_delta(args.repo, previous, live)
+        delta = compute_delta(previous, live)
 
     if not args.auto_update:
         if not delta:
@@ -357,10 +392,9 @@ def main() -> int:
         return 0
 
     block = build_live_markdown_block(args.repo, live, now_utc)
-    for rel in [Path("AGENTS.md"), Path("docs/CONTEXTE_IA.md")]:
-        target = repo_root / rel
-        if target.exists():
-            replace_marked_section(target, block, now_utc)
+    target = repo_root / "docs" / "CONTEXTE_IA.md"
+    if target.exists():
+        replace_marked_section(target, block, now_utc)
 
     write_state_file(state_path, live, now_utc)
     print("CONTEXTE_MIS_A_JOUR:")

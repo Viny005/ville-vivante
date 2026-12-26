@@ -1,16 +1,39 @@
 {
-  "checked_at_utc": "2026-12-25T18:47:56Z",
+  "checked_at_utc": "2026-12-26T01:14:45Z",
   "repo": "Viny005/ville-vivante",
   "branches": {
-    "chatgpt/economie": "de30f0bf162391d835890f89e85163592564f5c3",
+    "antigravity/propositions": "9819fb0c78fee073f1b01e65302c840de59a07be",
+    "chatgpt/economie": "77319ebaf60ad73c9356b35f805b91d12cf24072",
+    "claude/agents-patrouille": "eca0607121f6bc3e9501b2c3df1e6d0cd1a46a4c",
+    "claude/bepanda-photos": "b9beae2b45006bc794493d3793f37e0e98a72525",
+    "claude/declaration-tiers-179824609930887": "1dd65fa83cbfb53d5edc404df393604d87546213",
+    "claude/determined-keller-3lgv4m": "4e24e665e1e9bee31ee88390fb09db3ab50e5aa3",
+    "claude/project-thread-bgmx48": "c57b64872b35d5fdd90ecf1f90f5da96e2a604d2",
     "claude/project-thread-c84qu9": "ad3850c8c9d3af1aac8bc5e68a53625f3b99a745",
+    "claude/project-thread-fek69q": "fdaac181168c7c632c3743733366fe0f98adb67b",
     "claude/project-thread-ii5vdy": "0ac2138ee4b5fbc550a19971f22e33774c4a1d0b",
-    "claude/project-thread-u0pwup": "b032d71bafc5c985b4f3179e3cb052b2613e3593",
-    "claude/project-thread-ww9epe": "6c04aaf54b6c18d9af052e3842e54135de92c76c",
-    "claude/project-thread-xcyu3v": "7d93e42bfb952339695c614d31a06de555465f83",
-    "claude/quartier-populaire-douala": "b7eebea6dd6093a1c88bc19de8ca6e78c92dcbb4",
+    "claude/project-thread-ilo0s1": "12a4cabb264e3b27c04ee21b71773bfde6d9b1b4",
+    "claude/project-thread-u0pwup": "39270c0d1844b7213d005a999d7efa930c54be74",
+    "claude/project-thread-w383el": "3c4e202b6777542e0d031562d01bf007c2dc7cb9",
+    "claude/project-thread-ww9epe": "25abcc04cf89c3539e4aa99a1be3b9862f1dff94",
+    "claude/project-thread-xcyu3v": "094194f21dc10851ad755666a4854069663ea3c2",
+    "claude/quartier-populaire-douala": "9681809d233a3931b30566d84ddfc2cbf2dd6dd6",
+    "claude/references-photos-douala": "8448e23133beab1fe65f98990eb37eeebec4a17f",
+    "claude/rendu-akwa": "79073954b91a9c7a64d7a10b8a51a003c1781c10",
+    "claude/tarifs-dialogues-1798225424": "57eae147be2400fb43952df793400c55710b9e6f",
+    "claude/visages-realistes": "0bb484331ee0405f2038f3cfb5abe021de726e33",
+    "codex/qualite-integration": "6b976100be98305a6c928053c85d05d71180835b",
     "conception/jeu-complet": "b223f890350a043a5c1549722830b286ef687945",
-    "developpement/regles-missions": "6b976100be98305a6c928053c85d05d71180835b",
+    "coordination/agents": "96015a5b00e989cd10796ac2bcb302bad815939d",
+    "copilot/local": "5e6a57b580339352e9beae6a71f0d64dba59903d",
+    "developpement/regles-missions": "104da71be69ca4ead9ab30c54e9306bc8840a6d1",
+    "fabrice/dependances": "bb221368590ae4faeac933a2b4292a80fd5ca28b",
+    "fabrice/essai-fusion": "8563ab321283af4d080175e0bf7f2b424b43aaf1",
+    "fabrice/etat-exigences": "35839d9ebb8423787b18d64e5885791ce0001a85",
+    "fabrice/revue-securite": "39f8e5eebaad7ac783aa4abf50dbe02fa0337f23",
+    "fabrice/scripts-surs": "135455496754167099c19682c825ce88a44150e0",
+    "fabrice/sommaire-docs": "bb06c3ce4b4a51eaac2b978408624929c2e20dc7",
+    "fabrice/structure-projet": "c1de6f00e82014cb267fb799aeae3c91c67e5fb6",
     "livraison/pr4-archive-complete": "cebdb655abd864bc5b4774cac1afedb43b26a1f9",
     "main": "b0bfdc5592f27680cea6233202beb7efd6d09907",
     "veille-douala": "14afe8794c509f19e9e9cb61e435ec49227a7764"
@@ -18,75 +41,206 @@
   "pull_requests": {
     "1": {
       "number": 1,
-      "title": "Ville Vivante — cahier des charges du jeu complet",
       "state": "open",
-      "merged_at": null,
       "base": "main",
       "head": "conception/jeu-complet",
       "head_sha": "b223f890350a043a5c1549722830b286ef687945"
     },
     "2": {
       "number": 2,
-      "title": "VV-08/09/11/14 — règles de missions et sauvegardes locales",
       "state": "open",
-      "merged_at": null,
       "base": "conception/jeu-complet",
       "head": "developpement/regles-missions",
-      "head_sha": "6b976100be98305a6c928053c85d05d71180835b"
+      "head_sha": "104da71be69ca4ead9ab30c54e9306bc8840a6d1"
     },
     "3": {
       "number": 3,
-      "title": "Veille Douala — trajets et métiers entre Youpwè et Manoka",
       "state": "open",
-      "merged_at": null,
       "base": "main",
       "head": "veille-douala",
       "head_sha": "14afe8794c509f19e9e9cb61e435ec49227a7764"
     },
     "4": {
       "number": 4,
-      "title": "Réunir rendu, Douala, personnages, habitants, interface et atelier F2",
-      "state": "closed",
-      "merged_at": "2026-12-25T18:40:59Z",
+      "state": "merged",
       "base": "developpement/regles-missions",
       "head": "claude/project-thread-c84qu9",
       "head_sha": "20965ff0143802c4c975da299ad3535d24826d41"
     },
     "5": {
       "number": 5,
-      "title": "Ajouter camion, vélo, 4x4 et motos-taxis, améliorer les humains",
       "state": "open",
-      "merged_at": null,
       "base": "developpement/regles-missions",
       "head": "claude/project-thread-ww9epe",
-      "head_sha": "6c04aaf54b6c18d9af052e3842e54135de92c76c"
+      "head_sha": "25abcc04cf89c3539e4aa99a1be3b9862f1dff94"
     },
     "6": {
       "number": 6,
-      "title": "Ajouter la direction artistique, les concepts et les sources Blender",
-      "state": "open",
-      "merged_at": null,
+      "state": "merged",
       "base": "developpement/regles-missions",
       "head": "claude/project-thread-ii5vdy",
       "head_sha": "0ac2138ee4b5fbc550a19971f22e33774c4a1d0b"
     },
     "7": {
       "number": 7,
-      "title": "Rendre la rue vivante : pluie, patrouilles, loisirs et relations",
       "state": "open",
-      "merged_at": null,
       "base": "developpement/regles-missions",
       "head": "claude/project-thread-xcyu3v",
-      "head_sha": "7d93e42bfb952339695c614d31a06de555465f83"
+      "head_sha": "094194f21dc10851ad755666a4854069663ea3c2"
     },
     "9": {
       "number": 9,
-      "title": "Traiter plusieurs espaces dans une plaque comme un seul",
       "state": "open",
-      "merged_at": null,
       "base": "developpement/regles-missions",
       "head": "claude/project-thread-c84qu9",
       "head_sha": "ad3850c8c9d3af1aac8bc5e68a53625f3b99a745"
+    },
+    "14": {
+      "number": 14,
+      "state": "merged",
+      "base": "developpement/regles-missions",
+      "head": "claude/tarifs-dialogues-1798225424",
+      "head_sha": "57eae147be2400fb43952df793400c55710b9e6f"
+    },
+    "15": {
+      "number": 15,
+      "state": "open",
+      "base": "developpement/regles-missions",
+      "head": "claude/project-thread-u0pwup",
+      "head_sha": "39270c0d1844b7213d005a999d7efa930c54be74"
+    },
+    "16": {
+      "number": 16,
+      "state": "open",
+      "base": "developpement/regles-missions",
+      "head": "claude/project-thread-ilo0s1",
+      "head_sha": "12a4cabb264e3b27c04ee21b71773bfde6d9b1b4"
+    },
+    "18": {
+      "number": 18,
+      "state": "open",
+      "base": "developpement/regles-missions",
+      "head": "claude/quartier-populaire-douala",
+      "head_sha": "9681809d233a3931b30566d84ddfc2cbf2dd6dd6"
+    },
+    "19": {
+      "number": 19,
+      "state": "open",
+      "base": "developpement/regles-missions",
+      "head": "claude/agents-patrouille",
+      "head_sha": "eca0607121f6bc3e9501b2c3df1e6d0cd1a46a4c"
+    },
+    "20": {
+      "number": 20,
+      "state": "merged",
+      "base": "developpement/regles-missions",
+      "head": "claude/project-thread-bgmx48",
+      "head_sha": "c57b64872b35d5fdd90ecf1f90f5da96e2a604d2"
+    },
+    "22": {
+      "number": 22,
+      "state": "open",
+      "base": "developpement/regles-missions",
+      "head": "claude/determined-keller-3lgv4m",
+      "head_sha": "4e24e665e1e9bee31ee88390fb09db3ab50e5aa3"
+    },
+    "23": {
+      "number": 23,
+      "state": "open",
+      "base": "developpement/regles-missions",
+      "head": "fabrice/structure-projet",
+      "head_sha": "c1de6f00e82014cb267fb799aeae3c91c67e5fb6"
+    },
+    "24": {
+      "number": 24,
+      "state": "open",
+      "base": "developpement/regles-missions",
+      "head": "fabrice/sommaire-docs",
+      "head_sha": "bb06c3ce4b4a51eaac2b978408624929c2e20dc7"
+    },
+    "25": {
+      "number": 25,
+      "state": "open",
+      "base": "developpement/regles-missions",
+      "head": "fabrice/essai-fusion",
+      "head_sha": "8563ab321283af4d080175e0bf7f2b424b43aaf1"
+    },
+    "26": {
+      "number": 26,
+      "state": "open",
+      "base": "developpement/regles-missions",
+      "head": "claude/project-thread-fek69q",
+      "head_sha": "fdaac181168c7c632c3743733366fe0f98adb67b"
+    },
+    "27": {
+      "number": 27,
+      "state": "open",
+      "base": "developpement/regles-missions",
+      "head": "fabrice/etat-exigences",
+      "head_sha": "35839d9ebb8423787b18d64e5885791ce0001a85"
+    },
+    "28": {
+      "number": 28,
+      "state": "open",
+      "base": "developpement/regles-missions",
+      "head": "fabrice/revue-securite",
+      "head_sha": "39f8e5eebaad7ac783aa4abf50dbe02fa0337f23"
+    },
+    "29": {
+      "number": 29,
+      "state": "open",
+      "base": "developpement/regles-missions",
+      "head": "fabrice/dependances",
+      "head_sha": "bb221368590ae4faeac933a2b4292a80fd5ca28b"
+    },
+    "30": {
+      "number": 30,
+      "state": "open",
+      "base": "developpement/regles-missions",
+      "head": "claude/rendu-akwa",
+      "head_sha": "79073954b91a9c7a64d7a10b8a51a003c1781c10"
+    },
+    "31": {
+      "number": 31,
+      "state": "open",
+      "base": "developpement/regles-missions",
+      "head": "claude/project-thread-w383el",
+      "head_sha": "3c4e202b6777542e0d031562d01bf007c2dc7cb9"
+    },
+    "32": {
+      "number": 32,
+      "state": "open",
+      "base": "developpement/regles-missions",
+      "head": "claude/visages-realistes",
+      "head_sha": "0bb484331ee0405f2038f3cfb5abe021de726e33"
+    },
+    "33": {
+      "number": 33,
+      "state": "open",
+      "base": "developpement/regles-missions",
+      "head": "claude/references-photos-douala",
+      "head_sha": "8448e23133beab1fe65f98990eb37eeebec4a17f"
+    },
+    "34": {
+      "number": 34,
+      "state": "open",
+      "base": "developpement/regles-missions",
+      "head": "claude/bepanda-photos",
+      "head_sha": "b9beae2b45006bc794493d3793f37e0e98a72525"
+    },
+    "35": {
+      "number": 35,
+      "state": "open",
+      "base": "developpement/regles-missions",
+      "head": "claude/declaration-tiers-179824609930887",
+      "head_sha": "1dd65fa83cbfb53d5edc404df393604d87546213"
+    },
+    "36": {
+      "number": 36,
+      "state": "open",
+      "base": "developpement/regles-missions",
+      "head": "fabrice/scripts-surs",
+      "head_sha": "135455496754167099c19682c825ce88a44150e0"
     }
   }
 }

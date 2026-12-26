@@ -1,18 +1,17 @@
-name: Actualiser le contexte inter-IA (10 min + push/PR)
+name: Actualiser le contexte inter-IA (10 min + push)
 
+# Note : GitHub n'exécute `schedule` que depuis la branche par défaut du dépôt,
+# et `push` uniquement sur les branches contenant ce fichier.
 on:
   schedule:
     - cron: '*/10 * * * *'
   push:
     branches-ignore:
       - 'contexte/ia'
-  pull_request:
-    types: [opened, synchronize, reopened, closed, edited]
   workflow_dispatch:
 
 permissions:
-  contents: write
-  pull-requests: read
+  contents: read
 
 concurrency:
   group: maj-contexte-ia
@@ -20,28 +19,42 @@ concurrency:
 
 jobs:
   actualiser-contexte:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
     steps:
       - name: Récupérer la branche dédiée contexte/ia
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           ref: contexte/ia
           fetch-depth: 1
+          filter: blob:none
+          persist-credentials: false
 
-      - name: Vérifier et actualiser le contexte si le dépôt a changé
+      - name: Vérifier et actualiser l'inventaire factuel si le dépôt a changé
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          python3 tools/verifier_contexte_ia.py --auto-update --repo "$GH_REPO"
+
+      - name: Pousser sur contexte/ia uniquement en cas de modification réelle
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          python3 tools/verifier_contexte_ia.py --auto-update --repo "${{ github.repository }}"
-
-      - name: Pousser sur contexte/ia uniquement en cas de modification réelle
-        run: |
-          if [ -n "$(git status --porcelain)" ]; then
+          if [ -n "$(git status --porcelain -- docs/CONTEXTE_IA.md .context/state.json)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add AGENTS.md CLAUDE.md docs/CONTEXTE_IA.md .context/state.json
-            git commit -m "docs(contexte): actualisation automatique de l'état des branches et PRs"
-            git push origin contexte/ia
+            git add docs/CONTEXTE_IA.md .context/state.json
+            git commit \
+              -m "docs(contexte): actualiser l'inventaire factuel des branches et PRs" \
+              --trailer "Responsable: Viny005" \
+              --trailer "Agent: github-actions" \
+              --trailer "Tache: T-008"
+            AUTH_HEADER="$(printf 'x-access-token:%s' "$GITHUB_TOKEN" | base64 -w0)"
+            git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic ${AUTH_HEADER}" \
+              push origin HEAD:refs/heads/contexte/ia
           else
             echo "Aucun changement détecté — aucun commit créé."
           fi

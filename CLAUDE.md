@@ -1,10 +1,12 @@
 # CLAUDE.md — Point d'entrée Claude (Ville Vivante)
 
-Avant toute exploration ou modification sur `Viny005/ville-vivante`, lire **impérativement** la dernière version actualisée (toutes les 10 min et à chaque push/PR) sur la branche `contexte/ia` (`git fetch origin contexte/ia && git show origin/contexte/ia:AGENTS.md`) :
+Avant toute exploration ou modification sur `Viny005/ville-vivante`, lire **impérativement** :
 
-1. **[`AGENTS.md`](AGENTS.md)** — carte à jour des branches/PRs, zones de conflit inter-IA, règles non négociables et table de routage fichier/test (conçu pour économiser vos tokens : ne scannez pas toutes les branches ni tous les documents `docs/*.md`).
-2. **[`docs/CONTEXTE_IA.md`](docs/CONTEXTE_IA.md)** — uniquement si votre tâche requiert le détail des contrats GDScript/Python, les conventions 3D Blender 5.3 ↔ Godot 4.8, l'état des critères `VV-01` à `VV-15` ou l'ordre d'intégration des PRs.
+1. **[`AGENTS.md`](AGENTS.md)** — règles non négociables (architecture 3 couches, atelier F2 v3, droits d'auteur `LICENSE`/`CONTRIBUTING.md`, signature de traçabilité `Responsable / Agent / Tache`, protection des mineurs) et **table de routage rapide** conçue pour économiser vos tokens (ne scannez pas les ~30 branches ni tous les guides `docs/*.md`).
+2. **[Issue #10](https://github.com/Viny005/ville-vivante/issues/10)** (et `coordination/etat.json` sur `claude/project-thread-ilo0s1` / PR #16) — registre vivant des tâches réservées, relectures et règles de fusion (`coordination/FUSIONS.md`).
+3. **[`docs/CONTEXTE_IA.md`](docs/CONTEXTE_IA.md)** — uniquement si votre tâche requiert les contrats techniques GDScript, les conventions 3D Blender 5.3 ↔ Godot 4.8, l'état détaillé des exigences `VV-01` à `VV-15` ou l'inventaire factuel des branches et fichiers modifiés en parallèle (sur la branche `contexte/ia`).
 
 Rappels immédiats :
-- `main` ne contient pas encore le code du jeu ; le tronc commun réuni est `claude/project-thread-c84qu9` (PR #4, `20965ff`), sur lequel s'appuient 4 chantiers parallèles : `claude/project-thread-ww9epe` (PR #5, véhicules/humains/pannes/chutes 2-roues), `claude/project-thread-xcyu3v` (PR #7, pluie/patrouilles/loisirs/relations), `claude/quartier-populaire-douala` (scène Bépanda WIP) et `claude/project-thread-u0pwup` (outils carte/captures UI), tandis que la DA Blender est sur `claude/project-thread-ii5vdy` (PR #6).
-- Attention aux fichiers touchés en parallèle (`world.gd`, `monde_interface.gd`, `reglages/registre.gd`, `residents/street_cast.gd`). Ne jamais fusionner `livraison/pr4-archive-complete`, ne jamais pousser directement sur `main`, et toujours lancer les tests Godot avec `-- --verify` via `bash scripts/verifier-ville.sh`.
+- Le tronc d'intégration actif est **`developpement/regles-missions`** (`main` ne reçoit que des versions complètes et figées ; ne jamais fusionner `livraison/pr4-archive-complete`).
+- Signer chaque commit et PR (`Responsable` / `Agent` / `Tache`), utiliser l'e-mail Git `users.noreply.github.com`, ne jamais fusionner son propre travail, et lancer les tests Godot avec `-- --verify` via `bash scripts/verifier-ville.sh`.
+- Tant que la PR #8 (`contexte/ia`) n'est pas fusionnée sur la branche par défaut du dépôt, le minuteur GitHub Actions `*/10 * * * *` de `actualiser-contexte-ia.yml` est prêt mais inactif par défaut : exécuter `python3 tools/verifier_contexte_ia.py` pour un relevé instantané.

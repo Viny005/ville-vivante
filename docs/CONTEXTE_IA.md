@@ -1,154 +1,183 @@
 # Contexte Technique Détaillé — Ville Vivante (Référence Inter-IA)
 
-> **Dernière synchronisation :** `2026-12-25T18:47:56Z`  
-> Ce document complète [`AGENTS.md`](../AGENTS.md) avec les détails d'architecture, les contrats entre modules, les conventions 3D Blender↔Godot, la matrice d'avancement `VV-01` à `VV-15` et les limites connues. Il est maintenu par l'agent responsable du contexte pour éviter aux autres IA de relire les 20 documents et les 600+ fichiers du dépôt.
+> **Dernière synchronisation inventaire :** `2026-12-26T01:14:45Z`  
+> Ce document complète [`AGENTS.md`](../AGENTS.md) avec la vue d'ensemble des chantiers actifs, les contrats entre modules, les conventions 3D Blender 5.3 ↔ Godot 4.8, l'état vérifié des exigences `VV-01` à `VV-15` et l'inventaire factuel des branches/conflits.
 
 ---
 
-## 1. Filiation des branches, chantiers parallèles et matrice de conflits
+## 1. Architecture des branches, chantiers en cours et inventaire factuel
 
-```text
-main (b0bfdc5)
- ├── contexte/ia                      [Contexte inter-IA auto-actualisé, sans binaires]
- ├── veille-douala (14afe87, PR #3)   [Docs uniquement : docs/observations-douala.md]
- └── conception/jeu-complet (b223f89, PR #1) [Cahier des charges VV-01..15 & D-01..05]
-      └── developpement/regles-missions (d3331f1, PR #2) [Socle Python + Akwa JS + ville_3d v2]
-           ├── chatgpt/economie (d3331f1) [Créée depuis d3331f1 — attention : pricing.gd & tarifs.gd sont déjà dans PR #4 !]
-           ├── claude/project-thread-ii5vdy (0ac2138, PR #6) [DA Douala, .blend, 6 accessoires GLB, concepts Blender]
-           └── claude/project-thread-c84qu9 (20965ff, PR #4) [TRONC COMMUN V3 : 585 fichiers]
-                ├── claude/project-thread-ww9epe (8e3f379, PR #5) [+camion, vélo, 4x4, motos-taxis, pannes/remorquage, chutes 2-roues, rayures]
-                ├── claude/project-thread-xcyu3v (7d93e42, PR #7) [+pluie habitants/parapluies, patrouilles niv.2+, loisirs/relations, F2 patrouilles & vie_rue]
-                ├── claude/quartier-populaire-douala (12cd743, WIP) [+scène séparée Bépanda : quartiers/bepanda.tscn, shaders canal/herbe/sol, F2 bepanda]
-                └── claude/project-thread-u0pwup (b032d71) [+interface/outils/{capturer_jeu.gd,telecharger_carte.py}, captures UI]
+### Ce qui est déjà fusionné dans le tronc `developpement/regles-missions` (`104da71`)
+- **Socle & Version commune V3 (PR #2 + PR #4)** : moteur Python (`tools/`), prototype Akwa JS (`prototypes/akwa/`), banc Forward+ sur rues réelles d'Akwa 800 m (`prototypes/banc_rendu/`), jeu 3D Godot 4.8 (`prototypes/ville_3d/`) réunissant `rendu.gd` Forward+ PBR, kit architectural Douala 25 GLB (`architecture/`), 15 humains riggés + véhicules détaillés, simulation de 600 habitants + réputation/population/police + tarifs FCFA (`residents/`), interface diégétique (`interface/`, `monde_interface.gd`) et atelier F2 v3 à 15 pages (`reglages/*.gd`).
+- **Direction artistique & sources Blender (PR #6)** : `docs/DIRECTION_ARTISTIQUE_DOUALA.md`, `ressources/architecture/kit_architecture_douala.blend`, 6 accessoires GLB (`ressources/accessoires-glb/`) et générateurs `tools/concepts_blender/*.py`.
+- **Tarifs et dialogues sourcés (PR #14)** : vérification et marquage explicite `relevé` vs `estimé` dans `reglages/tarifs.gd` et `docs/TARIFS_ET_NEGOCIATION.md`.
+- **Droits d'auteur & encadrement des contributions (PR #20)** : `LICENSE` (tous droits réservés Merveil Kamadjou, non open source), `CONTRIBUTING.md` (accord de contribution obligatoire pour les tiers), `RESSOURCES_TIERCES.md` et `tests/test_licences.py` *(correctif mineur d'exclusion des tiers en PR #35)*.
 
-[Hors arbre de fusion] livraison/pr4-archive-complete (cebdb65) -> 4 archives .zip de 20965ff, NE JAMAIS FUSIONNER.
-```
+### Familles de chantiers parallèles ouverts vers `developpement/regles-missions`
+Pour le porteur actif, le statut de relecture et le commit exact de chaque tâche `T-xxx`, consulter **[Issue #10](https://github.com/Viny005/ville-vivante/issues/10)** et `coordination/etat.json` (PR #16) :
+- **Circulation, personnages & vie de rue :**
+  - **PR #5 (`claude/project-thread-ww9epe`, `T-005`)** : camion, vélo, 4x4, 2 motos-taxis, `gabarits.gd`, `regard.gd`, plis/visages, pannes/remorquage (`aleas_route.gd`), chutes 2-roues, rayures (`rayures.gdshader`).
+  - **PR #7 (`claude/project-thread-xcyu3v`, `T-007`)** : réactions pluie/parapluies/bâches (`street_props.gd`), rondes et contrôles de police niv. 2+ (`residents/patrol.gd`), loisirs/discussions proches, pages F2 `patrouilles` & `vie_rue`.
+  - **PR #9 (`claude/project-thread-c84qu9`)** : normalisation des espaces multiples dans les plaques d'immatriculation.
+  - **PR #19 (`claude/agents-patrouille`, `T-019`)** : modèles 3D détaillés d'agents de patrouille femme/homme en tenue fictive (`tools/modeles/uniforme.py`), dépend de #5 et #7.
+  - **PR #32 (`claude/visages-realistes`)** : shaders réalistes peau, yeux, cornée, cheveux/poils et tissus (`prototypes/ville_3d/apparence/*`, `reglages/apparence.gd`).
+- **Quartiers, rendu & ambiance sonore :**
+  - **PR #18 (`claude/quartier-populaire-douala`) & PR #34 (`claude/bepanda-photos`, `T-121`)** : deuxième quartier en scène séparée (**Bépanda** : `quartiers/bepanda.{tscn,gd}`, canal, herbe, sol, marcheurs, page F2 `reglages/bepanda.gd`), corrigé d'après photos réelles de Douala.
+  - **PR #30 (`claude/rendu-akwa`)** : réalisme accru des façades, vitrines/intérieurs, enseignes, menus et arbres d'Akwa + allègement et `mesurer_fluidite.gd`.
+  - **PR #31 (`claude/project-thread-w383el`, `T-129`)** : ambiance sonore spatialisée (33 sons `.ogg` générés par `tools/sons/generer.py`, `sons/ambiance.gd`, volumes séparés dans F2 `reglages/sons.gd`).
+- **Interface, éditeur F2, économie & livraison :**
+  - **PR #15 (`claude/project-thread-u0pwup`)** : création de missions, passants et objets dans F2, support manette, liaison des écrans `Gens` et `Sac`, outils carte/captures.
+  - **Branche `chatgpt/economie` (`T-ECO`)** : portefeuille FCFA cohérent, paie, réserve, achats atomiques, sauvegardes économiques avec backup de secours et tests longue durée.
+  - **PR #26 (`claude/project-thread-fek69q`, `T-102`)** : export Windows jouable reproductible (`scripts/construire-windows.sh`, `export_presets.cfg`, contrôle des notices de licences, workflow `.github/workflows/construire-windows.yml`).
+  - **Branche `antigravity/propositions` (`T-101`)** : protocole et scripts de mesure des performances Godot 4.8 (`mesure_performances.gd`, `tools/analyser_performances.py`).
+- **Coordination, qualité, sécurité & documentation :**
+  - **PR #16 (`claude/project-thread-ilo0s1`)** : ordonnanceur multi-agents `tools/studio/`, `coordination/*`, `.coderabbit.yaml`, Dependabot et 6 workflows GitHub Actions (`Contrôle Godot 4.8`, `Essai dans un navigateur`, `Essais demandés`, `Traçabilité`, `Sécurité`, `Studio`).
+  - **PRs `fabrice/*` (#23 structure, #24 sommaire `docs/README.md`, #25 `tools/essai_fusion.py`, #27 audit `docs/ETAT_DES_EXIGENCES.md`, #28 audit `docs/REVUE_SECURITE.md`, #29 `tools/dependances_gd.py`, branche `fabrice/scripts-surs` `T-148`)**.
+  - **Culture & références Douala :** **PR #3 (`veille-douala`)**, **PR #22 (`docs/LEXIQUE_CAMFRANGLAIS.md`, `T-139`)**, **PR #33 (`docs/REFERENCES_PHOTOS_DOUALA.md`, `T-120`)**, branche `copilot/local` (`docs/GUIDE_DU_JOUEUR.md`, `T-105`).
 
-### Matrice live des branches, Pull Requests et fichiers modifiés simultanément
+### Inventaire factuel des branches, Pull Requests et zones de conflit
 
 <!-- AUTO-CONTEXT:START -->
-- **Zones chaudes de conflit inter-IA (fichiers code modifiés simultanément par rapport au tronc `developpement/regles-missions` / `6b97610`) :**
-  - `prototypes/ville_3d/monde_interface.gd` ← modifié par `claude/project-thread-xcyu3v`, `claude/quartier-populaire-douala`
-  - `prototypes/ville_3d/reglages/registre.gd` ← modifié par `claude/project-thread-xcyu3v`, `claude/quartier-populaire-douala`
-  - `prototypes/ville_3d/residents/street_cast.gd` ← modifié par `claude/project-thread-ww9epe`, `claude/project-thread-xcyu3v`
-  - `prototypes/ville_3d/world.gd` ← modifié par `claude/project-thread-ww9epe`, `claude/project-thread-xcyu3v`, `claude/quartier-populaire-douala`
-  - **Toujours vérifier ces fichiers avant d'y toucher ou de fusionner.**
+> **Données factuelles d'inventaire** (générées automatiquement depuis l'API GitHub : identifiants techniques uniquement, aucun message de commit ni titre libre). Pour connaître le porteur, l'objectif et la relecture de chaque tâche, consulter l'[Issue #10](https://github.com/Viny005/ville-vivante/issues/10) et `coordination/etat.json`.
 
-### État live des 13 branches et 7 Pull Requests ouvertes (`2026-12-25T18:47:56Z`)
+#### Fichiers modifiés simultanément par plusieurs branches actives (par rapport à `developpement/regles-missions` / `104da71`)
 
-| Branche | PR | Base | SHA | Rôle & dernier commit |
-|---|---|---|---|---|
-| `developpement/regles-missions` | **#2** | `conception/jeu-complet` | `6b97610` | **TRONC D'INTÉGRATION ACTIF** (inclut désormais la PR #4 « Version commune » fusionnée) : Forward+ PBR, archi Douala 25 GLB, 15 humains + véhicules, 600 habitants/police/tarifs, UI diégétique, atelier F2 v3, règles Python & Akwa JS. *(Dernier commit : « Merge pull request #4 from Viny005/claude/project-thread-c84qu9 »)* |
-| `claude/project-thread-ww9epe` | **#5** | `developpement/regles-missions` | `6c04aaf` | **Véhicules, humains & aléas routiers** : camion, vélo, 4x4, 2 motos-taxis, `gabarits.gd`, `regard.gd`, plis/visages, pannes/remorquage (`aleas_route.gd`), chutes 2-roues, rayures. *(Dernier commit : « Régler le remorquage, les chutes et la place des grands conducteurs »)* |
-| `claude/project-thread-xcyu3v` | **#7** | `developpement/regles-missions` | `7d93e42` | **Vie de rue, pluie, patrouilles & loisirs** : parapluies/bâches sous la pluie (`street_props.gd`), patrouilles police niv. 2+ (`patrol.gd`), discussions proches, F2 `patrouilles` & `vie_rue`. *(Dernier commit : « VV-03/04/05/06/09 : pluie, patrouilles, loisirs et relations visibles dans la rue »)* |
-| `chatgpt/economie` | — | — | `de30f0b` | **Économie, paie, réserve & sauvegardes (ChatGPT)** — branche partie de `d3331f1` (avant fusion PR #4) : vérifier la compatibilité avec `residents/pricing.gd`, `reglages/tarifs.gd` et F2 v3 de `developpement/regles-missions`. *(Dernier commit : « feat(economie): checkpoint autonome, paie, réserve, horloge et sauvegardes (625 Godot + 42 Python) »)* |
-| `claude/quartier-populaire-douala` | — | — | `b7eebea` | **Quartier populaire de Bépanda (WIP)** : scène `quartiers/bepanda.{tscn,gd}`, `batisseur.gd`, `maisons.gd`, shaders canal/herbe/sol, F2 `bepanda.gd`. *(Dernier commit : « Merge branch 'developpement/regles-missions' of https://github.com/viny005/ville-vivante into claude/quartier-populaire-douala »)* |
-| `claude/project-thread-u0pwup` | — | — | `b032d71` | **Outils carte & captures UI** : `interface/outils/{capturer_jeu.gd,telecharger_carte.py}` et captures d'interface. *(Dernier commit : « VV-09/11 : outils de capture et de téléchargement de la carte, images de la version commune »)* |
-| `claude/project-thread-ii5vdy` | **#6** | `developpement/regles-missions` | `0ac2138` | **Direction artistique & sources Blender** : `docs/DIRECTION_ARTISTIQUE_DOUALA.md`, `kit_architecture_douala.blend`, 6 accessoires GLB, `tools/concepts_blender/`. *(Dernier commit : « VV-03/04 : direction artistique, concepts et sources Blender »)* |
-| `claude/project-thread-c84qu9` | **#9** | `developpement/regles-missions` | `ad3850c` | **Version commune V3 (PR #4 fusionnée dans `developpement/regles-missions`)** : conservée comme point de départ historique des branches parallèles créées à `20965ff`. *(Dernier commit : « Traiter plusieurs espaces dans une plaque comme un seul »)* |
-| `veille-douala` | **#3** | `main` | `14afe87` | **Veille documentaire Douala** (`docs/observations-douala.md` : Youpwè–Manoka, Bonabéri, Lendi, crues). Documentation seule, séparée du code. *(Dernier commit : « Documenter les crues, la concertation de quartier et les exercices de secours »)* |
-| `conception/jeu-complet` | **#1** | `main` | `b223f89` | **Cahier des charges de référence** (`VV-01` à `VV-15`, décisions critiques `D-01` à `D-05`, `docs/TRAVAIL_AUTONOME.md`). *(Dernier commit : « docs: organiser la veille et le développement autonome »)* |
-| `livraison/pr4-archive-complete` | — | — | `cebdb65` | **Archive zip en 4 parties** de `20965ff`. **Transfert uniquement : NE JAMAIS FUSIONNER NI UTILISER COMME BASE.** *(Dernier commit : « Archive complète du commit 20965ff en quatre parties »)* |
-| `main` | — | — | `b0bfdc5` | **Branche par défaut** (ne contient pas encore le code du jeu tant que les PRs ne sont pas fusionnées). *(Dernier commit : « Initial commit »)* |
-| `contexte/ia` | **#8** | `main` | *(auto)* | Contexte unifié inter-IA (`AGENTS.md`, `CLAUDE.md`, `docs/CONTEXTE_IA.md`), actualisé automatiquement toutes les 10 min. |
+- `.gitignore` ← `claude/project-thread-fek69q`, `fabrice/scripts-surs`
+- `docs/HABITANTS.md` ← `claude/agents-patrouille`, `claude/project-thread-xcyu3v`, `claude/visages-realistes`
+- `docs/PERSONNAGES_ET_VEHICULES.md` ← `claude/agents-patrouille`, `claude/project-thread-ww9epe`, `claude/visages-realistes`
+- `docs/QUARTIER_BEPANDA.md` ← `claude/bepanda-photos`, `claude/quartier-populaire-douala`
+- `prototypes/ville_3d/aleas_route.gd` ← `claude/agents-patrouille`, `claude/project-thread-ww9epe`, `claude/visages-realistes`
+- `prototypes/ville_3d/architecture/architecture.gd` ← `claude/bepanda-photos`, `claude/quartier-populaire-douala`, `claude/rendu-akwa`
+- `prototypes/ville_3d/architecture/facade.gdshader` ← `claude/bepanda-photos`, `claude/quartier-populaire-douala`, `claude/rendu-akwa`
+- `prototypes/ville_3d/config_editor.gd` ← `claude/agents-patrouille`, `claude/project-thread-u0pwup`, `claude/project-thread-ww9epe`, `claude/visages-realistes`
+- `prototypes/ville_3d/gabarits.gd` ← `claude/agents-patrouille`, `claude/project-thread-ww9epe`, `claude/visages-realistes`
+- `prototypes/ville_3d/galerie.gd` ← `claude/agents-patrouille`, `claude/project-thread-ww9epe`, `claude/visages-realistes`
+- `prototypes/ville_3d/modeles/LICENCES.md` ← `claude/agents-patrouille`, `claude/project-thread-ww9epe`, `claude/visages-realistes`
+- `prototypes/ville_3d/monde_interface.gd` ← `claude/agents-patrouille`, `claude/bepanda-photos`, `claude/project-thread-u0pwup`, `claude/project-thread-xcyu3v`, `claude/quartier-populaire-douala`, `claude/visages-realistes`
+- `prototypes/ville_3d/pedestrians.gd` ← `claude/agents-patrouille`, `claude/project-thread-u0pwup`, `claude/project-thread-ww9epe`, `claude/visages-realistes`
+- `prototypes/ville_3d/personnage_realiste.gd` ← `claude/agents-patrouille`, `claude/project-thread-ww9epe`, `claude/visages-realistes`
+- `prototypes/ville_3d/player.gd` ← `claude/agents-patrouille`, `claude/project-thread-ww9epe`, `claude/visages-realistes`
+- `prototypes/ville_3d/quartiers/batisseur.gd` ← `claude/bepanda-photos`, `claude/quartier-populaire-douala`
+- `prototypes/ville_3d/quartiers/bepanda.gd` ← `claude/bepanda-photos`, `claude/quartier-populaire-douala`
+- `prototypes/ville_3d/quartiers/bepanda.tscn` ← `claude/bepanda-photos`, `claude/quartier-populaire-douala`
+- `prototypes/ville_3d/quartiers/donnees/LICENCE-DONNEES.txt` ← `claude/bepanda-photos`, `claude/quartier-populaire-douala`
+- `prototypes/ville_3d/quartiers/donnees/bepanda.json` ← `claude/bepanda-photos`, `claude/quartier-populaire-douala`
+- *(+41 autres fichiers partagés)*
+
+#### Inventaire des branches (36) et Pull Requests ouvertes (25) au `2026-12-26T01:14:45Z`
+
+| Branche | Dernière PR liée | État PR | Base PR | SHA | Écart vs tronc |
+|---|---|---|---|---|---|
+| `developpement/regles-missions` | #2 | `open` | `conception/jeu-complet` | `104da71` | tronc |
+| `antigravity/propositions` | — | `—` | — | `9819fb0` | `+1/-6` |
+| `chatgpt/economie` | — | `—` | — | `77319eb` | `+6/-6` |
+| `claude/agents-patrouille` | #19 | `open` | `developpement/regles-missions` | `eca0607` | `+13/-4` |
+| `claude/bepanda-photos` | #34 | `open` | `developpement/regles-missions` | `b9beae2` | `+14/-1` |
+| `claude/declaration-tiers-179824609930887` | #35 | `open` | `developpement/regles-missions` | `1dd65fa` | `+1/-0` |
+| `claude/determined-keller-3lgv4m` | #22 | `open` | `developpement/regles-missions` | `4e24e66` | `+2/-1` |
+| `claude/project-thread-bgmx48` | #20 | `merged` | `developpement/regles-missions` | `c57b648` | — |
+| `claude/project-thread-c84qu9` | #9 | `open` | `developpement/regles-missions` | `ad3850c` | `+1/-6` |
+| `claude/project-thread-fek69q` | #26 | `open` | `developpement/regles-missions` | `fdaac18` | `+3/-1` |
+| `claude/project-thread-ii5vdy` | #6 | `merged` | `developpement/regles-missions` | `0ac2138` | — |
+| `claude/project-thread-ilo0s1` | #16 | `open` | `developpement/regles-missions` | `12a4cab` | `+128/-6` |
+| `claude/project-thread-u0pwup` | #15 | `open` | `developpement/regles-missions` | `39270c0` | `+3/-6` |
+| `claude/project-thread-w383el` | #31 | `open` | `developpement/regles-missions` | `3c4e202` | `+4/-0` |
+| `claude/project-thread-ww9epe` | #5 | `open` | `developpement/regles-missions` | `25abcc0` | `+8/-6` |
+| `claude/project-thread-xcyu3v` | #7 | `open` | `developpement/regles-missions` | `094194f` | `+7/-1` |
+| `claude/quartier-populaire-douala` | #18 | `open` | `developpement/regles-missions` | `9681809` | `+8/-4` |
+| `claude/references-photos-douala` | #33 | `open` | `developpement/regles-missions` | `8448e23` | `+3/-0` |
+| `claude/rendu-akwa` | #30 | `open` | `developpement/regles-missions` | `7907395` | `+5/-1` |
+| `claude/tarifs-dialogues-1798225424` | #14 | `merged` | `developpement/regles-missions` | `57eae14` | — |
+| `claude/visages-realistes` | #32 | `open` | `developpement/regles-missions` | `0bb4843` | `+14/-4` |
+| `codex/qualite-integration` | — | `—` | — | `6b97610` | `+0/-6` |
+| `conception/jeu-complet` | #1 | `open` | `main` | `b223f89` | — |
+| `coordination/agents` | — | `—` | — | `96015a5` | — |
+| `copilot/local` | — | `—` | — | `5e6a57b` | `+2/-4` |
+| `fabrice/dependances` | #29 | `open` | `developpement/regles-missions` | `bb22136` | `+3/-1` |
+| `fabrice/essai-fusion` | #25 | `open` | `developpement/regles-missions` | `8563ab3` | `+3/-1` |
+| `fabrice/etat-exigences` | #27 | `open` | `developpement/regles-missions` | `35839d9` | `+2/-1` |
+| `fabrice/revue-securite` | #28 | `open` | `developpement/regles-missions` | `39f8e5e` | `+2/-1` |
+| `fabrice/scripts-surs` | #36 | `open` | `developpement/regles-missions` | `1354554` | `+6/-0` |
+| `fabrice/sommaire-docs` | #24 | `open` | `developpement/regles-missions` | `bb06c3c` | `+1/-1` |
+| `fabrice/structure-projet` | #23 | `open` | `developpement/regles-missions` | `c1de6f0` | `+3/-1` |
+| `livraison/pr4-archive-complete` | — | `—` | — | `cebdb65` | — |
+| `veille-douala` | #3 | `open` | `main` | `14afe87` | — |
+| `main` | — | `—` | — | `b0bfdc5` | — |
+| `contexte/ia` | #8 | `open` | `developpement/regles-missions` | *(branche contexte)* | — |
 <!-- AUTO-CONTEXT:END -->
 
-### Ordre de prise en compte pour un nouveau développement
-1. **Base stable commune du jeu 3D :** `claude/project-thread-c84qu9` (PR #4, `20965ff`), ou partir directement de la branche de spécialité concernée (`ww9epe` PR #5 pour véhicules/modèles/trafic, `xcyu3v` PR #7 pour habitants/patrouilles/vie sociale, `quartier-populaire-douala` pour Bépanda) afin d'éviter un conflit inutile.
-2. **Pour la direction artistique / sources Blender :** `claude/project-thread-ii5vdy` (PR #6, `0ac2138`).
-3. **Pour la veille documentaire sur Douala :** `veille-douala` (PR #3, `docs/observations-douala.md`), toujours séparée du code.
-
 ---
 
-## 2. Décisions de conception actives (`CAHIER_DES_CHARGES.md` + `DECISIONS_RECENTES.md`)
+## 2. Contrats internes de `prototypes/ville_3d/` (« Qui décide / Qui affiche / Où régler »)
 
-### Décisions critiques (`D-01` à `D-05` — à valider formellement par le propriétaire avant production de masse)
-- **D-01 (Moteur & cible) :** **Godot 4.8 stable** + GDScript typé, **Windows PC natif hors-ligne** en cible principale ; export Web (`gl_compatibility`) souhaité pour revue mais sans promesse d'équivalence graphique. Physique `Jolt Physics` prévue dans un commit dédié (peut modifier les tests d'incidents).
-- **D-02 (Carte & portée) :** **Douala entière progressivement** (`DECISIONS_RECENTES.md` dépasse la limite initiale de 1,5 km² du cahier historique) : deux rives du Wouri, Akwa, Bonanjo, Deïdo, New Bell/Marché Central, Bonapriso, Bonabéri, Lendi, axes PK, Youpwè–Manoka. Aucune autre ville avant l'achèvement de Douala. L'axe actuel de 180 m (`ville_3d`) et l'îlot réel de 800 m (`banc_rendu`, 1 016 bâtiments) sont des bancs d'essai.
-- **D-03 (Histoire) :** Proposition « *Les promesses de la ville* » (4 actes, ≥ 12 missions principales, 24 missions secondaires, 6 activités récurrentes facultatives, ≥ 3 issues + épilogue en vie libre). Les fiches narratives restent des propositions tant qu'elles ne sont pas validées.
-- **D-04 (Direction artistique) :** Réalisme ordinaire habité à hauteur d'œil (1,60 m, focale 28–35 mm) : ciel voilé fréquent (68–88 %), brume humide dès 200 m, usure causale (coulures sous dalles/clims, latérite rouge sur le bas des murs, rouille aux raccords de tôle), chaussée rapiécée + caniveaux + flaques dans les creux, activité visible tous les 20 m, touches vives (taxis jaunes, parasols, tissus) sur murs délavés.
-- **D-05 (Modèle économique du logiciel) :** Solo hors connexion, 0 € de coût serveur récurrent, zéro achat ou service externe payant sans accord préalable.
-
-### Contrats transversaux décidés le 25/12/2026
-- **Tout paramètre fonctionnel doit devenir éditable en jeu via l'Atelier `F2`** avec ID stable, validation stricte, aperçu/brouillon, sauvegarde atomique dans `user://ville_vivante_config.json` (séparée des sauvegardes de partie) et migration ascendante sans perte (`v1` → `v2` → `v3`).
-- **Noms des 3 protagonistes provisoires :** `Maya` (slot `0`), `Idriss` (slot `1`), `Nadia` (slot `2`) — modifiables dans `F2` sans recréer le personnage, ni perdre sa position ou sa mission.
-
----
-
-## 3. Architecture interne de `prototypes/ville_3d/` (Version commune + PR #5)
-
-### Contrats entre modules (« Qui décide / Qui affiche / Où régler »)
-
-| Domaine | Décide (logique) | Affiche (vue / enveloppe) | Schéma F2 (`configuration.data`) |
+| Domaine | Décide (logique pure) | Affiche (vue / enveloppe) | Schéma F2 (`configuration.data`) |
 |---|---|---|---|
 | **Boucle & scène** | `world.gd` (`minute 0` = lundi 00:00, 1 h réelle = 1 j virtuel par défaut) | `monde_interface.gd` (script racine de `main.tscn`, étend `world.gd`) | `modules.joueur`, `modules.affichage` |
-| **Météo & humidité** | `weather.gd` (épisodes déterministes lissés sur 18 min, mémoire de séchage 90 min) | `rendu.gd`, `rain_visual.gd` (MultiMesh ≤ 800 gouttes, 16 flaques) | paramètres météo dans `game_config.gd` |
+| **Météo & humidité** | `weather.gd` (épisodes déterministes lissés sur 18 min, séchage 90 min) | `rendu.gd`, `rain_visual.gd` (MultiMesh ≤ 800 gouttes, 16 flaques) | paramètres météo dans `game_config.gd` |
 | **Soleil & saisons** | `soleil.gd` (course solaire réelle à Douala ~4,05° N, lune la nuit) | `rendu.gd`, `shaders/ciel.gdshader` | météo / saison dans `F2` |
 | **Rendu Forward+ PBR** | `rendu.gd` (`CHAMPS`, `OPTIONS`, `actualiser(minute)` sans état cumulé) | `shaders/{ciel,surface,vitre,feuillage,lampe}.gdshader`, `materiaux/` | `graphics` (17 réglages immédiats) |
 | **Architecture & voirie** | `city.gd` (collisions boîtes + géométrie de base), `city_conditions.gd` (affluence, coupures par secteur) | `architecture/architecture.gd` (25 GLB, 8 matières PBR, `facade.gdshader`) | `architecture` (17 enseignes, usure, bâtiments détaillés au relancement), `modules.secteurs` |
-| **Joueur & santé** | `player.gd`, `character_condition.gd` | `personnage_realiste.gd`, `geste_telephone.gd`, `regard.gd` | `modules.joueur`, `visuals` |
-| **Passants & rencontres** | `pedestrians.gd`, `encounters.gd` (7 rencontres contextuelles non bloquantes : `H` répondre, `N` décliner, ou continuer sa route) | `personnage_realiste.gd`, `regard.gd` | `modules.passants`, rencontres F2 |
-| **Circulation & dégâts** | `traffic.gd`, `traffic_vehicle.gd`, `vehicle_damage.gd` (4 zones + verrou de contact), `gabarits.gd` (dimensions par genre) | `vehicule_realiste.gd` (ouvrants, phares nocturnes, bris vitres, plaques uniques, conducteur) | `modules.vehicules` (`flotte` : genre, plaque, peinture, taxi, sens, vitesse, solidité) |
+| **Joueur & santé** | `player.gd`, `character_condition.gd` | `personnage_realiste.gd`, `geste_telephone.gd` *(+ `regard.gd` en PR #5)* | `modules.joueur`, `visuals` |
+| **Passants & rencontres** | `pedestrians.gd`, `encounters.gd` (7 rencontres contextuelles non bloquantes : `H` répondre, `N` décliner, ou continuer sa route) | `personnage_realiste.gd` | `modules.passants`, rencontres F2 |
+| **Circulation & dégâts** | `traffic.gd`, `traffic_vehicle.gd`, `vehicle_damage.gd` (4 zones + verrou de contact) *(+ `gabarits.gd`, `aleas_route.gd` en PR #5)* | `vehicule_realiste.gd` (ouvrants, phares, vitres, plaques uniques, conducteur) | `modules.vehicules` (`flotte` : plaque, peinture, taxi, sens, vitesse, solidité) |
 | **Habitants (600 PNJ)** | `residents/population.gd`, `residents/resident_sim.gd` (`state_at(id, minute)` pur sans muter, ~20 µs/requête ; `advance(minute)` seul mutateur) | `residents/street_cast.gd` (instancie au plus 14 habitants proches) | `residents/data/{routines,activities,social}.json` |
-| **Réputation, foule, police** | `residents/standing.gd`, `residents/street_mood.gd` (0..5 quartier), `residents/consequences.gd` (0..5 ville) — **1 instance `standings[i]` par protagoniste `0..2`** | `interface/` (règle tracée main / oreille rouge / gyrophare bleu + démarches dans le Carnet) | `modules.consequences` (`reglages/consequences.gd`) |
-| **Prix FCFA & marchandage** | `residents/pricing.gd` (`open_haggle`, `offer`, `walk_away`, `ride`, `hail_taxi`) | Salut `G` aux vendeurs/motos-taxis + écran Carte (`Akwa ↔ Bonapriso`, etc.) | `modules.tarifs` (`reglages/tarifs.gd`) |
+| **Réputation, foule, police** | `residents/standing.gd`, `residents/street_mood.gd` (0..5 quartier), `residents/consequences.gd` (0..5 ville) — **1 instance `standings[i]` par protagoniste `0..2`** | `interface/` (règle tracée main / oreille rouge / gyrophare bleu + démarches Carnet) | `modules.consequences` (`reglages/consequences.gd`) |
+| **Prix FCFA & marchandage** | `residents/pricing.gd` (`open_haggle`, `offer`, `walk_away`, `ride`, `hail_taxi`) | Salut `G` aux vendeurs/motos-taxis + écran Carte | `modules.tarifs` (`reglages/tarifs.gd`) |
 | **Interface diégétique** | Aucune règle dans `interface/` : émet `ui.demande(action, valeur)` et lit `ui.etat` (`etat.gd`) | `interface/interface.gd`, `composants/*`, `ecrans/*` (`Tab` tél, `B` carnet, `M` carte) | `modules.affichage` |
 
-### Ajouter un nouveau domaine de réglages dans l'Atelier F2 v3
+### Ajouter un domaine de réglages dans l'Atelier F2 v3
 1. Créer `prototypes/ville_3d/reglages/<domaine>.gd` exposant `CLE`, `TITRE`, `defaults()`, `schema()` (types documentés dans `reglages/schema.gd`) et optionnellement `coherence(valeurs)`.
-2. Inscrire `<domaine>` dans `DOMAINES` de `prototypes/ville_3d/reglages/registre.gd`.
-3. Lire `configuration.data.modules[CLE]` dans `world.apply_modules()` (ou `configure_residents()`). Aucun code d'UI F2 n'est à écrire.
+2. Inscrire `<domaine>` dans `DOMAINES` de `prototypes/ville_3d/reglages/registre.gd` *(attention : fichier fortement sollicité par les PR parallèles #7, #18/#34, #31, #32)*.
+3. Lire `configuration.data.modules[CLE]` dans `world.apply_modules()` ou `configure_residents()`.
 
 ---
 
-## 4. Conventions techniques 3D (Blender 5.3 ↔ Godot 4.8)
+## 3. Conventions techniques 3D (Blender 5.3 ↔ Godot 4.8)
 
 - **Unités et repères dans Godot (`ville_3d`) :**
   - Unité = **1 mètre**.
-  - **Personnages (`modeles/personnages/*.glb`) :** avant orienté vers **`-Z`**, origine au sol entre les pieds. 15 modèles (Maya, Idriss, Nadia, 11 adultes + `junior_ecolier.glb` 12 ans), 50k–87k triangles, squelette **55 os**, yeux mobiles, **11 blendshapes faciaux**, **25 animations** intégrées. MSAA 4x requis pour cheveux/cils.
-  - **Véhicules (`modeles/vehicules/*.glb`) :** avant orienté vers **`+Z`**. Modèles actuels : `taxi.glb`, `berline.glb` (~250k tris), `moto_taxi.glb` (67k tris), `tout_terrain.glb` / 4x4 (272k tris), `camion.glb` (284k tris), `velo.glb` (17,5k tris).
-  - **Piège d'axe des dégâts (`vehicle_damage.gd` ↔ `vehicule_realiste.gd`) :** dans `vehicle_damage.gd`, la zone `right` correspond à `+X` local, soit le **côté gauche du conducteur** (véhicule orienté `+Z`). Utiliser la table `FORMES` de `vehicule_realiste.gd` qui effectue déjà la correspondance avec `degat_avant/arriere/gauche/droite`.
-  - **Bâtiments (`architecture/modeles/*.glb`) :** façade sur l'axe `X`, côté rue vers **`+Z`**, origine au pied gauche de la façade. Les GLB n'embarquent pas de textures : `architecture.gd` remplace les matériaux par leur nom (`mur`, `beton`, `tole`, `rideau`, `vitre_a`, etc. — **ne jamais renommer ces slots matériaux**).
+  - **Personnages (`modeles/personnages/*.glb`) :** avant vers **`-Z`**, origine au sol entre les pieds. 15 modèles sur le tronc (Maya, Idriss, Nadia, 11 adultes + `junior_ecolier.glb` 12 ans), squelette **55 os**, yeux mobiles, **11 blendshapes faciaux**, **25 animations**. MSAA 4x requis pour cheveux/cils.
+  - **Véhicules (`modeles/vehicules/*.glb`) :** avant vers **`+Z`** (`taxi.glb`, `berline.glb`, `moto_taxi.glb` sur le tronc ; `+ camion, 4x4, vélo` sur PR #5).
+  - **Piège d'axe des dégâts (`vehicle_damage.gd` ↔ `vehicule_realiste.gd`) :** dans `vehicle_damage.gd`, la zone `right` correspond à `+X` local, soit le **côté gauche du conducteur** (véhicule orienté `+Z`). Toujours passer par `FORMES` dans `vehicule_realiste.gd`.
+  - **Bâtiments (`architecture/modeles/*.glb`) :** façade sur l'axe `X`, côté rue vers **`+Z`**, origine au pied gauche de la façade. Les GLB n'embarquent pas d'images : `architecture.gd` remplace les matériaux par nom (`mur`, `beton`, `tole`, `rideau`, `vitre_a`… — ne jamais renommer ces slots).
   - **Couleur de sommet des façades :** `COLOR.r` code la distance sous les dalles/acrotères pour placer les coulures dans `facade.gdshader` — **ne jamais l'utiliser comme albédo**.
 - **Rendu & Shaders Godot 4.8 :**
-  - Tout matériau extérieur doit lire l'uniforme global/paramètre d'humidité (`vv_humidite`) piloté par `rendu.gd` depuis `weather.gd`.
-  - Dans les shaders, passer les graines aléatoires par bâtiment/instance en `varying flat` (sinon l'interpolation produit du bruit noir pixel par pixel).
-  - Laisser `sdfgi_use_occlusion = false` (noircit excessivement les rues étroites). Tone mapping AgX (contraste ~1,5, saturation ~1,12). En repli `gl_compatibility` de nuit, neutraliser les flaques réfléchissantes (sinon elles apparaissent noires).
-- **Positionnement géographique Carte (`interface/carte/`) :**
-  - Coordonnées locales en mètres depuis `9,70° E, 4,045° N` (`x` vers l'est, `y` vers le sud). Emprise Overture/OSM disponible pour `tools/importer_douala.py` : `lon 9.60..9.90`, `lat 3.95..4.20` (521 409 bâtiments, 39 464 tronçons). Au-delà de ~4 km de l'origine 3D, prévoir un recentrage d'origine flottante pour éviter le jitter float32.
+  - Tout matériau extérieur doit lire `vv_humidite` transmis par `rendu.gd` depuis `weather.gd`.
+  - Passer les graines aléatoires par bâtiment en `varying flat` dans les shaders (sinon bruit noir pixel par pixel).
+  - Conserver `sdfgi_use_occlusion = false` (noircit les rues étroites). Tone mapping AgX (contraste ~1,5, saturation ~1,12). En repli `gl_compatibility` de nuit, réduire les flaques réfléchissantes.
+- **Coordonnées Carte (`interface/carte/`) :** mètres locaux depuis `9,70° E, 4,045° N` (`x` est, `y` sud). Emprise Overture/OSM de `tools/importer_douala.py` : `lon 9.60..9.90`, `lat 3.95..4.20` (521 409 bâtiments, 39 464 tronçons). Prévoir un recentrage d'origine flottante au-delà de ~4 km.
 
 ---
 
-## 5. État réel des exigences `VV-01` à `VV-15` et limites connues
+## 4. État vérifié des exigences `VV-01` à `VV-15` (distinction Tronc vs PRs ouvertes)
 
-| ID | Exigence | État réel sur PR #4 + branches actives (#5, #7, Bépanda) | Ce qui manque pour la cible finale |
-|---|---|---|---|
-| **VV-01** | Déplacements & caméra | Marche, course, caméra 3e personne, FOV réglable F2, ralentissement si blessé | Saut, escalade, franchissement d'obstacles, évitement caméra complet |
-| **VV-02** | Monde continu | Rue d'essai 180 m (`ville_3d`), îlot réel Akwa 800 m (`banc_rendu`, 1 016 bât.) + scène séparée Bépanda WIP (`quartier-populaire-douala`) | Unifier Akwa réel + Bépanda dans un monde continu, streaming par dalles (80 m / blocs 400 m), intérieurs |
-| **VV-03** | Mobilité | Circulation autonome (berlines, taxis, 4x4, camion, vélo, motos-taxis) + pannes, remorquage, chutes 2-roues et rayures (PR #5 `8e3f379`), tarifs taxi/moto | Entrer/conduire un véhicule (`VehicleBody3D` / Easy Vehicle Physics), trajet passager taxi complet |
-| **VV-04** | PNJ & circulation | 600 habitants simulés (`resident_sim.gd`), ≤ 14 affichés (`street_cast.gd`), rondes de patrouille dès niv. 2 & réactions pluie/parapluies (PR #7 `7d93e42`) | `NavigationAgent3D` sur navmesh de quartier, `WorkerThreadPool` au changement de jour (> quelques centaines de PNJ), animaux |
-| **VV-05** | Horaires & météo | Horloge 1h=1j, soleil réel Douala, pluie/séchage 90 min, flaques, coupures électriques par secteur, bâches/parapluies (PR #7) | Sons météo, calendrier annuel activé par défaut, abris intérieurs |
-| **VV-06** | Interactions | Salut `G`, rencontres `H`/`N`, téléphone `Tab`, démarches Carnet `B`, scènes de rue (PR #5) & loisirs/discussions amis (PR #7) | Écran complet de marchandage et d'achat, lieux intérieurs interactifs |
-| **VV-07** | Histoire principale | Absente du moteur 3D (proposition 4 actes dans `CAHIER_DES_CHARGES.md`) | Validation D-03, écriture et implémentation des 12+ missions principales et 3 fins |
-| **VV-08** | Missions annexes | Moteur Python (`tools/mission_runtime.py`, 4 graphes + Akwa) + mission « Je suis devant » jouable en 3D et HTML | Relier le validateur/graphe multi-missions complet à `ville_3d`, 24 missions + 6 activités |
-| **VV-09** | Relations & économie | Réputation `-100..100`, tarifs FCFA dynamiques, négociation (`pricing.gd`), démarches payantes/gratuites, potins/couples/disputes d'amis (PR #7) | Portefeuille complet, banque/MoniSawa jouable, inventaire/Sac relié en jeu, emplois, logements |
-| **VV-10** | Carte & journal | Maquette 3D Overture/OSM (134 991 bât.), mini-carte, estimation trajets, Carnet mission/situation | LOD sur la maquette 135k bât., guidage GPS actif (« Y aller »), masquage granulaire |
-| **VV-11** | Sauvegarde | 3 slots atomiques + backup + migration v1→v2 en Python (`tools/save_store.py`) ; `snapshot()/restore()` sur `residents` (clé opt. `nouvelles` en PR #7) & `encounters` ; profil F2 v3 persistant | **Brancher la sauvegarde complète de partie (monde 3D + habitants + véhicules + missions + portefeuille) dans `ville_3d`** |
-| **VV-12** | Réglages & accessibilité | Clavier ZQSD/WASD/flèches, caméra IJKL/souris, sous-titres rue, 15+ pages F2 (+ `patrouilles`, `vie_rue`, `bepanda`) | Persistance du menu Réglages accessibilité entre parties, support manette, remapping complet |
-| **VV-13** | Identité visuelle & sonore | Forward+ PBR, kit architectural Douala, 15 persos & 6 types véhicules originaux, DA Blender (PR #6) | **Audio spatialisé 100 % absent**, textures photo locales Douala, validation culturelle par habitants |
-| **VV-14** | Robustesse | Validation stricte F2 v3, refus sauvegardes corrompues, > 577 contrôles automatisés (Python + JS + Godot headless) | CI GitHub Actions (`.github/workflows/`), journalisation locale standardisée |
-| **VV-15** | Livraison & entretien | `scripts/verifier-ville.sh` reproductible, `MODE_EMPLOI.md` | Build Windows empaqueté, benchmark FPS/RAM sur GPU réel, procédure release/rollback |
+Synthèse alignée sur l'audit contradictoire du tronc `developpement/regles-missions` (81 critères : **18 faits, 37 partiels, 26 absents** en mode headless — voir PR #27 `docs/ETAT_DES_EXIGENCES.md` pour le détail ligne par ligne) :
 
-### Limites techniques critiques à connaître
-1. **Zéro mesure FPS sur GPU réel :** tous les tests Godot ont tourné en conteneur CPU (rendu logiciel / headless). Sur `ww9epe` (PR #5), le chargement de la rue complète en `Forward+` fige le conteneur sans GPU (les captures rue de PR #5 ont été prises en `Compatibility`). À tester impérativement sur machine avec GPU dédié, et prévoir des **LOD** (les véhicules font 250k–284k tris et les humains 50k–87k tris !).
-2. **Intégration croisée à faire avec soin :** les 4 chantiers post-PR #4 (`ww9epe` #5, `xcyu3v` #7, `quartier-populaire-douala`, `u0pwup`) n'ont pas encore été réunis entre eux ; fusionner en vérifiant `world.gd`, `monde_interface.gd`, `reglages/registre.gd` et `residents/street_cast.gd`.
-3. **Export Web :** non retesté depuis le passage aux modèles haute densité et à la couche `rendu.gd`.
+| ID | Système | Acquis sur le tronc (`104da71`) | En PR ouverte (à relire/intégrer) | Manquant pour la livraison finale |
+|---|---|---|---|---|
+| **VV-01** | Déplacements & caméra | Marche testée, caméra réglable F2, course & rotation présentes | Protocole fluidité (#30, `T-101`) | Franchir obstacles, monter escaliers, tests dédiés course/collision caméra |
+| **VV-02** | Monde continu | 1 rue d'essai 180 m (`ville_3d`) + îlot réel Akwa 800 m séparé (`banc_rendu`) | Scène Bépanda séparée (#18, #34), façades Akwa (#30) | Relier 5 secteurs continus, streaming anticipé par dalles, persistance disque |
+| **VV-03** | Mobilité | Circulation IA (6 véhicules), calcul tarifs taxi/moto (`pricing.gd`) | Camion/4x4/vélo/motos + pannes/remorquage/chutes (#5) | Monter/conduire un véhicule (`T-127`), effectuer et payer une vraie course taxi |
+| **VV-04** | PNJ & circulation | 600 habitants en données (≤ 14 incarnés), évitement piétons, salutations | Patrouilles & pluie (#7), agents 3D (#19) | Essai d'endurance 30 min (`T-103`), animaux/oiseaux (`T-138`), navmesh étendue |
+| **VV-05** | Horaires & météo | Cycle 1h=1j configurable, jours semaine, pluie/éclaircies, coupures, réaction trafic/étals | Parapluies/bâches visibles (#7) | Test complet d'une mission jouée sous l'orage |
+| **VV-06** | Interactions | Parler (`G`, `H`/`N`), repères `E` | Objets reliés au Sac & création F2 (#15) | Utiliser objets en scène, entrer/sortir de lieux intérieurs (`T-128`), feedback audio/haptique |
+| **VV-07** | Histoire | 1 mission (« Je suis devant », 2 fins) | — | Validation `D-03`, campagne ≥ 12 missions principales, 3 issues + épilogue libre |
+| **VV-08** | Missions annexes | 4 missions dans le moteur Python (`mission_runtime.py`), récompense non duplicable | Création de missions dans F2 (#15) | Porter les missions annexes en 3D, 24 missions distinctes (`T-131`), 6 activités |
+| **VV-09** | Relations & économie | Réputation `-100..100`, tarifs & marchandage, démarches Carnet (retour à 0 sans argent testé) | Écran Gens relié (#15), portefeuille/achats/paie/réserve (`chatgpt/economie` `T-ECO`) | Intégrer `T-ECO` au tronc, emplois, logements, achats marchands en scène |
+| **VV-10** | Carte & journal | Position joueur, mini-carte, maquette 134 991 bât., prix vers Bonapriso | Téléchargement/outils carte (#15) | Multi-destinations dynamiques, guidage actif, tests de masquage HUD |
+| **VV-11** | Sauvegarde | 3 slots atomiques + secours en Python (`save_store.py`) ; `snapshot()/restore()` mémoire en 3D ; F2 persistant | Sauvegardes économiques atomiques (`chatgpt/economie` `T-ECO`) | Sauvegarde disque complète de la partie 3D + autosave aux transitions sûres |
+| **VV-12** | Réglages & accessibilité | Clavier AZERTY/QWERTY simultané, souris, 3 tailles de texte, contraste renforcé, pause F2 | Manette (#15), volumes audio séparés (#31), lexique langues (#22) | Remapping touches, persistance menu Réglages accessibilité, pause hors F2, mesure contraste (`T-135`) |
+| **VV-13** | Identité sonore & visuelle | Forward+ PBR, DA Douala (#6), licences `RESSOURCES_TIERCES.md` & `registre.json` | Ambiance sonore spatialisée 33 `.ogg` (#31), peau/yeux/tissus (#32), réf. photos (#33, #34) | Résoudre `akwa.png` (`T-125`) & étiquette `WaterBottle` (`T-124`), test visuel sur GPU réel |
+| **VV-14** | Robustesse | Refus atomique des états/configs invalides, > 577 contrôles sans erreur GDScript | CI cloud Godot/CodeQL/Traçabilité (#16), audits sécurité/dépendances (#28, #29) | Récupération sauvegarde corrompue en 3D, journalisation locale filtrée sans données sensibles |
+| **VV-15** | Livraison & entretien | Installation et lancement documentés (`README.md`, `MODE_EMPLOI.md`) | Export Windows jouable & vérifié (#26, `T-102`) | Test machine indépendante avec GPU (`T-104`), notes de version, procédure MAJ/retour arrière |
 
 ---
 
-## 6. Maintenance automatique de ce contexte
+## 5. Maintenance et fonctionnement de `tools/verifier_contexte_ia.py`
 
-- L'état de référence des branches et PRs analysées est stocké dans [`.context/state.json`](../.context/state.json).
-- Le script [`tools/verifier_contexte_ia.py`](../tools/verifier_contexte_ia.py) interroge l'API GitHub en lecture seule, compare les SHAs des branches et l'état des PRs avec `.context/state.json` :
-  - `python3 tools/verifier_contexte_ia.py` → affiche `AUCUN_CHANGEMENT` (code `0`) si rien n'a bougé, ou le rapport exact des nouveaux commits/branches/PRs (code `2`) si une mise à jour de `AGENTS.md` et `docs/CONTEXTE_IA.md` est requise.
-  - `python3 tools/verifier_contexte_ia.py --write-state` → enregistre la nouvelle empreinte après mise à jour du contexte.
+- **Empreinte :** [`.context/state.json`](../.context/state.json) stocke les SHAs des branches et états des PRs (hors `contexte/ia`).
+- **Commandes :**
+  - `python3 tools/verifier_contexte_ia.py` : compare l'état distant GitHub à `.context/state.json` en lecture seule (`0` = `AUCUN_CHANGEMENT`, `2` = `CHANGEMENTS_DETECTES`).
+  - `python3 tools/verifier_contexte_ia.py --auto-update` : met à jour `.context/state.json` et régénère uniquement le bloc factuel balisé de ce fichier (`docs/CONTEXTE_IA.md`), sans jamais modifier `AGENTS.md` ni recopier de texte libre externe.
+- **Activation du workflow GitHub Actions (`.github/workflows/actualiser-contexte-ia.yml`) :**
+  - Tant que la PR #8 n'est pas fusionnée sur la branche par défaut du dépôt, `schedule` (`*/10 * * * *`) est inactif par défaut côté GitHub. Une fois le fichier présent sur la branche par défaut, il met à jour la branche `contexte/ia` toutes les 10 minutes et lors des `push` s'il détecte un changement réel.
