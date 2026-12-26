@@ -1,4 +1,9 @@
 [
+  {"titre": "Accessibilité : contraste des paragraphes, mise en page à l'échelle, carnet et persistance des réglages",
+   "domaine": "interface",
+   "fichiers": ["prototypes/ville_3d/interface/style.gd", "prototypes/ville_3d/interface/composants/affichage.gd", "prototypes/ville_3d/interface/ecrans/reglages.gd", "prototypes/ville_3d/interface/ecrans/page_carnet.gd", "prototypes/ville_3d/interface/etat.gd", "prototypes/ville_3d/monde_interface.gd", "prototypes/ville_3d/interface/demo.gd"],
+   "criteres": "C1-C5 de docs/ACCESSIBILITE.md : paragraphe() honore contraste_fort sur les trois appels de rue, mise en page calculée depuis VV.echelle_texte sans chevauchement Répondre/Décliner, viewport du téléphone proportionnel, page_carnet ne remet plus echelle_texte à 1.0, etat.valeurs.reglages persisté dans user:// et relu via Reglages.appliquer() ; demo.gd gagne les situations sous-titre et rencontre ; captures demo.gd -- --capture <dossier> aux trois échelles",
+   "pour": "claude-code"},
   {"titre": "Inscrire les ressources de tiers hors-ligne dans le registre",
    "domaine": "tests",
    "fichiers": ["tools/telecharger_ressources.py", "tests/test_ressources.py"],
