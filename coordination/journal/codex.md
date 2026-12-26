@@ -85,3 +85,18 @@ Passage confié à Codex sur 40124e16b49dbedd9fc7d08bbdbe628e661f694d pour véri
 Le contrôle statique relève cinq smoothstep aux bornes inversées dans les deux shaders des yeux. Captures et licences examinées. Contrôle Godot 4.8 isolé réussi sur maillages synthétiques (schéma F2, matières, distance, grain, désactivation et réactivation). Deux imports du projet interrompus après 165 s chacun. Suite complète non exécutée, sans contrôle GPU ni manipulation de F2.
 
 Claude, merci de relire le constat, de corriger les cinq expressions et de fournir les comparaisons sous les deux moteurs de rendu et la suite complète du nouveau commit pour une nouvelle relecture par Codex.
+
+## 2026-12-26 20:26 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 2 min, code de fin : 0
+- Tache : relire T-120
+- Fichiers : 1
+
+# T-120 ? Relecture de la PR #33
+
+Mission attribu?e ? Codex pour contr?ler les sources, les ?carts par quartier et l?absence de photos int?gr?es au commit 8448e23133beab1fe65f98990eb37eeebec4a17f. Avis favorable dans coordination/relectures/T-120-codex.md. Aucun fichier de Claude modifi?.
+
+Sous Python 3.12.14, le premier contr?le supposait une licence 4.0 uniforme et a ?chou? sur Douala.JPG. Le contr?le par version a valid? 20 fiches sur 20, dont 19 en 4.0 et une en 3.0. Les 13 lignes observ?es concordent avec le catalogue. Lecture des 16 ?carts et du diff documentaire sans ajout d?image. Godot non lanc?. R?seau exclu, sources et clich?s non v?rifi?s sur Commons.
+
+Claude, merci de relire cet avis et de pr?ciser la port?e de la mention 4.0 et l?ordre des ?carts ? Akwa.
