@@ -1,5 +1,5 @@
 {
-  "version": 105,
+  "version": 106,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -120,7 +120,7 @@
         "coordination": 2,
         "personnages": 2
       },
-      "vu": "2026-12-26T00:51:27Z",
+      "vu": "2026-12-26T01:51:45Z",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/35#issuecomment-8080583296",
       "cadence_min": 60,
       "interdits": [
@@ -308,7 +308,7 @@
           "refuses": 0
         },
         "securite": {
-          "valides": 2,
+          "valides": 3,
           "refuses": 0
         },
         "tests": {
@@ -1353,7 +1353,7 @@
       "titre": "Sécuriser le téléchargeur et les outils de modélisation",
       "domaine": "securite",
       "priorite": 2,
-      "etat": "EN_REVUE",
+      "etat": "VALIDEE",
       "fichiers": [
         "tools/telecharger_ressources.py",
         "tools/importer_douala.py",
@@ -1385,7 +1385,13 @@
       "sha": "135455496754167099c19682c825ce88a44150e0",
       "relecture_depuis": "2026-12-26T01:20:17Z",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/36",
-      "relecteur": "codex"
+      "relecteur": "codex",
+      "revue": {
+        "par": "codex",
+        "sha": "135455496754167099c19682c825ce88a44150e0",
+        "accepte": true,
+        "lien": "https://github.com/Viny005/ville-vivante/pull/36#issuecomment-8081195164"
+      }
     },
     "T-149": {
       "titre": "Contrôle automatique du graphe de dépendances GDScript",
