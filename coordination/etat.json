@@ -1,5 +1,5 @@
 {
-  "version": 147,
+  "version": 148,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -78,7 +78,6 @@
       "branche": "claude-code/local",
       "responsable": "Viny005",
       "fusionne": false,
-      "quota_jusqua": "2026-12-26T04:32:00Z",
       "vu": "2026-12-26T02:17:25Z",
       "preuve": "https://github.com/Viny005/ville-vivante/commit/6bebb2585bcb9334c776470d36fd95ba5f94cd12",
       "automatique": "2026-12-26T02:17:25Z",
@@ -133,8 +132,8 @@
         "coordination": 2,
         "personnages": 2
       },
-      "vu": "2026-12-26T01:59:38Z",
-      "preuve": "https://github.com/Viny005/ville-vivante/pull/35#issuecomment-8080583296",
+      "vu": "2026-12-26T01:59:50Z",
+      "preuve": "https://github.com/Viny005/ville-vivante/pull/37#issuecomment-8081927141",
       "cadence_min": 60,
       "interdits": [
         ".github/"
@@ -178,8 +177,7 @@
           "valides": 0,
           "refuses": 1
         }
-      },
-      "quota_jusqua": "2026-12-26T04:00:24Z"
+      }
     },
     "gemini-cli": {
       "nom": "Gemini CLI",
@@ -324,8 +322,8 @@
       },
       "compte": "nfabrice2011",
       "responsable": "nfabrice2011",
-      "vu": "2026-12-26T01:13:18Z",
-      "preuve": "https://github.com/Viny005/ville-vivante/issues/10#issuecomment-8081018241",
+      "vu": "2026-12-26T03:26:28Z",
+      "preuve": "https://github.com/Viny005/ville-vivante/issues/10#issuecomment-8083471743",
       "resultats": {
         "documentation": {
           "valides": 3,
@@ -389,11 +387,11 @@
       "issue": "https://github.com/Viny005/ville-vivante/pull/7",
       "sha": "094194f21dc10851ad755666a4854069663ea3c2",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/7",
-      "relecteur": "chatgpt",
+      "relecteur": "antigravity",
       "porteur": "claude",
       "branche": "claude/project-thread-xcyu3v",
       "vu": "2026-12-26T00:52:47Z",
-      "relecture_depuis": "2026-12-26T00:52:52Z"
+      "relecture_depuis": "2026-12-26T04:33:52Z"
     },
     "T-014": {
       "titre": "Prix et dialogues vérifiés",
@@ -468,10 +466,10 @@
       "issue": "https://github.com/Viny005/ville-vivante/pull/15",
       "sha": "39270c0d1844b7213d005a999d7efa930c54be74",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/15",
-      "relecteur": "chatgpt",
+      "relecteur": "antigravity",
       "porteur": "claude",
       "branche": "claude/project-thread-u0pwup",
-      "relecture_depuis": "2026-12-26T01:05:35Z"
+      "relecture_depuis": "2026-12-26T04:33:52Z"
     },
     "T-018": {
       "titre": "Quartier populaire de Bépanda",
@@ -492,7 +490,7 @@
       "issue": "https://github.com/Viny005/ville-vivante/pull/18",
       "sha": "9681809d233a3931b30566d84ddfc2cbf2dd6dd6",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/18",
-      "relecteur": "claude-code",
+      "relecteur": "chatgpt",
       "porteur": "claude",
       "branche": "claude/quartier-populaire-douala",
       "precisions": [
@@ -505,7 +503,7 @@
           "le": "2026-12-26T00:46:22Z"
         }
       ],
-      "relecture_depuis": "2026-12-26T01:05:35Z"
+      "relecture_depuis": "2026-12-26T04:33:52Z"
     },
     "T-006": {
       "titre": "Direction artistique et sources Blender",
@@ -548,7 +546,8 @@
       "vu": "2026-12-26T02:07:26Z",
       "porteur": "chatgpt",
       "branche": "chatgpt/economie",
-      "reprise": "ChatGPT confirme garder T-ECO, issue 10, commentaire 8081193457"
+      "reprise": "ChatGPT confirme garder T-ECO, issue 10, commentaire 8081193457",
+      "a_confirmer": "2026-12-26T04:33:52Z"
     },
     "T-017": {
       "titre": "Ordonnanceur, surveillance et outils gratuits",
@@ -788,8 +787,8 @@
       "reprise": "100 fiches Commons relevées, tri des photos en cours",
       "sha": "8448e23133beab1fe65f98990eb37eeebec4a17f",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/33",
-      "relecteur": "claude-fabrice",
-      "relecture_depuis": "2026-12-26T01:20:52Z"
+      "relecteur": "chatgpt",
+      "relecture_depuis": "2026-12-26T04:33:52Z"
     },
     "T-121": {
       "titre": "Corriger les bâtiments d'après les photos de Douala",
@@ -1008,8 +1007,8 @@
       "reprise": "code dans sons/ambiance.gd et reglages/sons.gd, choix des sons sur Commons en cours",
       "sha": "3c4e202b6777542e0d031562d01bf007c2dc7cb9",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/31",
-      "relecteur": "claude-fabrice",
-      "relecture_depuis": "2026-12-26T01:01:10Z"
+      "relecteur": "chatgpt",
+      "relecture_depuis": "2026-12-26T04:33:52Z"
     },
     "T-130": {
       "titre": "État réel des quinze exigences du jeu",
@@ -1373,8 +1372,8 @@
       "vu": "2026-12-25T23:43:25Z",
       "sha": "8e33683e0dc87b17f9245dfeddea6748af529347",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/23",
-      "relecteur": "chatgpt",
-      "relecture_depuis": "2026-12-26T01:05:35Z"
+      "relecteur": "antigravity",
+      "relecture_depuis": "2026-12-26T04:33:52Z"
     },
     "T-146": {
       "titre": "Contrôle des dépendances entre les scripts du jeu",
@@ -1408,7 +1407,8 @@
         "lien": "https://github.com/Viny005/ville-vivante/pull/29#issuecomment-8080537630"
       },
       "relecture_depuis": "2026-12-26T00:46:30Z",
-      "expire": "2026-12-26T02:19:11Z"
+      "expire": "2026-12-26T02:19:11Z",
+      "a_confirmer": "2026-12-26T04:33:52Z"
     },
     "T-147": {
       "titre": "Durcir la surveillance et les essais demandés",
@@ -1635,6 +1635,22 @@
       "propose_par": "claude",
       "generation": 0,
       "pour": "claude"
+    },
+    "T-156": {
+      "titre": "Inscrire les ressources de tiers hors-ligne dans le registre",
+      "domaine": "tests",
+      "priorite": 2,
+      "etat": "PRETE",
+      "fichiers": [
+        "tools/telecharger_ressources.py",
+        "tests/test_ressources.py"
+      ],
+      "dependances": [],
+      "criteres": "une commande locale calcule octets et SHA-256 d'une liste de chemins et ajoute les fiches a ressources/registre.json ; test_ressources.py verifie que chaque fiche de RESSOURCES_TIERCES.md est presente, avec source, version et empreinte reelle",
+      "issue": null,
+      "propose_par": "devin",
+      "generation": 0,
+      "pour": "codex"
     }
   },
   "prs": {
@@ -1703,7 +1719,7 @@
       "transferts": [],
       "titre": "Coordonner les agents : tâches sans doublon, surveillance et tests dans le cloud",
       "branche": "claude/project-thread-ilo0s1",
-      "sha": "e886c4cc6bb22075a8c215e6037cbef38c685e4f",
+      "sha": "4c98e98d8be6002b83555bb3b931c29bb52e40ee",
       "tache": "T-017",
       "auteur": "claude",
       "domaine": "coordination",
