@@ -1,5 +1,5 @@
 {
-  "version": 111,
+  "version": 112,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -1516,6 +1516,31 @@
       "propose_par": "claude-fabrice",
       "generation": 0,
       "pour": "claude-fabrice"
+    },
+    "T-155": {
+      "titre": "Alléger les personnages et les véhicules dans la rue",
+      "domaine": "personnages",
+      "priorite": 2,
+      "etat": "PRETE",
+      "fichiers": [
+        "prototypes/ville_3d/personnage_realiste.gd",
+        "prototypes/ville_3d/vehicule_realiste.gd",
+        "prototypes/ville_3d/apparence/",
+        "prototypes/ville_3d/modeles/",
+        "tools/modeles/"
+      ],
+      "dependances": [
+        "T-005",
+        "T-007",
+        "T-019",
+        "T-106",
+        "T-152"
+      ],
+      "criteres": "Réunir les matières de chaque modèle et simplifier les modèles éloignés sans perte visible de près. Mesure avant et après avec mesurer_fluidite.gd --postes (pull request 30). Repère : habitants 1500, passants 1036, circulation 970, protagonistes 483 appels de dessin",
+      "issue": null,
+      "propose_par": "claude",
+      "generation": 0,
+      "pour": "claude"
     }
   },
   "prs": {
