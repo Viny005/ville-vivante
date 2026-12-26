@@ -1,0 +1,31 @@
+name: Traçabilité
+
+# Signale un commit ou une pull request sans personne, IA ou tâche. Règle : coordination/TRACABILITE.md.
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, edited]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tracabilite-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  signatures:
+    name: Personne, IA et tâche
+    if: github.event.pull_request.user.login != 'dependabot[bot]'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+          filter: blob:none
+          persist-credentials: false
+      - env:
+          CORPS: ${{ github.event.pull_request.body }}
+          BASE: ${{ github.event.pull_request.base.sha }}
+          TETE: ${{ github.event.pull_request.head.sha }}
+        run: python3 -m tools.studio controler --base "$BASE" --tete "$TETE"

@@ -1,0 +1,13 @@
+# Relecture gratuite des dépôts publics, sur demande : écrire « @coderabbitai full review » sur la pull request.
+# L'automatique demande dix étoiles ; désactivé, il n'interrompt plus une relecture à chaque envoi.
+language: fr-FR
+reviews:
+  review_status: false      # sinon chaque écriture d'état modifie son commentaire
+  profile: chill
+  auto_review:
+    enabled: false
+    drafts: false
+    base_branches: ['developpement/.*']
+  path_filters: ['!**/*.glb', '!**/*.import', '!**/*.uid', '!docs/visuels/**', '!coordination/etat.json']
+chat:
+  auto_reply: false

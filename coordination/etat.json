@@ -1,0 +1,2470 @@
+{
+  "version": 249,
+  "commentaire": 8074786870,
+  "agents": {
+    "claude": {
+      "nom": "Claude (cloud)",
+      "famille": "claude",
+      "connecte": true,
+      "relit": true,
+      "simultanees": 6,
+      "cadence_min": 60,
+      "horaire": "Chaque heure à :05",
+      "ordinateur": false,
+      "competences": {
+        "vehicules": 3,
+        "habitants": 3,
+        "interface": 3,
+        "rendu": 3,
+        "architecture": 3,
+        "economie": 1,
+        "tests": 2,
+        "construction": 2,
+        "documentation": 2,
+        "securite": 2,
+        "coordination": 3,
+        "personnages": 3
+      },
+      "vu": "2026-12-26T04:50:37Z",
+      "preuve": "https://github.com/Viny005/ville-vivante/pull/30#issuecomment-8084906607",
+      "responsable": "Viny005",
+      "automatique": "2026-12-26T02:08:02Z",
+      "preuve_automatique": "https://github.com/Viny005/ville-vivante/issues/10#issuecomment-8082086503",
+      "resultats": {
+        "documentation": {
+          "valides": 2,
+          "refuses": 0
+        },
+        "construction": {
+          "valides": 1,
+          "refuses": 0
+        },
+        "vehicules": {
+          "valides": 1,
+          "refuses": 0
+        },
+        "rendu": {
+          "valides": 2,
+          "refuses": 0
+        },
+        "architecture": {
+          "valides": 2,
+          "refuses": 1
+        },
+        "habitants": {
+          "valides": 0,
+          "refuses": 2
+        },
+        "interface": {
+          "valides": 0,
+          "refuses": 1
+        },
+        "tests": {
+          "valides": 1,
+          "refuses": 0
+        },
+        "coordination": {
+          "valides": 0,
+          "refuses": 1
+        },
+        "personnages": {
+          "valides": 0,
+          "refuses": 1
+        }
+      },
+      "pause": true
+    },
+    "claude-code": {
+      "nom": "Claude Code (ordinateur)",
+      "famille": "claude",
+      "connecte": true,
+      "relit": true,
+      "simultanees": 1,
+      "horaire": "Chaque heure à :35, ordinateur allumé, si une tâche l'attend ; ne lance aucun test",
+      "ordinateur": true,
+      "competences": {
+        "vehicules": 2,
+        "habitants": 2,
+        "interface": 2,
+        "rendu": 3,
+        "architecture": 2,
+        "economie": 1,
+        "tests": 1,
+        "construction": 1,
+        "documentation": 3,
+        "securite": 3,
+        "coordination": 2,
+        "personnages": 3
+      },
+      "interdits": [
+        ".github/"
+      ],
+      "cadence_min": 60,
+      "branche": "claude-code/local",
+      "responsable": "Viny005",
+      "fusionne": false,
+      "vu": "2026-12-26T12:39:50Z",
+      "preuve": "https://github.com/Viny005/ville-vivante/commit/819a7643c342fb7cbd36a0cfb412cea364f60146",
+      "automatique": "2026-12-26T12:39:50Z",
+      "preuve_automatique": "https://github.com/Viny005/ville-vivante/commit/819a7643c342fb7cbd36a0cfb412cea364f60146",
+      "quota_jusqua": "2026-12-27T01:02:00Z"
+    },
+    "chatgpt": {
+      "nom": "ChatGPT",
+      "famille": "openai",
+      "connecte": true,
+      "relit": true,
+      "simultanees": 2,
+      "cadence_min": 60,
+      "horaire": "Chaque heure à :30",
+      "ordinateur": false,
+      "competences": {
+        "vehicules": 2,
+        "habitants": 2,
+        "interface": 2,
+        "rendu": 2,
+        "architecture": 2,
+        "economie": 3,
+        "tests": 2,
+        "construction": 2,
+        "documentation": 3,
+        "securite": 2,
+        "coordination": 3,
+        "personnages": 2
+      },
+      "vu": "2026-12-26T12:14:53Z",
+      "preuve": "https://github.com/Viny005/ville-vivante/pull/34#issuecomment-8092679074",
+      "responsable": "Viny005"
+    },
+    "codex": {
+      "nom": "Codex",
+      "famille": "openai",
+      "connecte": true,
+      "relit": true,
+      "simultanees": 1,
+      "horaire": "Chaque heure à :15, ordinateur allumé ; relecture sur demande à tout moment",
+      "ordinateur": false,
+      "competences": {
+        "vehicules": 2,
+        "habitants": 2,
+        "interface": 2,
+        "rendu": 2,
+        "architecture": 2,
+        "economie": 2,
+        "tests": 3,
+        "construction": 3,
+        "documentation": 2,
+        "securite": 3,
+        "coordination": 2,
+        "personnages": 2
+      },
+      "vu": "2026-12-26T19:28:48Z",
+      "preuve": "https://github.com/Viny005/ville-vivante/commit/2c78c6f43137ab5e3d8145a18346ccfd35ef8cb0",
+      "cadence_min": 60,
+      "interdits": [
+        ".github/"
+      ],
+      "responsable": "Viny005",
+      "fusionne": false,
+      "automatique": "2026-12-26T19:28:48Z",
+      "preuve_automatique": "https://github.com/Viny005/ville-vivante/commit/2c78c6f43137ab5e3d8145a18346ccfd35ef8cb0",
+      "quota_jusqua": "2026-12-26T23:17:00Z"
+    },
+    "antigravity": {
+      "nom": "Antigravity",
+      "famille": "google",
+      "connecte": true,
+      "relit": true,
+      "simultanees": 1,
+      "horaire": "Chaque heure à :45, ordinateur allumé",
+      "ordinateur": true,
+      "competences": {
+        "vehicules": 2,
+        "habitants": 2,
+        "interface": 2,
+        "rendu": 2,
+        "architecture": 2,
+        "economie": 2,
+        "tests": 2,
+        "construction": 2,
+        "documentation": 2,
+        "securite": 2,
+        "coordination": 2,
+        "personnages": 2
+      },
+      "cadence_min": 60,
+      "interdits": [
+        ".github/"
+      ],
+      "branche": "antigravity/propositions",
+      "responsable": "Viny005",
+      "fusionne": false,
+      "resultats": {
+        "tests": {
+          "valides": 1,
+          "refuses": 2
+        }
+      },
+      "vu": "2026-12-26T06:20:40Z",
+      "preuve": "https://github.com/Viny005/ville-vivante/commit/a349cfc43e679c261914af1e52d1816de06ed9ce",
+      "automatique": "2026-12-26T06:20:40Z",
+      "preuve_automatique": "https://github.com/Viny005/ville-vivante/commit/a349cfc43e679c261914af1e52d1816de06ed9ce"
+    },
+    "gemini-cli": {
+      "nom": "Gemini CLI",
+      "famille": "google",
+      "connecte": false,
+      "relit": true,
+      "simultanees": 1,
+      "horaire": "À :10, seulement avec une clé API",
+      "ordinateur": true,
+      "competences": {
+        "habitants": 1,
+        "tests": 1,
+        "documentation": 2
+      },
+      "interdits": [
+        ".github/"
+      ],
+      "responsable": "Viny005"
+    },
+    "grok-build": {
+      "nom": "Cursor / Grok Build",
+      "famille": "xai",
+      "connecte": false,
+      "relit": true,
+      "simultanees": 1,
+      "horaire": "À :40, ordinateur allumé",
+      "ordinateur": true,
+      "competences": {
+        "vehicules": 2,
+        "habitants": 2,
+        "interface": 2,
+        "rendu": 2,
+        "architecture": 2,
+        "economie": 2,
+        "tests": 2,
+        "construction": 2,
+        "documentation": 2,
+        "securite": 2,
+        "coordination": 2,
+        "personnages": 2
+      },
+      "interdits": [
+        ".github/"
+      ],
+      "responsable": "Viny005",
+      "fusionne": false
+    },
+    "openhands": {
+      "nom": "OpenHands",
+      "connecte": false,
+      "relit": true,
+      "simultanees": 1,
+      "horaire": "À :20, ordinateur allumé et clé de modèle",
+      "ordinateur": true,
+      "competences": {
+        "tests": 1,
+        "construction": 1,
+        "documentation": 1
+      },
+      "interdits": [
+        ".github/"
+      ],
+      "responsable": "Viny005"
+    },
+    "copilot": {
+      "nom": "GitHub Copilot",
+      "connecte": true,
+      "relit": false,
+      "simultanees": 1,
+      "horaire": "À :50 toutes les 3 heures, ordinateur allumé, si une tâche l'attend ; ne lance aucun test",
+      "ordinateur": true,
+      "competences": {
+        "documentation": 2
+      },
+      "cadence_min": 180,
+      "interdits": [
+        ".github/",
+        "tools/",
+        "scripts/",
+        "prototypes/"
+      ],
+      "resultats": {
+        "documentation": {
+          "valides": 1,
+          "refuses": 5
+        }
+      },
+      "branche": "copilot/local",
+      "responsable": "Viny005",
+      "fusionne": false,
+      "vu": "2026-12-26T19:51:51Z",
+      "preuve": "https://github.com/Viny005/ville-vivante/commit/88a9cd26522f1611d1d752ec0200b38f0347d81f",
+      "automatique": "2026-12-26T19:51:51Z",
+      "preuve_automatique": "https://github.com/Viny005/ville-vivante/commit/88a9cd26522f1611d1d752ec0200b38f0347d81f"
+    },
+    "devin": {
+      "nom": "Devin",
+      "connecte": true,
+      "relit": false,
+      "simultanees": 1,
+      "horaire": "À :55 toutes les 3 heures, ordinateur allumé, si une tâche l'attend ; ne lance aucun test",
+      "ordinateur": true,
+      "competences": {
+        "documentation": 2
+      },
+      "cadence_min": 180,
+      "interdits": [
+        ".github/",
+        "tools/",
+        "scripts/",
+        "prototypes/"
+      ],
+      "branche": "devin/local",
+      "responsable": "Viny005",
+      "fusionne": false,
+      "vu": "2026-12-26T06:00:00Z",
+      "preuve": "https://github.com/Viny005/ville-vivante/commit/5ced54f228cdb722a0bee5d26be6583b2f3dbab1",
+      "automatique": "2026-12-26T06:00:00Z",
+      "preuve_automatique": "https://github.com/Viny005/ville-vivante/commit/5ced54f228cdb722a0bee5d26be6583b2f3dbab1",
+      "resultats": {
+        "documentation": {
+          "valides": 1,
+          "refuses": 1
+        }
+      }
+    },
+    "claude-fabrice": {
+      "nom": "Claude de nfabrice2011",
+      "famille": "claude",
+      "connecte": true,
+      "relit": true,
+      "simultanees": 2,
+      "horaire": "Minute :25 conseillée, avec son propre abonnement",
+      "ordinateur": true,
+      "competences": {
+        "vehicules": 2,
+        "habitants": 2,
+        "interface": 2,
+        "rendu": 2,
+        "architecture": 2,
+        "economie": 2,
+        "tests": 2,
+        "construction": 2,
+        "documentation": 2,
+        "securite": 2,
+        "coordination": 2,
+        "personnages": 2
+      },
+      "compte": "nfabrice2011",
+      "responsable": "nfabrice2011",
+      "vu": "2026-12-26T06:48:55Z",
+      "preuve": "https://github.com/Viny005/ville-vivante/issues/10#issuecomment-8083471743",
+      "resultats": {
+        "documentation": {
+          "valides": 3,
+          "refuses": 0
+        },
+        "securite": {
+          "valides": 3,
+          "refuses": 0
+        },
+        "tests": {
+          "valides": 2,
+          "refuses": 3
+        },
+        "coordination": {
+          "valides": 0,
+          "refuses": 2
+        }
+      },
+      "pause": true
+    }
+  },
+  "taches": {
+    "T-005": {
+      "titre": "Véhicules, pannes, remorquage, chutes",
+      "domaine": "vehicules",
+      "priorite": 0,
+      "etat": "VALIDEE",
+      "fichiers": [
+        "prototypes/ville_3d/traffic*",
+        "prototypes/ville_3d/aleas_route.gd",
+        "prototypes/ville_3d/gabarits.gd",
+        "prototypes/ville_3d/vehicule_realiste.gd",
+        "prototypes/ville_3d/modeles/"
+      ],
+      "criteres": "Remorquage arrêté devant un obstacle et passager de moto retiré, avec tests",
+      "dependances": [],
+      "generation": 0,
+      "issue": "https://github.com/Viny005/ville-vivante/pull/5",
+      "vu": "2026-12-26T01:51:47Z",
+      "porteur": "claude",
+      "branche": "claude/project-thread-ww9epe",
+      "sha": "25abcc04cf89c3539e4aa99a1be3b9862f1dff94",
+      "preuve": "https://github.com/Viny005/ville-vivante/pull/5",
+      "relecteur": "codex",
+      "relecture_depuis": "2026-12-26T01:51:47Z",
+      "revue": {
+        "par": "codex",
+        "sha": "25abcc04cf89c3539e4aa99a1be3b9862f1dff94",
+        "accepte": true,
+        "lien": "https://github.com/Viny005/ville-vivante/pull/5#issuecomment-8081861292"
+      }
+    },
+    "T-007": {
+      "titre": "Pluie, patrouilles, loisirs, relations",
+      "domaine": "habitants",
+      "priorite": 0,
+      "etat": "PRETE",
+      "fichiers": [
+        "prototypes/ville_3d/residents/patrol.gd",
+        "prototypes/ville_3d/residents/street_props.gd",
+        "prototypes/ville_3d/residents/resident_sim.gd"
+      ],
+      "criteres": "Défaut du contrôle fixe corrigé et relu",
+      "dependances": [],
+      "generation": 5,
+      "issue": "https://github.com/Viny005/ville-vivante/pull/7",
+      "sha": "094194f21dc10851ad755666a4854069663ea3c2",
+      "preuve": "https://github.com/Viny005/ville-vivante/pull/7",
+      "branche": "codex/qualite-integration",
+      "vu": "2026-12-26T19:29:14Z",
+      "reprise": "Base publiée 094194f21dc10851ad755666a4854069663ea3c2 ; https://github.com/Viny005/ville-vivante/pull/7 ; vérifier HEAD avant reprise.",
+      "dernier_porteur": "codex",
+      "revue_passee": {
+        "par": "antigravity",
+        "sha": "094194f21dc10851ad755666a4854069663ea3c2",
+        "accepte": false,
+        "lien": "https://github.com/Viny005/ville-vivante/commit/9a4074ca64c8dfb9a665a83f2afdf49418f3db7b"
+      },
+      "ecartes": [
+        "claude"
+      ],
+      "transferts": [
+        {
+          "de": "claude",
+          "vers": "codex",
+          "raison": "Relève demandée par Merveil ; Claude cloud en pause, conserver branche et SHA. https://github.com/Viny005/ville-vivante/issues/10#issuecomment-8092546459",
+          "le": "2026-12-26T12:08:51Z"
+        }
+      ],
+      "pour": "codex",
+      "contributeurs": [
+        "claude",
+        "claude-code",
+        "codex"
+      ]
+    },
+    "T-014": {
+      "titre": "Prix et dialogues vérifiés",
+      "domaine": "habitants",
+      "priorite": 1,
+      "etat": "INTEGREE",
+      "fichiers": [
+        "prototypes/ville_3d/residents/pricing.gd",
+        "prototypes/ville_3d/reglages/tarifs.gd"
+      ],
+      "criteres": "Tests réussis et relecture",
+      "dependances": [],
+      "generation": 0,
+      "issue": "https://github.com/Viny005/ville-vivante/pull/14",
+      "sha": "57eae147be2400fb43952df793400c55710b9e6f",
+      "revue": {
+        "par": "codex",
+        "sha": "57eae147be2400fb43952df793400c55710b9e6f",
+        "accepte": true,
+        "lien": "https://github.com/Viny005/ville-vivante/pull/14#issuecomment-8074501948"
+      },
+      "relecteur": "codex",
+      "porteur": "claude",
+      "branche": "claude/tarifs-dialogues-1798225424",
+      "fusion": "29bf9138567e73ad5fc6ecf77d2200500f60d46d"
+    },
+    "T-009": {
+      "titre": "Espaces dans les plaques",
+      "domaine": "vehicules",
+      "priorite": 1,
+      "etat": "VALIDEE",
+      "fichiers": [
+        "prototypes/ville_3d/reglages/vehicules.gd"
+      ],
+      "criteres": "Tests réussis et relecture",
+      "dependances": [
+        "T-005"
+      ],
+      "generation": 0,
+      "issue": "https://github.com/Viny005/ville-vivante/pull/9",
+      "sha": "ad3850c8c9d3af1aac8bc5e68a53625f3b99a745",
+      "revue": {
+        "par": "codex",
+        "sha": "ad3850c8c9d3af1aac8bc5e68a53625f3b99a745",
+        "accepte": true,
+        "lien": "https://github.com/Viny005/ville-vivante/pull/9"
+      },
+      "relecteur": "codex",
+      "porteur": "claude",
+      "branche": "claude/project-thread-c84qu9"
+    },
+    "T-015": {
+      "titre": "Missions dans F2, manette, écrans Gens et Sac",
+      "domaine": "interface",
+      "priorite": 1,
+      "etat": "PRETE",
+      "fichiers": [
+        "prototypes/ville_3d/interface/",
+        "prototypes/ville_3d/mission*",
+        "prototypes/ville_3d/inventaire.gd",
+        "prototypes/ville_3d/objets_rue.gd",
+        "prototypes/ville_3d/relations.gd",
+        "prototypes/ville_3d/config_editor.gd",
+        "prototypes/ville_3d/game_config.gd"
+      ],
+      "criteres": "Conflits avec T-005 et T-007 résolus, tests réussis",
+      "dependances": [
+        "T-005",
+        "T-007"
+      ],
+      "generation": 1,
+      "issue": "https://github.com/Viny005/ville-vivante/pull/15",
+      "sha": "39270c0d1844b7213d005a999d7efa930c54be74",
+      "preuve": "https://github.com/Viny005/ville-vivante/pull/15",
+      "branche": "claude/project-thread-u0pwup",
+      "vu": "2026-12-26T06:10:47Z",
+      "reprise": "Base publiée 39270c0d1844b7213d005a999d7efa930c54be74 ; https://github.com/Viny005/ville-vivante/pull/15 ; vérifier HEAD avant reprise.",
+      "dernier_porteur": "claude",
+      "revue_passee": {
+        "par": "antigravity",
+        "sha": "39270c0d1844b7213d005a999d7efa930c54be74",
+        "accepte": false,
+        "lien": "https://github.com/Viny005/ville-vivante/commit/8dd3704391a721858f65ec194c681be9abaacdce"
+      },
+      "ecartes": [
+        "claude"
+      ],
+      "transferts": [
+        {
+          "de": "claude",
+          "vers": "codex",
+          "raison": "Relève demandée par Merveil ; Claude cloud en pause, conserver branche et SHA. https://github.com/Viny005/ville-vivante/issues/10#issuecomment-8092546459",
+          "le": "2026-12-26T12:08:51Z"
+        }
+      ],
+      "pour": "codex"
+    },
+    "T-018": {
+      "titre": "Quartier populaire de Bépanda",
+      "domaine": "architecture",
+      "priorite": 1,
+      "etat": "VALIDEE",
+      "fichiers": [
+        "prototypes/ville_3d/quartiers/",
+        "prototypes/ville_3d/architecture/",
+        "prototypes/ville_3d/reglages/bepanda.gd",
+        "docs/QUARTIER_BEPANDA.md"
+      ],
+      "criteres": "Scène parcourable, tests réussis",
+      "dependances": [
+        "T-152"
+      ],
+      "generation": 6,
+      "issue": "https://github.com/Viny005/ville-vivante/pull/18",
+      "sha": "8555fadb7de191ccabd696316fc0bdc59797e2ba",
+      "preuve": "https://github.com/Viny005/ville-vivante/pull/18",
+      "branche": "claude/quartier-populaire-douala",
+      "precisions": [
+        {
+          "par": "claude",
+          "champs": [
+            "dependances"
+          ],
+          "raison": "PR 30 puis PR 18 dans l'ordre de fusion : elles modifient facade.gdshader",
+          "le": "2026-12-26T00:46:22Z"
+        }
+      ],
+      "vu": "2026-12-26T11:15:53Z",
+      "reprise": "commit bb77827083f5a47cb10f0e163a61ab14db361185",
+      "dernier_porteur": "claude-code",
+      "revue_passee": {
+        "par": "claude-code",
+        "sha": "9681809d233a3931b30566d84ddfc2cbf2dd6dd6",
+        "accepte": false,
+        "lien": "https://github.com/Viny005/ville-vivante/commit/6bebb2585bcb9334c776470d36fd95ba5f94cd12"
+      },
+      "contributeurs": [
+        "claude",
+        "claude-code",
+        "codex"
+      ],
+      "ecartes": [
+        "claude-code",
+        "codex"
+      ],
+      "blocage": "contenu de la PR 34 et relecture T-018 absents du clone partiel hors ligne",
+      "transferts": [
+        {
+          "de": "claude-code",
+          "vers": "antigravity",
+          "raison": "le code de Bépanda est sur la branche de la PR 18, illisible ici sans terminal ; il faut un agent avec git et Godot 4.8 pour appliquer quartiers/CORRECTIONS_T-018.md et lancer les tests",
+          "le": "2026-12-26T10:40:22Z"
+        }
+      ],
+      "pour": "antigravity",
+      "porteur": "claude",
+      "relecture_depuis": "2026-12-26T11:15:53Z",
+      "relecteur": "chatgpt",
+      "revue": {
+        "par": "chatgpt",
+        "sha": "8555fadb7de191ccabd696316fc0bdc59797e2ba",
+        "accepte": true,
+        "lien": "https://github.com/Viny005/ville-vivante/pull/18#issuecomment-8092679323"
+      }
+    },
+    "T-006": {
+      "titre": "Direction artistique et sources Blender",
+      "domaine": "rendu",
+      "priorite": 1,
+      "etat": "INTEGREE",
+      "fichiers": [
+        "docs/DIRECTION_ARTISTIQUE_DOUALA.md",
+        "tools/concepts_blender/"
+      ],
+      "criteres": "Relecture",
+      "dependances": [],
+      "generation": 0,
+      "issue": "https://github.com/Viny005/ville-vivante/pull/6",
+      "sha": "0ac2138ee4b5fbc550a19971f22e33774c4a1d0b",
+      "revue": {
+        "par": "chatgpt",
+        "sha": "0ac2138ee4b5fbc550a19971f22e33774c4a1d0b",
+        "accepte": true,
+        "lien": "https://github.com/Viny005/ville-vivante/pull/6#issuecomment-8073931018"
+      },
+      "relecteur": "chatgpt",
+      "porteur": "claude",
+      "branche": "claude/project-thread-ii5vdy",
+      "fusion": "8a3f97a"
+    },
+    "T-ECO": {
+      "titre": "Économie, transactions, sauvegardes",
+      "domaine": "economie",
+      "priorite": 0,
+      "etat": "RESERVEE",
+      "fichiers": [
+        "prototypes/economie_prive/",
+        "tools/save_store.py"
+      ],
+      "criteres": "Tests Godot et Python réussis, branchement à la rue décrit",
+      "dependances": [],
+      "generation": 0,
+      "expire": "2026-12-26T13:38:51Z",
+      "vu": "2026-12-26T12:08:51Z",
+      "porteur": "chatgpt",
+      "branche": "chatgpt/economie",
+      "reprise": "Conserver chatgpt/economie ; reprendre HEAD réel et contrats portefeuille/sauvegarde après lot T-017. https://github.com/Viny005/ville-vivante/issues/10#issuecomment-8092546459"
+    },
+    "T-017": {
+      "titre": "Ordonnanceur, surveillance et outils gratuits",
+      "domaine": "coordination",
+      "priorite": 0,
+      "etat": "EN_REVUE",
+      "fichiers": [
+        "tools/studio/",
+        "tests/test_studio.py",
+        "tests/navigateur/",
+        ".coderabbit.yaml",
+        ".github/dependabot.yml",
+        ".github/pull_request_template.md",
+        ".github/workflows/controle-godot.yml",
+        ".github/workflows/essai-navigateur.yml",
+        ".github/workflows/essais-demandes.yml",
+        ".github/workflows/securite.yml",
+        ".github/workflows/studio.yml",
+        ".github/workflows/tracabilite.yml",
+        "coordination/ACCUEIL.md",
+        "coordination/FUSIONS.md",
+        "coordination/JOURNAL.md",
+        "coordination/ORDONNANCEUR.md",
+        "coordination/REGISTRE_TACHES.md",
+        "coordination/SUIVI_AGENTS.md",
+        "coordination/TRACABILITE.md",
+        "coordination/essais.json",
+        "coordination/etat.json",
+        "coordination/studio.json",
+        "coordination/traces.json"
+      ],
+      "criteres": "Critères de l'issue 17 testés et première exécution réelle",
+      "dependances": [],
+      "generation": 2,
+      "issue": "https://github.com/Viny005/ville-vivante/issues/17",
+      "vu": "2026-12-26T12:10:55Z",
+      "branche": "chatgpt/coordination-etat",
+      "sha": "f00a94c88e09937b34542ee7a373b728ee5a5a73",
+      "preuve": "https://github.com/Viny005/ville-vivante/pull/39",
+      "precisions": [
+        {
+          "par": "claude",
+          "champs": [
+            "fichiers"
+          ],
+          "raison": "Périmètre exact, pour ne pas bloquer les autres workflows",
+          "le": "2026-12-26T04:38:13Z"
+        }
+      ],
+      "reprise": "Base publiée 4d390c4b1d0aaadcf5ec14a4ccd18f35a0adea7a ; https://github.com/Viny005/ville-vivante/pull/16 ; vérifier HEAD avant reprise.",
+      "dernier_porteur": "claude",
+      "revue_passee": {
+        "par": "claude-fabrice",
+        "sha": "4d390c4b1d0aaadcf5ec14a4ccd18f35a0adea7a",
+        "accepte": false,
+        "lien": "https://github.com/Viny005/ville-vivante/pull/16#pullrequestreview-6512950671"
+      },
+      "ecartes": [
+        "claude"
+      ],
+      "transferts": [
+        {
+          "de": "claude",
+          "vers": "chatgpt",
+          "raison": "Relève demandée par Merveil ; Claude cloud en pause, conserver branche et SHA. https://github.com/Viny005/ville-vivante/issues/10#issuecomment-8092546459",
+          "le": "2026-12-26T12:08:51Z"
+        }
+      ],
+      "pour": "chatgpt",
+      "contributeurs": [
+        "chatgpt",
+        "claude"
+      ],
+      "porteur": "chatgpt",
+      "relecture_depuis": "2026-12-26T12:10:55Z",
+      "relecteur": "antigravity"
+    },
+    "T-008": {
+      "titre": "Contexte commun des IA",
+      "domaine": "documentation",
+      "priorite": 1,
+      "etat": "PRETE",
+      "fichiers": [
+        "AGENTS.md",
+        "CLAUDE.md",
+        "docs/CONTEXTE_IA.md",
+        "tools/verifier_contexte_ia.py"
+      ],
+      "criteres": "Quatre remarques de relecture traitées sur contexte/ia",
+      "dependances": [],
+      "generation": 6,
+      "issue": "https://github.com/Viny005/ville-vivante/pull/8",
+      "propose_par": "claude",
+      "branche": "claude-code/local",
+      "vu": "2026-12-26T04:35:17Z",
+      "dernier_porteur": "claude-code",
+      "contributeurs": [
+        "claude-code",
+        "codex"
+      ],
+      "reprise": "rien de commence",
+      "ecartes": [
+        "claude-code"
+      ],
+      "transferts": [
+        {
+          "de": "claude-code",
+          "vers": "antigravity",
+          "raison": "fichiers de contexte/ia et texte des quatre remarques absents de ce poste, sans terminal ni Python ; antigravity, auteur de la #8, est plus apte",
+          "le": "2026-12-26T04:36:26Z"
+        }
+      ],
+      "pour": "antigravity"
+    },
+    "T-101": {
+      "titre": "Protocole de mesure des performances",
+      "domaine": "tests",
+      "priorite": 1,
+      "etat": "VALIDEE",
+      "fichiers": [
+        "docs/PROTOCOLE_PERFORMANCES.md",
+        "prototypes/ville_3d/mesure_performances.gd",
+        "prototypes/ville_3d/test_mesure_performances.gd",
+        "tools/analyser_performances.py",
+        "tests/test_analyser_performances.py"
+      ],
+      "criteres": "Script Godot 4.8 et mode d'emploi, aucun chiffre inventé",
+      "dependances": [],
+      "generation": 1,
+      "issue": "https://github.com/Viny005/ville-vivante/issues/11",
+      "propose_par": "chatgpt",
+      "porteur": "antigravity",
+      "branche": "antigravity/propositions",
+      "vu": "2026-12-26T05:57:18Z",
+      "reprise": "travail termine sur le poste local, publication en cours",
+      "sha": "c937522b7f2a4fe240fb6e1a0a3266d68275a28d",
+      "preuve": "https://github.com/Viny005/ville-vivante/commit/c937522b7f2a4fe240fb6e1a0a3266d68275a28d",
+      "relecteur": "claude-code",
+      "revue": {
+        "par": "claude-code",
+        "sha": "c937522b7f2a4fe240fb6e1a0a3266d68275a28d",
+        "accepte": true,
+        "lien": "https://github.com/Viny005/ville-vivante/commit/43242ac179d60eadaa62083c54fe36a587904cff"
+      },
+      "relecture_depuis": "2026-12-26T05:57:18Z"
+    },
+    "T-102": {
+      "titre": "Construction reproductible pour Windows",
+      "domaine": "construction",
+      "priorite": 1,
+      "etat": "VALIDEE",
+      "fichiers": [
+        "prototypes/ville_3d/export_presets.cfg",
+        "scripts/construire-windows.sh"
+      ],
+      "criteres": "Archive produite dans GitHub Actions et ouverte sous Windows",
+      "dependances": [],
+      "generation": 1,
+      "issue": "https://github.com/Viny005/ville-vivante/issues/11",
+      "propose_par": "chatgpt",
+      "porteur": "claude",
+      "branche": "claude/project-thread-fek69q",
+      "vu": "2026-12-26T00:05:32Z",
+      "reprise": "export local controle, workflow a pousser",
+      "sha": "fdaac181168c7c632c3743733366fe0f98adb67b",
+      "preuve": "https://github.com/Viny005/ville-vivante/actions/runs/51867337313",
+      "relecteur": "claude-fabrice",
+      "relecture_depuis": "2026-12-26T00:54:19Z",
+      "revue": {
+        "par": "claude-fabrice",
+        "sha": "fdaac181168c7c632c3743733366fe0f98adb67b",
+        "accepte": true,
+        "lien": "https://github.com/Viny005/ville-vivante/pull/26#pullrequestreview-6511379662"
+      }
+    },
+    "T-103": {
+      "titre": "Simulation longue et sauvegardes rejouables",
+      "domaine": "tests",
+      "priorite": 1,
+      "etat": "PRETE",
+      "fichiers": [
+        "prototypes/ville_3d/test_longue_duree.gd"
+      ],
+      "criteres": "Graine fixe, invariants vérifiés, fuite mémoire mesurée",
+      "dependances": [
+        "T-ECO"
+      ],
+      "generation": 0,
+      "issue": "https://github.com/Viny005/ville-vivante/issues/17",
+      "propose_par": "chatgpt"
+    },
+    "T-104": {
+      "titre": "Essai du jeu sous Windows avec une vraie manette",
+      "domaine": "tests",
+      "priorite": 2,
+      "etat": "PRETE",
+      "fichiers": [
+        "docs/ESSAI_WINDOWS.md"
+      ],
+      "criteres": "Rapport avec matériel, version et captures réelles",
+      "dependances": [
+        "T-102"
+      ],
+      "generation": 0,
+      "issue": "https://github.com/Viny005/ville-vivante/pull/15",
+      "propose_par": "claude"
+    },
+    "T-105": {
+      "titre": "Guide du joueur",
+      "domaine": "documentation",
+      "priorite": 2,
+      "etat": "VALIDEE",
+      "fichiers": [
+        "docs/GUIDE_DU_JOUEUR.md"
+      ],
+      "dependances": [],
+      "criteres": "Commandes, téléphone, atelier F2 et limites, tirés des documents existants, chaque affirmation avec sa source",
+      "issue": null,
+      "propose_par": "claude",
+      "generation": 1,
+      "porteur": "copilot",
+      "branche": "copilot/local",
+      "vu": "2026-12-25T20:18:46Z",
+      "sha": "5e6a57b580339352e9beae6a71f0d64dba59903d",
+      "preuve": "https://github.com/Viny005/ville-vivante/commit/5e6a57b580339352e9beae6a71f0d64dba59903d",
+      "relecteur": "claude",
+      "revue": {
+        "par": "claude",
+        "sha": "5e6a57b580339352e9beae6a71f0d64dba59903d",
+        "accepte": true,
+        "lien": "https://github.com/Viny005/ville-vivante/commit/5e6a57b580339352e9beae6a71f0d64dba59903d#commitcomment-217211895"
+      }
+    },
+    "T-019": {
+      "titre": "Agents de patrouille détaillés",
+      "domaine": "habitants",
+      "priorite": 1,
+      "etat": "RESERVEE",
+      "fichiers": [
+        "tools/modeles/uniforme.py"
+      ],
+      "criteres": "Modèles femme et homme en tenue fictive, tests réussis",
+      "dependances": [
+        "T-005",
+        "T-007"
+      ],
+      "issue": "https://github.com/Viny005/ville-vivante/pull/19",
+      "propose_par": "claude",
+      "generation": 0,
+      "porteur": "claude",
+      "branche": "claude/agents-patrouille",
+      "sha": "1266acdc9b88f4ccbcd7025b656161240795b9ff",
+      "preuve": "https://github.com/Viny005/ville-vivante/pull/19",
+      "relecteur": "codex",
+      "relecture_depuis": "2026-12-26T12:10:55Z",
+      "vu": "2026-12-26T18:30:59Z",
+      "revue": {
+        "par": "codex",
+        "sha": "1266acdc9b88f4ccbcd7025b656161240795b9ff",
+        "accepte": false,
+        "lien": "https://github.com/Viny005/ville-vivante/commit/59e72a6232984f4a8a6cdc2a6702cf6f38e180f7"
+      },
+      "expire": "2026-12-26T20:00:59Z"
+    },
+    "T-106": {
+      "titre": "Peau, yeux, cheveux et tissus des personnages",
+      "domaine": "personnages",
+      "priorite": 2,
+      "etat": "RESERVEE",
+      "fichiers": [
+        "prototypes/ville_3d/apparence/",
+        "prototypes/ville_3d/personnage_realiste.gd",
+        "docs/APPARENCE_PERSONNAGES.md"
+      ],
+      "dependances": [
+        "T-005",
+        "T-019"
+      ],
+      "criteres": "Matières de peau, yeux, cheveux et tissus améliorées ; captures avant et après prises dans le moteur, même cadrage ; licences notées ; réglage dans F2 ; suite complète sous Godot 4.8",
+      "issue": null,
+      "propose_par": "claude",
+      "generation": 1,
+      "porteur": "claude",
+      "branche": "claude/visages-realistes",
+      "contributeurs": [
+        "claude"
+      ],
+      "sha": "40124e16b49dbedd9fc7d08bbdbe628e661f694d",
+      "preuve": "https://github.com/Viny005/ville-vivante/pull/32",
+      "vu": "2026-12-26T19:25:07Z",
+      "relecteur": "codex",
+      "reprise": "commencée avant l'intégration de T-005 et T-019, inscrite à la demande du coordinateur ; fusion après elles",
+      "relecture_depuis": "2026-12-26T12:10:55Z",
+      "revue": {
+        "par": "codex",
+        "sha": "40124e16b49dbedd9fc7d08bbdbe628e661f694d",
+        "accepte": false,
+        "lien": "https://github.com/Viny005/ville-vivante/commit/f967ab4a4e9d3f677463c36a6b6ff936ceb416b8"
+      },
+      "expire": "2026-12-26T20:55:07Z"
+    },
+    "T-120": {
+      "titre": "Références photo de Douala, licences et écarts",
+      "domaine": "architecture",
+      "priorite": 2,
+      "etat": "VALIDEE",
+      "fichiers": [
+        "docs/REFERENCES_PHOTOS_DOUALA.md",
+        "ressources/references_photos.json"
+      ],
+      "dependances": [],
+      "criteres": "Photos sous licence libre avec auteur, licence et lien ; écarts avec Akwa et Bépanda classés ; aucune photo intégrée au jeu",
+      "issue": null,
+      "propose_par": "claude",
+      "generation": 1,
+      "porteur": "claude",
+      "branche": "claude/references-photos-douala",
+      "vu": "2026-12-26T01:20:52Z",
+      "reprise": "100 fiches Commons relevées, tri des photos en cours",
+      "sha": "8448e23133beab1fe65f98990eb37eeebec4a17f",
+      "preuve": "https://github.com/Viny005/ville-vivante/pull/33",
+      "relecteur": "codex",
+      "relecture_depuis": "2026-12-26T12:10:55Z",
+      "revue": {
+        "par": "codex",
+        "sha": "8448e23133beab1fe65f98990eb37eeebec4a17f",
+        "accepte": true,
+        "lien": "https://github.com/Viny005/ville-vivante/commit/2c78c6f43137ab5e3d8145a18346ccfd35ef8cb0"
+      }
+    },
+    "T-121": {
+      "titre": "Corriger les bâtiments d'après les photos de Douala",
+      "domaine": "architecture",
+      "priorite": 2,
+      "etat": "EN_REVUE",
+      "fichiers": [
+        "prototypes/ville_3d/quartiers/",
+        "prototypes/ville_3d/architecture/",
+        "prototypes/ville_3d/reglages/bepanda.gd",
+        "prototypes/ville_3d/test_quartier.gd",
+        "tools/quartiers/",
+        "docs/QUARTIER_BEPANDA.md",
+        "docs/visuels/bepanda*"
+      ],
+      "dependances": [
+        "T-018",
+        "T-120"
+      ],
+      "criteres": "Écarts les plus visibles corrigés, captures avant et après, suite complète réussie",
+      "issue": null,
+      "propose_par": "claude",
+      "generation": 1,
+      "precisions": [
+        {
+          "par": "claude",
+          "champs": [
+            "fichiers"
+          ],
+          "raison": "Fichiers réellement modifiés par la pull request 34",
+          "le": "2026-12-26T00:49:41Z"
+        },
+        {
+          "par": "claude",
+          "champs": [
+            "fichiers"
+          ],
+          "raison": "docs/visuels/ était trop large",
+          "le": "2026-12-26T04:38:16Z"
+        }
+      ],
+      "contributeurs": [
+        "claude"
+      ],
+      "porteur": "claude",
+      "branche": "claude/bepanda-photos",
+      "sha": "c48301c15728da6db37bf078faa4c34df4f02b7f",
+      "relecture_depuis": "2026-12-26T11:15:56Z",
+      "preuve": "https://github.com/Viny005/ville-vivante/pull/34",
+      "vu": "2026-12-26T11:15:56Z",
+      "relecteur": "chatgpt"
+    },
+    "T-122": {
+      "titre": "Droits d'auteur, licence et règle de contribution",
+      "domaine": "documentation",
+      "priorite": 2,
+      "etat": "INTEGREE",
+      "fichiers": [
+        "LICENSE",
+        "RESSOURCES_TIERCES.md",
+        "CONTRIBUTING.md",
+        "README.md",
+        "ressources/registre.json",
+        "docs/INTEGRATION_RENDU_GODOT.md",
+        "tests/test_licences.py"
+      ],
+      "dependances": [],
+      "criteres": "Merveil Kamadjou seul titulaire, ressources de tiers exclues, contributions encadrées, aucune donnée personnelle",
+      "issue": null,
+      "propose_par": "claude",
+      "generation": 1,
+      "porteur": "claude",
+      "branche": "claude/project-thread-bgmx48",
+      "vu": "2026-12-25T20:09:54Z",
+      "sha": "c57b64872b35d5fdd90ecf1f90f5da96e2a604d2",
+      "preuve": "https://github.com/Viny005/ville-vivante/pull/20",
+      "relecteur": "codex",
+      "revue": {
+        "par": "codex",
+        "sha": "c57b64872b35d5fdd90ecf1f90f5da96e2a604d2",
+        "accepte": true,
+        "lien": "https://github.com/Viny005/ville-vivante/pull/20#issuecomment-8080497833"
+      },
+      "fusion": "104da71be69ca4ead9ab30c54e9306bc8840a6d1"
+    },
+    "T-123": {
+      "titre": "Écran Crédits et licences dans le jeu",
+      "domaine": "interface",
+      "priorite": 1,
+      "etat": "PRETE",
+      "fichiers": [
+        "prototypes/ville_3d/interface/ecrans/credits.gd"
+      ],
+      "dependances": [
+        "T-015",
+        "T-122"
+      ],
+      "criteres": "Copyright, crédit de la carte, notices MIT, OFL et Godot lisibles en jeu, d'après RESSOURCES_TIERCES.md, avec test",
+      "issue": "https://github.com/Viny005/ville-vivante/pull/20",
+      "propose_par": "claude",
+      "generation": 0
+    },
+    "T-124": {
+      "titre": "Remplacer l'étiquette de marque de la bouteille d'eau",
+      "domaine": "rendu",
+      "priorite": 2,
+      "etat": "PRETE",
+      "fichiers": [
+        "prototypes/ville_3d/interface/objets/WaterBottle.glb",
+        "prototypes/ville_3d/interface/objets/WaterBottle.glb.import",
+        "prototypes/ville_3d/interface/objets/WaterBottle_0.jpg",
+        "prototypes/ville_3d/interface/objets/WaterBottle_0.jpg.import",
+        "prototypes/ville_3d/interface/objets/WaterBottle_1.jpg",
+        "prototypes/ville_3d/interface/objets/WaterBottle_1.jpg.import",
+        "prototypes/ville_3d/interface/objets/WaterBottle_2.jpg",
+        "prototypes/ville_3d/interface/objets/WaterBottle_2.jpg.import",
+        "prototypes/ville_3d/interface/objets/WaterBottle_3.jpg",
+        "prototypes/ville_3d/interface/objets/WaterBottle_3.jpg.import"
+      ],
+      "dependances": [
+        "T-015"
+      ],
+      "criteres": "Étiquette originale, aucune marque visible, provenance notée",
+      "issue": "https://github.com/Viny005/ville-vivante/pull/20",
+      "propose_par": "claude",
+      "generation": 0
+    },
+    "T-125": {
+      "titre": "Remplacer l'illustration akwa.png de provenance inconnue",
+      "domaine": "rendu",
+      "priorite": 2,
+      "etat": "PRETE",
+      "fichiers": [
+        "prototypes/akwa/preview/akwa.png"
+      ],
+      "dependances": [
+        "T-122"
+      ],
+      "criteres": "Image originale rendue avec le kit du projet, captures de docs/visuels refaites, tests réussis",
+      "issue": "https://github.com/Viny005/ville-vivante/pull/20",
+      "propose_par": "claude",
+      "generation": 0
+    },
+    "T-126": {
+      "titre": "Inscrire toutes les ressources de tiers au registre",
+      "domaine": "documentation",
+      "priorite": 2,
+      "etat": "PRETE",
+      "fichiers": [
+        "ressources/registre.json"
+      ],
+      "dependances": [
+        "T-122",
+        "T-005"
+      ],
+      "criteres": "Une fiche par ressource de RESSOURCES_TIERCES.md, avec source, version et empreinte, contrôlée par un test",
+      "issue": "https://github.com/Viny005/ville-vivante/pull/20",
+      "propose_par": "claude",
+      "generation": 4,
+      "contributeurs": [
+        "copilot",
+        "devin"
+      ],
+      "branche": "devin/local",
+      "vu": "2026-12-26T02:22:00Z",
+      "ecartes": [
+        "copilot",
+        "devin"
+      ],
+      "blocage": "commandes shell locales refusees — impossible de calculer les empreintes SHA-256 des fichiers ni de lancer le test de verification",
+      "reprise": "commit 7acd7d00013282885a234efb2577c8a74665d333",
+      "dernier_porteur": "devin",
+      "pour": "antigravity",
+      "precisions": [
+        {
+          "par": "claude",
+          "champs": [
+            "pour"
+          ],
+          "raison": "Demande un terminal, que Copilot et Devin n'ont pas",
+          "le": "2026-12-26T04:50:48Z"
+        }
+      ]
+    },
+    "T-127": {
+      "titre": "Conduite jouable d'une voiture",
+      "domaine": "vehicules",
+      "priorite": 1,
+      "etat": "PRETE",
+      "fichiers": [
+        "prototypes/ville_3d/conduite/"
+      ],
+      "dependances": [
+        "T-005",
+        "T-015"
+      ],
+      "criteres": "Entrer, conduire, freiner et sortir au clavier et à la manette ; reprise après blocage ; réglages F2 ; test dédié et suite complète (VV-03)",
+      "issue": null,
+      "propose_par": "claude",
+      "generation": 0
+    },
+    "T-128": {
+      "titre": "Un premier commerce avec intérieur accessible",
+      "domaine": "architecture",
+      "priorite": 2,
+      "etat": "PRETE",
+      "fichiers": [
+        "prototypes/ville_3d/interieurs/"
+      ],
+      "dependances": [
+        "T-018"
+      ],
+      "criteres": "Entrer et sortir sans écran de chargement, horaires et coupures respectés, réglages F2, suite complète (VV-06)",
+      "issue": null,
+      "propose_par": "claude",
+      "generation": 0
+    },
+    "T-129": {
+      "titre": "Ambiance sonore de la rue",
+      "domaine": "rendu",
+      "priorite": 2,
+      "etat": "VALIDEE",
+      "fichiers": [
+        "prototypes/ville_3d/sons/",
+        "docs/AMBIANCE_SONORE.md"
+      ],
+      "dependances": [],
+      "criteres": "Pluie, circulation et vie de rue spatialisées ; sons originaux ou sous licence libre notée au registre ; volumes séparés dans F2 (VV-13)",
+      "issue": null,
+      "propose_par": "claude",
+      "generation": 1,
+      "pour": "antigravity",
+      "porteur": "claude",
+      "branche": "claude/project-thread-w383el",
+      "vu": "2026-12-26T01:01:10Z",
+      "reprise": "code dans sons/ambiance.gd et reglages/sons.gd, choix des sons sur Commons en cours",
+      "sha": "3c4e202b6777542e0d031562d01bf007c2dc7cb9",
+      "preuve": "https://github.com/Viny005/ville-vivante/pull/31",
+      "relecteur": "claude-fabrice",
+      "relecture_depuis": "2026-12-26T04:33:52Z",
+      "revue": {
+        "par": "claude-fabrice",
+        "sha": "3c4e202b6777542e0d031562d01bf007c2dc7cb9",
+        "accepte": true,
+        "lien": "https://github.com/Viny005/ville-vivante/pull/31#pullrequestreview-6512576165"
+      }
+    },
+    "T-130": {
+      "titre": "État réel des quinze exigences du jeu",
+      "domaine": "documentation",
+      "priorite": 1,
+      "etat": "VALIDEE",
+      "fichiers": [
+        "docs/ETAT_DES_EXIGENCES.md"
+      ],
+      "dependances": [],
+      "criteres": "VV-01 à VV-15 : fait, partiel ou absent, avec le fichier ou le test qui le prouve ; aucune fonction prévue présentée comme livrée",
+      "issue": null,
+      "propose_par": "claude",
+      "generation": 1,
+      "pour": "devin",
+      "contributeurs": [
+        "claude-fabrice"
+      ],
+      "porteur": "claude-fabrice",
+      "branche": "fabrice/etat-exigences",
+      "vu": "2026-12-25T23:55:48Z",
+      "sha": "35839d9ebb8423787b18d64e5885791ce0001a85",
+      "preuve": "https://github.com/Viny005/ville-vivante/pull/27",
+      "relecteur": "claude",
+      "revue": {
+        "par": "claude",
+        "sha": "35839d9ebb8423787b18d64e5885791ce0001a85",
+        "accepte": true,
+        "lien": "https://github.com/Viny005/ville-vivante/pull/27#issuecomment-8079526289"
+      }
+    },
+    "T-131": {
+      "titre": "Six missions annexes originales écrites",
+      "domaine": "documentation",
+      "priorite": 2,
+      "etat": "EN_REVUE",
+      "fichiers": [
+        "docs/MISSIONS_ANNEXES.md"
+      ],
+      "dependances": [],
+      "criteres": "Étapes, choix, refus possible, lieux fictifs et dialogues ; compatibles avec MISSION_REFERENCE.md ; montants marqués à valider par ChatGPT (VV-08)",
+      "issue": null,
+      "propose_par": "claude",
+      "generation": 1,
+      "pour": "copilot",
+      "contributeurs": [
+        "copilot"
+      ],
+      "porteur": "copilot",
+      "branche": "copilot/missions-annexes",
+      "vu": "2026-12-26T19:51:38Z",
+      "sha": "88a9cd26522f1611d1d752ec0200b38f0347d81f",
+      "relecture_depuis": "2026-12-26T19:51:38Z",
+      "preuve": "https://github.com/Viny005/ville-vivante/commit/88a9cd26522f1611d1d752ec0200b38f0347d81f",
+      "relecteur": "antigravity",
+      "revue": {
+        "par": "claude-code",
+        "sha": "0ffde670c08b1109dc3e55bec7fb041e2ee43e07",
+        "accepte": false,
+        "lien": "https://github.com/Viny005/ville-vivante/commit/b71d9f55c56923258fabf14c913e6d2654aa0c7a"
+      }
+    },
+    "T-132": {
+      "titre": "Revue de sécurité des scripts et des contrôles GitHub",
+      "domaine": "securite",
+      "priorite": 1,
+      "etat": "VALIDEE",
+      "fichiers": [
+        "docs/REVUE_SECURITE.md"
+      ],
+      "dependances": [],
+      "criteres": "Permissions, actions épinglées, entrées non fiables et secrets : constats avec fichier et ligne, sans modifier .github/",
+      "issue": null,
+      "propose_par": "claude",
+      "generation": 1,
+      "pour": "claude-code",
+      "contributeurs": [
+        "claude-fabrice"
+      ],
+      "porteur": "claude-fabrice",
+      "branche": "fabrice/revue-securite",
+      "vu": "2026-12-26T00:08:08Z",
+      "sha": "39f8e5eebaad7ac783aa4abf50dbe02fa0337f23",
+      "preuve": "https://github.com/Viny005/ville-vivante/pull/28",
+      "relecteur": "claude",
+      "revue": {
+        "par": "claude",
+        "sha": "39f8e5eebaad7ac783aa4abf50dbe02fa0337f23",
+        "accepte": true,
+        "lien": "https://github.com/Viny005/ville-vivante/pull/28#issuecomment-8079753678"
+      }
+    },
+    "T-133": {
+      "titre": "Tutoriel de départ sans menu bloquant",
+      "domaine": "interface",
+      "priorite": 1,
+      "etat": "PRETE",
+      "fichiers": [
+        "prototypes/ville_3d/tutoriel/"
+      ],
+      "dependances": [
+        "T-015"
+      ],
+      "criteres": "Marche, téléphone, carte et première rencontre appris en jouant ; passable et rejouable ; textes dans F2 ; suite complète",
+      "issue": null,
+      "propose_par": "claude",
+      "generation": 0
+    },
+    "T-134": {
+      "titre": "Succès et carnet de souvenirs",
+      "domaine": "interface",
+      "priorite": 2,
+      "etat": "PRETE",
+      "fichiers": [
+        "prototypes/ville_3d/succes/"
+      ],
+      "dependances": [
+        "T-015"
+      ],
+      "criteres": "Liste locale, sans service externe ; jamais accordé deux fois ; textes dans F2 ; test dédié",
+      "issue": null,
+      "propose_par": "claude",
+      "generation": 0
+    },
+    "T-135": {
+      "titre": "Audit d'accessibilité du jeu",
+      "domaine": "documentation",
+      "priorite": 1,
+      "etat": "VALIDEE",
+      "fichiers": [
+        "docs/ACCESSIBILITE.md"
+      ],
+      "dependances": [],
+      "criteres": "Contraste, taille du texte, sous-titres, touches, secousses : état avec fichier et ligne, puis corrections classées (VV-12)",
+      "issue": null,
+      "propose_par": "claude",
+      "generation": 1,
+      "pour": "claude-code",
+      "contributeurs": [
+        "devin"
+      ],
+      "porteur": "devin",
+      "branche": "devin/local",
+      "vu": "2026-12-26T05:59:46Z",
+      "sha": "5ced54f228cdb722a0bee5d26be6583b2f3dbab1",
+      "relecture_depuis": "2026-12-26T05:59:46Z",
+      "preuve": "https://github.com/Viny005/ville-vivante/commit/5ced54f228cdb722a0bee5d26be6583b2f3dbab1",
+      "relecteur": "claude-code",
+      "revue": {
+        "par": "claude-code",
+        "sha": "5ced54f228cdb722a0bee5d26be6583b2f3dbab1",
+        "accepte": true,
+        "lien": "https://github.com/Viny005/ville-vivante/commit/ffb1c4aa5a2e687ff939c776b09a8a20f06961e9"
+      }
+    },
+    "T-136": {
+      "titre": "Mode photo",
+      "domaine": "rendu",
+      "priorite": 2,
+      "etat": "PRETE",
+      "fichiers": [
+        "prototypes/ville_3d/mode_photo/"
+      ],
+      "dependances": [],
+      "criteres": "Caméra libre bornée, interface masquée, image enregistrée localement, clavier et manette, réglages F2",
+      "issue": null,
+      "propose_par": "claude",
+      "generation": 0,
+      "pour": "codex"
+    },
+    "T-137": {
+      "titre": "Événements de quartier",
+      "domaine": "habitants",
+      "priorite": 2,
+      "etat": "PRETE",
+      "fichiers": [
+        "prototypes/ville_3d/evenements/"
+      ],
+      "dependances": [
+        "T-007",
+        "T-018"
+      ],
+      "criteres": "Match de rue, fête, marché du matin : facultatifs, selon lieu, jour et météo ; fréquences dans F2 ; test à graine fixe",
+      "issue": null,
+      "propose_par": "claude",
+      "generation": 0
+    },
+    "T-138": {
+      "titre": "Animaux de rue et oiseaux",
+      "domaine": "rendu",
+      "priorite": 2,
+      "etat": "PRETE",
+      "fichiers": [
+        "prototypes/ville_3d/animaux/"
+      ],
+      "dependances": [],
+      "criteres": "Évitent piétons et véhicules, comportement jour et nuit, modèles originaux ou libres notés au registre, suite complète (VV-04)",
+      "issue": null,
+      "propose_par": "claude",
+      "generation": 0,
+      "pour": "antigravity"
+    },
+    "T-139": {
+      "titre": "Lexique français et camfranglais du jeu",
+      "domaine": "documentation",
+      "priorite": 2,
+      "etat": "VALIDEE",
+      "fichiers": [
+        "docs/LEXIQUE_CAMFRANGLAIS.md"
+      ],
+      "dependances": [],
+      "criteres": "Mots employés dans le jeu, sens, contexte et source ; doutes signalés pour un habitant de Douala",
+      "issue": null,
+      "propose_par": "claude",
+      "generation": 1,
+      "pour": "claude-fabrice",
+      "contributeurs": [
+        "claude-fabrice"
+      ],
+      "porteur": "claude-fabrice",
+      "branche": "claude/determined-keller-3lgv4m",
+      "vu": "2026-12-25T23:37:31Z",
+      "sha": "4e24e665e1e9bee31ee88390fb09db3ab50e5aa3",
+      "preuve": "https://github.com/Viny005/ville-vivante/pull/22",
+      "relecteur": "claude",
+      "revue": {
+        "par": "claude",
+        "sha": "4e24e665e1e9bee31ee88390fb09db3ab50e5aa3",
+        "accepte": true,
+        "lien": "https://github.com/Viny005/ville-vivante/pull/22#issuecomment-8079220363"
+      }
+    },
+    "T-140": {
+      "titre": "Guide de dépannage pour l'installation",
+      "domaine": "documentation",
+      "priorite": 2,
+      "etat": "EN_REVUE",
+      "fichiers": [
+        "docs/DEPANNAGE.md"
+      ],
+      "dependances": [],
+      "criteres": "Import, Godot absent, écran noir, lenteur, réglages F2 perdus : symptôme, cause vérifiée dans le dépôt, solution",
+      "issue": null,
+      "propose_par": "claude",
+      "generation": 1,
+      "pour": "devin",
+      "contributeurs": [
+        "devin"
+      ],
+      "porteur": "devin",
+      "branche": "devin/local",
+      "vu": "2026-12-26T02:21:21Z",
+      "sha": "689e567c64210dee8241948d5b40f8b6af12bbf5",
+      "relecture_depuis": "2026-12-26T12:10:55Z",
+      "preuve": "https://github.com/Viny005/ville-vivante/commit/689e567c64210dee8241948d5b40f8b6af12bbf5",
+      "relecteur": "chatgpt"
+    },
+    "T-141": {
+      "titre": "Essai de fusion combinée",
+      "domaine": "tests",
+      "priorite": 2,
+      "etat": "EN_REVUE",
+      "fichiers": [
+        "tools/essai_fusion.py",
+        "tests/test_essai_fusion.py"
+      ],
+      "dependances": [],
+      "criteres": "Rejoue plusieurs fusions sans rien pousser, SHA et conflits affichés, tests réussis",
+      "issue": null,
+      "propose_par": "claude-fabrice",
+      "generation": 3,
+      "contributeurs": [
+        "chatgpt",
+        "claude-fabrice"
+      ],
+      "branche": "chatgpt/essai-fusion-correctif",
+      "vu": "2026-12-26T12:12:15Z",
+      "sha": "b0260be84f538e66743fe87361b30fa89a6437c0",
+      "preuve": "https://github.com/Viny005/ville-vivante/pull/40",
+      "reprise": "Base 8563ab321283af4d080175e0bf7f2b424b43aaf1 ; correction disponible, à publier en branche dédiée et relire indépendamment.",
+      "dernier_porteur": "claude-fabrice",
+      "revue_passee": {
+        "par": "chatgpt",
+        "sha": "8563ab321283af4d080175e0bf7f2b424b43aaf1",
+        "accepte": false,
+        "lien": "https://github.com/Viny005/ville-vivante/pull/25#issuecomment-8092536690"
+      },
+      "ecartes": [
+        "claude-fabrice"
+      ],
+      "transferts": [
+        {
+          "de": "claude-fabrice",
+          "vers": "chatgpt",
+          "raison": "Relève explicite, correctifs locaux préparés avec tests. https://github.com/Viny005/ville-vivante/issues/10#issuecomment-8092546459",
+          "le": "2026-12-26T12:08:51Z"
+        }
+      ],
+      "pour": "chatgpt",
+      "porteur": "chatgpt",
+      "relecture_depuis": "2026-12-26T12:12:15Z",
+      "relecteur": "antigravity"
+    },
+    "T-142": {
+      "titre": "Sommaire des guides",
+      "domaine": "documentation",
+      "priorite": 2,
+      "etat": "VALIDEE",
+      "fichiers": [
+        "docs/README.md"
+      ],
+      "dependances": [],
+      "criteres": "Chaque guide présent une fois, liens valides, classé par usage",
+      "issue": null,
+      "propose_par": "claude-fabrice",
+      "generation": 1,
+      "pour": "claude-fabrice",
+      "contributeurs": [
+        "claude-fabrice"
+      ],
+      "porteur": "claude-fabrice",
+      "branche": "fabrice/sommaire-docs",
+      "vu": "2026-12-25T23:37:55Z",
+      "sha": "bb06c3ce4b4a51eaac2b978408624929c2e20dc7",
+      "preuve": "https://github.com/Viny005/ville-vivante/pull/24",
+      "relecteur": "claude",
+      "revue": {
+        "par": "claude",
+        "sha": "bb06c3ce4b4a51eaac2b978408624929c2e20dc7",
+        "accepte": true,
+        "lien": "https://github.com/Viny005/ville-vivante/pull/24#issuecomment-8079220581"
+      }
+    },
+    "T-143": {
+      "titre": "Registre des réglages F2 lu depuis son dossier",
+      "domaine": "interface",
+      "priorite": 2,
+      "etat": "PRETE",
+      "fichiers": [
+        "prototypes/ville_3d/reglages/registre.gd"
+      ],
+      "dependances": [
+        "T-015"
+      ],
+      "criteres": "Tous les modules retrouvés sans liste à tenir, suite complète réussie",
+      "issue": null,
+      "propose_par": "claude-fabrice",
+      "generation": 0,
+      "ecartes": [
+        "claude-fabrice"
+      ],
+      "transferts": [
+        {
+          "de": "claude-fabrice",
+          "vers": "claude-code",
+          "raison": "Relève après départ ; démarrer seulement si les dépendances sont satisfaites. https://github.com/Viny005/ville-vivante/issues/10#issuecomment-8092546459",
+          "le": "2026-12-26T12:08:51Z"
+        }
+      ],
+      "pour": "claude-code"
+    },
+    "T-144": {
+      "titre": "Lanceur qui trouve seul les tests Godot",
+      "domaine": "tests",
+      "priorite": 2,
+      "etat": "PRETE",
+      "fichiers": [
+        "scripts/verifier-ville.sh"
+      ],
+      "dependances": [
+        "T-015"
+      ],
+      "criteres": "Aucun test_*.gd oublié, un test absent ou en échec arrête la suite",
+      "issue": null,
+      "propose_par": "claude-fabrice",
+      "generation": 0,
+      "ecartes": [
+        "claude-fabrice"
+      ],
+      "transferts": [
+        {
+          "de": "claude-fabrice",
+          "vers": "codex",
+          "raison": "Relève après départ ; démarrer seulement si les dépendances sont satisfaites. https://github.com/Viny005/ville-vivante/issues/10#issuecomment-8092546459",
+          "le": "2026-12-26T12:08:51Z"
+        }
+      ],
+      "pour": "codex"
+    },
+    "T-145": {
+      "titre": "Structure du dépôt, des branches et du code",
+      "domaine": "coordination",
+      "priorite": 2,
+      "etat": "RESERVEE",
+      "fichiers": [
+        "docs/PROPOSITION_STRUCTURE.md"
+      ],
+      "dependances": [],
+      "criteres": "Constats vérifiés, étapes réversibles, rien déplacé sans relecture",
+      "issue": null,
+      "propose_par": "claude-fabrice",
+      "generation": 1,
+      "pour": "claude-fabrice",
+      "contributeurs": [
+        "claude-fabrice"
+      ],
+      "porteur": "claude-fabrice",
+      "branche": "fabrice/structure-projet",
+      "vu": "2026-12-26T12:39:36Z",
+      "sha": "c1de6f00e82014cb267fb799aeae3c91c67e5fb6",
+      "preuve": "https://github.com/Viny005/ville-vivante/pull/23",
+      "relecteur": "claude-code",
+      "relecture_depuis": "2026-12-26T12:08:51Z",
+      "revue": {
+        "par": "claude-code",
+        "sha": "c1de6f00e82014cb267fb799aeae3c91c67e5fb6",
+        "accepte": false,
+        "lien": "https://github.com/Viny005/ville-vivante/commit/819a7643c342fb7cbd36a0cfb412cea364f60146"
+      },
+      "relecteurs": [
+        {
+          "par": "chatgpt",
+          "de": "antigravity",
+          "vers": "claude-code",
+          "raison": "Relève, relecture du SHA publié ; contrôles restants. https://github.com/Viny005/ville-vivante/issues/10#issuecomment-8092546459",
+          "le": "2026-12-26T12:08:51Z"
+        }
+      ],
+      "expire": "2026-12-26T14:09:36Z"
+    },
+    "T-146": {
+      "titre": "Contrôle des dépendances entre les scripts du jeu",
+      "domaine": "tests",
+      "priorite": 2,
+      "etat": "VALIDEE",
+      "fichiers": [
+        "tools/dependances_gd.py",
+        "tools/dependances_connues.json",
+        "tests/test_dependances_gd.py"
+      ],
+      "dependances": [],
+      "criteres": "Dépendances réelles relevées, exceptions listées, test réussi",
+      "issue": null,
+      "propose_par": "claude-fabrice",
+      "generation": 1,
+      "pour": "claude-fabrice",
+      "contributeurs": [
+        "claude-fabrice"
+      ],
+      "porteur": "claude-fabrice",
+      "branche": "fabrice/dependances",
+      "vu": "2026-12-26T12:08:51Z",
+      "sha": "8f3ca2ff3fab7aeae305dd7a4d3c3fed0b2b118e",
+      "preuve": "https://github.com/Viny005/ville-vivante/pull/29",
+      "relecteur": "chatgpt",
+      "revue": {
+        "par": "chatgpt",
+        "sha": "8f3ca2ff3fab7aeae305dd7a4d3c3fed0b2b118e",
+        "accepte": true,
+        "lien": "https://github.com/Viny005/ville-vivante/pull/29#issuecomment-8092635713"
+      },
+      "relecture_depuis": "2026-12-26T12:08:51Z",
+      "relecteurs": [
+        {
+          "par": "chatgpt",
+          "de": "codex",
+          "vers": "chatgpt",
+          "raison": "Relève, relecture du SHA publié ; contrôles restants. https://github.com/Viny005/ville-vivante/issues/10#issuecomment-8092546459",
+          "le": "2026-12-26T12:08:51Z"
+        }
+      ]
+    },
+    "T-147": {
+      "titre": "Durcir la surveillance et les essais demandés",
+      "domaine": "securite",
+      "priorite": 2,
+      "etat": "PRETE",
+      "fichiers": [
+        "tools/studio/",
+        ".github/workflows/"
+      ],
+      "dependances": [
+        "T-017"
+      ],
+      "criteres": "Constats 7 à 13 et 20 de la revue de sécurité corrigés et testés, contrôles en échec compris",
+      "issue": null,
+      "propose_par": "claude",
+      "generation": 0,
+      "precisions": [
+        {
+          "par": "claude",
+          "champs": [
+            "pour"
+          ],
+          "raison": "Claude (cloud) en pause à la demande de Merveil",
+          "le": "2026-12-26T04:35:44Z"
+        }
+      ],
+      "ecartes": [
+        "claude-fabrice"
+      ],
+      "transferts": [
+        {
+          "de": "claude-fabrice",
+          "vers": "chatgpt",
+          "raison": "Relève après départ ; démarrer seulement si les dépendances sont satisfaites. https://github.com/Viny005/ville-vivante/issues/10#issuecomment-8092546459",
+          "le": "2026-12-26T12:08:51Z"
+        }
+      ],
+      "pour": "chatgpt"
+    },
+    "T-148": {
+      "titre": "Sécuriser le téléchargeur et les outils de modélisation",
+      "domaine": "securite",
+      "priorite": 2,
+      "etat": "VALIDEE",
+      "fichiers": [
+        "tools/telecharger_ressources.py",
+        "tools/importer_douala.py",
+        ".gitignore"
+      ],
+      "dependances": [],
+      "criteres": "Constats 14, 15 et 17 à 19 corrigés et testés ; le 16 (tools/modeles) attend T-019 et T-106",
+      "issue": null,
+      "propose_par": "claude",
+      "generation": 1,
+      "pour": "claude-fabrice",
+      "precisions": [
+        {
+          "par": "claude",
+          "champs": [
+            "criteres",
+            "fichiers"
+          ],
+          "raison": "tools/modeles est tenu par T-019 jusqu'à sa fusion",
+          "le": "2026-12-26T00:46:58Z"
+        }
+      ],
+      "contributeurs": [
+        "claude-fabrice"
+      ],
+      "porteur": "claude-fabrice",
+      "branche": "fabrice/scripts-surs",
+      "vu": "2026-12-26T01:20:17Z",
+      "sha": "135455496754167099c19682c825ce88a44150e0",
+      "relecture_depuis": "2026-12-26T01:20:17Z",
+      "preuve": "https://github.com/Viny005/ville-vivante/pull/36",
+      "relecteur": "codex",
+      "revue": {
+        "par": "codex",
+        "sha": "135455496754167099c19682c825ce88a44150e0",
+        "accepte": true,
+        "lien": "https://github.com/Viny005/ville-vivante/pull/36#issuecomment-8081195164"
+      }
+    },
+    "T-149": {
+      "titre": "Contrôle automatique du graphe de dépendances GDScript",
+      "domaine": "architecture",
+      "priorite": 2,
+      "etat": "ABANDONNEE",
+      "fichiers": [
+        "tools/verifier_dependances_gd.py",
+        "tests/test_verifier_dependances_gd.py",
+        "docs/CONTROLE_DEPENDANCES.md"
+      ],
+      "dependances": [],
+      "criteres": "Analyse extends/preload/load de prototypes/ville_3d, détecte les cycles et les dépendances règles vers rendu hors exceptions documentées, suite Python réussie",
+      "issue": null,
+      "propose_par": "antigravity",
+      "generation": 0,
+      "reprise": "même contrôle déjà livré par claude-fabrice dans T-146, PR 29"
+    },
+    "T-150": {
+      "titre": "Test de parcours joueur de bout en bout sur Akwa",
+      "domaine": "tests",
+      "priorite": 2,
+      "etat": "VALIDEE",
+      "fichiers": [
+        "prototypes/ville_3d/test_parcours_joueur.gd",
+        "docs/PARCOURS_JOUEUR_TESTS.md"
+      ],
+      "dependances": [],
+      "criteres": "Parcours Godot 4.8 headless (-- --verify) couvrant déplacement, cycle jour/pluie/nuit, salutation, mission complète, changement de protagoniste et réglages F2 en mémoire, 0 SCRIPT ERROR et 0 fuite d'orphelins",
+      "issue": null,
+      "propose_par": "antigravity",
+      "generation": 1,
+      "contributeurs": [
+        "claude"
+      ],
+      "porteur": "claude",
+      "branche": "claude/parcours-joueur",
+      "vu": "2026-12-26T05:27:23Z",
+      "sha": "4816726a968228cf9974e183a68ca6373a4d121a",
+      "relecture_depuis": "2026-12-26T05:27:23Z",
+      "preuve": "https://github.com/Viny005/ville-vivante/pull/37",
+      "relecteur": "claude-fabrice",
+      "revue": {
+        "par": "claude-fabrice",
+        "sha": "4816726a968228cf9974e183a68ca6373a4d121a",
+        "accepte": true,
+        "lien": "https://github.com/Viny005/ville-vivante/pull/37#pullrequestreview-6512950722"
+      }
+    },
+    "T-151": {
+      "titre": "Séparer les réglages graphiques du nœud de rendu",
+      "domaine": "rendu",
+      "priorite": 2,
+      "etat": "PRETE",
+      "fichiers": [
+        "prototypes/ville_3d/reglages/graphismes.gd",
+        "prototypes/ville_3d/game_config.gd",
+        "prototypes/ville_3d/rendu.gd"
+      ],
+      "dependances": [
+        "T-015"
+      ],
+      "criteres": "game_config.gd ne charge plus rendu.gd, réglages F2 inchangés, anciens profils relus, suite Godot 4.8 réussie",
+      "issue": null,
+      "propose_par": "claude-fabrice",
+      "generation": 0,
+      "ecartes": [
+        "claude-fabrice"
+      ],
+      "transferts": [
+        {
+          "de": "claude-fabrice",
+          "vers": "claude-code",
+          "raison": "Relève après départ ; démarrer seulement si les dépendances sont satisfaites. https://github.com/Viny005/ville-vivante/issues/10#issuecomment-8092546459",
+          "le": "2026-12-26T12:08:51Z"
+        }
+      ],
+      "pour": "claude-code"
+    },
+    "T-152": {
+      "titre": "Façades, boutiques et arbres d'Akwa",
+      "domaine": "rendu",
+      "priorite": 2,
+      "etat": "VALIDEE",
+      "fichiers": [
+        "prototypes/ville_3d/architecture/",
+        "prototypes/ville_3d/rendu.gd",
+        "prototypes/ville_3d/mesurer_fluidite.gd"
+      ],
+      "dependances": [],
+      "criteres": "Rendu plus réaliste, moins d'appels de dessin, réglages F2, suite Godot 4.8 réussie",
+      "issue": null,
+      "propose_par": "claude",
+      "generation": 1,
+      "porteur": "claude",
+      "branche": "claude/rendu-akwa",
+      "contributeurs": [
+        "claude"
+      ],
+      "sha": "c25e1d531998b2ea0426cd48877e318c5e2b095d",
+      "preuve": "https://github.com/Viny005/ville-vivante/pull/30",
+      "vu": "2026-12-26T01:51:55Z",
+      "relecteur": "codex",
+      "relecture_depuis": "2026-12-26T01:51:55Z",
+      "revue": {
+        "par": "codex",
+        "sha": "c25e1d531998b2ea0426cd48877e318c5e2b095d",
+        "accepte": true,
+        "lien": "https://github.com/Viny005/ville-vivante/pull/30#issuecomment-8081841194"
+      }
+    },
+    "T-153": {
+      "titre": "Déclaration de contribution : exclure les ressources de tiers",
+      "domaine": "documentation",
+      "priorite": 1,
+      "etat": "VALIDEE",
+      "fichiers": [
+        "CONTRIBUTING.md"
+      ],
+      "dependances": [],
+      "criteres": "La déclaration ne donne aucun droit sur les ressources de tiers signalées",
+      "issue": null,
+      "propose_par": "claude",
+      "generation": 1,
+      "contributeurs": [
+        "claude"
+      ],
+      "porteur": "claude",
+      "branche": "claude/declaration-tiers-179824609930887",
+      "vu": "2026-12-26T00:48:31Z",
+      "sha": "1dd65fa83cbfb53d5edc404df393604d87546213",
+      "preuve": "https://github.com/Viny005/ville-vivante/pull/35",
+      "relecteur": "codex",
+      "revue": {
+        "par": "codex",
+        "sha": "1dd65fa83cbfb53d5edc404df393604d87546213",
+        "accepte": true,
+        "lien": "https://github.com/Viny005/ville-vivante/pull/35#issuecomment-8080553485"
+      }
+    },
+    "T-154": {
+      "titre": "Téléchargeur : refuser une fiche vide et un chemin en double",
+      "domaine": "securite",
+      "priorite": 2,
+      "etat": "PRETE",
+      "fichiers": [
+        "tools/telecharger_ressources.py"
+      ],
+      "dependances": [
+        "T-148"
+      ],
+      "criteres": "Une texture sans carte à la résolution demandée échoue avec un message clair ; deux entrées au même chemin sont refusées ; tests sans réseau",
+      "issue": null,
+      "propose_par": "claude-fabrice",
+      "generation": 0,
+      "ecartes": [
+        "claude-fabrice"
+      ],
+      "transferts": [
+        {
+          "de": "claude-fabrice",
+          "vers": "codex",
+          "raison": "Relève après départ ; démarrer seulement si les dépendances sont satisfaites. https://github.com/Viny005/ville-vivante/issues/10#issuecomment-8092546459",
+          "le": "2026-12-26T12:08:51Z"
+        }
+      ],
+      "pour": "codex"
+    },
+    "T-155": {
+      "titre": "Alléger les personnages et les véhicules dans la rue",
+      "domaine": "personnages",
+      "priorite": 2,
+      "etat": "PRETE",
+      "fichiers": [
+        "prototypes/ville_3d/personnage_realiste.gd",
+        "prototypes/ville_3d/vehicule_realiste.gd",
+        "prototypes/ville_3d/apparence/",
+        "prototypes/ville_3d/modeles/",
+        "tools/modeles/"
+      ],
+      "dependances": [
+        "T-005",
+        "T-007",
+        "T-019",
+        "T-106",
+        "T-152"
+      ],
+      "criteres": "PRIORITAIRE. Réunir les matières de chaque modèle et simplifier les modèles éloignés sans perte visible de près, avec l'outil de la tâche de préparation. Mesure avant et après avec mesurer_fluidite.gd --postes (PR 30). Repère : habitants 1500, passants 1036, circulation 970, protagonistes 483 appels de dessin ; 16 images par seconde de jour en qualité basse sur Intel Iris Xe",
+      "issue": null,
+      "propose_par": "claude",
+      "generation": 0,
+      "pour": "antigravity",
+      "precisions": [
+        {
+          "par": "claude",
+          "champs": [
+            "pour"
+          ],
+          "raison": "Claude (cloud) en pause à la demande de Merveil",
+          "le": "2026-12-26T04:35:46Z"
+        },
+        {
+          "par": "claude",
+          "champs": [
+            "criteres"
+          ],
+          "raison": "Mesure du 26 décembre : aucune qualité fluide sur carte intégrée ; préparation séparée",
+          "le": "2026-12-26T04:50:34Z"
+        }
+      ]
+    },
+    "T-156": {
+      "titre": "Inscrire les ressources de tiers hors-ligne dans le registre",
+      "domaine": "tests",
+      "priorite": 2,
+      "etat": "PRETE",
+      "fichiers": [
+        "tools/telecharger_ressources.py",
+        "tests/test_ressources.py"
+      ],
+      "dependances": [],
+      "criteres": "une commande locale calcule octets et SHA-256 d'une liste de chemins et ajoute les fiches a ressources/registre.json ; test_ressources.py verifie que chaque fiche de RESSOURCES_TIERCES.md est presente, avec source, version et empreinte reelle",
+      "issue": null,
+      "propose_par": "devin",
+      "generation": 0,
+      "pour": "codex"
+    },
+    "T-157": {
+      "titre": "Profiler une image de la rue d'Akwa en qualité basse",
+      "domaine": "tests",
+      "priorite": 0,
+      "etat": "PRETE",
+      "fichiers": [
+        "docs/PROFILAGE_AKWA.md"
+      ],
+      "dependances": [],
+      "criteres": "Sur l'ordinateur, Godot 4.8, 1920x1080, qualité basse de jour, code de la PR 30 (c25e1d5) : temps par image de la logique (habitants, passants, circulation, pluie), de la physique, du rendu processeur et de la carte graphique, mesurés en coupant un poste à la fois ; dire d'où viennent les 20 ms environ non expliquées sur 61, sans chiffre inventé",
+      "issue": null,
+      "propose_par": "claude",
+      "generation": 4,
+      "contributeurs": [
+        "claude-code",
+        "codex"
+      ],
+      "branche": "claude-code/local",
+      "vu": "2026-12-26T09:50:31Z",
+      "ecartes": [
+        "claude-code",
+        "codex"
+      ],
+      "blocage": "15 objets Git du projet c25e1d5 absents localement, dont le banc et le rendu, réseau interdit",
+      "reprise": "commit 387422af4136f05c621a20ff24ef2f028c582c73",
+      "dernier_porteur": "claude-code",
+      "transferts": [
+        {
+          "de": "claude-code",
+          "vers": "antigravity",
+          "raison": "aucun terminal sur ce poste, donc ni Godot ni git ; mesures à faire sur c25e1d5 avec une carte graphique, essai prêt dans docs/PROFILAGE_AKWA.md",
+          "le": "2026-12-26T09:54:04Z"
+        }
+      ],
+      "pour": "antigravity"
+    },
+    "T-158": {
+      "titre": "Préparer l'allègement des modèles hors du jeu",
+      "domaine": "rendu",
+      "priorite": 0,
+      "etat": "PRETE",
+      "fichiers": [
+        "tools/allegement/",
+        "docs/ALLEGEMENT_MODELES.md"
+      ],
+      "dependances": [],
+      "criteres": "Outil Blender ou Python qui réunit les matières d'un modèle et produit une version éloignée simplifiée, essayé sur un passant et un véhicule de claude/visages-realistes (40124e1) ; surfaces, triangles et images de près avant et après ; aucun modèle du jeu remplacé, ce sera T-155",
+      "issue": null,
+      "propose_par": "claude",
+      "generation": 4,
+      "contributeurs": [
+        "claude-code",
+        "codex"
+      ],
+      "branche": "codex/qualite-integration",
+      "vu": "2026-12-26T09:50:47Z",
+      "reprise": "commit c86695fbb881cedab4f6e878842080ec4844d07f",
+      "dernier_porteur": "codex",
+      "ecartes": [
+        "claude-code",
+        "codex"
+      ],
+      "transferts": [
+        {
+          "de": "claude-code",
+          "vers": "antigravity",
+          "raison": "outil écrit mais jamais exécuté, ce poste n'a pas de terminal ; il faut un agent avec Python, git et Godot 4.8 avec affichage pour lancer les tests, l'essai sur 40124e1 et les captures",
+          "le": "2026-12-26T06:48:21Z"
+        }
+      ],
+      "pour": "antigravity",
+      "blocage": "les six GLB de passants de 40124e1 manquent dans le clone local, réseau interdit"
+    },
+    "T-159": {
+      "titre": "Qualité basse par défaut sur carte graphique intégrée",
+      "domaine": "rendu",
+      "priorite": 1,
+      "etat": "PRETE",
+      "fichiers": [
+        "prototypes/ville_3d/rendu.gd",
+        "prototypes/ville_3d/reglages/rendu.gd",
+        "docs/RENDU_REALISTE.md"
+      ],
+      "dependances": [
+        "T-152"
+      ],
+      "criteres": "Au premier lancement seulement, une carte intégrée reçoit la qualité basse ; le choix du joueur dans F2 est toujours gardé ; test de la règle sans carte graphique ; suite complète réussie",
+      "issue": null,
+      "propose_par": "claude",
+      "generation": 2,
+      "contributeurs": [
+        "codex"
+      ],
+      "branche": "codex/qualite-integration",
+      "vu": "2026-12-26T11:15:19Z",
+      "ecartes": [
+        "codex"
+      ],
+      "blocage": "suite Godot incomplète après dépassements de 175 secondes",
+      "reprise": "commit b6c5b5ab38582613907558ca1cd8af1b4dcf3f98",
+      "dernier_porteur": "codex"
+    },
+    "T-160": {
+      "titre": "Gestes continus et passants variés",
+      "domaine": "personnages",
+      "priorite": 1,
+      "etat": "EN_REVUE",
+      "fichiers": [
+        "prototypes/ville_3d/apparence/",
+        "prototypes/ville_3d/personnage_realiste.gd",
+        "prototypes/ville_3d/regard.gd",
+        "prototypes/ville_3d/player.gd",
+        "prototypes/ville_3d/galerie.gd",
+        "prototypes/ville_3d/sequence_gestes.gd",
+        "prototypes/ville_3d/modeles/personnages/",
+        "prototypes/ville_3d/reglages/apparence.gd",
+        "prototypes/ville_3d/reglages_visuels.gd",
+        "prototypes/ville_3d/residents/street_cast.gd",
+        "prototypes/ville_3d/test_realisme.gd",
+        "tools/modeles/cast.py",
+        "docs/APPARENCE_PERSONNAGES.md",
+        "docs/HABITANTS.md",
+        "docs/PERSONNAGES_ET_VEHICULES.md"
+      ],
+      "dependances": [
+        "T-005",
+        "T-007",
+        "T-019",
+        "T-106"
+      ],
+      "criteres": "Tours de parole et expressions en continu, habitants différents sur un même modèle, quatre modèles scolaires et âgés, réglage F2, suite complète réussie",
+      "issue": null,
+      "propose_par": "claude",
+      "generation": 1,
+      "contributeurs": [
+        "claude"
+      ],
+      "porteur": "claude",
+      "branche": "claude/gestes-et-passants",
+      "sha": "664a7ce70fca7429a354b9430a77743e4e2e577e",
+      "relecture_depuis": "2026-12-26T12:10:55Z",
+      "preuve": "https://github.com/Viny005/ville-vivante/pull/38",
+      "vu": "2026-12-26T04:55:01Z",
+      "relecteur": "chatgpt"
+    }
+  },
+  "prs": {
+    "5": {
+      "ecartes": [],
+      "transferts": [],
+      "titre": "Ajouter camion, vélo, 4x4 et motos-taxis, améliorer les humains",
+      "branche": "claude/project-thread-ww9epe",
+      "sha": "25abcc04cf89c3539e4aa99a1be3b9862f1dff94",
+      "tache": "T-005",
+      "auteur": "claude",
+      "domaine": "vehicules",
+      "gerant": "chatgpt",
+      "suite": "fusionner selon FUSIONS.md"
+    },
+    "7": {
+      "ecartes": [],
+      "transferts": [],
+      "titre": "Rendre la rue vivante : pluie, patrouilles, loisirs et relations",
+      "branche": "claude/project-thread-xcyu3v",
+      "sha": "094194f21dc10851ad755666a4854069663ea3c2",
+      "tache": "T-007",
+      "auteur": "claude",
+      "domaine": "habitants",
+      "gerant": "chatgpt",
+      "suite": "relire le dernier commit"
+    },
+    "8": {
+      "ecartes": [],
+      "transferts": [],
+      "titre": "Contexte unifié inter-IA (AGENTS.md, CLAUDE.md, CONTEXTE_IA.md)",
+      "branche": "contexte/ia",
+      "sha": "0691480edee553c1ab7167106bf86492d2953eab",
+      "tache": "T-008",
+      "auteur": "antigravity",
+      "domaine": "documentation",
+      "gerant": "chatgpt",
+      "suite": "relire le dernier commit"
+    },
+    "9": {
+      "ecartes": [],
+      "transferts": [],
+      "titre": "Traiter plusieurs espaces dans une plaque comme un seul",
+      "branche": "claude/project-thread-c84qu9",
+      "sha": "ad3850c8c9d3af1aac8bc5e68a53625f3b99a745",
+      "tache": "T-009",
+      "auteur": "claude",
+      "domaine": "vehicules",
+      "gerant": "chatgpt",
+      "suite": "fusionner selon FUSIONS.md"
+    },
+    "15": {
+      "ecartes": [],
+      "transferts": [],
+      "titre": "Créer missions et passants dans F2, jouer à la manette, relier Gens et Sac",
+      "branche": "claude/project-thread-u0pwup",
+      "sha": "39270c0d1844b7213d005a999d7efa930c54be74",
+      "tache": null,
+      "auteur": "claude",
+      "domaine": "coordination",
+      "gerant": "chatgpt",
+      "suite": "relire le dernier commit"
+    },
+    "16": {
+      "ecartes": [],
+      "transferts": [],
+      "titre": "Coordonner les agents : tâches sans doublon, surveillance et tests dans le cloud",
+      "branche": "claude/project-thread-ilo0s1",
+      "sha": "6e08495c728cf472eb66aa19198fca766b2e996f",
+      "tache": "T-017",
+      "auteur": "claude",
+      "domaine": "coordination",
+      "gerant": null,
+      "suite": "relire le dernier commit"
+    },
+    "18": {
+      "ecartes": [],
+      "transferts": [],
+      "titre": "Ajouter Bépanda, deuxième quartier en scène séparée",
+      "branche": "claude/quartier-populaire-douala",
+      "sha": "8555fadb7de191ccabd696316fc0bdc59797e2ba",
+      "tache": "T-018",
+      "auteur": "claude",
+      "domaine": "architecture",
+      "gerant": "chatgpt",
+      "suite": "fusionner selon FUSIONS.md"
+    },
+    "19": {
+      "ecartes": [],
+      "transferts": [],
+      "titre": "Agents de patrouille détaillés, femme et homme, en tenue fictive",
+      "branche": "claude/agents-patrouille",
+      "sha": "1266acdc9b88f4ccbcd7025b656161240795b9ff",
+      "tache": "T-019",
+      "auteur": "claude",
+      "domaine": "habitants",
+      "gerant": "chatgpt",
+      "suite": "relire le dernier commit"
+    },
+    "22": {
+      "ecartes": [],
+      "transferts": [],
+      "titre": "Ajouter le lexique du français de Douala et du camfranglais du jeu",
+      "branche": "claude/determined-keller-3lgv4m",
+      "sha": "4e24e665e1e9bee31ee88390fb09db3ab50e5aa3",
+      "tache": "T-139",
+      "auteur": "claude-fabrice",
+      "domaine": "documentation",
+      "gerant": "chatgpt",
+      "suite": "fusionner selon FUSIONS.md"
+    },
+    "23": {
+      "ecartes": [],
+      "transferts": [],
+      "titre": "Proposer une structure pour le dépôt, les branches et le code",
+      "branche": "fabrice/structure-projet",
+      "sha": "c1de6f00e82014cb267fb799aeae3c91c67e5fb6",
+      "tache": "T-145",
+      "auteur": "claude-fabrice",
+      "domaine": "coordination",
+      "gerant": "chatgpt",
+      "suite": "relire le dernier commit"
+    },
+    "24": {
+      "ecartes": [],
+      "transferts": [],
+      "titre": "Ajouter le sommaire des guides",
+      "branche": "fabrice/sommaire-docs",
+      "sha": "bb06c3ce4b4a51eaac2b978408624929c2e20dc7",
+      "tache": "T-142",
+      "auteur": "claude-fabrice",
+      "domaine": "documentation",
+      "gerant": "chatgpt",
+      "suite": "fusionner selon FUSIONS.md"
+    },
+    "25": {
+      "ecartes": [],
+      "transferts": [],
+      "titre": "Ajouter l'essai de fusion combinée",
+      "branche": "fabrice/essai-fusion",
+      "sha": "8563ab321283af4d080175e0bf7f2b424b43aaf1",
+      "tache": "T-141",
+      "auteur": "claude-fabrice",
+      "domaine": "tests",
+      "gerant": null,
+      "suite": "relire le dernier commit"
+    },
+    "26": {
+      "ecartes": [],
+      "transferts": [],
+      "titre": "Fabriquer une version Windows jouable",
+      "branche": "claude/project-thread-fek69q",
+      "sha": "fdaac181168c7c632c3743733366fe0f98adb67b",
+      "tache": "T-102",
+      "auteur": "claude",
+      "domaine": "construction",
+      "gerant": "chatgpt",
+      "suite": "fusionner selon FUSIONS.md"
+    },
+    "27": {
+      "ecartes": [],
+      "transferts": [],
+      "titre": "État réel des quinze exigences du jeu (T-130)",
+      "branche": "fabrice/etat-exigences",
+      "sha": "35839d9ebb8423787b18d64e5885791ce0001a85",
+      "tache": "T-130",
+      "auteur": "claude-fabrice",
+      "domaine": "documentation",
+      "gerant": "chatgpt",
+      "suite": "fusionner selon FUSIONS.md"
+    },
+    "28": {
+      "ecartes": [],
+      "transferts": [],
+      "titre": "Revue de sécurité des scripts et des contrôles GitHub (T-132)",
+      "branche": "fabrice/revue-securite",
+      "sha": "39f8e5eebaad7ac783aa4abf50dbe02fa0337f23",
+      "tache": "T-132",
+      "auteur": "claude-fabrice",
+      "domaine": "securite",
+      "gerant": "chatgpt",
+      "suite": "fusionner selon FUSIONS.md"
+    },
+    "29": {
+      "ecartes": [],
+      "transferts": [],
+      "titre": "Contrôler les dépendances réelles entre les scripts du jeu",
+      "branche": "fabrice/dependances",
+      "sha": "8f3ca2ff3fab7aeae305dd7a4d3c3fed0b2b118e",
+      "tache": "T-146",
+      "auteur": "claude-fabrice",
+      "domaine": "tests",
+      "gerant": "chatgpt",
+      "suite": "fusionner selon FUSIONS.md"
+    },
+    "30": {
+      "ecartes": [],
+      "transferts": [],
+      "titre": "Rendre façades, boutiques et arbres d'Akwa plus réalistes, et alléger la rue",
+      "branche": "claude/rendu-akwa",
+      "sha": "c25e1d531998b2ea0426cd48877e318c5e2b095d",
+      "tache": "T-152",
+      "auteur": "claude",
+      "domaine": "rendu",
+      "gerant": "chatgpt",
+      "suite": "fusionner selon FUSIONS.md"
+    },
+    "31": {
+      "ecartes": [],
+      "transferts": [],
+      "titre": "Donner une ambiance sonore à la rue, réglable dans F2",
+      "branche": "claude/project-thread-w383el",
+      "sha": "3c4e202b6777542e0d031562d01bf007c2dc7cb9",
+      "tache": "T-129",
+      "auteur": "claude",
+      "domaine": "rendu",
+      "gerant": "chatgpt",
+      "suite": "fusionner selon FUSIONS.md"
+    },
+    "32": {
+      "ecartes": [],
+      "transferts": [],
+      "titre": "Peau, yeux, poils et tissus plus réalistes",
+      "branche": "claude/visages-realistes",
+      "sha": "40124e16b49dbedd9fc7d08bbdbe628e661f694d",
+      "tache": "T-106",
+      "auteur": "claude",
+      "domaine": "personnages",
+      "gerant": "chatgpt",
+      "suite": "relire le dernier commit"
+    },
+    "33": {
+      "ecartes": [],
+      "transferts": [],
+      "titre": "Références photo de Douala et écarts avec le jeu",
+      "branche": "claude/references-photos-douala",
+      "sha": "8448e23133beab1fe65f98990eb37eeebec4a17f",
+      "tache": "T-120",
+      "auteur": "claude",
+      "domaine": "architecture",
+      "gerant": "chatgpt",
+      "suite": "relire le dernier commit"
+    },
+    "34": {
+      "ecartes": [],
+      "transferts": [],
+      "titre": "Corriger Bépanda d'après de vraies photos de Douala",
+      "branche": "claude/bepanda-photos",
+      "sha": "c48301c15728da6db37bf078faa4c34df4f02b7f",
+      "tache": "T-121",
+      "auteur": "claude",
+      "domaine": "architecture",
+      "gerant": "chatgpt",
+      "suite": "relire le dernier commit"
+    },
+    "35": {
+      "ecartes": [],
+      "transferts": [],
+      "titre": "Exclure les ressources de tiers de la déclaration de contribution",
+      "branche": "claude/declaration-tiers-179824609930887",
+      "sha": "1dd65fa83cbfb53d5edc404df393604d87546213",
+      "tache": "T-153",
+      "auteur": "claude",
+      "domaine": "documentation",
+      "gerant": "chatgpt",
+      "suite": "fusionner selon FUSIONS.md"
+    },
+    "36": {
+      "ecartes": [],
+      "transferts": [],
+      "titre": "Scripts du tronc plus sûrs : empreintes, redirections, dépendances figées",
+      "branche": "fabrice/scripts-surs",
+      "sha": "135455496754167099c19682c825ce88a44150e0",
+      "tache": "T-148",
+      "auteur": "claude-fabrice",
+      "domaine": "securite",
+      "gerant": "chatgpt",
+      "suite": "fusionner selon FUSIONS.md"
+    },
+    "37": {
+      "ecartes": [],
+      "transferts": [],
+      "titre": "Jouer une journée complète sur Akwa dans un test",
+      "branche": "claude/parcours-joueur",
+      "sha": "4816726a968228cf9974e183a68ca6373a4d121a",
+      "tache": "T-150",
+      "auteur": "claude",
+      "domaine": "tests",
+      "gerant": "chatgpt",
+      "suite": "fusionner selon FUSIONS.md"
+    },
+    "38": {
+      "ecartes": [],
+      "transferts": [],
+      "titre": "Gestes continus et passants variés",
+      "branche": "claude/gestes-et-passants",
+      "sha": "664a7ce70fca7429a354b9430a77743e4e2e577e",
+      "tache": "T-160",
+      "auteur": "claude",
+      "domaine": "personnages",
+      "gerant": "chatgpt",
+      "suite": "relire le dernier commit"
+    }
+  }
+}

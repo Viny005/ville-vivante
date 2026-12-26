@@ -1,0 +1,1842 @@
+{
+ "86d3364fecc89a85c0137492e6464653edb79c96": {
+  "date": "2026-12-25T20:13:27Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-017",
+  "titre": "Traçabilité des envois : signature commune, contrôle et journal lisible",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "da72ae9e673f6b1031b9ba2354efa7543164aae8": {
+  "date": "2026-12-25T20:11:23Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "Façades, fenêtres, boutiques et feuillages plus réalistes, immeubles allégés",
+  "branche": "claude/rendu-akwa"
+ },
+ "bdfba317723f7ce14e8642ef2f05dbf9348d5b2d": {
+  "date": "2026-12-25T20:11:05Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "Porter à vingt les propositions libres par agent",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "13067b356fd7ca049c884cf2c046187b47e3f3cb": {
+  "date": "2026-12-25T20:10:35Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "Propositions entre agents, transmission d'une tâche et arrivée autonome de nfabrice",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "c57b64872b35d5fdd90ecf1f90f5da96e2a604d2": {
+  "date": "2026-12-25T20:09:49Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "docs: protéger les droits d'auteur du jeu",
+  "branche": "claude/project-thread-bgmx48"
+ },
+ "7a3ea895fb2e04757e2b7bb8963ff9e855748ae9": {
+  "date": "2026-12-25T20:05:04Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "Contrôler les derniers commits des PR 7, 18 et 19",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "8abec1867d0dfc628bf06757096b9d69889d66e8": {
+  "date": "2026-12-25T20:04:08Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "Guide d'arrivée pour une nouvelle personne et son assistant",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "6ccca94956384804cd79443b0f922c95e710c3c9": {
+  "date": "2026-12-25T19:59:44Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "copilot",
+  "deduit": true,
+  "tache": "",
+  "titre": "[copilot] Documentation du guide du joueur avec commandes, téléphone, atelier F2 et limites vérifiées",
+  "branche": "copilot/local"
+ },
+ "508309932f3ec124aa4913b8bd99cb19a13151b9": {
+  "date": "2026-12-25T19:53:57Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "Mettre à jour le nombre de contrôles des tarifs",
+  "branche": "claude/project-thread-xcyu3v"
+ },
+ "29bf9138567e73ad5fc6ecf77d2200500f60d46d": {
+  "date": "2026-12-25T19:52:21Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "",
+  "deduit": false,
+  "tache": "",
+  "titre": "Merge pull request #14 from Viny005/claude/tarifs-dialogues-1798225424",
+  "branche": "developpement/regles-missions"
+ },
+ "87272e3f917adf05a4eb2097f4263b05cc8dce6c": {
+  "date": "2026-12-25T19:43:40Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "Reporter l'état des agents locaux et respecter leurs fichiers interdits",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "baefc6d59a5dd24513c7251e88f2fe25cc0ac3c2": {
+  "date": "2026-12-25T19:42:57Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "Suspendre seulement les relectures d'un agent et contrôler les PR 5, 7 et 18",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "3913ec50339f66dca82e201abe5b24cffff4847d": {
+  "date": "2026-12-25T19:42:06Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "Corriger les trois défauts relevés par Codex dans l'ordonnanceur",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "9681809d233a3931b30566d84ddfc2cbf2dd6dd6": {
+  "date": "2026-12-25T19:41:55Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "Bépanda : compatible avec les patrouilles et les parapluies de la rue vivante",
+  "branche": "claude/quartier-populaire-douala"
+ },
+ "13059bf328b3da8710734e6ed30c443000114ed4": {
+  "date": "2026-12-25T19:41:31Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "Refaire les rendez-vous du jour quand les loisirs changent dans F2",
+  "branche": "claude/project-thread-xcyu3v"
+ },
+ "9e4ba61daa4dd9ef1138df5c4d6e110e1a1f7c66": {
+  "date": "2026-12-25T19:39:08Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "Écrire l'état des tâches par un envoi git sans force",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "bc8fc4713b6c00e9101835c11c96af0b666eccd6": {
+  "date": "2026-12-25T19:38:38Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "Ajouter l'ordonnanceur, la surveillance et les contrôles gratuits",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "7baf4f053f8652025f565ad8805cb5cea96587ad": {
+  "date": "2026-12-25T19:37:30Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "Ajouter les agents de patrouille, femme et homme, en tenue fictive",
+  "branche": "claude/agents-patrouille"
+ },
+ "ef2eb2aa32f2c33267df00f9e25a50110293092a": {
+  "date": "2026-12-25T19:37:17Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "Arrêter net le remorquage devant un obstacle et suivre l'option des conducteurs",
+  "branche": "claude/project-thread-ww9epe"
+ },
+ "90da3b110e715b692bf49ce411011d7999e7d925": {
+  "date": "2026-12-25T19:35:53Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "Garder l'agent du contrôle fixe à la fin d'une ronde",
+  "branche": "claude/project-thread-xcyu3v"
+ },
+ "8c339dfb2a30d2f0a5fbdad538b39a466fbea7d8": {
+  "date": "2026-12-25T19:32:16Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "Figer les actions GitHub, raccourcir les résultats et actualiser le suivi",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "52f92a008823841f74acff34d46aa02edc282f76": {
+  "date": "2026-12-25T19:30:15Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "Bépanda : captures, guide et page F2 sans conflit avec les autres chantiers",
+  "branche": "claude/quartier-populaire-douala"
+ },
+ "c4d61ba8618fa8de30447212307d83c3a762eb2c": {
+  "date": "2026-12-25T19:25:15Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "Publier le suivi des agents et le registre des tâches",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "14544f60c41f31a6215b31cd132d70f7ba3b5c34": {
+  "date": "2026-12-25T19:23:02Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "Contrôler les branches avec Godot 4.8 dans le cloud",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "39270c0d1844b7213d005a999d7efa930c54be74": {
+  "date": "2026-12-25T19:21:10Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "Créer missions, passants et objets dans F2, jouer à la manette, relier Gens et Sac",
+  "branche": "claude/project-thread-u0pwup"
+ },
+ "8a3f97aa9f6d88343a56591a446a3d993c65db1e": {
+  "date": "2026-12-25T19:20:42Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "",
+  "deduit": false,
+  "tache": "",
+  "titre": "Merge pull request #6 from Viny005/claude/project-thread-ii5vdy",
+  "branche": "claude/rendu-akwa"
+ },
+ "955c25d615614e621777b204708d800a9e9c035f": {
+  "date": "2026-12-25T19:16:09Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "Bépanda : eau et parois du canal, flaques, guide",
+  "branche": "claude/quartier-populaire-douala"
+ },
+ "57eae147be2400fb43952df793400c55710b9e6f": {
+  "date": "2026-12-25T19:08:21Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "Laisser le guide des habitants à la pull request 7",
+  "branche": "claude/tarifs-dialogues-1798225424"
+ },
+ "78cdb7cf03940ea1bb05030d8c402f725fbaaf58": {
+  "date": "2026-12-25T19:08:01Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "Vérifier les prix et les répliques restants, marquer ce qui reste estimé",
+  "branche": "claude/tarifs-dialogues-1798225424"
+ },
+ "b470a7614ebc4ea645df0df868d3f0ce2eab8bb8": {
+  "date": "2026-12-25T18:57:19Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "Bépanda : réseau de marche relié, linge, test et réglages F2",
+  "branche": "claude/quartier-populaire-douala"
+ },
+ "36edcc9960ccfb47aa610203f1ce9aae44ee6ccd": {
+  "date": "2026-12-25T18:56:47Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "Placer la flotte F2 sans toucher un agent de patrouille",
+  "branche": "claude/project-thread-xcyu3v"
+ },
+ "afece4e7a965b3a42aee0bc0e37ce34e89819ed0": {
+  "date": "2026-12-25T18:55:53Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "",
+  "deduit": false,
+  "tache": "",
+  "titre": "docs: four-agent collaborative ownership and cross-domain task selection",
+  "branche": "coordination/agents"
+ },
+ "084060e3e4caab2c25439f86a294777bcc161696": {
+  "date": "2026-12-25T18:51:38Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "",
+  "deduit": false,
+  "tache": "",
+  "titre": "docs: initialize shared autonomous agent coordination",
+  "branche": "coordination/agents"
+ },
+ "4c626a4649e7601bee1f4ca3eeabc381ba19d51b": {
+  "date": "2026-12-25T18:49:10Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "",
+  "deduit": false,
+  "tache": "",
+  "titre": "fix(contexte): inclure les branches réutilisées dans la détection de conflits",
+  "branche": "contexte/ia"
+ },
+ "0cb1341d1b820e46231281623c1e8a3e4bb85924": {
+  "date": "2026-12-25T18:48:03Z",
+  "personne": "github-actions[bot]",
+  "verifie": true,
+  "agent": "github-actions",
+  "deduit": true,
+  "tache": "",
+  "titre": "docs(contexte): actualisation automatique de l'état des branches et PRs",
+  "branche": "contexte/ia"
+ },
+ "a91c6f8d348f4ee1d77fc5bb76f96cf091c918e6": {
+  "date": "2026-12-25T18:47:39Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "",
+  "deduit": false,
+  "tache": "",
+  "titre": "feat(contexte): actualisation auto 10 min + push/PR à 0 token (PR #4 fusionnée)",
+  "branche": "contexte/ia"
+ },
+ "b12c26888cfddfebcb9ddc4eff2e78e72f17c187": {
+  "date": "2026-12-25T18:47:27Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "Bépanda : clôtures, arbres, cailloux, façades adoucies",
+  "branche": "claude/quartier-populaire-douala"
+ },
+ "ad3850c8c9d3af1aac8bc5e68a53625f3b99a745": {
+  "date": "2026-12-25T18:46:21Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "Traiter plusieurs espaces dans une plaque comme un seul",
+  "branche": "claude/project-thread-c84qu9"
+ },
+ "6c04aaf54b6c18d9af052e3842e54135de92c76c": {
+  "date": "2026-12-25T18:45:25Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "Régler le remorquage, les chutes et la place des grands conducteurs",
+  "branche": "claude/project-thread-ww9epe"
+ },
+ "609b572fdd88859f237f07dd52a95cd5fef13592": {
+  "date": "2026-12-25T18:41:37Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "",
+  "deduit": false,
+  "tache": "",
+  "titre": "docs(contexte): créer le contexte unifié inter-IA et le détecteur de changements GitHub",
+  "branche": "contexte/ia"
+ },
+ "de30f0bf162391d835890f89e85163592564f5c3": {
+  "date": "2026-12-25T18:41:16Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "",
+  "deduit": false,
+  "tache": "",
+  "titre": "feat(economie): checkpoint autonome, paie, réserve, horloge et sauvegardes (625 Godot + 42 Python)",
+  "branche": "chatgpt/economie"
+ },
+ "6b976100be98305a6c928053c85d05d71180835b": {
+  "date": "2026-12-25T18:40:58Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "",
+  "deduit": false,
+  "tache": "",
+  "titre": "Merge pull request #4 from Viny005/claude/project-thread-c84qu9",
+  "branche": "antigravity/propositions"
+ },
+ "b032d71bafc5c985b4f3179e3cb052b2613e3593": {
+  "date": "2026-12-25T18:37:08Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "VV-09/11 : outils de capture et de téléchargement de la carte, images de la version commune",
+  "branche": "claude/project-thread-u0pwup"
+ },
+ "8e3f3793e06cd907134255a7ba4519a57b03f84d": {
+  "date": "2026-12-25T18:34:36Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "Ajouter pannes, remorquage, chutes de deux-roues, rayures et scènes de rue",
+  "branche": "claude/project-thread-ww9epe"
+ },
+ "7d93e42bfb952339695c614d31a06de555465f83": {
+  "date": "2026-12-25T18:32:43Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "VV-03/04/05/06/09 : pluie, patrouilles, loisirs et relations visibles dans la rue",
+  "branche": "claude/project-thread-xcyu3v"
+ },
+ "12cd7438c06abf93f34badabf493eaac0a3d6241": {
+  "date": "2026-12-25T18:31:14Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "Ajoute la scène séparée de Bépanda (travail en cours)",
+  "branche": "claude/quartier-populaire-douala"
+ },
+ "cebdb655abd864bc5b4774cac1afedb43b26a1f9": {
+  "date": "2026-12-25T16:22:48Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "Archive complète du commit 20965ff en quatre parties",
+  "branche": "livraison/pr4-archive-complete"
+ },
+ "0ac2138ee4b5fbc550a19971f22e33774c4a1d0b": {
+  "date": "2026-12-25T16:16:10Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "VV-03/04 : direction artistique, concepts et sources Blender",
+  "branche": "claude/project-thread-ii5vdy"
+ },
+ "20965ff0143802c4c975da299ad3535d24826d41": {
+  "date": "2026-12-25T16:14:41Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "Ajouter les captures de la version commune au mode d'emploi",
+  "branche": "antigravity/propositions"
+ },
+ "4c7930b4ff0c1f99ccc4384b83bfb47ff24a4b98": {
+  "date": "2026-12-25T16:07:42Z",
+  "personne": "",
+  "verifie": false,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "Ajouter camion, vélo, 4x4 et motos-taxis à la rue, améliorer les humains",
+  "branche": "claude/project-thread-ww9epe"
+ },
+ "98803af0834ce31a1a08a55665f2772d4ae504c2": {
+  "date": "2026-12-25T15:12:34Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "Corriger plaques en double, placement de la flotte, reprise v2 et page F2",
+  "branche": "antigravity/propositions"
+ },
+ "14afe8794c509f19e9e9cb61e435ec49227a7764": {
+  "date": "2026-12-25T14:31:06Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "",
+  "deduit": false,
+  "tache": "",
+  "titre": "Documenter les crues, la concertation de quartier et les exercices de secours",
+  "branche": "veille-douala"
+ },
+ "387dadb0ec81b037fa0ae9830617d9a18ba0971d": {
+  "date": "2026-12-25T14:15:54Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "Compléter le mode d'emploi avec les contrôles",
+  "branche": "claude/project-thread-ww9epe"
+ },
+ "c82fd6f9f4b9455df490f383b53c5d2e8ab7114f": {
+  "date": "2026-12-25T14:01:57Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "VV-13 : documenter le rendu réaliste, captures du moteur et registre des matières",
+  "branche": "claude/project-thread-ww9epe"
+ },
+ "3fd5568874a49159840172ee6fbe501f8db3102c": {
+  "date": "2026-12-25T13:57:55Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "VV-09/11/12 : interface reliée au jeu et atelier F2 piloté par des modules de réglages",
+  "branche": "claude/project-thread-ww9epe"
+ },
+ "e1d00c645cb4f657ea617e876511369ac2837e3c": {
+  "date": "2026-12-25T13:56:55Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "Assembler rendu réaliste et architecture de Douala",
+  "branche": "claude/project-thread-ww9epe"
+ },
+ "d540e3ee57531d8b084694fe50187f4126ca4023": {
+  "date": "2026-12-25T13:55:48Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "Personnages et véhicules détaillés dans la ville 3D",
+  "branche": "claude/project-thread-ww9epe"
+ },
+ "718baeb7fae06ec478e4a49dd445e70cec71ad15": {
+  "date": "2026-12-25T13:50:53Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "VV-02/05/13 : rendu réaliste de la ville, matières PBR originales et réglages graphiques F2",
+  "branche": "claude/project-thread-ww9epe"
+ },
+ "88ba635d157c509c69636bf405fd502e70ae0d5a": {
+  "date": "2026-12-25T13:43:25Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "VV-04/05/11 : réputation, population et police séparées, prix et négociation réglables",
+  "branche": "claude/project-thread-ww9epe"
+ },
+ "6d71044c4a9d9249f212a7f823dea0f9bcba3a9c": {
+  "date": "2026-12-25T13:43:25Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "VV-09/11 : une réputation et un niveau de conséquence par protagoniste",
+  "branche": "claude/project-thread-ww9epe"
+ },
+ "30c1ce4fe15c740afbc0cfdce7fd575fe920e8f9": {
+  "date": "2026-12-25T13:43:25Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "VV-04/05/06/09/11 : habitants autonomes, relations et conséquences de 0 à 5",
+  "branche": "claude/project-thread-ww9epe"
+ },
+ "7176f7f298349322c85eff6510ac9e3da65cb233": {
+  "date": "2026-12-25T13:35:04Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "",
+  "deduit": false,
+  "tache": "",
+  "titre": "Documenter les deux repères PK21, les métiers agricoles et l’attente des camions",
+  "branche": "veille-douala"
+ },
+ "8f17fbdd78729e1bb65e8d04c6ddaa2d56edd53a": {
+  "date": "2026-12-25T10:27:00Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "",
+  "deduit": false,
+  "tache": "",
+  "titre": "Distinguer campus, carrefour et terminus dans les trajets étudiants à Douala",
+  "branche": "veille-douala"
+ },
+ "d3331f172cb117f947195a82ed54b13e31d5ecce": {
+  "date": "2026-12-25T10:11:57Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "",
+  "deduit": false,
+  "tache": "",
+  "titre": "VV-03/04/05/13 : météo dynamique, pluie et chaussée humide configurables",
+  "branche": "chatgpt/economie"
+ },
+ "3ecebfd89b571e713a986fbfe50bfc5607246d4a": {
+  "date": "2026-12-25T10:05:32Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "VV-02/13/14 : banc de rendu Forward+, rues réelles d'Akwa, catalogue et registre des ressources",
+  "branche": "claude/project-thread-ww9epe"
+ },
+ "bec62391d005d0bee0a149f2f722d6ad00910c04": {
+  "date": "2026-12-25T09:58:21Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "",
+  "deduit": false,
+  "tache": "",
+  "titre": "VV-04/05/06/08/11/12 : rencontres contextuelles et atelier de configuration F2",
+  "branche": "chatgpt/economie"
+ },
+ "018d575d34004698159b9cee27c8da3911322eda": {
+  "date": "2026-12-25T09:29:42Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "",
+  "deduit": false,
+  "tache": "",
+  "titre": "Documenter les usages sportifs et les sorties à Ndobo, Bonabéri et Douala V",
+  "branche": "veille-douala"
+ },
+ "00ecc89726e8a42ca5f57b932df7ea1177f5452f": {
+  "date": "2026-12-25T09:18:32Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "",
+  "deduit": false,
+  "tache": "",
+  "titre": "VV-03/04/06/09/13 : dégâts localisés et états de mobilité",
+  "branche": "claude/project-thread-ww9epe"
+ },
+ "0eae488a6f881aa61f2148977e2f4472d925cf03": {
+  "date": "2026-12-25T08:53:45Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "",
+  "deduit": false,
+  "tache": "",
+  "titre": "Consigner les décisions récentes du monde ouvert Douala",
+  "branche": "claude/project-thread-ww9epe"
+ },
+ "39a2858852e498637b3181a5fc06c0f120166996": {
+  "date": "2026-12-25T08:51:34Z",
+  "personne": "",
+  "verifie": false,
+  "agent": "",
+  "deduit": false,
+  "tache": "",
+  "titre": "Veille Douala : Bonabéri, Lendi, corridor PK et vie du soir",
+  "branche": "veille-douala"
+ },
+ "47493c1b07e04c0be90a70bbf51706ae71b15fb2": {
+  "date": "2026-12-25T08:49:22Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "",
+  "deduit": false,
+  "tache": "",
+  "titre": "VV-03/04/05/13 : circulation autonome et véhicules profilés dans Akwa",
+  "branche": "claude/project-thread-ww9epe"
+ },
+ "c0adfe4afd6346ec1ecb0a20b518b98df9c49251": {
+  "date": "2026-12-25T08:30:47Z",
+  "personne": "",
+  "verifie": false,
+  "agent": "",
+  "deduit": false,
+  "tache": "",
+  "titre": "Documenter Youpwè et Manoka et proposer quatre tests de conception",
+  "branche": "veille-douala"
+ },
+ "c380c8f94723c5cfa768d2bd227443f55b8c1a2d": {
+  "date": "2026-12-25T03:46:55Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "",
+  "deduit": false,
+  "tache": "",
+  "titre": "feat: animer les rues d’Akwa, enrichir les matériaux et simuler les conditions urbaines",
+  "branche": "claude/project-thread-ww9epe"
+ },
+ "4d0646a497a1b5d7c726a84a51431ae18d1db173": {
+  "date": "2026-12-25T03:33:04Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "",
+  "deduit": false,
+  "tache": "",
+  "titre": "docs: ajouter les rendus vérifiés de la géométrie d’Akwa et leur génération reproductible",
+  "branche": "claude/project-thread-ww9epe"
+ },
+ "dc38a4753e9f688f7d06bbc7df7bc3ad09cf20a4": {
+  "date": "2026-12-25T03:31:59Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "",
+  "deduit": false,
+  "tache": "",
+  "titre": "feat: créer un axe urbain 3D à Akwa, téléphone sans pause et trois protagonistes",
+  "branche": "claude/project-thread-ww9epe"
+ },
+ "c8b09af13a424c14d60deedb5e706b154851b1aa": {
+  "date": "2026-12-25T03:16:54Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "",
+  "deduit": false,
+  "tache": "",
+  "titre": "feat: ajouter la mission interactive d’Akwa, ses deux issues et les contrôles Python, JS et Godot",
+  "branche": "claude/project-thread-ww9epe"
+ },
+ "058ef856589c24114b30237db197ac1bafac4e6d": {
+  "date": "2026-12-25T03:14:27Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "",
+  "deduit": false,
+  "tache": "",
+  "titre": "feat: relier l’heure, les commerces et les routines aux missions et migrer les sauvegardes",
+  "branche": "claude/project-thread-ww9epe"
+ },
+ "d73dde6e046669e8dd55d001a0d662d8d13c8569": {
+  "date": "2026-12-25T03:06:52Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "",
+  "deduit": false,
+  "tache": "",
+  "titre": "feat: valider et exécuter les missions avec sauvegardes locales",
+  "branche": "claude/project-thread-ww9epe"
+ },
+ "b223f890350a043a5c1549722830b286ef687945": {
+  "date": "2026-12-24T20:11:41Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "",
+  "deduit": false,
+  "tache": "",
+  "titre": "docs: organiser la veille et le développement autonome",
+  "branche": "conception/jeu-complet"
+ },
+ "6929cfc52428da7ca860a98131a0b3e2dea6b9f1": {
+  "date": "2026-12-24T19:51:03Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "",
+  "deduit": false,
+  "tache": "",
+  "titre": "docs: définir le jeu complet et sa maintenance",
+  "branche": "conception/jeu-complet"
+ },
+ "b0bfdc5592f27680cea6233202beb7efd6d09907": {
+  "date": "2026-12-24T19:26:40Z",
+  "personne": "",
+  "verifie": false,
+  "agent": "",
+  "deduit": false,
+  "tache": "",
+  "titre": "Initial commit",
+  "branche": "main"
+ },
+ "11bc16ee5cb8b56d3ab7fb2869ca0133db35c9c0": {
+  "date": "2026-12-25T20:14:50Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-017",
+  "titre": "Confier chaque pull request à l'IA la plus adaptée, avec transmission",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "4889ccb321813dd8632075fc22e38eb415f9769d": {
+  "date": "2026-12-25T23:36:15Z",
+  "personne": "nfabrice2011",
+  "verifie": true,
+  "agent": "claude-fabrice",
+  "deduit": false,
+  "tache": "T-130",
+  "titre": "Écrire l'état réel des quinze exigences",
+  "branche": "fabrice/etat-exigences"
+ },
+ "462c030787d27e0df81ced1d2b72bc5262bb0a76": {
+  "date": "2026-12-25T23:36:02Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-017",
+  "titre": "Rendre l'ordonnanceur sûr en cas de panne et de transmission",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "ebba4cb5d88b512f5ff1740a4ab30b47d1664444": {
+  "date": "2026-12-25T23:33:03Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-102",
+  "titre": "Fabriquer une version Windows jouable du jeu",
+  "branche": "claude/project-thread-fek69q"
+ },
+ "8e33683e0dc87b17f9245dfeddea6748af529347": {
+  "date": "2026-12-25T23:31:59Z",
+  "personne": "nfabrice2011",
+  "verifie": true,
+  "agent": "claude-fabrice",
+  "deduit": false,
+  "tache": "aucune",
+  "titre": "Corriger le nombre de fichiers en conflit par écrasement : 25",
+  "branche": "fabrice/structure-projet"
+ },
+ "482384d299ccbd04a560953719fcdba6a0bc54ca": {
+  "date": "2026-12-25T23:31:15Z",
+  "personne": "nfabrice2011",
+  "verifie": true,
+  "agent": "claude-fabrice",
+  "deduit": false,
+  "tache": "aucune",
+  "titre": "Ajouter l'essai de fusion combinée",
+  "branche": "fabrice/essai-fusion"
+ },
+ "e3d3b51aa21b516d05899ed341e8d64418e1f48a": {
+  "date": "2026-12-25T23:28:59Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "chatgpt",
+  "deduit": false,
+  "tache": "T-ECO",
+  "titre": "T-ECO: enforce coherent economic saves and preserve recovery backup",
+  "branche": "chatgpt/economie"
+ },
+ "bb06c3ce4b4a51eaac2b978408624929c2e20dc7": {
+  "date": "2026-12-25T22:21:34Z",
+  "personne": "nfabrice2011",
+  "verifie": true,
+  "agent": "claude-fabrice",
+  "deduit": false,
+  "tache": "aucune",
+  "titre": "Ajouter le sommaire des guides",
+  "branche": "fabrice/sommaire-docs"
+ },
+ "f8e737451e138c29df36457be8853a1caef10828": {
+  "date": "2026-12-25T22:15:20Z",
+  "personne": "nfabrice2011",
+  "verifie": true,
+  "agent": "claude-fabrice",
+  "deduit": false,
+  "tache": "aucune",
+  "titre": "Proposer une structure pour le dépôt, les branches et le code",
+  "branche": "fabrice/structure-projet"
+ },
+ "4e24e665e1e9bee31ee88390fb09db3ab50e5aa3": {
+  "date": "2026-12-25T20:55:00Z",
+  "personne": "nfabrice2011",
+  "verifie": true,
+  "agent": "claude-fabrice",
+  "deduit": false,
+  "tache": "aucune",
+  "titre": "Noter que la suite complète passe avec Godot 4.8",
+  "branche": "claude/determined-keller-3lgv4m"
+ },
+ "f00c964ca3a2a86e5371d2cf0528297f93855902": {
+  "date": "2026-12-25T20:38:37Z",
+  "personne": "nfabrice2011",
+  "verifie": true,
+  "agent": "claude-fabrice",
+  "deduit": false,
+  "tache": "aucune",
+  "titre": "Ajouter le lexique du français de Douala et du camfranglais du jeu",
+  "branche": "claude/determined-keller-3lgv4m"
+ },
+ "5e6a57b580339352e9beae6a71f0d64dba59903d": {
+  "date": "2026-12-25T20:18:41Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "copilot",
+  "deduit": false,
+  "tache": "T-105",
+  "titre": "[copilot] Corrige les cinq limites du guide du joueur T-105",
+  "branche": "copilot/local"
+ },
+ "1a2febb6e7a8ef63bc6ea3fec9a380a5c518e22a": {
+  "date": "2026-12-25T20:18:17Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-017",
+  "titre": "Règle de fusion, vérification avant fusion et compte exact de nfabrice2011",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "0967f39d4ff4d84dc00173335ef3540d8baaceea": {
+  "date": "2026-12-25T20:16:07Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-122",
+  "titre": "Contrôler le dernier commit de la PR 20",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "96015a5b00e989cd10796ac2bcb302bad815939d": {
+  "date": "2026-12-25T19:29:41Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "",
+  "deduit": false,
+  "tache": "",
+  "titre": "Coordination : plan de fiabilisation, disponibilité et maintenance",
+  "branche": "coordination/agents"
+ },
+ "9b705a7102ccf586e99cce486526089235fd13b1": {
+  "date": "2026-12-25T19:26:58Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "",
+  "deduit": false,
+  "tache": "",
+  "titre": "Coordination : continuité jusqu'à la livraison et maintenance durable",
+  "branche": "coordination/agents"
+ },
+ "c1de6f00e82014cb267fb799aeae3c91c67e5fb6": {
+  "date": "2026-12-25T23:43:26Z",
+  "personne": "nfabrice2011",
+  "verifie": true,
+  "agent": "claude-fabrice",
+  "deduit": false,
+  "tache": "aucune",
+  "titre": "Remplacer la mesure par mots-clés par les dépendances réelles",
+  "branche": "fabrice/structure-projet"
+ },
+ "6813f7cd82a9099881b8f58bf25dcb3709d66058": {
+  "date": "2026-12-25T23:42:42Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-129",
+  "titre": "VV-13 : ambiance sonore selon le lieu, l'heure et la météo",
+  "branche": "claude/project-thread-w383el"
+ },
+ "44d765e5a7a2461d88c01f983353ce8aef919f81": {
+  "date": "2026-12-25T23:42:41Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-017",
+  "titre": "Confier les fusions aux IA qui ont accès à GitHub",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "6519b90052bfaafc42f346b9931d298cc3939fd0": {
+  "date": "2026-12-25T23:42:38Z",
+  "personne": "nfabrice2011",
+  "verifie": true,
+  "agent": "claude-fabrice",
+  "deduit": false,
+  "tache": "aucune",
+  "titre": "Contrôler les dépendances réelles entre les scripts du jeu",
+  "branche": "fabrice/dependances"
+ },
+ "913fdaa78a19d46b08957362fb0e277751c13710": {
+  "date": "2026-12-25T23:40:31Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "chatgpt",
+  "deduit": false,
+  "tache": "T-ECO",
+  "titre": "T-ECO — Sauvegarder un achat avant de publier le débit et la vente",
+  "branche": "chatgpt/economie"
+ },
+ "f23450bfb5fb8152cbe62055d3f4d391e225dbab": {
+  "date": "2026-12-25T23:40:26Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-102",
+  "titre": "Essayer le jeu en Direct3D 12 sur la machine Windows sans Vulkan",
+  "branche": "claude/project-thread-fek69q"
+ },
+ "c7cc1090cd93ce3c86ecab9285441e4d2d63682d": {
+  "date": "2026-12-25T23:40:23Z",
+  "personne": "nfabrice2011",
+  "verifie": true,
+  "agent": "claude-fabrice",
+  "deduit": false,
+  "tache": "T-132",
+  "titre": "Écrire la revue de sécurité des scripts et des contrôles GitHub",
+  "branche": "fabrice/revue-securite"
+ },
+ "5c92ad2391ec444fb24a9f7860fe7a909d6a347d": {
+  "date": "2026-12-25T23:38:03Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "chatgpt",
+  "deduit": false,
+  "tache": "T-ECO",
+  "titre": "T-ECO — Tester les contrats v1 et le paiement après reprise",
+  "branche": "chatgpt/economie"
+ },
+ "39f8e5eebaad7ac783aa4abf50dbe02fa0337f23": {
+  "date": "2026-12-25T23:53:42Z",
+  "personne": "nfabrice2011",
+  "verifie": true,
+  "agent": "claude-fabrice",
+  "deduit": false,
+  "tache": "T-132",
+  "titre": "Revue de sécurité : un constat ajouté et quatre précisés après relecture",
+  "branche": "fabrice/revue-securite"
+ },
+ "35839d9ebb8423787b18d64e5885791ce0001a85": {
+  "date": "2026-12-25T23:53:03Z",
+  "personne": "nfabrice2011",
+  "verifie": true,
+  "agent": "claude-fabrice",
+  "deduit": false,
+  "tache": "T-130",
+  "titre": "État des exigences : treize lignes corrigées après relecture contradictoire",
+  "branche": "fabrice/etat-exigences"
+ },
+ "e6d0aa226504984ad2e8ee69dcb1cbf1d23e4295": {
+  "date": "2026-12-25T23:49:46Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "aucune",
+  "titre": "Préciser le rôle de l'outil de comparaison des qualités",
+  "branche": "claude/rendu-akwa"
+ },
+ "9819fb0c78fee073f1b01e65302c840de59a07be": {
+  "date": "2026-12-25T23:49:06Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "antigravity",
+  "deduit": false,
+  "tache": "T-101",
+  "titre": "[antigravity] Ajouter le protocole de mesure des performances Godot 4.8 et son analyseur Python (T-101)",
+  "branche": "antigravity/propositions"
+ },
+ "347ca9ea2502df299878cdd7fc84cb31f7c08956": {
+  "date": "2026-12-25T23:48:45Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-129",
+  "titre": "VV-13 : contrôles sonores compatibles avec un véhicule sans moteur",
+  "branche": "claude/project-thread-w383el"
+ },
+ "9a125c3d14a3a480350ba0688bac0bacde487ba8": {
+  "date": "2026-12-25T23:44:36Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "aucune",
+  "titre": "Alléger la qualité basse et documenter la fluidité",
+  "branche": "claude/rendu-akwa"
+ },
+ "1b981ae4bf85364b93c51849ce1387bff830e2fa": {
+  "date": "2026-12-25T23:58:07Z",
+  "personne": "nfabrice2011",
+  "verifie": true,
+  "agent": "claude-fabrice",
+  "deduit": false,
+  "tache": "aucune",
+  "titre": "Suivre plus de dépendances réelles et signaler ce qui ne peut pas l'être",
+  "branche": "fabrice/dependances"
+ },
+ "77319ebaf60ad73c9356b35f805b91d12cf24072": {
+  "date": "2026-12-25T23:56:36Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "chatgpt",
+  "deduit": false,
+  "tache": "T-ECO",
+  "titre": "T-ECO — Réutiliser la restauration validée et mesurer les achats sur longue partie",
+  "branche": "chatgpt/economie"
+ },
+ "fdaac181168c7c632c3743733366fe0f98adb67b": {
+  "date": "2026-12-25T23:55:57Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-102",
+  "titre": "Tenir compte de la relecture de la version Windows",
+  "branche": "claude/project-thread-fek69q"
+ },
+ "0bb484331ee0405f2038f3cfb5abe021de726e33": {
+  "date": "2026-12-25T23:55:54Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "aucune",
+  "titre": "Rendre la peau, les yeux, les poils et les tissus plus réalistes",
+  "branche": "claude/visages-realistes"
+ },
+ "c12b258fb8e7211a860182d2bd28144c0b6805d8": {
+  "date": "2026-12-26T00:02:12Z",
+  "personne": "nfabrice2011",
+  "verifie": true,
+  "agent": "claude-fabrice",
+  "deduit": false,
+  "tache": "aucune",
+  "titre": "Fiabiliser l'essai de fusion : distant, numéros, suite, codes de sortie",
+  "branche": "fabrice/essai-fusion"
+ },
+ "25abcc04cf89c3539e4aa99a1be3b9862f1dff94": {
+  "date": "2026-12-26T01:00:42Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-005",
+  "titre": "Corriger les gestes des conducteurs et les pannes qui se combinent",
+  "branche": "claude/project-thread-ww9epe"
+ },
+ "3c4e202b6777542e0d031562d01bf007c2dc7cb9": {
+  "date": "2026-12-26T01:00:18Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-129",
+  "titre": "Sons : tester chaque réglage F2, tonnerre en mono, licence du projet",
+  "branche": "claude/project-thread-w383el"
+ },
+ "00f3accdebfcdfddc7cce784d134b0c3e384d038": {
+  "date": "2026-12-26T00:58:00Z",
+  "personne": "nfabrice2011",
+  "verifie": true,
+  "agent": "claude-fabrice",
+  "deduit": false,
+  "tache": "T-148",
+  "titre": "Ignorer .env, *.pem et *.key",
+  "branche": "fabrice/scripts-surs"
+ },
+ "6f3059f42027d147e4c36392443cf0579f53d254": {
+  "date": "2026-12-26T00:58:00Z",
+  "personne": "nfabrice2011",
+  "verifie": true,
+  "agent": "claude-fabrice",
+  "deduit": false,
+  "tache": "T-148",
+  "titre": "Accessoires Blender : pirogue importée de lib.py, plus d'exec",
+  "branche": "fabrice/scripts-surs"
+ },
+ "0ce66fd0502d92f01203ac2022f5fbf88252c6a1": {
+  "date": "2026-12-26T00:58:00Z",
+  "personne": "nfabrice2011",
+  "verifie": true,
+  "agent": "claude-fabrice",
+  "deduit": false,
+  "tache": "T-148",
+  "titre": "Import Douala : dépendances Python figées",
+  "branche": "fabrice/scripts-surs"
+ },
+ "7c88ca88f9a0107e0a8e448e79adb2a14b80b76d": {
+  "date": "2026-12-26T00:57:59Z",
+  "personne": "nfabrice2011",
+  "verifie": true,
+  "agent": "claude-fabrice",
+  "deduit": false,
+  "tache": "T-148",
+  "titre": "Téléchargeur : empreinte du registre, redirections et taille contrôlées",
+  "branche": "fabrice/scripts-surs"
+ },
+ "5e03c1fa069e539f6beac45b6715211d1241d2f6": {
+  "date": "2026-12-26T00:55:19Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-017",
+  "titre": "Laisser un ancien relecteur reprendre une tâche rendue",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "094194f21dc10851ad755666a4854069663ea3c2": {
+  "date": "2026-12-26T00:52:26Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "Mettre le manche du parapluie dans la main affichée",
+  "branche": "claude/project-thread-xcyu3v"
+ },
+ "1dd65fa83cbfb53d5edc404df393604d87546213": {
+  "date": "2026-12-26T00:48:26Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-153",
+  "titre": "docs: exclure les ressources de tiers de la déclaration de contribution",
+  "branche": "claude/declaration-tiers-179824609930887"
+ },
+ "104da71be69ca4ead9ab30c54e9306bc8840a6d1": {
+  "date": "2026-12-26T00:47:59Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-122",
+  "titre": "Protéger les droits d'auteur du jeu et encadrer les contributions (#20)",
+  "branche": "developpement/regles-missions"
+ },
+ "453109b1214515ac59ff87bbdcc41242e46c1611": {
+  "date": "2026-12-26T00:47:09Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-017",
+  "titre": "Fermer les contournements de l'ordonnanceur relevés par claude-fabrice",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "b9beae2b45006bc794493d3793f37e0e98a72525": {
+  "date": "2026-12-26T00:45:17Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-121",
+  "titre": "Bépanda : étiquette « Après » lisible sur la comparaison",
+  "branche": "claude/bepanda-photos"
+ },
+ "0ad0fe8b7f6280ad31985024f78feab058af5fb8": {
+  "date": "2026-12-26T00:44:58Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-121",
+  "titre": "Bépanda : captures avant et après, guide des corrections",
+  "branche": "claude/bepanda-photos"
+ },
+ "fa205ebb3660ca772cf82a3def5046b8a38cfdd5": {
+  "date": "2026-12-26T00:30:16Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-121",
+  "titre": "Bépanda : gris des planches plus sobre",
+  "branche": "claude/bepanda-photos"
+ },
+ "1cdeb0f6440969668dd8593bfca87f7d911b95a9": {
+  "date": "2026-12-26T00:24:58Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-121",
+  "titre": "Bépanda : béton et murs sans points noirs, planches grisées",
+  "branche": "claude/bepanda-photos"
+ },
+ "0aa41b6d79eec20e6ddb21f384b951325dff1a54": {
+  "date": "2026-12-26T00:14:37Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-121",
+  "titre": "Bépanda : premières corrections d'après les photos",
+  "branche": "claude/bepanda-photos"
+ },
+ "bb221368590ae4faeac933a2b4292a80fd5ca28b": {
+  "date": "2026-12-26T00:12:38Z",
+  "personne": "nfabrice2011",
+  "verifie": true,
+  "agent": "claude-fabrice",
+  "deduit": false,
+  "tache": "aucune",
+  "titre": "Ne plus sous-estimer ce qu'un script charge : surestimer ou lister",
+  "branche": "fabrice/dependances"
+ },
+ "8563ab321283af4d080175e0bf7f2b424b43aaf1": {
+  "date": "2026-12-26T00:10:21Z",
+  "personne": "nfabrice2011",
+  "verifie": true,
+  "agent": "claude-fabrice",
+  "deduit": false,
+  "tache": "T-141",
+  "titre": "Essai de fusion : origin/nom lu sur le distant, noms de fichiers non UTF-8",
+  "branche": "fabrice/essai-fusion"
+ },
+ "1a6425503029c924d1aad27fbef0137a9302d41e": {
+  "date": "2026-12-26T00:08:09Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-017",
+  "titre": "Coordination : relectures de la reprise de 01h05",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "672543ff6fe0fde0cf31622bb2a55b546683a15f": {
+  "date": "2026-12-26T00:06:14Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-120",
+  "titre": "Ajouter les photos de référence de Douala et les écarts constatés",
+  "branche": "claude/references-photos-douala"
+ },
+ "8c2ac6eb4facb14d59a636eda0f0c8103220083a": {
+  "date": "2026-12-25T23:58:00Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-017",
+  "titre": "Coordination : PR 26, 30, 31 et 32 au registre, relecteurs répartis",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "9b6facc1d1e378533189b0a0a64a8be8341974ba": {
+  "date": "2026-12-25T23:56:36Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-017",
+  "titre": "Coordination : T-151 attend T-015",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "4f81de02dcd2257ef8456961e52e466d485a4a79": {
+  "date": "2026-12-25T23:56:24Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-017",
+  "titre": "Coordination : suites demandées par claude-fabrice",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "a8440f44cd8ac3752e296c860f2bf73ef0233ae0": {
+  "date": "2026-12-25T23:55:49Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-017",
+  "titre": "Coordination : T-130 et T-146 relues",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "8413ae193f2791307733e9293c7f19955cd10a40": {
+  "date": "2026-12-25T23:55:05Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-017",
+  "titre": "Coordination : T-149 écartée, doublon de T-146",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "3b0b49e95239a5083a4f8e579bda281790041c1e": {
+  "date": "2026-12-25T23:44:29Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-017",
+  "titre": "Coordination : PR 27 à 29 au registre, suites de la revue de sécurité",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "1e4ac2e5e4c2aca741e93f90d4334510a1990f45": {
+  "date": "2026-12-25T23:43:25Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-017",
+  "titre": "Coordination : accès GitHub des agents, PR 23 au registre",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "220516728c256b130adf7633f4319fd9b4bc25fb": {
+  "date": "2026-12-25T23:37:56Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-017",
+  "titre": "Coordination : T-141 et T-142 de claude-fabrice à relire",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "16512bccce73fc140cb638e43a3a3304fca3238d": {
+  "date": "2026-12-25T23:37:31Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-017",
+  "titre": "Coordination : demandes de claude-fabrice, T-105 acceptée, T-017 à relire",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "469e088ed3c00e1f1dc59a080851ff5c785ace06": {
+  "date": "2026-12-25T20:18:41Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-017",
+  "titre": "Coordination : compte GitHub exact de nfabrice2011",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "2555b7b01e5e8d58d381afe2d577574f8b8778f6": {
+  "date": "2026-12-25T20:14:53Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-017",
+  "titre": "Coordination : huit idées de jeu proposées",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "ac7c8f0c08dc1db72f5669e2a55811e94ef9995a": {
+  "date": "2026-12-25T20:11:08Z",
+  "personne": "",
+  "verifie": false,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "Coordination : six tâches proposées, arrivée de nfabrice prévue",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "11194fdc9e90efc1960c6bbe8cbef0640f8aa5ad": {
+  "date": "2026-12-25T20:05:01Z",
+  "personne": "",
+  "verifie": false,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "Coordination : T-014 intégrée, T-019 ajoutée, commits à relire mis à jour",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "dc9d51b87a6dae09aa215ad79cb3158a07197955": {
+  "date": "2026-12-25T20:04:06Z",
+  "personne": "",
+  "verifie": false,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "Coordination : Claude Code connecté, Claude de nfabrice prévu",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "7d348b690923f1d615d341838b9bfac7d55879bb": {
+  "date": "2026-12-25T20:02:13Z",
+  "personne": "",
+  "verifie": false,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "Coordination : Devin connecté, fichiers de T-101 précisés",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "61159b6e05c8360349717c04807879d2e5465f24": {
+  "date": "2026-12-25T19:47:23Z",
+  "personne": "",
+  "verifie": false,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "Coordination : Copilot connecté, guide du joueur proposé",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "0749e2ea21d750cbf097578b22eddddc8d0cb267": {
+  "date": "2026-12-26T01:58:51Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-017",
+  "titre": "Demander l'essai Godot de la pull request 37",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "c678e9d875c31eb8e9c99ac3533cbb084b1781ef": {
+  "date": "2026-12-26T01:58:21Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-150",
+  "titre": "Jouer une journée complète sur Akwa dans un test",
+  "branche": "claude/parcours-joueur"
+ },
+ "40124e16b49dbedd9fc7d08bbdbe628e661f694d": {
+  "date": "2026-12-26T01:58:10Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-106",
+  "titre": "Donner une vraie pupille aux yeux et une ombre qui suit la tête",
+  "branche": "claude/visages-realistes"
+ },
+ "6574cd3e6b6a4a7b96677b329288dd40271b648d": {
+  "date": "2026-12-26T01:58:06Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "copilot",
+  "deduit": false,
+  "tache": "T-131",
+  "titre": "[copilot] Documenter six missions annexes originales compatibles avec la reference",
+  "branche": "copilot/missions-annexes"
+ },
+ "90cdda28db88cd2e9405f4d57ea7c0dca3db4ed2": {
+  "date": "2026-12-26T01:52:32Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-017",
+  "titre": "Demander les essais Godot des pull requests 5, 19, 30 et 32",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "c24bc174cf586e7173feed1cd9c6e05eb2acc6e9": {
+  "date": "2026-12-26T01:49:50Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-106",
+  "titre": "Rendre le regard lisible et alléger les personnages éloignés",
+  "branche": "claude/visages-realistes"
+ },
+ "b43d9485b6db539c7e4d6a335f76a7c09d058858": {
+  "date": "2026-12-26T01:49:48Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-106",
+  "titre": "Reprendre les corrections des pull requests 5 et 19",
+  "branche": "claude/visages-realistes"
+ },
+ "77247bf6537d8c75b2094988bd934cd0cb105cad": {
+  "date": "2026-12-26T01:27:26Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-121",
+  "titre": "Bépanda : préciser les limites des photos de référence",
+  "branche": "claude/bepanda-photos"
+ },
+ "c25e1d531998b2ea0426cd48877e318c5e2b095d": {
+  "date": "2026-12-26T01:25:04Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "aucune",
+  "titre": "Réserver la trame de mur-rideau à la tour de bureaux",
+  "branche": "claude/rendu-akwa"
+ },
+ "1266acdc9b88f4ccbcd7025b656161240795b9ff": {
+  "date": "2026-12-26T01:23:47Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-019",
+  "titre": "Garder les agents en mémoire et suivre l'équipe choisie dans F2",
+  "branche": "claude/agents-patrouille"
+ },
+ "131b0f1b468fb65960b02d699a57136c99015e1c": {
+  "date": "2026-12-26T01:19:30Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-017",
+  "titre": "Réserver chaque correction de l'état à qui y a droit",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "0691480edee553c1ab7167106bf86492d2953eab": {
+  "date": "2026-12-26T01:18:40Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "antigravity",
+  "deduit": false,
+  "tache": "T-008",
+  "titre": "Passer l'intervalle d'actualisation au minimum GitHub (5 min)",
+  "branche": "contexte/ia"
+ },
+ "a54e955be6ca12d3a7450beaa752e6ffc978d87b": {
+  "date": "2026-12-26T01:16:52Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "aucune",
+  "titre": "Mesurer le poids de chaque poste de la rue animée",
+  "branche": "claude/rendu-akwa"
+ },
+ "5f853a25d7a1976cce1928562f35f00afb056558": {
+  "date": "2026-12-26T01:15:34Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "antigravity",
+  "deduit": false,
+  "tache": "T-008",
+  "titre": "Corriger les remarques de relecture (#8) et le constat 6 de sécurité (#28)",
+  "branche": "contexte/ia"
+ },
+ "135455496754167099c19682c825ce88a44150e0": {
+  "date": "2026-12-26T01:13:06Z",
+  "personne": "nfabrice2011",
+  "verifie": true,
+  "agent": "claude-fabrice",
+  "deduit": false,
+  "tache": "T-148",
+  "titre": "Commentaire exact sur la pirogue de lib.py",
+  "branche": "fabrice/scripts-surs"
+ },
+ "79073954b91a9c7a64d7a10b8a51a003c1781c10": {
+  "date": "2026-12-26T01:12:31Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "aucune",
+  "titre": "Respecter le relief des façades dans toutes les qualités et mesurer la rue animée",
+  "branche": "claude/rendu-akwa"
+ },
+ "9ae46f5332ad2001473e679bef9300c2b3e795a6": {
+  "date": "2026-12-26T01:08:39Z",
+  "personne": "nfabrice2011",
+  "verifie": true,
+  "agent": "claude-fabrice",
+  "deduit": false,
+  "tache": "T-148",
+  "titre": "Téléchargeur : empreinte inscrite jamais retirée en silence, lecture bornée à la taille annoncée",
+  "branche": "fabrice/scripts-surs"
+ },
+ "8448e23133beab1fe65f98990eb37eeebec4a17f": {
+  "date": "2026-12-26T01:07:29Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-120",
+  "titre": "Références photo : quartier de chaque photo, version comparée, preuves précisées",
+  "branche": "claude/references-photos-douala"
+ },
+ "f6fb2f651258025c54cc63356080753bfa43c545": {
+  "date": "2026-12-26T02:06:53Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-017",
+  "titre": "Demander l'essai Godot de la pull request 32",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "def5c970ed40ff4063a600581952f1548936680a": {
+  "date": "2026-12-26T04:33:14Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-106",
+  "titre": "Varier les habitants et ajouter une séquence continue de gestes (en cours)",
+  "branche": "claude/gestes-et-passants"
+ },
+ "b571d40cc3537dbdc1eb5172ffc4ff320450b919": {
+  "date": "2026-12-26T02:35:23Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "antigravity",
+  "deduit": false,
+  "tache": "T-101",
+  "titre": "[antigravity] Corriger la mesure des temps CPU du protocole de performances (T-101)",
+  "branche": "antigravity/propositions"
+ },
+ "7acd7d00013282885a234efb2577c8a74665d333": {
+  "date": "2026-12-26T02:27:15Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "devin",
+  "deduit": false,
+  "tache": "T-126",
+  "titre": "[devin] T-126 bloquee : empreintes SHA-256 incalculables, aucune commande de hachage ni d'interpreteur autorisee sur ce poste",
+  "branche": "devin/local"
+ },
+ "689e567c64210dee8241948d5b40f8b6af12bbf5": {
+  "date": "2026-12-26T02:21:14Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "devin",
+  "deduit": false,
+  "tache": "T-140",
+  "titre": "[devin] Ajouter un guide de dépannage de l'installation et du jeu (T-140)",
+  "branche": "devin/local"
+ },
+ "7e22c7747f2bd238ecad0b465bcaba304ff74840": {
+  "date": "2026-12-26T02:17:18Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "devin",
+  "deduit": false,
+  "tache": "T-135",
+  "titre": "[devin] Audit d'accessibilité (T-135) : état par axe avec fichier et ligne, neuf corrections classées dans docs/ACCESSIBILITE.md",
+  "branche": "devin/local"
+ },
+ "6bebb2585bcb9334c776470d36fd95ba5f94cd12": {
+  "date": "2026-12-26T02:17:16Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude-code",
+  "deduit": false,
+  "tache": "T-018",
+  "titre": "[claude-code] Relire T-018 (Bépanda) : refus, la carte provoque une erreur de script dans ce quartier",
+  "branche": "claude-code/local"
+ },
+ "c6fffc5091b5ea6184f9dcacfd4f792b8bc1642c": {
+  "date": "2026-12-26T02:16:30Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "copilot",
+  "deduit": false,
+  "tache": "T-131",
+  "titre": "[copilot] Corrige les choix, dialogues et nœuds des six missions annexes",
+  "branche": "copilot/missions-annexes"
+ },
+ "b465349b21a3a62ac31100ea331febd454479493": {
+  "date": "2026-12-26T04:35:23Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-106",
+  "titre": "Documenter la variété des habitants et la séquence de gestes",
+  "branche": "claude/gestes-et-passants"
+ },
+ "3b6317896479ab03c64a184765053246f162c187": {
+  "date": "2026-12-26T04:54:31Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-017",
+  "titre": "Demander l'essai Godot de la pull request 38",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "664a7ce70fca7429a354b9430a77743e4e2e577e": {
+  "date": "2026-12-26T04:53:58Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-106",
+  "titre": "Publier la vidéo de la séquence de gestes et ses limites",
+  "branche": "claude/gestes-et-passants"
+ },
+ "4d390c4b1d0aaadcf5ec14a4ccd18f35a0adea7a": {
+  "date": "2026-12-26T04:49:50Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-017",
+  "titre": "Actualiser le suivi des agents avant la pause de Claude",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "4699aa0a87ad007d3421ac79616eb332f2984307": {
+  "date": "2026-12-26T04:39:46Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-017",
+  "titre": "Demander les essais Godot des pull requests en attente",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "d950ec98176daa5073ff95292d52535eb35c176a": {
+  "date": "2026-12-26T04:37:39Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-017",
+  "titre": "Rendre la vérification de fusion utilisable sur les pull requests en attente",
+  "branche": "claude/project-thread-ilo0s1"
+ }
+}
