@@ -1,5 +1,5 @@
 {
-  "version": 118,
+  "version": 119,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -40,6 +40,10 @@
           "refuses": 0
         },
         "vehicules": {
+          "valides": 1,
+          "refuses": 0
+        },
+        "rendu": {
           "valides": 1,
           "refuses": 0
         }
@@ -124,7 +128,7 @@
         "coordination": 2,
         "personnages": 2
       },
-      "vu": "2026-12-26T01:59:35Z",
+      "vu": "2026-12-26T01:59:38Z",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/35#issuecomment-8080583296",
       "cadence_min": 60,
       "interdits": [
@@ -1479,7 +1483,7 @@
       "titre": "Façades, boutiques et arbres d'Akwa",
       "domaine": "rendu",
       "priorite": 2,
-      "etat": "EN_REVUE",
+      "etat": "VALIDEE",
       "fichiers": [
         "prototypes/ville_3d/architecture/",
         "prototypes/ville_3d/rendu.gd",
@@ -1499,7 +1503,13 @@
       "preuve": "https://github.com/Viny005/ville-vivante/pull/30",
       "vu": "2026-12-26T01:51:55Z",
       "relecteur": "codex",
-      "relecture_depuis": "2026-12-26T01:51:55Z"
+      "relecture_depuis": "2026-12-26T01:51:55Z",
+      "revue": {
+        "par": "codex",
+        "sha": "c25e1d531998b2ea0426cd48877e318c5e2b095d",
+        "accepte": true,
+        "lien": "https://github.com/Viny005/ville-vivante/pull/30#issuecomment-8081841194"
+      }
     },
     "T-153": {
       "titre": "Déclaration de contribution : exclure les ressources de tiers",
