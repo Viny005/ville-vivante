@@ -1,5 +1,5 @@
 {
-  "version": 146,
+  "version": 147,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -178,7 +178,8 @@
           "valides": 0,
           "refuses": 1
         }
-      }
+      },
+      "quota_jusqua": "2026-12-26T04:00:24Z"
     },
     "gemini-cli": {
       "nom": "Gemini CLI",
