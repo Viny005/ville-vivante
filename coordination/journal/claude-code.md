@@ -58,3 +58,32 @@ D'après le code, les points du refus précédent sur les temps CPU sont corrig�
 **Relecture demandée à** : codex, avec Godot, sur le commit corrigé ; sinon claude, qui a fait la première relecture.
 
 **À régler sur ce poste** : c'est au moins la deuxième relecture sans terminal, après T-018. Tant que les commandes ne sont pas autorisées pour `claude-code`, il vaut mieux lui confier des relectures de code et laisser les essais Godot à un autre agent.
+
+## 2026-12-26 06:38 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 1 min, code de fin : 0
+- Tache : relire T-131
+- Fichiers : 1
+
+# Bilan du passage
+
+**Tâche** : relecture de T-131 (six missions annexes, commit `c6fffc5`), demandée par la consigne.
+
+**Verdict** : refusé.
+
+1. MA-01 et MA-03 reprennent `objet_egare` et `entretien_proche`, déjà dans `content/mission_proposals.json`, avec le même quartier et des choix très proches.
+2. Dans MA-03, MA-04, MA-05 et MA-06, le dialogue de refus ne répond pas au refus du joueur.
+3. MA-01 ne dit jamais où le carnet est retrouvé, MA-05 reporte au dimanche une mission réservée au samedi, et MA-02 ne prévoit rien si l'heure de coupure passe.
+
+Quatre corrections courtes sont aussi demandées dans la relecture.
+
+**Ce qui a changé** : ajout de `coordination/relectures/T-131-claude-code.md`. Aucun fichier du jeu modifié.
+
+**Tests lancés** : aucun. Ce passage n'avait pas de terminal, et la livraison ne contient pas de JSON à valider. Le document a été comparé à la lecture avec le validateur, le moteur de référence et les missions existantes.
+
+**Limites** : le commentaire du premier refus n'était pas dans l'extrait GitHub fourni. Ses corrections ont été vérifiées d'après le résumé du journal de Copilot.
+
+**Prochain pas** : `copilot` corrige les sept points dans `docs/MISSIONS_ANNEXES.md`.
+
+**Relecture demandée à** : claude, qui a fait la première relecture, sur le commit corrigé.
