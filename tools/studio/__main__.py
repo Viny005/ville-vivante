@@ -143,7 +143,7 @@ def meme_code(lieu, sha, tete):
     if lieu.git("merge-base", "--is-ancestor", sha, tete).returncode:
         return False
     ecart = lieu.git("diff", "--name-only", "-z", "--no-renames", f"{sha}^{{commit}}", f"{tete}^{{commit}}", "--")
-    return ecart.returncode == 0 and set(chemins(ecart.stdout)) <= trace.FICHIERS_ETAT
+    return ecart.returncode == 0 and set(chemins(ecart.stdout)) <= trace.SANS_CODE
 
 
 def commit_publie(lieu, branche, sha):
@@ -196,7 +196,7 @@ def verifier_fusion(depot, lieu, etat, pr, agent):
             if not ancien or sha == ancien[2] and c["id"] > ancien[1]:
                 controles[c["nom"]] = (c["conclusion"], c["id"], sha)
     raisons = r.empechements(etat, pr, agent, detail, [(n, c[0]) for n, c in controles.items()], inchange,
-                             sorted(set(chemins(lieu.sur("diff", "--name-only", "-z", "--no-renames", f"{base}...{tete}"))) - trace.FICHIERS_ETAT))
+                             sorted(set(chemins(lieu.sur("diff", "--name-only", "-z", "--no-renames", f"{base}...{tete}"))) - trace.SANS_CODE))
     raisons += declaration(depot, detail)
     raisons += ["description : " + d for d in trace.manques(detail["body"], etat)]
     return tete, raisons

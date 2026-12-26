@@ -17,6 +17,7 @@ ACTIONS = ("reserver", "renouveler", "liberer", "terminer", "relire", "confier",
 OUTIL = re.compile(rf"^(Coordination : ({'|'.join(ACTIONS)})( +T-\w+)? +[a-z-]+|Journal : nouveaux envois|Surveillance des agents( : demandes publiées)?)$")
 NEUTRE = re.compile(r"(@users\.noreply\.github\.com|^noreply@(github|anthropic)\.com)$", re.I)
 FICHIERS_ETAT = {"coordination/etat.json", "coordination/traces.json", "coordination/JOURNAL.md"}
+SANS_CODE = FICHIERS_ETAT | {"coordination/essais.json"}   # demander un essai ne change pas le code relu
 CONDENSAT = re.compile(r"^Etat: ([0-9a-f]{64})$", re.M)
 CONDENSATS_DEPUIS = "2026-12-26T03:00:00Z"   # l'outil l'écrit depuis cette version
 ACQUITTE = re.compile(r"^signe-pour[ \t]*:[ \t]*([0-9a-f]{40})[ \t]*$", re.I | re.M)

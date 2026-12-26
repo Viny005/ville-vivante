@@ -613,6 +613,8 @@ class RelectureDeClaudeFabriceTests(unittest.TestCase):
             code = commit("jeu.gd", "un")
             tete = commit("coordination/etat.json", "{}")
             self.assertTrue(outil.meme_code(lieu, code, tete))
+            tete = commit("coordination/essais.json", "{}")
+            self.assertTrue(outil.meme_code(lieu, code, tete))
             for faux in ("HEAD", "tronc", code[:12], "--quiet", "", None, "f" * 40):
                 self.assertFalse(outil.meme_code(lieu, faux, tete), faux)
             lieu.sur("checkout", "-q", "-b", "cote", code)
