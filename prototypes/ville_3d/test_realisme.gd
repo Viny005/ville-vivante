@@ -6,7 +6,9 @@ const Visuels = preload("res://reglages_visuels.gd")
 const Config = preload("res://game_config.gd")
 const ANIMATIONS := ["Marche_1m05","Marche_1m40","Trot_3m20","Course_5m60","Marche_blesse","Repos","Conversation",
     "Salut","Telephone_main_droite","Danse","Conduite_voiture","Conduite_moto","Nage_crawl","Escalade",
-    "Chute_arriere","Se_relever","Besoin_de_secours","Impact_leger"]
+    "Chute_arriere","Se_relever","Besoin_de_secours","Impact_leger","Conduite_velo","Marche_charge_tete",
+    "Appel_telephone","Negociation","Rire","Assis","S_asseoir","Reparer","Pousser",
+    "Passager_moto","Arret_moto","Arret_velo"]
 var passed := 0
 var failed := 0
 
@@ -26,7 +28,7 @@ func frames(count: int) -> void:
         await physics_frame
 
 func run() -> void:
-    for modele: String in Visuels.ADULTES.keys()+["junior_ecolier"]:
+    for modele: String in Visuels.ADULTES.keys()+Visuels.AGENTS.keys()+Visuels.HABITANTS.keys():
         var essai: Node3D = Personnage.new()
         root.add_child(essai)
         var complet: bool = Personnage.disponible(modele) and essai.installer(modele)
@@ -35,6 +37,10 @@ func run() -> void:
                 complet = complet and essai.lecteur.has_animation(nom)
             complet = complet and essai._visages.size()>=3 and essai.squelette.find_bone("hand_r")>=0 and essai.bras_telephone._poses.size()>=15
         check(complet,"modèle humain complet : "+modele)
+        if modele in Visuels.AGENTS:
+            var pieces := ["insigne","cocarde","matricule","ecusson_l","ecusson_r","casquette","ceinturon"].filter(func(nom):
+                return essai.squelette.find_children("*_"+{"casquette":"calotte"}.get(nom,nom)+"*","MeshInstance3D",true,false).is_empty())
+            check(pieces.is_empty(),"uniforme et insigne fictifs complets : "+modele)
         essai.free()
     test_vehicules()
     test_reglages()
@@ -47,15 +53,39 @@ func test_vehicules() -> void:
         var essai: Node3D = Vehicule.new()
         root.add_child(essai)
         check(essai.installer(modele,Color("#7a1f2b"),"VV 0007"),"véhicule détaillé : "+modele)
-        check(essai._roues.size()==4 and essai._stop!=null and essai._phare!=null,"roues et feux : "+modele)
-        essai.appliquer_degats(&"front",.4)
-        check(not essai.vitre_cassee(&"front") and essai.piece("parebrise").material_override==null,"pare-brise intact sous le seuil : "+modele)
-        essai.appliquer_degats(&"front",.9)
-        check(essai.piece("parebrise").material_override!=null and essai.piece("lunette").material_override==null,"bris localisé : "+modele)
-        essai.regler_feux(false,true)
-        check(essai._phare.emission_energy_multiplier==0.0,"phares éteints après un choc avant : "+modele)
-        essai.appliquer_degats(&"front",0.0)
-        check(essai.piece("parebrise").material_override==null,"réparation visible : "+modele)
+        var deux_roues: bool = essai.genre in ["moto_taxi","velo"]
+        check(essai._roues.size()==(2 if deux_roues else 4) and essai._stop!=null and (essai._phare!=null or modele=="velo"),"roues et feux : "+modele)
+        check(essai.asseoir("passant_joel") and essai.conducteur.lecteur.current_animation==essai.gabarit.pose,"conducteur dans la bonne pose : "+modele)
+        if essai.gabarit.has("plafond"):
+            check(essai._place.y+essai.conducteur.hauteur_tete()<=essai.gabarit.plafond+.01,"tête du conducteur sous le toit : "+modele)
+        if modele=="velo":
+            essai.rouler(Vehicule.Gabarits.DEVELOPPEMENT_VELO*.25)
+            check(is_equal_approx(essai.piece("pedalier").rotation.x,TAU*.25) and absf(essai.conducteur.lecteur.current_animation_position-.3)<.01,"jambes et pédalier synchronisés")
+        if not deux_roues:
+            var arriere: bool = essai.piece("lunette")!=null
+            essai.appliquer_degats(&"front",.4)
+            check(not essai.vitre_cassee(&"front") and essai.piece("parebrise").material_override==null,"pare-brise intact sous le seuil : "+modele)
+            essai.appliquer_degats(&"front",.9)
+            check(essai.piece("parebrise").material_override!=null and (not arriere or essai.piece("lunette").material_override==null),"bris localisé : "+modele)
+            essai.regler_feux(false,true)
+            check(essai._phare.emission_energy_multiplier==0.0 and not essai._faisceau.visible,"phares éteints après un choc avant : "+modele)
+            essai.appliquer_degats(&"front",0.0)
+            check(essai.piece("parebrise").material_override==null,"réparation visible : "+modele)
+        essai.appliquer_degats(&"right",.5)
+        check(essai._peintures.size()>0 and essai._peintures[0].material_overlay!=null,"rayures visibles : "+modele)
+        essai.appliquer_degats(&"right",0.0)
+        check(essai._peintures[0].material_overlay==null,"rayures effacées après réparation : "+modele)
+        essai.signaler_panne(true,true)
+        essai.descendre(Vector3(-1.5,0,0),0.0,&"Appel_telephone",true)
+        check(essai._triangle.visible and essai._fumee.emitting and essai.conducteur.telephone.visible,"panne signalée : "+modele)
+        essai.signaler_panne(false,false)
+        essai.remonter()
+        check(not essai._triangle.visible and essai.conducteur.position==essai._place,"conducteur remonté : "+modele)
+        if modele=="moto_taxi":
+            check(essai.prendre_passager("passante_estelle") and essai.passager.lecteur.current_animation==&"Passager_moto","client à l'arrière de la moto-taxi")
+        if modele!="velo":
+            essai.regler_feux(false,true)
+            check(essai._faisceau.visible,"faisceau de nuit : "+modele)
         essai.free()
 
 func test_reglages() -> void:
@@ -66,6 +96,11 @@ func test_reglages() -> void:
     var brouillon := config.data.duplicate(true)
     brouillon.modules.vehicules.flotte[1].plaque = "DLA 12 A"
     check(config.apply(brouillon) and config.data.modules.vehicules.flotte[1].plaque=="DLA 12 A","plaque fictive modifiable")
+    brouillon = config.data.duplicate(true)
+    brouillon.modules.vehicules.flotte[1].erase("modele")
+    check(config.apply(brouillon) and config.data.modules.vehicules.flotte[1].modele=="voiture","ancienne flotte sans genre acceptée")
+    brouillon.modules.vehicules.flotte[1].modele = "avion"
+    check(not config.apply(brouillon),"genre de véhicule inconnu refusé")
     var valide := config.data.duplicate(true)
     for cas in [["distance",-1],["glass_threshold",2],["protagonists",["maya","idriss","junior_ecolier"]],["people","oui"]]:
         brouillon = valide.duplicate(true)
@@ -105,6 +140,20 @@ func test_monde() -> void:
     car.position = maya.position+Vector3(0,0,70)
     world.update_detail()
     check(not car.realiste.visible,"silhouette simple au loin")
+    var passant = world.pedestrians.people[0]
+    passant.global_position = maya.global_position+Vector3(0,0,-1.8)
+    passant.montrer_detail(true)
+    world.croiser_regards()
+    check(maya.realiste.regard.cible!=null and passant.realiste.regard.cible!=null,"regards croisés entre personnes proches")
+    var assis = world.pedestrians.par_id.nadine
+    assis.montrer_detail(true)
+    var porteuse = world.pedestrians.par_id.claudine
+    porteuse.montrer_detail(true)
+    for _i in 5:
+        await physics_frame
+        world.pedestrians.tick(1.0/60.0)
+    check(assis.realiste.lecteur.current_animation==&"Assis" and assis.realiste.tabouret.visible,"conversation assise sur un tabouret")
+    check(porteuse.realiste.bassine!=null and porteuse.realiste.bassine.visible,"bassine portée sur la tête")
     world.toggle_config_editor()
     world.config_editor.visual_fields.people.button_pressed = false
     var choix: Dictionary = world.config_editor.collect()
@@ -114,6 +163,74 @@ func test_monde() -> void:
     check(maya.realiste==null and maya.hips.visible,"retour aux silhouettes depuis l'atelier F2")
     var voiture = world.traffic.vehicles[1]
     check(is_equal_approx(world.traffic.reglages.flotte[1].vitesse,36.0) and voiture.plate_labels[0].text=="VV 777","vitesse et plaque modifiées depuis l'atelier")
-    check(voiture.realiste!=null and world.traffic.vehicles.size()==6,"nouvelle flotte habillée avec les modèles détaillés")
+    check(voiture.realiste!=null and world.traffic.vehicles.size()==world.traffic.reglages.flotte.size(),"nouvelle flotte habillée avec les modèles détaillés")
+    # Matières détaillées : posées sur chaque personnage, dosées et coupées depuis F2.
+    var Matieres = preload("res://apparence/matieres.gd")
+    var apparence: Dictionary = Matieres.Reglages.defaults()
+    var portees := func(corps: Node3D) -> Dictionary:
+        var vues := {}
+        for maille: MeshInstance3D in corps.find_children("*","MeshInstance3D",true,false):
+            for i in maille.get_surface_override_material_count():
+                var m := maille.get_surface_override_material(i) as ShaderMaterial
+                if m!=null:
+                    vues[m.shader] = m
+        return vues
+    maya = world.characters[0]
+    maya.habiller("maya")
+    var vues: Dictionary = portees.call(maya.realiste)
+    check([Matieres.PEAU,Matieres.OEIL,Matieres.CHEVEUX,Matieres.TISSU].all(func(s): return vues.has(s)),"peau, yeux, sourcils et tissu détaillés")
+    var Cast = preload("res://residents/street_cast.gd")
+    var qui := func(corps: String, age: int) -> String: return Cast.modele_pour({"id":1,"corps":corps,"age":age,"niveau":1,"mineur":age<18})
+    check([qui.call("f",10),qui.call("h",10),qui.call("f",16),qui.call("h",16),qui.call("f",70)]==["mireille_ecoliere","junior_ecolier","lyceenne_aicha","lyceen_boris","mami_rose"],"un modèle de son âge pour chaque habitant")
+    var jumeaux: Array = []
+    for i in 3:
+        var p: Node3D = preload("res://personnage_realiste.gd").new()
+        world.add_child(p)
+        p.installer("lyceen_boris" if i==2 else "passant_joel")
+        p.varier(5+i)
+        jumeaux.append(p)
+    var vu := func(p: Node3D, quoi: StringName) -> float: return p.squelette.find_children("*","MeshInstance3D",true,false)[0].get_instance_shader_parameter(quoi)
+    check(vu.call(jumeaux[0],&"virage")!=vu.call(jumeaux[1],&"virage") and jumeaux[0].scale!=jumeaux[1].scale,"deux habitants du même modèle se distinguent")
+    check(vu.call(jumeaux[2],&"virage")==0.0,"l'uniforme scolaire garde ses couleurs")
+    var bouches: Array = [jumeaux[0],jumeaux[1]]
+    bouches[1].position = Vector3(1.2,0,0)
+    for i in 2:
+        bouches[i].regarder(bouches[1-i].global_position)
+        bouches[i].suivre(0.0,&"Conversation",false,false,false)
+    check(bouches[0].a_la_parole()!=bouches[1].a_la_parole(),"en conversation, une personne parle et l'autre écoute")
+    bouches[0].suivre(0.0,&"Repos",false,false,true)
+    bouches[0].regarder(Vector3(9,1,9))
+    check(bouches[0].regard.cible.distance_to(bouches[0].global_position)<2.0,"téléphone en main, le regard descend vers l'écran")
+    for p in jumeaux:
+        p.free()
+    var barbu: Node3D = preload("res://personnage_realiste.gd").new()
+    world.add_child(barbu)
+    barbu.installer("idriss")
+    var bornes := func() -> Array:
+        var pres := barbu.find_children("*_barbe","MeshInstance3D",true,false)
+        var loin := barbu.find_children("*_barbe_loin","MeshInstance3D",true,false)
+        return [pres[0].visibility_range_end,loin[0].visibility_range_begin] if pres.size()==1 and loin.size()==1 else []
+    check(bornes.call()==[8.0,8.0],"de loin, une barbe allégée remplace la barbe complète")
+    apparence.distance_details = 12.0
+    Matieres.regler(apparence,world.get_tree())
+    check(bornes.call()==[12.0,12.0],"distance des détails réglable dans F2")
+    barbu.free()
+    apparence.grain_peau = 1.5
+    Matieres.regler(apparence,world.get_tree())
+    check(is_equal_approx(vues[Matieres.PEAU].get_shader_parameter("grain"),1.5),"grain de peau réglable")
+    apparence.actif = false
+    Matieres.regler(apparence,world.get_tree())
+    check(portees.call(maya.realiste).is_empty(),"matières d'origine rendues quand l'option est coupée")
+    Matieres.regler(Matieres.Reglages.defaults(),world.get_tree())
+    check(portees.call(maya.realiste).size()==vues.size(),"matières détaillées remises")
+    # « Conducteurs visibles » : le client de la moto-taxi suit l'option, dans les deux sens.
+    var visuels: Dictionary = world.configuration.data.visuals.duplicate(true)
+    var moto = world.traffic.vehicles.filter(func(v): return v.genre=="moto_taxi" and v.direction>0)[0]
+    var suivi := []
+    for visible in [true,false,true]:
+        visuels.drivers = visible
+        world.traffic.configurer(visuels)
+        suivi.append(moto.realiste.passager!=null and moto.realiste.conducteur!=null if visible else moto.realiste.passager==null and moto.realiste.conducteur!=null)
+    check(suivi==[true,true,true],"client de moto-taxi retiré puis remis avec l'option F2")
     world.queue_free()
     await frames(2)

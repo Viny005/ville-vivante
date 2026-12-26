@@ -6,7 +6,13 @@ const ADULTES := {"maya":"Maya","idriss":"Idriss","nadia":"Nadia","barthelemy_ta
     "ngo_vendeuse":"Mama Ngo","rodrigue_bendskineur":"Rodrigue","tchoumi_affaires":"M. Tchoumi",
     "eboa_notable":"Papa Eboa","passante_estelle":"Estelle","passante_sandrine":"Sandrine",
     "passante_claudine":"Claudine","passante_nadine":"Nadine","passant_joel":"Joël","passant_armand":"Armand"}
-const VEHICULES := {"taxi":"Taxi jaune","berline":"Berline"}
+## Hors du choix des protagonistes : tenue fictive réservée aux patrouilles.
+const AGENTS := {"patrouille_femme":"Agente de patrouille","patrouille_homme":"Agent de patrouille"}
+## Habitants seulement : enfants, adolescents et anciens.
+const HABITANTS := {"junior_ecolier":"Junior, écolier","mireille_ecoliere":"Mireille, écolière","lyceen_boris":"Boris, lycéen",
+    "lyceenne_aicha":"Aïcha, lycéenne","mami_rose":"Mami Rose, grand-mère"}
+const VEHICULES := {"taxi":"Taxi jaune","berline":"Berline","tout_terrain":"4x4","camion":"Camion",
+    "moto_taxi":"Moto-taxi","velo":"Vélo"}
 ## Plaque, peinture, vitesse et solidité : voir reglages/vehicules.gd.
 
 static func defaults() -> Dictionary:

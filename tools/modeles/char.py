@@ -17,7 +17,8 @@ def groups():
     return _groups
 def hexrgb(h): return np.array([int(h[i:i+2], 16)/255 for i in (1, 3, 5)])
 def tint(src, dst, col=(1, 1, 1), gamma=1., sat=1., size=None, seed=0):
-    im = Image.open(src); al = im.getchannel('A') if im.mode in ('RGBA', 'LA') else None
+    im = Image.open(src); im = im.convert('RGBA') if im.mode == 'P' and 'transparency' in im.info else im   # sinon la découpe des poils est perdue
+    al = im.getchannel('A') if im.mode in ('RGBA', 'LA') else None
     if size: im = im.resize((size, size), Image.LANCZOS); al = al.resize((size, size)) if al else None
     a = np.asarray(im.convert('RGB')).astype(np.float32)/255
     l = a.mean(2, keepdims=True); a = l+(a-l)*sat
@@ -43,6 +44,9 @@ def skin_maps(jpg, name, age):
     nrm(det*(.55+age/90)+pores, 1.5).save(p, quality=93)
     rough = np.clip(.57+n2*.035+np.clip(-n1-.6, 0, 2)*.05-det*.25, .3, .8)
     Image.fromarray((np.stack([np.ones_like(rough), rough, rough*0], 2)*255).astype(np.uint8)).save(q, quality=92)
+    c_ = np.asarray(Image.open(jpg).convert('RGB')).astype(np.float32); S_ = c_.shape[0]; g1, g2, g3 = noise(38), noise(11), noise(2.2); g1, g2, g3 = [(g-g.mean())/g.std() for g in (g1, g2, g3)]
+    t_ = np.stack([1+.030*g1+.016*g2, 1+.018*g1+.020*g2, 1+.006*g1+.022*g2], 2)*(1-np.clip(g3-2.1, 0, 1)*.16*(.4+age/60))[..., None]*(1+pores*1.1)[..., None]
+    if t_.shape[0] == S_: Image.fromarray(np.clip(c_*t_, 0, 255).astype(np.uint8)).save(jpg, quality=93)
     return p, q
 def mat(name, img, rough=.6, normal=None, orm=None, alpha=False, sss=0, coat=0, two=False, nstr=1., spec=.5):
     m = bpy.data.materials.new(name); m.use_nodes = True; nt = m.node_tree; b = nt.nodes['Principled BSDF']
@@ -155,6 +159,11 @@ def build(d):
     bpy.ops.object.mode_set(mode='OBJECT')
     # corps
     s = d['peau']; jpg = tint(TEX+f"skin_{s['base']}{'_bare' if s.get('bare') else ''}.jpg", OUT+n+'_peau', s.get('teinte', (1, 1, 1)), s.get('gamma', 1), s.get('sat', 1))
+    if d.get('barbe'):
+        import hair, poils; poils.fond(jpg, hair.beard(), .66*(1-.6*d['barbe'].get('gris', 0)))
+    import poils as _p
+    pb = P0[d['sourcils']][0]; ds = np.zeros(len(c)); iv = np.nonzero(np.abs(c[:13380]-pb.mean(0)).max(1) < 1.2)[0]; ds[iv] = np.exp(-(np.linalg.norm(c[iv, None]-pb[None], axis=2).min(1)/.055)**2)
+    _p.fond(jpg, ds, .42*(1-.7*(d.get('poil', (0,))[0] > 1)))   # base des sourcils
     nm, orm = skin_maps(jpg, n, d['macro'][1])
     keep = np.zeros(19158, bool); keep[:13380] = True
     for k in d['pieces']: keep[fitp[k][1]['deleteVerts']] = False
@@ -174,6 +183,10 @@ def build(d):
             nmf = k.replace('shoes_', 'outfit_').replace('hat_', 'outfit_')+'_normal.jpg'; nmf = TEX+nmf if os.path.exists(TEX+nmf) else None
             if t is None:
                 b = k.replace('shoes_', 'outfit_').replace('hat_', 'outfit_'); t = TEX+b+('.jpg' if os.path.exists(TEX+b+'.jpg') else '.png')
+            if k.startswith('outfit'):
+                import plis
+                p_, r_, w_ = P0[k]; Wk = (WW[r_]*np.abs(w_)[..., None]).sum(1); Wk /= np.maximum(Wk.sum(1, keepdims=True), 1e-6)
+                t, nmf = plis.appliquer(p_, Wk, WN, fitp[k][1], t, nmf, OUT+n+'_tissu', .45 if 'suit' in k and 'toigo' in k else .8 if 'tunic' in k else 1., uni='tunic' not in k)
             return mat(n+'_'+k.split('_', 1)[1], t, d.get('rug', {}).get(k, .85 if k.startswith('outfit') else .5), nmf, two=True, spec=.3 if k.startswith('outfit') else .5)
         MAT[k] = f
     for k, (m, a) in fitp.items():

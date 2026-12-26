@@ -116,7 +116,7 @@ func workshop() -> void:
     e.montrer("vehicules")
     var avant_retour: int = e.collect().modules.vehicules.flotte.size()
     e._retablir_page()
-    check(avant_retour==6 and JSON.stringify(e._extrait(e.collect(),"vehicules"))==JSON.stringify(e._extrait(Config.defaults(),"vehicules")) and e.collect().events[0].start<0,"page de module rétablie seule")
+    check(avant_retour==Config.defaults().modules.vehicules.flotte.size() and JSON.stringify(e._extrait(e.collect(),"vehicules"))==JSON.stringify(e._extrait(Config.defaults(),"vehicules")) and e.collect().events[0].start<0,"page de module rétablie seule")
     world.close_config_editor()
     var passant: CharacterBody3D = world.pedestrians.par_id.joel
     var lieu: Vector3 = passant.position
@@ -148,7 +148,7 @@ func workshop() -> void:
     await edit(func(d):
         d.modules.vehicules.flotte.append({"id":"ligne_7","plaque":"VV 0077","couleur":"#22aa66","taxi":true,"sens":"nord","vitesse":25.0,"reprise":2.0,"freinage":5.0,"solidite":100})
         d.modules.vehicules.flotte.remove_at(5))
-    check(world.traffic.vehicles.size()==6 and world.traffic.vehicles[5].plate_id=="VV 0077","véhicule ajouté, véhicule retiré")
+    check(world.traffic.vehicles.size()==world.traffic.reglages.flotte.size() and world.traffic.vehicles[-1].plate_id=="VV 0077","véhicule ajouté, véhicule retiré")
     await frames(60)
     check(world.traffic.vehicles.all(func(v): return absf(v.position.z)<=83.0),"nouvelle flotte en circulation")
     # Un habitant sur la chaussée compte aussi quand la flotte est refaite.
@@ -157,6 +157,24 @@ func workshop() -> void:
     var occupee: float = habitant.position.z
     await edit(func(d): d.modules.vehicules.flotte[0].plaque = "VV 0099")
     check(world.traffic.vehicles.all(func(v): return absf(v.position.x+2.15)>1.6 or absf(v.position.z-occupee)>4.0),"aucun véhicule posé sur un habitant")
+    # Même garantie pour un agent de patrouille, puis pour une voie saturée d'agents.
+    habitant.position = Vector3(7.5,habitant.position.y,-61)
+    world.patrol._enter(world.actor().global_position)
+    var agent: CharacterBody3D = world.patrol.people[0]
+    agent.position = Vector3(-2.15,.12,-61)
+    world.configuration.data.modules.vehicules.flotte[0].plaque = "VV 0098"
+    world.apply_modules()
+    check(world.traffic.vehicles.all(func(v): return v.en_attente or absf(v.position.x-agent.position.x)>1.6 or absf(v.position.z-agent.position.z)>4.0),"aucun véhicule posé sur un agent de patrouille")
+    for i in 41:
+        world.patrol._enter(world.actor().global_position)
+        world.patrol.people[-1].position = Vector3(-2.15,.12,-82.0+i*4.0)
+    world.configuration.data.modules.vehicules.flotte[0].plaque = "VV 0097"
+    world.apply_modules()
+    var voie: Array = world.traffic.vehicles.filter(func(v): return absf(v.position.x+2.15)<.5)
+    var autre: Array = world.traffic.vehicles.filter(func(v): return absf(v.position.x+2.15)>=.5)
+    check(not voie.is_empty() and voie.all(func(v): return v.en_attente) and autre.any(func(v): return not v.en_attente),"voie occupée par des agents : les véhicules attendent, l'autre voie roule")
+    for a in world.patrol.agents.duplicate():
+        world.patrol._leave(a)
     # Les tests tournent sans profil : rien n'a été écrit chez le joueur.
     await edit(func(d): d.modules = Registre.defaults())
 
