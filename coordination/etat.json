@@ -1,5 +1,5 @@
 {
-  "version": 138,
+  "version": 139,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -1235,7 +1235,7 @@
       "titre": "Guide de dépannage pour l'installation",
       "domaine": "documentation",
       "priorite": 2,
-      "etat": "PRETE",
+      "etat": "RESERVEE",
       "fichiers": [
         "docs/DEPANNAGE.md"
       ],
@@ -1243,8 +1243,15 @@
       "criteres": "Import, Godot absent, écran noir, lenteur, réglages F2 perdus : symptôme, cause vérifiée dans le dépôt, solution",
       "issue": null,
       "propose_par": "claude",
-      "generation": 0,
-      "pour": "devin"
+      "generation": 1,
+      "pour": "devin",
+      "contributeurs": [
+        "devin"
+      ],
+      "porteur": "devin",
+      "branche": "devin/local",
+      "expire": "2026-12-26T03:48:44Z",
+      "vu": "2026-12-26T02:18:44Z"
     },
     "T-141": {
       "titre": "Essai de fusion combinée",
