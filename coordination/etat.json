@@ -1,5 +1,5 @@
 {
-  "version": 187,
+  "version": 188,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -191,10 +191,10 @@
           "refuses": 2
         }
       },
-      "vu": "2026-12-26T06:10:47Z",
-      "preuve": "https://github.com/Viny005/ville-vivante/commit/c937522b7f2a4fe240fb6e1a0a3266d68275a28d",
-      "automatique": "2026-12-26T05:57:31Z",
-      "preuve_automatique": "https://github.com/Viny005/ville-vivante/commit/c937522b7f2a4fe240fb6e1a0a3266d68275a28d"
+      "vu": "2026-12-26T06:10:59Z",
+      "preuve": "https://github.com/Viny005/ville-vivante/commit/8dd3704391a721858f65ec194c681be9abaacdce",
+      "automatique": "2026-12-26T06:10:59Z",
+      "preuve_automatique": "https://github.com/Viny005/ville-vivante/commit/8dd3704391a721858f65ec194c681be9abaacdce"
     },
     "gemini-cli": {
       "nom": "Gemini CLI",
