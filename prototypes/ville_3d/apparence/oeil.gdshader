@@ -10,15 +10,23 @@ void fragment() {
     if (t.a < .5) { discard; }
     float clair = dot(t.rgb, vec3(.33));
     float blanc = smoothstep(.055, .10, clair);
-    // Repère du monde : le haut du globe est à l'ombre de la paupière et des cils.
-    vec3 n = (INV_VIEW_MATRIX * vec4(NORMAL, 0.0)).xyz;
-    float ombre = mix(.34, 1.0, smoothstep(.62, -.12, n.y)) * mix(.62, 1.0, smoothstep(-.80, -.30, n.y));
+    // Hauteur sur le globe, -1 à 1, lue dans la texture et non dans le monde : l'ombre
+    // reste sous la paupière du haut quand la tête penche. Un œil de chaque côté de la diagonale.
+    float haut = clamp(((UV.x > UV.y ? .28 : .677) - UV.y) * 2.7, -1.0, 1.0);
+    float ombre = mix(.34, 1.0, smoothstep(.62, -.12, haut)) * mix(.62, 1.0, smoothstep(-.80, -.30, haut));
     vec3 globe = t.rgb * vec3(1.75, 1.62, 1.50);
-    // Pupille noire, iris brun nettement plus clair, bord foncé : le regard se lit
-    // même dans l'ombre d'une visière.
-    float pupille = 1.0 - smoothstep(.0015, .006, clair);
-    vec3 brun = min(mix(vec3(clair), t.rgb, .42) * vec3(5.2, 4.1, 3.0) + vec3(.030, .018, .009), vec3(.17, .105, .062));
-    vec3 iris = mix(brun, vec3(.001), pupille) * mix(1.0, 1.35, smoothstep(.25, -.35, n.y));
+    // La texture d'origine n'a pas de pupille : iris presque noir et uni. Elle est
+    // dessinée ici, avec les fibres de l'iris et son anneau sombre au bord.
+    vec2 d = (UV - (UV.x > UV.y ? vec2(.7046, .2983) : vec2(.2890, .7107))) / .111;
+    float r = length(d);
+    float a = atan(d.y, d.x);
+    float fibres = sin(a * 31.0 + sin(a * 7.0) * 2.0 + r * 3.0) * .5 + sin(a * 53.0 - r * 5.0) * .3 + sin(a * 13.0 + 1.7) * .4;
+    fibres *= smoothstep(.12, .02, fwidth(r));
+    vec3 iris = mix(vec3(.030, .014, .007), vec3(.068, .034, .017), smoothstep(.95, .42, r)) * (1.0 + .30 * fibres);
+    iris *= mix(1.0, .22, smoothstep(.80, 1.0, r));
+    iris *= mix(1.0, 1.3, smoothstep(.25, -.35, haut));
+    float flou = max(fwidth(r), .04);
+    iris = mix(vec3(.0015), iris, smoothstep(.36 - flou, .36 + flou, r));
     // L'iris, transparent en vrai, garde plus de lumière que le blanc sous la paupière.
     ALBEDO = mix(iris * mix(ombre, 1.0, .5), globe * ombre, blanc);
     AO = ombre;

@@ -11,12 +11,17 @@ Vraies captures Godot 4.8 en Forward+, sur un banc d'essai : même caméra, mêm
 
 Vraie rue du jeu en mode Compatibility, passants placés pour la photo, exposition réduite pour ce mode.
 
+![Yeux, tête droite puis penchée à 45°](visuels/personnages-vehicules/yeux-tete-penchee.jpg)
+
+L'ombre de la paupière suit la tête quand elle penche. Le reflet du ciel, lui, reste orienté vers le ciel. Lumière du
+banc volontairement forte sur cette image. « Avant » y désigne la première version de cette même pull request.
+
 | Élément | Avant | Maintenant |
 |---|---|---|
 | Sourcils, chignon | Formes noires pleines : la transparence des poils était perdue à la fabrication | Poils découpés, peau légèrement ombrée dessous |
 | Barbes | Taches ou mousse | 8 000 à 11 000 poils plantés dans la peau, qui suivent les expressions |
 | Peau | Lisse de près | Pores, sillons et marbrures, brillance plus faible dans les creux |
-| Yeux | Iris gris, blanc uniforme | Iris brun distinct de la pupille, blanc adouci, ombre de la paupière, reflet de la cornée |
+| Yeux | Iris gris, blanc uniforme | Pupille, fibres et bord sombre de l'iris dessinés par le programme (la texture d'origine n'en a pas), blanc adouci, ombre de la paupière, reflet de la cornée |
 | Tissus | Surface unie | Jersey, toile ou serge selon le vêtement, léger duvet en lumière rasante |
 
 - `matieres.gd` choisit la matière d'après la fin du nom : `_peau`, `_yeux`, `_sourcils`, `_cheveux` ou le vêtement. Une
