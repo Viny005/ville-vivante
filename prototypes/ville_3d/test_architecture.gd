@@ -58,6 +58,18 @@ func run() -> void:
 				triangles += int(noeud.mesh.surface_get_array_index_len(i)/3.0)
 				if noeud.mesh.surface_get_material(i)==null or noeud.mesh.surface_get_material(i).resource_name.is_empty():
 					incorrects.append(fichier+" matière")
+			if fichier.get_basename() in ["palmier_a","palmier_b","bananier","tour_bureaux_vitree"]:
+				continue # Habillés sans ce rang : palmes continues, mur-rideau tramé.
+			for i in noeud.mesh.get_surface_count():
+				var matiere: Material = noeud.mesh.surface_get_material(i)
+				if matiere==null or not (matiere.resource_name in Architecture.VITRES+["interieur","panneau","feuille"]):
+					continue
+				# Les shaders de fenêtre et de feuille lisent un rang tous les quatre sommets.
+				var indices: PackedInt32Array = noeud.mesh.surface_get_arrays(i)[Mesh.ARRAY_INDEX]
+				for t in range(0,indices.size(),3):
+					if indices[t]>>2!=indices[t+1]>>2 or indices[t]>>2!=indices[t+2]>>2:
+						incorrects.append(fichier+" ordre des sommets "+matiere.resource_name)
+						break
 		if maillages.is_empty() or triangles<50 or triangles>30000:
 			incorrects.append(fichier+" "+str(triangles))
 		instance.free()
@@ -82,6 +94,23 @@ func run() -> void:
 		await physics_frame
 	var archi = world.city.architecture
 	check(archi!=null and archi.panneaux.size()==17,"17 immeubles et leurs enseignes en place")
+	var surfaces_avant := 0
+	var surfaces_apres := 0
+	for source: Mesh in archi._maillages:
+		var parts: Array = archi._maillages[source]
+		if parts[1]!=null:
+			surfaces_avant += source.get_surface_count()
+			surfaces_apres += parts[0].get_surface_count()+parts[1].get_surface_count()
+	check(surfaces_avant>0 and surfaces_apres<surfaces_avant*.75,"petites pièces réunies : %d surfaces au lieu de %d" % [surfaces_apres,surfaces_avant])
+	var ordinaire: ShaderMaterial = archi._vitres.get("vitre_a:bureaux")
+	var tour: Array = archi._vitres.keys().filter(func(c: String) -> bool: return c.ends_with(":bureaux:tour"))
+	check(ordinaire!=null and ordinaire.get_shader_parameter("trame")==0.0 and not tour.is_empty() and tour.all(func(c: String) -> bool: return c.begins_with("interieur") or archi._vitres[c].get_shader_parameter("trame")==1.0),"trame de mur-rideau réservée à la tour")
+	archi.regler_rendu(0,false,.2)
+	var bas: bool = archi._petites.all(func(n: MeshInstance3D) -> bool: return n.visibility_range_end>0.0 and n.cast_shadow==GeometryInstance3D.SHADOW_CASTING_SETTING_OFF)
+	bas = bas and archi._vitres.values().all(func(m: ShaderMaterial) -> bool: return m.get_shader_parameter("detail")==0.0)
+	archi.regler_rendu(3,true,.55)
+	var haut: bool = archi._petites.all(func(n: MeshInstance3D) -> bool: return n.visibility_range_end==0.0 and n.cast_shadow==GeometryInstance3D.SHADOW_CASTING_SETTING_ON)
+	check(not archi._petites.is_empty() and bas and haut,"qualité basse allégée, qualité ultra complète")
 	var textes: Array = archi.panneaux.map(func(p: Label3D) -> String: return p.text)
 	textes.sort()
 	var attendus := Config.DEFAULT_SIGNS.duplicate()
@@ -111,12 +140,12 @@ func run() -> void:
 	regler_heure.call(17*60)
 	check(world.sun.basis.z.x<-.5 and world.sun.light_color.b<.8,"soleil à l'ouest et doré le soir")
 	regler_heure.call(13*60)
-	check(archi._vitres["vitre_a:commerces"].emission_energy_multiplier==0.0,"fenêtres éteintes le jour")
+	check(float(archi._vitres["vitre_a:commerces"].get_shader_parameter("allumage"))==0.0,"fenêtres éteintes le jour")
 	regler_heure.call(20*60)
-	check(archi._vitres["vitre_a:commerces"].emission_energy_multiplier>.3,"fenêtres allumées le soir")
+	check(float(archi._vitres["vitre_a:commerces"].get_shader_parameter("allumage"))>.3,"fenêtres allumées le soir")
 	world.conditions.schedule_event("commerces","power",20*60,30)
 	regler_heure.call(20*60+5)
-	check(archi._vitres["vitre_a:commerces"].emission_energy_multiplier==0.0 and archi._vitres["vitre_a:bureaux"].emission_energy_multiplier>.3,"coupure limitée au secteur")
+	check(float(archi._vitres["vitre_a:commerces"].get_shader_parameter("allumage"))==0.0 and float(archi._vitres["vitre_a:bureaux"].get_shader_parameter("allumage"))>.3,"coupure limitée au secteur")
 	world.configuration.data.weather.mode = "storm"
 	regler_heure.call(12*60)
 	check(float(archi._facades.values()[0].get_shader_parameter("humidite"))>.4,"façades mouillées par la pluie")
