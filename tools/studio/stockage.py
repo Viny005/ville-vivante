@@ -7,8 +7,11 @@ import os
 import random
 import subprocess
 import tempfile
+import threading
 import time
 from pathlib import Path
+
+from tools.studio.regles import Refus, valider
 
 
 class Conflit(Exception):
@@ -67,9 +70,17 @@ class Git:
             raise RuntimeError(f"git {arguments[0]} : {r.stderr.strip()}")
         return r.stdout
 
+    def recuperer(self, branche, nom):
+        """Rend le commit d'une branche du serveur. FETCH_HEAD, partagé par tout le clone, n'est ni lu ni écrit."""
+        prive = f"refs/studio/{nom}-{os.getpid()}-{threading.get_ident()}"
+        try:
+            self.sur("fetch", "--quiet", "--no-tags", "--no-write-fetch-head", self.distant, f"+refs/heads/{branche}:{prive}")
+            return self.sur("rev-parse", "--verify", prive).strip()
+        finally:
+            self.git("update-ref", "-d", prive)
+
     def lire(self):
-        self.sur("fetch", "--quiet", "--no-tags", self.distant, f"refs/heads/{self.branche}")
-        repere = self.sur("rev-parse", "FETCH_HEAD").strip()
+        repere = self.recuperer(self.branche, "etat")
         return json.loads(self.sur("show", f"{repere}:{self.chemin}")), repere
 
     def ecrire(self, etat, repere, message):
@@ -106,6 +117,9 @@ def appliquer(stockage, regle, message, essais=5):
         resultat = regle(etat)
         if etat == avant:
             return etat, resultat
+        neufs = [d for d in valider(etat) if d not in valider(avant)]   # un défaut ancien n'empêche pas de le réparer
+        if neufs:
+            raise Refus("état incohérent, rien n'est écrit : " + " ; ".join(neufs))
         etat["version"] = avant["version"] + 1
         try:
             stockage.ecrire(etat, repere, message)

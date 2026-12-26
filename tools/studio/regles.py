@@ -6,19 +6,29 @@ from __future__ import annotations
 
 import copy
 import posixpath
+import re
 from datetime import datetime, timedelta, timezone
 
-ETATS = ("PROPOSEE", "PRETE", "RESERVEE", "BLOQUEE", "EN_REVUE", "VALIDEE", "INTEGREE", "ABANDONNEE")
-ACTIFS = ("RESERVEE", "BLOQUEE", "EN_REVUE")
+ETATS = ("PROPOSEE", "PRETE", "RESERVEE", "EN_REVUE", "VALIDEE", "INTEGREE", "ABANDONNEE")
+ACTIFS = ("RESERVEE", "EN_REVUE")
+TENUS = ACTIFS + ("VALIDEE",)   # tant que ce n'est pas fusionné, les fichiers restent pris
 FAITS = ("VALIDEE", "INTEGREE")
 BAIL = timedelta(minutes=90)
 GRACE = timedelta(minutes=60)
+RELECTURE = timedelta(hours=3)   # ensuite, un autre relecteur est désigné
 PROPOSITIONS_MAX = 20  # tâches libres et sans attente proposées par un même agent
 REPRISES_MAX = 2       # reformulations d'une tâche que tout le monde a transmise
 
 
 class Refus(ValueError):
     """La règle interdit l'opération ; l'état reste inchangé."""
+
+
+def commit_complet(sha):
+    """Une empreinte entière : ni nom de branche, ni forme courte, ni option de git."""
+    if not isinstance(sha, str) or not re.fullmatch(r"[0-9a-f]{40}", sha):
+        raise Refus("indiquer l'empreinte complète du commit, 40 caractères")
+    return sha
 
 
 def lire_date(texte):
@@ -53,7 +63,7 @@ def _porteur(tache, code, agent, generation):
 def chevauchent(a, b):
     """Deux périmètres se gênent si l'un contient l'autre. `*` final : préfixe libre. `.` : tout le dépôt."""
     def forme(chemin):
-        chemin = posixpath.normpath("/" + chemin.strip()).lstrip("/")
+        chemin = posixpath.normpath("/" + chemin.strip().casefold()).lstrip("/")   # Windows ne distingue pas la casse
         return (chemin.split("*", 1)[0], True) if "*" in chemin or not chemin else (chemin, False)
     (pa, ja), (pb, jb) = forme(a), forme(b)
     if ja and jb:
@@ -65,12 +75,68 @@ def chevauchent(a, b):
     return pa == pb or pa.startswith(pb + "/") or pb.startswith(pa + "/")
 
 
-def conflits(etat, code):
-    voulus = _tache(etat, code).get("fichiers", [])
+def _perimetre(fichiers):
+    if not fichiers or not all(isinstance(f, str) and f.strip() for f in fichiers):
+        raise Refus("les fichiers sont obligatoires")
+    if any(c in f for f in fichiers for c in "?[]"):
+        raise Refus("périmètre : un chemin, un dossier ou un préfixe suivi de `*`")
+    return list(fichiers)
+
+
+def amont(etat, code):
+    """Toutes les tâches dont celle-ci dépend, directement ou non."""
+    vues, pile = set(), [code]
+    while pile:
+        for d in etat["taches"].get(pile.pop(), {}).get("dependances", []):
+            if d not in vues:
+                vues.add(d)
+                pile.append(d)
+    return vues
+
+
+def conflits(etat, code, chemins=None):
+    """Tâches non fusionnées qui tiennent ces fichiers. Une dépendance fixe déjà l'ordre : elle n'est pas un conflit."""
+    voulus = _tache(etat, code).get("fichiers", []) if chemins is None else chemins
+    avant = amont(etat, code)
     return sorted(
         autre for autre, t in etat["taches"].items()
-        if autre != code and t["etat"] in ACTIFS
+        if autre != code and t["etat"] in TENUS and autre not in avant and code not in amont(etat, autre)
         and any(chevauchent(x, y) for x in voulus for y in t.get("fichiers", [])))
+
+
+def valider(etat):
+    """Ce qu'aucune écriture ne doit laisser dans l'état, quelle que soit la façon dont il a été écrit."""
+    defauts, taches = [], etat["taches"]
+    for code, t in taches.items():
+        dire = lambda texte: defauts.append(f"{code} : {texte}")
+        if t.get("etat") not in ETATS:
+            dire(f"état inconnu {t.get('etat')}")
+            continue
+        if not t.get("fichiers") or not t.get("criteres"):
+            dire("fichiers ou critère de fin absents")
+        for d in t.get("dependances", []):
+            if d not in taches:
+                dire(f"dépendance inconnue {d}")
+        if code in amont(etat, code):
+            dire("dépend d'elle-même")
+        for role in ("porteur", "relecteur"):
+            if t.get(role) and t[role] not in etat["agents"]:
+                dire(f"{role} inconnu")
+        if t["etat"] not in TENUS:
+            continue
+        for autre in conflits(etat, code):
+            if code < autre:
+                dire(f"mêmes fichiers que {autre}, sans dépendance entre elles")
+        if not t.get("porteur") or not t.get("branche"):
+            dire("porteur ou branche absents")
+        revue = t.get("revue", {})
+        if t.get("relecteur") in contributeurs(t) and t["etat"] != "RESERVEE" or revue.get("par") in contributeurs(t):
+            dire("relue par un de ses contributeurs")
+        if t["etat"] != "RESERVEE" and not re.fullmatch("[0-9a-f]{40}", str(t.get("sha"))):
+            dire("commit à relire absent ou incomplet")
+        if t["etat"] == "VALIDEE" and (not revue.get("accepte") or revue.get("sha") != t.get("sha")):
+            dire("validée sans avis favorable sur son dernier commit")
+    return defauts
 
 
 # --- Choix ----------------------------------------------------------------
@@ -176,13 +242,13 @@ def contributeurs(tache):
     return {*tache.get("contributeurs", []), tache.get("porteur"), tache.get("dernier_porteur")} - {None}
 
 
-def choisir_relecteur(etat, code, maintenant):
+def choisir_relecteur(etat, code, maintenant, sauf=None):
     """Jamais un contributeur ; de préférence une autre famille de modèles et un agent déjà vu à l'œuvre."""
     t = _tache(etat, code)
     porteur = t["porteur"]
     famille = lambda n: etat["agents"][n].get("famille", n)
     en_cours = lambda n: sum(x.get("relecteur") == n and x["etat"] == "EN_REVUE" for x in etat["taches"].values())
-    noms = [n for n, a in etat["agents"].items() if n not in contributeurs(t) and peut_relire(a, maintenant)]
+    noms = [n for n, a in etat["agents"].items() if n not in contributeurs(t) and n != sauf and peut_relire(a, maintenant)]
     return min(noms, key=lambda n: (famille(n) == famille(porteur), not etat["agents"][n].get("vu"), en_cours(n), -aptitude(etat, n, t["domaine"]), n),
                default=None)
 
@@ -194,8 +260,9 @@ def proposer(etat, maintenant, agent, titre, domaine, fichiers, criteres, code=N
     _agent(etat, agent)
     if code in etat["taches"]:
         raise Refus(f"{code} existe déjà")
-    if not titre.strip() or not criteres.strip() or not fichiers or not all(f.strip() for f in fichiers):
-        raise Refus("titre, critère de fin et fichiers sont obligatoires")
+    if not titre.strip() or not criteres.strip():
+        raise Refus("titre et critère de fin sont obligatoires")
+    fichiers = _perimetre(fichiers)
     if priorite not in (0, 1, 2):
         raise Refus("priorité : 0, 1 ou 2")
     domaines = sorted({d for a in etat["agents"].values() for d in a.get("competences", {})})
@@ -215,7 +282,7 @@ def proposer(etat, maintenant, agent, titre, domaine, fichiers, criteres, code=N
     if code is None:
         code = "T-%d" % (max([99] + [int(c[2:]) for c in etat["taches"] if c[2:].isdigit()]) + 1)
     etat["taches"][code] = dict(titre=titre, domaine=domaine, priorite=priorite, etat="PRETE",
-                               fichiers=list(fichiers), dependances=list(dependances), criteres=criteres,
+                               fichiers=fichiers, dependances=list(dependances), criteres=criteres,
                                issue=issue, propose_par=agent, generation=0)
     if pour:
         etat["taches"][code]["pour"] = pour
@@ -246,7 +313,15 @@ def importer(etat, maintenant, agent, propositions):
     return ajoutees, refusees
 
 
-def reserver(etat, maintenant, agent, code, branche):
+def _branche(etat, agent, code, branche, branche_etat):
+    if not branche or branche in ("main", "developpement/regles-missions", branche_etat):
+        raise Refus("une branche dédiée est obligatoire")
+    for autre, t in etat["taches"].items():
+        if autre != code and t.get("branche") == branche and t["etat"] in TENUS and t.get("porteur") != agent:
+            raise Refus(f"la branche {branche} sert déjà à {autre}")
+
+
+def reserver(etat, maintenant, agent, code, branche, branche_etat=None):
     a, t = _agent(etat, agent), _tache(etat, code)
     if not disponible(a, maintenant):
         raise Refus(f"{agent} n'est pas disponible")
@@ -262,8 +337,7 @@ def reserver(etat, maintenant, agent, code, branche):
         raise Refus(f"{code} attend : " + ", ".join(attente(etat, code)))
     if conflits(etat, code):
         raise Refus(f"{code} touche les fichiers de : " + ", ".join(conflits(etat, code)))
-    if not branche or branche in ("main", "developpement/regles-missions"):
-        raise Refus("une branche dédiée est obligatoire")
+    _branche(etat, agent, code, branche, branche_etat)
     t["contributeurs"] = sorted(contributeurs(t) | {agent})
     t.update(etat="RESERVEE", porteur=agent, branche=branche, generation=t.get("generation", 0) + 1,
              expire=ecrire_date(maintenant + BAIL), vu=ecrire_date(maintenant))
@@ -287,7 +361,7 @@ def liberer(etat, maintenant, agent, code, generation, reprise=None, bloque=None
     """Rend la tâche. Avec `bloque`, un autre agent devra la prendre."""
     t = _tache(etat, code)
     _porteur(t, code, agent, generation)
-    if t["etat"] not in ("RESERVEE", "BLOQUEE"):
+    if t["etat"] != "RESERVEE":
         raise Refus(f"{code} ne peut pas être libérée ({t['etat']})")
     if bloque:
         t["ecartes"] = sorted(set(t.get("ecartes", [])) | {agent})
@@ -341,11 +415,66 @@ def reformuler(etat, maintenant, agent, code, titre=None, criteres=None, fichier
         raise Refus(f"{code} a déjà été reformulée {REPRISES_MAX} fois : Merveil décide de la garder ou non")
     if domaine and not any(domaine in a.get("competences", {}) for a in etat["agents"].values()):
         raise Refus(f"domaine inconnu : {domaine}")
-    champs = {k: v for k, v in dict(titre=titre, criteres=criteres, fichiers=fichiers, domaine=domaine).items() if v}
+    champs = {k: v for k, v in dict(titre=titre, criteres=criteres, fichiers=fichiers and _perimetre(fichiers), domaine=domaine).items() if v}
     if all(t.get(k) == v for k, v in champs.items()):
         raise Refus("rien n'a changé : préciser le titre, le critère, les fichiers ou le domaine")
     t.update(champs, etat="PRETE", reformulations=t.get("reformulations", 0) + 1)
     t.pop("ecartes", None)
+
+
+def preciser(etat, maintenant, agent, code, raison, criteres=None, fichiers=None, dependances=None, pour=None):
+    """Corrige la description d'une tâche sans toucher à son avancement. La raison reste dans l'état."""
+    _agent(etat, agent)
+    t = _tache(etat, code)
+    if t["etat"] in ("INTEGREE", "ABANDONNEE"):
+        raise Refus(f"{code} est terminée ({t['etat']})")
+    if not raison.strip():
+        raise Refus("la raison est obligatoire")
+    if pour is not None:
+        _agent(etat, pour)
+    if dependances is not None:
+        inconnues = [d for d in dependances if d not in etat["taches"]]
+        if inconnues:
+            raise Refus("dépendances inconnues : " + ", ".join(inconnues))
+        if any(d == code or code in amont(etat, d) for d in dependances):
+            raise Refus(f"{code} dépendrait d'elle-même")
+    champs = {k: v for k, v in dict(criteres=criteres, fichiers=fichiers and _perimetre(fichiers), dependances=dependances, pour=pour).items() if v is not None}
+    if all(t.get(k) == v for k, v in champs.items()):
+        raise Refus("rien n'a changé")
+    t.update(champs)
+    if t["etat"] in TENUS and conflits(etat, code):
+        raise Refus(f"{code} toucherait les fichiers de : " + ", ".join(conflits(etat, code)))
+    t.setdefault("precisions", []).append(dict(par=agent, champs=sorted(champs), raison=raison.strip(), le=ecrire_date(maintenant)))
+
+
+def abandonner(etat, maintenant, agent, code, raison):
+    """Écarte une tâche que personne ne porte : doublon, ou devenue inutile."""
+    _agent(etat, agent)
+    t = _tache(etat, code)
+    if t["etat"] not in ("PRETE", "PROPOSEE"):
+        raise Refus(f"{code} ne peut pas être écartée ({t['etat']})")
+    if not raison.strip():
+        raise Refus("la raison est obligatoire")
+    suites = [c for c, x in etat["taches"].items() if code in x.get("dependances", []) and x["etat"] not in ("INTEGREE", "ABANDONNEE")]
+    if suites:
+        raise Refus(f"{code} est attendue par : " + ", ".join(suites))
+    t.update(etat="ABANDONNEE", abandon=dict(par=agent, raison=raison.strip(), le=ecrire_date(maintenant)))
+
+
+def inscrire(etat, maintenant, agent, code, branche, sha, preuve, branche_etat=None):
+    """Enregistre un travail déjà publié par `agent` sans réservation. Il part en relecture, ses dépendances restent à fusionner avant."""
+    _agent(etat, agent)
+    t = _tache(etat, code)
+    if t["etat"] != "PRETE":
+        raise Refus(f"{code} n'est pas libre ({t['etat']}, {t.get('porteur') or 'sans porteur'})")
+    if interdits(etat, agent, code):
+        raise Refus(f"{agent} ne peut pas modifier : " + ", ".join(interdits(etat, agent, code)))
+    if conflits(etat, code):
+        raise Refus(f"{code} touche les fichiers de : " + ", ".join(conflits(etat, code)))
+    _branche(etat, agent, code, branche, branche_etat)
+    t["contributeurs"] = sorted(contributeurs(t) | {agent})
+    t.update(etat="RESERVEE", porteur=agent, branche=branche, generation=t.get("generation", 0) + 1)
+    terminer(etat, maintenant, agent, code, sha, preuve, t["generation"])
 
 
 def _rendre(t, reprise=None):
@@ -354,18 +483,18 @@ def _rendre(t, reprise=None):
     t["dernier_porteur"] = t.get("porteur")
     t["generation"] = t.get("generation", 0) + 1
     t["etat"] = "PRETE"
-    for cle in ("porteur", "expire", "a_confirmer", "demande_publiee", "relecteur"):
+    for cle in ("porteur", "expire", "a_confirmer", "demande_publiee", "relecteur", "relecture_depuis"):
         t.pop(cle, None)
 
 
 def terminer(etat, maintenant, agent, code, sha, preuve, generation):
     t = _tache(etat, code)
     _porteur(t, code, agent, generation)
-    if t["etat"] not in ("RESERVEE", "EN_REVUE"):   # un nouveau commit relance la relecture
+    if t["etat"] not in TENUS:   # un nouveau commit relance la relecture, même après un avis favorable
         raise Refus(f"{code} n'est pas en cours")
-    if not sha or not preuve:
-        raise Refus("commit et preuve sont obligatoires")
-    t.update(etat="EN_REVUE", sha=sha, preuve=preuve, vu=ecrire_date(maintenant),
+    if not preuve:
+        raise Refus("la preuve est obligatoire")
+    t.update(etat="EN_REVUE", sha=commit_complet(sha), relecture_depuis=ecrire_date(maintenant), preuve=preuve, vu=ecrire_date(maintenant),
              relecteur=choisir_relecteur(etat, code, maintenant))
     t.pop("expire", None)
     t.pop("a_confirmer", None)
@@ -380,7 +509,9 @@ def relire(etat, maintenant, agent, code, sha, accepte, lien):
         raise Refus(f"{code} n'est pas en relecture")
     if agent in contributeurs(t):
         raise Refus("un agent ne valide pas son propre travail, même après l'avoir transmis")
-    if sha != t.get("sha"):
+    if not peut_relire(a, maintenant):
+        raise Refus(f"{agent} ne relit pas, ou pas maintenant")
+    if commit_complet(sha) != t.get("sha"):
         raise Refus(f"le verdict porte sur {sha[:7]}, le commit à relire est {t.get('sha', '')[:7]}")
     bilan = etat["agents"][t["porteur"]].setdefault("resultats", {}).setdefault(t["domaine"], {"valides": 0, "refuses": 0})
     t["revue"] = {"par": agent, "sha": sha, "accepte": accepte, "lien": lien}
@@ -392,6 +523,18 @@ def relire(etat, maintenant, agent, code, sha, accepte, lien):
         bilan["refuses"] += 1
         t.update(etat="RESERVEE", expire=ecrire_date(maintenant + BAIL), vu=ecrire_date(maintenant))
     a["vu"] = ecrire_date(maintenant)
+
+
+def confier(etat, maintenant, agent, code, vers):
+    """Change le relecteur désigné."""
+    _agent(etat, agent)
+    t = _tache(etat, code)
+    if t["etat"] != "EN_REVUE":
+        raise Refus(f"{code} n'est pas en relecture")
+    if vers in contributeurs(t) or not peut_relire(_agent(etat, vers), maintenant):
+        raise Refus(f"{vers} ne peut pas relire {code}")
+    if t.get("relecteur") != vers:
+        t.update(relecteur=vers, relecture_depuis=ecrire_date(maintenant))
 
 
 # --- Pull requests --------------------------------------------------------
@@ -432,7 +575,7 @@ def suivre_prs(etat, maintenant, vues):
         relecteur = etat["agents"].get(t.get("relecteur"))
         if t.get("etat") == "EN_REVUE" and pr["gerant"] and not (
                 relecteur and t["relecteur"] not in _auteurs(etat, pr) and peut_relire(relecteur, maintenant)):
-            t["relecteur"] = pr["gerant"]
+            t.update(relecteur=pr["gerant"], relecture_depuis=ecrire_date(maintenant))
         revue = t.get("revue", {})
         a_jour = revue.get("sha") == v["sha"]
         pr["suite"] = ("résoudre le conflit" if v.get("conflit") else "corriger le contrôle en échec" if v.get("echec")
@@ -441,8 +584,8 @@ def suivre_prs(etat, maintenant, vues):
     return constats
 
 
-def empechements(etat, pr, agent, detail, controles, inchange):
-    """Raisons de ne pas fusionner. `inchange(sha)` : le code n'a pas bougé depuis ce commit."""
+def empechements(etat, pr, agent, detail, controles, inchange, modifies=()):
+    """Raisons de ne pas fusionner. `inchange(sha)` : le code n'a pas bougé depuis ce commit. `modifies` : fichiers réellement changés."""
     p = etat.get("prs", {}).get(str(pr))
     if not p:
         return ["pull request inconnue de la surveillance"]
@@ -466,6 +609,10 @@ def empechements(etat, pr, agent, detail, controles, inchange):
     raisons += [f"contrôle non réussi : {nom} ({r or 'en cours'})" for nom, r in controles if r not in ("success", "skipped", "neutral")]
     if "Suite complète" not in reussis:
         raisons.append("suite Godot 4.8 absente pour ce code")
+    if t and modifies:
+        for autre in conflits(etat, p["tache"], modifies):
+            touches = [m for m in modifies if any(chevauchent(m, y) for y in etat["taches"][autre]["fichiers"])]
+            raisons.append(f"modifie des fichiers réservés à {autre} : " + ", ".join(touches[:5]))
     raisons += [f"dépendance pas encore intégrée : {d}" for d in t.get("dependances", []) if etat["taches"].get(d, {}).get("etat") != "INTEGREE"]
     return raisons
 
@@ -488,19 +635,24 @@ def transmettre_pr(etat, maintenant, agent, pr, raison, vers=None):
     p["transferts"].append(dict(de=agent, vers=p["gerant"], raison=raison.strip(), le=ecrire_date(maintenant)))
     t = etat["taches"].get(p.get("tache"), {})
     if t.get("etat") == "EN_REVUE" and p["gerant"]:
-        t["relecteur"] = p["gerant"]
+        t.update(relecteur=p["gerant"], relecture_depuis=ecrire_date(maintenant))
 
 
-def integrer(etat, maintenant, code, fusion):
-    """Constate une fusion déjà faite avec l'accord de Merveil. Ne fusionne rien."""
+def integrer(etat, maintenant, agent, code, fusion, accord=None):
+    """Constate une fusion déjà faite. Ne fusionne rien. `accord` : lien vers la décision de Merveil, s'il a fusionné sans avis d'une IA."""
+    _agent(etat, agent)
     t = _tache(etat, code)
-    if t["etat"] not in ("VALIDEE", "EN_REVUE"):
-        raise Refus(f"{code} n'est pas prête ({t['etat']})")
-    t.update(etat="INTEGREE", fusion=fusion)
+    if t["etat"] != "VALIDEE" and not (t["etat"] == "EN_REVUE" and accord and accord.startswith("https://")):
+        raise Refus(f"{code} n'a pas d'avis favorable ({t['etat']})")
+    t.update(etat="INTEGREE", fusion=commit_complet(fusion), integree_par=agent)
+    if accord:
+        t["accord"] = accord
 
 
-def annuler(etat, maintenant, code, annulation):
+def annuler(etat, maintenant, agent, code, annulation):
     """Constate le retour en arrière d'une fusion : la tâche redevient libre et ses dépendantes attendent."""
+    _agent(etat, agent)
+    commit_complet(annulation)
     t = _tache(etat, code)
     if t["etat"] != "INTEGREE":
         raise Refus(f"{code} n'est pas intégrée ({t['etat']})")
@@ -537,8 +689,12 @@ def quota(etat, maintenant, agent, jusqua, relecture=False):
     """Quota épuisé : les tâches gardent leur point de reprise et redeviennent libres.
 
     Avec `relecture`, seules les relectures sont suspendues."""
-    fin = lire_date(jusqua)
-    if fin <= maintenant:
+    try:
+        fin = lire_date(jusqua)
+        passee = fin <= maintenant
+    except (TypeError, ValueError, AttributeError):
+        raise Refus("date attendue avec son fuseau, par exemple 2026-12-26T06:00:00Z") from None
+    if passee:
         raise Refus("la date de reprise est déjà passée")
     if relecture:
         _agent(etat, agent)["relecture_jusqua"] = ecrire_date(fin)
@@ -559,7 +715,7 @@ def surveiller(etat, maintenant, activite=None):
     Une branche à None n'a pas pu être lue : rien n'est décidé sur elle.
     """
     activite = activite or {}
-    constats = []
+    constats = [("état", "équipe", d) for d in valider(etat)]
     for nom, a in etat["agents"].items():
         fin = lire_date(a.get("relecture_jusqua"))
         if fin and fin <= maintenant:
@@ -583,8 +739,12 @@ def surveiller(etat, maintenant, activite=None):
         if t["etat"] == "EN_REVUE":
             relecteur = t.get("relecteur")
             if not relecteur or relecteur in contributeurs(t) or not peut_relire(etat["agents"][relecteur], maintenant):
-                t["relecteur"] = choisir_relecteur(etat, code, maintenant)
+                t.update(relecteur=choisir_relecteur(etat, code, maintenant), relecture_depuis=ecrire_date(maintenant))
                 constats.append(("relecture", code, f"à relire par {t['relecteur'] or 'personne de disponible'}"))
+            elif maintenant - lire_date(t.setdefault("relecture_depuis", ecrire_date(maintenant))) >= RELECTURE:
+                suivant = choisir_relecteur(etat, code, maintenant, sauf=relecteur) or relecteur
+                t.update(relecteur=suivant, relecture_depuis=ecrire_date(maintenant))
+                constats.append(("relecture", code, f"sans avis de {relecteur} depuis {RELECTURE.seconds // 3600} h, à relire par {suivant}"))
         if t["etat"] == "PRETE" and t.get("transferts") and not _aptes(etat, code):
             t["etat"] = "PROPOSEE"
         if t["etat"] == "PROPOSEE":
@@ -596,6 +756,7 @@ def surveiller(etat, maintenant, activite=None):
             constats.append(("lecture", code, f"branche {t['branche']} illisible, réservation conservée"))
             continue
         vu = lire_date(activite.get(t.get("branche")))
+        vu = vu and min(vu, maintenant)   # la date d'un commit est écrite par son auteur
         if vu and vu > lire_date(t["vu"]):
             t["vu"] = ecrire_date(vu)
             t["expire"] = max(t["expire"], ecrire_date(vu + BAIL))

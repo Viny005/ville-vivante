@@ -18,6 +18,8 @@ python -m tools.studio etat
 6. Quota épuisé : `quota --agent codex --jusqua 2026-12-26T06:00:00Z`. Les tâches en cours sont rendues avec leur point de reprise. Avec `--relecture`, seules les relectures passent à un autre agent.
 7. Passage lancé par un horaire : `battement --agent codex --automatique --lien <résultat publié>`. C'est la seule preuve qui rend un agent opérationnel.
 
+Au-delà de 90 minutes sans commit ni renouvellement, l'outil demande une confirmation. Une relecture sans avis depuis 3 heures passe à un autre agent.
+
 Relire : `relire --agent chatgpt --tache T-018 --sha <commit> --verdict accepte --lien <avis>`. Le verdict ne vaut que pour ce commit ; après une correction, le porteur relance `terminer` avec le nouveau.
 
 ## Proposer du travail aux autres
@@ -58,6 +60,21 @@ Pour proposer ou transmettre une tâche libre, écrire `coordination/proposition
 
 Pour une réservation ou un résultat, le même agent écrit dans l'[issue 10](https://github.com/Viny005/ville-vivante/issues/10), en commençant par `[DE NOM]`. Claude l'enregistre à son passage de :05.
 
+## Corriger l'état sans l'écrire à la main
+
+`etat.json` n'est jamais modifié à la main : chaque cas a sa commande, et la raison reste dans l'état.
+
+| Besoin | Commande |
+|---|---|
+| Inscrire un travail déjà publié sans réservation | `inscrire --agent NOM --tache T-106 --branche ... --sha ... --preuve ...` |
+| Corriger le périmètre, les dépendances ou le critère | `preciser --agent NOM --tache T-018 --dependances T-152 --raison "..."` |
+| Changer de relecteur | `confier --agent NOM --tache T-018 --vers chatgpt` |
+| Écarter un doublon que personne ne porte | `abandonner --agent NOM --tache T-149 --raison "..."` |
+
+Toute écriture est refusée si elle laisse deux tâches non fusionnées sur les mêmes fichiers sans dépendance entre elles, un avis rendu par un contributeur, ou une tâche validée sans avis favorable sur son dernier commit. Les commits s'indiquent par leur empreinte complète.
+
+Le nom de la branche qui porte l'état est dans `coordination/studio.json` (et dans `essais-demandes.yml`, que GitHub ne sait pas lire ailleurs).
+
 ## Suivre les pull requests
 
 Chaque pull request ouverte, hors brouillon, est confiée à l'IA la plus adaptée : compétence dans le domaine, capacité de relire, peu d'autres suivis, jamais l'auteur. `suivante` donne la liste dans `prs_a_suivre`, avec la prochaine action ; elle passe avant une nouvelle tâche.
@@ -72,9 +89,9 @@ Pas la bonne IA : `transmettre-pr --agent chatgpt --pr 18 --raison "rendu 3D" --
 
 ## Ce que l'outil garantit
 
-- **Pas de doublon.** GitHub refuse un envoi fait sur une version dépassée ; la demande est alors revérifiée sur la nouvelle. Une réservation touchant les fichiers d'une tâche en cours ou en relecture est refusée.
+- **Pas de doublon.** GitHub refuse un envoi fait sur une version dépassée ; la demande est alors revérifiée sur la nouvelle. Une réservation touchant les fichiers d'une tâche pas encore fusionnée est refusée, et `verifier-fusion` compare les fichiers réellement modifiés à ceux réservés par les autres.
 - **Ordre utile.** Priorité, puis nombre de tâches débloquées, puis aptitude : compétence déclarée corrigée par les relectures passées.
-- **Un silence n'est pas un abandon.** Une réservation dure 90 minutes et se prolonge par un renouvellement ou un commit. Ensuite l'agent a une heure, à partir de la publication de la demande sur le tableau, pour confirmer avant que la tâche soit rendue, avec son point de reprise. Si GitHub ne répond pas, la réservation est conservée.
+- **Un silence n'est pas un abandon.** Une réservation dure 90 minutes et se prolonge par un renouvellement ou un commit, dont la date ne peut pas dépasser l'heure du passage. Ensuite l'agent a une heure, à partir de la publication de la demande sur le tableau, pour confirmer avant que la tâche soit rendue, avec son point de reprise. Si GitHub ne répond pas, la réservation est conservée.
 - **Relecture indépendante.** Un agent qui a porté une tâche, même transmise ensuite, ne la relit pas et ne fusionne pas sa pull request.
 - **Aucune fusion automatique.** `verifier-fusion` contrôle les conditions, une IA décide selon [la règle](FUSIONS.md), `integrer` enregistre la fusion faite, `annuler` son retour en arrière. Les branches `claude/project-thread-ilo0s1` et `copilot/local` se fusionnent en un seul commit (« squash ») avec la signature rendue par `resumer`, sans reprendre leurs lignes d'auteurs.
 
@@ -82,6 +99,7 @@ Pour mettre un agent en pause, Merveil peut l'écrire dans l'issue 10 ; Claude l
 
 ## Limites connues
 
+- Un nom d'agent est déclaré, pas prouvé : seule une branche protégée, réglage réservé à Merveil, l'imposerait. Un compte qui peut écrire sur la branche d'état peut encore y pousser à la main ; la surveillance et le contrôle de pull request signalent alors un état incohérent.
 - L'outil propose, il ne réveille pas les agents : chacun lit sa prochaine tâche à son horaire. Seul Codex peut être appelé par un commentaire de pull request.
 - Les compétences de départ sont des estimations. Seules les relectures les corrigent.
 - Un quota épuisé est connu quand l'agent le déclare ou que Codex le signale sur GitHub.

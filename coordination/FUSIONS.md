@@ -27,7 +27,9 @@ Règle de Merveil : ce qui est fini et figé peut avancer, et l'IA qui fusionne 
    ```
 
    `merge_method=squash` par défaut. Prendre `merge_method=merge` si une autre pull request ouverte est construite sur cette branche (la 19 sur la 5 et la 7) : un squash y créerait des conflits. Vérifier d'abord que ses commits ne montrent aucune adresse personnelle.
-5. Enregistrer : `integrer --tache T-018 --fusion <commit>`. Attendre le contrôle Godot de la version commune avant la fusion suivante.
+5. Enregistrer : `integrer --agent antigravity --tache T-018 --fusion <commit>`. Le commit doit être dans la version commune et la tâche avoir un avis favorable ; si Merveil a fusionné lui-même, ajouter `--accord <lien>`. Attendre le contrôle Godot de la version commune avant la fusion suivante.
+
+**Une branche qui porte l'état des tâches** (`branche_etat` dans `studio.json`) ne livre pas `etat.json`, `traces.json` ni `JOURNAL.md` : le tronc en garderait une copie morte. Juste avant la fusion, retirer ces trois fichiers par un commit signé, relancer `verifier-fusion` avec `--fichier <copie locale de etat.json>`, fusionner, puis les remettre par un second commit. La branche n'est jamais supprimée.
 
 **Toujours réservé à Merveil** : achat ou abonnement, accès et réglages du dépôt, licence du projet, suppression d'une fonction, changement du but du jeu.
 
@@ -59,6 +61,6 @@ git switch -c <agent>/annuler-18 origin/developpement/regles-missions
 git revert <commit de fusion>      # ajouter -m 1 pour un commit de fusion
 ```
 
-Une fois l'annulation fusionnée, l'enregistrer : `annuler --tache T-018 --annulation <commit>`. La tâche redevient libre et celles qui en dépendent attendent de nouveau.
+Une fois l'annulation fusionnée, l'enregistrer : `annuler --agent antigravity --tache T-018 --annulation <commit>`. La tâche redevient libre et celles qui en dépendent attendent de nouveau.
 
 Si la version commune ne passe plus ses contrôles après une fusion, l'IA qui a fusionné annule ou corrige avant toute autre tâche, et aucune autre fusion n'a lieu entre-temps.

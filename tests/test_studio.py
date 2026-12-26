@@ -14,6 +14,7 @@ from tools.studio.stockage import Conflit, Fichier, Git, appliquer
 
 T0 = datetime(2026, 12, 25, 20, 0, tzinfo=timezone.utc)
 RACINE = Path(__file__).parents[1]
+ABC, DEF = "abc1" * 10, "def5" * 10
 
 
 def agent(nom, **plus):
@@ -194,7 +195,7 @@ class ReservationTests(unittest.TestCase):
         r.liberer(e, T0, "a", "T-1", 1, reprise="commit abc")
         r.reserver(e, T0, "a", "T-1", "a/x")
         with self.assertRaisesRegex(r.Refus, "dépassée"):
-            r.terminer(e, T0, "a", "T-1", "abc", "lien", generation=ancienne)
+            r.terminer(e, T0, "a", "T-1", ABC, "lien", generation=ancienne)
         self.assertEqual(e["taches"]["T-1"]["reprise"], "commit abc")
 
 
@@ -257,8 +258,8 @@ class ChoixTests(unittest.TestCase):
         e = etat()
         e["agents"]["c"]["competences"]["jeu"] = 3
         r.reserver(e, T0, "a", "T-1", "a/x")
-        r.terminer(e, T0, "a", "T-1", "s" * 40, "lien", 1)
-        vue = dict(numero=7, titre="PR", branche="a/x", sha="s" * 40, auteur=None)
+        r.terminer(e, T0, "a", "T-1", ABC, "lien", 1)
+        vue = dict(numero=7, titre="PR", branche="a/x", sha=ABC, auteur=None)
         r.suivre_prs(e, T0, [vue])
         pr = e["prs"]["7"]
         self.assertEqual((pr["auteur"], pr["gerant"], e["taches"]["T-1"]["relecteur"], pr["suite"]), ("a", "c", "c", "relire le dernier commit"))
@@ -267,11 +268,11 @@ class ChoixTests(unittest.TestCase):
         r.transmettre_pr(e, T0, "c", 7, "hors sujet")
         self.assertEqual((pr["gerant"], e["taches"]["T-1"]["relecteur"]), ("b", "b"))
         self.assertEqual(r.suivre_prs(e, T0, [vue]), [])
-        r.relire(e, T0, "b", "T-1", "s" * 40, True, "lien")
+        r.relire(e, T0, "b", "T-1", ABC, True, "lien")
         r.suivre_prs(e, T0, [vue])
         self.assertEqual(pr["suite"], "fusionner selon FUSIONS.md")
         ouverte, vert = {"state": "open", "mergeable": True, "base": {"ref": "developpement/x"}}, [("Suite complète", "success"), ("Scorecard", "skipped")]
-        juste = lambda sha: sha == "s" * 40
+        juste = lambda sha: sha == ABC
         self.assertEqual(r.empechements(e, 7, "b", ouverte, vert, juste), [])
         for agent_, detail, controles, meme, motif in (
                 ("a", ouverte, vert, juste, "son propre travail"), ("b", {**ouverte, "mergeable": None}, vert, juste, "conflit"),
@@ -280,7 +281,7 @@ class ChoixTests(unittest.TestCase):
                 ("b", ouverte, [("controler (20, abc) / Suite complète", "success")], juste, "Godot"), ("b", ouverte, vert + [("CodeQL", None)], juste, "en cours"),
                 ("b", ouverte, vert, lambda sha: False, "dernier code")):
             self.assertIn(motif, " ".join(r.empechements(e, 7, agent_, detail, controles, meme)))
-        r.suivre_prs(e, T0, [{**vue, "sha": "z" * 40, "conflit": True}])
+        r.suivre_prs(e, T0, [{**vue, "sha": DEF, "conflit": True}])
         self.assertEqual(pr["suite"], "résoudre le conflit")
         r.suivre_prs(e, T0, [])
         self.assertEqual(e["prs"], {})
@@ -289,9 +290,9 @@ class ChoixTests(unittest.TestCase):
         e = etat()
         e["agents"]["c"].update(fusionne=False, competences={"jeu": 3})
         r.reserver(e, T0, "a", "T-1", "a/x")
-        r.terminer(e, T0, "a", "T-1", "s" * 40, "lien", 1)
+        r.terminer(e, T0, "a", "T-1", ABC, "lien", 1)
         e["prs"] = {"7": {"ecartes": [], "transferts": [], "gerant": "c"}}
-        r.suivre_prs(e, T0, [dict(numero=7, titre="PR", branche="a/x", sha="s" * 40, auteur="a")])
+        r.suivre_prs(e, T0, [dict(numero=7, titre="PR", branche="a/x", sha=ABC, auteur="a")])
         self.assertEqual((e["prs"]["7"]["gerant"], e["taches"]["T-1"]["relecteur"]), ("b", "c"))
         with self.assertRaisesRegex(r.Refus, "ne peut pas suivre"):
             r.transmettre_pr(e, T0, "b", 7, "occupé", vers="c")
@@ -341,49 +342,49 @@ class RelectureTests(unittest.TestCase):
     def setUp(self):
         self.e = etat()
         r.reserver(self.e, T0, "a", "T-1", "a/x")
-        r.terminer(self.e, T0, "a", "T-1", "abc1234", "lien", 1)
+        r.terminer(self.e, T0, "a", "T-1", ABC, "lien", 1)
 
     def test_jamais_par_soi_meme_ni_sur_un_autre_commit(self):
         self.assertIn(self.e["taches"]["T-1"]["relecteur"], ("b", "c"))
         with self.assertRaises(r.Refus):
-            r.relire(self.e, T0, "a", "T-1", "abc1234", True, "lien")
+            r.relire(self.e, T0, "a", "T-1", ABC, True, "lien")
         with self.assertRaisesRegex(r.Refus, "commit"):
-            r.relire(self.e, T0, "b", "T-1", "autre", True, "lien")
+            r.relire(self.e, T0, "b", "T-1", DEF, True, "lien")
 
     def test_un_ancien_porteur_ne_relit_pas_son_travail_transmis(self):
         e = etat()
         r.reserver(e, T0, "a", "T-1", "a/x")
-        r.transmettre(e, T0, "a", "T-1", "bloqué", vers="b", generation=1, reprise="abc1234")
+        r.transmettre(e, T0, "a", "T-1", "bloqué", vers="b", generation=1, reprise=ABC)
         r.reserver(e, T0, "b", "T-1", "b/x")
         t = e["taches"]["T-1"]
-        r.terminer(e, T0, "b", "T-1", "abc1234", "lien", t["generation"])
+        r.terminer(e, T0, "b", "T-1", ABC, "lien", t["generation"])
         self.assertEqual(t["relecteur"], "c")
-        r.suivre_prs(e, T0, [dict(numero=7, titre="PR", branche="b/x", sha="abc1234", auteur="a")])
+        r.suivre_prs(e, T0, [dict(numero=7, titre="PR", branche="b/x", sha=ABC, auteur="a")])
         self.assertEqual((e["prs"]["7"]["auteur"], e["prs"]["7"]["gerant"]), ("a", "c"))
         for ancien in "ab":
             with self.assertRaisesRegex(r.Refus, "propre travail"):
-                r.relire(e, T0, ancien, "T-1", "abc1234", True, "lien")
+                r.relire(e, T0, ancien, "T-1", ABC, True, "lien")
             with self.assertRaisesRegex(r.Refus, "ne peut pas suivre"):
                 r.transmettre_pr(e, T0, "c", 7, "autre", vers=ancien)
-        r.relire(e, T0, "c", "T-1", "abc1234", True, "lien")
+        r.relire(e, T0, "c", "T-1", ABC, True, "lien")
         self.assertEqual(t["etat"], "VALIDEE")
 
     def test_fusion_annulee_rouvre_et_bloque_les_dependantes(self):
         r.proposer(self.e, T0, "a", "suite", "jeu", ["x"], "test", code="T-4", dependances=["T-1"])
-        r.relire(self.e, T0, "b", "T-1", "abc1234", True, "lien")
-        r.integrer(self.e, T0, "T-1", "f" * 40)
+        r.relire(self.e, T0, "b", "T-1", ABC, True, "lien")
+        r.integrer(self.e, T0, "b", "T-1", "f" * 40)
         self.assertEqual(r.attente(self.e, "T-4"), [])
         with self.assertRaisesRegex(r.Refus, "commit d'annulation"):
-            r.annuler(self.e, T0, "T-1", "f" * 40)
-        r.annuler(self.e, T0, "T-1", "e" * 40)
+            r.annuler(self.e, T0, "b", "T-1", "f" * 40)
+        r.annuler(self.e, T0, "b", "T-1", "e" * 40)
         self.assertEqual((r.attente(self.e, "T-4"), self.e["taches"]["T-1"]["etat"]), (["T-1"], "PRETE"))
         self.assertNotIn("revue", self.e["taches"]["T-1"])
 
     def test_accord_et_refus(self):
-        r.relire(self.e, T0, "b", "T-1", "abc1234", False, "lien")
+        r.relire(self.e, T0, "b", "T-1", ABC, False, "lien")
         self.assertEqual(self.e["taches"]["T-1"]["etat"], "RESERVEE")
-        r.terminer(self.e, T0, "a", "T-1", "def5678", "lien", 1)
-        r.relire(self.e, T0, "b", "T-1", "def5678", True, "lien")
+        r.terminer(self.e, T0, "a", "T-1", DEF, "lien", 1)
+        r.relire(self.e, T0, "b", "T-1", DEF, True, "lien")
         self.assertEqual(self.e["taches"]["T-1"]["etat"], "VALIDEE")
         self.assertEqual(self.e["agents"]["a"]["resultats"]["jeu"], {"valides": 1, "refuses": 1})
 
@@ -444,7 +445,7 @@ class SurveillanceTests(unittest.TestCase):
         self.assertEqual(self.e["taches"]["T-1"]["etat"], "PRETE")
         self.assertEqual(self.genres(366), [])
 
-    def test_un_commit_ou_un_message_prolonge(self):
+    def test_un_commit_ou_un_renouvellement_prolonge(self):
         self.assertEqual(self.genres(95, {"a/x": "2026-12-25T21:20:00Z"}), [])
         self.assertEqual(self.genres(175), ["confirmer"])
         r.renouveler(self.e, T0 + timedelta(minutes=180), "a", "T-1", 1, reprise="étape 2")
@@ -459,7 +460,7 @@ class SurveillanceTests(unittest.TestCase):
         self.assertEqual(genre(140), ["automatisation"])
 
     def test_relecteur_indisponible_remplace(self):
-        r.terminer(self.e, T0, "a", "T-1", "abc", "lien", 1)
+        r.terminer(self.e, T0, "a", "T-1", ABC, "lien", 1)
         premier = self.e["taches"]["T-1"]["relecteur"]
         self.e["agents"][premier]["pause"] = True
         r.surveiller(self.e, T0)
@@ -470,14 +471,14 @@ class StockageTests(unittest.TestCase):
     def test_quota_de_relecture_seul(self):
         e = etat()
         r.reserver(e, T0, "a", "T-1", "a/x")
-        r.terminer(e, T0, "a", "T-1", "abc", "lien", 1)
+        r.terminer(e, T0, "a", "T-1", ABC, "lien", 1)
         premier = e["taches"]["T-1"]["relecteur"]
         r.quota(e, T0, premier, "2026-12-25T22:00:00Z", relecture=True)
         r.surveiller(e, T0)
         self.assertNotIn(e["taches"]["T-1"]["relecteur"], (premier, "a"))
         self.assertTrue(r.disponible(e["agents"][premier], T0))
-        r.terminer(e, T0, "a", "T-1", "def", "lien", 1)
-        self.assertEqual((e["taches"]["T-1"]["sha"], e["taches"]["T-1"]["etat"]), ("def", "EN_REVUE"))
+        r.terminer(e, T0, "a", "T-1", DEF, "lien", 1)
+        self.assertEqual((e["taches"]["T-1"]["sha"], e["taches"]["T-1"]["etat"]), (DEF, "EN_REVUE"))
 
     def test_reprise_depuis_le_fichier(self):
         with tempfile.TemporaryDirectory() as d:
@@ -529,17 +530,173 @@ class StockageTests(unittest.TestCase):
                 appliquer(b, lambda e: r.reserver(e, T0, "b", "T-1", "b/x"), "b")
             appliquer(b, lambda e: r.reserver(e, T0, "b", "T-3", "b/x"), "b")
             self.assertEqual(a.lire()[0]["taches"]["T-3"]["porteur"], "b")
-            self.assertEqual(a.sur("show", "FETCH_HEAD:autre.txt"), "intact")
+            self.assertEqual(a.sur("show", a.lire()[1] + ":autre.txt"), "intact")
             self.assertEqual(a.sur("status", "--porcelain"), "")
 
+    @unittest.skipUnless((RACINE / "coordination/etat.json").exists(), "l'état vit sur sa propre branche")
     def test_etat_du_depot_coherent(self):
-        e = json.loads((RACINE / "coordination/etat.json").read_text(encoding="utf-8"))
-        for code, t in e["taches"].items():
-            self.assertIn(t["etat"], r.ETATS, code)
-            self.assertTrue(t["fichiers"] and t["criteres"], code)
-            self.assertTrue(set(t.get("dependances", [])) <= set(e["taches"]), code)
-            for role in ("porteur", "relecteur"):
-                self.assertIn(t.get(role), [None, *e["agents"]], code)
+        self.assertEqual(r.valider(json.loads((RACINE / "coordination/etat.json").read_text(encoding="utf-8"))), [])
+
+
+class RelectureDeClaudeFabriceTests(unittest.TestCase):
+    """Constats de la relecture 6511314349 de la pull request 16 : chaque contournement est refusé."""
+
+    def setUp(self):
+        self.e = etat()
+        r.reserver(self.e, T0, "a", "T-1", "a/x")
+
+    def refuse(self, motif, regle, *a, **k):
+        avant = json.dumps(self.e, sort_keys=True)
+        m = Memoire(self.e)
+        with self.assertRaisesRegex(r.Refus, motif):
+            appliquer(m, lambda e: regle(e, T0, *a, **k), "")
+        self.assertEqual(json.dumps(m.lire()[0], sort_keys=True), avant)
+
+    def test_1_deux_taches_actives_sur_les_memes_fichiers(self):
+        def a_la_main(e, _):
+            e["taches"]["T-2"].update(etat="EN_REVUE", porteur="b", branche="b/x", sha=ABC)
+        self.refuse("T-1 : mêmes fichiers que T-2", a_la_main)
+        a_la_main(self.e, T0)
+        self.assertIn("état", [x[0] for x in r.surveiller(self.e, T0)])
+        self.e["taches"]["T-2"]["dependances"] = ["T-1"]      # l'ordre de fusion est fixé : plus de conflit
+        self.assertEqual(r.valider(self.e), [])
+
+    def test_1_un_ancien_defaut_n_empeche_pas_de_reparer(self):
+        self.e["taches"]["T-2"].update(etat="EN_REVUE", porteur="b", branche="b/x", sha=ABC)
+        etat_, _ = appliquer(Memoire(self.e), lambda e: r.preciser(e, T0, "a", "T-2", "après T-1", dependances=["T-1"]), "")
+        self.assertEqual(r.valider(etat_), [])
+
+    def test_2_avis_ecrit_a_la_main(self):
+        def forger(par, sha):
+            return lambda e, _: e["taches"]["T-1"].update(etat="VALIDEE", sha=ABC, revue={"par": par, "sha": sha, "accepte": True})
+        self.refuse("contributeurs", forger("a", ABC))
+        self.refuse("sans avis favorable", forger("b", DEF))
+        for titre, attendu in (("Coordination : reserver T-1 a", True), ("Coordination : transmettre-pr  a", True), ("Journal : nouveaux envois", True),
+                               ("Coordination : PR 26 au registre", False), ("Coordination : relire", False), ("Journal : autre", False)):
+            self.assertEqual(trace.ecriture_outil(dict(titre=titre, fichiers={"coordination/etat.json"}, parents="x")), attendu, titre)
+
+    def test_2_operations_qui_evitent_une_ecriture_a_la_main(self):
+        r.proposer(self.e, T0, "a", "Déjà faite", "jeu", ["neuf/"], "test", code="T-4", dependances=["T-1"])
+        r.inscrire(self.e, T0, "b", "T-4", "b/neuf", ABC, "lien")
+        t = self.e["taches"]["T-4"]
+        self.assertEqual((t["etat"], t["porteur"], t["contributeurs"]), ("EN_REVUE", "b", ["b"]))
+        self.assertIn("T-1", r.attente(self.e, "T-4"))
+        self.refuse("ne peut pas relire", r.confier, "a", "T-4", "b")
+        r.confier(self.e, T0, "a", "T-4", "a")
+        self.assertEqual(t["relecteur"], "a")
+        self.refuse("écartée", r.abandonner, "a", "T-1", "x")
+        r.abandonner(self.e, T0, "a", "T-3", "doublon")
+        self.assertEqual(self.e["taches"]["T-3"]["etat"], "ABANDONNEE")
+        self.refuse("fichiers de : T-1", r.inscrire, "b", "T-2", "b/y", ABC, "lien")
+        self.refuse("toucherait", r.preciser, "a", "T-4", "x", fichiers=["jeu/world.gd"], dependances=[])
+        self.refuse("elle-même", r.preciser, "a", "T-1", "x", dependances=["T-4"])
+
+    def test_3_seule_une_empreinte_complete_est_acceptee(self):
+        for faux in ("HEAD", "abc1234", "--output=x", ABC.upper(), "", ABC + "\n"):
+            self.refuse("empreinte complète", r.terminer, "a", "T-1", faux, "lien", 1)
+        r.terminer(self.e, T0, "a", "T-1", ABC, "lien", 1)
+        self.refuse("empreinte complète", r.relire, "b", "T-1", "HEAD", True, "lien")
+
+    def test_3_un_avis_ne_vaut_que_pour_un_ancetre_au_meme_code(self):
+        with tempfile.TemporaryDirectory() as d:
+            lieu = Git("x", "coordination/etat.json", d)
+            qui = {f"GIT_{q}_{c}": "x" for q in ("AUTHOR", "COMMITTER") for c in ("NAME", "EMAIL")}
+            def commit(nom, texte):
+                Path(d, nom).parent.mkdir(parents=True, exist_ok=True)
+                Path(d, nom).write_text(texte)
+                lieu.sur("add", ".")
+                lieu.sur("commit", "-q", "-m", nom, **qui)
+                return lieu.sur("rev-parse", "HEAD").strip()
+            lieu.sur("init", "-q", "-b", "tronc")
+            code = commit("jeu.gd", "un")
+            tete = commit("coordination/etat.json", "{}")
+            self.assertTrue(outil.meme_code(lieu, code, tete))
+            for faux in ("HEAD", "tronc", code[:12], "--quiet", "", None, "f" * 40):
+                self.assertFalse(outil.meme_code(lieu, faux, tete), faux)
+            lieu.sur("checkout", "-q", "-b", "cote", code)
+            cote = commit("coordination/JOURNAL.md", "x")
+            self.assertFalse(outil.meme_code(lieu, cote, tete))   # même code, mais pas un ancêtre
+            lieu.sur("checkout", "-q", "tronc")
+            self.assertFalse(outil.meme_code(lieu, tete, commit("jeu é.gd", "deux")))
+            Path(d, "coordination/etat.json").write_text(json.dumps({**self.e, "taches": {"T-9": {"etat": "PRETE"}}}))
+            lieu.sur("commit", "-q", "-am", "main", **qui)
+            self.assertIn("T-9 : fichiers", str(outil.etat_livre(lieu, "HEAD")))
+            self.assertEqual(outil.etat_livre(lieu, code), [])
+
+    def test_4_la_branche_d_etat_vient_de_la_configuration(self):
+        self.assertEqual(outil.BRANCHE, json.loads((RACINE / "coordination/studio.json").read_text(encoding="utf-8"))["branche_etat"])
+        self.assertIn(outil.BRANCHE, (RACINE / ".github/workflows/essais-demandes.yml").read_text(encoding="utf-8"))
+
+    def test_5_integrer_et_relire_sans_droit(self):
+        r.terminer(self.e, T0, "a", "T-1", ABC, "lien", 1)
+        self.refuse("pas d'avis favorable", r.integrer, "b", "T-1", DEF)
+        self.refuse("pas d'avis favorable", r.integrer, "b", "T-1", DEF, accord="oui")
+        self.refuse("agent inconnu", r.integrer, "z", "T-1", DEF)
+        for cle, valeur in (("relit", False), ("pause", True), ("connecte", False)):
+            garde = self.e["agents"]["b"].get(cle)
+            self.e["agents"]["b"][cle] = valeur
+            self.refuse("ne relit pas", r.relire, "b", "T-1", ABC, True, "lien")
+            self.e["agents"]["b"][cle] = garde
+        r.relire(self.e, T0, "b", "T-1", ABC, True, "lien")
+        self.refuse("empreinte complète", r.integrer, "b", "T-1", "HEAD")
+        r.integrer(self.e, T0, "b", "T-1", DEF)
+        self.assertEqual(self.e["taches"]["T-1"]["integree_par"], "b")
+        with mock.patch("sys.stderr"), self.assertRaises(SystemExit):
+            outil.lecteur().parse_args(["integrer", "--tache", "T-1", "--fusion", DEF])   # --agent obligatoire
+
+    def test_6_un_autre_fetch_ne_change_pas_l_etat_lu(self):
+        with tempfile.TemporaryDirectory() as d:
+            serveur, clone = Path(d, "serveur"), Path(d, "clone")
+            qui = {f"GIT_{q}_{c}": "x" for q in ("AUTHOR", "COMMITTER") for c in ("NAME", "EMAIL")}
+            s = Git("suivi", "etat.json", serveur)
+            subprocess.run(["git", "init", "-q", "-b", "suivi", str(serveur)], check=True)
+            for branche, version in (("suivi", 1), ("travail", 99)):
+                if branche == "travail":
+                    s.sur("checkout", "-q", "-b", branche)
+                Path(serveur, "etat.json").write_text(json.dumps({**etat(), "version": version}))
+                s.sur("add", ".")
+                s.sur("commit", "-q", "-m", branche, **qui)
+            subprocess.run(["git", "clone", "-q", str(serveur), str(clone)], check=True)
+            g = Git("suivi", "etat.json", clone)
+            vrai = g.git
+            def intrus(*a, **k):
+                rendu = vrai(*a, **k)
+                if a[0] == "fetch":
+                    vrai("fetch", "-q", "origin", "travail")
+                return rendu
+            with mock.patch.object(g, "git", side_effect=intrus):
+                self.assertEqual(g.lire()[0]["version"], 1)
+            self.assertEqual(g.sur("for-each-ref", "refs/studio"), "")
+
+    def test_7_une_date_future_ou_une_branche_partagee_ne_prolonge_pas(self):
+        r.surveiller(self.e, T0, {"a/x": "2030-01-01T00:00:00Z"})
+        self.assertEqual(self.e["taches"]["T-1"]["expire"], r.ecrire_date(T0 + r.BAIL))
+        self.refuse("sert déjà à T-1", r.reserver, "b", "T-3", "a/x")
+        self.refuse("branche dédiée", r.reserver, "b", "T-3", "etat", branche_etat="etat")
+
+    def test_7_un_relecteur_muet_est_remplace(self):
+        r.terminer(self.e, T0, "a", "T-1", ABC, "lien", 1)
+        premier = self.e["taches"]["T-1"]["relecteur"]
+        r.surveiller(self.e, T0 + r.RELECTURE - timedelta(minutes=1))
+        self.assertEqual(self.e["taches"]["T-1"]["relecteur"], premier)
+        self.assertIn("sans avis", str(r.surveiller(self.e, T0 + r.RELECTURE)))
+        self.assertNotIn(self.e["taches"]["T-1"]["relecteur"], (premier, "a"))
+
+    def test_8_fichiers_pris_jusqu_a_la_fusion_et_verifies(self):
+        r.terminer(self.e, T0, "a", "T-1", ABC, "lien", 1)
+        r.relire(self.e, T0, "b", "T-1", ABC, True, "lien")
+        self.refuse("fichiers de : T-1", r.reserver, "b", "T-2", "b/x")
+        r.reserver(self.e, T0, "b", "T-3", "b/x")
+        r.suivre_prs(self.e, T0, [dict(numero=7, titre="PR", branche="b/x", sha=DEF, auteur="b")])
+        raisons = lambda *m: " ".join(r.empechements(self.e, 7, "a", {}, [], lambda s: True, m))
+        self.assertIn("réservés à T-1 : jeu/World.gd", raisons("docs/x.md", "jeu/World.gd"))
+        self.assertNotIn("réservés", raisons("docs/x.md", "libre.txt"))
+        for f in ("jeu/?.gd", "jeu/[ab].gd"):
+            self.refuse("périmètre", r.proposer, "a", "Motif", "jeu", [f], "test")
+
+    def test_10_date_de_quota(self):
+        for faux in ("2030-01-01", "2030-01-01T00:00:00", "demain", ""):
+            self.refuse("date attendue", r.quota, "a", faux)
 
 
 if __name__ == "__main__":

@@ -8,6 +8,7 @@ import json
 import os
 import re
 import sys
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -17,11 +18,10 @@ from tools.studio import regles as r
 from tools.studio import trace
 from tools.studio.stockage import Conflit, Fichier, Git, api, appliquer
 
-DEPOT = "Viny005/ville-vivante"
-BRANCHE = "claude/project-thread-ilo0s1"
+CONFIG = json.loads((Path(__file__).resolve().parents[2] / "coordination/studio.json").read_text(encoding="utf-8"))
+DEPOT, BRANCHE = CONFIG["depot"], CONFIG["branche_etat"]
 CHEMIN = "coordination/etat.json"
-NOMS = {"PROPOSEE": "Sans preneur, à reformuler", "PRETE": "Libre", "RESERVEE": "En cours", "BLOQUEE": "Bloquée",
-        "EN_REVUE": "À relire", "VALIDEE": "Validée, à fusionner"}
+NOMS = {"PROPOSEE": "Sans preneur, à reformuler", "PRETE": "Libre", "RESERVEE": "En cours", "EN_REVUE": "À relire", "VALIDEE": "Validée, à fusionner"}
 TRACES, JOURNAL = "coordination/traces.json", "coordination/JOURNAL.md"
 PROPOSITIONS = "coordination/propositions.json"
 LIMITE_CODEX = re.compile(r"(usage|rate) limit|limite d'utilisation", re.I)
@@ -130,28 +130,68 @@ def declaration(depot, detail):
     return [f"déclaration de contribution attendue de {compte}, publiée par la personne elle-même (CONTRIBUTING.md)"]
 
 
+def chemins(brut):
+    return [c for c in brut.split("\0") if c]
+
+
+def meme_code(lieu, sha, tete):
+    """Vrai si `tete` prolonge ce commit exact sans changer autre chose que l'état des tâches."""
+    try:
+        r.commit_complet(sha)
+    except r.Refus:
+        return False
+    if lieu.git("merge-base", "--is-ancestor", sha, tete).returncode:
+        return False
+    ecart = lieu.git("diff", "--name-only", "-z", "--no-renames", f"{sha}^{{commit}}", f"{tete}^{{commit}}", "--")
+    return ecart.returncode == 0 and set(chemins(ecart.stdout)) <= trace.FICHIERS_ETAT
+
+
+def fusion_presente(lieu, sha):
+    """Le commit annoncé est bien dans la version commune."""
+    base = lieu.recuperer("developpement/regles-missions", "base")
+    if lieu.git("merge-base", "--is-ancestor", r.commit_complet(sha), base).returncode:
+        raise r.Refus("ce commit n'est pas dans developpement/regles-missions")
+
+
 def verifier_fusion(depot, lieu, etat, pr, agent):
     """Relit GitHub au moment de fusionner ; les écritures de l'ordonnanceur ne périment pas un contrôle."""
     detail = json.loads(api(f"repos/{depot}/pulls/{pr}").stdout or "{}")
     if "head" not in detail:
         return None, ["pull request introuvable"]
     tete = detail["head"]["sha"]
-    lieu.sur("fetch", "--quiet", "--no-tags", lieu.distant, detail["head"]["ref"], detail["base"]["ref"])
-    def inchange(sha):
-        r_ = lieu.git("diff", "--name-only", sha, tete) if sha else None
-        return bool(r_) and r_.returncode == 0 and set(r_.stdout.split()) <= trace.FICHIERS_ETAT
-    controles = {}
-    for sha in lieu.sur("rev-list", "--max-count=60", f"{detail['base']['sha']}..{tete}").split():
+    if lieu.recuperer(detail["head"]["ref"], "tete") != tete:
+        raise r.Refus("la pull request vient de changer, recommencer")
+    base = lieu.recuperer(detail["base"]["ref"], "base")
+    inchange = lambda sha: meme_code(lieu, sha, tete)
+    lus = []
+    for sha in lieu.sur("rev-list", f"{base}..{tete}").split():
         if not inchange(sha):
             break
-        for c in lire_controles(depot, sha):
+        lus.append(sha)
+    controles = {}
+    with ThreadPoolExecutor(8) as fils:   # beaucoup d'écritures d'état peuvent suivre le dernier code
+        resultats = list(fils.map(lambda sha: lire_controles(depot, sha), lus))
+    for sha, liste in zip(lus, resultats):
+        for c in liste:
             ancien = controles.get(c["nom"])
             if not ancien or sha == ancien[2] and c["id"] > ancien[1]:
                 controles[c["nom"]] = (c["conclusion"], c["id"], sha)
-    raisons = r.empechements(etat, pr, agent, detail, [(n, c[0]) for n, c in controles.items()], inchange)
+    raisons = r.empechements(etat, pr, agent, detail, [(n, c[0]) for n, c in controles.items()], inchange,
+                             sorted(set(chemins(lieu.sur("diff", "--name-only", "-z", "--no-renames", f"{base}...{tete}"))) - trace.FICHIERS_ETAT))
     raisons += declaration(depot, detail)
     raisons += ["description : " + d for d in trace.manques(detail["body"], etat)]
     return tete, raisons
+
+
+def etat_livre(lieu, sha):
+    """Défauts de l'état porté par ce commit, s'il en porte un : une écriture à la main est jugée comme les autres."""
+    lu = lieu.git("show", f"{sha}:{CHEMIN}") if isinstance(lieu, Git) else None
+    if lu is None or lu.returncode:
+        return []
+    try:
+        return r.valider(json.loads(lu.stdout))
+    except (ValueError, KeyError, TypeError, AttributeError):
+        return ["fichier illisible"]
 
 
 def tenir_journal(depot, lieu, etat):
@@ -195,7 +235,7 @@ def rapport(etat, maintenant, constats):
         lignes.append(f"| {a['nom']} | {statut} | {', '.join(map(titre, cours)) or '-'} | "
                       f"{titre(suite[n]) if n in suite else '-'} | {preuve} |")
     lignes += ["", "| Tâche | État | Porteur | Relecteur | Attend | Fichiers partagés avec |", "|---|---|---|---|---|---|"]
-    ordre = {e: i for i, e in enumerate(("RESERVEE", "EN_REVUE", "PRETE", "BLOQUEE", "PROPOSEE", "VALIDEE"))}
+    ordre = {e: i for i, e in enumerate(("RESERVEE", "EN_REVUE", "PRETE", "PROPOSEE", "VALIDEE"))}
     for c, t in sorted(etat["taches"].items(), key=lambda x: (ordre.get(x[1]["etat"], 9), x[1].get("priorite", 1), x[0])):
         if t["etat"] in ("INTEGREE", "ABANDONNEE"):
             continue
@@ -242,8 +282,12 @@ def lecteur():
     cmd("liberer", "agent", "tache", generation=gen, reprise=rep, bloque=rep)
     cmd("terminer", "agent", "tache", "sha", "preuve", generation=gen)
     cmd("relire", "agent", "tache", "sha", "lien", verdict={"required": True, "choices": ["accepte", "refuse"]})
-    cmd("integrer", "tache", "fusion")
-    cmd("annuler", "tache", "annulation")
+    cmd("confier", "agent", "tache", "vers")
+    cmd("inscrire", "agent", "tache", "branche", "sha", "preuve")
+    cmd("abandonner", "agent", "tache", "raison")
+    cmd("preciser", "agent", "tache", "raison", criteres=rep, pour=rep, fichiers={"nargs": "+"}, dependances={"nargs": "*"})
+    cmd("integrer", "agent", "tache", "fusion", accord={"help": "décision de Merveil, si aucune IA n'a rendu d'avis"})
+    cmd("annuler", "agent", "tache", "annulation")
     cmd("proposer", "agent", "titre", "domaine", "criteres", tache={"help": "numéro choisi par l'outil si absent"},
         pour={"help": "agent souhaité, sans exclusivité"}, fichiers={"nargs": "+", "required": True},
         priorite={"type": int, "default": 2}, dependances={"nargs": "*", "default": []}, issue=rep)
@@ -265,7 +309,8 @@ def lecteur():
 def main(arguments=None):
     a = lecteur().parse_args(arguments)
     maintenant = datetime.now(timezone.utc).replace(microsecond=0)
-    lieu = Fichier(a.fichier) if a.fichier else Git(a.branche_etat, CHEMIN, Path(__file__).resolve().parents[2])
+    git = Git(a.branche_etat, CHEMIN, Path(__file__).resolve().parents[2])
+    lieu = Fichier(a.fichier) if a.fichier else git
     options = {k: v for k, v in vars(a).items() if k not in ("depot", "branche_etat", "fichier", "action", "essai", "commentaire")}
     if "tache" in options:
         options["code"] = options.pop("tache")
@@ -282,12 +327,13 @@ def main(arguments=None):
         elif a.action == "resumer":
             print(trace.resume(lieu.sur, a.base, a.tete))
         elif a.action == "verifier-fusion":
-            tete, raisons = verifier_fusion(a.depot, lieu, lieu.lire()[0], a.pr, a.agent)
+            tete, raisons = verifier_fusion(a.depot, git, lieu.lire()[0], a.pr, a.agent)
             print("\n".join(["Ne pas fusionner :"] + ["- " + x for x in raisons]) if raisons
                   else f"Contrôles réunis pour {tete}. Lire la différence, écrire le résumé, puis fusionner ce commit : coordination/FUSIONS.md")
             return 1 if raisons else 0
         elif a.action == "controler":
             erreurs, avertissements = trace.controler(lieu.sur, a.base, a.tete, os.environ.get("CORPS", ""), lieu.lire()[0])
+            erreurs += [f"etat.json, {d}" for d in etat_livre(lieu, a.tete)]
             for niveau, liste in (("error", erreurs), ("warning", avertissements)):
                 for x in liste:
                     print(f"::{niveau} title=Traçabilité::{x}")
@@ -314,8 +360,12 @@ def main(arguments=None):
         else:
             if a.action == "relire":
                 options["accepte"] = options.pop("verdict") == "accepte"
+            if a.action in ("reserver", "inscrire"):
+                options["branche_etat"] = a.branche_etat
+            if a.action in ("integrer", "annuler") and not a.fichier:
+                fusion_presente(lieu, options.get("fusion") or options["annulation"])
             regle = getattr(r, a.action.replace("-", "_"))
-            nom = options.get("agent") or "claude"
+            nom = options["agent"]
             personne = lieu.lire()[0]["agents"].get(nom, {}).get("responsable", DEPOT.split("/")[0])
             etat, rendu = appliquer(lieu, lambda e: regle(e, maintenant, **options),
                                     f"Coordination : {a.action} {options.get('code') or ''} {nom}\n\n"

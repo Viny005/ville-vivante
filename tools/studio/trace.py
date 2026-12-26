@@ -11,7 +11,9 @@ from tools.studio.regles import ecrire_date, lire_date
 DEPUIS = "2026-12-25T21:00:00Z"  # les commits antérieurs ne sont ni réécrits ni signalés
 CHAMPS = ("Responsable", "Agent", "Tache")
 LIGNE = re.compile(r"^(responsable|agent|t[aâ]che)[ \t]*:[ \t]*(.+?)[ \t]*$", re.I | re.M)
-OUTIL = re.compile(r"^(Coordination|Journal) : |^Surveillance des agents")
+ACTIONS = ("reserver", "renouveler", "liberer", "terminer", "relire", "confier", "integrer", "annuler", "proposer", "preciser", "abandonner",
+           "inscrire", "transmettre", "transmettre-pr", "reformuler", "battement", "presence", "quota")
+OUTIL = re.compile(rf"^(Coordination : ({'|'.join(ACTIONS)})( +T-\w+)? +[a-z-]+|Journal : nouveaux envois|Surveillance des agents( : demandes publiées)?)$")
 NEUTRE = re.compile(r"(@users\.noreply\.github\.com|^noreply@(github|anthropic)\.com)$", re.I)
 FICHIERS_ETAT = {"coordination/etat.json", "coordination/traces.json", "coordination/JOURNAL.md"}
 ACQUITTE = re.compile(r"^signe-pour[ \t]*:[ \t]*([0-9a-f]{40})[ \t]*$", re.I | re.M)
@@ -65,7 +67,7 @@ def commits(git, *selection):
 
 
 def ecriture_outil(c):
-    """Écriture de l'ordonnanceur, reconnue à ses fichiers et pas seulement à son titre."""
+    """Écriture de l'ordonnanceur : titre exact d'une de ses commandes et fichiers d'état seulement. Une écriture à la main se signe."""
     return bool(OUTIL.match(c["titre"])) and c["fichiers"] <= FICHIERS_ETAT and " " not in c["parents"]
 
 
