@@ -1,5 +1,5 @@
 {
-  "version": 214,
+  "version": 215,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -527,7 +527,7 @@
       "titre": "Quartier populaire de Bépanda",
       "domaine": "architecture",
       "priorite": 1,
-      "etat": "PRETE",
+      "etat": "RESERVEE",
       "fichiers": [
         "prototypes/ville_3d/quartiers/",
         "prototypes/ville_3d/architecture/",
@@ -538,11 +538,11 @@
       "dependances": [
         "T-152"
       ],
-      "generation": 3,
+      "generation": 4,
       "issue": "https://github.com/Viny005/ville-vivante/pull/18",
       "sha": "9681809d233a3931b30566d84ddfc2cbf2dd6dd6",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/18",
-      "branche": "codex/qualite-integration",
+      "branche": "claude-code/local",
       "precisions": [
         {
           "par": "claude",
@@ -553,7 +553,7 @@
           "le": "2026-12-26T00:46:22Z"
         }
       ],
-      "vu": "2026-12-26T10:15:31Z",
+      "vu": "2026-12-26T10:37:32Z",
       "reprise": "rien de commence",
       "dernier_porteur": "codex",
       "revue_passee": {
@@ -564,12 +564,15 @@
       },
       "contributeurs": [
         "claude",
+        "claude-code",
         "codex"
       ],
       "ecartes": [
         "codex"
       ],
-      "blocage": "contenu de la PR 34 et relecture T-018 absents du clone partiel hors ligne"
+      "blocage": "contenu de la PR 34 et relecture T-018 absents du clone partiel hors ligne",
+      "porteur": "claude-code",
+      "expire": "2026-12-26T12:07:32Z"
     },
     "T-006": {
       "titre": "Direction artistique et sources Blender",
