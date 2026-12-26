@@ -1,5 +1,5 @@
 {
-  "version": 84,
+  "version": 85,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -1421,7 +1421,7 @@
       "titre": "Déclaration de contribution : exclure les ressources de tiers",
       "domaine": "documentation",
       "priorite": 1,
-      "etat": "RESERVEE",
+      "etat": "EN_REVUE",
       "fichiers": [
         "CONTRIBUTING.md"
       ],
@@ -1435,8 +1435,10 @@
       ],
       "porteur": "claude",
       "branche": "claude/declaration-tiers-179824609930887",
-      "expire": "2026-12-26T02:18:24Z",
-      "vu": "2026-12-26T00:48:24Z"
+      "vu": "2026-12-26T00:48:31Z",
+      "sha": "1dd65fa83cbfb53d5edc404df393604d87546213",
+      "preuve": "https://github.com/Viny005/ville-vivante/pull/35",
+      "relecteur": "codex"
     }
   },
   "prs": {
