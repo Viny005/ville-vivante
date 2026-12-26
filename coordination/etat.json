@@ -1,5 +1,5 @@
 {
-  "version": 83,
+  "version": 84,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -1421,7 +1421,7 @@
       "titre": "Déclaration de contribution : exclure les ressources de tiers",
       "domaine": "documentation",
       "priorite": 1,
-      "etat": "PRETE",
+      "etat": "RESERVEE",
       "fichiers": [
         "CONTRIBUTING.md"
       ],
@@ -1429,7 +1429,14 @@
       "criteres": "La déclaration ne donne aucun droit sur les ressources de tiers signalées",
       "issue": null,
       "propose_par": "claude",
-      "generation": 0
+      "generation": 1,
+      "contributeurs": [
+        "claude"
+      ],
+      "porteur": "claude",
+      "branche": "claude/declaration-tiers-179824609930887",
+      "expire": "2026-12-26T02:18:24Z",
+      "vu": "2026-12-26T00:48:24Z"
     }
   },
   "prs": {
