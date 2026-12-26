@@ -1,5 +1,5 @@
 {
-  "version": 156,
+  "version": 157,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -636,14 +636,14 @@
       "reprise": "travail termine sur le poste local, publication en cours",
       "sha": "b571d40cc3537dbdc1eb5172ffc4ff320450b919",
       "preuve": "https://github.com/Viny005/ville-vivante/commit/b571d40cc3537dbdc1eb5172ffc4ff320450b919",
-      "relecteur": "claude",
+      "relecteur": "claude-code",
       "revue": {
         "par": "claude",
         "sha": "9819fb0c78fee073f1b01e65302c840de59a07be",
         "accepte": false,
         "lien": "https://github.com/Viny005/ville-vivante/issues/11#issuecomment-8079495443"
       },
-      "relecture_depuis": "2026-12-26T02:35:32Z"
+      "relecture_depuis": "2026-12-26T04:35:51Z"
     },
     "T-102": {
       "titre": "Construction reproductible pour Windows",
@@ -1080,9 +1080,9 @@
       "branche": "copilot/missions-annexes",
       "vu": "2026-12-26T02:16:38Z",
       "sha": "c6fffc5091b5ea6184f9dcacfd4f792b8bc1642c",
-      "relecture_depuis": "2026-12-26T02:16:38Z",
+      "relecture_depuis": "2026-12-26T04:35:51Z",
       "preuve": "https://github.com/Viny005/ville-vivante/commit/c6fffc5091b5ea6184f9dcacfd4f792b8bc1642c",
-      "relecteur": "claude",
+      "relecteur": "claude-code",
       "revue": {
         "par": "claude",
         "sha": "6574cd3e6b6a4a7b96677b329288dd40271b648d",
@@ -1173,9 +1173,9 @@
       "branche": "devin/local",
       "vu": "2026-12-26T02:17:41Z",
       "sha": "7e22c7747f2bd238ecad0b465bcaba304ff74840",
-      "relecture_depuis": "2026-12-26T02:17:41Z",
+      "relecture_depuis": "2026-12-26T04:35:51Z",
       "preuve": "https://github.com/Viny005/ville-vivante/commit/7e22c7747f2bd238ecad0b465bcaba304ff74840",
-      "relecteur": "claude"
+      "relecteur": "claude-code"
     },
     "T-136": {
       "titre": "Mode photo",
@@ -1275,9 +1275,9 @@
       "branche": "devin/local",
       "vu": "2026-12-26T02:21:21Z",
       "sha": "689e567c64210dee8241948d5b40f8b6af12bbf5",
-      "relecture_depuis": "2026-12-26T02:21:21Z",
+      "relecture_depuis": "2026-12-26T04:35:51Z",
       "preuve": "https://github.com/Viny005/ville-vivante/commit/689e567c64210dee8241948d5b40f8b6af12bbf5",
-      "relecteur": "claude"
+      "relecteur": "claude-fabrice"
     },
     "T-141": {
       "titre": "Essai de fusion combinée",
@@ -1727,7 +1727,7 @@
       "tache": "T-008",
       "auteur": "antigravity",
       "domaine": "documentation",
-      "gerant": "claude",
+      "gerant": "claude-fabrice",
       "suite": "relire le dernier commit"
     },
     "9": {
@@ -1759,7 +1759,7 @@
       "transferts": [],
       "titre": "Coordonner les agents : tâches sans doublon, surveillance et tests dans le cloud",
       "branche": "claude/project-thread-ilo0s1",
-      "sha": "4c98e98d8be6002b83555bb3b931c29bb52e40ee",
+      "sha": "6f2c432f2858e2e71d0b3ffdae96b1b30e2294ca",
       "tache": "T-017",
       "auteur": "claude",
       "domaine": "coordination",
@@ -1772,9 +1772,9 @@
       "titre": "Ajouter Bépanda, deuxième quartier en scène séparée",
       "branche": "claude/quartier-populaire-douala",
       "sha": "9681809d233a3931b30566d84ddfc2cbf2dd6dd6",
-      "tache": "T-018",
+      "tache": null,
       "auteur": "claude",
-      "domaine": "architecture",
+      "domaine": "coordination",
       "gerant": "claude-fabrice",
       "suite": "relire le dernier commit"
     },
@@ -1799,7 +1799,7 @@
       "tache": "T-139",
       "auteur": "claude-fabrice",
       "domaine": "documentation",
-      "gerant": "claude",
+      "gerant": "chatgpt",
       "suite": "fusionner selon FUSIONS.md"
     },
     "23": {
@@ -1823,7 +1823,7 @@
       "tache": "T-142",
       "auteur": "claude-fabrice",
       "domaine": "documentation",
-      "gerant": "claude",
+      "gerant": "chatgpt",
       "suite": "fusionner selon FUSIONS.md"
     },
     "25": {
@@ -1859,7 +1859,7 @@
       "tache": "T-130",
       "auteur": "claude-fabrice",
       "domaine": "documentation",
-      "gerant": "claude",
+      "gerant": "chatgpt",
       "suite": "fusionner selon FUSIONS.md"
     },
     "28": {
@@ -1871,7 +1871,7 @@
       "tache": "T-132",
       "auteur": "claude-fabrice",
       "domaine": "securite",
-      "gerant": "claude",
+      "gerant": "chatgpt",
       "suite": "fusionner selon FUSIONS.md"
     },
     "29": {
@@ -1883,7 +1883,7 @@
       "tache": "T-146",
       "auteur": "claude-fabrice",
       "domaine": "tests",
-      "gerant": "claude",
+      "gerant": "chatgpt",
       "suite": "corriger les remarques"
     },
     "30": {
@@ -1967,7 +1967,7 @@
       "tache": "T-148",
       "auteur": "claude-fabrice",
       "domaine": "securite",
-      "gerant": "claude",
+      "gerant": "chatgpt",
       "suite": "fusionner selon FUSIONS.md"
     },
     "37": {
