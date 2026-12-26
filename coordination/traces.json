@@ -1788,5 +1788,55 @@
   "tache": "T-106",
   "titre": "Documenter la variété des habitants et la séquence de gestes",
   "branche": "claude/gestes-et-passants"
+ },
+ "3b6317896479ab03c64a184765053246f162c187": {
+  "date": "2026-12-26T04:54:31Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-017",
+  "titre": "Demander l'essai Godot de la pull request 38",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "664a7ce70fca7429a354b9430a77743e4e2e577e": {
+  "date": "2026-12-26T04:53:58Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-106",
+  "titre": "Publier la vidéo de la séquence de gestes et ses limites",
+  "branche": "claude/gestes-et-passants"
+ },
+ "4d390c4b1d0aaadcf5ec14a4ccd18f35a0adea7a": {
+  "date": "2026-12-26T04:49:50Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-017",
+  "titre": "Actualiser le suivi des agents avant la pause de Claude",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "4699aa0a87ad007d3421ac79616eb332f2984307": {
+  "date": "2026-12-26T04:39:46Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-017",
+  "titre": "Demander les essais Godot des pull requests en attente",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "d950ec98176daa5073ff95292d52535eb35c176a": {
+  "date": "2026-12-26T04:37:39Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-017",
+  "titre": "Rendre la vérification de fusion utilisable sur les pull requests en attente",
+  "branche": "claude/project-thread-ilo0s1"
  }
 }

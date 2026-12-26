@@ -10,6 +10,11 @@ Qui a fait quoi, mis à jour chaque heure par la surveillance. Ne pas modifier �
 
 | Heure | Personne | IA | Tâche | Ce qui a été fait | Branche |
 |---|---|---|---|---|---|
+| 05:54 | Viny005 ✓ | Claude (cloud) | T-017 | [Demander l'essai Godot de la pull request 38](https://github.com/Viny005/ville-vivante/commit/3b6317896479ab03c64a184765053246f162c187) | claude/project-thread-ilo0s1 |
+| 05:53 | Viny005 ✓ | Claude (cloud) | T-106 | [Publier la vidéo de la séquence de gestes et ses limites](https://github.com/Viny005/ville-vivante/commit/664a7ce70fca7429a354b9430a77743e4e2e577e) | claude/gestes-et-passants |
+| 05:49 | Viny005 ✓ | Claude (cloud) | T-017 | [Actualiser le suivi des agents avant la pause de Claude](https://github.com/Viny005/ville-vivante/commit/4d390c4b1d0aaadcf5ec14a4ccd18f35a0adea7a) | claude/project-thread-ilo0s1 |
+| 05:39 | Viny005 ✓ | Claude (cloud) | T-017 | [Demander les essais Godot des pull requests en attente](https://github.com/Viny005/ville-vivante/commit/4699aa0a87ad007d3421ac79616eb332f2984307) | claude/project-thread-ilo0s1 |
+| 05:37 | Viny005 ✓ | Claude (cloud) | T-017 | [Rendre la vérification de fusion utilisable sur les pull requests en attente](https://github.com/Viny005/ville-vivante/commit/d950ec98176daa5073ff95292d52535eb35c176a) | claude/project-thread-ilo0s1 |
 | 05:35 | Viny005 ✓ | Claude (cloud) | T-106 | [Documenter la variété des habitants et la séquence de gestes](https://github.com/Viny005/ville-vivante/commit/b465349b21a3a62ac31100ea331febd454479493) | claude/gestes-et-passants |
 | 05:33 | Viny005 ✓ | Claude (cloud) | T-106 | [Varier les habitants et ajouter une séquence continue de gestes (en cours)](https://github.com/Viny005/ville-vivante/commit/def5c970ed40ff4063a600581952f1548936680a) | claude/gestes-et-passants |
 | 03:35 | Viny005 ✓ | Antigravity | T-101 | [\[antigravity\] Corriger la mesure des temps CPU du protocole de performances (T-101)](https://github.com/Viny005/ville-vivante/commit/b571d40cc3537dbdc1eb5172ffc4ff320450b919) | antigravity/propositions |
