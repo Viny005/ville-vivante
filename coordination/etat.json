@@ -1,5 +1,5 @@
 {
-  "version": 125,
+  "version": 126,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -529,12 +529,11 @@
       "criteres": "Tests Godot et Python réussis, branchement à la rue décrit",
       "dependances": [],
       "generation": 0,
-      "expire": "2026-12-26T01:26:36Z",
-      "vu": "2026-12-25T23:56:36Z",
+      "expire": "2026-12-26T03:37:26Z",
+      "vu": "2026-12-26T02:07:26Z",
       "porteur": "chatgpt",
       "branche": "chatgpt/economie",
-      "a_confirmer": "2026-12-26T02:05:35Z",
-      "demande_publiee": "2026-12-26T02:05:35Z"
+      "reprise": "ChatGPT confirme garder T-ECO, issue 10, commentaire 8081193457"
     },
     "T-017": {
       "titre": "Ordonnanceur, surveillance et outils gratuits",
