@@ -1,5 +1,5 @@
 {
-  "version": 119,
+  "version": 120,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -1032,9 +1032,9 @@
       ],
       "porteur": "copilot",
       "branche": "copilot/missions-annexes",
-      "vu": "2026-12-26T01:58:14Z",
+      "vu": "2026-12-26T02:00:04Z",
       "sha": "6574cd3e6b6a4a7b96677b329288dd40271b648d",
-      "relecture_depuis": "2026-12-26T01:58:14Z",
+      "relecture_depuis": "2026-12-26T02:00:04Z",
       "preuve": "https://github.com/Viny005/ville-vivante/commit/6574cd3e6b6a4a7b96677b329288dd40271b648d",
       "relecteur": "claude"
     },
