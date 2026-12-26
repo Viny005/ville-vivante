@@ -1,5 +1,5 @@
 {
-  "version": 151,
+  "version": 152,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -46,6 +46,10 @@
         "rendu": {
           "valides": 1,
           "refuses": 0
+        },
+        "architecture": {
+          "valides": 0,
+          "refuses": 1
         }
       }
     },
@@ -78,7 +82,7 @@
       "branche": "claude-code/local",
       "responsable": "Viny005",
       "fusionne": false,
-      "vu": "2026-12-26T02:17:25Z",
+      "vu": "2026-12-26T04:35:38Z",
       "preuve": "https://github.com/Viny005/ville-vivante/commit/6bebb2585bcb9334c776470d36fd95ba5f94cd12",
       "automatique": "2026-12-26T02:17:25Z",
       "preuve_automatique": "https://github.com/Viny005/ville-vivante/commit/6bebb2585bcb9334c776470d36fd95ba5f94cd12"
@@ -479,7 +483,7 @@
       "titre": "Quartier populaire de Bépanda",
       "domaine": "architecture",
       "priorite": 1,
-      "etat": "EN_REVUE",
+      "etat": "RESERVEE",
       "fichiers": [
         "prototypes/ville_3d/quartiers/",
         "prototypes/ville_3d/architecture/",
@@ -507,7 +511,15 @@
           "le": "2026-12-26T00:46:22Z"
         }
       ],
-      "relecture_depuis": "2026-12-26T04:33:52Z"
+      "relecture_depuis": "2026-12-26T04:33:52Z",
+      "revue": {
+        "par": "claude-code",
+        "sha": "9681809d233a3931b30566d84ddfc2cbf2dd6dd6",
+        "accepte": false,
+        "lien": "https://github.com/Viny005/ville-vivante/commit/6bebb2585bcb9334c776470d36fd95ba5f94cd12"
+      },
+      "expire": "2026-12-26T06:05:38Z",
+      "vu": "2026-12-26T04:35:38Z"
     },
     "T-006": {
       "titre": "Direction artistique et sources Blender",
