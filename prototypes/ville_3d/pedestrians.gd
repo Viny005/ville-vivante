@@ -10,6 +10,7 @@ const GREET_SECONDS := 2.6
 const GROUP_PERIOD := 14.0
 const GROUP_LINE_SECONDS := 4.0
 const Reglages = preload("res://reglages/passants.gd")
+const POSES := {"debout":&"Conversation","negocie":&"Negociation","assis":&"Assis"}
 var reglages: Dictionary = Reglages.defaults()
 var allure := WALK_SPEED
 var par_id: Dictionary = {}   ## identifiant stable -> corps
@@ -71,8 +72,15 @@ func regler(donnees: Dictionary) -> void:
         for l in avant.personnes:
             if l.id==f.id and [l.haut,l.bas,l.peau]!=[f.haut,f.bas,f.peau]:
                 body.rhabiller(Color(f.haut),Color(f.bas),Color(f.peau))
+        body.porte_charge = f.bassine
     for conversation in conversations:
         conversation.lines = _lignes(conversation.id)
+        _poser(conversation)
+
+func _poser(conversation: Dictionary) -> void:
+    var pose: StringName = POSES[_fiche("conversations",conversation.id).pose]
+    conversation.a.geste_continu = pose
+    conversation.b.geste_continu = pose
 
 func _person(id: String, spawn: Vector3) -> CharacterBody3D:
     var fiche := _fiche("personnes",id)
@@ -80,6 +88,7 @@ func _person(id: String, spawn: Vector3) -> CharacterBody3D:
     # Le nœud porte l'identifiant stable ; le nom affiché est une donnée.
     body.configure(id,Color(fiche.haut),Color(fiche.bas),Color(fiche.peau))
     body.identity = fiche.nom
+    body.porte_charge = fiche.bassine
     par_id[id] = body
     _replies[body] = fiche.reponse
     add_child(body)
@@ -103,8 +112,7 @@ func _group(id: String, first: String, second: String, a: Vector3, b: Vector3) -
     var person_a := _person(first,a)
     var person_b := _person(second,b)
     conversations.append({"id":id,"a":person_a, "b":person_b, "lines":_lignes(id), "offset":float(conversations.size())*4.0})
-    person_a.geste_continu = &"Conversation"
-    person_b.geste_continu = &"Conversation"
+    _poser(conversations[-1])
     _face(person_a,person_b.position)
     _face(person_b,person_a.position)
     person_a.figure.rotation.y = person_a.direction
@@ -196,7 +204,9 @@ func greet(position_world: Vector3) -> String:
 func _react(body: CharacterBody3D, position_world: Vector3, seconds: float) -> void:
     _face(body,position_world)
     _reactions[body] = {"left":seconds,"heading":body.direction}
-    body.faire_geste(&"Salut",minf(seconds,GREET_SECONDS))
+    # Une personne assise répond sans se lever ; une porteuse garde sa bassine en main.
+    if body.geste_continu!=&"Assis" and not body.porte_charge:
+        body.faire_geste(&"Salut",minf(seconds,GREET_SECONDS))
 
 ## Conversation contextuelle facultative. Les lignes sont toutes originales.
 ## Le HUD décide si et comment les afficher.
