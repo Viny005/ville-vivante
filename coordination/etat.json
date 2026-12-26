@@ -1,5 +1,5 @@
 {
-  "version": 245,
+  "version": 246,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -417,7 +417,7 @@
       "titre": "Pluie, patrouilles, loisirs, relations",
       "domaine": "habitants",
       "priorite": 0,
-      "etat": "PRETE",
+      "etat": "RESERVEE",
       "fichiers": [
         "prototypes/ville_3d/residents/patrol.gd",
         "prototypes/ville_3d/residents/street_props.gd",
@@ -425,12 +425,12 @@
       ],
       "criteres": "Défaut du contrôle fixe corrigé et relu",
       "dependances": [],
-      "generation": 3,
+      "generation": 4,
       "issue": "https://github.com/Viny005/ville-vivante/pull/7",
       "sha": "094194f21dc10851ad755666a4854069663ea3c2",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/7",
-      "branche": "claude-code/local",
-      "vu": "2026-12-26T12:40:18Z",
+      "branche": "codex/qualite-integration",
+      "vu": "2026-12-26T19:29:14Z",
       "reprise": "Base publiée 094194f21dc10851ad755666a4854069663ea3c2 ; https://github.com/Viny005/ville-vivante/pull/7 ; vérifier HEAD avant reprise.",
       "dernier_porteur": "claude-code",
       "revue_passee": {
@@ -453,8 +453,11 @@
       "pour": "codex",
       "contributeurs": [
         "claude",
-        "claude-code"
-      ]
+        "claude-code",
+        "codex"
+      ],
+      "porteur": "codex",
+      "expire": "2026-12-26T20:59:14Z"
     },
     "T-014": {
       "titre": "Prix et dialogues vérifiés",
