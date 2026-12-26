@@ -17,17 +17,20 @@ Chaque fiche reprend les conventions de `MISSION_REFERENCE.md` : état accepté/
 **Étapes**
 
 1. `start` — écouter la demande et choisir une piste.
-   - Dialogue : « J'ai perdu l'inventaire juste avant l'ouverture. Deux commerçants ont vu passer le carton, pas le carnet. »
-   - Choix A : « Je refais ton chemin depuis la galerie. »
-   - Choix B : « Je demande aux vendeuses qui ont aidé le livreur. »
-2. Piste trajet : repérer trois indices publics dans la galerie, puis retourner à l'atelier.
-3. Piste commerçants : comparer les versions de deux personnes sans chercher à les piéger.
+   - Choix A : « Je refais ton chemin depuis la galerie. » → nœud propre `a`, piste trajet : repérer trois indices publics dans la galerie, puis retourner à l'atelier. Cette piste confirme l'itinéraire du carton.
+   - Choix B : « Je demande aux vendeuses qui ont aidé le livreur. » → nœud propre `b`, piste commerçants : comparer les versions de deux personnes sans chercher à les piéger. Cette piste identifie l'une des vendeuses.
+2. Piste `a` ou piste `b` : mener la piste choisie jusqu'à ses indices propres.
+3. Retour : les indices propres à la piste choisie sont conservés jusqu'au dépôt.
 4. `retry` — si les horaires ou la disponibilité empêchent une personne de répondre, revenir plus tard sans perdre les indices.
 5. `end` — remettre le carnet à Flora ou convenir d'une place sûre pour le déposer.
 
-**Dialogue de succès** : « On ferme l'atelier avec toutes les pièces comptées. Merci d'avoir pris le temps. »
+**Dialogues**
 
-**Conséquences** : ouverture d'un petit service de dépôt fictif dans la galerie ; meilleure réputation auprès des artisans locaux. Aucun objet ou récompense n'est dupliqué.
+- Accueil : Flora dit « J'ai perdu l'inventaire juste avant l'ouverture. Deux commerçants ont vu passer le carton, pas le carnet. »
+- Refus : Flora répond « Pas de souci. Reviens si tu as une fenêtre avant la fermeture. Je garde ta place dans mon carnet. »
+- Fin : « On ferme l'atelier avec toutes les pièces comptées. Merci d'avoir pris le temps. »
+
+**Conséquences** : la piste A ouvre un petit service de dépôt fictif dans la galerie ; la piste B ouvre un point d'aide auprès des vendeuses locales. Les deux pistes améliorent la réputation des artisans, mais aucune des conséquences n'est appliquée une seconde fois.
 
 **Récompense proposée** : 1 200 FCFA à valider par ChatGPT (VV-08).
 
@@ -42,33 +45,33 @@ Chaque fiche reprend les conventions de `MISSION_REFERENCE.md` : état accepté/
 
 **Zone de jeu** : Deïdo, « résidence du Manguier Bleu » fictive.
 
-**Déclencheur** : après 16:30 fictives, une voisine nommée Awa demande de récupérer une réserve d'eau pour trois foyers avant une coupure planifiée du quartier. La mission n'est proposée que si les deux pompes fictives sont marquées disponibles.
+**Déclencheur** : après 16:30 fictives, une voisine nommée Awa demande de récupérer une réserve d'eau pour trois foyers avant une coupure planifiée du quartier. La mission n'est proposée que si une pompe fictive est marquée disponible.
 
 **Refus possible** : « Je peux aider ailleurs » clôt provisoirement la demande sans imposer de dette sociale ni lancer un minuteur punitif.
 
-**Suspension/reprise** : les conteneurs déjà livrés restent dans l'inventaire et ne sont pas à rapporter.
+**Suspension/reprise** : les contenants déjà livrés sont retirés de l'inventaire ; les contenants encore en attente restent à l'endroit où ils avaient été préparés.
 
 **Étapes**
 
 1. `start` — choisir entre organiser les voisins ou préparer les contenants.
-   - Choix A : « Je partage les tâches rue par rue. »
-   - Choix B : « Je vérifie d'abord les contenants disponibles. »
-2. Étape collecte : remplir un nombre limité de contenants à la pompe publique accessible.
-3. Étape distribution : porter les réserves aux trois foyers inscrits sur la liste d'Awa.
+   - Choix A : « Je partage les tâches rue par rue. » → nœud propre `a`, collecte organisée : nommer un voisin pour chaque foyer et remplir les contenants au rythme des équipes.
+   - Choix B : « Je vérifie d'abord les contenants disponibles. » → nœud propre `b`, préparation sanitaire : contrôler les contenants, nettoyer ceux qui sont réutilisables et réserver leur quantité exacte.
+2. Étape collecte : remplir un nombre limité de contenants à la seule pompe publique accessible avant la coupure.
+3. Étape distribution : porter les réserves aux trois foyers inscrits sur la liste d'Awa ; chaque livraison retire les contenants correspondants de l'inventaire.
 4. `retry` — si une pompe est indisponible, informer le joueur et reprendre après réouverture.
-5. `end` — confirmer les trois livraisons et noter la coupure terminée.
+5. `end` — confirmer les trois livraisons avant l'heure de coupure.
 
 **Dialogues**
 
-- Awa : « Personne n'est obligé d'aider. Mais si tu commences, annonce-le clairement à ceux qui attendent. »
-- Voisine lors d'un refus : « On trouvera une autre solution. Le premier créneau reste noté pour toi. »
+- Accueil — Awa : « Personne n'est obligé d'aider. Mais si tu commences, annonce-le clairement à ceux qui attendent. »
+- Refus — Voisine : « On trouvera une autre solution. Le premier créneau reste noté pour toi. »
 - Fin : « Tu as laissé les maisons prêtes pour ce soir. »
 
-**Conséquences** : les voisins peuvent proposer des échanges futurs sans stock illimité ; le niveau de relation de la résidence peut augmenter une fois.
+**Conséquences** : la piste A fait apparaître un canal d'entraide rue par rue pour les prochaines coupures ; la piste B améliore le suivi des contenants réutilisables. Chaque conséquence peut être appliquée une fois.
 
 **Récompense proposée** : 900 FCFA à valider par ChatGPT (VV-08).
 
-**Critères de test** : disponibilité des pompes, refus sans blocage, reprise après coupure, livraison atomique et récompense unique.
+**Critères de test** : disponibilité de la pompe avant la coupure, refus sans blocage, reprise après indisponibilité, livraison atomique et récompense unique.
 
 ## MA-03 — Le rendez-vous d'ascenseur
 
@@ -83,8 +86,8 @@ Chaque fiche reprend les conventions de `MISSION_REFERENCE.md` : état accepté/
 **Étapes**
 
 1. `start` — choisir entre préparer les documents ou vérifier le trajet.
-   - Choix A : « On rassemble les copies utiles ici. »
-   - Choix B : « Je vérifie les sorties et l'escalier de secours. »
+   - Choix A : « On rassemble les copies utiles ici. » → nœud propre `a`, préparation des copies : vérifier les documents du candidat sans rédiger ses réponses.
+   - Choix B : « Je vérifie les sorties et l'escalier de secours. » → nœud propre `b`, contrôle du trajet : confirmer la sortie, l'étage et une alternative accessible.
 2. Rencontre : accueillir le candidat devant le hall du bâtiment.
 3. Route : accompagner à pied jusqu'au bon étage ou indiquer clairement le chemin.
 4. `retry` — si l'ascenseur est en maintenance, emprunter l'escalier accessible ou replanifier.
@@ -92,11 +95,11 @@ Chaque fiche reprend les conventions de `MISSION_REFERENCE.md` : état accepté/
 
 **Dialogues**
 
-- Samuel : « Tu peux aider à préparer, pas à répondre à sa place. »
-- Candidat : « J'ai envie d'y aller, mais je n'ai pas envie de le faire précipitamment. »
+- Accueil — Samuel : « Tu peux aider à préparer, pas à répondre à sa place. »
+- Refus — Candidat : « J'ai envie d'y aller, mais je n'ai pas envie de le faire précipitamment. »
 - Fin : « La personne est arrivée. Tout le reste lui appartient. »
 
-**Conséquences** : relation amicale améliorée une fois ; disponibilité d'un dialogue ultérieur sur les horaires d'embauche.
+**Conséquences** : la piste A améliore la relation amicale grâce à une aide documentaire une fois ; la piste B ouvre un dialogue ultérieur sur les horaires accessibles et l'ascenseur.
 
 **Récompense proposée** : aucune récompense financière immédiate à valider par ChatGPT (VV-08). La reconnaissance relationnelle ne doit pas être une seconde monnaie cachée.
 
@@ -115,8 +118,8 @@ Chaque fiche reprend les conventions de `MISSION_REFERENCE.md` : état accepté/
 **Étapes**
 
 1. `start` — choisir l'organisation.
-   - Choix A : « On place les sièges pour faciliter les conversations. »
-   - Choix B : « On garde les allées libres et les places près du mur. »
+   - Choix A : « On place les sièges pour faciliter les conversations. » → nœud propre `a`, disposition en cercle : créer un espace central lisible pour les échanges.
+   - Choix B : « On garde les allées libres et les places près du mur. » → nœud propre `b`, disposition périphérique : préserver les passages et les places faciles à quitter.
 2. Préparation : vérifier les sièges, déplacer les obstacles légers et disposer les panneaux.
 3. Accueil : inviter les participants sans forcer leur présence.
 4. `retry` — annuler temporairement si la cour est fermée, puis reprendre à l'ouverture.
@@ -124,11 +127,11 @@ Chaque fiche reprend les conventions de `MISSION_REFERENCE.md` : état accepté/
 
 **Dialogues**
 
-- Émile : « La lecture dure une heure, pas toute la soirée. »
-- Participant : « Je viens écouter, pas forcément lire. »
+- Accueil — Émile : « La lecture dure une heure, pas toute la soirée. »
+- Refus — Participant : « Je viens écouter, pas forcément lire. »
 - Fin : « Nous avons gardé la cour accueillante sans l'occuper trop longtemps. »
 
-**Conséquences** : la cour reste disponible comme lieu social ; une nouvelle activité récurrente peut être proposée la semaine suivante.
+**Conséquences** : la piste A rend la cour disponible pour des cercles de conversation ; la piste B permet une activité calme réservée aux participants souhaitant simplement écouter.
 
 **Récompense proposée** : 600 FCFA à valider par ChatGPT (VV-08).
 
@@ -147,8 +150,8 @@ Chaque fiche reprend les conventions de `MISSION_REFERENCE.md` : état accepté/
 **Étapes**
 
 1. `start` — choisir une méthode de recherche.
-   - Choix A : « Je vérifie les salles déjà utilisées. »
-   - Choix B : « Je suis le trajet de la livraison jusqu'au rang. »
+   - Choix A : « Je vérifie les salles déjà utilisées. » → nœud propre `a`, recherche des salles : contrôler seulement les salles de démonstration déjà utilisées.
+   - Choix B : « Je suis la chaîne de livraison jusqu'au local de rangement de l'école du Petit Bassin. » → nœud propre `b`, traçabilité : vérifier le chemin depuis l'entrée jusqu'au local nommé, sans visiter les logements privés.
 2. Recherche : consulter les espaces publics autorisés, sans fouiller les logements privés.
 3. Vérification : tester la rallonge avec une procédure simple et la remettre à Lina si elle est sûre.
 4. `retry` — si la zone n'est pas accessible, attendre l'ouverture suivante.
@@ -156,11 +159,11 @@ Chaque fiche reprend les conventions de `MISSION_REFERENCE.md` : état accepté/
 
 **Dialogues**
 
-- Lina : « Cherche où le matériel était utile, pas partout. »
-- Élève fictif : « J'ai vu une partie du câble près du local, mais pas son bout. »
+- Accueil — Lina : « Cherche où le matériel était utile, pas partout. »
+- Refus — Élève fictif : « J'ai vu une partie du câble près du local, mais pas son bout. »
 - Fin : « Maintenant, on peut démontrer les gestes sans improviser. »
 
-**Conséquences** : accès ultérieur aux heures calmes de l'école ; Lina peut indiquer les activités ouvertes au public.
+**Conséquences** : la piste A donne accès ultérieur aux salles calmes de démonstration ; la piste B permet à Lina d'indiquer le local de rangement et ses activités publiques.
 
 **Récompense proposée** : 1 000 FCFA à valider par ChatGPT (VV-08).
 
@@ -179,8 +182,8 @@ Chaque fiche reprend les conventions de `MISSION_REFERENCE.md` : état accepté/
 **Étapes**
 
 1. `start` — choisir entre recopier les consignes disponibles ou retrouver les exemplaires anciens.
-   - Choix A : « Je recompte les consignes utiles. »
-   - Choix B : « Je cherche les anciennes affiches dans le local. »
+   - Choix A : « Je recompte les consignes utiles. » → nœud propre `a`, rédaction : recopier uniquement les consignes disponibles sur les supports internes du poste.
+   - Choix B : « Je cherche les anciennes affiches dans le local. » → nœud propre `b`, archivage : retrouver les anciennes affiches dans le local pour conserver leur mise en forme.
 2. Préparation : ordonner les consignes de circulation piétonne et les listes d'urgence fictives.
 3. Installation : placer les feuilles à hauteur lisible sous une protection contre la pluie.
 4. `retry` — si une feuille est mouillée ou illisible, la reconstituer uniquement à partir des notes internes du poste.
@@ -188,11 +191,11 @@ Chaque fiche reprend les conventions de `MISSION_REFERENCE.md` : état accepté/
 
 **Dialogues**
 
-- Jo : « Ces consignes servent à guider calmement, pas à donner des ordres. »
-- Agent fictif : « Je ne vais pas lire une feuille trempée en plein passage. »
+- Accueil — Jo : « Ces consignes servent à guider calmement, pas à donner des ordres. »
+- Refus — Agent fictif : « Je ne vais pas lire une feuille trempée en plein passage. »
 - Fin : « Les prochains passages auront une information claire, même sous la pluie. »
 
-**Conséquences** : amélioration mineure de l'information lors des prochains événements de pluie ; aucune conséquence pénale.
+**Conséquences** : la piste A améliore la lisibilité des consignes de sécurité aux prochains passages ; la piste B préserve les anciens modèles dans une archive interne consultable. Aucune conséquence pénale n'est appliquée.
 
 **Récompense proposée** : 750 FCFA à valider par ChatGPT (VV-08).
 
@@ -204,7 +207,7 @@ Les six missions peuvent être représentées dans le format JSON documenté par
 
 - `id` en minuscules avec tirets bas ;
 - `zone`, `title`, `status`, `start`, `reward_fcfa` et `nodes` ;
-- nœuds `choice`, `step`, `retry` et `success` ;
+- nœuds `choice`, `step`, `retry` et terminal `end` de genre `success` ;
 - aucune boucle sans chemin vers `success` ;
 - `prerequisites` uniquement pour les dépendances futures explicites ;
 - récompense entière, positive ou nulle, attribuée une seule fois.
@@ -222,4 +225,4 @@ Cette livraison ne crée pas de fichier de données moteur. Les montants restent
 | `ma_05` | Bonapriso / école du Petit Bassin (fictive) | Le câble retrouvé | proposition | `start` | 1000 |
 | `ma_06` | Bonabéri / carrefour du Parc Tranquille (fictif) | La guérite du carrefour | proposition | `start` | 750 |
 
-Pour chaque fiche, le graphe doit contenir un nœud de départ `start`, au moins un nœud `choice` avec deux sorties distinctes, un nœud `retry` relié à la reprise, et un seul nœud terminal `success`. Une sortie vers `success` termine la mission et déclenche exactement une attribution de `reward_fcfa`.
+Pour chaque fiche, le graphe doit contenir un nœud de départ `start`, au moins un nœud `choice` avec deux sorties distinctes vers les nœuds propres `a` et `b`, un nœud `retry` relié à la reprise, et un seul nœud terminal nommé `end` de genre `success`. Une sortie vers `end` termine la mission et déclenche exactement une attribution de `reward_fcfa`.

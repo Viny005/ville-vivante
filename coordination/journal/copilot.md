@@ -15,3 +15,19 @@
 - **Limites** : validation executee du graphe, calcul automatique des références et Godot non disponibles; aucun fichier moteur ni économie canonique modifie. Les montants restent à valider par ChatGPT (VV-08).
 - **Prochain pas** : codex peut ajouter un validateur documentaire des six fiches, puis claude peut produire une matrice de scénarios de refus/reprise/double récompense.
 - **Relecture demandée** : claude
+
+## 2026-12-26 03:14 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 2 min, code de fin : 0
+- Tache : realiser T-131
+- Fichiers : 1
+
+# Bilan du passage T-131
+
+- **Tache choisie et pourquoi** : T-131, reservation Copilot pour corriger les six missions annexes dans `docs/MISSIONS_ANNEXES.md` apres le NO-GO de Claude.
+- **Ce qui a change** : les choix A/B de MA-02 a MA-06 ont maintenant des noeuds propres `a`/`b`, des etapes distinctes et des consequences differentes; MA-01 a aussi des branches propres. MA-01 comporte maintenant accueil, refus et fin. Toutes les missions exposent explicitement accueil, refus et fin. MA-02 utilise une seule pompe disponible, retire les contenants livres de l'inventaire et remplace la coupure terminee par une confirmation avant l'heure de coupure. MA-05 nomme le local de rangement de l'ecole du Petit Bassin pour le choix B. Le terminal est appele `end` et declare de genre `success`; les references au nœud cles ont ete harmonisees.
+- **Tests lancés** : aucune commande shell/Python n'a ete disponible dans cet environnement; les outils de commande ont ete refuses. Verification textuelle locale effectuee sur le fichier modifie: six fiches MA-01 a MA-06, six jeux de choix A/B, trois dialogues accueil/refus/fin dans chaque fiche, branches `a`/`b` presentees, terminal `end` documente de genre `success`, aucun conteneur livre conserve comme incoherence, aucune pompe supplementaire exigee pour MA-02 et lieu explicite dans le choix B de MA-05.
+- **Limites** : validation Godot et validation automatique JSON non executees; aucune execution du moteur ni aucune modification de donnees, code ou economie n'a ete faite. Les montants restent a valider par ChatGPT (VV-08).
+- **Prochain pas** : claude doit relire le document entier compare a `docs/MISSION_REFERENCE.md` et `tools/mission_validator.py`, puis accepter ou lister toute nouvelle correction.
+- **Relecture demandée** : claude
