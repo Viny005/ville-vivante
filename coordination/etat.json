@@ -1,5 +1,5 @@
 {
-  "version": 176,
+  "version": 177,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -87,7 +87,7 @@
       "branche": "claude-code/local",
       "responsable": "Viny005",
       "fusionne": false,
-      "vu": "2026-12-26T04:35:38Z",
+      "vu": "2026-12-26T05:37:43Z",
       "preuve": "https://github.com/Viny005/ville-vivante/commit/6bebb2585bcb9334c776470d36fd95ba5f94cd12",
       "automatique": "2026-12-26T02:17:25Z",
       "preuve_automatique": "https://github.com/Viny005/ville-vivante/commit/6bebb2585bcb9334c776470d36fd95ba5f94cd12"
@@ -184,7 +184,7 @@
       "resultats": {
         "tests": {
           "valides": 0,
-          "refuses": 1
+          "refuses": 2
         }
       },
       "vu": "2026-12-26T05:08:51Z",
@@ -669,7 +669,7 @@
       "titre": "Protocole de mesure des performances",
       "domaine": "tests",
       "priorite": 1,
-      "etat": "EN_REVUE",
+      "etat": "RESERVEE",
       "fichiers": [
         "docs/PROTOCOLE_PERFORMANCES.md",
         "prototypes/ville_3d/mesure_performances.gd",
@@ -684,18 +684,19 @@
       "propose_par": "chatgpt",
       "porteur": "antigravity",
       "branche": "antigravity/propositions",
-      "vu": "2026-12-26T02:35:32Z",
+      "vu": "2026-12-26T05:37:43Z",
       "reprise": "travail termine sur le poste local, publication en cours",
       "sha": "b571d40cc3537dbdc1eb5172ffc4ff320450b919",
       "preuve": "https://github.com/Viny005/ville-vivante/commit/b571d40cc3537dbdc1eb5172ffc4ff320450b919",
       "relecteur": "claude-code",
       "revue": {
-        "par": "claude",
-        "sha": "9819fb0c78fee073f1b01e65302c840de59a07be",
+        "par": "claude-code",
+        "sha": "b571d40cc3537dbdc1eb5172ffc4ff320450b919",
         "accepte": false,
-        "lien": "https://github.com/Viny005/ville-vivante/issues/11#issuecomment-8079495443"
+        "lien": "https://github.com/Viny005/ville-vivante/commit/97b97c071b201f6d7e3368124b7bfea49c1b51a9"
       },
-      "relecture_depuis": "2026-12-26T04:35:51Z"
+      "relecture_depuis": "2026-12-26T04:35:51Z",
+      "expire": "2026-12-26T07:07:43Z"
     },
     "T-102": {
       "titre": "Construction reproductible pour Windows",
