@@ -1,5 +1,5 @@
 {
-  "version": 165,
+  "version": 166,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -1710,7 +1710,7 @@
         "T-106",
         "T-152"
       ],
-      "criteres": "Réunir les matières de chaque modèle et simplifier les modèles éloignés sans perte visible de près. Mesure avant et après avec mesurer_fluidite.gd --postes (pull request 30). Repère : habitants 1500, passants 1036, circulation 970, protagonistes 483 appels de dessin",
+      "criteres": "PRIORITAIRE. Réunir les matières de chaque modèle et simplifier les modèles éloignés sans perte visible de près, avec l'outil de la tâche de préparation. Mesure avant et après avec mesurer_fluidite.gd --postes (PR 30). Repère : habitants 1500, passants 1036, circulation 970, protagonistes 483 appels de dessin ; 16 images par seconde de jour en qualité basse sur Intel Iris Xe",
       "issue": null,
       "propose_par": "claude",
       "generation": 0,
@@ -1723,6 +1723,14 @@
           ],
           "raison": "Claude (cloud) en pause à la demande de Merveil",
           "le": "2026-12-26T04:35:46Z"
+        },
+        {
+          "par": "claude",
+          "champs": [
+            "criteres"
+          ],
+          "raison": "Mesure du 26 décembre : aucune qualité fluide sur carte intégrée ; préparation séparée",
+          "le": "2026-12-26T04:50:34Z"
         }
       ]
     },
