@@ -1,0 +1,8 @@
+[application]
+config/name="Apercu T158"
+[display]
+window/size/viewport_width=640
+window/size/viewport_height=640
+[rendering]
+renderer/rendering_method="gl_compatibility"
+environment/defaults/default_clear_color=Color(0.25,0.31,0.39,1)

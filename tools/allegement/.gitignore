@@ -1,0 +1,5 @@
+essai/
+.godot/
+*.uid
+__pycache__/
+*.import
