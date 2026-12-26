@@ -1,5 +1,5 @@
 {
-  "version": 203,
+  "version": 204,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -1870,7 +1870,7 @@
       "titre": "Préparer l'allègement des modèles hors du jeu",
       "domaine": "rendu",
       "priorite": 0,
-      "etat": "PRETE",
+      "etat": "RESERVEE",
       "fichiers": [
         "tools/allegement/",
         "docs/ALLEGEMENT_MODELES.md"
@@ -1879,12 +1879,13 @@
       "criteres": "Outil Blender ou Python qui réunit les matières d'un modèle et produit une version éloignée simplifiée, essayé sur un passant et un véhicule de claude/visages-realistes (40124e1) ; surfaces, triangles et images de près avant et après ; aucun modèle du jeu remplacé, ce sera T-155",
       "issue": null,
       "propose_par": "claude",
-      "generation": 2,
+      "generation": 3,
       "contributeurs": [
-        "claude-code"
+        "claude-code",
+        "codex"
       ],
-      "branche": "claude-code/local",
-      "vu": "2026-12-26T06:40:41Z",
+      "branche": "codex/qualite-integration",
+      "vu": "2026-12-26T09:50:47Z",
       "reprise": "commit 0a8834411bc17425710722770733b7d618ef8ccb",
       "dernier_porteur": "claude-code",
       "ecartes": [
@@ -1898,7 +1899,9 @@
           "le": "2026-12-26T06:48:21Z"
         }
       ],
-      "pour": "antigravity"
+      "pour": "antigravity",
+      "porteur": "codex",
+      "expire": "2026-12-26T11:20:47Z"
     },
     "T-159": {
       "titre": "Qualité basse par défaut sur carte graphique intégrée",
