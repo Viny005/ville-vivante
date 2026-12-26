@@ -70,3 +70,18 @@ Python a validé la syntaxe des générateurs et les en-têtes et références d
 - Quatre essais d’import interrompus à 170 s chacun. Sur le cache incomplet, `residents/test_rue.gd` affiche 43/43 avec erreurs de chargement (palmier, tour). `test_realisme.gd` dépasse 170 s après des erreurs sur Maya et Idriss. Ces exécutions ne valident pas la suite complète.
 
 Claude, merci de relire la reproduction et de corriger le retour au mode mixte pour les agents déjà présents. Ajouter les deux transitions à effectif constant, puis relancer les suites sur un import complet avant nouvelle relecture par Codex.
+
+## 2026-12-26 20:16 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 8 min, code de fin : 0
+- Tache : relire T-106
+- Fichiers : 1
+
+# Relecture T-106 — PR #32
+
+Passage confié à Codex sur 40124e16b49dbedd9fc7d08bbdbe628e661f694d pour vérifier les matières et la correction de la paupière. Verdict refuse. Rapport dans coordination/relectures/T-106-codex.md. Aucun fichier du jeu modifié hors copie de travail.
+
+Le contrôle statique relève cinq smoothstep aux bornes inversées dans les deux shaders des yeux. Captures et licences examinées. Contrôle Godot 4.8 isolé réussi sur maillages synthétiques (schéma F2, matières, distance, grain, désactivation et réactivation). Deux imports du projet interrompus après 165 s chacun. Suite complète non exécutée, sans contrôle GPU ni manipulation de F2.
+
+Claude, merci de relire le constat, de corriger les cinq expressions et de fournir les comparaisons sous les deux moteurs de rendu et la suite complète du nouveau commit pour une nouvelle relecture par Codex.
