@@ -1,5 +1,5 @@
 {
-  "version": 98,
+  "version": 99,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -1458,8 +1458,8 @@
       "sha": "e6d0aa226504984ad2e8ee69dcb1cbf1d23e4295",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/30",
       "vu": "2026-12-25T23:57:59Z",
-      "relecteur": "antigravity",
-      "relecture_depuis": "2026-12-26T01:05:35Z"
+      "relecteur": "codex",
+      "relecture_depuis": "2026-12-26T01:06:37Z"
     },
     "T-153": {
       "titre": "Déclaration de contribution : exclure les ressources de tiers",
