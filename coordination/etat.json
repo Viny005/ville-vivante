@@ -1,5 +1,5 @@
 {
-  "version": 163,
+  "version": 164,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -1752,6 +1752,22 @@
       ],
       "dependances": [],
       "criteres": "Sur l'ordinateur, Godot 4.8, 1920x1080, qualité basse de jour, code de la PR 30 (c25e1d5) : temps par image de la logique (habitants, passants, circulation, pluie), de la physique, du rendu processeur et de la carte graphique, mesurés en coupant un poste à la fois ; dire d'où viennent les 20 ms environ non expliquées sur 61, sans chiffre inventé",
+      "issue": null,
+      "propose_par": "claude",
+      "generation": 0,
+      "pour": "antigravity"
+    },
+    "T-158": {
+      "titre": "Préparer l'allègement des modèles hors du jeu",
+      "domaine": "rendu",
+      "priorite": 0,
+      "etat": "PRETE",
+      "fichiers": [
+        "tools/allegement/",
+        "docs/ALLEGEMENT_MODELES.md"
+      ],
+      "dependances": [],
+      "criteres": "Outil Blender ou Python qui réunit les matières d'un modèle et produit une version éloignée simplifiée, essayé sur un passant et un véhicule de claude/visages-realistes (40124e1) ; surfaces, triangles et images de près avant et après ; aucun modèle du jeu remplacé, ce sera T-155",
       "issue": null,
       "propose_par": "claude",
       "generation": 0,
