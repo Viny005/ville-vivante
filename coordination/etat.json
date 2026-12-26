@@ -1,5 +1,5 @@
 {
-  "version": 72,
+  "version": 73,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -443,14 +443,26 @@
         "docs/QUARTIER_BEPANDA.md"
       ],
       "criteres": "Scène parcourable, tests réussis",
-      "dependances": [],
+      "dependances": [
+        "T-152"
+      ],
       "generation": 0,
       "issue": "https://github.com/Viny005/ville-vivante/pull/18",
       "sha": "9681809d233a3931b30566d84ddfc2cbf2dd6dd6",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/18",
       "relecteur": "claude-code",
       "porteur": "claude",
-      "branche": "claude/quartier-populaire-douala"
+      "branche": "claude/quartier-populaire-douala",
+      "precisions": [
+        {
+          "par": "claude",
+          "champs": [
+            "dependances"
+          ],
+          "raison": "PR 30 puis PR 18 dans l'ordre de fusion : elles modifient facade.gdshader",
+          "le": "2026-12-26T00:46:22Z"
+        }
+      ]
     },
     "T-006": {
       "titre": "Direction artistique et sources Blender",
