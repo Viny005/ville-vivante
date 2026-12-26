@@ -4,7 +4,7 @@ Entrée : release publique Overture (bâtiments et voies, licence ODbL 1.0).
 Sortie : un JSON en mètres, origine au centre demandé, x = est, z = sud,
 compatible avec les axes de Godot (le nord est -Z).
 
-    pip install pyarrow "shapely>=2.1"
+    pip install -r tools/requirements.txt
     python tools/importer_douala.py --lon 9.6955 --lat 4.0490 --cote 800 \
         --nom akwa --sortie prototypes/banc_rendu/donnees/akwa.json
 

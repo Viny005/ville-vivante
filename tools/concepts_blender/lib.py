@@ -268,6 +268,23 @@ def table(x,y,rz=0,c='#b3261e',z=0,bottles=3,seed=0):
     gl=paint('#3a2410',.08,0.,0.)
     for i in range(bottles): 
         p=T@Vector((g.uniform(-.3,.3),g.uniform(-.3,.3),.725)); cyl(p,.036,.17,gl,n=16); cyl(p+Vector((0,0,.17)),.036,.06,gl,.014,16); cyl(p+Vector((0,0,.23)),.014,.06,gl,n=12)
+# ---------- pirogue monoxyle (utilisee par accessoires.py ; wouri.py garde encore sa copie)
+def pirogue(x,y,rz,L=8.,c='#2f6f8f',z=0,seed=0):
+    T=Matrix.Translation((x,y,z))@Matrix.Rotation(rz,4,'Z'); v=[];f=[]; N=30; K=11
+    for i in range(N+1):
+        t=i/N*2-1; w=.52*(1-abs(t)**2.6)+.03; sh=.42+.34*abs(t)**3; ke=-.12+.36*abs(t)**4
+        for th in (1,.86):
+            for k in range(K): a=math.pi*k/(K-1); v.append(T@Vector((t*L/2*(1 if th==1 else .97),-math.cos(a)*w*th,sh-(sh-ke)*math.sin(a)**.8*(1 if th==1 else .88))))
+    S=2*K
+    for i in range(N):
+        for k in range(K-1):
+            a=i*S+k; f.append((a,a+1,a+1+S,a+S)); a+=K; f.append((a,a+S,a+1+S,a+1))
+        for k in (0,K-1): a=i*S+k; f.append((a,a+S,a+S+K,a+K))
+    for i in (0,N*S): f+=[(i+k,i+k+1,i+K+k+1,i+K+k) for k in range(K-1)]
+    v.append(sum((v[k] for k in range(K)),Vector())/K); f+=[(len(v)-1,k,k+1) for k in range(K-1)]; v.append(sum((v[N*S+k] for k in range(K)),Vector())/K); f+=[(len(v)-1,N*S+k+1,N*S+k) for k in range(K-1)]
+    o=mesh('pirogue',v,f,paint(c,.55,0.,.8),True); b=Batch(T)
+    for q in (-.27,.02,.3): hw=.45*(1-abs(2*q)**2.6); b.box(wood(),q*L-.1,q*L+.1,-hw,hw,.27,.31)
+    b.done(.005); tube([T@Vector((-2,-.2,.36)),T@Vector((2.6,.15,.42))],.022,wood(),2)
 # ---------- immeuble a poteaux et dalles debordantes
 def building(x,y,rz,bays,floors,wall='#d9c49a',trim='#e9e3d5',grime=.6,shops=(),balc=True,bw=3.4,fh=3.1,gh=3.7,depth=9,lit=0.,seed=0,rebar=True,awn=None,glassc='#1b2a30'):
     """facade le long de +x local, tournee vers -y local"""

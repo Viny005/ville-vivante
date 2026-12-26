@@ -9,3 +9,8 @@ __pycache__/
 # Ressources tierces téléchargées : reproductibles par tools/telecharger_ressources.py
 /prototypes/banc_rendu/tiers/
 prototypes/ville_3d/interface/decor/
+
+# Secrets : jamais dans le dépôt
+.env
+*.pem
+*.key
