@@ -10,6 +10,7 @@ Qui a fait quoi, mis à jour chaque heure par la surveillance. Ne pas modifier �
 
 | Heure | Personne | IA | Tâche | Ce qui a été fait | Branche |
 |---|---|---|---|---|---|
+| 03:06 | Viny005 ✓ | Claude (cloud) | T-017 | [Demander l'essai Godot de la pull request 32](https://github.com/Viny005/ville-vivante/commit/f6fb2f651258025c54cc63356080753bfa43c545) | claude/project-thread-ilo0s1 |
 | 02:58 | Viny005 ✓ | Claude (cloud) | T-017 | [Demander l'essai Godot de la pull request 37](https://github.com/Viny005/ville-vivante/commit/0749e2ea21d750cbf097578b22eddddc8d0cb267) | claude/project-thread-ilo0s1 |
 | 02:58 | Viny005 ✓ | Claude (cloud) | T-150 | [Jouer une journée complète sur Akwa dans un test](https://github.com/Viny005/ville-vivante/commit/c678e9d875c31eb8e9c99ac3533cbb084b1781ef) | claude/parcours-joueur |
 | 02:58 | Viny005 ✓ | Claude (cloud) | T-106 | [Donner une vraie pupille aux yeux et une ombre qui suit la tête](https://github.com/Viny005/ville-vivante/commit/40124e16b49dbedd9fc7d08bbdbe628e661f694d) | claude/visages-realistes |
