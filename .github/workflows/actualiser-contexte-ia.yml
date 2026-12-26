@@ -1,0 +1,61 @@
+name: Actualiser le contexte inter-IA (5 min + push)
+
+# Note : GitHub n'exécute `schedule` que depuis la branche par défaut du dépôt
+# (intervalle minimum autorisé par GitHub Actions : 5 minutes),
+# et `push` uniquement sur les branches contenant ce fichier.
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  push:
+    branches-ignore:
+      - 'contexte/ia'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: maj-contexte-ia
+  cancel-in-progress: false
+
+jobs:
+  actualiser-contexte:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - name: Récupérer la branche dédiée contexte/ia
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: contexte/ia
+          fetch-depth: 1
+          filter: blob:none
+          persist-credentials: false
+
+      - name: Vérifier et actualiser l'inventaire factuel si le dépôt a changé
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          python3 tools/verifier_contexte_ia.py --auto-update --repo "$GH_REPO"
+
+      - name: Pousser sur contexte/ia uniquement en cas de modification réelle
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [ -n "$(git status --porcelain -- docs/CONTEXTE_IA.md .context/state.json)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add docs/CONTEXTE_IA.md .context/state.json
+            git commit \
+              -m "docs(contexte): actualiser l'inventaire factuel des branches et PRs" \
+              --trailer "Responsable: Viny005" \
+              --trailer "Agent: github-actions" \
+              --trailer "Tache: T-008"
+            AUTH_HEADER="$(printf 'x-access-token:%s' "$GITHUB_TOKEN" | base64 -w0)"
+            git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic ${AUTH_HEADER}" \
+              push origin HEAD:refs/heads/contexte/ia
+          else
+            echo "Aucun changement détecté — aucun commit créé."
+          fi
