@@ -1,5 +1,5 @@
 {
-  "version": 231,
+  "version": 232,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -2143,7 +2143,7 @@
       "tache": "T-005",
       "auteur": "claude",
       "domaine": "vehicules",
-      "gerant": "claude-fabrice",
+      "gerant": "chatgpt",
       "suite": "fusionner selon FUSIONS.md"
     },
     "7": {
@@ -2167,7 +2167,7 @@
       "tache": "T-008",
       "auteur": "antigravity",
       "domaine": "documentation",
-      "gerant": "claude-fabrice",
+      "gerant": "chatgpt",
       "suite": "relire le dernier commit"
     },
     "9": {
@@ -2179,7 +2179,7 @@
       "tache": "T-009",
       "auteur": "claude",
       "domaine": "vehicules",
-      "gerant": "claude-fabrice",
+      "gerant": "chatgpt",
       "suite": "fusionner selon FUSIONS.md"
     },
     "15": {
@@ -2188,9 +2188,9 @@
       "titre": "Créer missions et passants dans F2, jouer à la manette, relier Gens et Sac",
       "branche": "claude/project-thread-u0pwup",
       "sha": "39270c0d1844b7213d005a999d7efa930c54be74",
-      "tache": "T-015",
+      "tache": null,
       "auteur": "claude",
-      "domaine": "interface",
+      "domaine": "coordination",
       "gerant": "chatgpt",
       "suite": "relire le dernier commit"
     },
@@ -2199,11 +2199,11 @@
       "transferts": [],
       "titre": "Coordonner les agents : tâches sans doublon, surveillance et tests dans le cloud",
       "branche": "claude/project-thread-ilo0s1",
-      "sha": "04f6f401b16275bd92ccc4ffa38f986a8ced7e2f",
+      "sha": "6e08495c728cf472eb66aa19198fca766b2e996f",
       "tache": "T-017",
       "auteur": "claude",
       "domaine": "coordination",
-      "gerant": "chatgpt",
+      "gerant": null,
       "suite": "relire le dernier commit"
     },
     "18": {
@@ -2211,12 +2211,12 @@
       "transferts": [],
       "titre": "Ajouter Bépanda, deuxième quartier en scène séparée",
       "branche": "claude/quartier-populaire-douala",
-      "sha": "9681809d233a3931b30566d84ddfc2cbf2dd6dd6",
-      "tache": null,
+      "sha": "8555fadb7de191ccabd696316fc0bdc59797e2ba",
+      "tache": "T-018",
       "auteur": "claude",
-      "domaine": "coordination",
-      "gerant": "claude-fabrice",
-      "suite": "relire le dernier commit"
+      "domaine": "architecture",
+      "gerant": "chatgpt",
+      "suite": "fusionner selon FUSIONS.md"
     },
     "19": {
       "ecartes": [],
@@ -2275,7 +2275,7 @@
       "tache": "T-141",
       "auteur": "claude-fabrice",
       "domaine": "tests",
-      "gerant": "chatgpt",
+      "gerant": null,
       "suite": "relire le dernier commit"
     },
     "26": {
@@ -2287,7 +2287,7 @@
       "tache": "T-102",
       "auteur": "claude",
       "domaine": "construction",
-      "gerant": "claude-fabrice",
+      "gerant": "chatgpt",
       "suite": "fusionner selon FUSIONS.md"
     },
     "27": {
@@ -2319,12 +2319,12 @@
       "transferts": [],
       "titre": "Contrôler les dépendances réelles entre les scripts du jeu",
       "branche": "fabrice/dependances",
-      "sha": "bb221368590ae4faeac933a2b4292a80fd5ca28b",
+      "sha": "8f3ca2ff3fab7aeae305dd7a4d3c3fed0b2b118e",
       "tache": "T-146",
       "auteur": "claude-fabrice",
       "domaine": "tests",
       "gerant": "chatgpt",
-      "suite": "corriger les remarques"
+      "suite": "fusionner selon FUSIONS.md"
     },
     "30": {
       "ecartes": [],
@@ -2347,8 +2347,8 @@
       "tache": "T-129",
       "auteur": "claude",
       "domaine": "rendu",
-      "gerant": "claude-fabrice",
-      "suite": "relire le dernier commit"
+      "gerant": "chatgpt",
+      "suite": "fusionner selon FUSIONS.md"
     },
     "32": {
       "ecartes": [],
@@ -2359,7 +2359,7 @@
       "tache": "T-106",
       "auteur": "claude",
       "domaine": "personnages",
-      "gerant": "claude-fabrice",
+      "gerant": "chatgpt",
       "suite": "relire le dernier commit"
     },
     "33": {
@@ -2379,11 +2379,11 @@
       "transferts": [],
       "titre": "Corriger Bépanda d'après de vraies photos de Douala",
       "branche": "claude/bepanda-photos",
-      "sha": "77247bf6537d8c75b2094988bd934cd0cb105cad",
+      "sha": "c48301c15728da6db37bf078faa4c34df4f02b7f",
       "tache": "T-121",
       "auteur": "claude",
       "domaine": "architecture",
-      "gerant": "claude-fabrice",
+      "gerant": "chatgpt",
       "suite": "relire le dernier commit"
     },
     "35": {
@@ -2415,12 +2415,12 @@
       "transferts": [],
       "titre": "Jouer une journée complète sur Akwa dans un test",
       "branche": "claude/parcours-joueur",
-      "sha": "c678e9d875c31eb8e9c99ac3533cbb084b1781ef",
+      "sha": "4816726a968228cf9974e183a68ca6373a4d121a",
       "tache": "T-150",
       "auteur": "claude",
       "domaine": "tests",
-      "gerant": "claude-fabrice",
-      "suite": "relire le dernier commit"
+      "gerant": "chatgpt",
+      "suite": "fusionner selon FUSIONS.md"
     },
     "38": {
       "ecartes": [],
@@ -2431,7 +2431,7 @@
       "tache": "T-160",
       "auteur": "claude",
       "domaine": "personnages",
-      "gerant": "claude-fabrice",
+      "gerant": "chatgpt",
       "suite": "relire le dernier commit"
     }
   }
