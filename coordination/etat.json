@@ -1,5 +1,5 @@
 {
-  "version": 228,
+  "version": 229,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -161,8 +161,6 @@
       ],
       "responsable": "Viny005",
       "fusionne": false,
-      "relecture_jusqua": "2026-12-26T05:50:00Z",
-      "quota_jusqua": "2026-12-26T05:27:00Z",
       "automatique": "2026-12-26T11:51:02Z",
       "preuve_automatique": "https://github.com/Viny005/ville-vivante/commit/b6c5b5ab38582613907558ca1cd8af1b4dcf3f98"
     },
@@ -653,7 +651,7 @@
       "titre": "Ordonnanceur, surveillance et outils gratuits",
       "domaine": "coordination",
       "priorite": 0,
-      "etat": "RESERVEE",
+      "etat": "EN_REVUE",
       "fichiers": [
         "tools/studio/",
         "tests/test_studio.py",
@@ -683,10 +681,10 @@
       "dependances": [],
       "generation": 2,
       "issue": "https://github.com/Viny005/ville-vivante/issues/17",
-      "vu": "2026-12-26T12:08:51Z",
+      "vu": "2026-12-26T12:10:55Z",
       "branche": "chatgpt/coordination-etat",
-      "sha": "4d390c4b1d0aaadcf5ec14a4ccd18f35a0adea7a",
-      "preuve": "https://github.com/Viny005/ville-vivante/pull/16",
+      "sha": "f00a94c88e09937b34542ee7a373b728ee5a5a73",
+      "preuve": "https://github.com/Viny005/ville-vivante/pull/39",
       "precisions": [
         {
           "par": "claude",
@@ -722,7 +720,8 @@
         "claude"
       ],
       "porteur": "chatgpt",
-      "expire": "2026-12-26T13:38:51Z"
+      "relecture_depuis": "2026-12-26T12:10:55Z",
+      "relecteur": "antigravity"
     },
     "T-008": {
       "titre": "Contexte commun des IA",
@@ -900,8 +899,8 @@
       "branche": "claude/agents-patrouille",
       "sha": "1266acdc9b88f4ccbcd7025b656161240795b9ff",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/19",
-      "relecteur": "chatgpt",
-      "relecture_depuis": "2026-12-26T04:55:07Z",
+      "relecteur": "codex",
+      "relecture_depuis": "2026-12-26T12:10:55Z",
       "vu": "2026-12-26T01:51:50Z"
     },
     "T-106": {
@@ -930,9 +929,9 @@
       "sha": "40124e16b49dbedd9fc7d08bbdbe628e661f694d",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/32",
       "vu": "2026-12-26T02:07:23Z",
-      "relecteur": "chatgpt",
+      "relecteur": "codex",
       "reprise": "commencée avant l'intégration de T-005 et T-019, inscrite à la demande du coordinateur ; fusion après elles",
-      "relecture_depuis": "2026-12-26T02:07:23Z"
+      "relecture_depuis": "2026-12-26T12:10:55Z"
     },
     "T-120": {
       "titre": "Références photo de Douala, licences et écarts",
@@ -954,8 +953,8 @@
       "reprise": "100 fiches Commons relevées, tri des photos en cours",
       "sha": "8448e23133beab1fe65f98990eb37eeebec4a17f",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/33",
-      "relecteur": "chatgpt",
-      "relecture_depuis": "2026-12-26T04:33:52Z"
+      "relecteur": "codex",
+      "relecture_depuis": "2026-12-26T12:10:55Z"
     },
     "T-121": {
       "titre": "Corriger les bâtiments d'après les photos de Douala",
@@ -1455,15 +1454,15 @@
       "branche": "devin/local",
       "vu": "2026-12-26T02:21:21Z",
       "sha": "689e567c64210dee8241948d5b40f8b6af12bbf5",
-      "relecture_depuis": "2026-12-26T04:35:51Z",
+      "relecture_depuis": "2026-12-26T12:10:55Z",
       "preuve": "https://github.com/Viny005/ville-vivante/commit/689e567c64210dee8241948d5b40f8b6af12bbf5",
-      "relecteur": "claude-fabrice"
+      "relecteur": "chatgpt"
     },
     "T-141": {
       "titre": "Essai de fusion combinée",
       "domaine": "tests",
       "priorite": 2,
-      "etat": "PRETE",
+      "etat": "RESERVEE",
       "fichiers": [
         "tools/essai_fusion.py",
         "tests/test_essai_fusion.py"
@@ -1472,12 +1471,13 @@
       "criteres": "Rejoue plusieurs fusions sans rien pousser, SHA et conflits affichés, tests réussis",
       "issue": null,
       "propose_par": "claude-fabrice",
-      "generation": 2,
+      "generation": 3,
       "contributeurs": [
+        "chatgpt",
         "claude-fabrice"
       ],
-      "branche": "fabrice/essai-fusion",
-      "vu": "2026-12-26T12:08:51Z",
+      "branche": "chatgpt/essai-fusion-correctif",
+      "vu": "2026-12-26T12:10:55Z",
       "sha": "8563ab321283af4d080175e0bf7f2b424b43aaf1",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/25",
       "reprise": "Base 8563ab321283af4d080175e0bf7f2b424b43aaf1 ; correction disponible, à publier en branche dédiée et relire indépendamment.",
@@ -1499,7 +1499,9 @@
           "le": "2026-12-26T12:08:51Z"
         }
       ],
-      "pour": "chatgpt"
+      "pour": "chatgpt",
+      "porteur": "chatgpt",
+      "expire": "2026-12-26T13:40:55Z"
     },
     "T-142": {
       "titre": "Sommaire des guides",
@@ -2118,10 +2120,10 @@
       "porteur": "claude",
       "branche": "claude/gestes-et-passants",
       "sha": "664a7ce70fca7429a354b9430a77743e4e2e577e",
-      "relecture_depuis": "2026-12-26T04:55:01Z",
+      "relecture_depuis": "2026-12-26T12:10:55Z",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/38",
       "vu": "2026-12-26T04:55:01Z",
-      "relecteur": "antigravity"
+      "relecteur": "chatgpt"
     }
   },
   "prs": {
