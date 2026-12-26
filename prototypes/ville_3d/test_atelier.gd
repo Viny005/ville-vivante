@@ -157,6 +157,24 @@ func workshop() -> void:
     var occupee: float = habitant.position.z
     await edit(func(d): d.modules.vehicules.flotte[0].plaque = "VV 0099")
     check(world.traffic.vehicles.all(func(v): return absf(v.position.x+2.15)>1.6 or absf(v.position.z-occupee)>4.0),"aucun véhicule posé sur un habitant")
+    # Même garantie pour un agent de patrouille, puis pour une voie saturée d'agents.
+    habitant.position = Vector3(7.5,habitant.position.y,-61)
+    world.patrol._enter(world.actor().global_position)
+    var agent: CharacterBody3D = world.patrol.people[0]
+    agent.position = Vector3(-2.15,.12,-61)
+    world.configuration.data.modules.vehicules.flotte[0].plaque = "VV 0098"
+    world.apply_modules()
+    check(world.traffic.vehicles.all(func(v): return v.en_attente or absf(v.position.x-agent.position.x)>1.6 or absf(v.position.z-agent.position.z)>4.0),"aucun véhicule posé sur un agent de patrouille")
+    for i in 41:
+        world.patrol._enter(world.actor().global_position)
+        world.patrol.people[-1].position = Vector3(-2.15,.12,-82.0+i*4.0)
+    world.configuration.data.modules.vehicules.flotte[0].plaque = "VV 0097"
+    world.apply_modules()
+    var voie: Array = world.traffic.vehicles.filter(func(v): return absf(v.position.x+2.15)<.5)
+    var autre: Array = world.traffic.vehicles.filter(func(v): return absf(v.position.x+2.15)>=.5)
+    check(not voie.is_empty() and voie.all(func(v): return v.en_attente) and autre.any(func(v): return not v.en_attente),"voie occupée par des agents : les véhicules attendent, l'autre voie roule")
+    for a in world.patrol.agents.duplicate():
+        world.patrol._leave(a)
     # Les tests tournent sans profil : rien n'a été écrit chez le joueur.
     await edit(func(d): d.modules = Registre.defaults())
 

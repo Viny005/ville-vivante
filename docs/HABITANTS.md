@@ -2,7 +2,7 @@
 
 Module GDScript dans `prototypes/ville_3d/residents/`, relié à la scène d'Akwa. Il répond à VV-04, VV-05, VV-06, VV-09, VV-11 et VV-14. Ce guide s'adresse à la personne ou à l'assistant qui poursuit l'intégration.
 
-**État réel.** La logique est testée dans Godot 4.8 sans affichage. Les corps visibles sont ceux de `player.gd`, habillés des modèles détaillés. Seules les poses « téléphone » et « discuter » ont leur animation. Les autres animations, la sauvegarde depuis la scène et les patrouilles ne sont pas livrées.
+**État réel.** La logique est testée dans Godot 4.8 sans affichage. Les corps visibles sont ceux de `player.gd`, habillés des modèles détaillés. Seules les poses « téléphone » et « discuter » ont leur animation. Les autres animations et la sauvegarde depuis la scène ne sont pas livrées. Les agents de patrouille gardent une silhouette simple : il n'existe pas encore de modèle détaillé pour eux.
 
 ## Fichiers
 
@@ -14,13 +14,16 @@ Module GDScript dans `prototypes/ville_3d/residents/`, relié à la scène d'Akw
 | `street_mood.gd` | Réaction de la population de 0 à 5, par quartier | non |
 | `consequences.gd` | Recherches policières de 0 à 5, alertes | non |
 | `pricing.gd` | Prix et négociation, voir `TARIFS_ET_NEGOCIATION.md` | non |
+| `patrol.gd` | Patrouilles à pied, vue, contrôle, poursuite | oui |
+| `street_props.gd` | Parapluies, étals et bâches | oui |
 | `../reglages/*.gd` | Valeurs par défaut et description des réglages pour l'atelier | données |
 | `street_cast.gd` | Affiche au plus 14 habitants présents dans la rue proche | oui |
 | `data/routines.json` | Quartiers, lieux, métiers, horaires, loisirs, coordonnées et vitesses | données |
 | `data/activities.json` | Une fiche par activité : animation, pose, disponibilité, effet de la pluie et des coupures | données |
 | `data/social.json` | Prénoms, répliques, incidents, réactions | données |
 | `test_residents.gd` | 72 contrôles, inclus dans `scripts/verifier-ville.sh` | test |
-| `test_tarifs.gd` | 24 contrôles sur les prix, la négociation et les réglages | test |
+| `test_rue.gd` | 43 contrôles sur la pluie, les patrouilles, les loisirs et les relations | test |
+| `test_tarifs.gd` | 27 contrôles sur les prix, la négociation et les réglages | test |
 
 ## Principe : calculer au lieu de déplacer
 
@@ -43,7 +46,7 @@ Mesure locale sans affichage, sur la machine de test : environ 20 µs par habita
 
 | Système | Appel |
 |---|---|
-| Météo | `sim.set_rain(0.0 à 1.0)`. Au-dessus de 0,35, les étals se couvrent et les motos attendent. Déjà relié à `weather_state.rain`. |
+| Météo | `sim.set_rain(0.0 à 1.0)`. Chacun réagit à sa limite, entre 0,30 et 0,55 : étals couverts, motos à l'abri. Déjà relié à `weather_state.rain`. |
 | Électricité | `sim.set_power("akwa", false)`. Déjà relié aux conditions du secteur commerces. |
 | Dialogue | `sim.approach(id, minute, protagoniste)` renvoie `issue`, `ton`, `replique`. Les issues sont celles de `pedestrians.gd`. |
 | Incident | `residents.incident("vol", position, true, id_victime)` choisit les témoins, leurs réactions et les alertes. |
@@ -75,9 +78,31 @@ Mesure locale sans affichage, sur la machine de test : environ 20 µs par habita
 
 Depuis le niveau 5, le seul fait d'éviter tout incident ramène à 0 en environ 11 jours de jeu, soit 11 heures réelles au réglage par défaut. Rien n'atteint la police sans appel, et l'appel met quelques minutes à partir. La gravité d'un fait fixe un plafond : une bousculade ne dépasse jamais le niveau 2. Sans argent, se présenter reste possible et prend deux fois plus de temps. Montants et durées sont fictifs.
 
+## Pluie, patrouilles et relations dans la rue
+
+**Pluie.** Chaque habitant a sa limite, entre 30 et 55 % de pluie. Ceux qui ont un parapluie (un sur quatre) continuent leur chemin. Les autres se pressent, ou rejoignent la façade et y attendent. Les vendeurs couvrent leur étal. La pluie doit baisser un peu avant que les gens ressortent, ce qui évite les allers-retours.
+
+**Patrouilles** (`patrol.gd`). Le nombre d'agents vient de `standing.effects().patrouilles`, au plus 3 visibles.
+
+| Situation | Effet |
+|---|---|
+| Pas de recherche, ou niveau 1 | Aucun agent dans la rue |
+| Niveau 2 ou plus | Ronde de 18 min de jeu toutes les 40 min |
+| Niveau 4 ou 5 | En plus, un contrôle fixe près du carrefour |
+| Reconnu, vu 3 s dans l'angle de vue | Le retour au calme est suspendu, jamais remis à zéro ; à partir du niveau 2, l'agent approche |
+| Contrôle accepté, niveau 2 au plus | Descend d'un niveau |
+| Contrôle accepté, niveau 3 ou plus | L'agent invite à se présenter au poste, puis laisse 60 min de répit |
+| S'éloigner de plus de 8 m pendant un contrôle | Signalé comme « Fuite devant un contrôle », courte poursuite |
+
+La nuit hors des lampadaires, la pluie, un mur ou le dos de l'agent empêchent d'être reconnu. Reconnu à chaque ronde, le joueur revient tout de même de 5 à 0. Aucun agent ne blesse le joueur. Ces règles sont fictives.
+
+**Loisirs et relations.** Deux amis réunis se font face et parlent à tour de rôle. Deux proches qui se croisent s'arrêtent parfois. Le joueur entend l'échange à moins de 7 m. Couples, ruptures, amitiés et disputes deviennent des nouvelles (`sim.news(id, jour)`), qu'un habitant ami du joueur raconte (`sim.confidence(id, minute)`), avec ses rendez-vous du jour. Parler à quelqu'un laisse un léger bon souvenir, une fois par jour. Partager son loisir en laisse un plus fort.
+
+`snapshot()` contient maintenant une clé facultative `nouvelles`. Un instantané antérieur, sans elle, reste accepté.
+
 ## Réglages sans code
 
-`reglages/consequences.gd` et `reglages/tarifs.gd` exposent chacun `CLE`, `TITRE`, `defaults()` et `schema()`. L'atelier F2 peut construire ses champs à partir de `schema()` et enregistrer dans `configuration.data.modules[CLE]`. `world.configure_residents()` relit ces valeurs à chaque application. Les deux pages existent dans F2.
+`reglages/consequences.gd`, `tarifs.gd`, `patrouilles.gd` et `vie_rue.gd` exposent chacun `CLE`, `TITRE`, `defaults()` et `schema()`. L'atelier F2 peut construire ses champs à partir de `schema()` et enregistrer dans `configuration.data.modules[CLE]`. `world.configure_residents()` relit ces valeurs à chaque application. Les quatre pages existent dans F2.
 
 ## Une réputation par protagoniste
 
