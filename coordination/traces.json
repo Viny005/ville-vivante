@@ -1148,5 +1148,15 @@
   "tache": "aucune",
   "titre": "Rendre la peau, les yeux, les poils et les tissus plus réalistes",
   "branche": "claude/visages-realistes"
+ },
+ "c12b258fb8e7211a860182d2bd28144c0b6805d8": {
+  "date": "2026-12-26T00:02:12Z",
+  "personne": "nfabrice2011",
+  "verifie": true,
+  "agent": "claude-fabrice",
+  "deduit": false,
+  "tache": "aucune",
+  "titre": "Fiabiliser l'essai de fusion : distant, numéros, suite, codes de sortie",
+  "branche": "fabrice/essai-fusion"
  }
 }

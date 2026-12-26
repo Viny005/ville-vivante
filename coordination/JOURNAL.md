@@ -10,6 +10,7 @@ Qui a fait quoi, mis à jour chaque heure par la surveillance. Ne pas modifier �
 
 | Heure | Personne | IA | Tâche | Ce qui a été fait | Branche |
 |---|---|---|---|---|---|
+| 01:02 | nfabrice2011 ✓ | Claude de nfabrice2011 | aucune | [Fiabiliser l'essai de fusion : distant, numéros, suite, codes de sortie](https://github.com/Viny005/ville-vivante/commit/c12b258fb8e7211a860182d2bd28144c0b6805d8) | fabrice/essai-fusion |
 | 00:58 | nfabrice2011 ✓ | Claude de nfabrice2011 | aucune | [Suivre plus de dépendances réelles et signaler ce qui ne peut pas l'être](https://github.com/Viny005/ville-vivante/commit/1b981ae4bf85364b93c51849ce1387bff830e2fa) | fabrice/dependances |
 | 00:56 | Viny005 ✓ | ChatGPT | T-ECO | [T-ECO — Réutiliser la restauration validée et mesurer les achats sur longue partie](https://github.com/Viny005/ville-vivante/commit/77319ebaf60ad73c9356b35f805b91d12cf24072) | chatgpt/economie |
 | 00:55 | Viny005 ✓ | Claude (cloud) | T-102 | [Tenir compte de la relecture de la version Windows](https://github.com/Viny005/ville-vivante/commit/fdaac181168c7c632c3743733366fe0f98adb67b) | claude/project-thread-fek69q |
