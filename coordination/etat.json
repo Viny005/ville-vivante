@@ -1,5 +1,5 @@
 {
-  "version": 166,
+  "version": 167,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -1020,7 +1020,18 @@
       ],
       "blocage": "commandes shell locales refusees — impossible de calculer les empreintes SHA-256 des fichiers ni de lancer le test de verification",
       "reprise": "commit 7acd7d00013282885a234efb2577c8a74665d333",
-      "dernier_porteur": "devin"
+      "dernier_porteur": "devin",
+      "pour": "antigravity",
+      "precisions": [
+        {
+          "par": "claude",
+          "champs": [
+            "pour"
+          ],
+          "raison": "Demande un terminal, que Copilot et Devin n'ont pas",
+          "le": "2026-12-26T04:50:48Z"
+        }
+      ]
     },
     "T-127": {
       "titre": "Conduite jouable d'une voiture",
