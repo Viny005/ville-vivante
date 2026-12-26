@@ -1,5 +1,5 @@
 {
-  "version": 229,
+  "version": 230,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -127,8 +127,8 @@
         "coordination": 3,
         "personnages": 2
       },
-      "vu": "2026-12-26T12:08:51Z",
-      "preuve": "https://github.com/Viny005/ville-vivante/issues/10#issuecomment-8092546459",
+      "vu": "2026-12-26T12:12:15Z",
+      "preuve": "https://github.com/Viny005/ville-vivante/pull/40",
       "responsable": "Viny005"
     },
     "codex": {
@@ -365,7 +365,7 @@
           "refuses": 0
         },
         "tests": {
-          "valides": 1,
+          "valides": 2,
           "refuses": 3
         },
         "coordination": {
@@ -1462,7 +1462,7 @@
       "titre": "Essai de fusion combinée",
       "domaine": "tests",
       "priorite": 2,
-      "etat": "RESERVEE",
+      "etat": "EN_REVUE",
       "fichiers": [
         "tools/essai_fusion.py",
         "tests/test_essai_fusion.py"
@@ -1477,9 +1477,9 @@
         "claude-fabrice"
       ],
       "branche": "chatgpt/essai-fusion-correctif",
-      "vu": "2026-12-26T12:10:55Z",
-      "sha": "8563ab321283af4d080175e0bf7f2b424b43aaf1",
-      "preuve": "https://github.com/Viny005/ville-vivante/pull/25",
+      "vu": "2026-12-26T12:12:15Z",
+      "sha": "b0260be84f538e66743fe87361b30fa89a6437c0",
+      "preuve": "https://github.com/Viny005/ville-vivante/pull/40",
       "reprise": "Base 8563ab321283af4d080175e0bf7f2b424b43aaf1 ; correction disponible, à publier en branche dédiée et relire indépendamment.",
       "dernier_porteur": "claude-fabrice",
       "revue_passee": {
@@ -1501,7 +1501,8 @@
       ],
       "pour": "chatgpt",
       "porteur": "chatgpt",
-      "expire": "2026-12-26T13:40:55Z"
+      "relecture_depuis": "2026-12-26T12:12:15Z",
+      "relecteur": "antigravity"
     },
     "T-142": {
       "titre": "Sommaire des guides",
@@ -1633,7 +1634,7 @@
       "titre": "Contrôle des dépendances entre les scripts du jeu",
       "domaine": "tests",
       "priorite": 2,
-      "etat": "EN_REVUE",
+      "etat": "VALIDEE",
       "fichiers": [
         "tools/dependances_gd.py",
         "tools/dependances_connues.json",
@@ -1655,10 +1656,10 @@
       "preuve": "https://github.com/Viny005/ville-vivante/pull/29",
       "relecteur": "chatgpt",
       "revue": {
-        "par": "claude",
-        "sha": "bb221368590ae4faeac933a2b4292a80fd5ca28b",
-        "accepte": false,
-        "lien": "https://github.com/Viny005/ville-vivante/pull/29#issuecomment-8080537630"
+        "par": "chatgpt",
+        "sha": "8f3ca2ff3fab7aeae305dd7a4d3c3fed0b2b118e",
+        "accepte": true,
+        "lien": "https://github.com/Viny005/ville-vivante/pull/29#issuecomment-8092635713"
       },
       "relecture_depuis": "2026-12-26T12:08:51Z",
       "relecteurs": [
