@@ -1,5 +1,5 @@
 {
-  "version": 116,
+  "version": 117,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -1425,7 +1425,7 @@
       "titre": "Test de parcours joueur de bout en bout sur Akwa",
       "domaine": "tests",
       "priorite": 2,
-      "etat": "RESERVEE",
+      "etat": "EN_REVUE",
       "fichiers": [
         "prototypes/ville_3d/test_parcours_joueur.gd",
         "docs/PARCOURS_JOUEUR_TESTS.md"
@@ -1440,8 +1440,11 @@
       ],
       "porteur": "claude",
       "branche": "claude/parcours-joueur",
-      "expire": "2026-12-26T03:23:52Z",
-      "vu": "2026-12-26T01:53:52Z"
+      "vu": "2026-12-26T01:59:23Z",
+      "sha": "c678e9d875c31eb8e9c99ac3533cbb084b1781ef",
+      "relecture_depuis": "2026-12-26T01:59:23Z",
+      "preuve": "https://github.com/Viny005/ville-vivante/pull/37",
+      "relecteur": "codex"
     },
     "T-151": {
       "titre": "Séparer les réglages graphiques du nœud de rendu",
