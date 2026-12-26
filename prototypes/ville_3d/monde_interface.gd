@@ -3,8 +3,7 @@ extends "res://world.gd"
 ## systèmes, on affiche, et on leur transmet les demandes du joueur.
 ## L'ancien affichage reste calculé (ses tests le lisent) mais n'est plus visible.
 const Interface = preload("res://interface/interface.gd")
-const ORIGINE_CARTE := Vector2(-277,-553)   ## où la rue d'essai se place sur la vraie carte, en mètres
-const QUARTIER := "akwa"                     ## seul quartier praticable aujourd'hui
+var origine_carte := Vector2(-277,-553)     ## où la scène se place sur la vraie carte, en mètres
 const DEMARCHES := {"excuses":"M'excuser","dedommagement":"Dédommager","mediation":"Demander à un aîné","se_presenter":"Aller au poste"}
 var ui
 var depenses := [0,0,0]          ## FCFA déjà payés par chaque protagoniste
@@ -68,7 +67,7 @@ func poche(qui: int) -> int:
 func _demande(action: String, valeur: Variant) -> void:
     if action!="demarche":
         return
-    var offre: Dictionary = standing.resolve(str(valeur),poche(player_index),QUARTIER,game_minute())
+    var offre: Dictionary = standing.resolve(str(valeur),poche(player_index),quartier,game_minute())
     if not offre.possible:
         return
     depenses[player_index] += int(offre.cout_fcfa)
@@ -90,7 +89,7 @@ func update_hud() -> void:
         return
     var minute := game_minute()
     var p := actor().global_position
-    var ici := ORIGINE_CARTE+Vector2(p.x,p.z)
+    var ici := origine_carte+Vector2(p.x,p.z)
     var local: Dictionary = conditions.conditions(conditions.sector(p),minute)
     var donnees := {
         "heure":"%02d:%02d" % [int(minute/60.0)%24,minute%60],"nom":actor().identity,
@@ -122,7 +121,7 @@ func _heure(minute: int) -> String:
 
 ## Réputation, réactions des gens et police, telles que le jeu les calcule.
 func _situation(donnees: Dictionary, minute: int, ici: Vector2) -> void:
-    var s: Dictionary = standing.etat(QUARTIER,minute)
+    var s: Dictionary = standing.etat(quartier,minute)
     var a: Dictionary = configuration.data.modules.affichage
     # La police cherche là où l'on t'a vu : la zone ne suit pas le joueur.
     var signaux: int = s.police.niveau*10+standing.police.pending.size()
@@ -197,22 +196,22 @@ func _carnet(donnees: Dictionary, minute: int) -> void:
     var quartiers: Dictionary = residents.sim.town.routines.quartiers
     for q in quartiers:
         var v: float = standing.reputation(q,minute)
-        if q==QUARTIER or absf(v)>=1.0:
-            noms[ui.etat.lire("quartier") if q==QUARTIER else quartiers[q].nom] = v
+        if q==quartier or absf(v)>=1.0:
+            noms[ui.etat.lire("quartier") if q==quartier else quartiers[q].nom] = v
     donnees["reputations"] = noms
     var liste := []
     for methode in DEMARCHES:
-        var o: Dictionary = standing.quote(methode,poche(player_index),QUARTIER,minute)
+        var o: Dictionary = standing.quote(methode,poche(player_index),quartier,minute)
         if o.raison!="Rien à régler.":
             liste.append({"id":methode,"nom":DEMARCHES[methode],"cout":o.cout_fcfa,"duree":o.duree_min,"possible":o.possible,"raison":o.raison})
     donnees["demarches"] = liste
 
 ## Prix calculés par residents/pricing.gd : distance, heure, pluie, relation.
 func _trajet(minute: int) -> Dictionary:
-    var avis: float = standing.reputation(QUARTIER,minute)
+    var avis: float = standing.reputation(quartier,minute)
     var moyens := []
     for q in [["taxi_ramassage","taxi"],["moto","motorcycle"],["taxi_depot","car-profile"]]:
-        var t: Dictionary = residents.pricing.ride(q[0],QUARTIER,"bonapriso",minute,avis)
+        var t: Dictionary = residents.pricing.ride(q[0],quartier,"bonapriso",minute,avis)
         if t.is_empty():
             continue
         # Les montants sont arrondis : on dit ce qui joue, pas un détail au franc près.

@@ -9,21 +9,25 @@ uniform vec3 teinte : source_color = vec3(1.0);
 uniform float encrassement : hint_range(0.0, 1.0) = 0.55;
 uniform float humidite : hint_range(0.0, 1.0) = 0.0;
 uniform float ecaillage : hint_range(0.0, 1.0) = 1.0;
+// 0 : sol à la hauteur 0 du monde. 1 : COLOR.g donne la hauteur au-dessus du terrain, / 4 m.
+uniform float sol_en_relief = 0.0;
 varying float hauteur;
 
 void vertex() {
-	hauteur = (MODEL_MATRIX * vec4(VERTEX, 1.0)).y;
+	hauteur = mix((MODEL_MATRIX * vec4(VERTEX, 1.0)).y, COLOR.g * 4.0, sol_en_relief);
 }
 
 void fragment() {
 	vec3 c = texture(couleur, UV).rgb * teinte;
+	// Sur de grands murs nus, les cloques de l'enduit ne doivent pas dessiner un motif.
+	c = mix(c, textureLod(couleur, UV, 5.0).rgb * teinte, 0.55 * sol_en_relief * ecaillage);
 	vec3 o = texture(orm, UV).rgb;
 	float coule = texture(salissure, UV * vec2(0.45, 0.31)).r;
 	float tache = texture(salissure, UV * 0.071 + vec2(0.31, 0.07)).g;
 	float grain = texture(salissure, UV * 0.53).b;
 	c *= mix(1.0, 0.84, tache * encrassement);
 	// Peinture écaillée jusqu'au ciment.
-	float nu = smoothstep(1.02, 1.06, tache * 0.75 + grain * 0.42) * ecaillage * encrassement;
+	float nu = smoothstep(1.02, 1.06, tache * 0.75 + grain * 0.42 - 0.05 * sol_en_relief) * ecaillage * encrassement;
 	c = mix(c, vec3(0.27, 0.25, 0.21), nu);
 	// Eau noire sous les dalles.
 	float eau = coule * smoothstep(0.05, 1.0, COLOR.r) * encrassement;
@@ -37,5 +41,6 @@ void fragment() {
 	ROUGHNESS = mix(clamp(o.g + nu * 0.2 + eau * 0.1, 0.0, 1.0), 0.38, humidite * 0.75);
 	METALLIC = o.b * (1.0 - terre);
 	NORMAL_MAP = texture(relief, UV).rgb;
-	NORMAL_MAP_DEPTH = 1.0;
+	// Le crépi en relief ne doit pas grésiller de loin ni en lumière rasante.
+	NORMAL_MAP_DEPTH = mix(1.0, mix(0.55, 0.12, smoothstep(6.0, 45.0, length(VERTEX))), sol_en_relief);
 }

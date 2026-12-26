@@ -40,8 +40,8 @@ func _ajuster(panneau: Label3D) -> void:
 	var large := police.get_string_size(panneau.text,HORIZONTAL_ALIGNMENT_CENTER,-1,panneau.font_size).x
 	panneau.pixel_size = minf(.0062,float(panneau.get_meta("largeur"))/maxf(large,1.0))
 
-func _facade(nom: String, teinte: Color) -> ShaderMaterial:
-	var cle := nom+teinte.to_html()
+func _facade(nom: String, teinte: Color, relief := false) -> ShaderMaterial:
+	var cle := nom+teinte.to_html()+("r" if relief else "")
 	if not _facades.has(cle):
 		var matiere := ShaderMaterial.new()
 		var base: String = TEXTURES+TEXTUREES[nom]
@@ -51,6 +51,7 @@ func _facade(nom: String, teinte: Color) -> ShaderMaterial:
 		matiere.set_shader_parameter("orm",load(base+"_orm.jpg"))
 		matiere.set_shader_parameter("salissure",load(TEXTURES+"salissure.jpg"))
 		matiere.set_shader_parameter("teinte",teinte)
+		matiere.set_shader_parameter("sol_en_relief",1.0 if relief else 0.0)
 		matiere.set_shader_parameter("encrassement",encrassement)
 		matiere.set_shader_parameter("ecaillage",1.0 if nom in ["mur","modenature"] else 0.0)
 		_facades[cle] = matiere
