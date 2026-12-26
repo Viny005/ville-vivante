@@ -1,5 +1,5 @@
 {
-  "version": 70,
+  "version": 71,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -707,7 +707,7 @@
       "titre": "Références photo de Douala, licences et écarts",
       "domaine": "architecture",
       "priorite": 2,
-      "etat": "RESERVEE",
+      "etat": "EN_REVUE",
       "fichiers": [
         "docs/REFERENCES_PHOTOS_DOUALA.md",
         "ressources/references_photos.json"
@@ -719,9 +719,11 @@
       "generation": 1,
       "porteur": "claude",
       "branche": "claude/references-photos-douala",
-      "expire": "2026-12-26T01:08:46Z",
-      "vu": "2026-12-25T23:38:46Z",
-      "reprise": "100 fiches Commons relevées, tri des photos en cours"
+      "vu": "2026-12-26T00:07:45Z",
+      "reprise": "100 fiches Commons relevées, tri des photos en cours",
+      "sha": "672543ff6fe0fde0cf31622bb2a55b546683a15f",
+      "preuve": "https://github.com/Viny005/ville-vivante/pull/33",
+      "relecteur": "chatgpt"
     },
     "T-121": {
       "titre": "Corriger les bâtiments d'après les photos de Douala",
