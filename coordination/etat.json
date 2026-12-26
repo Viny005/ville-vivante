@@ -1,5 +1,5 @@
 {
-  "version": 208,
+  "version": 209,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -1876,7 +1876,7 @@
       "titre": "Préparer l'allègement des modèles hors du jeu",
       "domaine": "rendu",
       "priorite": 0,
-      "etat": "RESERVEE",
+      "etat": "PRETE",
       "fichiers": [
         "tools/allegement/",
         "docs/ALLEGEMENT_MODELES.md"
@@ -1885,17 +1885,18 @@
       "criteres": "Outil Blender ou Python qui réunit les matières d'un modèle et produit une version éloignée simplifiée, essayé sur un passant et un véhicule de claude/visages-realistes (40124e1) ; surfaces, triangles et images de près avant et après ; aucun modèle du jeu remplacé, ce sera T-155",
       "issue": null,
       "propose_par": "claude",
-      "generation": 3,
+      "generation": 4,
       "contributeurs": [
         "claude-code",
         "codex"
       ],
       "branche": "codex/qualite-integration",
       "vu": "2026-12-26T09:50:47Z",
-      "reprise": "commit 0a8834411bc17425710722770733b7d618ef8ccb",
-      "dernier_porteur": "claude-code",
+      "reprise": "commit c86695fbb881cedab4f6e878842080ec4844d07f",
+      "dernier_porteur": "codex",
       "ecartes": [
-        "claude-code"
+        "claude-code",
+        "codex"
       ],
       "transferts": [
         {
@@ -1906,8 +1907,7 @@
         }
       ],
       "pour": "antigravity",
-      "porteur": "codex",
-      "expire": "2026-12-26T11:20:47Z"
+      "blocage": "les six GLB de passants de 40124e1 manquent dans le clone local, réseau interdit"
     },
     "T-159": {
       "titre": "Qualité basse par défaut sur carte graphique intégrée",
