@@ -10,6 +10,7 @@ Qui a fait quoi, mis à jour chaque heure par la surveillance. Ne pas modifier �
 
 | Heure | Personne | IA | Tâche | Ce qui a été fait | Branche |
 |---|---|---|---|---|---|
+| 05:35 | Viny005 ✓ | Claude (cloud) | T-106 | [Documenter la variété des habitants et la séquence de gestes](https://github.com/Viny005/ville-vivante/commit/b465349b21a3a62ac31100ea331febd454479493) | claude/gestes-et-passants |
 | 05:33 | Viny005 ✓ | Claude (cloud) | T-106 | [Varier les habitants et ajouter une séquence continue de gestes (en cours)](https://github.com/Viny005/ville-vivante/commit/def5c970ed40ff4063a600581952f1548936680a) | claude/gestes-et-passants |
 | 03:35 | Viny005 ✓ | Antigravity | T-101 | [\[antigravity\] Corriger la mesure des temps CPU du protocole de performances (T-101)](https://github.com/Viny005/ville-vivante/commit/b571d40cc3537dbdc1eb5172ffc4ff320450b919) | antigravity/propositions |
 | 03:27 | Viny005 ✓ | Devin | T-126 | [\[devin\] T-126 bloquee : empreintes SHA-256 incalculables, aucune commande de hachage ni d'interpreteur autorisee sur ce poste](https://github.com/Viny005/ville-vivante/commit/7acd7d00013282885a234efb2577c8a74665d333) | devin/local |

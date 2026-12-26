@@ -1778,5 +1778,15 @@
   "tache": "T-131",
   "titre": "[copilot] Corrige les choix, dialogues et nœuds des six missions annexes",
   "branche": "copilot/missions-annexes"
+ },
+ "b465349b21a3a62ac31100ea331febd454479493": {
+  "date": "2026-12-26T04:35:23Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-106",
+  "titre": "Documenter la variété des habitants et la séquence de gestes",
+  "branche": "claude/gestes-et-passants"
  }
 }
