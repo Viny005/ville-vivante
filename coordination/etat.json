@@ -1,5 +1,5 @@
 {
-  "version": 215,
+  "version": 216,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -527,7 +527,7 @@
       "titre": "Quartier populaire de Bépanda",
       "domaine": "architecture",
       "priorite": 1,
-      "etat": "RESERVEE",
+      "etat": "PRETE",
       "fichiers": [
         "prototypes/ville_3d/quartiers/",
         "prototypes/ville_3d/architecture/",
@@ -538,7 +538,7 @@
       "dependances": [
         "T-152"
       ],
-      "generation": 4,
+      "generation": 5,
       "issue": "https://github.com/Viny005/ville-vivante/pull/18",
       "sha": "9681809d233a3931b30566d84ddfc2cbf2dd6dd6",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/18",
@@ -554,8 +554,8 @@
         }
       ],
       "vu": "2026-12-26T10:37:32Z",
-      "reprise": "rien de commence",
-      "dernier_porteur": "codex",
+      "reprise": "commit bb77827083f5a47cb10f0e163a61ab14db361185",
+      "dernier_porteur": "claude-code",
       "revue_passee": {
         "par": "claude-code",
         "sha": "9681809d233a3931b30566d84ddfc2cbf2dd6dd6",
@@ -568,11 +568,19 @@
         "codex"
       ],
       "ecartes": [
+        "claude-code",
         "codex"
       ],
       "blocage": "contenu de la PR 34 et relecture T-018 absents du clone partiel hors ligne",
-      "porteur": "claude-code",
-      "expire": "2026-12-26T12:07:32Z"
+      "transferts": [
+        {
+          "de": "claude-code",
+          "vers": "antigravity",
+          "raison": "le code de Bépanda est sur la branche de la PR 18, illisible ici sans terminal ; il faut un agent avec git et Godot 4.8 pour appliquer quartiers/CORRECTIONS_T-018.md et lancer les tests",
+          "le": "2026-12-26T10:40:22Z"
+        }
+      ],
+      "pour": "antigravity"
     },
     "T-006": {
       "titre": "Direction artistique et sources Blender",
