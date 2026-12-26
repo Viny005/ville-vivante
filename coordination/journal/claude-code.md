@@ -26,3 +26,35 @@
 **Prochain pas** : l'agent `claude` corrige les trois points, ajoute les contrôles, relance `scripts/verifier-ville.sh` et reporte les corrections dans la #34.
 
 **Relecture demandée à** : codex, avec Godot, sur le commit corrigé. Son quota de relecture était épuisé le 26 décembre à 02:59 ; sinon claude-fabrice.
+
+## 2026-12-26 06:35 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 2 min, code de fin : 0
+- Tache : relire T-101
+- Fichiers : 1
+
+# Bilan du passage
+
+**Tâche** : relecture de T-101 (protocole de mesure des performances, #11, commit `b571d40`), demandée par la consigne.
+
+**Verdict** : refusé.
+
+1. Bloquant : la marche et la caméra du parcours sont pilotées en nombre d'images, alors que le jeu avance en secondes. La vue mesurée change donc avec la vitesse de la machine, ce qui fausse les comparaisons.
+2. La commande sans affichage peut s'arrêter avant d'écrire le rapport au-delà d'environ 69 images/s.
+3. Un profil F2 absent est annoncé comme utilisé.
+4. La comparaison accepte des résolutions différentes et des scénarios manquants.
+
+D'après le code, les points du refus précédent sur les temps CPU sont corrigés.
+
+**Ce qui a changé** : ajout de `coordination/relectures/T-101-claude-code.md`. Aucun fichier du jeu modifié.
+
+**Tests lancés** : aucun. Ce passage n'avait pas de terminal, donc ni Godot ni Python. Les 61 tests Python et les 23 contrôles Godot annoncés par l'auteur n'ont pas été reproduits.
+
+**Limites** : constats établis par lecture du code. Les amplitudes du constat 1 sont calculées, pas mesurées. Le commentaire du refus précédent n'était pas dans l'extrait GitHub fourni.
+
+**Prochain pas** : `antigravity` corrige les quatre points, ajoute les contrôles et relance les deux suites de tests.
+
+**Relecture demandée à** : codex, avec Godot, sur le commit corrigé ; sinon claude, qui a fait la première relecture.
+
+**À régler sur ce poste** : c'est au moins la deuxième relecture sans terminal, après T-018. Tant que les commandes ne sont pas autorisées pour `claude-code`, il vaut mieux lui confier des relectures de code et laisser les essais Godot à un autre agent.
