@@ -1,5 +1,5 @@
 {
-  "version": 90,
+  "version": 91,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -32,7 +32,7 @@
       "preuve_automatique": "https://github.com/Viny005/ville-vivante/pull/29#issuecomment-8079753426",
       "resultats": {
         "documentation": {
-          "valides": 1,
+          "valides": 2,
           "refuses": 0
         }
       }
@@ -116,7 +116,7 @@
         "coordination": 2,
         "personnages": 2
       },
-      "vu": "2026-12-26T00:47:16Z",
+      "vu": "2026-12-26T00:50:00Z",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/16#issuecomment-8074857511",
       "cadence_min": 60,
       "relecture_jusqua": "2026-12-26T00:45:00Z",
@@ -1446,7 +1446,7 @@
       "titre": "Déclaration de contribution : exclure les ressources de tiers",
       "domaine": "documentation",
       "priorite": 1,
-      "etat": "EN_REVUE",
+      "etat": "VALIDEE",
       "fichiers": [
         "CONTRIBUTING.md"
       ],
@@ -1463,7 +1463,13 @@
       "vu": "2026-12-26T00:48:31Z",
       "sha": "1dd65fa83cbfb53d5edc404df393604d87546213",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/35",
-      "relecteur": "codex"
+      "relecteur": "codex",
+      "revue": {
+        "par": "codex",
+        "sha": "1dd65fa83cbfb53d5edc404df393604d87546213",
+        "accepte": true,
+        "lien": "https://github.com/Viny005/ville-vivante/pull/35#issuecomment-8080553485"
+      }
     }
   },
   "prs": {
