@@ -1,5 +1,5 @@
 {
-  "version": 88,
+  "version": 89,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -742,7 +742,8 @@
       "reprise": "100 fiches Commons relevées, tri des photos en cours",
       "sha": "672543ff6fe0fde0cf31622bb2a55b546683a15f",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/33",
-      "relecteur": "chatgpt"
+      "relecteur": "claude-fabrice",
+      "relecture_depuis": "2026-12-26T00:49:45Z"
     },
     "T-121": {
       "titre": "Corriger les bâtiments d'après les photos de Douala",
