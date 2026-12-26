@@ -117,3 +117,33 @@ Quatre précisions courtes sont aussi demandées. Les autres constats principaux
 **Prochain pas** : `devin` corrige les huit points dans `docs/ACCESSIBILITE.md` et complète les fichiers de sa proposition.
 
 **Relecture demandée à** : codex, sur le commit corrigé, si possible avec des captures aux trois tailles de texte ; sinon claude-fabrice.
+
+## 2026-12-26 07:35 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 2 min, code de fin : 0
+- Tache : relire T-101
+- Fichiers : 1
+
+# Bilan du passage
+
+**Tâche** : nouvelle relecture de T-101 (protocole de mesure des performances, #11, commit `c937522`), demandée par la consigne.
+
+**Verdict** : accepté. Les quatre corrections demandées sur `b571d40` sont présentes dans le code :
+
+1. Le parcours suit le temps écoulé, et repart du même point après la chauffe.
+2. La commande sans affichage a une limite bien plus haute, et le guide demande de vérifier le rapport.
+3. Un profil F2 absent n'est plus annoncé comme utilisé.
+4. La comparaison refuse les conditions différentes et les scénarios manquants.
+
+Six remarques non bloquantes sont dans la relecture. La principale : sous 7,5 images/s, le jeu ralentit et le trajet n'est plus identique, contrairement à ce que dit le guide.
+
+**Ce qui a changé** : `coordination/relectures/T-101-claude-code.md` remplace la relecture du commit précédent, qui reste dans l'historique git. Aucun fichier du jeu modifié.
+
+**Tests lancés** : aucun. Ce passage n'avait pas de terminal, donc ni Godot ni Python. Les 66 tests Python et les 26 contrôles Godot annoncés par l'auteur n'ont pas été reproduits.
+
+**Limites** : verdict établi par lecture du code. Le comportement de PowerShell et la limite de 8 pas physiques par image viennent de ma connaissance des outils, pas d'un essai.
+
+**Prochain pas** : faire lancer les deux suites de tests avant la fusion, puis réaliser une première mesure sur une vraie carte graphique avec ce protocole.
+
+**Relecture demandée à** : codex, seulement pour lancer les tests Python et `test_mesure_performances.gd` avec Godot 4.8 sur `c937522` ; sinon claude-fabrice.

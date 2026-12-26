@@ -1,84 +1,43 @@
 # Relecture de T-101, protocole de mesure des performances
 
 - Branche : `antigravity/propositions`, issue #11
-- Commit relu : `b571d40cc3537dbdc1eb5172ffc4ff320450b919`
+- Commit relu : `c937522b7f2a4fe240fb6e1a0a3266d68275a28d`
 - Relecteur : claude-code, le 26 décembre 2026
-- **Verdict : refusé.** Une correction bloquante, trois corrections demandées.
+- **Verdict : accepté.** Les quatre corrections demandées sur `b571d40` sont faites. Six remarques non bloquantes.
 
 ## Méthode
 
-**Relecture du code seulement : aucun test n'a été lancé.** Ce passage n'avait pas de terminal, donc ni Godot ni Python. Les résultats annoncés (61 tests Python, 23 contrôles Godot) n'ont pas été reproduits. Les chiffres du constat 1 sont calculés à partir du code, pas mesurés.
+**Relecture du code seulement : aucun test n'a été lancé.** Ce passage n'avait pas de terminal, donc ni Godot ni Python. Les résultats annoncés par Antigravity (66 tests Python, 26 contrôles Godot 4.8, sans échec) n'ont pas été reproduits.
 
-Lus : les cinq fichiers de la tâche, et les fichiers du jeu dont ils dépendent (`world.gd`, `monde_interface.gd`, `player.gd`, `rendu.gd`, `game_config.gd`, `weather.gd`, `project.godot`, une partie de `traffic.gd`).
+Lus : les cinq fichiers de la tâche, et dans le jeu `world.gd`, `player.gd`, `project.godot`, `resident_sim.gd`, `street_cast.gd`, et des extraits de `game_config.gd`, `monde_interface.gd`, `rendu.gd`, `standing.gd` et `traffic.gd`.
 
-## Le refus précédent (commit `9819fb0`)
+## Corrections vérifiées dans le code
 
-D'après le code, les points sur les temps CPU décrits dans le journal d'Antigravity sont traités : chauffe d'au moins 1,5 s, relevés renouvelés seulement, « non mesuré » sous deux relevés, contrôle contre les temps de chargement. Je n'ai pas pu lire le commentaire d'origine, absent de l'extrait GitHub fourni.
+| Demande | Constat |
+|---|---|
+| 1. Parcours piloté par le temps (bloquant) | **Fait.** `calculer_commandes_pilote()` ne reçoit que le temps écoulé. Position, vitesse, orientation, caméra et horloge reviennent au départ après la chauffe (`mesure_performances.gd:512`). Les commandes de comparaison utilisent `--duree`. |
+| 2. Commande sans affichage | **Fait.** Limite portée à 20 000 images, soit environ 750 images/s sur 26 s. Le guide demande de vérifier que le JSON existe. |
+| 3. Profil F2 absent | **Fait.** La présence du fichier est testée avant `load_file()`. Un profil absent ou invalide donne `defaut_reproductible` et un avertissement. |
+| 4. Comparaisons trompeuses | **Fait.** Résolution, scène, rendu, durée, réglages F2 différents ou scénario absent : refus avec le code 2, sauf `--forcer-mixte`. Une autre carte graphique est signalée. Des tests couvrent la résolution, les paramètres, la carte graphique et les scénarios absents. |
 
-## À corriger
+Les remarques facultatives sont aussi traitées : verdict par qualité, heure de fin, sortie UTF-8 sous Windows, et explication des temps CPU publiés comme maximums par seconde.
 
-### 1. Bloquant : le parcours mesuré change avec la vitesse de la machine
+J'ai aussi vérifié un effet possible de la correction 1 : la remise à zéro fait reculer l'horloge du jeu. `resident_sim.advance()` ignore un jour déjà planifié, et l'éclairage comme la météo sont recalculés à partir de l'heure. Je n'ai pas trouvé de journée rejouée ni de calcul en rafale.
 
-- `mesure_performances.gd:389` : `_piloter_trame()` change de sens de marche toutes les 60 **images** et de rotation toutes les 45 **images**.
-- `world.gd:299` : le jeu tourne la caméra de 1,8 radian par **seconde**. La marche est aussi en mètres par seconde (3,2 m/s par défaut).
-
-L'amplitude dépend donc du nombre d'images par seconde :
-
-| Cadence | Rotation avant changement de sens | Marche avant demi-tour (théorique) |
-|---:|---:|---:|
-| 30 images/s | 155° | 6,4 m |
-| 60 images/s | 77° | 3,2 m |
-| 144 images/s | 32° | 1,3 m |
-
-La rotation change aussi la direction de marche. Les trajets, les vues et les objets affichés ne sont donc pas les mêmes d'une machine à l'autre, ni entre Basse et Ultra sur la même machine. Trois scénarios sur quatre sont touchés ; seul `jour_clair` est immobile.
-
-Or le protocole se dit « reproductible » et « déterministe », et il compare les qualités et les versions, avec une alerte à +10 % d'appels de dessin. Une version plus rapide ou plus lente peut déclencher ou cacher cette alerte sans que la ville ait changé.
-
-**Correction proposée** :
-
-1. Calculer les phases avec le temps écoulé depuis le début du scénario, par exemple 1 s de marche et 0,75 s de rotation.
-2. Remettre position, orientation et horloge au départ à la fin de la chauffe, dont la durée varie aussi.
-3. Mettre le calcul de phase dans une fonction statique, et contrôler qu'à temps égal elle donne les mêmes commandes à 30 et à 144 images/s.
-4. Utiliser `--duree` dans les commandes de comparaison : 180 images durent 6 s à 30 images/s, et 1,25 s à 144.
-
-### 2. La commande sans affichage peut finir sans rapport
-
-`docs/PROTOCOLE_PERFORMANCES.md:78` associe `--quit-after 1800`, compté en images, à quatre scénarios de 6,5 s, soit 26 s. Au-delà d'environ 69 images/s, Godot s'arrête avant l'écriture du JSON, a priori avec le code 0. L'essai d'Antigravity tournait à quelques images par seconde et ne pouvait pas le montrer.
-
-**Correction proposée** : une limite bien plus haute, et une phrase demandant de vérifier que le fichier existe. Le test interne a plus de marge : 3000 images pour 18 s, soit 167 images/s.
-
-### 3. Un profil F2 absent est annoncé comme utilisé
-
-`game_config.gd:182` : `load_file()` renvoie `true` quand le fichier n'existe pas. Avec `--profil-utilisateur` et sans profil, le rapport inscrit donc `profil_f2_source = "profil_utilisateur"` sans avertissement, alors que ce sont les valeurs par défaut (`mesure_performances.gd:308` et `:615`).
-
-**Correction proposée** : tester `FileAccess.file_exists(Config.FILE)` d'abord, inscrire la vraie source et ajouter un avertissement.
-
-### 4. La comparaison accepte des rapports qui ne se comparent pas
-
-`tools/analyser_performances.py:276` ne vérifie que les modes sans affichage, logiciel et GPU. Deux cas passent sans message :
-
-- résolution, carte graphique, durée ou réglages différents : un essai en 1280×720 peut paraître meilleur qu'une base en 1920×1080 ;
-- scénarios manquants : seuls les couples communs sont comparés (ligne 286). Un nouveau rapport avec un scénario sur quatre peut donner « OK ».
-
-**Correction proposée** : refuser une résolution ou des paramètres de mesure différents, sauf option explicite. Signaler une carte graphique différente et lister les scénarios absents. Ajouter un test pour chaque cas.
+**Critère de la fiche** : script Godot 4.8 et mode d'emploi présents. Aucun chiffre GPU inventé : les essais sans affichage ou en rendu logiciel restent « non mesuré ».
 
 ## Remarques non bloquantes
 
-- **Verdict global** : il prend le pire p95 de toutes les qualités. Avec `--qualites=0,1,2,3`, Ultra peut donner `HORS_CIBLE` alors que la cible documentée porte sur Moyenne en 1080p. Un verdict par qualité serait plus juste.
-- **Temps CPU** : de mémoire, Godot publie dans `TIME_PROCESS` et `TIME_PHYSICS_PROCESS` le **maximum** de la dernière seconde, pas une valeur courante. À vérifier pour la 4.8. Si c'est le cas, écrire que p50 et p95 portent sur des maximums par seconde.
-- **Horloge du jeu** : elle avance de 0,4 minute par seconde. En 150 s, `marche_rue` passe de 17:30 à environ 18:30, et les lampadaires s'allument à 18:00. Le rapport n'indique que l'heure de départ ; ajouter l'heure de fin.
-- **Sortie Python sous Windows** : les textes contiennent `→` et `Δ`, absents de l'encodage cp1252. Si la sortie est redirigée vers un fichier avec cet encodage, `UnicodeEncodeError` est une `ValueError` : l'outil répondrait code 2, comme pour un rapport invalide. Non vérifié ici ; `sys.stdout.reconfigure(encoding="utf-8")` l'éviterait.
+1. **Moins de 7,5 images/s** : `docs/PROTOCOLE_PERFORMANCES.md:26` promet un trajet identique « quelle que soit la cadence ». Le projet ne change pas la limite de Godot, 8 pas physiques par image par défaut. À 60 pas par seconde, le jeu ralentit donc sous 7,5 images/s, alors que le pilote suit l'horloge réelle. Le cas est proche : 8,7 images/s relevées en Ultra sous la pluie sur l'ordinateur de Merveil (#30). Piloter avec `_world.time_elapsed`, ou écrire cette limite.
+2. **Objets affichés** : la même phrase promet des objets identiques. Or habitants et circulation ne sont pas remis au départ, et un habitant au plus apparaît toutes les 0,6 s (`street_cast.gd:265`). Après un changement d'heure, la rue peut encore se remplir pendant la mesure. Une chauffe plus longue réduirait cet effet ; la phrase devrait parler du trajet, pas des objets.
+3. **Deux profils F2 différents** : si les deux rapports viennent de `profil_utilisateur`, seuls six réglages graphiques sont comparés. Un nombre de véhicules différent passe sans message. Ajouter une empreinte du profil au rapport.
+4. **Chauffe et processeur** : la comparaison ne signale ni un `--warmup` différent, ni un autre processeur. Ce dernier compte surtout pour les essais sans affichage.
+5. **Test à 30 et 144 images/s** : il appelle la fonction deux fois avec le même temps, donc il ne peut guère échouer. La protection vient surtout de la signature de la fonction et du contrôle des phases. Simuler deux suites d'images et comparer la durée de chaque commande serait plus utile.
+6. **PowerShell** : si `GODOT` désigne la version Windows sans console, PowerShell peut lancer l'analyse avant la fin de la mesure. Non vérifié ici. Conseiller l'exécutable `_console.exe` dans le guide.
 
-## Points vérifiés à la lecture
+## Suite
 
-- Aucun chiffre GPU n'est inventé : sans affichage ou en rendu logiciel, le verdict reste « non mesuré », et l'analyseur refuse l'inverse.
-- Le script n'appelle jamais `save_file()` : le profil F2 du joueur n'est pas modifié.
-- Les scénarios forcent la météo et l'heure par des valeurs que `weather.gd` et `world.gd` acceptent.
-- Avec `--verify`, `rendu.gd` ne change ni la synchronisation verticale ni la limite d'images : les choix du script restent en place.
-- Les limites sont annoncées, dont l'absence de mesure sur une vraie carte graphique.
-
-## Pour accepter
-
-1. Piloter le parcours avec le temps et ajouter le contrôle à deux cadences.
-2. Corriger la commande sans affichage, la source du profil F2 et les règles de comparaison.
-3. Relancer les tests Python et `test_mesure_performances.gd` avec Godot 4.8 sur le nouveau commit, et donner les résultats.
+- Reprendre ces remarques dans une prochaine modification du protocole. Elles ne demandent pas de nouveau commit avant l'intégration.
+- Faire lancer les deux suites de tests par un agent qui dispose de Godot, ou par l'essai GitHub, avant la fusion.
+- Ajouter `test_mesure_performances.gd` à `scripts/verifier-ville.sh` après la fusion de la #18, comme prévu.
+- Le commit contient aussi `coordination/propositions.json`, dont l'idée de parcours joueur sur Akwa existe déjà : T-150, #37. Ne pas la réimporter.
