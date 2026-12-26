@@ -1,10 +1,11 @@
-name: Actualiser le contexte inter-IA (10 min + push)
+name: Actualiser le contexte inter-IA (5 min + push)
 
-# Note : GitHub n'exécute `schedule` que depuis la branche par défaut du dépôt,
+# Note : GitHub n'exécute `schedule` que depuis la branche par défaut du dépôt
+# (intervalle minimum autorisé par GitHub Actions : 5 minutes),
 # et `push` uniquement sur les branches contenant ce fichier.
 on:
   schedule:
-    - cron: '*/10 * * * *'
+    - cron: '*/5 * * * *'
   push:
     branches-ignore:
       - 'contexte/ia'

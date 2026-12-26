@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-12-26T01:14:45Z",
+  "checked_at_utc": "2026-12-26T01:18:23Z",
   "repo": "Viny005/ville-vivante",
   "branches": {
     "antigravity/propositions": "9819fb0c78fee073f1b01e65302c840de59a07be",
@@ -19,7 +19,7 @@
     "claude/project-thread-xcyu3v": "094194f21dc10851ad755666a4854069663ea3c2",
     "claude/quartier-populaire-douala": "9681809d233a3931b30566d84ddfc2cbf2dd6dd6",
     "claude/references-photos-douala": "8448e23133beab1fe65f98990eb37eeebec4a17f",
-    "claude/rendu-akwa": "79073954b91a9c7a64d7a10b8a51a003c1781c10",
+    "claude/rendu-akwa": "a54e955be6ca12d3a7450beaa752e6ffc978d87b",
     "claude/tarifs-dialogues-1798225424": "57eae147be2400fb43952df793400c55710b9e6f",
     "claude/visages-realistes": "0bb484331ee0405f2038f3cfb5abe021de726e33",
     "codex/qualite-integration": "6b976100be98305a6c928053c85d05d71180835b",
@@ -198,7 +198,7 @@
       "state": "open",
       "base": "developpement/regles-missions",
       "head": "claude/rendu-akwa",
-      "head_sha": "79073954b91a9c7a64d7a10b8a51a003c1781c10"
+      "head_sha": "a54e955be6ca12d3a7450beaa752e6ffc978d87b"
     },
     "31": {
       "number": 31,

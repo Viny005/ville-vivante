@@ -18,7 +18,7 @@
   - **Périmètre réservé :** l'économie, les transactions et le portage de la sauvegarde complète dans le jeu 3D relèvent de ChatGPT (`T-ECO`, branche `chatgpt/economie`).
 - **État réel de l'actualisation automatique (`contexte/ia`) :**
   - `AGENTS.md` et `CLAUDE.md` sont statiques (jamais modifiés par un automate ni alimentés par des messages de commits, pour empêcher toute injection d'instructions).
-  - Le workflow `.github/workflows/actualiser-contexte-ia.yml` (`*/10 * * * *` + `push`) met uniquement à jour l'inventaire factuel dans `docs/CONTEXTE_IA.md` et `.context/state.json` sur `contexte/ia`. **Attention :** GitHub Actions n'exécute `schedule` que depuis la branche par défaut du dépôt (et `push` uniquement sur les branches contenant le fichier workflow) ; tant que la PR #8 n'est pas fusionnée sur la branche par défaut, le minuteur 10 min est prêt mais **pas encore actif automatiquement** sur toutes les branches (lancer `python3 tools/verifier_contexte_ia.py` pour un contrôle immédiat).
+  - Le workflow `.github/workflows/actualiser-contexte-ia.yml` (`*/5 * * * *` — minimum autorisé par GitHub — + `push`) met uniquement à jour l'inventaire factuel dans `docs/CONTEXTE_IA.md` et `.context/state.json` sur `contexte/ia`. **Attention :** GitHub Actions n'exécute `schedule` que depuis la branche par défaut du dépôt (et `push` uniquement sur les branches contenant le fichier workflow) ; tant que la PR #8 n'est pas fusionnée sur la branche par défaut, ce minuteur est prêt mais **pas encore actif automatiquement** sur toutes les branches (lancer `python3 tools/verifier_contexte_ia.py` pour un contrôle immédiat).
 
 ---
 

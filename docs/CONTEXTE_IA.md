@@ -1,6 +1,6 @@
 # Contexte Technique Détaillé — Ville Vivante (Référence Inter-IA)
 
-> **Dernière synchronisation inventaire :** `2026-12-26T01:14:45Z`  
+> **Dernière synchronisation inventaire :** `2026-12-26T01:18:23Z`  
 > Ce document complète [`AGENTS.md`](../AGENTS.md) avec la vue d'ensemble des chantiers actifs, les contrats entre modules, les conventions 3D Blender 5.3 ↔ Godot 4.8, l'état vérifié des exigences `VV-01` à `VV-15` et l'inventaire factuel des branches/conflits.
 
 ---
@@ -64,7 +64,7 @@ Pour le porteur actif, le statut de relecture et le commit exact de chaque tâch
 - `prototypes/ville_3d/quartiers/donnees/bepanda.json` ← `claude/bepanda-photos`, `claude/quartier-populaire-douala`
 - *(+41 autres fichiers partagés)*
 
-#### Inventaire des branches (36) et Pull Requests ouvertes (25) au `2026-12-26T01:14:45Z`
+#### Inventaire des branches (36) et Pull Requests ouvertes (25) au `2026-12-26T01:18:23Z`
 
 | Branche | Dernière PR liée | État PR | Base PR | SHA | Écart vs tronc |
 |---|---|---|---|---|---|
@@ -86,7 +86,7 @@ Pour le porteur actif, le statut de relecture et le commit exact de chaque tâch
 | `claude/project-thread-xcyu3v` | #7 | `open` | `developpement/regles-missions` | `094194f` | `+7/-1` |
 | `claude/quartier-populaire-douala` | #18 | `open` | `developpement/regles-missions` | `9681809` | `+8/-4` |
 | `claude/references-photos-douala` | #33 | `open` | `developpement/regles-missions` | `8448e23` | `+3/-0` |
-| `claude/rendu-akwa` | #30 | `open` | `developpement/regles-missions` | `7907395` | `+5/-1` |
+| `claude/rendu-akwa` | #30 | `open` | `developpement/regles-missions` | `a54e955` | `+6/-1` |
 | `claude/tarifs-dialogues-1798225424` | #14 | `merged` | `developpement/regles-missions` | `57eae14` | — |
 | `claude/visages-realistes` | #32 | `open` | `developpement/regles-missions` | `0bb4843` | `+14/-4` |
 | `codex/qualite-integration` | — | `—` | — | `6b97610` | `+0/-6` |
@@ -180,4 +180,4 @@ Synthèse alignée sur l'audit contradictoire du tronc `developpement/regles-mis
   - `python3 tools/verifier_contexte_ia.py` : compare l'état distant GitHub à `.context/state.json` en lecture seule (`0` = `AUCUN_CHANGEMENT`, `2` = `CHANGEMENTS_DETECTES`).
   - `python3 tools/verifier_contexte_ia.py --auto-update` : met à jour `.context/state.json` et régénère uniquement le bloc factuel balisé de ce fichier (`docs/CONTEXTE_IA.md`), sans jamais modifier `AGENTS.md` ni recopier de texte libre externe.
 - **Activation du workflow GitHub Actions (`.github/workflows/actualiser-contexte-ia.yml`) :**
-  - Tant que la PR #8 n'est pas fusionnée sur la branche par défaut du dépôt, `schedule` (`*/10 * * * *`) est inactif par défaut côté GitHub. Une fois le fichier présent sur la branche par défaut, il met à jour la branche `contexte/ia` toutes les 10 minutes et lors des `push` s'il détecte un changement réel.
+  - Tant que la PR #8 n'est pas fusionnée sur la branche par défaut du dépôt, `schedule` (`*/5 * * * *`, minimum autorisé par GitHub) est inactif par défaut côté GitHub. Une fois le fichier présent sur la branche par défaut, il met à jour la branche `contexte/ia` toutes les 5 minutes et lors des `push` s'il détecte un changement réel.
