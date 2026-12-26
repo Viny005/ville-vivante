@@ -1,5 +1,5 @@
 {
-  "version": 123,
+  "version": 124,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -135,7 +135,8 @@
         ".github/"
       ],
       "responsable": "Viny005",
-      "fusionne": false
+      "fusionne": false,
+      "relecture_jusqua": "2026-12-26T05:50:00Z"
     },
     "antigravity": {
       "nom": "Antigravity",
