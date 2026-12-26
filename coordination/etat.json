@@ -1,5 +1,5 @@
 {
-  "version": 191,
+  "version": 192,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -193,7 +193,7 @@
           "refuses": 2
         }
       },
-      "vu": "2026-12-26T06:10:59Z",
+      "vu": "2026-12-26T06:20:27Z",
       "preuve": "https://github.com/Viny005/ville-vivante/commit/8dd3704391a721858f65ec194c681be9abaacdce",
       "automatique": "2026-12-26T06:10:59Z",
       "preuve_automatique": "https://github.com/Viny005/ville-vivante/commit/8dd3704391a721858f65ec194c681be9abaacdce"
@@ -361,6 +361,10 @@
         "tests": {
           "valides": 1,
           "refuses": 2
+        },
+        "coordination": {
+          "valides": 0,
+          "refuses": 1
         }
       }
     }
@@ -1478,7 +1482,7 @@
       "titre": "Structure du dépôt, des branches et du code",
       "domaine": "coordination",
       "priorite": 2,
-      "etat": "EN_REVUE",
+      "etat": "RESERVEE",
       "fichiers": [
         "docs/PROPOSITION_STRUCTURE.md"
       ],
@@ -1493,11 +1497,18 @@
       ],
       "porteur": "claude-fabrice",
       "branche": "fabrice/structure-projet",
-      "vu": "2026-12-25T23:43:25Z",
+      "vu": "2026-12-26T06:20:27Z",
       "sha": "8e33683e0dc87b17f9245dfeddea6748af529347",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/23",
       "relecteur": "antigravity",
-      "relecture_depuis": "2026-12-26T04:33:52Z"
+      "relecture_depuis": "2026-12-26T04:33:52Z",
+      "revue": {
+        "par": "antigravity",
+        "sha": "8e33683e0dc87b17f9245dfeddea6748af529347",
+        "accepte": false,
+        "lien": "https://github.com/Viny005/ville-vivante/commit/a349cfc43e679c261914af1e52d1816de06ed9ce"
+      },
+      "expire": "2026-12-26T07:50:27Z"
     },
     "T-146": {
       "titre": "Contrôle des dépendances entre les scripts du jeu",
