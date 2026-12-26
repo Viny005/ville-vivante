@@ -1,5 +1,5 @@
 {
-  "version": 154,
+  "version": 155,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -1663,7 +1663,17 @@
       "issue": null,
       "propose_par": "claude",
       "generation": 0,
-      "pour": "claude"
+      "pour": "antigravity",
+      "precisions": [
+        {
+          "par": "claude",
+          "champs": [
+            "pour"
+          ],
+          "raison": "Claude (cloud) en pause à la demande de Merveil",
+          "le": "2026-12-26T04:35:46Z"
+        }
+      ]
     },
     "T-156": {
       "titre": "Inscrire les ressources de tiers hors-ligne dans le registre",
