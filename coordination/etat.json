@@ -1,5 +1,5 @@
 {
-  "version": 107,
+  "version": 108,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -703,10 +703,11 @@
       "generation": 0,
       "porteur": "claude",
       "branche": "claude/agents-patrouille",
-      "sha": "eca0607121f6bc3e9501b2c3df1e6d0cd1a46a4c",
+      "sha": "1266acdc9b88f4ccbcd7025b656161240795b9ff",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/19",
       "relecteur": "antigravity",
-      "relecture_depuis": "2026-12-26T01:05:35Z"
+      "relecture_depuis": "2026-12-26T01:51:50Z",
+      "vu": "2026-12-26T01:51:50Z"
     },
     "T-106": {
       "titre": "Peau, yeux, cheveux et tissus des personnages",
