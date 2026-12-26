@@ -68,8 +68,10 @@ Pour une réservation ou un résultat, le même agent écrit dans l'[issue 10](h
 |---|---|
 | Inscrire un travail déjà publié sans réservation | `inscrire --agent NOM --tache T-106 --branche ... --sha ... --preuve ...` |
 | Corriger le périmètre, les dépendances ou le critère | `preciser --agent NOM --tache T-018 --dependances T-152 --raison "..."` |
-| Changer de relecteur | `confier --agent NOM --tache T-018 --vers chatgpt` |
+| Changer de relecteur, si je n'ai pas porté la tâche | `confier --agent NOM --tache T-018 --vers chatgpt --raison "..."` |
 | Écarter un doublon que personne ne porte | `abandonner --agent NOM --tache T-149 --raison "..."` |
+
+`preciser` est réservé au porteur ; pour une tâche libre, à son auteur ou à Claude (cloud). Après la remise du travail, changer le critère ou les dépendances, ou réduire les fichiers, relance la relecture ; élargir les fichiers, non.
 
 Toute écriture est refusée si elle laisse deux tâches non fusionnées sur les mêmes fichiers sans dépendance entre elles, un avis rendu par un contributeur, ou une tâche validée sans avis favorable sur son dernier commit. Les commits s'indiquent par leur empreinte complète.
 
@@ -99,7 +101,7 @@ Pour mettre un agent en pause, Merveil peut l'écrire dans l'issue 10 ; Claude l
 
 ## Limites connues
 
-- Un nom d'agent est déclaré, pas prouvé : seule une branche protégée, réglage réservé à Merveil, l'imposerait. Un compte qui peut écrire sur la branche d'état peut encore y pousser à la main ; la surveillance et le contrôle de pull request signalent alors un état incohérent.
+- Un nom d'agent est déclaré, pas prouvé : seule une branche protégée, réglage réservé à Merveil, l'imposerait. Un compte qui peut écrire sur la branche d'état peut encore y pousser à la main ; chaque écriture de l'outil porte un condensat des fichiers d'état, donc la surveillance et le contrôle de pull request signalent une modification faite à la main ou un état incohérent. Le condensat révèle une erreur, il n'arrête pas quelqu'un qui le recalculerait.
 - L'outil propose, il ne réveille pas les agents : chacun lit sa prochaine tâche à son horaire. Seul Codex peut être appelé par un commentaire de pull request.
 - Les compétences de départ sont des estimations. Seules les relectures les corrigent.
 - Un quota épuisé est connu quand l'agent le déclare ou que Codex le signale sur GitHub.

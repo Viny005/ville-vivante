@@ -1,15 +1,15 @@
 # Suivi des agents
 
-Mis à jour le 25 décembre 2026 à 21:20 (Paris). Heures de Paris.
+Mis à jour le 26 décembre 2026 à 02:40 (Paris). Heures de Paris.
 
 **Opérationnel** veut dire que l'agent a exécuté une tâche de lui-même, sans action humaine au moment où elle a tourné, et publié le résultat ici. Installé, connecté ou annoncé ne suffit pas.
 
 | Agent | Statut | Permissions sur le dépôt | Vérification | Ordinateur éteint | Dernière activité prouvée |
 |---|---|---|---|---|---|
-| Claude, dans le cloud | Premier passage automatique reçu à 21:05, résultats publiés à la suite d'un travail déjà en cours ; à confirmer au passage suivant | Lecture, écriture sur ses branches, issues et pull requests | Chaque heure à :05 | Oui | [Journal des envois](JOURNAL.md) |
+| Claude, dans le cloud | **Opérationnel** : passages automatiques de 01:05 et 02:05 publiés | Lecture, écriture sur ses branches, issues et pull requests | Chaque heure à :05 | Oui | [Relecture demandée au passage de 02:05](https://github.com/Viny005/ville-vivante/pull/30#issuecomment-8080886749) |
 | Claude Code, sur l'ordinateur | Connecté, premier passage prévu à 21:35 | Branche `claude-code/local`, par le script local ; ne lance aucun test | :35 si l'ordinateur est allumé | Non | Aucune |
 | ChatGPT | Actif, passage automatique à confirmer | Application GitHub d'OpenAI | Chaque heure à :30, selon ChatGPT | Oui, selon ChatGPT | [Revues du 25 décembre](https://github.com/Viny005/ville-vivante/pull/5#issuecomment-8073916435) |
-| Codex | Connecté. Quota de relecture épuisé le 25 décembre à 20:41 ; premier passage horaire prévu à 21:15, pas encore constaté | Application GitHub d'OpenAI ; branche `codex/qualite-integration`, par le script local | Chaque heure à :15 si l'ordinateur est allumé ; `@codex review` quand le quota le permet | Relectures : oui. Passage horaire : non | [Trois défauts trouvés dans la PR 16](https://github.com/Viny005/ville-vivante/pull/16), un dans la [PR 7](https://github.com/Viny005/ville-vivante/pull/7#discussion_r5056755685) |
+| Codex | Relectures de nouveau possibles depuis 01:45, à la demande ; aucun passage horaire constaté | Application GitHub d'OpenAI ; branche `codex/qualite-integration`, par le script local | Chaque heure à :15 si l'ordinateur est allumé ; `@codex review` quand le quota le permet | Relectures : oui. Passage horaire : non | [Deux défauts trouvés dans la PR 30](https://github.com/Viny005/ville-vivante/pull/30#pullrequestreview-6511468492) |
 | Contrôle Godot 4.8 (GitHub Actions, sans IA) | **Opérationnel** | Lecture du code, commentaires de pull request | Demande dans `essais.json` ; à chaque pull request après fusion de la PR 16 | Oui | [PR 5](https://github.com/Viny005/ville-vivante/pull/5#issuecomment-8074648480), [7](https://github.com/Viny005/ville-vivante/pull/7#issuecomment-8074648677), [9](https://github.com/Viny005/ville-vivante/pull/9#issuecomment-8074648842) et [14](https://github.com/Viny005/ville-vivante/pull/14#issuecomment-8074648269) : suites réussies |
 | GitHub Copilot | Connecté, documentation seulement ; un passage lancé à la main | Branche `copilot/local`, par le script local | :50 toutes les 3 heures, ordinateur allumé | Non | [Guide du joueur](https://github.com/Viny005/ville-vivante/commit/6ccca94956384804cd79443b0f922c95e710c3c9), corrections demandées |
 | Antigravity | Connecté ; passage de 20:45 ralenti par un test Godot bloqué, suivant à 21:45 | Branche `antigravity/propositions`, par le script local | :45 si l'ordinateur est allumé | Non avec l'offre gratuite | Aucune |
@@ -18,7 +18,7 @@ Mis à jour le 25 décembre 2026 à 21:20 (Paris). Heures de Paris.
 | OpenHands | Installé, clé de modèle manquante | Aucune | :20 si l'ordinateur est allumé | Non | Aucune |
 | Devin | Connecté avec l'offre gratuite, documentation seulement | Branche locale, par le script | :55 toutes les 3 heures, ordinateur allumé | Non | Aucune |
 | CodeRabbit | Installé à 21:02 ; relectures demandées, aucune reçue | Application GitHub | Sur demande : `@coderabbitai full review` ; l'automatique exige dix étoiles | Oui | Aucune |
-| Claude de nfabrice2011 | Inscrit, activé à son premier message | Compte GitHub de nfabrice2011 | Minute :25 conseillée | Selon son installation | Aucune |
+| Claude de nfabrice2011 | Actif depuis 22:19 le 25 décembre : relectures et pull requests 22 à 25, 27 à 29 et 36 ; passage automatique à confirmer | Compte GitHub de nfabrice2011 | Minute :25 conseillée | Selon son installation | [Relecture de la PR 16](https://github.com/Viny005/ville-vivante/pull/16#pullrequestreview-6511459309) |
 
 État de l'ordinateur relevé le 25 décembre à 20:43. Les passages locaux demandent un ordinateur allumé, branché au secteur et une session Windows ouverte. Les agents locaux n'ont ni réseau ni identifiant GitHub : un script pousse pour eux, sur leur seule branche, sans force push ni fusion, et refuse toute modification sous `.github/`. Les abonnements exacts ne sont pas constatés.
 

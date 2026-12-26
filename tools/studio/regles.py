@@ -17,6 +17,9 @@ BAIL = timedelta(minutes=90)
 GRACE = timedelta(minutes=60)
 RELECTURE = timedelta(hours=3)   # ensuite, un autre relecteur est désigné
 PROPOSITIONS_MAX = 20  # tâches libres et sans attente proposées par un même agent
+COORDINATEUR = "claude"   # tient la liste des tâches libres ; sans droit particulier sur celles des autres
+# Chaque fonction du jeu y ajoute une ligne : hors périmètre n'y est pas une surprise. Un conflit avec une autre tâche reste signalé.
+PARTAGES = ("prototypes/ville_3d/reglages/registre.gd", "scripts/verifier-ville.sh", "ressources/registre.json")
 REPRISES_MAX = 2       # reformulations d'une tâche que tout le monde a transmise
 
 
@@ -73,6 +76,15 @@ def chevauchent(a, b):
     if jb:
         return pa.startswith(pb) or pb.startswith(pa + "/")
     return pa == pb or pa.startswith(pb + "/") or pb.startswith(pa + "/")
+
+
+def couvre(large, etroit):
+    """Vrai si `large` contient tout `etroit`."""
+    forme = lambda chemin: posixpath.normpath("/" + chemin.strip().casefold()).lstrip("/")
+    a, b = forme(large), forme(etroit)
+    if "*" in a or not a:
+        return b.split("*", 1)[0].startswith(a.split("*", 1)[0])
+    return a == b or b.startswith(a + "/")
 
 
 def _perimetre(fichiers):
@@ -423,11 +435,17 @@ def reformuler(etat, maintenant, agent, code, titre=None, criteres=None, fichier
 
 
 def preciser(etat, maintenant, agent, code, raison, criteres=None, fichiers=None, dependances=None, pour=None):
-    """Corrige la description d'une tâche sans toucher à son avancement. La raison reste dans l'état."""
+    """Corrige la description d'une tâche. La raison reste dans l'état.
+
+    Réservé au porteur ; tâche libre : à son auteur ou au coordinateur. Après la remise du travail, tout
+    changement autre qu'un périmètre élargi relance la relecture : l'avis portait sur l'ancienne demande.
+    """
     _agent(etat, agent)
     t = _tache(etat, code)
     if t["etat"] in ("INTEGREE", "ABANDONNEE"):
         raise Refus(f"{code} est terminée ({t['etat']})")
+    if agent not in ({t["porteur"]} if t["etat"] in TENUS else {t.get("propose_par"), COORDINATEUR}):
+        raise Refus(f"{code} ne peut être précisée que par " + (t["porteur"] if t["etat"] in TENUS else f"{t.get('propose_par') or COORDINATEUR} ou {COORDINATEUR}"))
     if not raison.strip():
         raise Refus("la raison est obligatoire")
     if pour is not None:
@@ -441,7 +459,15 @@ def preciser(etat, maintenant, agent, code, raison, criteres=None, fichiers=None
     champs = {k: v for k, v in dict(criteres=criteres, fichiers=fichiers and _perimetre(fichiers), dependances=dependances, pour=pour).items() if v is not None}
     if all(t.get(k) == v for k, v in champs.items()):
         raise Refus("rien n'a changé")
+    elargi = all(any(couvre(n, f) for n in champs.get("fichiers", t["fichiers"])) for f in t["fichiers"])
+    relancer = not elargi or any(k in champs and champs[k] != t.get(k) for k in ("criteres", "dependances"))
     t.update(champs)
+    if relancer and t["etat"] in ("EN_REVUE", "VALIDEE"):
+        if "revue" in t:
+            t["revue_passee"] = t.pop("revue")
+        t.update(etat="EN_REVUE", relecture_depuis=ecrire_date(maintenant))
+        if not t.get("relecteur"):
+            t["relecteur"] = choisir_relecteur(etat, code, maintenant)
     if t["etat"] in TENUS and conflits(etat, code):
         raise Refus(f"{code} toucherait les fichiers de : " + ", ".join(conflits(etat, code)))
     t.setdefault("precisions", []).append(dict(par=agent, champs=sorted(champs), raison=raison.strip(), le=ecrire_date(maintenant)))
@@ -463,12 +489,17 @@ def abandonner(etat, maintenant, agent, code, raison):
 
 def inscrire(etat, maintenant, agent, code, branche, sha, preuve, branche_etat=None):
     """Enregistre un travail déjà publié par `agent` sans réservation. Il part en relecture, ses dépendances restent à fusionner avant."""
-    _agent(etat, agent)
-    t = _tache(etat, code)
+    a, t = _agent(etat, agent), _tache(etat, code)
     if t["etat"] != "PRETE":
         raise Refus(f"{code} n'est pas libre ({t['etat']}, {t.get('porteur') or 'sans porteur'})")
     if interdits(etat, agent, code):
         raise Refus(f"{agent} ne peut pas modifier : " + ", ".join(interdits(etat, agent, code)))
+    if not disponible(a, maintenant):
+        raise Refus(f"{agent} n'est pas disponible")
+    if agent in t.get("ecartes", []):
+        raise Refus(f"{agent} a déjà transmis {code} ou signalé un blocage, un autre agent doit la prendre")
+    if charge(etat, agent) >= a.get("simultanees", 1):
+        raise Refus(f"{agent} a déjà atteint son nombre de tâches")
     if conflits(etat, code):
         raise Refus(f"{code} touche les fichiers de : " + ", ".join(conflits(etat, code)))
     _branche(etat, agent, code, branche, branche_etat)
@@ -530,15 +561,20 @@ def relire(etat, maintenant, agent, code, sha, accepte, lien):
     a["vu"] = ecrire_date(maintenant)
 
 
-def confier(etat, maintenant, agent, code, vers):
-    """Change le relecteur désigné."""
+def confier(etat, maintenant, agent, code, vers, raison):
+    """Change le relecteur désigné. Ceux qui ont porté la tâche ne choisissent pas qui les relit."""
     _agent(etat, agent)
     t = _tache(etat, code)
     if t["etat"] != "EN_REVUE":
         raise Refus(f"{code} n'est pas en relecture")
+    if agent in contributeurs(t):
+        raise Refus(f"{agent} a porté {code} : un autre agent choisit le relecteur, ou prend lui-même la relecture")
+    if not raison.strip():
+        raise Refus("la raison est obligatoire")
     if vers in contributeurs(t) or not peut_relire(_agent(etat, vers), maintenant):
         raise Refus(f"{vers} ne peut pas relire {code}")
     if t.get("relecteur") != vers:
+        t.setdefault("relecteurs", []).append(dict(par=agent, de=t.get("relecteur"), vers=vers, raison=raison.strip(), le=ecrire_date(maintenant)))
         t.update(relecteur=vers, relecture_depuis=ecrire_date(maintenant))
 
 
@@ -618,6 +654,9 @@ def empechements(etat, pr, agent, detail, controles, inchange, modifies=()):
         for autre in conflits(etat, p["tache"], modifies):
             touches = [m for m in modifies if any(chevauchent(m, y) for y in etat["taches"][autre]["fichiers"])]
             raisons.append(f"modifie des fichiers réservés à {autre} : " + ", ".join(touches[:5]))
+        hors = [m for m in modifies if m not in PARTAGES and not any(chevauchent(m, y) for y in t["fichiers"])]
+        if hors:
+            raisons.append("modifie hors de son périmètre, à compléter avec `preciser` : " + ", ".join(hors[:5]))
     raisons += [f"dépendance pas encore intégrée : {d}" for d in t.get("dependances", []) if etat["taches"].get(d, {}).get("etat") != "INTEGREE"]
     return raisons
 
@@ -643,15 +682,13 @@ def transmettre_pr(etat, maintenant, agent, pr, raison, vers=None):
         t.update(relecteur=p["gerant"], relecture_depuis=ecrire_date(maintenant))
 
 
-def integrer(etat, maintenant, agent, code, fusion, accord=None):
-    """Constate une fusion déjà faite. Ne fusionne rien. `accord` : lien vers la décision de Merveil, s'il a fusionné sans avis d'une IA."""
+def integrer(etat, maintenant, agent, code, fusion):
+    """Constate une fusion déjà faite. Ne fusionne rien. Si Merveil a fusionné sans avis, une IA relit d'abord."""
     _agent(etat, agent)
     t = _tache(etat, code)
-    if t["etat"] != "VALIDEE" and not (t["etat"] == "EN_REVUE" and accord and accord.startswith("https://")):
+    if t["etat"] != "VALIDEE":
         raise Refus(f"{code} n'a pas d'avis favorable ({t['etat']})")
     t.update(etat="INTEGREE", fusion=commit_complet(fusion), integree_par=agent)
-    if accord:
-        t["accord"] = accord
 
 
 def annuler(etat, maintenant, agent, code, annulation):

@@ -563,7 +563,7 @@ class RelectureDeClaudeFabriceTests(unittest.TestCase):
 
     def test_1_un_ancien_defaut_n_empeche_pas_de_reparer(self):
         self.e["taches"]["T-2"].update(etat="EN_REVUE", porteur="b", branche="b/x", sha=ABC)
-        etat_, _ = appliquer(Memoire(self.e), lambda e: r.preciser(e, T0, "a", "T-2", "après T-1", dependances=["T-1"]), "")
+        etat_, _ = appliquer(Memoire(self.e), lambda e: r.preciser(e, T0, "b", "T-2", "après T-1", dependances=["T-1"]), "")
         self.assertEqual(r.valider(etat_), [])
 
     def test_2_avis_ecrit_a_la_main(self):
@@ -581,14 +581,16 @@ class RelectureDeClaudeFabriceTests(unittest.TestCase):
         t = self.e["taches"]["T-4"]
         self.assertEqual((t["etat"], t["porteur"], t["contributeurs"]), ("EN_REVUE", "b", ["b"]))
         self.assertIn("T-1", r.attente(self.e, "T-4"))
-        self.refuse("ne peut pas relire", r.confier, "a", "T-4", "b")
-        r.confier(self.e, T0, "a", "T-4", "a")
+        self.refuse("ne peut pas relire", r.confier, "a", "T-4", "b", "x")
+        self.refuse("a porté T-4", r.confier, "b", "T-4", "a", "je le préfère")
+        self.refuse("raison", r.confier, "a", "T-4", "a", " ")
+        r.confier(self.e, T0, "a", "T-4", "a", "je connais ce domaine")
         self.assertEqual(t["relecteur"], "a")
         self.refuse("écartée", r.abandonner, "a", "T-1", "x")
         r.abandonner(self.e, T0, "a", "T-3", "doublon")
         self.assertEqual(self.e["taches"]["T-3"]["etat"], "ABANDONNEE")
         self.refuse("fichiers de : T-1", r.inscrire, "b", "T-2", "b/y", ABC, "lien")
-        self.refuse("toucherait", r.preciser, "a", "T-4", "x", fichiers=["jeu/world.gd"], dependances=[])
+        self.refuse("toucherait", r.preciser, "b", "T-4", "x", fichiers=["jeu/world.gd"], dependances=[])
         self.refuse("elle-même", r.preciser, "a", "T-1", "x", dependances=["T-4"])
 
     def test_3_seule_une_empreinte_complete_est_acceptee(self):
@@ -630,7 +632,6 @@ class RelectureDeClaudeFabriceTests(unittest.TestCase):
     def test_5_integrer_et_relire_sans_droit(self):
         r.terminer(self.e, T0, "a", "T-1", ABC, "lien", 1)
         self.refuse("pas d'avis favorable", r.integrer, "b", "T-1", DEF)
-        self.refuse("pas d'avis favorable", r.integrer, "b", "T-1", DEF, accord="oui")
         self.refuse("agent inconnu", r.integrer, "z", "T-1", DEF)
         for cle, valeur in (("relit", False), ("pause", True), ("connecte", False)):
             garde = self.e["agents"]["b"].get(cle)
@@ -643,6 +644,8 @@ class RelectureDeClaudeFabriceTests(unittest.TestCase):
         self.assertEqual(self.e["taches"]["T-1"]["integree_par"], "b")
         with mock.patch("sys.stderr"), self.assertRaises(SystemExit):
             outil.lecteur().parse_args(["integrer", "--tache", "T-1", "--fusion", DEF])   # --agent obligatoire
+        with mock.patch("sys.stderr"), self.assertRaises(SystemExit):
+            outil.lecteur().parse_args(["integrer", "--agent", "b", "--tache", "T-1", "--fusion", DEF, "--accord", "https://exemple"])
 
     def test_6_un_autre_fetch_ne_change_pas_l_etat_lu(self):
         with tempfile.TemporaryDirectory() as d:
@@ -696,7 +699,7 @@ class RelectureDeClaudeFabriceTests(unittest.TestCase):
 
     def test_l_ancien_relecteur_peut_reprendre_la_tache(self):
         r.terminer(self.e, T0, "a", "T-1", ABC, "lien", 1)
-        r.confier(self.e, T0, "a", "T-1", "b")
+        self.e["taches"]["T-1"]["relecteur"] = "b"
         r.relire(self.e, T0, "b", "T-1", ABC, False, "lien")
         r.liberer(self.e, T0, "a", "T-1", self.e["taches"]["T-1"]["generation"])
         r.reserver(self.e, T0, "b", "T-1", "b/x")
@@ -708,13 +711,88 @@ class RelectureDeClaudeFabriceTests(unittest.TestCase):
     def test_le_relecteur_choisi_suit_les_corrections(self):
         r.terminer(self.e, T0, "a", "T-1", ABC, "lien", 1)
         autre = next(n for n in self.e["agents"] if n not in ("a", self.e["taches"]["T-1"]["relecteur"]) and r.peut_relire(self.e["agents"][n], T0))
-        r.confier(self.e, T0, "a", "T-1", autre)
+        self.e["taches"]["T-1"]["relecteur"] = autre
         r.terminer(self.e, T0, "a", "T-1", DEF, "lien", 1)
         self.assertEqual(self.e["taches"]["T-1"]["relecteur"], autre)
 
     def test_10_date_de_quota(self):
         for faux in ("2030-01-01", "2030-01-01T00:00:00", "demain", ""):
             self.refuse("date attendue", r.quota, "a", faux)
+
+    def test_preciser_est_reserve_au_porteur(self):
+        for etape in (lambda: None, lambda: r.terminer(self.e, T0, "a", "T-1", ABC, "lien", 1), lambda: r.relire(self.e, T0, "b", "T-1", ABC, True, "lien")):
+            etape()
+            for champs in (dict(fichiers=["autre/"]), dict(dependances=["T-3"]), dict(criteres="moins")):
+                self.refuse("que par a", r.preciser, "b", "T-1", "x", **champs)
+        r.proposer(self.e, T0, "b", "Libre", "jeu", ["neuf/"], "test", code="T-4")
+        self.refuse("que par b ou claude", r.preciser, "a", "T-4", "x", criteres="autre")
+        r.preciser(self.e, T0, "b", "T-4", "x", criteres="autre")
+
+    def test_preciser_apres_l_avis_relance_la_relecture(self):
+        r.terminer(self.e, T0, "a", "T-1", ABC, "lien", 1)
+        r.relire(self.e, T0, "b", "T-1", ABC, True, "lien")
+        t = self.e["taches"]["T-1"]
+        r.preciser(self.e, T0, "a", "T-1", "oubli", fichiers=[*t["fichiers"], "docs/neuf.md"])
+        self.assertEqual(t["etat"], "VALIDEE")          # élargir ne change pas ce qui a été relu
+        r.preciser(self.e, T0, "a", "T-1", "autre but", criteres="autre")
+        self.assertEqual((t["etat"], t.get("revue"), t["revue_passee"]["par"]), ("EN_REVUE", None, "b"))
+        self.assertEqual(r.valider(self.e), [])
+        r.relire(self.e, T0, "b", "T-1", ABC, True, "lien")
+        r.preciser(self.e, T0, "a", "T-1", "moins de fichiers", fichiers=["docs/neuf.md"])
+        self.assertEqual(t["etat"], "EN_REVUE")
+        for large, etroit, attendu in (("jeu/", "jeu/a.gd", True), ("jeu/a.gd", "jeu/", False), ("jeu", "jeux/a", False), ("Jeu/*", "jeu/a", True), (".", "x", True), ("a/b*", "a/*", False)):
+            self.assertEqual(r.couvre(large, etroit), attendu, (large, etroit))
+
+    def test_inscrire_a_les_memes_refus_que_reserver(self):
+        r.proposer(self.e, T0, "a", "Déjà faite", "jeu", ["neuf/"], "test", code="T-4")
+        for cle, valeur, motif in (("pause", True, "disponible"), ("quota_jusqua", "2030-01-01T00:00:00Z", "disponible"), ("simultanees", 0, "nombre de tâches")):
+            with mock.patch.dict(self.e["agents"]["b"], {cle: valeur}):
+                self.refuse(motif, r.inscrire, "b", "T-4", "b/neuf", ABC, "lien")
+
+    def test_fichiers_hors_perimetre_signales(self):
+        r.terminer(self.e, T0, "a", "T-1", ABC, "lien", 1)
+        r.suivre_prs(self.e, T0, [dict(numero=7, titre="PR", branche="a/x", sha=ABC, auteur="a")])
+        raisons = lambda *m: " ".join(r.empechements(self.e, 7, "b", {}, [], lambda s: True, m))
+        self.assertIn("hors de son périmètre, à compléter avec `preciser` : ailleurs.gd", raisons("jeu/world.gd", "ailleurs.gd"))
+        self.assertNotIn("hors de son", raisons("jeu/world.gd", r.PARTAGES[0]))
+
+    def test_une_ecriture_a_la_main_sous_un_titre_d_outil_est_vue(self):
+        with tempfile.TemporaryDirectory() as d, mock.patch.object(trace, "CONDENSATS_DEPUIS", "2000-01-01T00:00:00Z"):
+            serveur, clone = Path(d, "serveur"), Path(d, "clone")
+            subprocess.run(["git", "init", "-q", "--bare", "-b", "suivi", str(serveur)], check=True)
+            subprocess.run(["git", "clone", "-q", str(serveur), str(clone)], check=True, stderr=subprocess.DEVNULL)
+            g = Git("suivi", "coordination/etat.json", clone)
+            for cle in ("name", "email"):
+                g.sur("config", "user." + cle, "studio@users.noreply.github.com")
+            fichier = Path(clone, "coordination/etat.json")
+            fichier.parent.mkdir()
+            fichier.write_text(json.dumps(self.e))
+            g.sur("checkout", "-q", "-B", "suivi")
+            g.sur("add", ".")
+            g.sur("commit", "-q", "-m", "départ")
+            g.sur("push", "-q", "origin", "suivi")
+            g.ecrire({**self.e, "version": 2}, g.sur("rev-parse", "HEAD").strip(), "Coordination : relire T-1 b")
+            g.sur("pull", "-q", "origin", "suivi")
+            message = g.sur("log", "-1", "--format=%B")
+            fichier.write_text(json.dumps({**self.e, "version": 3}))
+            g.sur("commit", "-q", "-am", message)       # titre et condensat recopiés, contenu changé
+            faux, vrai = list(trace.commits(g.sur, "-2"))
+            self.assertEqual([trace.ecriture_outil(c) for c in (vrai, faux)], [True, False])
+            self.assertIn(trace.A_LA_MAIN, str(trace.controler(g.sur, "HEAD~1", "HEAD", "", self.e)[1]))
+
+    def test_integrer_exige_la_fusion_de_la_tache(self):
+        tache = {"branche": "a/x", "sha": ABC}
+        def essai(liste, meme=True):
+            rep = mock.Mock(returncode=0, stdout=json.dumps(liste))
+            with mock.patch.object(outil, "api", return_value=rep), mock.patch.object(outil, "meme_code", return_value=meme):
+                outil.fusion_de_la_tache("d/d", mock.Mock(), tache, DEF)
+        bonne = dict(number=7, merged_at="x", merge_commit_sha=DEF, head={"ref": "a/x"})
+        essai([bonne])
+        for liste in ([], [{**bonne, "merged_at": None}], [{**bonne, "merge_commit_sha": ABC}], [{**bonne, "head": {"ref": "b/x"}}]):
+            with self.assertRaisesRegex(r.Refus, "pas la fusion"):
+                essai(liste)
+        with self.assertRaisesRegex(r.Refus, "autre code"):
+            essai([bonne], meme=False)
 
 
 if __name__ == "__main__":

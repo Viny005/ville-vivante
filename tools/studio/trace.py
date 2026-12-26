@@ -1,6 +1,7 @@
 """Traçabilité : quelle personne et quelle IA ont fait quoi. Règle dans coordination/TRACABILITE.md."""
 from __future__ import annotations
 
+import hashlib
 import re
 import subprocess
 from datetime import timezone
@@ -16,8 +17,16 @@ ACTIONS = ("reserver", "renouveler", "liberer", "terminer", "relire", "confier",
 OUTIL = re.compile(rf"^(Coordination : ({'|'.join(ACTIONS)})( +T-\w+)? +[a-z-]+|Journal : nouveaux envois|Surveillance des agents( : demandes publiées)?)$")
 NEUTRE = re.compile(r"(@users\.noreply\.github\.com|^noreply@(github|anthropic)\.com)$", re.I)
 FICHIERS_ETAT = {"coordination/etat.json", "coordination/traces.json", "coordination/JOURNAL.md"}
+CONDENSAT = re.compile(r"^Etat: ([0-9a-f]{64})$", re.M)
+CONDENSATS_DEPUIS = "2026-12-26T03:00:00Z"   # l'outil l'écrit depuis cette version
 ACQUITTE = re.compile(r"^signe-pour[ \t]*:[ \t]*([0-9a-f]{40})[ \t]*$", re.I | re.M)
+A_LA_MAIN = "fichiers d'état modifiés sans l'ordonnanceur"
 HORS_REGISTRE = ("humain", "dependabot", "github-actions")
+
+
+def condensat(git, arbre):
+    """Empreinte des fichiers d'état d'un commit ou d'un arbre."""
+    return hashlib.sha256(git("ls-tree", arbre, "--", *sorted(FICHIERS_ETAT)).encode()).hexdigest()
 
 
 def signature(personne, agent, tache):
@@ -63,12 +72,14 @@ def commits(git, *selection):
         if vide and not titre.startswith("Merge pull request"):
             continue
         yield dict(sha=sha, date=date, vide=vide, fichiers=set(fichiers.split("\n")) - {""}, auteur=auteur, parents=parents, neutre=bool(NEUTRE.search(adresse)),
-                   branche=re.sub(r"^(refs/remotes/|refs/heads/)?(origin/)?", "", source), titre=titre, message=message)
+                   branche=re.sub(r"^(refs/remotes/|refs/heads/)?(origin/)?", "", source), titre=titre, message=message,
+                   main=date >= CONDENSATS_DEPUIS and bool(set(fichiers.split("\n")) & FICHIERS_ETAT)
+                   and CONDENSAT.findall(message) != [condensat(git, sha)])
 
 
 def ecriture_outil(c):
-    """Écriture de l'ordonnanceur : titre exact d'une de ses commandes et fichiers d'état seulement. Une écriture à la main se signe."""
-    return bool(OUTIL.match(c["titre"])) and c["fichiers"] <= FICHIERS_ETAT and " " not in c["parents"]
+    """Écriture de l'ordonnanceur : titre exact, fichiers d'état seulement, condensat juste. Une écriture à la main se signe."""
+    return not c.get("main") and bool(OUTIL.match(c["titre"])) and c["fichiers"] <= FICHIERS_ETAT and " " not in c["parents"]
 
 
 def dispense(c):
@@ -145,6 +156,8 @@ def relever(git, activite, traces, etat):
                 connue.update({k: v for k, v in ligne(repris[c["sha"]]).items() if k in ("agent", "deduit", "tache")})
             continue
         t = traces[c["sha"]] = ligne(c, pousse.get(c["sha"]))
+        if c["main"]:
+            constats.append(("état", c["branche"], f"{c['sha'][:7]} : {A_LA_MAIN}"))
         if c["date"] < DEPUIS or dispense(c) or c["sha"] in repris:
             continue
         defauts = manques(c["message"], etat)
@@ -163,6 +176,8 @@ def controler(git, base, tete, corps, etat):
     for c in liste:
         if c["date"] < DEPUIS or ecriture_outil(c) or dispense(c):
             continue
+        if c["main"]:
+            avertissements.append(f"{c['sha'][:7]} : {A_LA_MAIN}")
         if c["sha"] not in repris:
             erreurs += [f"{c['sha'][:7]} : {d}" for d in manques(c["message"], etat)]
         if not c["neutre"]:

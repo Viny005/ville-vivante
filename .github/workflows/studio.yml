@@ -30,4 +30,4 @@ jobs:
           fetch-depth: 0      # le journal lit toutes les branches
           filter: blob:none
           persist-credentials: true   # l'état est écrit par un git push sans force
-      - run: python3 -m tools.studio --depot "$GITHUB_REPOSITORY" surveiller --commentaire "$(jq -r .commentaire coordination/etat.json)"
+      - run: python3 -m tools.studio --depot "$GITHUB_REPOSITORY" surveiller --publier

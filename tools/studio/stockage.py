@@ -12,6 +12,7 @@ import time
 from pathlib import Path
 
 from tools.studio.regles import Refus, valider
+from tools.studio.trace import condensat
 
 
 class Conflit(Exception):
@@ -70,11 +71,11 @@ class Git:
             raise RuntimeError(f"git {arguments[0]} : {r.stderr.strip()}")
         return r.stdout
 
-    def recuperer(self, branche, nom):
-        """Rend le commit d'une branche du serveur. FETCH_HEAD, partagé par tout le clone, n'est ni lu ni écrit."""
+    def recuperer(self, branche, nom, espace="refs/heads/"):
+        """Rend le commit d'une branche du serveur, ou d'une pull request avec un autre espace. FETCH_HEAD, partagé par tout le clone, n'est ni lu ni écrit."""
         prive = f"refs/studio/{nom}-{os.getpid()}-{threading.get_ident()}"
         try:
-            self.sur("fetch", "--quiet", "--no-tags", "--no-write-fetch-head", self.distant, f"+refs/heads/{branche}:{prive}")
+            self.sur("fetch", "--quiet", "--no-tags", "--no-write-fetch-head", self.distant, f"+{espace}{branche}:{prive}")
             return self.sur("rev-parse", "--verify", prive).strip()
         finally:
             self.git("update-ref", "-d", prive)
@@ -99,7 +100,7 @@ class Git:
             auteur = {f"GIT_{r}_{c}": v for r in ("AUTHOR", "COMMITTER")
                       for c, v in (("NAME", "studio"), ("EMAIL", "studio@users.noreply.github.com"))}
         titre, _, trace = message.partition("\n\n")
-        pied = "\n".join(x for x in (trace, os.environ.get("STUDIO_SIGNATURE", "")) if x)
+        pied = "\n".join(x for x in (trace, f"Etat: {condensat(self.sur, arbre)}", os.environ.get("STUDIO_SIGNATURE", "")) if x)
         commit = self.sur("commit-tree", arbre, "-p", repere, entree=f"{titre}\n\n[skip ci]\n\n{pied}".strip() + "\n",
                           **auteur).strip()
         r = self.git("push", "--quiet", self.distant, f"{commit}:refs/heads/{self.branche}")
