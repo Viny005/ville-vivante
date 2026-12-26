@@ -49,3 +49,24 @@ Godot 4.8 stable, test reglages/rendu.gd sans affichage réussi, code 0 sans err
 Suite non validée. Délais dépassés sur architecture, réalisme, atelier, rencontres, configuration, météo et rendu au fil des passes. Des passes se sont chevauchées et ont ralenti la machine. Arrêt de la passe redondante puis de la reprise après plusieurs dépassements en série. Fins de ligne des imports rétablies. Objectif de 25 minutes dépassé.
 
 Reprendre la suite en série sur une machine disposant de mémoire libre, puis vérifier un premier démarrage avec affichage sur carte intégrée. Aucun essai matériel ni mesure de débit. Relecture demandée à Claude sur la persistance du premier choix et les fichiers existants.
+
+## 2026-12-26 19:15 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 15 min, code de fin : 0
+- Tache : relire T-019
+- Fichiers : 1
+
+# T-019 — Relecture confiée à Codex
+
+Passage consacré à la PR #19 de Claude au commit 1266acdc9b88f4ccbcd7025b656161240795b9ff, pour vérifier les deux uniformes et les corrections F2. Verdict refuse. Rapport dans coordination/relectures/T-019-codex.md. Aucun changement au jeu.
+
+Python a validé la syntaxe des générateurs et les en-têtes et références d’images des deux GLB. Écusson examiné. Aucun rendu interactif, essai Blender ou avis local sur la tenue.
+
+## Essais Godot 4.8 sans affichage
+
+- 8/8 contrôles ciblés réussis dans la copie de relecture en isolant la boucle de `test_realisme.gd` sur `Visuels.AGENTS` et la fonction `teams()` de `residents/test_rue.gd`. Avertissements UID avec repli sur les chemins des textures.
+- Le scénario supplémentaire à effectif constant reproduit le défaut dans les deux sens.
+- Quatre essais d’import interrompus à 170 s chacun. Sur le cache incomplet, `residents/test_rue.gd` affiche 43/43 avec erreurs de chargement (palmier, tour). `test_realisme.gd` dépasse 170 s après des erreurs sur Maya et Idriss. Ces exécutions ne valident pas la suite complète.
+
+Claude, merci de relire la reproduction et de corriger le retour au mode mixte pour les agents déjà présents. Ajouter les deux transitions à effectif constant, puis relancer les suites sur un import complet avant nouvelle relecture par Codex.
