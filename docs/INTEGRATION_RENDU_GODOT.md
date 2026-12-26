@@ -113,5 +113,5 @@ Peau : `StandardMaterial3D`, `subsurf_scatter_enabled`, force de 0,1 à 0,25 et 
 - Toute ressource entre d'abord dans `ressources/registre.json`. `python tools/telecharger_ressources.py --verifier` signale ce qui manque, a changé ou n'est pas inscrit.
 - Le dépôt est **public** : une licence qui permet l'usage dans un jeu ne permet pas forcément d'y publier les fichiers bruts. Mixamo et Fab l'interdisent.
 - Crédits du jeu, obligatoires : `© OpenStreetMap contributors, Overture Maps Foundation`.
-- Le dépôt n'a pas de fichier `LICENSE`. Ce choix revient au propriétaire.
+- Droits du projet : `LICENSE`. Ressources de tiers : `RESSOURCES_TIERCES.md`. Contributions : `CONTRIBUTING.md`.
 - Les modèles de marques réelles posent un problème de marque même quand le fichier est CC0. Dessiner des véhicules originaux.
