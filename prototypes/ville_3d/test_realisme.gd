@@ -179,6 +179,18 @@ func test_monde() -> void:
     maya.habiller("maya")
     var vues: Dictionary = portees.call(maya.realiste)
     check([Matieres.PEAU,Matieres.OEIL,Matieres.CHEVEUX,Matieres.TISSU].all(func(s): return vues.has(s)),"peau, yeux, sourcils et tissu détaillés")
+    var barbu: Node3D = preload("res://personnage_realiste.gd").new()
+    world.add_child(barbu)
+    barbu.installer("idriss")
+    var bornes := func() -> Array:
+        var pres := barbu.find_children("*_barbe","MeshInstance3D",true,false)
+        var loin := barbu.find_children("*_barbe_loin","MeshInstance3D",true,false)
+        return [pres[0].visibility_range_end,loin[0].visibility_range_begin] if pres.size()==1 and loin.size()==1 else []
+    check(bornes.call()==[8.0,8.0],"de loin, une barbe allégée remplace la barbe complète")
+    apparence.distance_details = 12.0
+    Matieres.regler(apparence,world.get_tree())
+    check(bornes.call()==[12.0,12.0],"distance des détails réglable dans F2")
+    barbu.free()
     apparence.grain_peau = 1.5
     Matieres.regler(apparence,world.get_tree())
     check(is_equal_approx(vues[Matieres.PEAU].get_shader_parameter("grain"),1.5),"grain de peau réglable")

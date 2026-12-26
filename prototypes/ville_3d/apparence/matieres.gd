@@ -16,6 +16,10 @@ const TISSUS := {
     "casualsuit01":[JERSEY,62.0,.40,.92], "casualsuit03":[TOILE,70.0,.22,.86], "casualsuit04":[JERSEY,62.0,.40,.92],
     "casualsuit06":[JERSEY,62.0,.40,.92], "suit":[SERGE,80.0,.30,.82], "tunic":[TOILE,64.0,.14,.70],
     "kaba":[TOILE,16.0,.14,.70], "foulard":[TOILE,12.0,.14,.70], "calotte":[SERGE,14.0,.30,.90], "fedora01":[TOILE,26.0,.30,.9]}
+## Pièces invisibles de loin : bouche, cils et barbe complète. Au-delà de la
+## distance réglée, une barbe allégée prend le relais.
+const DE_PRES: Array[String] = ["_teeth_base","_tongue01","_eyelashes","_barbe"]
+const DE_LOIN := "_barbe_loin"
 const GROUPE := &"personnages_detailles"
 static var valeurs: Dictionary = Reglages.defaults()
 ## Matière d'origine -> matière détaillée, partagée par tous les personnages.
@@ -24,18 +28,33 @@ static var _faites: Dictionary = {}
 static func regler(nouvelles: Dictionary, arbre: SceneTree = null) -> void:
     var bascule: bool = nouvelles.actif!=valeurs.actif
     valeurs = nouvelles.duplicate()
-    if bascule and arbre!=null:
+    if arbre!=null:
         for racine in arbre.get_nodes_in_group(GROUPE):
-            habiller(racine)
+            if bascule:
+                habiller(racine)
+            else:
+                _eloigner(racine)
     for matiere: ShaderMaterial in _faites.values():
         _doser(matiere)
 
 static func habiller(racine: Node) -> void:
     racine.add_to_group(GROUPE)
+    _eloigner(racine)
     for maille: MeshInstance3D in racine.find_children("*","MeshInstance3D",true,false):
         for i in maille.mesh.get_surface_count():
             var origine := maille.mesh.surface_get_material(i) as BaseMaterial3D
             maille.set_surface_override_material(i,_pour(origine) if valeurs.actif and origine!=null else null)
+
+static func _eloigner(racine: Node) -> void:
+    var limite: float = valeurs.distance_details
+    for maille: MeshInstance3D in racine.find_children("*","MeshInstance3D",true,false):
+        var nom := String(maille.name)
+        if nom.ends_with(DE_LOIN):
+            maille.visibility_range_begin = limite
+            maille.visibility_range_begin_margin = .5
+        elif DE_PRES.any(func(p): return p in nom):
+            maille.visibility_range_end = limite
+            maille.visibility_range_end_margin = .5
 
 static func _pour(origine: BaseMaterial3D) -> ShaderMaterial:
     if _faites.has(origine):

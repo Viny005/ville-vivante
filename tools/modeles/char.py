@@ -160,7 +160,7 @@ def build(d):
     # corps
     s = d['peau']; jpg = tint(TEX+f"skin_{s['base']}{'_bare' if s.get('bare') else ''}.jpg", OUT+n+'_peau', s.get('teinte', (1, 1, 1)), s.get('gamma', 1), s.get('sat', 1))
     if d.get('barbe'):
-        import hair, poils; poils.fond(jpg, hair.beard(), .40*(1-.6*d['barbe'].get('gris', 0)))
+        import hair, poils; poils.fond(jpg, hair.beard(), .66*(1-.6*d['barbe'].get('gris', 0)))
     import poils as _p
     pb = P0[d['sourcils']][0]; ds = np.zeros(len(c)); iv = np.nonzero(np.abs(c[:13380]-pb.mean(0)).max(1) < 1.2)[0]; ds[iv] = np.exp(-(np.linalg.norm(c[iv, None]-pb[None], axis=2).min(1)/.055)**2)
     _p.fond(jpg, ds, .42*(1-.7*(d.get('poil', (0,))[0] > 1)))   # base des sourcils

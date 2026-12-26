@@ -141,7 +141,7 @@ def make(id, anim=True):
     ex = kaba(id, c, arm, W[d['kaba']]()) if d.get('kaba') else []
     dn = hair.scalp()
     if d.get('afro'): ex.append(hair.shells(id, c, arm, dn, col=(.030, .024, .022), name='afro', seed=len(id), **d['afro']))
-    if d.get('barbe'): ex.append(poils.barbe(id, c, arm, hair.beard(), seed=len(id)+1, **d['barbe']))
+    if d.get('barbe'): ex += [poils.barbe(id, c, arm, hair.beard(), seed=len(id)+1, loin=l, **d['barbe']) for l in (False, True)]
     if d.get('nattes'): ex.append(hair.braids(id, c, arm, dn, **d['nattes']))
     if d.get('uniforme'): ex += uniforme.equiper(id, c, arm, ob, d['uniforme'])+(uniforme.chignon(id, c, arm) if d.get('chignon') else [])
     if anim: anims.make(arm, d.get('fem', 0))

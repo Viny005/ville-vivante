@@ -16,8 +16,13 @@ void fragment() {
     float rugosite = texture(orm, UV).g;
     vec4 fin = texture(pores, UV * repetition);
     vec4 large = texture(pores, UV * repetition * .21 + .37);
-    vec2 pente = (fin.xy - .5) * .85 + (large.xy - .5) * .45;
-    float creux = clamp(fin.z * grain, 0.0, 1.0);
+    // Un détail plus fin que quelques pixels ne ferait que des taches : il s'efface.
+    float pas = length(fwidth(UV * repetition));
+    float pres = 1.0 - smoothstep(.015, .07, pas);
+    float moyen = 1.0 - smoothstep(.02, .10, pas);
+    vec2 pente = (fin.xy - .5) * .85 * pres + (large.xy - .5) * .45 * moyen;
+    float creux = clamp(fin.z * grain, 0.0, 1.0) * pres;
+    large.w = mix(.5, large.w, moyen);
     // Marbrures : ni plus claires ni plus foncées en moyenne.
     base *= 1.0 + (large.w - .5) * vec3(.16, .22, .24) * grain;
     base *= 1.0 - creux * .16;
