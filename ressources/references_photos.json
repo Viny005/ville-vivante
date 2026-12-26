@@ -15,7 +15,8 @@
       ],
       "usage": "référence visuelle seulement, non intégrée au jeu",
       "observee": true,
-      "repere": "A"
+      "repere": "A",
+      "quartier": "Bépanda (d'après le titre)"
     },
     {
       "titre": "Pont sur drain Douala.jpg",
@@ -30,7 +31,8 @@
       ],
       "usage": "référence visuelle seulement, non intégrée au jeu",
       "observee": true,
-      "repere": "B"
+      "repere": "B",
+      "quartier": "non renseigné"
     },
     {
       "titre": "Quarter Bali à Douala Cameroun.jpg",
@@ -45,7 +47,8 @@
       ],
       "usage": "référence visuelle seulement, non intégrée au jeu",
       "observee": true,
-      "repere": "C"
+      "repere": "C",
+      "quartier": "Bali"
     },
     {
       "titre": "DOUALA BANGUE.jpg",
@@ -60,7 +63,8 @@
       ],
       "usage": "référence visuelle seulement, non intégrée au jeu",
       "observee": true,
-      "repere": "D"
+      "repere": "D",
+      "quartier": "Bangue"
     },
     {
       "titre": "DOUALA BANGUE 08.jpg",
@@ -75,7 +79,8 @@
       ],
       "usage": "référence visuelle seulement, non intégrée au jeu",
       "observee": true,
-      "repere": "E"
+      "repere": "E",
+      "quartier": "Bangue"
     },
     {
       "titre": "Akwa in Douala.jpg",
@@ -90,7 +95,8 @@
       ],
       "usage": "référence visuelle seulement, non intégrée au jeu",
       "observee": true,
-      "repere": "F"
+      "repere": "F",
+      "quartier": "Akwa"
     },
     {
       "titre": "Douala Grand Hangar.jpg",
@@ -105,7 +111,8 @@
       ],
       "usage": "référence visuelle seulement, non intégrée au jeu",
       "observee": true,
-      "repere": "G"
+      "repere": "G",
+      "quartier": "Bonabéri"
     },
     {
       "titre": "Douala Bonaberri.jpg",
@@ -120,7 +127,8 @@
       ],
       "usage": "référence visuelle seulement, non intégrée au jeu",
       "observee": true,
-      "repere": "H"
+      "repere": "H",
+      "quartier": "Bonabéri"
     },
     {
       "titre": "Quartier Bonadibong - Douala 01.jpg",
@@ -135,7 +143,8 @@
       ],
       "usage": "référence visuelle seulement, non intégrée au jeu",
       "observee": true,
-      "repere": "I"
+      "repere": "I",
+      "quartier": "Akwa, Bonadibong"
     },
     {
       "titre": "Quartier Bonadibong - Douala 02.jpg",
@@ -150,7 +159,8 @@
       ],
       "usage": "référence visuelle seulement, non intégrée au jeu",
       "observee": true,
-      "repere": "J"
+      "repere": "J",
+      "quartier": "Akwa, Bonadibong"
     },
     {
       "titre": "Douala Bonamoussadi.jpg",
@@ -165,7 +175,8 @@
       ],
       "usage": "référence visuelle seulement, non intégrée au jeu",
       "observee": true,
-      "repere": "K"
+      "repere": "K",
+      "quartier": "Bonamoussadi"
     },
     {
       "titre": "Taxi dans une rue de Douala.jpg",
@@ -180,7 +191,8 @@
       ],
       "usage": "référence visuelle seulement, non intégrée au jeu",
       "observee": true,
-      "repere": "L"
+      "repere": "L",
+      "quartier": "non renseigné"
     },
     {
       "titre": "Douala 01.jpg",
@@ -195,7 +207,8 @@
       ],
       "usage": "référence visuelle seulement, non intégrée au jeu",
       "observee": true,
-      "repere": "M"
+      "repere": "M",
+      "quartier": "non renseigné"
     },
     {
       "titre": "Bonamousadi douala Cameroon.jpg",
