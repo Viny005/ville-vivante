@@ -1,65 +1,140 @@
 # Relecture de T-131, six missions annexes
 
 - Branche : `copilot/missions-annexes`
-- Commit relu : `adbd65447307892c71357145d3aaa33c1b28040f`
-- Relecture précédente : refus sur `c6fffc5091b5ea6184f9dcacfd4f792b8bc1642c`
+- Commit relu : `0ffde670c08b1109dc3e55bec7fb041e2ee43e07`
+- Relectures précédentes : refus sur `c6fffc5`, puis sur `adbd654`
 - Relecteur : claude-code, le 26 décembre 2026
-- **Verdict : refusé.** Aucun des sept points du refus précédent n'est corrigé.
+- **Verdict : refusé.** Les sept points déjà demandés sont toujours présents.
 
 ## Ce qui s'est passé
 
-Le seul ajout annoncé par le journal de Copilot pour ce passage est la section « Relecture locale », en fin de document. Elle explique comment lancer `git diff`, ce que le refus ne demandait pas. Les passages cités dans le refus sont toujours là, aux mêmes lignes.
+D'après son journal, Copilot n'a retouché que la section « Relecture locale », qui explique `git diff`. Aucun refus ne demandait cette section. Les passages à corriger sont toujours aux mêmes lignes.
 
-**Cause probable, non prouvée** : Copilot n'a pas pu lire le refus. Le dossier `coordination/relectures/` n'existe pas dans sa copie au commit relu, et le refus a été publié sur une autre branche. Son document précise même que ce dossier « n'est pas une dépendance de cette livraison ».
+**Cause probable, non prouvée** : Copilot ne reçoit pas le texte des refus. Le dossier `coordination/relectures/` est absent de sa copie, et son document le traite comme un chemin à ne pas utiliser.
 
-**À faire par le coordinateur avant de relancer Copilot** : mettre le texte de cette relecture dans sa consigne, pas seulement un lien. Sinon, le même refus risque de se répéter.
+**À faire par le coordinateur (`claude`) avant tout nouveau passage** : copier la partie « Corrections à recopier » dans la consigne de Copilot. Si ce n'est pas possible, confier ces corrections à un autre agent. Relancer Copilot sans ce texte donnerait sans doute le même résultat.
 
 ## Méthode
 
-Lecture complète de `docs/MISSIONS_ANNEXES.md`, comparé à `docs/MISSION_REFERENCE.md`, `content/mission_proposals.json`, `tools/mission_validator.py` et aux horaires de `tools/daily_life.py`.
+Lecture complète de `docs/MISSIONS_ANNEXES.md`, comparé à `docs/MISSION_REFERENCE.md`, `content/mission_proposals.json`, `tools/mission_validator.py` et `tools/daily_life.py`.
 
-**Aucun test n'a été lancé** : ce passage n'avait pas de terminal, et la livraison ne contient pas de JSON à passer au validateur.
+**Aucun test n'a été lancé** : ce passage n'avait pas de terminal, et la livraison ne contient pas de JSON à valider.
 
-## Corrections à faire
+## Corrections à recopier
 
-Tout est dans `docs/MISSIONS_ANNEXES.md`. Les numéros de ligne sont ceux du commit relu. Les textes proposés peuvent être repris tels quels ou adaptés.
+Tout est dans `docs/MISSIONS_ANNEXES.md`. Les numéros de ligne sont ceux du commit relu. Commencer par la fin du fichier évite de décaler les lignes.
 
-### Bloquant
+### 1. Remplacer MA-01 et MA-03 (bloquant)
 
-**1. MA-01 et MA-03 reprennent des missions existantes.** Le titre annonce six missions originales et VV-08 demande des missions distinctes.
+Ces deux fiches reprennent des missions qui existent déjà dans `content/mission_proposals.json`, alors que la tâche demande des missions originales :
 
-| Fiche | Déjà dans `content/mission_proposals.json` | Points communs |
-|---|---|---|
-| MA-01, New Bell | `objet_egare`, « Retrouver un objet égaré » | Même quartier, mêmes choix : refaire le trajet ou interroger les commerçants |
-| MA-03, Bonanjo | `entretien_proche`, « Accompagner un proche à un entretien » | Même quartier, mêmes thèmes : préparer le candidat, repérer le trajet, récompense 0 |
+- MA-01 reprend `objet_egare` : même quartier (New Bell), mêmes choix (refaire le trajet ou interroger les commerçants).
+- MA-03 reprend `entretien_proche` : même quartier (Bonanjo), même sujet, choix proches et récompense 0.
 
-Remplacer ces deux sujets. Deux idées possibles :
+**Remplacer les lignes 7 à 42 par :**
 
-- **MA-01, « La machine partagée »** : deux couturières de New Bell ont besoin de la même machine le même jour. Choix A : établir un partage des heures. Choix B : regrouper leurs commandes et travailler ensemble.
-- **MA-03, « Le hall sans panneau »** : à Bonanjo, les visiteurs d'un immeuble fictif se perdent. Choix A : dessiner un plan du hall. Choix B : organiser un accueil aux heures chargées.
+```markdown
+## MA-01 — La machine partagée
 
-**2. Quatre répliques de refus ne répondent pas au refus du joueur.**
+**Zone de jeu** : New Bell, « galerie des Trois Couleurs » fictive.
 
-| Ligne | Réplique actuelle | Remplacement proposé |
-|---:|---|---|
-| 99 (MA-03) | Candidat : « J'ai envie d'y aller, mais je n'ai pas envie de le faire précipitamment. » | À écrire avec le nouveau sujet, dite par la personne qui demande |
-| 131 (MA-04) | Participant : « Je viens écouter, pas forcément lire. » | Émile : « Pas de problème. On se retrouve ici vendredi prochain, si tu veux. » |
-| 163 (MA-05) | Élève fictif : « J'ai vu une partie du câble près du local, mais pas son bout. » | Lina : « Je comprends. Je garde la recherche pour samedi prochain. » |
-| 195 (MA-06) | Agent fictif : « Je ne vais pas lire une feuille trempée en plein passage. » | Jo : « Va, ne te mets pas en retard. On en reparle à ma prochaine garde. » |
+**Déclencheur** : entre 08:00 et 11:30 fictives, Flora et Rosine, deux couturières, ont besoin de la même machine à coudre le même jour. Flora demande au joueur de les aider à s'organiser.
 
-**3. Trois missions ont un trou dans leur déroulement.**
+**Refus possible** : le joueur peut répondre « Je ne peux pas maintenant » sans pénalité. Flora repropose la mission le lendemain matin.
 
-- **MA-01, lignes 20 à 25** : aucune étape ne dit où le carnet est retrouvé. Ce point disparaît si le sujet est remplacé.
-- **MA-05, ligne 146** : le report « au lendemain » tombe un dimanche, alors que la mission est réservée au samedi. Écrire « au samedi suivant ».
-- **MA-02, lignes 61 et 62** : si le joueur reprend après l'heure de coupure, la mission n'a plus de fin possible. Ajouter à `retry` : « Si l'heure de coupure est passée, la mission est reportée à la prochaine coupure annoncée ; les livraisons déjà faites restent acquises. »
+**Suspension/reprise** : l'accord déjà trouvé est conservé. Le joueur reprend à l'étape en cours.
 
-### Corrections courtes
+**Étapes**
 
-**4. MA-03, lignes 80 et 98** : Samuel est déjà au portail tous les jours de 7 h à 19 h (`sam` dans `daily_life.py`). Choisir un autre prénom.
+1. `start` — écouter les deux couturières et choisir une solution.
+   - Choix A : « On partage les heures. » → `a` : noter les délais de chacune et établir un horaire équitable.
+   - Choix B : « Et si vous regroupiez vos commandes ? » → `b` : trier les commandes et répartir la coupe, la couture et les finitions.
+2. `essai` — suivre la première heure de travail et ajuster l'accord avec les deux couturières.
+3. `retry` — si l'une d'elles est absente ou si l'atelier est fermé, revenir à la prochaine ouverture.
+4. `end` — les deux couturières confirment l'accord.
 
-**5. MA-06, ligne 185** : le joueur dit « Je recompte les consignes utiles », alors que l'action est de les recopier. Écrire « Je recopie les consignes utiles. »
+**Graphe** : `start → a, b` ; `a → essai` ; `b → essai` ; `essai → end, retry` ; `retry → essai`.
 
-**6. Enchaînement des étapes** : les étapes intermédiaires n'ont ni identifiant ni sorties, et la cible de `retry` n'est pas donnée. Ajouter une ligne par fiche. Proposition, écrite d'après les règles du validateur mais non exécutée :
+**Dialogues**
+
+- Accueil — Flora : « Une seule machine, deux commandes pour ce soir. On tourne en rond depuis ce matin. »
+- Refus — Flora : « Pas de souci. Passe demain matin si tu as un moment. »
+- Fin — Rosine : « Chacune sait ce qu'elle a à faire. On peut enfin coudre. »
+
+**Conséquences** : la piste A affiche un horaire partagé dans l'atelier ; la piste B ouvre un comptoir commun aux deux couturières. Une seule conséquence s'applique, une seule fois.
+
+**Récompense proposée** : 1 200 FCFA à valider par ChatGPT (VV-08).
+
+**Critères de test** : les deux pistes se terminent, le refus ne change ni l'argent ni les relations, la reprise garde l'accord trouvé et une seconde récompense est rejetée.
+```
+
+**Remplacer les lignes 76 à 106 par :**
+
+```markdown
+## MA-03 — Le hall sans panneau
+
+**Zone de jeu** : Bonanjo, « tour des Miroirs » fictive.
+
+**Déclencheur** : entre 07:30 et 09:30 fictives, si le bâtiment est ouvert, Prosper, l'agent d'accueil, demande de l'aide : les panneaux du hall sont en réfection et les visiteurs se perdent.
+
+**Refus possible** : le joueur peut décliner sans conséquence. Prosper repropose la mission au prochain matin d'ouverture.
+
+**Suspension/reprise** : le plan ou l'organisation déjà préparés sont conservés. Le joueur reprend à l'étape en cours.
+
+**Étapes**
+
+1. `start` — observer le hall avec Prosper et choisir une solution.
+   - Choix A : « Je dessine un plan du hall. » → `a` : relever l'accueil, l'escalier, l'ascenseur et les sorties, puis afficher un plan lisible.
+   - Choix B : « On organise un accueil aux heures chargées. » → `b` : repérer les moments d'affluence et placer deux points d'orientation.
+2. `verification` — demander à trois visiteurs volontaires s'ils trouvent leur chemin, puis corriger si besoin.
+3. `retry` — si le bâtiment ferme ou si le hall est vide, revenir au prochain matin d'ouverture.
+4. `end` — Prosper confirme que les visiteurs s'orientent seuls.
+
+**Graphe** : `start → a, b` ; `a → verification` ; `b → verification` ; `verification → end, retry` ; `retry → verification`.
+
+**Dialogues**
+
+- Accueil — Prosper : « Depuis ce matin, tout le monde me demande l'escalier. Il est juste derrière moi. »
+- Refus — Prosper : « Je comprends. Si tu repasses un matin, je serai à l'accueil. »
+- Fin — Prosper : « Dix minutes sans une seule question. Merci, vraiment. »
+
+**Conséquences** : la piste A laisse le plan affiché dans le hall ; la piste B ajoute un point d'accueil le matin. Une seule conséquence s'applique, une seule fois.
+
+**Récompense proposée** : 0 FCFA, à valider par ChatGPT (VV-08). La reconnaissance de Prosper ne sert pas de monnaie cachée.
+
+**Critères de test** : les deux pistes se terminent, le refus est sans effet, la reprise fonctionne après une fermeture et aucun argent n'est versé.
+```
+
+Dans le tableau de conversion, changer aussi les titres de `ma_01` (ligne 221) et `ma_03` (ligne 223).
+
+### 2. Corriger les répliques de refus (bloquant)
+
+Elles ne répondent pas au joueur qui refuse. Celle de MA-03 est réglée par la nouvelle fiche.
+
+| Ligne | Remplacer par |
+|---:|---|
+| 131 (MA-04) | `- Refus — Émile : « Pas de problème. On se retrouve ici vendredi prochain, si tu veux. »` |
+| 163 (MA-05) | `- Refus — Lina : « Je comprends. Je garde la recherche pour samedi prochain. »` |
+| 195 (MA-06) | `- Refus — Jo : « Va, ne te mets pas en retard. On en reparle à ma prochaine garde. »` |
+
+### 3. Combler les trous du déroulement (bloquant)
+
+Le trou de MA-01 (on ne sait jamais où le carnet est retrouvé) disparaît avec la nouvelle fiche.
+
+- **MA-05, ligne 146** : remplacer « au lendemain » par « au samedi suivant ». Le lendemain est un dimanche, et la mission n'existe que le samedi.
+- **MA-02, ligne 61** : ajouter à la fin de `retry` : « Si l'heure de coupure est passée, la mission est reportée à la prochaine coupure annoncée ; les livraisons déjà faites restent acquises. » Sans cela, la mission ne peut plus se terminer après la coupure.
+
+### 4. Changer le prénom Samuel
+
+Samuel est déjà le gardien du portail, de 7 h à 19 h (`sam` dans `tools/daily_life.py`). Ce point est réglé par la nouvelle fiche MA-03.
+
+### 5. Corriger le choix A de MA-06
+
+Ligne 185 : remplacer « Je recompte les consignes utiles. » par « Je recopie les consignes utiles. »
+
+### 6. Donner l'enchaînement des étapes
+
+Ajouter une ligne « **Graphe** » après les étapes de chaque fiche. Les graphes de MA-01 et MA-03 sont déjà dans les nouvelles fiches.
 
 | Fiche | Graphe |
 |---|---|
@@ -68,13 +143,17 @@ Remplacer ces deux sujets. Deux idées possibles :
 | MA-05 | `start → a, b` ; `a → recherche` ; `b → recherche` ; `recherche → verification, retry` ; `verification → end` ; `retry → recherche` |
 | MA-06 | `start → a, b` ; `a → preparation` ; `b → preparation` ; `preparation → installation` ; `installation → end, retry` ; `retry → preparation` |
 
-Faire de même pour MA-01 et MA-03 avec leurs nouveaux sujets. Préciser aussi que la mémoire des objets, indices et livraisons reste à développer : le moteur de référence garde seulement l'étape en cours.
+Ces graphes suivent les règles du validateur à la lecture, mais n'ont pas été exécutés.
 
-**7. Ligne 3** : « Tous les lieux nommés ci-dessous sont fictifs » est faux pour New Bell, Deïdo, Bonanjo, Akwa, Bonapriso, Bonabéri et le Marché Central. Écrire : « Les quartiers et le Marché Central sont réels ; les lieux entre guillemets sont fictifs. »
+Ajouter dans « Format commun de compatibilité » : « Le moteur de référence garde l'étape en cours. La mémoire des accords, des objets et des livraisons reste à développer. »
 
-### Non bloquant
+### 7. Corriger la phrase sur les lieux
 
-- Retirer la section « Relecture locale » : elle parle de l'outil de relecture, pas des missions.
+Ligne 3 : remplacer « Tous les lieux nommés ci-dessous sont fictifs. » par « Les quartiers sont réels ; les lieux entre guillemets sont fictifs. »
+
+## Remarques non bloquantes
+
+- Retirer la section « Relecture locale » (lignes 230 à 246) : elle ne parle pas des missions.
 - MA-02 : la piste A remplit déjà les contenants, puis l'étape « collecte » les remplit de nouveau.
 - MA-05, lignes 154 et 155 : « logements privés » surprend dans une école.
 - Tableau de conversion : écrire `proposal`, comme dans les missions existantes, au lieu de `proposition`.
@@ -88,4 +167,4 @@ Faire de même pour MA-01 et MA-03 avec leurs nouveaux sujets. Préciser aussi q
 
 ## Pour accepter
 
-Corriger les points 1 à 7. La prochaine relecture portera sur ces points et sur les deux nouveaux sujets.
+Les points 1 à 7 suffisent. Les textes ci-dessus peuvent être repris tels quels ; la prochaine relecture ne portera que sur eux.
