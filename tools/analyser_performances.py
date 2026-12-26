@@ -130,6 +130,28 @@ def valider_rapport(rapport: Any) -> list[str]:
                 erreurs.append("Incohérence : un rapport en rendu logiciel doit avoir verdict.fluidite_gpu='NON_MESURE_LOGICIEL'.")
             elif env.get("rendu_valide_gpu") is True and fgpu not in {"OK_60FPS", "OK_30FPS", "HORS_CIBLE"}:
                 erreurs.append("Incohérence : un rapport GPU valide doit avoir un verdict chiffré (OK_60FPS, OK_30FPS ou HORS_CIBLE).")
+        par_qualite = verdict.get("par_qualite")
+        if par_qualite is not None:
+            if not isinstance(par_qualite, dict):
+                erreurs.append("verdict.par_qualite doit être un objet.")
+            else:
+                for qnom, bloc_q in par_qualite.items():
+                    if not isinstance(bloc_q, dict):
+                        erreurs.append(f"verdict.par_qualite[{qnom!r}] doit être un objet.")
+                        continue
+                    qfgpu = bloc_q.get("fluidite_gpu")
+                    if qfgpu not in VERDICTS_GPU_VALIDES:
+                        erreurs.append(f"verdict.par_qualite[{qnom!r}].fluidite_gpu invalide : {qfgpu!r}.")
+                    elif isinstance(env, dict):
+                        if env.get("headless") is True and qfgpu != "NON_MESURE_HEADLESS":
+                            erreurs.append(f"Incohérence : verdict.par_qualite[{qnom!r}] headless doit être 'NON_MESURE_HEADLESS'.")
+                        elif env.get("headless") is False and env.get("rendu_valide_gpu") is False and qfgpu != "NON_MESURE_LOGICIEL":
+                            erreurs.append(f"Incohérence : verdict.par_qualite[{qnom!r}] logiciel doit être 'NON_MESURE_LOGICIEL'.")
+                        elif env.get("rendu_valide_gpu") is True and qfgpu not in {"OK_60FPS", "OK_30FPS", "HORS_CIBLE"}:
+                            erreurs.append(f"Incohérence : verdict.par_qualite[{qnom!r}] GPU valide doit être chiffré.")
+                    for cle_num in ("pire_frame_p95_ms", "pic_memoire_mo"):
+                        if not _est_nombre_fini(bloc_q.get(cle_num)) or float(bloc_q[cle_num]) < 0.0:
+                            erreurs.append(f"verdict.par_qualite[{qnom!r}].{cle_num} doit être un nombre fini >= 0.")
 
     if not isinstance(rapport.get("avertissements"), list):
         erreurs.append("avertissements doit être une liste.")
@@ -147,6 +169,9 @@ def valider_rapport(rapport: Any) -> list[str]:
             for cle in ("scenario", "qualite_nom", "meteo", "heure_virtuelle"):
                 if not isinstance(m.get(cle), str) or not m[cle].strip():
                     erreurs.append(f"{prefixe}.{cle} requis.")
+            if "heure_virtuelle_fin" in m:
+                if not isinstance(m.get("heure_virtuelle_fin"), str) or not m["heure_virtuelle_fin"].strip():
+                    erreurs.append(f"{prefixe}.heure_virtuelle_fin doit être une chaîne non vide.")
             q = m.get("qualite")
             if not isinstance(q, int) or isinstance(q, bool) or not (0 <= q <= 3):
                 erreurs.append(f"{prefixe}.qualite doit être un entier entre 0 et 3.")
@@ -224,8 +249,15 @@ def formater_markdown(rapport: dict[str, Any]) -> str:
         f"- **Démarrage scène** : {rapport['demarrage_ms']:.1f} ms (`{verdict['demarrage']}`)",
         f"- **Mémoire pic** : {verdict['pic_memoire_mo']:.1f} Mo (`{verdict['memoire_pic']}`) · **Nœuds orphelins** : {rapport['orphelins_debut']} → {rapport['orphelins_fin']}",
         f"- **Verdict fluidité GPU** : `{verdict['fluidite_gpu']}` (pire p95 : {verdict['pire_frame_p95_ms']:.2f} ms)",
-        "",
     ]
+    par_qualite = verdict.get("par_qualite")
+    if isinstance(par_qualite, dict) and par_qualite:
+        resume_q = " · ".join(
+            f"{qnom}: `{bloc['fluidite_gpu']}` (p95 {float(bloc['pire_frame_p95_ms']):.2f} ms)"
+            for qnom, bloc in par_qualite.items()
+        )
+        lignes.append(f"- **Verdict par qualité F2** (cible §7 sur Moyenne 1080p) : {resume_q}")
+    lignes.append("")
     if not gpu_valide:
         lignes.append(
             "> **Attention** : mesure hors GPU réel (mode headless ou sans carte graphique). "
@@ -234,13 +266,16 @@ def formater_markdown(rapport: dict[str, Any]) -> str:
         lignes.append("")
 
     lignes.extend([
-        "| Qualité F2 | Scénario | Trames | p50 (ms) | p95 (ms) | p99 (ms) | CPU proc p95 (ms) | CPU phys p95 (ms) | FPS moy. | FPS 1 % bas | Draw max | Mémoire pic (Mo) |",
-        "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
+        "| Qualité F2 | Scénario | Heure | Trames | p50 (ms) | p95 (ms) | p99 (ms) | CPU proc p95 (ms) | CPU phys p95 (ms) | FPS moy. | FPS 1 % bas | Draw max | Mémoire pic (Mo) |",
+        "|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
     ])
     for m in rapport["mesures"]:
         fms = m["frame_ms"]
+        heure_debut = m["heure_virtuelle"]
+        heure_fin = m.get("heure_virtuelle_fin")
+        col_heure = f"{heure_debut} → {heure_fin}" if heure_fin and heure_fin != heure_debut else heure_debut
         lignes.append(
-            f"| {m['qualite_nom']} | `{m['scenario']}` | {m['trames_mesurees']} "
+            f"| {m['qualite_nom']} | `{m['scenario']}` | {col_heure} | {m['trames_mesurees']} "
             f"| {fms['p50']:.2f} | {fms['p95']:.2f} | {fms['p99']:.2f} "
             f"| {_formater_cpu_cellule(m['cpu_process_ms'])} | {_formater_cpu_cellule(m['cpu_physics_ms'])} "
             f"| {m['fps_moyen']:.1f} | {m['fps_1_pourcent_bas']:.1f} "
@@ -262,6 +297,62 @@ def _variation_pct(avant: float, apres: float) -> float | None:
     return round(((apres - avant) / avant) * 100.0, 2)
 
 
+def _etiquette_mesure(mesure: dict[str, Any]) -> str:
+    return f"{mesure['qualite_nom']}/{mesure['scenario']}"
+
+
+def _parametres_mesure_incompatibles(base: dict[str, Any], nouveau: dict[str, Any]) -> list[str]:
+    ecarts: list[str] = []
+    env_b = base["environnement"]
+    env_n = nouveau["environnement"]
+
+    mode_base = (bool(env_b["headless"]), bool(env_b["rendu_valide_gpu"]))
+    mode_nouveau = (bool(env_n["headless"]), bool(env_n["rendu_valide_gpu"]))
+    if mode_base != mode_nouveau:
+        ecarts.append("modes d'exécution incompatibles (GPU réel, rendu logiciel ou headless)")
+
+    if base.get("scene") != nouveau.get("scene"):
+        ecarts.append(f"scènes différentes ({base.get('scene')!r} vs {nouveau.get('scene')!r})")
+
+    if env_b.get("rendering_method") != env_n.get("rendering_method"):
+        ecarts.append(
+            f"méthodes de rendu différentes ({env_b.get('rendering_method')!r} vs {env_n.get('rendering_method')!r})"
+        )
+
+    if env_b.get("resolution") != env_n.get("resolution"):
+        res_b = env_b.get("resolution")
+        res_n = env_n.get("resolution")
+        ecarts.append(f"résolutions différentes ({res_b[0]}×{res_b[1]} vs {res_n[0]}×{res_n[1]})")
+
+    if env_b.get("profil_f2_source") != env_n.get("profil_f2_source"):
+        ecarts.append(
+            f"sources de profil F2 différentes ({env_b.get('profil_f2_source')!r} vs {env_n.get('profil_f2_source')!r})"
+        )
+
+    params_b = base.get("parametres_protocole")
+    params_n = nouveau.get("parametres_protocole")
+    if isinstance(params_b, dict) and isinstance(params_n, dict):
+        for cle in ("rendu_realiste", "synchro"):
+            if cle in params_b and cle in params_n and params_b[cle] != params_n[cle]:
+                ecarts.append(f"paramètre {cle} différent ({params_b[cle]!r} vs {params_n[cle]!r})")
+        duree_b = float(params_b.get("duree_s", 0.0))
+        duree_n = float(params_n.get("duree_s", 0.0))
+        if (duree_b > 0.0) != (duree_n > 0.0):
+            ecarts.append(
+                f"mode de durée différent (duree_s={duree_b} vs duree_s={duree_n})"
+            )
+        elif duree_b > 0.0 and not math.isclose(duree_b, duree_n, abs_tol=1e-6):
+            ecarts.append(f"durées cibles différentes ({duree_b} s vs {duree_n} s)")
+        elif duree_b == 0.0 and params_b.get("frames") != params_n.get("frames"):
+            ecarts.append(f"nombres de trames différents ({params_b.get('frames')} vs {params_n.get('frames')})")
+        for cle_phase in ("phase_marche_s", "phase_rotation_s"):
+            if cle_phase in params_b and cle_phase in params_n:
+                if not math.isclose(float(params_b[cle_phase]), float(params_n[cle_phase]), abs_tol=1e-6):
+                    ecarts.append(f"paramètre {cle_phase} différent ({params_b[cle_phase]} vs {params_n[cle_phase]})")
+
+    return ecarts
+
+
 def comparer_rapports(
     base: dict[str, Any],
     nouveau: dict[str, Any],
@@ -273,19 +364,63 @@ def comparer_rapports(
     forcer_mixte: bool = False,
 ) -> dict[str, Any]:
     """Compare deux rapports validés et signale les régressions au-delà des seuils."""
-    mode_base = (bool(base["environnement"]["headless"]), bool(base["environnement"]["rendu_valide_gpu"]))
-    mode_nouveau = (bool(nouveau["environnement"]["headless"]), bool(nouveau["environnement"]["rendu_valide_gpu"]))
-    if not forcer_mixte and mode_base != mode_nouveau:
-        raise ValueError(
-            "Comparaison refusée entre deux modes d'exécution incompatibles (GPU réel, rendu logiciel ou headless). "
-            "Relancer dans les mêmes conditions ou passer --forcer-mixte."
-        )
+    incompatibilites = _parametres_mesure_incompatibles(base, nouveau)
 
     index_base = {(m["qualite"], m["scenario"]): m for m in base["mesures"]}
     index_nouveau = {(m["qualite"], m["scenario"]): m for m in nouveau["mesures"]}
     cles_communes = [cle for cle in index_base if cle in index_nouveau]
+    cles_manquantes = [cle for cle in index_base if cle not in index_nouveau]
+    cles_ajoutees = [cle for cle in index_nouveau if cle not in index_base]
+
+    for cle in cles_communes:
+        rb = index_base[cle].get("reglages_f2")
+        rn = index_nouveau[cle].get("reglages_f2")
+        if isinstance(rb, dict) and isinstance(rn, dict) and rb != rn:
+            incompatibilites.append(
+                f"réglages F2 différents pour {_etiquette_mesure(index_base[cle])} ({rb} vs {rn})"
+            )
+
+    scenarios_manquants = [_etiquette_mesure(index_base[cle]) for cle in cles_manquantes]
+    scenarios_ajoutes = [_etiquette_mesure(index_nouveau[cle]) for cle in cles_ajoutees]
+
+    if scenarios_manquants:
+        incompatibilites.append(
+            "scénarios absents du nouveau rapport : " + ", ".join(scenarios_manquants)
+        )
+
+    if incompatibilites and not forcer_mixte:
+        raise ValueError(
+            "Comparaison refusée : "
+            + " ; ".join(incompatibilites)
+            + ". Relancer dans les mêmes conditions ou passer --forcer-mixte."
+        )
+
     if not cles_communes:
         raise ValueError("Aucun couple (qualité, scénario) commun entre les deux rapports.")
+
+    avertissements: list[str] = []
+    if incompatibilites:
+        for inc in incompatibilites:
+            avertissements.append(f"Comparaison forcée malgré : {inc}.")
+
+    env_b = base["environnement"]
+    env_n = nouveau["environnement"]
+    if not (bool(env_b["headless"]) and bool(env_n["headless"])):
+        gpu_b = (env_b.get("gpu_nom", ""), env_b.get("gpu_vendeur", ""), env_b.get("gpu_api", ""))
+        gpu_n = (env_n.get("gpu_nom", ""), env_n.get("gpu_vendeur", ""), env_n.get("gpu_api", ""))
+        if gpu_b != gpu_n:
+            nom_b = gpu_b[0] or "(aucun GPU)"
+            nom_n = gpu_n[0] or "(aucun GPU)"
+            avertissements.append(
+                f"Carte graphique différente : {nom_b!r} ({gpu_b[2] or 'API inconnue'}) vs {nom_n!r} ({gpu_n[2] or 'API inconnue'})."
+            )
+
+    if scenarios_ajoutes:
+        avertissements.append(
+            "Scénarios présents uniquement dans le nouveau rapport (non comparés) : "
+            + ", ".join(scenarios_ajoutes)
+            + "."
+        )
 
     regressions: list[str] = []
     details: list[dict[str, Any]] = []
@@ -337,7 +472,11 @@ def comparer_rapports(
 
     return {
         "ok": not regressions,
+        "complet": not scenarios_manquants,
         "regressions": regressions,
+        "avertissements": avertissements,
+        "scenarios_manquants": scenarios_manquants,
+        "scenarios_ajoutes": scenarios_ajoutes,
         "details": details,
         "demarrage_base_ms": float(base["demarrage_ms"]),
         "demarrage_nouveau_ms": float(nouveau["demarrage_ms"]),
@@ -346,7 +485,12 @@ def comparer_rapports(
 
 
 def formater_comparaison(resultat: dict[str, Any]) -> str:
-    statut = "OK (aucune régression au-delà des seuils)" if resultat["ok"] else "RÉGRESSION DÉTECTÉE"
+    if not resultat["ok"]:
+        statut = "RÉGRESSION DÉTECTÉE"
+    elif not resultat.get("complet", True):
+        statut = "OK (PARTIEL — SCÉNARIOS ABSENTS)"
+    else:
+        statut = "OK (aucune régression au-delà des seuils)"
     lignes = [
         f"# Comparaison de performances — {statut}",
         "",
@@ -362,6 +506,16 @@ def formater_comparaison(resultat: dict[str, Any]) -> str:
             f"| {d['qualite_nom']} | `{d['scenario']}` | {d['p95_base_ms']:.2f} | {d['p95_nouveau_ms']:.2f} "
             f"| {dp95} | {d['mem_base_mo']:.1f} → {d['mem_nouveau_mo']:.1f} | {d['draw_base']} → {d['draw_nouveau']} |"
         )
+    if resultat.get("scenarios_manquants"):
+        lignes.append("")
+        lignes.append("## Scénarios absents du nouveau rapport")
+        for s in resultat["scenarios_manquants"]:
+            lignes.append(f"- {s}")
+    if resultat.get("avertissements"):
+        lignes.append("")
+        lignes.append("## Avertissements")
+        for msg in resultat["avertissements"]:
+            lignes.append(f"- {msg}")
     if resultat["regressions"]:
         lignes.append("")
         lignes.append("## Régressions")
@@ -370,7 +524,18 @@ def formater_comparaison(resultat: dict[str, Any]) -> str:
     return "\n".join(lignes) + "\n"
 
 
+def _configurer_sortie_utf8() -> None:
+    for flux in (sys.stdout, sys.stderr):
+        reconfigure = getattr(flux, "reconfigure", None)
+        if callable(reconfigure):
+            try:
+                reconfigure(encoding="utf-8", errors="replace")
+            except (AttributeError, OSError, ValueError):
+                pass
+
+
 def main(argv: list[str] | None = None) -> int:
+    _configurer_sortie_utf8()
     parser = argparse.ArgumentParser(
         description="Valide, résume ou compare les rapports JSON de mesure_performances.gd."
     )
@@ -380,7 +545,11 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--seuil-p95-ms", type=float, default=0.5, help="Écart absolu minimal p95 en ms (défaut : 0.5).")
     parser.add_argument("--seuil-mem-pct", type=float, default=15.0, help="Seuil d'alerte mémoire pic en %% (défaut : 15).")
     parser.add_argument("--seuil-draw-pct", type=float, default=10.0, help="Seuil d'alerte appels de dessin en %% (défaut : 10).")
-    parser.add_argument("--forcer-mixte", action="store_true", help="Autorise la comparaison entre headless et GPU réel.")
+    parser.add_argument(
+        "--forcer-mixte",
+        action="store_true",
+        help="Autorise la comparaison malgré des conditions différentes (mode, résolution, paramètres ou scénarios absents).",
+    )
     args = parser.parse_args(argv)
 
     try:
@@ -400,6 +569,8 @@ def main(argv: list[str] | None = None) -> int:
             return 0 if comp["ok"] else 1
         print(formater_markdown(base), end="")
         return 0
+    except UnicodeEncodeError:
+        raise
     except (OSError, ValueError, json.JSONDecodeError) as exc:
         print(f"Erreur : {exc}", file=sys.stderr)
         return 2

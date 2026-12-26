@@ -23,14 +23,16 @@ Par défaut, quatre scénarios couvrent les situations critiques décrites dans 
 | `orage_jour` | 14:00 | Orage (`storm`) | Pluie dense, flaques réfléchissantes, brouillard volumétrique et vent |
 | `nuit_orage` | 21:30 | Pluie (`rain`) | Lampadaires, fenêtres éclairées, lune et réflexions nocturnes |
 
+**Parcours piloté par le temps.** Pour que le trajet et les objets affichés restent identiques quelle que soit la cadence de la machine (30, 60 ou 144 images/s) ou la qualité F2, les changements de sens dépendent du **temps écoulé** depuis le début de la mesure (`1,0 s` de marche avant/arrière, `0,75 s` de rotation caméra gauche/droite), et non du nombre de trames. À la fin de la chauffe (dont la durée réelle varie), position, orientation et horloge virtuelle sont remises au point de départ du scénario. L'horloge virtuelle avance ensuite pendant la mesure (`0,4 min/s` par défaut : sur 150 s, `marche_rue` passe d'environ `17:30` à `18:30`, allumant les lampadaires à `18:00`) ; le rapport consigne `heure_virtuelle` (début) et `heure_virtuelle_fin` (fin).
+
 Pour chaque couple `(qualité F2, scénario)`, le script enregistre :
 
 - **Temps de trame (`frame_ms`)** : `min`, `moyenne`, `p50`, `p95`, `p99`, `max`, plus `fps_moyen` et `fps_1_pourcent_bas`.
-- **Temps CPU moteur** : `cpu_process_ms` (`TIME_PROCESS`) et `cpu_physics_ms` (`TIME_PHYSICS_PROCESS`). **Cadence Godot (~1 Hz)** : Godot ne renouvelle ces deux compteurs qu'environ une fois par seconde, et non à chaque trame. La chauffe de chaque scénario dure donc au moins **1,5 s réelle** (en plus de `--warmup`) pour écarter le chargement et le scénario précédent, et seuls les relevés renouvelés pendant la mesure sont retenus. S'il y a moins de deux relevés renouvelés (par exemple sur un essai court en `--frames`), le rapport écrit `"non mesuré"` au lieu d'un percentile. Pour obtenir des percentiles CPU chiffrés, utiliser `--duree` (au moins quelques secondes, par exemple `--duree=10` ou `--duree=150`).
+- **Temps CPU moteur** : `cpu_process_ms` (`TIME_PROCESS`) et `cpu_physics_ms` (`TIME_PHYSICS_PROCESS`). **Cadence Godot 4.8 (~1 Hz, maximum par seconde)** : vérifié sur Godot 4.8, ces deux compteurs publient environ une fois par seconde le **maximum** observé sur la dernière seconde, et non un échantillon par trame. Les statistiques `p50`, `p95` et `p99` de `cpu_process_ms` et `cpu_physics_ms` portent donc sur des **maximums par seconde**. La chauffe de chaque scénario dure au moins **1,5 s réelle** (en plus de `--warmup`) pour écarter le chargement et le scénario précédent, et seuls les relevés renouvelés pendant la mesure sont retenus. S'il y a moins de deux relevés renouvelés (par exemple sur un essai court en `--frames`), le rapport écrit `"non mesuré"` au lieu d'un percentile. Pour obtenir des percentiles CPU chiffrés, utiliser `--duree` (au moins quelques secondes, par exemple `--duree=10` ou `--duree=150`).
 - **Charge de rendu** : appels de dessin (`RENDER_TOTAL_DRAW_CALLS_IN_FRAME`), primitives et objets rendus (moyenne et maximum).
 - **Mémoire et scène** : mémoire statique moyenne/max, pic mémoire (`MEMORY_STATIC_MAX`), mémoire vidéo max (`RENDER_VIDEO_MEM_USED`), nombre maximal de nœuds et évolution des nœuds orphelins (`orphelins_debut` → `orphelins_fin`).
 - **Démarrage** : temps de chargement et d'initialisation de la scène (`demarrage_ms`).
-- **Contexte exact** : version Godot, OS, pilote d'affichage, méthode de rendu, nom/API de la carte graphique, CPU, résolution, VSync et paramètres F2 actifs.
+- **Contexte exact et verdicts** : version Godot, OS, pilote d'affichage, méthode de rendu, nom/API de la carte graphique, CPU, résolution, VSync, source réelle du profil F2 (`profil_f2_source`), paramètres actifs et verdict global + par qualité F2 (`verdict.par_qualite`, la cible §7 portant sur Moyenne en 1080p).
 
 ## 3. Cibles de référence (Cahier des charges §7)
 
@@ -49,12 +51,14 @@ Sur un clone neuf, exécuter une seule fois l'import des ressources Godot 4.8 av
 & $env:GODOT --headless --editor --path prototypes/ville_3d --import --quit
 ```
 
-Toujours passer `-- --verify` pour partir de la configuration F2 par défaut sans lire ni modifier `user://ville_vivante_config.json`. Ajouter `--profil-utilisateur` uniquement pour évaluer un profil F2 personnalisé existant (en lecture seule).
+Toujours passer `-- --verify` pour partir de la configuration F2 par défaut sans lire ni modifier `user://ville_vivante_config.json`. Ajouter `--profil-utilisateur` uniquement pour évaluer un profil F2 personnalisé existant (en lecture seule) : si `user://ville_vivante_config.json` est absent ou illisible, le script le vérifie avant chargement, conserve `profil_f2_source = "defaut_reproductible"` et ajoute un avertissement explicite.
+
+Toujours utiliser `--duree` (et non `--frames`) pour comparer deux versions, deux machines ou plusieurs qualités F2 : un nombre fixe d'images (`--frames=180`) dure 6 s à 30 images/s mais seulement 1,25 s à 144 images/s, ce qui change la durée du parcours et l'échantillonnage CPU.
 
 ### Essai rapide sur PC Windows avec carte graphique réelle (PowerShell)
 
 ```powershell
-& $env:GODOT --path prototypes/ville_3d --resolution 1920x1080 --script mesure_performances.gd -- --verify --warmup=30 --frames=180 --out=perf_windows_moyenne.json --csv=perf_windows_moyenne.csv
+& $env:GODOT --path prototypes/ville_3d --resolution 1920x1080 --script mesure_performances.gd -- --verify --warmup=30 --duree=10 --out=perf_windows_moyenne.json --csv=perf_windows_moyenne.csv
 python -m tools.analyser_performances perf_windows_moyenne.json
 ```
 
@@ -68,16 +72,18 @@ python -m tools.analyser_performances perf_windows_10min.json
 ### Comparer les quatre niveaux de qualité F2 (Basse, Moyenne, Élevée, Ultra)
 
 ```powershell
-& $env:GODOT --path prototypes/ville_3d --resolution 1920x1080 --script mesure_performances.gd -- --verify --warmup=30 --frames=180 --qualites=0,1,2,3 --out=perf_qualites.json
+& $env:GODOT --path prototypes/ville_3d --resolution 1920x1080 --script mesure_performances.gd -- --verify --warmup=30 --duree=10 --qualites=0,1,2,3 --out=perf_qualites.json
 python -m tools.analyser_performances perf_qualites.json
 ```
 
 ### Contrôle sans affichage (CPU, mémoire et validité du protocole uniquement)
 
 ```sh
-"$GODOT" --headless --path prototypes/ville_3d --script mesure_performances.gd --quit-after 1800 -- --verify --warmup=5 --duree=5 --out=perf_headless.json
-python -m tools.analyser_performances perf_headless.json
+"$GODOT" --headless --path prototypes/ville_3d --script mesure_performances.gd --quit-after 20000 -- --verify --warmup=5 --duree=5 --out=perf_headless.json
+test -f perf_headless.json && python -m tools.analyser_performances perf_headless.json
 ```
+
+> **Attention à `--quit-after`.** Cette option Godot compte des **images** (et non des secondes). Si la machine rapide atteint la limite avant la fin des scénarios (4 × 6,5 s = 26 s), Godot s'arrête avec le code `0` sans écrire le JSON : utiliser un plafond élevé (`20000` couvre plus de 750 images/s sur 26 s) et **toujours vérifier que `perf_headless.json` existe** (l'appel immédiat à `python -m tools.analyser_performances` échoue aussi avec le code `2` si le fichier est absent).
 
 Sur un essai très court par nombre de trames (`--frames=30`), `frame_ms` et la mémoire sont mesurés normalement, mais `cpu_process_ms` et `cpu_physics_ms` affichent `"non mesuré"` dès que moins de deux relevés renouvelés (~1 par seconde) ont eu lieu pendant le scénario ; utiliser `--duree` pour les mesurer.
 
@@ -87,7 +93,11 @@ Sur un essai très court par nombre de trames (`--frames=30`), `frame_ms` et la 
 python -m tools.analyser_performances base.json --comparer nouveau.json
 ```
 
-Code retour : `0` si tout reste sous les seuils (`+15 %` p95 avec au moins `+0,5 ms`, `+15 %` mémoire pic, `+10 %` appels de dessin, aucune fuite d'orphelins), `1` en cas de régression, `2` en cas de fichier invalide (schéma, doublon `(qualité, scénario)`, verdict incohérent) ou de comparaison entre modes incompatibles (GPU réel, rendu logiciel, headless) refusée.
+Code retour : `0` si tout reste sous les seuils (`+15 %` p95 avec au moins `+0,5 ms`, `+15 %` mémoire pic, `+10 %` appels de dessin, aucune fuite d'orphelins), `1` en cas de régression, `2` en cas de fichier invalide (schéma, doublon `(qualité, scénario)`, verdict incohérent) ou de comparaison refusée :
+
+- **Refusé par défaut (code `2`, sauf `--forcer-mixte`)** : modes incompatibles (GPU réel, rendu logiciel, headless), scène différente, méthode de rendu différente, résolution différente (ex. `1280×720` vs `1920×1080`), paramètres de protocole différents (`--duree` / `--frames`, `--rendu-realiste`, `--synchro`, source de profil F2, phases de parcours), réglages F2 différents sur un scénario commun, ou scénario présent dans la base mais absent du nouveau rapport (la liste des scénarios absents est affichée).
+- **Signalé en avertissement** : carte graphique différente entre les deux rapports (les noms/API sont affichés dans `## Avertissements`), et scénarios supplémentaires présents uniquement dans le nouveau rapport.
+- **Avec `--forcer-mixte`** : la comparaison s'exécute sur les couples communs, liste explicitement les scénarios absents (`## Scénarios absents du nouveau rapport`) et les écarts de conditions (`## Avertissements`), et marque l'en-tête `PARTIEL` si des scénarios manquent.
 
 ### Options principales de `mesure_performances.gd`
 
@@ -115,5 +125,5 @@ python -m unittest tests/test_analyser_performances.py -v
 
 - **Aucune mesure GPU matérielle réalisée ici** : les essais automatisés tournent en `--headless`. Les chiffres GPU de référence restent à produire sur le PC cible Windows (ou une machine avec carte graphique dédiée).
 - Le rendu Forward+ peut se figer sur certains environnements virtuels sans carte graphique matérielle ; ne pas interpréter un essai logiciel comme mesure jouable.
-- **Temps CPU relevés à ~1 Hz** : Godot actualise `TIME_PROCESS` et `TIME_PHYSICS_PROCESS` environ une fois par seconde. Les essais courts avec `--frames` indiquent `"non mesuré"` pour ces deux blocs s'ils reçoivent moins de deux relevés renouvelés ; utiliser `--duree` pour obtenir des percentiles CPU représentatifs.
+- **Temps CPU relevés à ~1 Hz (maximums par seconde)** : Godot 4.8 publie dans `TIME_PROCESS` et `TIME_PHYSICS_PROCESS` le maximum observé sur la dernière seconde (~1 relevé/s). Les percentiles `p50`/`p95` portent donc sur des maximums par seconde, et les essais courts avec `--frames` indiquent `"non mesuré"` s'ils reçoivent moins de deux relevés renouvelés ; utiliser `--duree` pour obtenir des percentiles CPU représentatifs.
 - Le protocole couvre aujourd'hui la scène d'Akwa (`main.tscn`), sans conduite par le joueur ni streaming entre secteurs (non encore présents sur la base commune).

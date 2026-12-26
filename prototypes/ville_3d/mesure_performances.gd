@@ -13,6 +13,8 @@ const SCENE_DEFAUT := "res://main.tscn"
 const SORTIE_DEFAUT := "mesure_performances.json"
 const SCENARIOS_ORDRE := ["jour_clair", "marche_rue", "orage_jour", "nuit_orage"]
 const CHAUFFE_MIN_S := 1.5
+const PHASE_MARCHE_S := 1.0
+const PHASE_ROTATION_S := 0.75
 const ECHANTILLONS_CPU_MIN := 2
 const NON_MESURE := "non mesuré"
 
@@ -249,6 +251,82 @@ static func _formater_stat_cpu(stats: Dictionary, cle: String) -> String:
 	return "%.2f ms" % float(val)
 
 
+static func calculer_commandes_pilote(spec: Dictionary, temps_ecoule_s: float) -> Dictionary:
+	var t := maxf(temps_ecoule_s, 0.0)
+	var walk_forward := false
+	var walk_back := false
+	var look_left := false
+	var look_right := false
+	if bool(spec.get("marche", false)):
+		var phase_marche := int(floor((t + 1e-6) / PHASE_MARCHE_S)) % 2
+		walk_forward = phase_marche == 0
+		walk_back = phase_marche == 1
+	if bool(spec.get("tourner_camera", false)):
+		var phase_rotation := int(floor((t + 1e-6) / PHASE_ROTATION_S)) % 2
+		look_left = phase_rotation == 0
+		look_right = phase_rotation == 1
+	return {
+		"walk_forward": walk_forward,
+		"walk_back": walk_back,
+		"look_left": look_left,
+		"look_right": look_right
+	}
+
+
+static func resoudre_profil_f2(
+	demande_profil_utilisateur: bool,
+	mode_verify: bool,
+	fichier_existe: bool,
+	chargement_ok: bool,
+	erreur_chargement: String = ""
+) -> Dictionary:
+	if demande_profil_utilisateur:
+		if not fichier_existe:
+			return {
+				"source": "defaut_reproductible",
+				"avertissement": "Profil F2 utilisateur introuvable (%s) : valeurs par défaut utilisées." % Config.FILE
+			}
+		if chargement_ok:
+			return {"source": "profil_utilisateur", "avertissement": ""}
+		return {
+			"source": "defaut_reproductible",
+			"avertissement": "Profil F2 utilisateur non chargé (%s) : valeurs par défaut utilisées." % erreur_chargement
+		}
+	if mode_verify:
+		return {"source": "defaut_reproductible", "avertissement": ""}
+	if fichier_existe and chargement_ok:
+		return {
+			"source": "profil_utilisateur",
+			"avertissement": "Lancé sans --verify : le profil F2 local a été chargé au démarrage."
+		}
+	if fichier_existe:
+		return {
+			"source": "defaut_reproductible",
+			"avertissement": "Lancé sans --verify : échec de chargement du profil F2 local (%s), valeurs par défaut utilisées." % erreur_chargement
+		}
+	return {
+		"source": "defaut_reproductible",
+		"avertissement": "Lancé sans --verify : aucun profil F2 local présent, valeurs par défaut utilisées."
+	}
+
+
+static func _verdict_fluidite(p95_ms: float, headless: bool, rendu_valide_gpu: bool) -> String:
+	if headless:
+		return "NON_MESURE_HEADLESS"
+	if not rendu_valide_gpu:
+		return "NON_MESURE_LOGICIEL"
+	if p95_ms <= float(CIBLES.frame_p95_souhaite_60fps_ms):
+		return "OK_60FPS"
+	if p95_ms <= float(CIBLES.frame_p95_min_30fps_ms):
+		return "OK_30FPS"
+	return "HORS_CIBLE"
+
+
+static func _formater_heure_virtuelle(minute: int) -> String:
+	var m := posmod(minute, 1440)
+	return "%02d:%02d" % [int(m / 60), m % 60]
+
+
 static func moyenne_entiers(valeurs: Array[int]) -> float:
 	if valeurs.is_empty():
 		return 0.0
@@ -303,16 +381,30 @@ func _executer() -> void:
 		await process_frame
 	var demarrage_ms := snappedf(float(Time.get_ticks_usec() - debut_chargement_us) / 1000.0, 0.1)
 
-	var erreur_profil := ""
+	var profil_fichier_existe := FileAccess.file_exists(Config.FILE)
+	var profil_charge_ok := false
+	var profil_erreur := ""
 	if opts.profil_utilisateur:
-		if _world.configuration.load_file():
-			if _world.has_method("apply_modules"):
-				_world.apply_modules()
-			if _world.get("city") != null and _world.city.get("architecture") != null:
-				_world.city.architecture.regler(_world.configuration.data.architecture)
-			_appliquer_configuration_en_memoire(_world.configuration.data)
-		else:
-			erreur_profil = str(_world.configuration.last_error)
+		if profil_fichier_existe:
+			if _world.configuration.load_file():
+				profil_charge_ok = true
+				if _world.has_method("apply_modules"):
+					_world.apply_modules()
+				if _world.get("city") != null and _world.city.get("architecture") != null:
+					_world.city.architecture.regler(_world.configuration.data.architecture)
+				_appliquer_configuration_en_memoire(_world.configuration.data)
+			else:
+				profil_erreur = str(_world.configuration.last_error)
+	elif not bool(opts.verify) and profil_fichier_existe:
+		profil_erreur = str(_world.configuration.last_error)
+		profil_charge_ok = profil_erreur.is_empty()
+	var info_profil := resoudre_profil_f2(
+		bool(opts.profil_utilisateur),
+		bool(opts.verify),
+		profil_fichier_existe,
+		profil_charge_ok,
+		profil_erreur
+	)
 
 	if not str(opts.csv).is_empty():
 		_lignes_csv.append("qualite,scenario,trame,frame_ms,cpu_process_ms,cpu_physics_ms,appels_dessin,primitives,objets_rendus,memoire_statique_mo,memoire_video_mo")
@@ -325,7 +417,7 @@ func _executer() -> void:
 
 	_relacher_entrees()
 	var orphelins_fin := int(Performance.get_monitor(Performance.OBJECT_ORPHAN_NODE_COUNT))
-	var rapport := _construire_rapport(opts, headless, demarrage_ms, orphelins_debut, orphelins_fin, resultats, erreur_profil)
+	var rapport := _construire_rapport(opts, headless, demarrage_ms, orphelins_debut, orphelins_fin, resultats, info_profil)
 
 	if not _ecrire_texte(str(opts.out), JSON.stringify(rapport, "\t") + "\n"):
 		push_error("PERF • Impossible d'écrire le rapport JSON : %s" % opts.out)
@@ -355,20 +447,14 @@ func _appliquer_configuration_en_memoire(donnees: Dictionary) -> void:
 	_world.update_rain(0.0)
 
 
-func _appliquer_scenario(qualite: int, nom_scenario: String, opts: Dictionary) -> void:
-	var spec: Dictionary = SCENARIOS[nom_scenario]
-	var donnees: Dictionary = _world.configuration.data.duplicate(true)
-	donnees.graphics.qualite = qualite
-	donnees.graphics.actif = bool(opts.rendu_realiste)
-	donnees.graphics.synchro = bool(opts.synchro)
-	donnees.graphics.images_max = 0
-	donnees.weather.mode = str(spec.meteo)
-	_appliquer_configuration_en_memoire(donnees)
-
+func _reinitialiser_etat_scenario(spec: Dictionary) -> void:
+	_relacher_entrees()
 	if _world.has_method("actor"):
 		var perso: CharacterBody3D = _world.actor()
 		perso.position = spec.position
 		perso.velocity = Vector3.ZERO
+		if "direction" in perso:
+			perso.direction = float(spec.heading)
 	_world.heading = float(spec.heading)
 	_world.pitch = float(spec.pitch)
 	_world.clock_anchor_minute = int(spec.minute)
@@ -380,35 +466,31 @@ func _appliquer_scenario(qualite: int, nom_scenario: String, opts: Dictionary) -
 		_world.update_camera(0.0)
 
 
+func _appliquer_scenario(qualite: int, nom_scenario: String, opts: Dictionary) -> void:
+	var spec: Dictionary = SCENARIOS[nom_scenario]
+	var donnees: Dictionary = _world.configuration.data.duplicate(true)
+	donnees.graphics.qualite = qualite
+	donnees.graphics.actif = bool(opts.rendu_realiste)
+	donnees.graphics.synchro = bool(opts.synchro)
+	donnees.graphics.images_max = 0
+	donnees.weather.mode = str(spec.meteo)
+	_appliquer_configuration_en_memoire(donnees)
+	_reinitialiser_etat_scenario(spec)
+
+
 func _relacher_entrees() -> void:
 	for action in ["walk_forward", "walk_back", "look_left", "look_right", "run"]:
 		if InputMap.has_action(action):
 			Input.action_release(action)
 
 
-func _piloter_trame(spec: Dictionary, indice: int) -> void:
-	if bool(spec.marche):
-		var phase := indice % 120
-		if phase < 60:
-			Input.action_press("walk_forward")
-			Input.action_release("walk_back")
+func _piloter_trame(spec: Dictionary, temps_ecoule_s: float) -> void:
+	var cmd := calculer_commandes_pilote(spec, temps_ecoule_s)
+	for action in ["walk_forward", "walk_back", "look_left", "look_right"]:
+		if bool(cmd[action]):
+			Input.action_press(action)
 		else:
-			Input.action_release("walk_forward")
-			Input.action_press("walk_back")
-	else:
-		Input.action_release("walk_forward")
-		Input.action_release("walk_back")
-	if bool(spec.tourner_camera):
-		var sens := (indice / 45) % 2
-		if sens == 0:
-			Input.action_press("look_left")
-			Input.action_release("look_right")
-		else:
-			Input.action_release("look_left")
-			Input.action_press("look_right")
-	else:
-		Input.action_release("look_left")
-		Input.action_release("look_right")
+			Input.action_release(action)
 
 
 func _mesurer_scenario(qualite: int, nom_scenario: String, opts: Dictionary) -> Dictionary:
@@ -420,10 +502,14 @@ func _mesurer_scenario(qualite: int, nom_scenario: String, opts: Dictionary) -> 
 	var debut_chauffe_us := Time.get_ticks_usec()
 	var trames_chauffe := 0
 	while trames_chauffe < int(opts.warmup) or (Time.get_ticks_usec() - debut_chauffe_us) < chauffe_min_us:
-		_piloter_trame(spec, trames_chauffe)
+		var temps_chauffe_s := float(Time.get_ticks_usec() - debut_chauffe_us) / 1000000.0
+		_piloter_trame(spec, temps_chauffe_s)
 		await process_frame
 		trames_chauffe += 1
 	var duree_chauffe_reelle_s := snappedf(float(Time.get_ticks_usec() - debut_chauffe_us) / 1000000.0, 0.001)
+
+	# Remet position, orientation et horloge au départ après la chauffe (dont la durée varie).
+	_reinitialiser_etat_scenario(spec)
 
 	var frame_ms: Array[float] = []
 	var cpu_process_ms: Array[float] = []
@@ -445,7 +531,8 @@ func _mesurer_scenario(qualite: int, nom_scenario: String, opts: Dictionary) -> 
 	var indice := 0
 
 	while true:
-		_piloter_trame(spec, indice + trames_chauffe)
+		var temps_scenario_s := float(Time.get_ticks_usec() - debut_mesure_us) / 1000000.0
+		_piloter_trame(spec, temps_scenario_s)
 		await process_frame
 		var maintenant_us := Time.get_ticks_usec()
 		var dt_ms := float(maintenant_us - precedent_us) / 1000.0
@@ -496,6 +583,7 @@ func _mesurer_scenario(qualite: int, nom_scenario: String, opts: Dictionary) -> 
 
 	_relacher_entrees()
 	var duree_reelle_s := snappedf(float(Time.get_ticks_usec() - debut_mesure_us) / 1000000.0, 0.001)
+	var minute_fin := int(_world.game_minute()) if _world.has_method("game_minute") else int(spec.minute)
 	var stats_trame := calculer_statistiques(frame_ms)
 	var stats_proc := calculer_statistiques_cpu(cpu_process_ms)
 	var stats_phys := calculer_statistiques_cpu(cpu_physics_ms)
@@ -519,7 +607,8 @@ func _mesurer_scenario(qualite: int, nom_scenario: String, opts: Dictionary) -> 
 			"distance_details_m": float(v.distance)
 		},
 		"meteo": str(spec.meteo),
-		"heure_virtuelle": "%02d:%02d" % [int(int(spec.minute) / 60) % 24, int(spec.minute) % 60],
+		"heure_virtuelle": _formater_heure_virtuelle(int(spec.minute)),
+		"heure_virtuelle_fin": _formater_heure_virtuelle(minute_fin),
 		"trames_chauffe": trames_chauffe,
 		"duree_chauffe_reelle_s": duree_chauffe_reelle_s,
 		"trames_mesurees": indice,
@@ -559,7 +648,15 @@ func _est_rendu_logiciel(nom_gpu: String) -> bool:
 	return false
 
 
-func _construire_rapport(opts: Dictionary, headless: bool, demarrage_ms: float, orphelins_debut: int, orphelins_fin: int, resultats: Array, erreur_profil: String = "") -> Dictionary:
+func _construire_rapport(
+	opts: Dictionary,
+	headless: bool,
+	demarrage_ms: float,
+	orphelins_debut: int,
+	orphelins_fin: int,
+	resultats: Array,
+	info_profil: Dictionary = {"source": "defaut_reproductible", "avertissement": ""}
+) -> Dictionary:
 	var adaptateur := RenderingServer.get_video_adapter_name()
 	var logiciel := not headless and _est_rendu_logiciel(adaptateur)
 	var rendu_valide_gpu := not headless and not logiciel
@@ -573,25 +670,41 @@ func _construire_rapport(opts: Dictionary, headless: bool, demarrage_ms: float, 
 		avertissements.append("Méthode de rendu active (%s) différente de forward_plus." % RenderingServer.get_current_rendering_method())
 	if not headless and (taille.x != 1920 or taille.y != 1080):
 		avertissements.append("Résolution mesurée %dx%d différente de la cible de référence 1920x1080." % [taille.x, taille.y])
-	if not bool(opts.verify) and not bool(opts.profil_utilisateur):
-		avertissements.append("Lancé sans --verify : le profil F2 local a pu être chargé au démarrage.")
-	if not erreur_profil.is_empty():
-		avertissements.append("Profil F2 utilisateur non chargé (%s) : valeurs par défaut utilisées." % erreur_profil)
+	var avert_profil := str(info_profil.get("avertissement", ""))
+	if not avert_profil.is_empty():
+		avertissements.append(avert_profil)
 
 	var p95_pire := 0.0
 	var mem_pire := 0.0
+	var groupes_qualite: Dictionary = {}
 	for r in resultats:
-		p95_pire = maxf(p95_pire, float(r.frame_ms.p95))
-		mem_pire = maxf(mem_pire, float(r.memoire.pic_max_mo))
-
-	var verdict_fps := "NON_MESURE_HEADLESS" if headless else "NON_MESURE_LOGICIEL"
-	if rendu_valide_gpu:
-		if p95_pire <= float(CIBLES.frame_p95_souhaite_60fps_ms):
-			verdict_fps = "OK_60FPS"
-		elif p95_pire <= float(CIBLES.frame_p95_min_30fps_ms):
-			verdict_fps = "OK_30FPS"
+		var rp95 := float(r.frame_ms.p95)
+		var rmem := float(r.memoire.pic_max_mo)
+		p95_pire = maxf(p95_pire, rp95)
+		mem_pire = maxf(mem_pire, rmem)
+		var qnom := str(r.qualite_nom)
+		if not groupes_qualite.has(qnom):
+			groupes_qualite[qnom] = {
+				"qualite": int(r.qualite),
+				"p95": rp95,
+				"mem": rmem
+			}
 		else:
-			verdict_fps = "HORS_CIBLE"
+			groupes_qualite[qnom].p95 = maxf(float(groupes_qualite[qnom].p95), rp95)
+			groupes_qualite[qnom].mem = maxf(float(groupes_qualite[qnom].mem), rmem)
+
+	var par_qualite: Dictionary = {}
+	for qnom in groupes_qualite:
+		var gq: Dictionary = groupes_qualite[qnom]
+		par_qualite[qnom] = {
+			"qualite": int(gq.qualite),
+			"fluidite_gpu": _verdict_fluidite(float(gq.p95), headless, rendu_valide_gpu),
+			"memoire_pic": "OK" if float(gq.mem) <= float(CIBLES.memoire_pic_max_mo) else "HORS_CIBLE",
+			"pire_frame_p95_ms": snappedf(float(gq.p95), 0.001),
+			"pic_memoire_mo": snappedf(float(gq.mem), 0.01)
+		}
+
+	var verdict_fps := _verdict_fluidite(p95_pire, headless, rendu_valide_gpu)
 
 	return {
 		"schema_version": SCHEMA_VERSION,
@@ -612,11 +725,13 @@ func _construire_rapport(opts: Dictionary, headless: bool, demarrage_ms: float, 
 			"resolution": [taille.x, taille.y],
 			"vsync": -1 if headless else int(DisplayServer.window_get_vsync_mode()),
 			"engine_max_fps": Engine.max_fps,
-			"profil_f2_source": "profil_utilisateur" if bool(opts.profil_utilisateur) else "defaut_reproductible"
+			"profil_f2_source": str(info_profil.get("source", "defaut_reproductible"))
 		},
 		"parametres_protocole": {
 			"warmup": int(opts.warmup),
 			"chauffe_min_s": CHAUFFE_MIN_S,
+			"phase_marche_s": PHASE_MARCHE_S,
+			"phase_rotation_s": PHASE_ROTATION_S,
 			"frames": int(opts.frames),
 			"duree_s": float(opts.duree),
 			"qualites": opts.qualites,
@@ -633,7 +748,8 @@ func _construire_rapport(opts: Dictionary, headless: bool, demarrage_ms: float, 
 			"memoire_pic": "OK" if mem_pire <= float(CIBLES.memoire_pic_max_mo) else "HORS_CIBLE",
 			"fluidite_gpu": verdict_fps,
 			"pire_frame_p95_ms": snappedf(p95_pire, 0.001),
-			"pic_memoire_mo": snappedf(mem_pire, 0.01)
+			"pic_memoire_mo": snappedf(mem_pire, 0.01),
+			"par_qualite": par_qualite
 		},
 		"avertissements": avertissements,
 		"mesures": resultats

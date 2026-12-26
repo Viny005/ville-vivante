@@ -41,10 +41,12 @@ def _exemple_rapport(*, headless: bool = False, p95: float = 18.0, mem: float = 
         "parametres_protocole": {
             "warmup": 10,
             "chauffe_min_s": 1.5,
+            "phase_marche_s": 1.0,
+            "phase_rotation_s": 0.75,
             "frames": 60,
-            "duree_s": 0.0,
+            "duree_s": 10.0,
             "qualites": [1],
-            "scenarios": ["jour_clair", "orage_jour"],
+            "scenarios": ["jour_clair"],
             "rendu_realiste": True,
             "synchro": False,
         },
@@ -63,6 +65,15 @@ def _exemple_rapport(*, headless: bool = False, p95: float = 18.0, mem: float = 
             "fluidite_gpu": "NON_MESURE_HEADLESS" if headless else "OK_30FPS",
             "pire_frame_p95_ms": p95,
             "pic_memoire_mo": mem,
+            "par_qualite": {
+                "Moyenne": {
+                    "qualite": 1,
+                    "fluidite_gpu": "NON_MESURE_HEADLESS" if headless else "OK_30FPS",
+                    "memoire_pic": "OK",
+                    "pire_frame_p95_ms": p95,
+                    "pic_memoire_mo": mem,
+                }
+            },
         },
         "avertissements": ["Mode headless."] if headless else [],
         "mesures": [
@@ -74,6 +85,7 @@ def _exemple_rapport(*, headless: bool = False, p95: float = 18.0, mem: float = 
                 "reglages_f2": {"rendu_realiste": True, "echelle": 0.77},
                 "meteo": "clear",
                 "heure_virtuelle": "12:30",
+                "heure_virtuelle_fin": "12:34",
                 "trames_chauffe": 10,
                 "duree_chauffe_reelle_s": 1.52,
                 "trames_mesurees": 60,
@@ -152,6 +164,7 @@ class AnalyserPerformancesTests(unittest.TestCase):
         logiciel_valide = _exemple_rapport(headless=False)
         logiciel_valide["environnement"]["rendu_valide_gpu"] = False
         logiciel_valide["verdict"]["fluidite_gpu"] = "NON_MESURE_LOGICIEL"
+        logiciel_valide["verdict"]["par_qualite"]["Moyenne"]["fluidite_gpu"] = "NON_MESURE_LOGICIEL"
         self.assertEqual(valider_rapport(logiciel_valide), [])
         with self.assertRaisesRegex(ValueError, "Comparaison refusée"):
             comparer_rapports(_exemple_rapport(headless=True), logiciel_valide)
@@ -236,6 +249,140 @@ class AnalyserPerformancesTests(unittest.TestCase):
             comparer_rapports(base, headless)
         comp_mixte = comparer_rapports(base, headless, forcer_mixte=True)
         self.assertIn("details", comp_mixte)
+        self.assertTrue(comp_mixte["avertissements"])
+
+    def test_comparaison_refuse_resolution_differente(self):
+        base = _exemple_rapport(headless=False, p95=18.0)
+        basse_res = _exemple_rapport(headless=False, p95=12.0)
+        basse_res["environnement"]["resolution"] = [1280, 720]
+
+        with self.assertRaisesRegex(ValueError, "résolutions différentes"):
+            comparer_rapports(base, basse_res)
+
+        comp = comparer_rapports(base, basse_res, forcer_mixte=True)
+        self.assertTrue(any("1280×720" in a for a in comp["avertissements"]))
+        self.assertIn("Avertissements", formater_comparaison(comp))
+
+    def test_comparaison_refuse_parametres_et_reglages_differents(self):
+        base = _exemple_rapport(headless=False, p95=18.0)
+
+        # Durée différente
+        autre_duree = copy.deepcopy(base)
+        autre_duree["parametres_protocole"]["duree_s"] = 30.0
+        with self.assertRaisesRegex(ValueError, "durées cibles différentes"):
+            comparer_rapports(base, autre_duree)
+
+        # Mode durée vs mode trames
+        mode_trames = copy.deepcopy(base)
+        mode_trames["parametres_protocole"]["duree_s"] = 0.0
+        with self.assertRaisesRegex(ValueError, "mode de durée différent"):
+            comparer_rapports(base, mode_trames)
+
+        # Nombre de trames différent en mode trames
+        mode_trames_2 = copy.deepcopy(mode_trames)
+        mode_trames_2["parametres_protocole"]["frames"] = 180
+        with self.assertRaisesRegex(ValueError, "nombres de trames différents"):
+            comparer_rapports(mode_trames, mode_trames_2)
+
+        # Paramètre de rendu / synchro différent
+        autre_synchro = copy.deepcopy(base)
+        autre_synchro["parametres_protocole"]["synchro"] = True
+        with self.assertRaisesRegex(ValueError, "synchro"):
+            comparer_rapports(base, autre_synchro)
+
+        # Réglages F2 différents pour un scénario
+        autre_f2 = copy.deepcopy(base)
+        autre_f2["mesures"][0]["reglages_f2"]["echelle"] = 0.5
+        with self.assertRaisesRegex(ValueError, "réglages F2 différents"):
+            comparer_rapports(base, autre_f2)
+
+        # Profil F2 source différent
+        autre_profil = copy.deepcopy(base)
+        autre_profil["environnement"]["profil_f2_source"] = "profil_utilisateur"
+        with self.assertRaisesRegex(ValueError, "sources de profil F2 différentes"):
+            comparer_rapports(base, autre_profil)
+
+        # Option explicite --forcer-mixte autorise avec avertissement
+        comp = comparer_rapports(base, autre_duree, forcer_mixte=True)
+        self.assertTrue(any("durées cibles différentes" in a for a in comp["avertissements"]))
+
+    def test_comparaison_signale_carte_graphique_differente(self):
+        base = _exemple_rapport(headless=False, p95=18.0)
+        autre_gpu = _exemple_rapport(headless=False, p95=16.0)
+        autre_gpu["environnement"]["gpu_nom"] = "Autre GPU RTX"
+
+        comp = comparer_rapports(base, autre_gpu)
+        self.assertTrue(comp["ok"])
+        self.assertTrue(any("Carte graphique différente" in a for a in comp["avertissements"]))
+        texte = formater_comparaison(comp)
+        self.assertIn("Carte graphique différente", texte)
+        self.assertIn("Autre GPU RTX", texte)
+
+    def test_comparaison_refuse_et_liste_scenarios_absents(self):
+        base = _exemple_rapport(headless=False, p95=18.0)
+        second = copy.deepcopy(base["mesures"][0])
+        second["scenario"] = "marche_rue"
+        base["mesures"].append(second)
+        base["parametres_protocole"]["scenarios"] = ["jour_clair", "marche_rue"]
+
+        partiel = _exemple_rapport(headless=False, p95=18.0)
+
+        with self.assertRaisesRegex(ValueError, "Moyenne/marche_rue"):
+            comparer_rapports(base, partiel)
+
+        comp = comparer_rapports(base, partiel, forcer_mixte=True)
+        self.assertFalse(comp["complet"])
+        self.assertEqual(comp["scenarios_manquants"], ["Moyenne/marche_rue"])
+        texte = formater_comparaison(comp)
+        self.assertIn("PARTIEL", texte)
+        self.assertIn("Scénarios absents du nouveau rapport", texte)
+        self.assertIn("Moyenne/marche_rue", texte)
+
+    def test_verdict_par_qualite_et_heure_fin_et_sortie_cp1252(self):
+        rapport = _exemple_rapport(headless=False, p95=18.0)
+        ultra = copy.deepcopy(rapport["mesures"][0])
+        ultra["qualite"] = 3
+        ultra["qualite_nom"] = "Ultra"
+        ultra["heure_virtuelle"] = "17:30"
+        ultra["heure_virtuelle_fin"] = "18:30"
+        ultra["frame_ms"]["p95"] = 45.0
+        ultra["frame_ms"]["p99"] = 48.0
+        ultra["frame_ms"]["max"] = 50.0
+        rapport["mesures"].append(ultra)
+        rapport["verdict"]["fluidite_gpu"] = "HORS_CIBLE"
+        rapport["verdict"]["pire_frame_p95_ms"] = 45.0
+        rapport["verdict"]["par_qualite"]["Ultra"] = {
+            "qualite": 3,
+            "fluidite_gpu": "HORS_CIBLE",
+            "memoire_pic": "OK",
+            "pire_frame_p95_ms": 45.0,
+            "pic_memoire_mo": 920.0,
+        }
+        self.assertEqual(valider_rapport(rapport), [])
+        md = formater_markdown(rapport)
+        self.assertIn("Verdict par qualité F2", md)
+        self.assertIn("Moyenne: `OK_30FPS`", md)
+        self.assertIn("Ultra: `HORS_CIBLE`", md)
+        self.assertIn("17:30 → 18:30", md)
+
+        # Incohérence dans verdict.par_qualite rejetée.
+        invalide_pq = copy.deepcopy(rapport)
+        invalide_pq["verdict"]["par_qualite"]["Ultra"]["fluidite_gpu"] = "NON_MESURE_HEADLESS"
+        self.assertTrue(any("par_qualite" in e for e in valider_rapport(invalide_pq)))
+
+        # Sortie redirigée avec encodage cp1252 (Windows) ne doit pas échouer sur → et Δ.
+        with tempfile.TemporaryDirectory() as dossier:
+            p_base = Path(dossier) / "base.json"
+            p_base.write_text(json.dumps(rapport), encoding="utf-8")
+            tampon = io.BytesIO()
+            wrapper = io.TextIOWrapper(tampon, encoding="cp1252", errors="strict")
+            with redirect_stdout(wrapper):
+                code = main([str(p_base), "--comparer", str(p_base)])
+            wrapper.flush()
+            self.assertEqual(code, 0)
+            sortie_utf8 = tampon.getvalue().decode("utf-8")
+            self.assertIn("Δ p95", sortie_utf8)
+            self.assertIn("→", sortie_utf8)
 
     def test_cli_validation_et_codes_retour(self):
         with tempfile.TemporaryDirectory() as dossier:

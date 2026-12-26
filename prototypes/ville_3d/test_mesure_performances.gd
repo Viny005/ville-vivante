@@ -84,6 +84,46 @@ func run() -> void:
 		and float(cpu_deux.max) < 100.0,
 		"à partir de 2 relevés CPU renouvelés, les percentiles sont calculés sans valeur de chargement")
 
+	# 2c. Pilotage temporel indépendant de la cadence (30 vs 144 images/s).
+	var spec_marche: Dictionary = Mesure.SCENARIOS["marche_rue"]
+	var identique_30_144 := true
+	for k in range(25):
+		var t_30 := float(5 * k) / 30.0
+		var t_144 := float(24 * k) / 144.0
+		var cmd_30 := Mesure.calculer_commandes_pilote(spec_marche, t_30)
+		var cmd_144 := Mesure.calculer_commandes_pilote(spec_marche, t_144)
+		if cmd_30 != cmd_144:
+			identique_30_144 = false
+			break
+	var c0 := Mesure.calculer_commandes_pilote(spec_marche, 0.0)
+	var c08 := Mesure.calculer_commandes_pilote(spec_marche, 0.8)
+	var c11 := Mesure.calculer_commandes_pilote(spec_marche, 1.1)
+	var c16 := Mesure.calculer_commandes_pilote(spec_marche, 1.6)
+	var c21 := Mesure.calculer_commandes_pilote(spec_marche, 2.1)
+	var phases_ok := bool(c0.walk_forward) and not bool(c0.walk_back) and bool(c0.look_left) and not bool(c0.look_right) \
+		and bool(c08.walk_forward) and bool(c08.look_right) \
+		and bool(c11.walk_back) and bool(c11.look_right) \
+		and bool(c16.walk_back) and bool(c16.look_left) \
+		and bool(c21.walk_forward) and bool(c21.look_left)
+	var c_immobile := Mesure.calculer_commandes_pilote(Mesure.SCENARIOS["jour_clair"], 1.2)
+	var immobile_ok := not bool(c_immobile.walk_forward) and not bool(c_immobile.walk_back) \
+		and not bool(c_immobile.look_left) and not bool(c_immobile.look_right)
+	check(identique_30_144 and phases_ok and immobile_ok,
+		"pilotage temporel identique à 30 et 144 images/s (1,0 s marche / 0,75 s rotation)")
+
+	# 2d. Source du profil F2 : un profil absent ne doit jamais être annoncé comme utilisé.
+	var p_absent := Mesure.resoudre_profil_f2(true, true, false, false, "")
+	var p_present := Mesure.resoudre_profil_f2(true, true, true, true, "")
+	var p_invalide := Mesure.resoudre_profil_f2(true, true, true, false, "JSON invalide")
+	var p_verify := Mesure.resoudre_profil_f2(false, true, false, false, "")
+	var p_sans_verify := Mesure.resoudre_profil_f2(false, false, true, true, "")
+	check(str(p_absent.source) == "defaut_reproductible" and not str(p_absent.avertissement).is_empty()
+		and str(p_present.source) == "profil_utilisateur" and str(p_present.avertissement).is_empty()
+		and str(p_invalide.source) == "defaut_reproductible" and "JSON invalide" in str(p_invalide.avertissement)
+		and str(p_verify.source) == "defaut_reproductible" and str(p_verify.avertissement).is_empty()
+		and str(p_sans_verify.source) == "profil_utilisateur" and not str(p_sans_verify.avertissement).is_empty(),
+		"résolution de profil_f2_source distingue profil présent, absent, invalide et mode --verify")
+
 	# 3. Exécution réelle de mesure_performances.gd sur la scène principale.
 	var base := ProjectSettings.globalize_path("res://")
 	var tag := str(Time.get_ticks_usec())
@@ -102,7 +142,7 @@ func run() -> void:
 	# relevés CPU renouvelés uniquement, absence de temps CPU de chargement et cohérence CSV.
 	sortie.clear()
 	var code := OS.execute(OS.get_executable_path(), [
-		"--headless", "--path", base, "--script", "mesure_performances.gd", "--quit-after", "3000",
+		"--headless", "--path", base, "--script", "mesure_performances.gd", "--quit-after", "20000",
 		"--", "--verify", "--warmup=2", "--duree=3",
 		"--out=" + json_path, "--csv=" + csv_path
 	], sortie, true)
@@ -125,13 +165,20 @@ func run() -> void:
 			check(demarrage_ms > 0.0, "temps de démarrage mesuré > 0 ms")
 			var env: Dictionary = donnees.get("environnement", {})
 			var verdict: Dictionary = donnees.get("verdict", {})
+			var params: Dictionary = donnees.get("parametres_protocole", {})
+			var par_qualite: Dictionary = verdict.get("par_qualite", {})
 			check(bool(env.get("headless", false)) and not bool(env.get("rendu_valide_gpu", true))
-				and str(verdict.get("fluidite_gpu", "")) == "NON_MESURE_HEADLESS",
-				"mode headless déclaré honnêtement (rendu_valide_gpu=false, NON_MESURE_HEADLESS)")
+				and str(verdict.get("fluidite_gpu", "")) == "NON_MESURE_HEADLESS"
+				and par_qualite.has("Moyenne")
+				and str(par_qualite["Moyenne"].get("fluidite_gpu", "")) == "NON_MESURE_HEADLESS"
+				and is_equal_approx(float(params.get("phase_marche_s", 0.0)), Mesure.PHASE_MARCHE_S)
+				and is_equal_approx(float(params.get("phase_rotation_s", 0.0)), Mesure.PHASE_ROTATION_S),
+				"mode headless déclaré honnêtement avec verdict par qualité et phases temporelles")
 			var mesures: Array = donnees.get("mesures", [])
 			check(mesures.size() == 4, "4 scénarios mesurés dans le rapport")
 			var coherent := mesures.size() == 4
 			var chauffe_ok := mesures.size() == 4
+			var heures_ok := mesures.size() == 4
 			var cpu_renouveles_ok := mesures.size() == 4
 			var sans_chargement := mesures.size() == 4
 			for m in mesures:
@@ -151,6 +198,9 @@ func run() -> void:
 				coherent = coherent and float(m.memoire.pic_max_mo) > 0.0
 
 				chauffe_ok = chauffe_ok and float(m.get("duree_chauffe_reelle_s", 0.0)) >= Mesure.CHAUFFE_MIN_S
+				var h_deb := str(m.get("heure_virtuelle", ""))
+				var h_fin := str(m.get("heure_virtuelle_fin", ""))
+				heures_ok = heures_ok and h_deb.length() == 5 and ":" in h_deb and h_fin.length() == 5 and ":" in h_fin
 
 				cpu_renouveles_ok = cpu_renouveles_ok \
 					and int(proc.echantillons) >= Mesure.ECHANTILLONS_CPU_MIN \
@@ -180,6 +230,7 @@ func run() -> void:
 					sans_chargement = false
 			check(coherent, "percentiles monotones et mémoire positive pour chaque scénario")
 			check(chauffe_ok, "chaque scénario chauffe au moins 1,5 s réelle en plus de --warmup")
+			check(heures_ok, "heures virtuelles de début et de fin consignées pour chaque scénario")
 			check(cpu_renouveles_ok, "--duree=3 produit au moins 2 relevés CPU renouvelés (sans doublons par trame)")
 			check(sans_chargement, "aucun temps CPU de chargement n'entre dans le rapport (cpu_process_ms et cpu_physics_ms)")
 

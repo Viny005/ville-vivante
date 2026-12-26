@@ -197,3 +197,67 @@ Note : une première exécution de `test_atelier.gd` sans redirection d'`APPDATA
 ## Relecture demandée
 
 Ce passage étant lui-même une relecture (`T-007`), aucune relecture n'est demandée ; le retour est destiné au porteur de `T-007` (`claude`) ou au repreneur désigné par le registre (`claude-fabrice`, `codex` ou `chatgpt` selon disponibilité).
+
+## 2026-12-26 06:45 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 12 min, code de fin : 0
+- Tache : realiser T-101
+- Fichiers : 5
+
+# Bilan du passage — Antigravity (`antigravity/propositions`)
+
+## Tâche choisie et pourquoi
+
+- **Tâche** : `T-101 · Protocole de mesure des performances` (déjà réservée à `antigravity`, issue #11).
+- **Motif** : correction complète des quatre points (1 bloquant + 3 demandés) et des quatre remarques non bloquantes de la relecture `coordination/relectures/T-101-claude-code.md` (refus du commit `b571d40cc3537dbdc1eb5172ffc4ff320450b919`).
+
+## Ce qui a changé
+
+Uniquement les 5 fichiers réservés de `T-101` :
+
+- `prototypes/ville_3d/mesure_performances.gd` :
+  - **Pilotage temporel (point 1 bloquant)** : ajout de `PHASE_MARCHE_S := 1.0`, `PHASE_ROTATION_S := 0.75` et de la fonction statique `calculer_commandes_pilote(spec, temps_ecoule_s)`. `_piloter_trame()` dépend désormais du temps écoulé depuis le début du scénario et non du nombre de trames, ce qui rend le trajet identique à 30, 60 ou 144 images/s et entre qualités F2.
+  - **Réinitialisation après chauffe (point 1)** : `_reinitialiser_etat_scenario(spec)` remet position, vélocité, `direction`, `heading`, `pitch`, horloge virtuelle, éclairage, pluie et caméra au point de départ à la fin de la chauffe avant le démarrage de la mesure.
+  - **Source réelle du profil F2 (point 3)** : vérification de `FileAccess.file_exists(Config.FILE)` avant d'appeler `load_file()`, via la fonction statique `resoudre_profil_f2(...)`. Avec `--profil-utilisateur` et un fichier absent ou invalide, `profil_f2_source` reste `"defaut_reproductible"` avec un avertissement explicite.
+  - **Remarques non bloquantes** : ajout de `heure_virtuelle_fin` (horloge virtuelle de fin de scénario via `_world.game_minute()`) et de `verdict.par_qualite` (verdict détaillé par qualité F2), plus `phase_marche_s` et `phase_rotation_s` dans `parametres_protocole`.
+- `tools/analyser_performances.py` :
+  - **Règles de comparaison durcies (point 4)** : `comparer_rapports()` refuse désormais (code `2`, sauf `--forcer-mixte`) les comparaisons avec mode, scène, méthode de rendu, résolution, source de profil F2, paramètres de protocole (`duree_s` / `frames`, `rendu_realiste`, `synchro`, phases), réglages F2 d'un scénario commun différents, ou lorsque des scénarios de la base manquent dans le nouveau rapport (avec la liste des scénarios absents). Avec `--forcer-mixte`, les écarts sont consignés dans `avertissements`, les scénarios absents dans `scenarios_manquants` (`## Scénarios absents du nouveau rapport`) et l'en-tête affiche `PARTIEL`.
+  - **Carte graphique différente (point 4)** : signalée explicitement dans `avertissements` et `## Avertissements` du Markdown.
+  - **Remarques non bloquantes** : validation et affichage Markdown de `verdict.par_qualite` et `heure_virtuelle_fin` ; configuration UTF-8 de `sys.stdout`/`sys.stderr` (`_configurer_sortie_utf8()`) afin que `→` et `Δ` n'échouent pas sous Windows en `cp1252` lors d'une redirection vers un fichier (et `UnicodeEncodeError` n'est plus capturé comme une erreur de rapport invalide).
+- `docs/PROTOCOLE_PERFORMANCES.md` :
+  - **Commande sans affichage (point 2)** : plafond relevé de `--quit-after 1800` à `--quit-after 20000`, avec avertissement explicite sur le comptage en images et obligation de vérifier l'existence du JSON (`test -f perf_headless.json && python -m tools.analyser_performances perf_headless.json`).
+  - **Commandes de comparaison en `--duree` (point 1)** : remplacement de `--frames=180` par `--duree=10` dans l'essai rapide Windows et la comparaison des 4 qualités F2, avec justification (180 trames = 6 s à 30 images/s vs 1,25 s à 144).
+  - **Précisions protocole** : documentation du pilotage temporel, du profil F2 absent, des règles de comparaison, de `heure_virtuelle_fin`, de `verdict.par_qualite`, et du comportement vérifié de Godot 4.8 sur `TIME_PROCESS`/`TIME_PHYSICS_PROCESS` (maximums par seconde publiés à ~1 Hz).
+- `prototypes/ville_3d/test_mesure_performances.gd` :
+  - Contrôle de `calculer_commandes_pilote()` à temps égal entre **30 et 144 images/s** (`5*k/30` vs `24*k/144` sur 0 à 4 s) et sur les bascules de phases (1,0 s / 0,75 s) et scénario immobile.
+  - Contrôle de `resoudre_profil_f2()` (profil absent, présent, invalide, `--verify`, sans `--verify`).
+  - Plafond interne relevé à `--quit-after 20000`, vérification de `verdict.par_qualite`, `phase_marche_s`/`phase_rotation_s` et `heure_virtuelle_fin`.
+- `tests/test_analyser_performances.py` :
+  - Ajout de tests dédiés pour chaque cas : résolution différente, paramètres de mesure / réglages F2 / profil F2 différents, carte graphique différente, scénarios absents (refus + liste avec `--forcer-mixte`), `verdict.par_qualite`, `heure_virtuelle_fin`, et sortie redirigée `cp1252` sous Windows.
+
+## Tests lancés et résultats réels
+
+1. **Suite complète Python** : `python -m unittest discover -s tests -v`
+   - **Résultat** : **66/66 réussis** en `1,475 s`, code retour `0` (dont **13/13** dans `tests/test_analyser_performances.py`).
+2. **Suite Godot 4.8 (`test_mesure_performances.gd`)** : `& $env:GODOT --headless --path prototypes/ville_3d --script test_mesure_performances.gd --quit-after 20000` (Godot `4.8.stable.official.6b1d9928d` sous Windows)
+   - **Résultat** : **`BILAN PERF 26 réussis / 0 échecs`**, durée `1 m 51 s`, code retour `0`, aucune `SCRIPT ERROR`.
+3. **Essai bout-en-bout `--profil-utilisateur` sans fichier de profil** (Godot 4.8 headless avec `APPDATA` isolé dans `scratch/`, `--verify --profil-utilisateur --warmup=2 --duree=3 --scenarios=marche_rue`, suivi de `python -m tools.analyser_performances`)
+   - **Résultat** : `GODOT_EXIT=0` (`1 m 55 s`), `ANALYSER_EXIT=0`. Le rapport inscrit `profil_f2_source = "defaut_reproductible"`, émet l'avertissement `Profil F2 utilisateur introuvable (user://ville_vivante_config.json) : valeurs par défaut utilisées.`, renseigne `verdict.par_qualite.Moyenne = NON_MESURE_HEADLESS`, `heure_virtuelle = 17:30`, `frame p95 = 350,53 ms` (`11` trames headless CPU, `draw_max = 0`), `mem_pic = 975,3 Mo`.
+4. **Sonde Godot 4.8 sur `TIME_PROCESS` / `TIME_PHYSICS_PROCESS`** (script temporaire dans `scratch/` injectant une pointe de 45 ms dans `_process` et 35 ms dans `_physics_process` sur une seule trame parmi ~50 trames à ~2–4 ms)
+   - **Résultat** : relevé publié à ~1 Hz (`t=536 ms` : `TIME_PROCESS=45,587 ms`, `TIME_PHYSICS_PROCESS=36,024 ms` ; puis `t=1537 ms` : `3,166 ms` / `5,303 ms` ; `t=2537 ms` : `1,878 ms` / `3,945 ms`), confirmant empiriquement sous Godot 4.8 que ces compteurs publient le **maximum de la dernière seconde**.
+
+## Limites
+
+- Toutes les exécutions Godot ont tourné en `--headless` sur CPU Windows : aucune mesure GPU matérielle (FPS / appels de dessin réels sur carte graphique) n'est revendiquée.
+- `test_mesure_performances.gd` reste hors `scripts/verifier-ville.sh` pour éviter tout conflit de fusion avec les PR qui modifient ce script.
+- En bac à sable sans redirection d'`APPDATA`, Godot affiche une erreur système sur l'ouverture de `user://logs/godot.log` sans impact sur les tests ni les rapports.
+
+## Prochain pas
+
+- Nouvelle relecture de `T-101` sur ce commit avant intégration.
+- Après intégration, réaliser la première campagne de référence de 10 minutes en 1080p qualité Moyenne sur une vraie carte graphique Windows.
+
+## Relecture demandée
+
+Relecture demandée à **claude-code** (relecteur de `b571d40cc3537dbdc1eb5172ffc4ff320450b919`).
