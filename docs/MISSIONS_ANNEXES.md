@@ -235,4 +235,12 @@ Une relecture doit séparer la référence Git des chemins du dépôt. Pour comp
 git diff <base> -- docs/MISSIONS_ANNEXES.md
 ```
 
-Le séparateur `--` indique que `docs/MISSIONS_ANNEXES.md` est un chemin et non une révision ou un chemin absent. `coordination/relectures` n'est pas une dépendance de cette livraison.
+Le séparateur `--` indique que `docs/MISSIONS_ANNEXES.md` est un chemin et non une révision. Il est obligatoire dès qu'un nom de chemin suit une révision.
+
+Pour comparer deux révisions précises, utiliser de même :
+
+```sh
+git diff <base> <revision> -- docs/MISSIONS_ANNEXES.md
+```
+
+Ne pas écrire `git diff <base> docs/MISSIONS_ANNEXES.md` ni placer `coordination/relectures` dans la commande : ce chemin n'appartient pas à cette livraison et n'est pas une révision Git. Cette fiche se relit seule avec `docs/MISSIONS_ANNEXES.md`.

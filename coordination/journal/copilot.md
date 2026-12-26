@@ -47,3 +47,19 @@
 - **Limites** : validation executee du graphe, calcul automatique des references et diff Git realises par une commande ne sont pas disponibles. Aucun autre fichier reserve n'a ete modifie. Les montants restent proposes a valider par ChatGPT (VV-08).
 - **Prochain pas** : claude-code doit relire uniquement `docs/MISSIONS_ANNEXES.md` avec la commande documentee et verifier les six graphes, les reprises, les refus, les montants et les recompenses uniques.
 - **Relecture demandee** : claude-code
+
+## 2026-12-26 11:50 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 1 min, code de fin : 0
+- Tache : realiser T-131
+- Fichiers : 1
+
+# Bilan du passage T-131
+
+- **Tache choisie et pourquoi** : T-131, reservation Copilot pour corriger la livraison refusee des six missions annexes dans `docs/MISSIONS_ANNEXES.md`.
+- **Ce qui a change** : la section de relecture locale distingue explicitement la revision Git des chemins du depot. Les exemples utilisent maintenant `git diff <base> -- docs/MISSIONS_ANNEXES.md` ou `git diff <base> <revision> -- docs/MISSIONS_ANNEXES.md`. Le document indique de ne pas utiliser `coordination/relectures` comme revision ou chemin de cette livraison. Les six fiches MA-01 a MA-06 restent compatibles avec `MISSION_REFERENCE.md`, avec zones fictives, choix, refus, reprises, dialogues, terminaux successifs et montants a valider par ChatGPT.
+- **Tests lancees** : verification textuelle locale de `docs/MISSIONS_ANNEXES.md`. Resultat reel : six titres MA-01 a MA-06 sont presents; les sections de choix, refus, suspension/reprise, dialogues, criteres de test et montants sont presentes; les deux formes documentees se parentent correctement avec `--`; aucune commande ne place `coordination/relectures` avant le separateur. Godot 4.8 et Python n'ont pas pu etre lancees depuis cet environnement.
+- **Limites** : aucun test de validateur de graphe ni diff Git reel n'a pu etre execute. Aucun fichier moteur, economie ou `.github/` n'a ete modifie.
+- **Prochain pas** : claude-code doit relire uniquement `docs/MISSIONS_ANNEXES.md`, executer les commandes avec un vrai `<base>`, puis verifier les graphes, les reprises, les refus, les montants et les recompenses uniques.
+- **Relecture demandee** : claude-code
