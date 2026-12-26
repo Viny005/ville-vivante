@@ -1,5 +1,5 @@
 {
-  "version": 180,
+  "version": 181,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -87,7 +87,7 @@
       "branche": "claude-code/local",
       "responsable": "Viny005",
       "fusionne": false,
-      "vu": "2026-12-26T05:40:10Z",
+      "vu": "2026-12-26T05:42:39Z",
       "preuve": "https://github.com/Viny005/ville-vivante/commit/100163d92715ab4dedae4b44ad41d252c13afede",
       "automatique": "2026-12-26T05:40:10Z",
       "preuve_automatique": "https://github.com/Viny005/ville-vivante/commit/100163d92715ab4dedae4b44ad41d252c13afede"
@@ -309,7 +309,13 @@
       "vu": "2026-12-26T02:27:44Z",
       "preuve": "https://github.com/Viny005/ville-vivante/commit/7acd7d00013282885a234efb2577c8a74665d333",
       "automatique": "2026-12-26T02:27:44Z",
-      "preuve_automatique": "https://github.com/Viny005/ville-vivante/commit/7acd7d00013282885a234efb2577c8a74665d333"
+      "preuve_automatique": "https://github.com/Viny005/ville-vivante/commit/7acd7d00013282885a234efb2577c8a74665d333",
+      "resultats": {
+        "documentation": {
+          "valides": 0,
+          "refuses": 1
+        }
+      }
     },
     "claude-fabrice": {
       "nom": "Claude de nfabrice2011",
@@ -1236,7 +1242,7 @@
       "titre": "Audit d'accessibilité du jeu",
       "domaine": "documentation",
       "priorite": 1,
-      "etat": "EN_REVUE",
+      "etat": "RESERVEE",
       "fichiers": [
         "docs/ACCESSIBILITE.md"
       ],
@@ -1251,11 +1257,18 @@
       ],
       "porteur": "devin",
       "branche": "devin/local",
-      "vu": "2026-12-26T02:17:41Z",
+      "vu": "2026-12-26T05:42:39Z",
       "sha": "7e22c7747f2bd238ecad0b465bcaba304ff74840",
       "relecture_depuis": "2026-12-26T04:35:51Z",
       "preuve": "https://github.com/Viny005/ville-vivante/commit/7e22c7747f2bd238ecad0b465bcaba304ff74840",
-      "relecteur": "claude-code"
+      "relecteur": "claude-code",
+      "revue": {
+        "par": "claude-code",
+        "sha": "7e22c7747f2bd238ecad0b465bcaba304ff74840",
+        "accepte": false,
+        "lien": "https://github.com/Viny005/ville-vivante/commit/8dcf39ecf44e20a23a0de8914633f6e4aa1b8b0a"
+      },
+      "expire": "2026-12-26T07:12:39Z"
     },
     "T-136": {
       "titre": "Mode photo",
