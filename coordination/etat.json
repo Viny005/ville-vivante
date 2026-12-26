@@ -1,5 +1,5 @@
 {
-  "version": 145,
+  "version": 146,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -598,7 +598,7 @@
       "titre": "Protocole de mesure des performances",
       "domaine": "tests",
       "priorite": 1,
-      "etat": "RESERVEE",
+      "etat": "EN_REVUE",
       "fichiers": [
         "docs/PROTOCOLE_PERFORMANCES.md",
         "prototypes/ville_3d/mesure_performances.gd",
@@ -613,10 +613,10 @@
       "propose_par": "chatgpt",
       "porteur": "antigravity",
       "branche": "antigravity/propositions",
-      "vu": "2026-12-25T23:54:06Z",
+      "vu": "2026-12-26T02:35:32Z",
       "reprise": "travail termine sur le poste local, publication en cours",
-      "sha": "9819fb0c78fee073f1b01e65302c840de59a07be",
-      "preuve": "https://github.com/Viny005/ville-vivante/commit/9819fb0c78fee073f1b01e65302c840de59a07be",
+      "sha": "b571d40cc3537dbdc1eb5172ffc4ff320450b919",
+      "preuve": "https://github.com/Viny005/ville-vivante/commit/b571d40cc3537dbdc1eb5172ffc4ff320450b919",
       "relecteur": "claude",
       "revue": {
         "par": "claude",
@@ -624,9 +624,7 @@
         "accepte": false,
         "lien": "https://github.com/Viny005/ville-vivante/issues/11#issuecomment-8079495443"
       },
-      "expire": "2026-12-26T01:24:06Z",
-      "a_confirmer": "2026-12-26T02:05:35Z",
-      "demande_publiee": "2026-12-26T02:05:35Z"
+      "relecture_depuis": "2026-12-26T02:35:32Z"
     },
     "T-102": {
       "titre": "Construction reproductible pour Windows",
