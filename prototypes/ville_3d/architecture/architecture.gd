@@ -73,18 +73,21 @@ func _facade(nom: String, teinte: Color) -> ShaderMaterial:
 		_facades[cle] = matiere
 	return _facades[cle]
 
-func _vitre(nom: String, zone: String) -> ShaderMaterial:
-	var cle := nom+":"+zone
+func _vitre(nom: String, zone: String, modele: String) -> ShaderMaterial:
+	# Le secteur règle l'éclairage, le modèle règle l'aspect : le secteur des
+	# bureaux compte aussi des immeubles ordinaires et des boutiques.
+	var special := "tour" if modele=="tour_bureaux_vitree" else "villa" if modele.begins_with("villa") else ""
+	var cle := nom+":"+zone+("" if special.is_empty() else ":"+special)
 	if not _vitres.has(cle):
 		var matiere := ShaderMaterial.new()
 		matiere.shader = INTERIEUR if nom=="interieur" else VITRE
 		if nom=="interieur":
-			matiere.set_shader_parameter("boutique",1.0 if zone=="commerces" else 0.0)
+			matiere.set_shader_parameter("boutique",1.0 if special.is_empty() else 0.0)
 		elif nom=="vitre_c":
 			matiere.set_shader_parameter("lumiere",Color("#dfe8ff"))
 		if nom!="interieur":
 			# La tour de bureaux est vitrée d'un seul tenant, sans fenêtre par logement.
-			matiere.set_shader_parameter("trame",1.0 if zone=="bureaux" else 0.0)
+			matiere.set_shader_parameter("trame",1.0 if special=="tour" else 0.0)
 		matiere.set_shader_parameter("allumage",0.0)
 		matiere.set_shader_parameter("detail",_detail)
 		_vitres[cle] = matiere
@@ -197,7 +200,7 @@ func _habiller(noeud: Node, teinte: Color, zone: String, modele: String) -> void
 			if TEXTUREES.has(nom):
 				matiere = _facade(nom,teinte if nom=="mur" else TEINTES.get(nom,Color.WHITE))
 			elif nom in VITRES or nom=="interieur":
-				matiere = _vitre(nom,zone)
+				matiere = _vitre(nom,zone,modele)
 			elif nom=="feuille":
 				matiere = _feuille(source,modele,noeud.mesh.get_aabb())
 			elif nom=="panneau":
