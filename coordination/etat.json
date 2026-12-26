@@ -1,5 +1,5 @@
 {
-  "version": 217,
+  "version": 218,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -1199,7 +1199,7 @@
       "titre": "Six missions annexes originales écrites",
       "domaine": "documentation",
       "priorite": 2,
-      "etat": "RESERVEE",
+      "etat": "EN_REVUE",
       "fichiers": [
         "docs/MISSIONS_ANNEXES.md"
       ],
@@ -1214,18 +1214,17 @@
       ],
       "porteur": "copilot",
       "branche": "copilot/missions-annexes",
-      "vu": "2026-12-26T10:36:54Z",
-      "sha": "adbd65447307892c71357145d3aaa33c1b28040f",
-      "relecture_depuis": "2026-12-26T09:56:53Z",
-      "preuve": "https://github.com/Viny005/ville-vivante/commit/adbd65447307892c71357145d3aaa33c1b28040f",
+      "vu": "2026-12-26T10:51:38Z",
+      "sha": "0ffde670c08b1109dc3e55bec7fb041e2ee43e07",
+      "relecture_depuis": "2026-12-26T10:51:38Z",
+      "preuve": "https://github.com/Viny005/ville-vivante/commit/0ffde670c08b1109dc3e55bec7fb041e2ee43e07",
       "relecteur": "claude-code",
       "revue": {
         "par": "claude-code",
         "sha": "adbd65447307892c71357145d3aaa33c1b28040f",
         "accepte": false,
         "lien": "https://github.com/Viny005/ville-vivante/commit/ba40b62196c95f8aff90b1217631e192854aab4f"
-      },
-      "expire": "2026-12-26T12:06:54Z"
+      }
     },
     "T-132": {
       "titre": "Revue de sécurité des scripts et des contrôles GitHub",
