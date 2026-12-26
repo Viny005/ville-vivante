@@ -14,6 +14,8 @@ réellement nommée « origin/nom » : refs/heads/origin/nom). Un nom que le dis
 n'a pas est cherché en local, avec un avertissement : un commit ou une branche
 jamais envoyée conviennent, une branche de suivi est refusée. Avec --sans-fetch,
 seules les références locales servent, la branche de suivi avant la branche locale.
+Chaque référence est un nom Git valide : la syntaxe des refspecs et des
+expressions de révision n'est pas acceptée.
 
 Les fusions sont calculées en mémoire (git merge-tree). Avec --suite, le résultat
 est posé dans un dossier temporaire, contrôlé, puis effacé. Aucune branche, locale
@@ -26,6 +28,7 @@ l'outil ou de ses arguments, 3 suite en échec.
 """
 import argparse
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -57,7 +60,7 @@ class Depot:
     def locale(self, *refs):
         """Rend le commit de la première référence locale qui existe, ou None."""
         for ref in refs:
-            r = self.git("rev-parse", "--verify", "--quiet", f"{ref}^{{commit}}", verifier=False)
+            r = self.git("rev-parse", "--verify", "--quiet", "--end-of-options", f"{ref}^{{commit}}", verifier=False)
             if r.returncode == 0:
                 return r.stdout.strip()
         return None
@@ -85,6 +88,10 @@ class Depot:
             locales = ([suivi + nom] if suivi else []) + [nom]
         quoi = f"pull request {numero}" if pr else f"« {nom} »"
 
+        # Le fetch doit recevoir exactement un nom de source, jamais une refspec.
+        if self.git("check-ref-format", source, verifier=False).returncode:
+            raise RuntimeError(f"{quoi} : nom de référence invalide")
+
         if not (recuperer and self.distant):
             sha = self.locale(*locales)
             if sha is None:
@@ -92,6 +99,7 @@ class Depot:
             return sha
         # --refmap= : seul FETCH_HEAD est écrit, aucune branche de suivi ne bouge.
         r = self.git("-c", f"remote.{self.distant}.followRemoteHEAD=never", "fetch", "--quiet", "--no-tags",
+                     "--no-prune", "--no-prune-tags", "--no-recurse-submodules",
                      "--refmap=", self.distant, source, verifier=False)
         if r.returncode == 0:
             return self.git("rev-parse", "--verify", "FETCH_HEAD^{commit}").stdout.strip()
@@ -106,7 +114,7 @@ class Depot:
         sha = None if pr or traduit else self.locale(nom)
         if sha is None:
             raise RuntimeError(f"{quoi} introuvable sur « {self.distant} »" + (f" (cherché : {source})" if traduit else ""))
-        complet = self.git("rev-parse", "--symbolic-full-name", nom, verifier=False).stdout.strip()
+        complet = self.git("rev-parse", "--verify", "--symbolic-full-name", "--end-of-options", nom, verifier=False).stdout.strip()
         if complet.startswith("refs/remotes/"):
             raise RuntimeError(f"{quoi} est une branche de suivi ({complet}), que « {self.distant} » ne peut pas"
                                " confirmer ; --sans-fetch pour s'en tenir aux références locales")
@@ -117,10 +125,19 @@ class Depot:
         """Fusion en mémoire. Rend (arbre, fichiers en conflit)."""
         # -z : noms séparés par NUL, sans guillemets ni échappements pour les accents.
         r = self.git("merge-tree", "--write-tree", "--name-only", "--no-messages", "-z", base, tete, verifier=False)
-        champs = [c for c in r.stdout.split("\0") if c.strip()]
-        if r.returncode not in (0, 1) or not champs:
+        # Ne jamais normaliser un nom de fichier : les espaces peuvent être le nom entier.
+        champs = r.stdout.split("\0")
+        if r.returncode not in (0, 1):
             raise RuntimeError(f"git merge-tree : {r.stderr.strip()}")
-        return champs[0].strip(), champs[1:] if r.returncode else []
+        if not champs or not re.fullmatch(r"[0-9a-f]{40}|[0-9a-f]{64}", champs[0]):
+            raise RuntimeError("git merge-tree : arbre du résultat invalide")
+        conflits = [c for c in champs[1:] if c != ""]
+        # En cas de sortie inattendue, échouer plutôt que fabriquer un commit propre.
+        if r.returncode == 1 and not conflits:
+            raise RuntimeError("git merge-tree : conflit signalé sans liste de fichiers")
+        if r.returncode == 0 and conflits:
+            raise RuntimeError("git merge-tree : liste de conflits inattendue")
+        return champs[0], conflits
 
     def commit(self, arbre, parents, message):
         args = ["commit-tree", arbre, "-m", message]

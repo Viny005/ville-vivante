@@ -67,6 +67,28 @@ class EssaiFusionTests(Labo):
         self.assertIsNone(etapes[2]["conflits"])
         self.assertIsNone(final)
 
+    def test_conflit_nom_de_fichier_compose_d_espaces(self):
+        # Certains systèmes de fichiers (dont Windows) interdisent ce nom.
+        try:
+            self.branche("espace-base", "tronc", " ", "base\n")
+        except OSError as e:
+            self.skipTest(f"ce système de fichiers refuse le nom : {e}")
+        self.branche("espace-a", "espace-base", " ", "a\n")
+        self.branche("espace-b", "espace-base", " ", "b\n")
+        etapes, final = rejouer(self.depot, self.depot.resoudre("espace-base", False),
+                                self.tetes("espace-a", "espace-b", "quartier"))
+        self.assertEqual([e["conflits"] for e in etapes], [[], [" "], None])
+        self.assertIsNone(final)
+        self.assertEqual(paires(self.depot, self.tetes("espace-a", "espace-b")),
+                         [("espace-a", "espace-b", [" "])])
+
+    def test_conflit_sans_liste_ne_peut_pas_creer_un_commit(self):
+        faux = SimpleNamespace(returncode=1, stdout="a" * 40 + "\0", stderr="")
+        with mock.patch.object(self.depot, "git", return_value=faux):
+            with self.assertRaisesRegex(RuntimeError, "conflit signalé sans liste"):
+                self.depot.fusionner("a", "b")
+
+
     def test_branche_empilee_passe_avec_un_commit_de_fusion(self):
         etapes, final = rejouer(self.depot, self.base(), self.tetes("vehicules", "patrouille"), "merge")
         self.assertEqual([e["conflits"] for e in etapes], [[], []])
@@ -305,6 +327,21 @@ class DistantTests(Labo):
         self.assertEqual(self.lancer("vehicules", "7", "--suite", "--godot", str(self.faux["godot-ok"]))[0], 0)
         self.assertEqual(self.etat(), avant)
         self.assertNotEqual(self.sha("origin/vehicules", self.clone), neufs[0])
+
+    def test_references_invalides_ne_modifient_pas_les_refs(self):
+        avant = self.etat()
+        invalides = ("refs/heads/vehicules:refs/heads/essai",
+                     "refs/heads/*", "refs/heads/vehicules~1", "refs/heads/../essai")
+        for nom in invalides:
+            for recuperer in (True, False):
+                with self.subTest(nom=nom, recuperer=recuperer):
+                    with self.assertRaisesRegex(RuntimeError, "nom de référence invalide"):
+                        self.depot.resoudre(nom, recuperer)
+                    self.assertEqual(self.etat(), avant)
+            code, sortie, erreurs = self.lancer(nom)
+            self.assertEqual((code, sortie), (2, ""))
+            self.assertIn("nom de référence invalide", erreurs)
+            self.assertEqual(self.etat(), avant)
 
     def test_fichier_accentue_en_conflit(self):
         self.assertEqual(self.depot.fusionner(self.sha("moto"), self.sha("taxi"))[1], ["véhicule.txt"])
