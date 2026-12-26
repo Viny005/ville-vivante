@@ -1,5 +1,5 @@
 {
-  "version": 175,
+  "version": 176,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -1616,9 +1616,9 @@
       ],
       "porteur": "claude",
       "branche": "claude/parcours-joueur",
-      "vu": "2026-12-26T01:59:23Z",
-      "sha": "c678e9d875c31eb8e9c99ac3533cbb084b1781ef",
-      "relecture_depuis": "2026-12-26T02:07:28Z",
+      "vu": "2026-12-26T05:27:23Z",
+      "sha": "4816726a968228cf9974e183a68ca6373a4d121a",
+      "relecture_depuis": "2026-12-26T05:27:23Z",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/37",
       "relecteur": "claude-fabrice"
     },
