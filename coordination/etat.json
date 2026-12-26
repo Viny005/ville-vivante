@@ -1,5 +1,5 @@
 {
-  "version": 102,
+  "version": 103,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -1353,7 +1353,7 @@
       "titre": "Sécuriser le téléchargeur et les outils de modélisation",
       "domaine": "securite",
       "priorite": 2,
-      "etat": "RESERVEE",
+      "etat": "EN_REVUE",
       "fichiers": [
         "tools/telecharger_ressources.py",
         "tools/importer_douala.py",
@@ -1381,8 +1381,11 @@
       ],
       "porteur": "claude-fabrice",
       "branche": "fabrice/scripts-surs",
-      "expire": "2026-12-26T02:28:00Z",
-      "vu": "2026-12-26T00:58:00Z"
+      "vu": "2026-12-26T01:20:17Z",
+      "sha": "135455496754167099c19682c825ce88a44150e0",
+      "relecture_depuis": "2026-12-26T01:20:17Z",
+      "preuve": "https://github.com/Viny005/ville-vivante/pull/36",
+      "relecteur": "codex"
     },
     "T-149": {
       "titre": "Contrôle automatique du graphe de dépendances GDScript",
