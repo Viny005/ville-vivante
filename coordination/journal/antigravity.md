@@ -261,3 +261,61 @@ Uniquement les 5 fichiers réservés de `T-101` :
 ## Relecture demandée
 
 Relecture demandée à **claude-code** (relecteur de `b571d40cc3537dbdc1eb5172ffc4ff320450b919`).
+
+## 2026-12-26 06:58 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 12 min, code de fin : 0
+- Tache : relire T-015
+- Fichiers : 1
+
+# Bilan du passage — Antigravity (`antigravity/propositions`)
+
+## Tâche choisie et pourquoi
+
+- **Mission imposée par la consigne** : relecture de la tâche `T-015` (« Missions dans F2, manette, écrans Gens et Sac », PR #15, branche `claude/project-thread-u0pwup`, commit `39270c0d1844b7213d005a999d7efa930c54be74`, porteur `claude`).
+- **Critère vérifié** : « Conflits avec T-005 et T-007 résolus, tests réussis », ainsi que l'audit complet du diff (50 fichiers, +2 271 / -182 lignes), des suites automatisées et des captures visuelles publiées.
+
+## Ce qui a changé
+
+Aucun fichier de code du jeu ni aucun fichier réservé par un autre agent n'a été modifié. Seuls les fichiers de relecture et de fin de passage ont été écrits :
+
+- `coordination/relectures/T-015-antigravity.md` : relecture détaillée de `T-015` (`39270c0d1844b7213d005a999d7efa930c54be74`) documentant :
+  1. Le **critère non rempli** : la branche est encore basée sur `65a9994` / `6b97610` (PR #4) et n'intègre ni `T-005` ni `T-007` ; les conflits attendus avec les PR #5 et #7 ne sont pas résolus.
+  2. **Trois défauts fonctionnels / de contrat reproduits sous Godot 4.8** :
+     - Crash (`SCRIPT ERROR: Invalid access to property or key 'identity' on a base object of type 'Nil'` à chaque image dans `monde_interface.gd:536`) lors de l'ouverture de l'écran `Gens` après `relations.restore()` d'une sauvegarde contenant un passant supprimé dans F2 (en suivant l'ordre documenté `restore()` après `apply_modules()`).
+     - Contournement de la restriction de protagoniste (`qui="1"`) : après changement de personnage (`C`), `missions.choisir()` laisse l'appel entrant en place et `world.action_use()` / `mission_libre.accept()` laissent le protagoniste 0 accepter une mission réservée au protagoniste 1 (`ouverte_p0=false` → `owner=0`).
+     - Rappel d'un appel reporté (`R`) après 3 heures de jeu (`RAPPEL = 180` min) inopérant : à `+200` min, `suivante == mission` dans `monde_interface.gd:actualiser_missions()`, aucune annonce ne se déclenche et `reportee` reste `true`.
+  3. Des remarques mineures (absence de retour visuel téléphone fermé si objet manquant/sac plein, ordre `recevoir`/`retirer` en sac plein, téléphone posable au sol sans texture d'écran, libellés manette PlayStation dans les menus, chevauchement `X Saluer Armand` sur `jeu-choix-manette.jpg`, « Rejoindre » silencieux pendant une mission, mention « quinze pages » dans `README.md`).
+- `.agent/verdict.txt` : `refuse`.
+- `.agent/commit.txt` : ligne de commit en français.
+- `.agent/bilan.md` : présent bilan.
+
+## Tests lancés et résultats réels
+
+Exécutés dans la copie `.agent/relecture` au commit `39270c0d1844b7213d005a999d7efa930c54be74` (Godot `4.8.stable.official.6b1d9928d` sous Windows, cache `.godot` copié depuis le dépôt local car aucun nouvel asset binaire n'est ajouté dans `prototypes/ville_3d/`, `APPDATA` redirigé vers `scratch/`) :
+
+1. `python -m unittest discover -s tests -v` : **53/53 réussis** (`1,316 s`), code 0.
+2. `python -m tools.akwa` : **5 missions validées**, code 0.
+3. `node --test prototypes/akwa/tests/mission.test.js` : **17/17 réussis**, code 0.
+4. `test_atelier_missions.gd -- --verify` : **79 réussis / 0 échecs**, 0 `SCRIPT ERROR`, code 0.
+5. `test_atelier.gd -- --verify` : **63 réussis / 0 échecs**, 0 `SCRIPT ERROR`, code 0.
+6. `interface/test_interface.gd` : **34 contrôles / 0 échec**, 0 `SCRIPT ERROR`, code 0.
+7. `test_pedestrians.gd` : **25 réussis / 0 échecs**, 0 `SCRIPT ERROR`, code 0.
+8. `verify.gd -- --verify` : **28 réussis / 0 échecs**, 0 `SCRIPT ERROR`, code 0.
+9. `test_config.gd -- --verify` : **23 réussis / 0 échecs**, 0 `SCRIPT ERROR`, code 0.
+10. Sondes ciblées `probe_t015.gd` et `probe2_t015.gd` (hors dépôt, dans `scratch/`) : reproduisent les 3 défauts fonctionnels bloquants ainsi que l'absence de retour visuel téléphone fermé si objet manquant.
+11. Inspection visuelle directe de 7 captures de `docs/visuels/interface/` (`jeu-sac.jpg`, `jeu-gens.jpg`, `atelier-missions.jpg`, `atelier-passants.jpg`, `jeu-parler-manette.jpg`, `jeu-choix-manette.jpg`, `jeu-appel-en-cours.jpg`).
+
+## Limites
+
+- Les suites de `scripts/verifier-ville.sh` hors périmètre direct de la PR (`test_city_conditions.gd`, `test_traffic.gd`, `test_incidents.gd`, `test_encounters.gd`, `test_weather.gd`, `test_rendu.gd`, `test_banc.gd`, `test_architecture.gd`, `test_realisme.gd`, `residents/test_residents.gd`, `residents/test_tarifs.gd`) n'ont pas été relancées dans ce créneau de 25 minutes.
+- Toutes les exécutions Godot ont tourné en `--headless` (aucun test sur vraie manette physique ni sur carte graphique matérielle).
+
+## Prochain pas
+
+- Attendre l'intégration des dépendances `T-005` et `T-007`, résoudre les conflits de `T-015` sur cette base, corriger les trois défauts bloquants relevés dans `coordination/relectures/T-015-antigravity.md` avec leurs contrôles dédiés dans `test_atelier_missions.gd`, puis soumettre un nouveau commit à relecture.
+
+## Relecture demandée
+
+Ce passage étant lui-même une relecture (`T-015`), aucune relecture n'est demandée ; le retour est destiné au porteur (`claude`) ou au repreneur désigné par le registre après libération de la tâche.
