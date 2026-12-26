@@ -1,5 +1,5 @@
 {
-  "version": 143,
+  "version": 144,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -929,7 +929,7 @@
       "titre": "Inscrire toutes les ressources de tiers au registre",
       "domaine": "documentation",
       "priorite": 2,
-      "etat": "RESERVEE",
+      "etat": "PRETE",
       "fichiers": [
         "ressources/registre.json"
       ],
@@ -940,7 +940,7 @@
       "criteres": "Une fiche par ressource de RESSOURCES_TIERCES.md, avec source, version et empreinte, contrôlée par un test",
       "issue": "https://github.com/Viny005/ville-vivante/pull/20",
       "propose_par": "claude",
-      "generation": 3,
+      "generation": 4,
       "contributeurs": [
         "copilot",
         "devin"
@@ -948,13 +948,12 @@
       "branche": "devin/local",
       "vu": "2026-12-26T02:22:00Z",
       "ecartes": [
-        "copilot"
+        "copilot",
+        "devin"
       ],
-      "blocage": "RESSOURCES_TIERCES.md absent du checkout et commandes shell locales refusees",
-      "reprise": "rien de commence",
-      "dernier_porteur": "copilot",
-      "porteur": "devin",
-      "expire": "2026-12-26T03:52:00Z"
+      "blocage": "commandes shell locales refusees — impossible de calculer les empreintes SHA-256 des fichiers ni de lancer le test de verification",
+      "reprise": "commit 7acd7d00013282885a234efb2577c8a74665d333",
+      "dernier_porteur": "devin"
     },
     "T-127": {
       "titre": "Conduite jouable d'une voiture",
