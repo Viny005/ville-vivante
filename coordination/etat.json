@@ -1,5 +1,5 @@
 {
-  "version": 74,
+  "version": 75,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -1245,7 +1245,7 @@
       "titre": "Contrôle des dépendances entre les scripts du jeu",
       "domaine": "tests",
       "priorite": 2,
-      "etat": "RESERVEE",
+      "etat": "EN_REVUE",
       "fichiers": [
         "tools/dependances_gd.py",
         "tools/dependances_connues.json",
@@ -1262,17 +1262,17 @@
       ],
       "porteur": "claude-fabrice",
       "branche": "fabrice/dependances",
-      "vu": "2026-12-26T00:08:08Z",
-      "sha": "1b981ae4bf85364b93c51849ce1387bff830e2fa",
+      "vu": "2026-12-26T00:46:27Z",
+      "sha": "bb221368590ae4faeac933a2b4292a80fd5ca28b",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/29",
-      "relecteur": "chatgpt",
+      "relecteur": "codex",
       "revue": {
         "par": "claude",
         "sha": "1b981ae4bf85364b93c51849ce1387bff830e2fa",
         "accepte": false,
         "lien": "https://github.com/Viny005/ville-vivante/pull/29#issuecomment-8079753426"
       },
-      "expire": "2026-12-26T01:38:08Z"
+      "relecture_depuis": "2026-12-26T00:46:27Z"
     },
     "T-147": {
       "titre": "Durcir la surveillance et les essais demandés",
