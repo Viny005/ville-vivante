@@ -15,7 +15,7 @@ La personne qui contribue copie ce texte dans chaque pull request, **depuis son 
 > J'accepte l'accord de contribution de Ville Vivante pour le contenu de cette pull request.
 >
 > 1. J'ai créé ce contenu, seul ou avec une IA que j'ai dirigée, ou j'ai le droit de le proposer. Les ressources de tiers et l'usage d'une IA sont signalés.
-> 2. J'accorde à Merveil Kamadjou une licence non exclusive, gratuite et irrévocable, pour le monde entier et pour toute la durée légale de protection des droits.
+> 2. J'accorde à Merveil Kamadjou une licence non exclusive, gratuite et irrévocable, pour le monde entier et pour toute la durée légale de protection des droits. Elle ne couvre pas les ressources de tiers signalées dans cette pull request, qui restent sous leur propre licence.
 > 3. Cette licence couvre séparément le droit de reproduire ce contenu, le droit de le modifier et de l'adapter, le droit de le distribuer, de le louer et de le vendre, le droit de le communiquer au public, y compris en ligne, et le droit d'autoriser des tiers à exercer ces droits pour le jeu, ses suites, ses adaptations et sa promotion.
 > 4. Je reste l'auteur de ce contenu et peux demander à figurer dans les crédits, sous le nom de mon choix.
 > 5. Je ne reçois aucun droit sur le reste du projet et n'attends pas de rémunération, sauf accord écrit distinct.
