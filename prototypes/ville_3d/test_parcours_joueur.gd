@@ -23,6 +23,8 @@ var temoin := Temoin.new()
 var passed := 0
 var failed := 0
 var fini := false
+var clock_minute := 0   ## heure du jeu et image au départ des longs trajets
+var clock_frame := 0
 
 func check(ok: bool, message: String) -> void:
     if ok:
@@ -34,6 +36,12 @@ func check(ok: bool, message: String) -> void:
         printerr("ERROR: ",message)
 
 func _initialize() -> void:
+    # Sans cette option, la scène lirait puis écraserait le profil du joueur.
+    if not "--verify" in OS.get_cmdline_user_args():
+        printerr("ERROR: lancer avec « -- --verify », pour protéger le profil enregistré")
+        fini = true
+        quit(1)
+        return
     OS.add_logger(temoin)
     call_deferred("run")
 
@@ -183,6 +191,9 @@ func arrival() -> void:
 func call_and_rain() -> void:
     await press(KEY_TAB)
     check(world.phone_panel.visible and not paused,"téléphone ouvert sans pause")
+    await press(KEY_R)
+    check(not world.phone_open and world.mission.stage=="incoming" and world.message_label.text.contains("Appel manqué"),"appel remis à plus tard avec R")
+    await press(KEY_TAB)
     await press(KEY_E)
     check(world.mission.stage=="tour" and world.mission.owner==0 and world.marker.visible,"appel accepté, repère affiché")
     await press(KEY_TAB)
@@ -204,6 +215,12 @@ func call_and_rain() -> void:
         d.day_minutes = 120)
     check(not world.config_editor.visible and world.mission.stage=="tour" and world.actor().position.distance_to(before)<.5 and absi(world.game_minute()-minute)<=1,"réglages appliqués sans perdre mission, position ni heure")
     check(world.weather_state.label=="Orage" and world.rain_visual.visible and world.city.wetness>.4,"orage visible, chaussée mouillée")
+    clock_minute = world.game_minute()
+    clock_frame = Engine.get_physics_frames()
+    var close := await go(place.bind("tour"),4.0)
+    var gap: float = Vector2(world.actor().position.x-place("tour").x,world.actor().position.z-place("tour").z).length()
+    await press(KEY_E)
+    check(close and gap>float(world.mission.textes.rayon) and world.mission.stage=="tour" and world.hint_label.text.is_empty(),"repère encore trop loin à %.1f m" % gap)
     check(await go(place.bind("tour"),2.0),"rue traversée sous la pluie jusqu'à la tour")
     check(world.hint_label.text.begins_with("E"),"invite à examiner le repère")
     await press(KEY_E)
@@ -231,6 +248,11 @@ func greeting() -> void:
 func other_person() -> void:
     var me = world.actor()
     check(await go(place.bind("portail"),2.0),"retour à pied jusqu'au portail")
+    # Personne n'a touché à l'heure depuis l'orage : elle a avancé seule.
+    var expected: float = (Engine.get_physics_frames()-clock_frame)/60.0*1440.0/(float(world.configuration.data.day_minutes)*60.0)
+    var minute: int = world.game_minute()
+    var spent := minute-clock_minute
+    check(expected>1.5 and absf(spent-expected)<=1.0 and world.phone_title.text.begins_with("%02d:%02d" % [int(minute/60)%24,minute%60]),"l'heure avance seule pendant les trajets (%d min) et s'affiche" % spent)
     var spot: Vector3 = me.position
     await press(KEY_C)
     check(world.player_index==1 and world.actor()!=me and world.status_label.text.contains("Mission de "+me.identity),"changement de protagoniste, mission toujours à son nom")
@@ -245,6 +267,14 @@ func other_person() -> void:
     check(world.actor()==me and me.position.distance_to(spot)<.3,"retour au premier protagoniste, au même endroit")
     await press(KEY_E)
     check(world.mission.stage=="choice" and world.balance_label.text=="0 FCFA","choix proposé, rien n'est encore payé")
+    await press(KEY_C)
+    await press(KEY_TAB)
+    await press(KEY_1)
+    await press(KEY_2)
+    check(world.phone_open and world.player_index==1 and world.mission.stage=="choice","un autre protagoniste ne choisit pas à sa place")
+    await press(KEY_TAB)
+    await press(KEY_C)
+    await press(KEY_C)
 
 func night_and_choice() -> void:
     var day_light: float = world.sun.light_energy
