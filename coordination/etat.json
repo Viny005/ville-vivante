@@ -1,5 +1,5 @@
 {
-  "version": 246,
+  "version": 247,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -168,7 +168,7 @@
       "fusionne": false,
       "automatique": "2026-12-26T19:28:48Z",
       "preuve_automatique": "https://github.com/Viny005/ville-vivante/commit/2c78c6f43137ab5e3d8145a18346ccfd35ef8cb0",
-      "quota_jusqua": "2026-12-26T16:17:00Z"
+      "quota_jusqua": "2026-12-26T23:17:00Z"
     },
     "antigravity": {
       "nom": "Antigravity",
@@ -417,7 +417,7 @@
       "titre": "Pluie, patrouilles, loisirs, relations",
       "domaine": "habitants",
       "priorite": 0,
-      "etat": "RESERVEE",
+      "etat": "PRETE",
       "fichiers": [
         "prototypes/ville_3d/residents/patrol.gd",
         "prototypes/ville_3d/residents/street_props.gd",
@@ -425,14 +425,14 @@
       ],
       "criteres": "Défaut du contrôle fixe corrigé et relu",
       "dependances": [],
-      "generation": 4,
+      "generation": 5,
       "issue": "https://github.com/Viny005/ville-vivante/pull/7",
       "sha": "094194f21dc10851ad755666a4854069663ea3c2",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/7",
       "branche": "codex/qualite-integration",
       "vu": "2026-12-26T19:29:14Z",
       "reprise": "Base publiée 094194f21dc10851ad755666a4854069663ea3c2 ; https://github.com/Viny005/ville-vivante/pull/7 ; vérifier HEAD avant reprise.",
-      "dernier_porteur": "claude-code",
+      "dernier_porteur": "codex",
       "revue_passee": {
         "par": "antigravity",
         "sha": "094194f21dc10851ad755666a4854069663ea3c2",
@@ -455,9 +455,7 @@
         "claude",
         "claude-code",
         "codex"
-      ],
-      "porteur": "codex",
-      "expire": "2026-12-26T20:59:14Z"
+      ]
     },
     "T-014": {
       "titre": "Prix et dialogues vérifiés",
