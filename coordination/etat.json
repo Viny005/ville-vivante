@@ -1,5 +1,5 @@
 {
-  "version": 78,
+  "version": 79,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -29,7 +29,13 @@
       "preuve": "https://github.com/Viny005/ville-vivante/pull/29#issuecomment-8079753426",
       "responsable": "Viny005",
       "automatique": "2026-12-26T00:08:08Z",
-      "preuve_automatique": "https://github.com/Viny005/ville-vivante/pull/29#issuecomment-8079753426"
+      "preuve_automatique": "https://github.com/Viny005/ville-vivante/pull/29#issuecomment-8079753426",
+      "resultats": {
+        "documentation": {
+          "valides": 1,
+          "refuses": 0
+        }
+      }
     },
     "claude-code": {
       "nom": "Claude Code (ordinateur)",
@@ -110,7 +116,7 @@
         "coordination": 2,
         "personnages": 2
       },
-      "vu": "2026-12-25T19:42:24Z",
+      "vu": "2026-12-26T00:47:16Z",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/16#issuecomment-8074857511",
       "cadence_min": 60,
       "relecture_jusqua": "2026-12-26T00:45:00Z",
@@ -760,7 +766,7 @@
       "titre": "Droits d'auteur, licence et règle de contribution",
       "domaine": "documentation",
       "priorite": 2,
-      "etat": "EN_REVUE",
+      "etat": "VALIDEE",
       "fichiers": [
         "LICENSE",
         "RESSOURCES_TIERCES.md",
@@ -780,7 +786,13 @@
       "vu": "2026-12-25T20:09:54Z",
       "sha": "c57b64872b35d5fdd90ecf1f90f5da96e2a604d2",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/20",
-      "relecteur": "claude-code"
+      "relecteur": "codex",
+      "revue": {
+        "par": "codex",
+        "sha": "c57b64872b35d5fdd90ecf1f90f5da96e2a604d2",
+        "accepte": true,
+        "lien": "https://github.com/Viny005/ville-vivante/pull/20#issuecomment-8080497833"
+      }
     },
     "T-123": {
       "titre": "Écran Crédits et licences dans le jeu",
