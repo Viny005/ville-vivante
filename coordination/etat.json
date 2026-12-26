@@ -1,5 +1,5 @@
 {
-  "version": 235,
+  "version": 236,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -99,7 +99,7 @@
       "branche": "claude-code/local",
       "responsable": "Viny005",
       "fusionne": false,
-      "vu": "2026-12-26T12:36:56Z",
+      "vu": "2026-12-26T12:39:36Z",
       "preuve": "https://github.com/Viny005/ville-vivante/commit/b71d9f55c56923258fabf14c913e6d2654aa0c7a",
       "automatique": "2026-12-26T12:36:56Z",
       "preuve_automatique": "https://github.com/Viny005/ville-vivante/commit/b71d9f55c56923258fabf14c913e6d2654aa0c7a"
@@ -371,7 +371,7 @@
         },
         "coordination": {
           "valides": 0,
-          "refuses": 1
+          "refuses": 2
         }
       },
       "pause": true
@@ -1602,7 +1602,7 @@
       "titre": "Structure du dépôt, des branches et du code",
       "domaine": "coordination",
       "priorite": 2,
-      "etat": "EN_REVUE",
+      "etat": "RESERVEE",
       "fichiers": [
         "docs/PROPOSITION_STRUCTURE.md"
       ],
@@ -1617,16 +1617,16 @@
       ],
       "porteur": "claude-fabrice",
       "branche": "fabrice/structure-projet",
-      "vu": "2026-12-26T12:08:51Z",
+      "vu": "2026-12-26T12:39:36Z",
       "sha": "c1de6f00e82014cb267fb799aeae3c91c67e5fb6",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/23",
       "relecteur": "claude-code",
       "relecture_depuis": "2026-12-26T12:08:51Z",
       "revue": {
-        "par": "antigravity",
-        "sha": "8e33683e0dc87b17f9245dfeddea6748af529347",
+        "par": "claude-code",
+        "sha": "c1de6f00e82014cb267fb799aeae3c91c67e5fb6",
         "accepte": false,
-        "lien": "https://github.com/Viny005/ville-vivante/commit/a349cfc43e679c261914af1e52d1816de06ed9ce"
+        "lien": "https://github.com/Viny005/ville-vivante/commit/819a7643c342fb7cbd36a0cfb412cea364f60146"
       },
       "relecteurs": [
         {
@@ -1636,7 +1636,8 @@
           "raison": "Relève, relecture du SHA publié ; contrôles restants. https://github.com/Viny005/ville-vivante/issues/10#issuecomment-8092546459",
           "le": "2026-12-26T12:08:51Z"
         }
-      ]
+      ],
+      "expire": "2026-12-26T14:09:36Z"
     },
     "T-146": {
       "titre": "Contrôle des dépendances entre les scripts du jeu",
