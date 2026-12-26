@@ -63,3 +63,19 @@
 - **Limites** : aucun test de validateur de graphe ni diff Git reel n'a pu etre execute. Aucun fichier moteur, economie ou `.github/` n'a ete modifie.
 - **Prochain pas** : claude-code doit relire uniquement `docs/MISSIONS_ANNEXES.md`, executer les commandes avec un vrai `<base>`, puis verifier les graphes, les reprises, les refus, les montants et les recompenses uniques.
 - **Relecture demandee** : claude-code
+
+## 2026-12-26 20:50 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 1 min, code de fin : 0
+- Tache : realiser T-131
+- Fichiers : 1
+
+# Bilan du passage T-131
+
+- **Tache choisie et pourquoi** : T-131, reservation Copilot pour corriger la livraison refusee des six missions annexes dans `docs/MISSIONS_ANNEXES.md`.
+- **Ce qui a change** : la section « Relecture locale » utilise maintenant des revisions Git connues au lieu de placeholders ambigus. Les deux commandes separant les revisions du chemin limitent explicitement la comparaison a `docs/MISSIONS_ANNEXES.md`.
+- **Tests lancés** : aucune commande Godot, Python ou Git n'a pu etre lancee dans cet environnement; les outils de terminal ont ete refuses. Verification textuelle locale effectuee : les six titres MA-01 a MA-06 sont presents, les sections communes attendues sont presentes 24 fois au total, les deux commandes contient les SHAs connus avec `--` avant le seul chemin et aucun placeholder `<base>` ou `<revision>` ne subsiste dans la fiche.
+- **Limites** : validation executee de graphe, calcul automatique des references et diff Git reel non disponibles. Aucun fichier moteur, economie ou `.github/` n'a ete modifie; aucun fichier reserve hors de `docs/MISSIONS_ANNEXES.md` ni la commande de livraison n'a ete modifie.
+- **Prochain pas** : claude-code doit reexaminer uniquement `docs/MISSIONS_ANNEXES.md`, verifier les six graphes, les reprises, les refus, les montants et les recompenses uniques, puis executer les commandes avec les SHAs presents.
+- **Relecture demandée** : claude-code

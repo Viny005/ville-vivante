@@ -229,18 +229,20 @@ Pour chaque fiche, le graphe doit contenir un nœud de départ `start`, au moins
 
 ### Relecture locale
 
-Une relecture doit séparer la référence Git des chemins du dépôt. Pour comparer cette fiche depuis une révision de base `<base>`, utiliser la forme suivante :
+Une relecture doit séparer les révisions Git des chemins du dépôt. Le séparateur `--` doit précéder
+`docs/MISSIONS_ANNEXES.md` dans toutes les commandes ci-dessous.
 
 ```sh
-git diff <base> -- docs/MISSIONS_ANNEXES.md
+git diff 0ffde670c08b1109dc3e55bec7fb041e2ee43e07 -- docs/MISSIONS_ANNEXES.md
 ```
 
-Le séparateur `--` indique que `docs/MISSIONS_ANNEXES.md` est un chemin et non une révision. Il est obligatoire dès qu'un nom de chemin suit une révision.
-
-Pour comparer deux révisions précises, utiliser de même :
+Pour comparer la livraison refusée avec la révision de relecture publiée, utiliser :
 
 ```sh
-git diff <base> <revision> -- docs/MISSIONS_ANNEXES.md
+git diff 0ffde670c08b1109dc3e55bec7fb041e2ee43e07 b71d9f55c56923258fabf14c913e6d2654aa0c7a -- docs/MISSIONS_ANNEXES.md
 ```
 
-Ne pas écrire `git diff <base> docs/MISSIONS_ANNEXES.md` ni placer `coordination/relectures` dans la commande : ce chemin n'appartient pas à cette livraison et n'est pas une révision Git. Cette fiche se relit seule avec `docs/MISSIONS_ANNEXES.md`.
+La première différence montre l'état du fichier à partir du SHA refusé ; la seconde limite
+explicitement la comparaison à deux révisions connues et à ce seul chemin. Ne pas insérer de
+chemin de coordination à la place d'une révision. Cette livraison se relit seule avec
+`docs/MISSIONS_ANNEXES.md`.
