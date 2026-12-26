@@ -1,0 +1,5 @@
+config_version=5
+[application]
+config/name="Ville Vivante - Lecture des contrats"
+[rendering]
+renderer/rendering_method="gl_compatibility"

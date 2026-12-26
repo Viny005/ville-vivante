@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#11181a">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:">
+<title>Ville Vivante · Je suis devant.</title>
+<style>
+*{box-sizing:border-box}
+:root{--accent:#ffd45b;--base:#101719;--edge:clamp(22px,5vw,110px);--small:clamp(12px,.94vw,16px);font:16px/1.45 'Segoe UI',Arial,'Liberation Sans',sans-serif;color:#fafaf6;background:var(--base);color-scheme:dark}
+body,h1,h2,p{margin:0}body{min-width:300px}
+button{color:inherit;font:inherit;cursor:pointer;background:none;border:0;padding:0;touch-action:manipulation}
+button:focus-visible{outline:3px solid white;outline-offset:4px}button:hover{filter:brightness(1.09)}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#app{isolation:isolate;overflow:hidden;position:relative;min-height:max(100vh,520px);min-height:max(100svh,520px);display:flex;flex-direction:column;justify-content:space-between}
+#street{position:absolute;top:0;left:0;bottom:0;right:0;inset:0;pointer-events:none;z-index:-1;overflow:hidden}
+#world{position:absolute;aspect-ratio:1672/941;width:100%;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--base) url('data:image/png;base64,%%IMAGE%%') center/100% 100% no-repeat}
+#street:after{position:absolute;content:"";top:0;left:0;bottom:0;right:0;inset:0;background:linear-gradient(180deg,#071014b3 0%,transparent 20%,transparent 46%,#08111355 63%,#080f13e8 100%),linear-gradient(53deg,#081013dc,transparent 52%);pointer-events:none}
+#app.scene #street:after{background:linear-gradient(180deg,#071014b8 0%,transparent 20%,transparent 54%,#0810136e 68%,#081012fa 100%)}
+header,nav,.line,.row,.btn,.top,.brand,.mini,.tag{display:flex;align-items:center}
+header{padding:max(26px,env(safe-area-inset-top)) var(--edge) 0;justify-content:space-between;text-shadow:0 2px 6px #0006}
+.brand{font-size:clamp(15px,1.42vw,25px);text-transform:uppercase;letter-spacing:-.055em;font-weight:950;line-height:.83;gap:10px}
+.brand svg{height:2em;width:2.55em;fill:var(--accent);stroke:none}
+.loc{display:flex;align-items:center;gap:7px;letter-spacing:.13em;font-weight:750;font-size:var(--small);padding-left:21px;border-left:1px solid #ffffff73;margin-left:21px;text-transform:uppercase}
+.loc svg{height:17px;width:17px}nav{gap:10px}.top{background:#121c20ba;border:1px solid #ffffff42;backdrop-filter:blur(8px);padding:0 15px;height:44px;font-weight:650;font-size:14px;gap:9px;border-radius:8px}.top:last-child{padding:0 12px}.top:hover,.alt:hover{background:#304044}
+#body{padding:0 var(--edge) max(clamp(36px,6.6vh,98px),env(safe-area-inset-bottom));pointer-events:none;max-width:100%}
+#body button{pointer-events:auto}
+.tag{color:var(--accent);gap:10px;letter-spacing:.16em;font-size:var(--small);font-weight:780;text-transform:uppercase;line-height:1.3}
+.tag:before{content:'';display:inline-block;width:33px;height:3px;background:var(--accent)}
+h1{font-size:clamp(46px,min(6.6vw,11vh),118px);font-weight:850;letter-spacing:-.07em;line-height:1.05;margin:12px 0 16px}
+h1 i{font-style:normal;color:var(--accent)}
+#body p{font-size:clamp(17px,1.42vw,25px);max-width: min(94%, 53ch);text-wrap:pretty;letter-spacing:-.016em;text-shadow:0 2px 6px #000a}
+.row{margin-top:24px;gap:12px;flex-wrap:wrap}
+.btn{justify-content:center;min-height:50px;padding:12px 24px;gap:12px;background:var(--accent);color:#171a18;border-radius:7px;font-size:16px;font-weight:730;letter-spacing:-.015em}
+.alt{background:#121919a8;color:white;border:1px solid #ffffff5e}
+.pin{position:absolute;z-index:1;pointer-events:auto;transform:translate(-50%,-50%);height:52px;width:52px;display:grid;place-items:center}
+.pin span{background:#10181ce6;box-shadow:0 1px 5px #0007,0 0 0 5px #12191d55,0 0 0 6px #fff8;border:2px solid var(--accent);color:var(--accent);border-radius:100%;font-size:13px;font-weight:800;display:grid;place-items:center;width:30px;height:30px}
+.pin:hover span,.pin:focus-visible span,.pin.sel span{color:#0a1416;background:var(--accent)}
+#body .over{margin:10px 0 0;max-width:64ch;font-weight:650;font-size:clamp(19px,1.8vw,32px);line-height:1.22}
+#body .cue{margin-top:10px;font-size:clamp(15px,1.17vw,21px);color:var(--accent);font-weight:600;display:flex;align-items:center;gap:10px}
+#body .bad{color:white;background:#202927de;border-left:3px solid var(--accent);padding:8px 13px;border-radius:0 5px 5px 0;max-width:64ch}
+#body .close{font-size:clamp(32px,3vw,54px);margin:10px 0}
+dialog{max-width:min(90vw,465px);color:#f4f4f0;border:1px solid #ffffff30;padding:clamp(20px,4vw,36px);background:#121c1ff7;border-radius:14px;box-shadow:0 10px 80px #0006}
+dialog::backdrop{background:#05101299;backdrop-filter:blur(5px)}
+dialog p{margin:12px 0;color:#d4dcda}dialog h2{margin:12px 0;font-size:29px;letter-spacing:-.04em}dialog .btn{width:100%;margin-top:12px}
+small{display:block;color:#bbc4c4;font-size:13px;margin:14px 0}
+#reward{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;color:var(--accent);font-weight:700}
+#reward span+span:before{content:'·';margin-right:10px}
+@media(min-aspect-ratio:6/5) and (max-height:680px){
+ #app{min-height:max(100vh,360px);min-height:max(100svh,360px)}header{padding-top:12px}.top{height:38px}
+ #body{padding-bottom:18px}h1{margin:8px 0;font-size:44px}#body p{font-size:16px;max-width:74ch}
+ #body .over{font-size:17px;margin-top:6px;max-width:72ch}.row{margin-top:12px}
+ .btn{min-height:40px;padding:9px 16px;font-size:14px}#body .cue{margin-top:6px;font-size:14px}
+ .pin span{width:24px;height:24px}.pin{width:40px;height:40px}#body .close{font-size:28px}
+}
+@media(max-aspect-ratio:6/5){
+ #app{min-height:max(100vh,600px);min-height:max(100svh,600px)}header{padding-top:max(18px,env(safe-area-inset-top))}#body{padding-bottom:max(30px,env(safe-area-inset-bottom))}
+ #app.scene #street{position:relative;order:1;width:100%;height:56.28vw;aspect-ratio:1672/941;flex:none;margin-top:18px}
+ #app.scene #street:after{background:none}
+ #app.scene #body{order:2;flex-grow:1;padding-top:24px;display:flex;flex-direction:column;justify-content:flex-start}
+ #app.scene{justify-content:flex-start}
+ .loc{font-size:11px;margin-left:14px;padding-left:13px;gap:4px}
+ .row{gap:10px}.btn{padding:12px 17px}
+ .scene .pin{width:41px;height:41px}.scene .pin span{width:24px;height:24px;box-shadow:0 0 0 3px #0f181977,0 0 0 4px #fffa}
+ .scene #body .over{font-size:clamp(19px,3vw,26px)}
+ #body p{max-width:100%}#street:after{background:linear-gradient(180deg,#061010a0,transparent 22%,transparent 38%,#080f13d8 71%,#080f13 100%)}
+ h1{font-size:clamp(41px,10.6vw,78px)}
+}
+@media(max-width:570px){nav{gap:7px}.top span,.loc svg{display:none}.top{width:41px;height:41px;justify-content:center;padding:0}
+ .brand{font-size:14px}.loc{font-size:10px;letter-spacing:.09em}.btn{font-size:15px;flex:1}
+ .row.branch{flex-direction:column;align-items:stretch}.scene #body .btn{flex:auto}
+}
+@media(max-width:370px){.loc{display:none}.btn{padding:12px}.row .btn{min-width:115px}}
+/* Keep spacing intact in older embedded browsers without flex gap. */
+.tag,.top,nav,.btn,.brand,.row,#body .cue,.loc,#reward{gap:0}
+.tag:before,.brand svg,.btn svg,.cue svg,.top span,.loc svg{margin-right:10px}
+.top span{margin-left:8px;margin-right:0}
+nav .top+.top{margin-left:9px}
+.row{margin:-10px 0 0 -10px;padding-top:24px}
+.row .btn{margin:10px 0 0 10px}
+#reward span+span{margin-left:10px}
+.legend{display:none}
+@media(max-aspect-ratio:6/5){
+ .legend{display:grid;grid-template-columns:1fr;gap:4px;margin-top:22px}
+ .option{display:flex;align-items:center;text-align:left;padding:9px 12px;min-height:44px;background:#1a2427;border-radius:6px;color:#eff4f4;font-size:15px}
+ .option span{display:inline-grid;place-items:center;min-width:24px;height:24px;margin-right:14px;border:1px solid var(--accent);border-radius:50%;color:var(--accent);font-weight:750;font-size:13px}
+ .option:hover,.option.selected{background:#364042}
+ .option b{font-weight:520}
+}
+@media(max-width:570px){
+ .brand svg{margin-right:6px}.row .btn{padding:10px 12px}
+ .btn svg{margin-right:7px}.tag{font-size:11px}
+}
+@media(min-aspect-ratio:6/5) and (max-height:680px){
+ #body .over{max-width:76vw}#body .bad{margin-top:5px}
+ .row{padding-top:11px}.row .btn{margin-top:8px}
+ #app.scene #street:after{background:linear-gradient(180deg,#071014b8 0%,transparent 23%,transparent 42%,#081013a0 62%,#081012fa 100%)}
+}
+@media(min-aspect-ratio:5/2){
+ #app.scene{min-height:40vw}
+}
+</style>
+<main id="app">
+<header>
+<div class="line"><div class="brand"><svg viewBox="0 0 48 36" aria-hidden="true"><path d="M0 1h9l5.8 17.8L21 1h9L18 35h-7zM34 1h10L32 35H22z"/></svg>Ville<br>Vivante</div><div class="loc"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 16 0q0 5-8 12Q4 15 4 10Z"/><circle cx="12" cy="10" r="2.6"/></svg>Akwa · Douala</div></div>
+<nav><button class="top" id="book" aria-label="Journal"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 3v18m4-13h4m-4 4h3"/></svg><span>Journal</span></button><button class="top" id="pause" aria-label="Pause"><svg viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4"/></svg></button></nav>
+</header>
+<div id="street"><div id="world" role="group" aria-label="Scène illustrée à Akwa"></div></div>
+<section id="body" aria-live="polite"></section>
+</main>
+<dialog id="modal" aria-labelledby="modalTitle"></dialog>
+<script>%%CORE%%</script>
+<script>const content=%%DATA%%;</script>
+<script>%%UI%%</script>
+</html>
