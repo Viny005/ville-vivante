@@ -1,5 +1,5 @@
 {
-  "version": 117,
+  "version": 118,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -36,6 +36,10 @@
           "refuses": 0
         },
         "construction": {
+          "valides": 1,
+          "refuses": 0
+        },
+        "vehicules": {
           "valides": 1,
           "refuses": 0
         }
@@ -120,7 +124,7 @@
         "coordination": 2,
         "personnages": 2
       },
-      "vu": "2026-12-26T01:51:45Z",
+      "vu": "2026-12-26T01:59:35Z",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/35#issuecomment-8080583296",
       "cadence_min": 60,
       "interdits": [
@@ -323,7 +327,7 @@
       "titre": "Véhicules, pannes, remorquage, chutes",
       "domaine": "vehicules",
       "priorite": 0,
-      "etat": "EN_REVUE",
+      "etat": "VALIDEE",
       "fichiers": [
         "prototypes/ville_3d/traffic*",
         "prototypes/ville_3d/aleas_route.gd",
@@ -340,8 +344,14 @@
       "branche": "claude/project-thread-ww9epe",
       "sha": "25abcc04cf89c3539e4aa99a1be3b9862f1dff94",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/5",
-      "relecteur": "antigravity",
-      "relecture_depuis": "2026-12-26T01:51:47Z"
+      "relecteur": "codex",
+      "relecture_depuis": "2026-12-26T01:51:47Z",
+      "revue": {
+        "par": "codex",
+        "sha": "25abcc04cf89c3539e4aa99a1be3b9862f1dff94",
+        "accepte": true,
+        "lien": "https://github.com/Viny005/ville-vivante/pull/5#issuecomment-8081861292"
+      }
     },
     "T-007": {
       "titre": "Pluie, patrouilles, loisirs, relations",
