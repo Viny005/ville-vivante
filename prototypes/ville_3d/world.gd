@@ -563,7 +563,7 @@ func apply_modules() -> void:
     look_invert = m.joueur.inverser
     configure_residents()
     apply_visuals()
-    ambiance.regler(m.sons)
+    ambiance.regler(m.get(Ambiance.Reglages.CLE,Ambiance.Reglages.defaults()))
 
 func toggle_config_editor() -> void:
     if config_editor.visible:

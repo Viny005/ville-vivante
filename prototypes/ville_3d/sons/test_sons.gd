@@ -2,7 +2,7 @@ extends SceneTree
 ## Ambiance sonore : réactions au lieu, à l'heure et à la météo, réglages F2.
 const Ambiance = preload("res://sons/ambiance.gd")
 const Reglages = preload("res://reglages/sons.gd")
-const Vehicule = preload("res://traffic_vehicle.gd")
+const Registre = preload("res://reglages/registre.gd")
 var passed := 0
 var failed := 0
 var world
@@ -42,6 +42,27 @@ func ecouter(secondes: float) -> void:
     for _i in int(secondes*20):
         son.avancer(.05)
 
+## Le temps simulé va plus vite que les sons : libérer les lecteurs occupés.
+func taire() -> void:
+    for lecteur in son._breves:
+        lecteur.stop()
+
+## Nombre de bruits brefs dont le nom commence ainsi, en « minutes » de rue simulées.
+func compter(debut: String, minutes: int, change: Dictionary) -> int:
+    var n := 0
+    var c := contexte(change)
+    son._hasard.seed = 11
+    taire()
+    for _i in minutes*1200:
+        son.historique.clear()
+        son._evenements(Vector3.ZERO,c,.05)
+        for nom: String in son.historique:
+            n += int(nom.begins_with(debut))
+        if not son.historique.is_empty():
+            taire()
+    son.historique.clear()
+    return n
+
 func niveau_bus(nom: String) -> float:
     return AudioServer.get_bus_volume_db(AudioServer.get_bus_index(nom))
 
@@ -57,6 +78,7 @@ func run() -> void:
     son = world.ambiance
     fichiers()
     ambiances()
+    frequences()
     await vehicules()
     await marche_a_pied()
     await atelier()
@@ -70,6 +92,7 @@ func run() -> void:
     quit(1 if failed>0 else 0)
 
 func regles() -> void:
+    check(Registre.DOMAINES.has(Reglages.CLE),"la page « Sons et ambiance » est inscrite dans F2")
     var jour := niveaux()
     var nuit := niveaux({"minute":0,"affluence":.15,"ouvert":false,"presents":0})
     check(jour.insectes==0.0 and nuit.insectes==1.0,"insectes la nuit seulement")
@@ -84,6 +107,12 @@ func regles() -> void:
     check(niveaux({"minute":0,"humidite":.8}).grenouilles>.9 and nuit.grenouilles==0.0,"grenouilles la nuit après l'averse")
     check(jour.groupe==0.0 and niveaux({"courant":false}).groupe==1.0,"groupe électrogène pendant une coupure")
     check(Ambiance.part_de_nuit(1110,1110,350)==0.0 and Ambiance.part_de_nuit(1125,1110,350)==.5 and Ambiance.part_de_nuit(1439,1110,350)==1.0 and Ambiance.part_de_nuit(350,1110,350)==0.0,"tombée de la nuit progressive, par-dessus minuit")
+    var r := Reglages.defaults()
+    r.groupe = false
+    r.nuit_debut = 600
+    r.nuit_fin = 900
+    var autres := Ambiance.cibles(contexte({"courant":false}),r)
+    check(autres.groupe==0.0 and autres.insectes==1.0 and autres.oiseaux==0.0,"F2 : groupe électrogène désactivé, horaires de nuit déplacés")
     var tous := true
     for i in 1440:
         for v in niveaux({"minute":i,"pluie":fmod(i*.013,1.0),"humidite":fmod(i*.017,1.0),"affluence":fmod(i*.011,1.0),"presents":i%15}).values():
@@ -102,7 +131,40 @@ func fichiers() -> void:
         noms.append_array(["pas_%d" % (i+1),"pas_mouille_%d" % (i+1)])
     for genre in Ambiance.MOTEURS:
         noms.append("moteur_"+Ambiance.MOTEURS[genre][0])
+    var places: Array = Ambiance.COUCHES.keys().filter(func(n): return Ambiance.COUCHES[n][2])+noms.filter(func(n): return not Ambiance.COUCHES.has(n) and not n.begins_with("pas"))
+    check(places.all(func(n): return canaux(n)==1),"les sons placés dans l'espace sont en mono")
     check(noms.all(func(n): return ResourceLoader.exists(Ambiance.DOSSIER+n+".ogg") and load(Ambiance.DOSSIER+n+".ogg").get_length()>.2),"chaque son demandé existe et se lit")
+
+## Nombre de canaux, lu dans l'en-tête Vorbis du fichier.
+func canaux(nom: String) -> int:
+    var octets := FileAccess.get_file_as_bytes(Ambiance.DOSSIER+nom+".ogg")
+    for i in 100:
+        if octets[i]==1 and octets.slice(i+1,i+7).get_string_from_ascii()=="vorbis":
+            return octets[i+11]
+    return 0
+
+func frequences() -> void:
+    a_l_heure(720,"clear")
+    son.reglages = Reglages.defaults()
+    var plein := {"affluence":.8}
+    var orage := {"affluence":.8,"pluie":1.0}
+    # Valeurs de départ : 5 klaxons, 4 motos et 3 coups de tonnerre par minute, comptés sur 20 minutes.
+    var klaxons := compter("klaxon",20,plein)
+    var motos := compter("moto_passage",20,plein)
+    var tonnerre := compter("tonnerre",20,orage)
+    check(absi(klaxons-100)<=30 and absi(motos-80)<=27 and absi(tonnerre-60)<=23,"fréquences par minute respectées : %d klaxons, %d motos, %d coups de tonnerre en 20 minutes" % [klaxons,motos,tonnerre])
+    check(compter("chien",5,{})==0,"pas de chien en plein jour")
+    son.reglages.nuit_debut = 600
+    son.reglages.nuit_fin = 900
+    check(compter("chien",20,{})>0,"les chiens suivent les horaires de nuit de F2")
+    son.reglages = Reglages.defaults()
+    for cle in ["klaxons","motos","tonnerre"]:
+        son.reglages[cle] = 0.0
+    check(compter("",10,orage)==0,"klaxons, motos et tonnerre à zéro : aucun bruit bref")
+    son.reglages = Reglages.defaults()
+    son._jouer("chien",Vector3.ZERO,"nature",-6.0)
+    check(son._breves.any(func(l): return l.playing and l.bus==&"Nature"),"un bruit bref joue vraiment, dans sa famille")
+    taire()
 
 func ambiances() -> void:
     a_l_heure(720,"clear")
@@ -143,6 +205,9 @@ func vehicules() -> void:
     v.speed = 8.0
     son._moteurs()
     check(moteur.pitch_scale>ralenti and moteur.volume_db>bas and moteur.global_position.distance_to(v.global_position)<1.0,"le moteur suit la vitesse et la place du véhicule")
+    son.reglages.portee = 90
+    son._moteurs()
+    check(moteur.max_distance==90.0,"F2 : distance d'écoute des véhicules")
     v.speed = vitesse
     v.attendre(true)
     son._moteurs()
@@ -165,12 +230,14 @@ func marche_a_pied() -> void:
         son.avancer(1.0/60.0)
     check(son.historique.is_empty(),"à l'arrêt : aucun pas")
     Input.action_press("walk_forward")
+    var entendu := false
     for _i in 180:
         await physics_frame
         son.avancer(1.0/60.0)
+        entendu = entendu or son._semelles.playing
     Input.action_release("walk_forward")
     var n: int = son.historique.count("pas")
-    check(n>=8 and n<=14,"trois secondes de marche : %d pas" % n)
+    check(n>=8 and n<=14 and entendu,"trois secondes de marche : %d pas, réellement joués" % n)
     son.historique.clear()
     world.switch_person()
     son.avancer(.02)
@@ -186,16 +253,25 @@ func marche_a_pied() -> void:
 
 func atelier() -> void:
     var d: Dictionary = world.configuration.data.duplicate(true)
-    d.modules.sons.rue = .25
+    var volumes := {"general":.4,"circulation":.35,"rue":.25,"meteo":.45,"nature":.15}
+    d.modules.sons.merge(volumes,true)
     d.modules.sons.pas = 0.0
     world.apply_configuration(d)
-    check(is_equal_approx(niveau_bus("Rue"),linear_to_db(.25)) and AudioServer.is_bus_mute(AudioServer.get_bus_index("Pas")),"volumes F2 appliqués par famille")
+    check(is_equal_approx(niveau_bus("Ambiance"),linear_to_db(.4)),"volume général F2 appliqué")
+    check(Ambiance.FAMILLES.keys().all(func(f): return f=="pas" or is_equal_approx(niveau_bus(Ambiance.FAMILLES[f]),linear_to_db(volumes[f]))) and AudioServer.is_bus_mute(AudioServer.get_bus_index("Pas")),"volumes F2 appliqués par famille")
     world.toggle_config_editor()
     ecouter(2)
     var dans := niveau_bus("Ambiance")
     world.close_config_editor()
     ecouter(2)
     check(dans<niveau_bus("Ambiance")-6.0,"son atténué dans l'atelier, puis rétabli")
+    d = world.configuration.data.duplicate(true)
+    d.modules.sons.attenuer_menus = false
+    world.apply_configuration(d)
+    world.toggle_config_editor()
+    ecouter(2)
+    check(is_equal_approx(niveau_bus("Ambiance"),linear_to_db(.4)),"F2 : son maintenu dans l'atelier si on le demande")
+    world.close_config_editor()
     d = world.configuration.data.duplicate(true)
     d.modules.sons.actif = false
     world.apply_configuration(d)

@@ -43,7 +43,7 @@ Déposer un fichier Ogg Vorbis du même nom dans `sons/fichiers/`, puis inscrire
 
 ## Contrôles
 
-`sons/test_sons.gd` : 34 contrôles, lancés par `scripts/verifier-ville.sh`. Les autres tests tournent sans son.
+`sons/test_sons.gd` : 45 contrôles, lancés par `scripts/verifier-ville.sh`. Les autres tests tournent sans son.
 
 ## Limites
 

@@ -154,7 +154,8 @@ def tonnerre(h, i):
         craquement = filtre(h.standard_normal(n), "high", 700) * np.exp(-t * 9) * (h.random(n) < .25)
         y += 2.2 * craquement / np.abs(craquement).max()
     fin = np.clip((t[-1] - t) / 1.5, 0, 1)
-    return np.tanh(y * .8) * fin
+    # Un seul canal : le tonnerre est placé dans l'espace par le jeu.
+    return np.tanh(y.mean(axis=0) * .8) * fin
 
 
 # --- Moteurs ------------------------------------------------------------------------
@@ -491,7 +492,7 @@ def inscrire_au_registre():
     registre = json.loads(REGISTRE.read_text(encoding="utf-8"))
     fiche = {
         "id": "ville-vivante:sons", "genre": "son", "usage": "ambiance sonore de la ville, véhicules, météo et pas",
-        "source": "tools/sons/generer.py", "auteur": "projet Ville Vivante", "licence": "projet, licence du dépôt",
+        "source": "tools/sons/generer.py", "auteur": "projet Ville Vivante", "licence": "projet, voir LICENSE",
         "attribution_requise": False, "modifications": "création originale par synthèse, sans enregistrement ni voix réelle",
         "date_acces": "2026-12-26", "dans_le_depot": True,
         "fichiers": [{"chemin": str(f.relative_to(RACINE)), "octets": f.stat().st_size, "sha256": hashlib.sha256(f.read_bytes()).hexdigest()}

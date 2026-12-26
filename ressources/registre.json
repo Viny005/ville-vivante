@@ -208,7 +208,7 @@
       "usage": "ambiance sonore de la ville, véhicules, météo et pas",
       "source": "tools/sons/generer.py",
       "auteur": "projet Ville Vivante",
-      "licence": "projet, licence du dépôt",
+      "licence": "projet, voir LICENSE",
       "attribution_requise": false,
       "modifications": "création originale par synthèse, sans enregistrement ni voix réelle",
       "date_acces": "2026-12-26",
@@ -361,18 +361,18 @@
         },
         {
           "chemin": "prototypes/ville_3d/sons/fichiers/tonnerre_1.ogg",
-          "octets": 102847,
-          "sha256": "bad8d127d4fb5f2391012c513ff53acecc3aa9dce5c18dc716baa274aeedda7c"
+          "octets": 62065,
+          "sha256": "f23dca9091ad9f1995d4b1bddef8ba78754799b8427112cce748467557c53927"
         },
         {
           "chemin": "prototypes/ville_3d/sons/fichiers/tonnerre_2.ogg",
-          "octets": 133284,
-          "sha256": "d93b0d33a2d6140f7101cc79a9a54865f3e9b2f22db6123b50216b97aa33f94b"
+          "octets": 78958,
+          "sha256": "a75fdace35505c134e28bcf834e7c7da9606db3d1f46c797c943f0bf50a110c0"
         },
         {
           "chemin": "prototypes/ville_3d/sons/fichiers/tonnerre_3.ogg",
-          "octets": 107068,
-          "sha256": "cbc25bc2aa8df620e74c2646884e849a803df8517e4c98324edff128a18cb5ed"
+          "octets": 62427,
+          "sha256": "3778375ca541fa83b332e1dc948dbe4d2697298d830f893fcd8dbfc69f4f60c1"
         },
         {
           "chemin": "prototypes/ville_3d/sons/fichiers/ville.ogg",
