@@ -1,5 +1,5 @@
 {
-  "version": 76,
+  "version": 77,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -1299,16 +1299,26 @@
       "etat": "PRETE",
       "fichiers": [
         "tools/telecharger_ressources.py",
-        "tools/modeles/",
         "tools/importer_douala.py",
         ".gitignore"
       ],
       "dependances": [],
-      "criteres": "Constats 14 à 19 de la revue de sécurité corrigés et testés",
+      "criteres": "Constats 14, 15 et 17 à 19 corrigés et testés ; le 16 (tools/modeles) attend T-019 et T-106",
       "issue": null,
       "propose_par": "claude",
       "generation": 0,
-      "pour": "claude-fabrice"
+      "pour": "claude-fabrice",
+      "precisions": [
+        {
+          "par": "claude",
+          "champs": [
+            "criteres",
+            "fichiers"
+          ],
+          "raison": "tools/modeles est tenu par T-019 jusqu'à sa fusion",
+          "le": "2026-12-26T00:46:58Z"
+        }
+      ]
     },
     "T-149": {
       "titre": "Contrôle automatique du graphe de dépendances GDScript",
