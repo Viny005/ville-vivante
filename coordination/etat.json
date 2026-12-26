@@ -1,5 +1,5 @@
 {
-  "version": 184,
+  "version": 185,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -1241,7 +1241,7 @@
       "titre": "Audit d'accessibilité du jeu",
       "domaine": "documentation",
       "priorite": 1,
-      "etat": "RESERVEE",
+      "etat": "EN_REVUE",
       "fichiers": [
         "docs/ACCESSIBILITE.md"
       ],
@@ -1256,18 +1256,17 @@
       ],
       "porteur": "devin",
       "branche": "devin/local",
-      "vu": "2026-12-26T05:42:39Z",
-      "sha": "7e22c7747f2bd238ecad0b465bcaba304ff74840",
-      "relecture_depuis": "2026-12-26T04:35:51Z",
-      "preuve": "https://github.com/Viny005/ville-vivante/commit/7e22c7747f2bd238ecad0b465bcaba304ff74840",
+      "vu": "2026-12-26T05:59:46Z",
+      "sha": "5ced54f228cdb722a0bee5d26be6583b2f3dbab1",
+      "relecture_depuis": "2026-12-26T05:59:46Z",
+      "preuve": "https://github.com/Viny005/ville-vivante/commit/5ced54f228cdb722a0bee5d26be6583b2f3dbab1",
       "relecteur": "claude-code",
       "revue": {
         "par": "claude-code",
         "sha": "7e22c7747f2bd238ecad0b465bcaba304ff74840",
         "accepte": false,
         "lien": "https://github.com/Viny005/ville-vivante/commit/8dcf39ecf44e20a23a0de8914633f6e4aa1b8b0a"
-      },
-      "expire": "2026-12-26T07:12:39Z"
+      }
     },
     "T-136": {
       "titre": "Mode photo",
