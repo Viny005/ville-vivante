@@ -1,5 +1,5 @@
 {
-  "version": 171,
+  "version": 172,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -25,8 +25,8 @@
         "coordination": 3,
         "personnages": 3
       },
-      "vu": "2026-12-26T02:08:02Z",
-      "preuve": "https://github.com/Viny005/ville-vivante/issues/10#issuecomment-8082086503",
+      "vu": "2026-12-26T04:50:37Z",
+      "preuve": "https://github.com/Viny005/ville-vivante/pull/30#issuecomment-8084906607",
       "responsable": "Viny005",
       "automatique": "2026-12-26T02:08:02Z",
       "preuve_automatique": "https://github.com/Viny005/ville-vivante/issues/10#issuecomment-8082086503",
@@ -793,8 +793,8 @@
       "branche": "claude/agents-patrouille",
       "sha": "1266acdc9b88f4ccbcd7025b656161240795b9ff",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/19",
-      "relecteur": "antigravity",
-      "relecture_depuis": "2026-12-26T01:51:50Z",
+      "relecteur": "chatgpt",
+      "relecture_depuis": "2026-12-26T04:55:07Z",
       "vu": "2026-12-26T01:51:50Z"
     },
     "T-106": {
@@ -1920,7 +1920,7 @@
       "transferts": [],
       "titre": "Coordonner les agents : tâches sans doublon, surveillance et tests dans le cloud",
       "branche": "claude/project-thread-ilo0s1",
-      "sha": "6f2c432f2858e2e71d0b3ffdae96b1b30e2294ca",
+      "sha": "04f6f401b16275bd92ccc4ffa38f986a8ced7e2f",
       "tache": "T-017",
       "auteur": "claude",
       "domaine": "coordination",
@@ -2140,6 +2140,18 @@
       "tache": "T-150",
       "auteur": "claude",
       "domaine": "tests",
+      "gerant": "claude-fabrice",
+      "suite": "relire le dernier commit"
+    },
+    "38": {
+      "ecartes": [],
+      "transferts": [],
+      "titre": "Gestes continus et passants variés",
+      "branche": "claude/gestes-et-passants",
+      "sha": "664a7ce70fca7429a354b9430a77743e4e2e577e",
+      "tache": "T-160",
+      "auteur": "claude",
+      "domaine": "personnages",
       "gerant": "claude-fabrice",
       "suite": "relire le dernier commit"
     }
