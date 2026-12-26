@@ -1,5 +1,5 @@
 {
-  "version": 132,
+  "version": 133,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -77,7 +77,8 @@
       "cadence_min": 60,
       "branche": "claude-code/local",
       "responsable": "Viny005",
-      "fusionne": false
+      "fusionne": false,
+      "quota_jusqua": "2026-12-26T04:32:00Z"
     },
     "chatgpt": {
       "nom": "ChatGPT",
