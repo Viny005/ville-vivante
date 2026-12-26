@@ -39,6 +39,7 @@ var _triangle: Node3D
 var _corde: MeshInstance3D
 var _couche := 0.0
 var _a_l_arret := false
+var _descendu := false   ## conducteur hors du véhicule : ses gestes viennent de l'aléa en cours
 var passager: Node3D
 var _place := Vector3.ZERO
 var _pieces: Dictionary = {}
@@ -230,7 +231,7 @@ func rouler(distance: float, braquage: float = 0.0) -> void:
 
 ## Un deux-roues arrêté pose un pied par terre et penche un peu de ce côté.
 func _poser_pied(arrete: bool) -> void:
-    if arrete==_a_l_arret or conducteur==null or conducteur.lecteur==null:
+    if _descendu or arrete==_a_l_arret or conducteur==null or conducteur.lecteur==null:
         return
     _a_l_arret = arrete
     if arrete:
@@ -403,6 +404,7 @@ func coucher(part: float) -> void:
 func descendre(place: Vector3, cap: float, geste: StringName, au_telephone: bool = false) -> void:
     if conducteur==null:
         return
+    _descendu = true
     conducteur.position = place
     conducteur.rotation.y = cap
     conducteur.jouer(geste,.12 if geste==&"Chute_arriere" else .35)
@@ -416,6 +418,7 @@ func remonter() -> void:
     conducteur.telephone.visible = false
     conducteur.position = _place
     conducteur.rotation.y = PI
+    _descendu = false
     _a_l_arret = false
     _installer_passager(.35)
     conducteur.jouer(gabarit.pose,.2,0.0 if genre=="velo" else 1.0)

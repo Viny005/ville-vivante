@@ -222,6 +222,29 @@ func bring_agent(gap: float) -> Dictionary:
     agent.vu = 0.0
     return agent
 
+## Équipe choisie dans F2 : agents qui arrivent, puis changement en cours de ronde.
+func teams(patrol, player) -> void:
+    var normal: Dictionary = patrol.settings
+    var team := func(name: String) -> void:
+        var changed := normal.duplicate(true)
+        changed.equipe = name
+        patrol.regler(changed)
+    var models := func() -> Array:
+        return patrol.people.map(func(b): return b.modele)
+    for pair in [["femmes", ["patrouille_femme"]], ["hommes", ["patrouille_homme"]], ["mixte", ["patrouille_femme", "patrouille_homme"]]]:
+        while patrol.agents.size() > 1:
+            patrol._leave(patrol.agents[-1])
+        team.call(pair[0])
+        patrol._enter(player.position)
+        patrol._enter(player.position)
+        var seen: Array = models.call()
+        check(seen.slice(1).all(func(m): return m in pair[1]) and pair[1].all(func(m): return m in seen), "équipe « %s » respectée à l'arrivée" % pair[0])
+    team.call("femmes")
+    check(models.call().size() == 3 and models.call().all(func(m): return m == "patrouille_femme"), "équipe changée dans F2 : les agents déjà dans la rue suivent")
+    while patrol.agents.size() > 1:
+        patrol._leave(patrol.agents[-1])
+    patrol.regler(normal)
+
 func patrols() -> void:
     var patrol = world.patrol
     var me = world.standing
@@ -237,7 +260,9 @@ func patrols() -> void:
     await patrol_for(1.0, minute)
     check(patrol.agents.size() == 1 and absf(patrol.agents[0].body.position.z-player.position.z) > 24.0, "l'agent arrive de loin")
     var tenue: Node3D = patrol.agents[0].body.realiste
-    check(tenue != null and not tenue.squelette.find_children("*insigne*", "MeshInstance3D", true, false).is_empty(), "l'agent porte l'uniforme et l'insigne fictifs")
+    check(tenue != null and not tenue.squelette.find_children("*insigne*", "MeshInstance3D", true, false).is_empty(), "l'agent porte l'uniforme et l'insigne")
+    check(ResourceLoader.has_cached(patrol.Realiste.DOSSIER % "patrouille_femme") and ResourceLoader.has_cached(patrol.Realiste.DOSSIER % "patrouille_homme"), "les deux modèles d'agents sont en mémoire avant leur arrivée")
+    teams(patrol, player)
     world.patrol.habiller(false)
     check(patrol.agents[0].body.realiste == null and patrol.agents[0].body.hips.visible, "silhouette simple si les modèles détaillés sont coupés")
     world.patrol.habiller(true)

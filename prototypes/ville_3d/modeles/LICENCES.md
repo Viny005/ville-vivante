@@ -16,6 +16,6 @@
 Aucune marque ni modèle réel de véhicule n'est reproduit. Les plaques « VV », le numéro de portière et les
 personnages sont fictifs. Les animations CMU livrées dans `ara3d-data` ne sont pas utilisées.
 La « Garde urbaine » est un service inventé ; sa tenue et son insigne n'en représentent aucun qui existe.
-Les textes de l'uniforme sont dessinés avec la police Inter (SIL Open Font License 1.1).
+Les textes de l'uniforme sont dessinés avec la police Inter 4.0 ExtraBold (https://github.com/rsms/inter, SIL Open Font License 1.1).
 La police DejaVu Sans Bold (licence libre Bitstream Vera/DejaVu) a servi à dessiner les caractères des plaques.
 L'éclairage HDRI de certains rendus de concept vient de Poly Haven par `@pmndrs/assets` 1.7.0 (CC0) ; il n'est pas dans le jeu.

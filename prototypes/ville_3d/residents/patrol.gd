@@ -3,6 +3,7 @@ extends Node3D
 ## Une ronde passe, puis s'en va : le joueur peut toujours se faire oublier.
 ## Être reconnu suspend le retour au calme sans jamais l'annuler.
 const Person = preload("res://player.gd")
+const Realiste = preload("res://personnage_realiste.gd")
 const Settings = preload("res://reglages/patrouilles.gd")
 const Standing = preload("res://residents/standing.gd")
 const EDGE := 79.0
@@ -27,6 +28,9 @@ var _respite := {}                   # protagoniste -> minute de fin du répit
 var _spawn_wait := 0.0
 var detaille := true
 var _arrives := 0
+## Modèles gardés en mémoire : sans cela, chaque ronde qui arrive dans une rue
+## sans agent recharge 11 Mo en plein jeu et fige l'image.
+var _modeles: Array[PackedScene] = []
 
 ## Agents attendus dans la rue à cette minute, contrôle fixe compris.
 func wanted(standing: Standing, minute: int) -> int:
@@ -127,16 +131,37 @@ func _enter(player_at: Vector3) -> void:
     cap.add_child(peak)
     cap.position = Vector3(0, .205, .004)
     body.head.add_child(cap)
-    var tenues: Array = EQUIPES.get(settings.get("equipe", "mixte"), MODELES)
-    body.set_meta("tenue", tenues[_arrives%tenues.size()])
-    _arrives += 1
+    body.set_meta("tenue", _tenue_suivante())
     if detaille:
         body.habiller(body.get_meta("tenue"))
     people.append(body)
     agents.append({"body":body, "sens":-signf(from), "vu":0.0, "etat":"ronde", "reste":0.0, "perdu":0.0, "poste":false, "bloque":0.0})
 
+func _tenues() -> Array:
+    return EQUIPES.get(settings.get("equipe", "mixte"), MODELES)
+
+func _tenue_suivante() -> String:
+    var tenues := _tenues()
+    _arrives += 1
+    return tenues[(_arrives-1)%tenues.size()]
+
+## Réglages F2. Les agents déjà dans la rue suivent aussi l'équipe choisie.
+func regler(nouveaux: Dictionary) -> void:
+    settings = nouveaux
+    for body in people:
+        if not body.get_meta("tenue") in _tenues():
+            body.set_meta("tenue", _tenue_suivante())
+            if detaille:
+                body.habiller(body.get_meta("tenue"))
+
 func habiller(oui: bool) -> void:
     detaille = oui
+    if not oui:
+        _modeles.clear()
+    elif _modeles.is_empty():
+        for nom: String in MODELES:
+            if Realiste.disponible(nom):
+                _modeles.append(load(Realiste.DOSSIER % nom))
     for body in people:
         body.habiller(body.get_meta("tenue") if oui else "")
 
