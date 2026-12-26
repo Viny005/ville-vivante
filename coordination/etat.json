@@ -1,5 +1,5 @@
 {
-  "version": 89,
+  "version": 90,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -782,10 +782,10 @@
       "porteur": "claude",
       "branche": "claude/bepanda-photos",
       "sha": "b9beae2b45006bc794493d3793f37e0e98a72525",
-      "relecture_depuis": "2026-12-26T00:49:43Z",
+      "relecture_depuis": "2026-12-26T00:49:48Z",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/34",
       "vu": "2026-12-26T00:49:43Z",
-      "relecteur": "codex"
+      "relecteur": "chatgpt"
     },
     "T-122": {
       "titre": "Droits d'auteur, licence et règle de contribution",
