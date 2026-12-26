@@ -72,3 +72,24 @@ Un gestionnaire de secteurs peut donc l'instancier, appeler `build()` puis le li
 - Pas de circulation ni de motos dans les ruelles, pas d'intérieurs, pas de mission.
 - Pas de patrouille : celles de la pull request 7 suivent les trottoirs droits d'Akwa. Le module est branché mais n'envoie aucun agent ici.
 - Murs invisibles au bord des 220 m jouables ; au-delà, 60 m de décor.
+
+## Corrections d'après des photos réelles
+
+Écarts relevés dans `REFERENCES_PHOTOS_DOUALA.md` (pull request 33). Aucune photo n'est dans le jeu ; elles ont servi à regarder.
+
+![Avant et après, captures du prototype Godot](visuels/bepanda-avant-apres-photos.jpg)
+
+| Avant | Maintenant |
+| --- | --- |
+| Sol orange vif | Terre beige à ocre clair, ocre vif par endroits |
+| Garde-corps rouillés le long du canal | Paroi de béton nu qui dépasse de 30 à 50 cm, tuyaux d'écoulement |
+| Passerelles à tubes | Dalle à parapets pleins |
+| Murs bleus, verts et roses fréquents | Surtout ciment, blanc et crème, avec coulures noires verticales |
+| Toits très rouillés et pentus | Tôle grise à faible pente, quelques rouges et bruns, panneaux dépareillés |
+| Poteaux droits à traverse | Poteaux de bois penchés sans traverse, plus de branchements |
+| Parasols rayés rouge et blanc | Toiles unies et passées |
+| Pas de paraboles, peu de baraques | Paraboles, baraques en planches près du canal |
+
+La part de baraques près du canal se règle dans F2, page « Quartier Bépanda ». Une petite barrière invisible, un peu plus haute que le muret, empêche de tomber dans l'eau.
+
+Restent à faire : poteaux de béton en échelle sur les grands axes, clôtures à poteaux moulés, papayers, sacs et bouteilles en tas. La fluidité n'est pas mesurée sur carte graphique.
