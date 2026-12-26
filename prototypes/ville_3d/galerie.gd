@@ -4,7 +4,6 @@ extends Node3D
 const Personnage = preload("res://personnage_realiste.gd")
 const Vehicule = preload("res://vehicule_realiste.gd")
 const Visuels = preload("res://reglages_visuels.gd")
-const MOTO := "res://modeles/vehicules/moto_taxi.glb"
 var modele: Node3D
 var camera := Camera3D.new()
 var panneau := VBoxContainer.new()
@@ -52,11 +51,12 @@ func _ready() -> void:
         choix.set_item_metadata(choix.item_count-1,["personne",id])
     choix.add_item("Junior, écolier")
     choix.set_item_metadata(choix.item_count-1,["personne","junior_ecolier"])
+    for id: String in Visuels.AGENTS:
+        choix.add_item(Visuels.AGENTS[id])
+        choix.set_item_metadata(choix.item_count-1,["personne",id])
     for id: String in Visuels.VEHICULES:
         choix.add_item(Visuels.VEHICULES[id])
         choix.set_item_metadata(choix.item_count-1,["vehicule",id])
-    choix.add_item("Moto-taxi")
-    choix.set_item_metadata(choix.item_count-1,["moto",""])
     choix.item_selected.connect(func(i: int): montrer(choix.get_item_metadata(i)))
     panneau.add_child(choix)
     panneau.add_child(options)
@@ -83,27 +83,23 @@ func montrer(quoi: Array) -> void:
             modele = Vehicule.new()
             add_child(modele)
             modele.installer(quoi[1],Color("#7a1f2b"),"VV 0007")
-            modele.asseoir("barthelemy_taximan")
-            angle = .6
-            recul = 6.5
-            cible = .75
+            var deux_roues: bool = modele.genre in ["moto_taxi","velo"]
+            modele.asseoir({"moto_taxi":"rodrigue_bendskineur","velo":"passant_joel","camion":"passant_armand"}.get(modele.genre,"barthelemy_taximan"))
+            angle = 1.0 if deux_roues else .6
+            recul = 4.2 if deux_roues else 9.0 if modele.genre=="camion" else 6.5
+            cible = .8 if deux_roues else 1.1 if modele.genre=="camion" else .75
+            _curseur("Faire rouler",func(v): modele.rouler(v*.12))
+            if deux_roues:
+                _curseur("Feux de nuit",func(v): modele.regler_feux(false,v>.5))
+                _placer()
+                return
             for zone in [["avant",&"front"],["arrière",&"rear"],["côté conducteur",&"right"],["côté passager",&"left"]]:
                 _curseur("Dégâts : "+zone[0],func(v): modele.appliquer_degats(zone[1],v))
-            for nom in ["porte_avant_g","porte_avant_d","porte_arriere_g","porte_arriere_d","capot","coffre"]:
+            for nom in ["porte_avant_g","porte_avant_d","porte_arriere_g","porte_arriere_d","capot","coffre","hayon"]:
+                if modele.piece(nom)==null:
+                    continue
                 _curseur("Ouvrir : "+nom.replace("_"," "),func(v): modele.ouvrir(nom,v))
             _curseur("Feux de nuit",func(v): modele.regler_feux(false,v>.5))
-        "moto":
-            modele = (load(MOTO) as PackedScene).instantiate()
-            add_child(modele)
-            var pilote := Personnage.new()
-            modele.add_child(pilote)
-            pilote.installer("rodrigue_bendskineur")
-            pilote.position = Vector3(0,0,-.28)
-            pilote.rotation.y = PI
-            pilote.jouer(&"Conduite_moto",0.0)
-            angle = 1.0
-            recul = 4.2
-            cible = .8
     _placer()
 
 func _titre(texte: String) -> void:

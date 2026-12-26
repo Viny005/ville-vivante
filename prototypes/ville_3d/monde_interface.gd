@@ -175,6 +175,8 @@ func _rencontre(donnees: Dictionary, p: Vector3) -> void:
     var proche = pedestrians.nearest(p,2.2)
     if proche==null:
         proche = residents.nearest(p,2.2)
+    if proche==null:
+        proche = patrol.nearest(p,2.2)
     if proche!=null and social_time<=0.0 and not camera.is_position_behind(proche.global_position):
         donnees.actions.append({"touche":"G","verbe":"Saluer "+str(proche.identity),"ecran":_ecran(proche.global_position+Vector3(.3,1.7,0))})
 
