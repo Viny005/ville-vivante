@@ -580,7 +580,7 @@ func configure_residents() -> void:
         item.configure(rules)
     residents.pricing.setup(residents.sim,modules.get(PriceSettings.CLE,PriceSettings.defaults()))
     residents.sim.configure_life(modules.get(LifeSettings.CLE,LifeSettings.defaults()))
-    patrol.settings = modules.get(PatrolSettings.CLE,PatrolSettings.defaults())
+    patrol.regler(modules.get(PatrolSettings.CLE,PatrolSettings.defaults()))
     residents.minutes_per_second = 1440.0/(configuration.data.day_minutes*60.0)
 
 ## Transmet à chaque système ses réglages F2, au lancement et à l'enregistrement.

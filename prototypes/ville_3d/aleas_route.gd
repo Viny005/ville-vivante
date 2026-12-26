@@ -12,6 +12,7 @@ const CORDE := 2.4
 const MARGE_CHOC := .05
 const DUREE_ACCROCHE := 6.0
 const PATIENCE_REMORQUE := 120.0
+const PATIENCE_RANGER := 25.0
 const DUREE_CHUTE := .55
 const DUREE_AU_SOL := 3.2
 const DUREE_RELEVER := 3.0
@@ -123,8 +124,12 @@ func _suivre_panne(car: Node3D, c: Dictionary, joueur: Vector3) -> void:
     var r: Dictionary = circulation.reglages
     match c.phase:
         "ranger":
-            # Rangé, ou coincé trop longtemps : on s'arrête là.
-            if absf(car.position.x-ligne_bord(car))<.03 or c.temps>25.0:
+            # Moteur coupé en roulant : le conducteur ne descend pousser qu'une
+            # fois la voiture presque arrêtée.
+            if c.pousse and not c.get("dehors",false) and car.speed<=VITESSE_POUSSEE+.05:
+                c.dehors = true
+                c.vu = 0
+            if _range(car,c) and car.speed<.05:
                 _passer(c,"attente")
         "attente":
             if c.temps>=float(r.attente_secours):
@@ -133,6 +138,8 @@ func _suivre_panne(car: Node3D, c: Dictionary, joueur: Vector3) -> void:
         "attend_tracteur":
             if c.tracteur==null:
                 c.tracteur = _choisir_tracteur(car)
+            elif not _valide(c.tracteur):
+                c.tracteur = null
             elif _arrive(car,c.tracteur):
                 c.tracteur.speed = 0.0
                 _passer(c,"accroche")
@@ -152,9 +159,7 @@ func _suivre_panne(car: Node3D, c: Dictionary, joueur: Vector3) -> void:
                 _passer(c,"remorque")
         "remorque":
             if not _valide(c.tracteur):
-                c.tracteur = null
-                c.erase("corde")
-                _passer(c,"attente")
+                _detacher(car,c)
             elif c.tracteur.position.z*c.tracteur.direction>=circulation.EDGE-.6 and car.position.distance_to(joueur)>circulation.RECYCLE_DISTANCE:
                 # Au garage : il reviendra réparé par l'entrée de la rue.
                 _terminer(car)
@@ -162,6 +167,21 @@ func _suivre_panne(car: Node3D, c: Dictionary, joueur: Vector3) -> void:
         "reparation":
             if c.temps>=float(r.duree_reparation):
                 _terminer(car)
+
+## Au bord, ou coincé trop longtemps : on s'arrête là.
+func _range(car: Node3D, c: Dictionary) -> bool:
+    return absf(car.position.x-ligne_bord(car))<.03 or c.temps>PATIENCE_RANGER
+
+## Le tracteur n'est plus utilisable en plein remorquage : le véhicule tiré est
+## poussé au bord et attend un autre secours, pour que la voie se libère.
+func _detacher(car: Node3D, c: Dictionary) -> void:
+    c.tracteur = null
+    c.erase("corde")
+    c.erase("dehors")
+    c.pousse = true
+    if car.realiste!=null:
+        car.realiste.tendre_corde(null)
+    _passer(c,"ranger")
 
 func _terminer(car: Node3D) -> void:
     if cas[car].genre=="panne":
@@ -174,7 +194,7 @@ func _terminer(car: Node3D) -> void:
         car.realiste.remonter()
 
 func _valide(car: Variant) -> bool:
-    return car!=null and is_instance_valid(car) and not car.en_attente and not cas.has(car)
+    return car!=null and is_instance_valid(car) and not car.en_attente and not cas.has(car) and car.damage.speed_factor()>0.0
 
 func _tracteur_possible(car: Node3D) -> bool:
     return circulation.vehicles.any(func(v): return v!=car and v.genre in TRACTEURS and v.direction==car.direction and _valide(v))
@@ -202,7 +222,7 @@ func limite(car: Node3D) -> float:
     if cas.has(car):
         var c: Dictionary = cas[car]
         if c.genre=="panne" and c.phase=="ranger":
-            return VITESSE_POUSSEE if c.pousse else 4.0
+            return 0.0 if _range(car,c) else VITESSE_POUSSEE if c.pousse else 4.0
         return 0.0
     var tire := client(car)
     if tire==null:
@@ -217,15 +237,19 @@ func limite(car: Node3D) -> float:
 
 ## Ligne à suivre : bord en cas de panne, écart pour contourner, sinon la voie.
 func ligne(car: Node3D) -> float:
-    if cas.has(car):
-        return ligne_bord(car) if cas[car].genre=="panne" and cas[car].phase=="ranger" else car.position.x
+    var se_range: bool = phase(car)=="ranger"
+    if cas.has(car) and not se_range:
+        return car.position.x
     var cote := signf(car.lane)
-    var voulue := absf(car.lane)
+    var voulue := absf(ligne_bord(car) if se_range else car.lane)
     for obstacle: Node3D in cas:
-        if obstacle.direction!=car.direction or est_remorque(obstacle) or cas[obstacle].phase=="ranger" and not cas[obstacle].pousse:
+        if obstacle==car or obstacle.direction!=car.direction or est_remorque(obstacle) or cas[obstacle].phase=="ranger" and not cas[obstacle].pousse:
             continue
         var avance := _devant(car,obstacle)
-        if avance>VUE or avance<-(car.demi_longueur+obstacle.demi_longueur+.8):
+        # En panne à hauteur d'un autre véhicule arrêté : finir de le dépasser avant
+        # de rejoindre le bord. S'il est encore devant, on se range derrière lui.
+        var portee: float = car.demi_longueur+obstacle.demi_longueur+.3 if se_range else VUE
+        if avance>portee or avance<-(car.demi_longueur+obstacle.demi_longueur+.8):
             continue
         var libre: float = absf(obstacle.position.x)-obstacle.demi_largeur-car.demi_largeur-.16
         # Jamais au-delà de l'axe : sans place, on attend derrière.
@@ -312,7 +336,7 @@ func _mettre_en_scene(car: Node3D, c: Dictionary) -> void:
         "ranger":
             modele.signaler_panne(true,true)
             modele.ouvrir("capot",0.0)
-            if c.pousse:
+            if c.get("dehors",false):
                 modele.descendre(Vector3(0,0,-car.demi_longueur-.62),PI,&"Pousser")
         "attente","attend_tracteur":
             modele.signaler_panne(true,moteur_a_nu or c.phase=="attente")

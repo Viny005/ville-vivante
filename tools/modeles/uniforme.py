@@ -1,6 +1,7 @@
 """Tenue fictive de la « Garde urbaine » de Ville Vivante : tissu, casquette, insigne, ceinturon, radio.
 Formes, couleurs et insigne sont des créations du projet ; aucun service réel n'est représenté. Pas d'arme.
 Repère de travail : décimètres, Y vers le haut, X vers la gauche du personnage, Z vers l'avant."""
+import os
 import bpy, bmesh, numpy as np
 from mathutils import Vector
 from mathutils.bvhtree import BVHTree
@@ -10,7 +11,8 @@ from char import OUT, TEX, B3, hexrgb
 
 CHEMISE, EMPIECEMENT, PANTALON, SAFRAN, NOIR = '#416468', '#273f46', '#2b2f36', '#dc9a26', '#15171a'
 TENUE = 'male_casualsuit03'
-POLICE = '/usr/share/fonts/opentype/inter/Inter-ExtraBold.otf'
+# Inter 4 ExtraBold, https://github.com/rsms/inter ; chemin modifiable selon la machine.
+POLICE = os.environ.get('VV_POLICE', '/usr/share/fonts/opentype/inter/Inter-ExtraBold.otf')
 rgb = lambda h: tuple(int(h[i:i+2], 16) for i in (1, 3, 5))
 
 
