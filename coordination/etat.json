@@ -1,5 +1,5 @@
 {
-  "version": 142,
+  "version": 143,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -929,7 +929,7 @@
       "titre": "Inscrire toutes les ressources de tiers au registre",
       "domaine": "documentation",
       "priorite": 2,
-      "etat": "PRETE",
+      "etat": "RESERVEE",
       "fichiers": [
         "ressources/registre.json"
       ],
@@ -940,18 +940,21 @@
       "criteres": "Une fiche par ressource de RESSOURCES_TIERCES.md, avec source, version et empreinte, contrôlée par un test",
       "issue": "https://github.com/Viny005/ville-vivante/pull/20",
       "propose_par": "claude",
-      "generation": 2,
+      "generation": 3,
       "contributeurs": [
-        "copilot"
+        "copilot",
+        "devin"
       ],
-      "branche": "copilot/local",
-      "vu": "2026-12-26T02:18:22Z",
+      "branche": "devin/local",
+      "vu": "2026-12-26T02:22:00Z",
       "ecartes": [
         "copilot"
       ],
       "blocage": "RESSOURCES_TIERCES.md absent du checkout et commandes shell locales refusees",
       "reprise": "rien de commence",
-      "dernier_porteur": "copilot"
+      "dernier_porteur": "copilot",
+      "porteur": "devin",
+      "expire": "2026-12-26T03:52:00Z"
     },
     "T-127": {
       "titre": "Conduite jouable d'une voiture",
