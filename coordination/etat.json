@@ -1,5 +1,5 @@
 {
-  "version": 220,
+  "version": 221,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -68,7 +68,7 @@
           "refuses": 1
         }
       },
-      "pause": true
+      "pause": false
     },
     "claude-code": {
       "nom": "Claude Code (ordinateur)",
