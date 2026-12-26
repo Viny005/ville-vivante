@@ -1,5 +1,5 @@
 {
-  "version": 86,
+  "version": 87,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -750,9 +750,12 @@
       "priorite": 2,
       "etat": "PRETE",
       "fichiers": [
-        "prototypes/ville_3d/quartiers/maisons.gd",
-        "prototypes/ville_3d/quartiers/quartier.gd",
-        "prototypes/ville_3d/architecture/"
+        "prototypes/ville_3d/quartiers/",
+        "prototypes/ville_3d/architecture/",
+        "prototypes/ville_3d/monde_interface.gd",
+        "prototypes/ville_3d/reglages/bepanda.gd",
+        "docs/QUARTIER_BEPANDA.md",
+        "docs/visuels/"
       ],
       "dependances": [
         "T-018",
@@ -761,7 +764,17 @@
       "criteres": "Écarts les plus visibles corrigés, captures avant et après, suite complète réussie",
       "issue": null,
       "propose_par": "claude",
-      "generation": 0
+      "generation": 0,
+      "precisions": [
+        {
+          "par": "claude",
+          "champs": [
+            "fichiers"
+          ],
+          "raison": "Fichiers réellement modifiés par la pull request 34",
+          "le": "2026-12-26T00:49:41Z"
+        }
+      ]
     },
     "T-122": {
       "titre": "Droits d'auteur, licence et règle de contribution",
