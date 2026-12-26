@@ -1,5 +1,5 @@
 {
-  "version": 134,
+  "version": 135,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -78,7 +78,11 @@
       "branche": "claude-code/local",
       "responsable": "Viny005",
       "fusionne": false,
-      "quota_jusqua": "2026-12-26T04:32:00Z"
+      "quota_jusqua": "2026-12-26T04:32:00Z",
+      "vu": "2026-12-26T02:17:25Z",
+      "preuve": "https://github.com/Viny005/ville-vivante/commit/6bebb2585bcb9334c776470d36fd95ba5f94cd12",
+      "automatique": "2026-12-26T02:17:25Z",
+      "preuve_automatique": "https://github.com/Viny005/ville-vivante/commit/6bebb2585bcb9334c776470d36fd95ba5f94cd12"
     },
     "chatgpt": {
       "nom": "ChatGPT",
