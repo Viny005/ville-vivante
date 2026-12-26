@@ -1,5 +1,5 @@
 {
-  "version": 238,
+  "version": 239,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -102,7 +102,8 @@
       "vu": "2026-12-26T12:39:50Z",
       "preuve": "https://github.com/Viny005/ville-vivante/commit/819a7643c342fb7cbd36a0cfb412cea364f60146",
       "automatique": "2026-12-26T12:39:50Z",
-      "preuve_automatique": "https://github.com/Viny005/ville-vivante/commit/819a7643c342fb7cbd36a0cfb412cea364f60146"
+      "preuve_automatique": "https://github.com/Viny005/ville-vivante/commit/819a7643c342fb7cbd36a0cfb412cea364f60146",
+      "quota_jusqua": "2026-12-27T01:02:00Z"
     },
     "chatgpt": {
       "nom": "ChatGPT",
@@ -412,7 +413,7 @@
       "titre": "Pluie, patrouilles, loisirs, relations",
       "domaine": "habitants",
       "priorite": 0,
-      "etat": "RESERVEE",
+      "etat": "PRETE",
       "fichiers": [
         "prototypes/ville_3d/residents/patrol.gd",
         "prototypes/ville_3d/residents/street_props.gd",
@@ -420,14 +421,14 @@
       ],
       "criteres": "Défaut du contrôle fixe corrigé et relu",
       "dependances": [],
-      "generation": 2,
+      "generation": 3,
       "issue": "https://github.com/Viny005/ville-vivante/pull/7",
       "sha": "094194f21dc10851ad755666a4854069663ea3c2",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/7",
       "branche": "claude-code/local",
       "vu": "2026-12-26T12:40:18Z",
       "reprise": "Base publiée 094194f21dc10851ad755666a4854069663ea3c2 ; https://github.com/Viny005/ville-vivante/pull/7 ; vérifier HEAD avant reprise.",
-      "dernier_porteur": "claude",
+      "dernier_porteur": "claude-code",
       "revue_passee": {
         "par": "antigravity",
         "sha": "094194f21dc10851ad755666a4854069663ea3c2",
@@ -449,9 +450,7 @@
       "contributeurs": [
         "claude",
         "claude-code"
-      ],
-      "porteur": "claude-code",
-      "expire": "2026-12-26T14:10:18Z"
+      ]
     },
     "T-014": {
       "titre": "Prix et dialogues vérifiés",
