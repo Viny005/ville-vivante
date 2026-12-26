@@ -37,6 +37,11 @@ qu'une règle utilise (polices, textures, dessin sur un CanvasItem reçu en argu
 Les écarts et les chargements calculés connus sont dans tools/dependances_connues.json, avec
 leur raison : le contrôle échoue seulement si un nouveau apparaît, ou si un connu a disparu
 sans être retiré de la liste.
+Le même fichier a une partie « affichage » : des scripts sans scène qui n'existent que pour
+l'affichage (poser des shaders, des textures), chacun avec sa raison. Un script déclaré est
+compté avec les scènes : ce qu'il charge n'est plus un écart, mais une règle qui le charge
+en est un. Déclarer un script qui n'existe pas encore ne fait pas échouer le contrôle, pour
+ne pas dépendre de l'ordre des fusions ; une déclaration sans raison le fait échouer.
 """
 import argparse
 import json
@@ -344,6 +349,8 @@ def genre(scripts, nom):
     native = classe_native(scripts, nom)
     if native in HORS_JEU:
         return "outil"
+    if scripts[nom].get("affichage"):
+        return "scene"
     if native in SANS_SCENE and not fabrique(scripts, nom):
         return "regle"
     return "scene"
@@ -405,7 +412,8 @@ def ecarts(scripts):
         if b in scripts and b.endswith(".gd"):
             if genre(scripts, b) == "scene":
                 native, noeuds = classe_native(scripts, b), fabrique(scripts, b)
-                liste.append((a, b, f"fabrique des nœuds ({', '.join(noeuds)})" if native in SANS_SCENE else f"script de scène ({native})"))
+                liste.append((a, b, "script d'affichage déclaré" if scripts[b].get("affichage")
+                              else f"fabrique des nœuds ({', '.join(noeuds)})" if native in SANS_SCENE else f"script de scène ({native})"))
         elif Path(b).suffix.lower() in AFFICHAGE:
             liste.append((a, b, "ressource d'affichage"))
     return sorted(liste)
@@ -432,13 +440,29 @@ def lire_connues(chemin):
     return donnees.get("ecarts", []), donnees.get("calcules", [])
 
 
+def lire_affichage(chemin):
+    """Rend les scripts d'affichage déclarés : liste de {"script", "raison"}. L'ancien format, une liste, n'en contient pas."""
+    chemin = Path(chemin)
+    donnees = json.loads(chemin.read_text(encoding="utf-8")) if chemin.exists() else {}
+    return [] if isinstance(donnees, list) else donnees.get("affichage", [])
+
+
+def declarer(scripts, declares):
+    """Marque les scripts d'affichage déclarés qui existent : genre() les compte alors avec les scènes. Rend scripts."""
+    for d in declares:
+        if d["script"] in scripts and d["script"].endswith(".gd") and d.get("raison", "").strip():
+            scripts[d["script"]]["affichage"] = True
+    return scripts
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     p.add_argument("--projet", default=str(RACINE / PROJET))
     p.add_argument("--connues", default=str(CONNUES))
     p.add_argument("--graphe", action="store_true", help="afficher toutes les dépendances")
     a = p.parse_args(argv)
-    scripts = lire(a.projet)
+    declares = lire_affichage(a.connues)
+    scripts = declarer(lire(a.projet), declares)
     if a.graphe:
         for de, vers in sorted(aretes(scripts)):
             print(f"{de} -> {vers}")
@@ -456,6 +480,11 @@ def main(argv=None):
     print(f"{len(non_suivis)} chargement(s) au chemin calculé, non suivis, dans {len({n for n, _, _ in non_suivis})} script(s).")
     for nom, expression, ligne in non_suivis:
         print(f"  {nom}:{ligne} ({genre(scripts, nom)}) : {expression}")
+    sans_raison = [d["script"] for d in declares if not d.get("raison", "").strip()]
+    print(f"{len(declares)} script(s) d'affichage déclaré(s) dans {liste}, compté(s) avec les scènes.")
+    for d in declares:
+        etat = "SANS RAISON, déclaration ignorée" if d["script"] in sans_raison else "présent" if d["script"] in scripts else "pas encore dans le projet"
+        print(f"  {d['script']} : {etat}")
     print(f"{len(ronds)} cycle(s).")
     for groupe in ronds:
         print("  " + " <-> ".join(groupe))
@@ -471,7 +500,7 @@ def main(argv=None):
         print(f"  {marque}{de}:{ligne} : {expression}")
     for de, expression in calcules_disparus:
         print(f"  CORRIGÉ {de} : {expression} : à retirer de {liste}")
-    return 1 if nouveaux or disparus or calcules_nouveaux or calcules_disparus else 0
+    return 1 if nouveaux or disparus or calcules_nouveaux or calcules_disparus or sans_raison else 0
 
 
 if __name__ == "__main__":

@@ -1,11 +1,12 @@
 import contextlib
 import io
 import json
+import re
 import tempfile
 import unittest
 from pathlib import Path
 
-from tools.dependances_gd import CONNUES, PROJET, RACINE, aretes, calcules, comparer, cycles, developper, ecarts, genre, lire, lire_connues, main
+from tools.dependances_gd import CONNUES, PROJET, RACINE, aretes, calcules, comparer, cycles, declarer, developper, ecarts, genre, lire, lire_affichage, lire_connues, main
 
 
 class DependancesTests(unittest.TestCase):
@@ -262,6 +263,40 @@ class DependancesTests(unittest.TestCase):
         self.assertIn("CORRIGÉ prix.gd : load(x)", sortie)
         self.assertEqual(controle({"ecarts": [], "calcules": [calcule]})[0], 1)
 
+    def test_script_d_affichage_declare(self):
+        fichiers = {"apparence/matieres.gd": 'extends RefCounted\nconst PEAU = preload("res://apparence/peau.gdshader")\n',
+                    "apparence/peau.gdshader": "", "rue.gd": 'extends Node3D\nconst M = preload("res://apparence/matieres.gd")\n'}
+        connues = Path(tempfile.mkdtemp()) / "connues.json"
+        self.addCleanup(lambda: (connues.unlink(missing_ok=True), connues.parent.rmdir()))
+
+        def controle(fichiers, affichage):
+            self.projet(fichiers)
+            connues.write_text(json.dumps({"ecarts": [], "calcules": [], "affichage": affichage}), encoding="utf-8")
+            with contextlib.redirect_stdout(io.StringIO()) as sortie:
+                code = main(["--projet", self.dossier, "--connues", str(connues)])
+            return code, sortie.getvalue()
+
+        declare = [{"script": "apparence/matieres.gd", "raison": "pose des shaders"}]
+        code, sortie = controle(fichiers, [])                                               # sans déclaration : un écart
+        self.assertEqual(code, 1)
+        self.assertIn("NOUVEAU apparence/matieres.gd -> apparence/peau.gdshader", sortie)
+        code, sortie = controle(fichiers, declare)                                          # déclaré : compté avec les scènes
+        self.assertEqual(code, 0)
+        self.assertIn("  apparence/matieres.gd : présent", sortie)
+        self.assertEqual(genre(declarer(self.projet(fichiers), declare), "apparence/matieres.gd"), "scene")
+        code, sortie = controle({"rue.gd": "extends Node3D\n"}, declare)                    # pas encore là : pas d'échec
+        self.assertEqual(code, 0)
+        self.assertIn("  apparence/matieres.gd : pas encore dans le projet", sortie)
+        self.assertEqual(controle(fichiers, [{"script": "apparence/matieres.gd", "raison": " "}])[0], 1)   # sans raison : refusé
+        code, sortie = controle({**fichiers, "prix.gd": 'const M = preload("res://apparence/matieres.gd")\n'}, declare)
+        self.assertEqual(code, 1)                                                           # une règle qui le charge reste un écart
+        self.assertIn("NOUVEAU prix.gd -> apparence/matieres.gd : script d'affichage déclaré", sortie)
+        code, sortie = controle({**fichiers, "prix.gd": 'const T = preload("res://apparence/peau.gdshader")\n'}, declare)
+        self.assertEqual(code, 1)                                                           # la déclaration ne couvre que son script
+        self.assertIn("NOUVEAU prix.gd -> apparence/peau.gdshader", sortie)
+        connues.write_text(json.dumps([]), encoding="utf-8")
+        self.assertEqual(lire_affichage(connues), [])                                       # ancien format : aucune déclaration
+
     def test_comparaison_avec_la_liste_connue(self):
         trouves = [("a.gd", "b.gd", ""), ("c.gd", "d.gd", "")]
         connus = [{"de": "a.gd", "vers": "b.gd"}, {"de": "e.gd", "vers": "f.gd"}]
@@ -273,7 +308,8 @@ class JeuTests(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.scripts = lire(RACINE / PROJET)
+        cls.declares = lire_affichage(CONNUES)
+        cls.scripts = declarer(lire(RACINE / PROJET), cls.declares)
         cls.ecarts_connus, cls.calcules_connus = lire_connues(CONNUES)
 
     def test_le_jeu_est_lu(self):
@@ -284,11 +320,15 @@ class JeuTests(unittest.TestCase):
     def test_aucun_cycle(self):
         self.assertEqual(cycles(self.scripts), [])
 
-    def test_le_registre_des_reglages_charge_ses_huit_domaines(self):
-        charge = self.scripts["reglages/registre.gd"]["charge"]
-        self.assertEqual(sorted(charge), [f"reglages/{n}.gd" for n in
-                         ("affichage", "consequences", "joueur", "mission", "passants", "schema", "secteurs", "tarifs", "vehicules")])
-        self.assertEqual(len(self.scripts["reglages/registre.gd"]["motifs"]), 8)
+    def test_le_registre_des_reglages_charge_les_domaines_de_sa_liste(self):
+        """La liste n'est pas figée ici : ajouter une page de réglages est normal. Elle est lue dans registre.gd."""
+        source = (RACINE / PROJET / "reglages/registre.gd").read_text(encoding="utf-8")
+        domaines = re.findall(r'"(\w+)"', re.search(r"^const DOMAINES\b[^=]*=\s*\[(.*?)\]", source, re.M | re.S).group(1))
+        for actuel in ("affichage", "consequences", "joueur", "mission", "passants", "secteurs", "tarifs", "vehicules"):
+            self.assertIn(actuel, domaines)
+        registre = self.scripts["reglages/registre.gd"]
+        self.assertEqual(sorted(registre["motifs"]), sorted(f"reglages/{d}.gd" for d in domaines))
+        self.assertEqual(sorted(set(registre["charge"]) - {"reglages/schema.gd"}), sorted(f"reglages/{d}.gd" for d in domaines))
 
     def test_classement_de_l_interface(self):
         self.assertEqual(genre(self.scripts, "interface/composants/objets.gd"), "scene")    # RefCounted, mais fabrique des nœuds 3D
@@ -306,7 +346,7 @@ class JeuTests(unittest.TestCase):
         self.assertEqual(disparus, [], "chargement corrigé : le retirer de tools/dependances_connues.json")
 
     def test_chaque_ecart_connu_a_une_raison(self):
-        for e in self.ecarts_connus + self.calcules_connus:
+        for e in self.ecarts_connus + self.calcules_connus + self.declares:
             self.assertTrue(e.get("raison", "").strip(), e)
 
     def test_le_controle_reussit_sur_le_jeu(self):
