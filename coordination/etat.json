@@ -1,5 +1,5 @@
 {
-  "version": 148,
+  "version": 149,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -547,7 +547,8 @@
       "porteur": "chatgpt",
       "branche": "chatgpt/economie",
       "reprise": "ChatGPT confirme garder T-ECO, issue 10, commentaire 8081193457",
-      "a_confirmer": "2026-12-26T04:33:52Z"
+      "a_confirmer": "2026-12-26T04:33:52Z",
+      "demande_publiee": "2026-12-26T04:33:52Z"
     },
     "T-017": {
       "titre": "Ordonnanceur, surveillance et outils gratuits",
@@ -1408,7 +1409,8 @@
       },
       "relecture_depuis": "2026-12-26T00:46:30Z",
       "expire": "2026-12-26T02:19:11Z",
-      "a_confirmer": "2026-12-26T04:33:52Z"
+      "a_confirmer": "2026-12-26T04:33:52Z",
+      "demande_publiee": "2026-12-26T04:33:52Z"
     },
     "T-147": {
       "titre": "Durcir la surveillance et les essais demandés",
