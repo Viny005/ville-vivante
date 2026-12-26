@@ -1,5 +1,5 @@
 {
-  "version": 157,
+  "version": 161,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -572,26 +572,56 @@
       "etat": "EN_REVUE",
       "fichiers": [
         "tools/studio/",
-        "coordination/",
-        ".github/"
+        "tests/test_studio.py",
+        "tests/navigateur/",
+        ".coderabbit.yaml",
+        ".github/dependabot.yml",
+        ".github/pull_request_template.md",
+        ".github/workflows/controle-godot.yml",
+        ".github/workflows/essai-navigateur.yml",
+        ".github/workflows/essais-demandes.yml",
+        ".github/workflows/securite.yml",
+        ".github/workflows/studio.yml",
+        ".github/workflows/tracabilite.yml",
+        "coordination/ACCUEIL.md",
+        "coordination/FUSIONS.md",
+        "coordination/JOURNAL.md",
+        "coordination/ORDONNANCEUR.md",
+        "coordination/REGISTRE_TACHES.md",
+        "coordination/SUIVI_AGENTS.md",
+        "coordination/TRACABILITE.md",
+        "coordination/essais.json",
+        "coordination/etat.json",
+        "coordination/studio.json",
+        "coordination/traces.json"
       ],
       "criteres": "Critères de l'issue 17 testés et première exécution réelle",
       "dependances": [],
       "generation": 0,
       "issue": "https://github.com/Viny005/ville-vivante/issues/17",
-      "vu": "2026-12-26T01:53:04Z",
+      "vu": "2026-12-26T04:38:10Z",
       "porteur": "claude",
       "branche": "claude/project-thread-ilo0s1",
-      "sha": "90cdda28db88cd2e9405f4d57ea7c0dca3db4ed2",
+      "sha": "d950ec98176daa5073ff95292d52535eb35c176a",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/16",
       "relecteur": "claude-fabrice",
-      "relecture_depuis": "2026-12-26T01:53:04Z"
+      "relecture_depuis": "2026-12-26T04:38:13Z",
+      "precisions": [
+        {
+          "par": "claude",
+          "champs": [
+            "fichiers"
+          ],
+          "raison": "Périmètre exact, pour ne pas bloquer les autres workflows",
+          "le": "2026-12-26T04:38:13Z"
+        }
+      ]
     },
     "T-008": {
       "titre": "Contexte commun des IA",
       "domaine": "documentation",
       "priorite": 1,
-      "etat": "RESERVEE",
+      "etat": "PRETE",
       "fichiers": [
         "AGENTS.md",
         "CLAUDE.md",
@@ -600,18 +630,29 @@
       ],
       "criteres": "Quatre remarques de relecture traitées sur contexte/ia",
       "dependances": [],
-      "generation": 5,
+      "generation": 6,
       "issue": "https://github.com/Viny005/ville-vivante/pull/8",
       "propose_par": "claude",
       "branche": "claude-code/local",
       "vu": "2026-12-26T04:35:17Z",
-      "dernier_porteur": "codex",
+      "dernier_porteur": "claude-code",
       "contributeurs": [
         "claude-code",
         "codex"
       ],
-      "porteur": "claude-code",
-      "expire": "2026-12-26T06:05:17Z"
+      "reprise": "rien de commence",
+      "ecartes": [
+        "claude-code"
+      ],
+      "transferts": [
+        {
+          "de": "claude-code",
+          "vers": "antigravity",
+          "raison": "fichiers de contexte/ia et texte des quatre remarques absents de ce poste, sans terminal ni Python ; antigravity, auteur de la #8, est plus apte",
+          "le": "2026-12-26T04:36:26Z"
+        }
+      ],
+      "pour": "antigravity"
     },
     "T-101": {
       "titre": "Protocole de mesure des performances",
@@ -817,10 +858,11 @@
       "fichiers": [
         "prototypes/ville_3d/quartiers/",
         "prototypes/ville_3d/architecture/",
-        "prototypes/ville_3d/monde_interface.gd",
         "prototypes/ville_3d/reglages/bepanda.gd",
+        "prototypes/ville_3d/test_quartier.gd",
+        "tools/quartiers/",
         "docs/QUARTIER_BEPANDA.md",
-        "docs/visuels/"
+        "docs/visuels/bepanda*"
       ],
       "dependances": [
         "T-018",
@@ -838,6 +880,14 @@
           ],
           "raison": "Fichiers réellement modifiés par la pull request 34",
           "le": "2026-12-26T00:49:41Z"
+        },
+        {
+          "par": "claude",
+          "champs": [
+            "fichiers"
+          ],
+          "raison": "docs/visuels/ était trop large",
+          "le": "2026-12-26T04:38:16Z"
         }
       ],
       "contributeurs": [
@@ -846,7 +896,7 @@
       "porteur": "claude",
       "branche": "claude/bepanda-photos",
       "sha": "77247bf6537d8c75b2094988bd934cd0cb105cad",
-      "relecture_depuis": "2026-12-26T01:51:58Z",
+      "relecture_depuis": "2026-12-26T04:38:16Z",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/34",
       "vu": "2026-12-26T01:51:58Z",
       "relecteur": "chatgpt"
