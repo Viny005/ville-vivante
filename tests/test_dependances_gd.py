@@ -5,7 +5,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from tools.dependances_gd import CONNUES, PROJET, RACINE, aretes, calcules, comparer, cycles, ecarts, genre, lire, lire_connues, main
+from tools.dependances_gd import CONNUES, PROJET, RACINE, aretes, calcules, comparer, cycles, developper, ecarts, genre, lire, lire_connues, main
 
 
 class DependancesTests(unittest.TestCase):
@@ -38,6 +38,7 @@ class DependancesTests(unittest.TestCase):
             "b.gd": "", "a/c.gd": "", "d.gd": "",
         })
         self.assertEqual(s["a/regle.gd"]["charge"], ["b.gd", "a/c.gd"])
+        self.assertEqual(s["a/regle.gd"]["calculees"], [])                                  # user:// : ignoré, pas listé
 
     def test_chargement_calcule_compte_a_part(self):
         s = self.projet({"registre.gd": 'func m(nom):\n\treturn load("res://reglages/%s.gd" % nom)\nfunc n(c):\n\treturn load(c)\n'})
@@ -79,6 +80,63 @@ class DependancesTests(unittest.TestCase):
         })
         self.assertEqual((s["a.gd"]["charge"], s["a.gd"]["calculees"]), ([], [(4, "load(chemin)")]))
         self.assertEqual((s["c.gd"]["charge"], s["c.gd"]["calculees"]), (["b.gd"], [(5, "load(chemin)")]))
+
+    def test_var_declaree_deux_fois_masquee_ou_reaffectee_par_self(self):
+        s = self.projet({
+            "a.gd": 'var chemin := "res://b.gd"\nfunc f():\n\tself.chemin = "res://c.gd"\n\treturn load(chemin)\n',
+            "d.gd": 'func f():\n\tvar c := "res://b.gd"\n\treturn c\nfunc g(x):\n\tvar c := "res://c.gd"\n\tc = x\n\treturn load(c)\n',
+            "e.gd": 'var chemin := "res://b.gd"\nconst AUTRE := "res://b.gd"\nfunc f(n, chemin):\n\treturn load(chemin)\n'
+                    'func g():\n\tfor AUTRE in h():\n\t\tload(AUTRE)\n',
+            "b.gd": "", "c.gd": "extends Node3D\n",
+        })
+        self.assertEqual((s["a.gd"]["charge"], s["a.gd"]["calculees"]), ([], [(4, "load(chemin)")]))
+        self.assertEqual((s["d.gd"]["charge"], s["d.gd"]["calculees"]), ([], [(7, "load(c)")]))
+        self.assertEqual((s["e.gd"]["charge"], s["e.gd"]["calculees"]), ([], [(4, "load(chemin)"), (7, "load(AUTRE)")]))
+
+    def test_constante_qui_cite_une_constante_declaree_apres(self):
+        s = self.projet({"a.gd": 'const MODELE := DOSSIER + "taxi.glb"\nconst DOSSIER := "res://modeles/"\nconst T = preload(MODELE)\n'})
+        self.assertEqual((s["a.gd"]["charge"], s["a.gd"]["calculees"]), (["modeles/taxi.glb"], []))
+
+    def test_autres_fonctions_de_chargement(self):
+        s = self.projet({
+            "prix.gd": 'func f(c):\n\tResourceLoader.load_threaded_request("res://rue.tscn")\n\tResourceLoader.load_threaded_request(c)\n'
+                       '\tget_tree().change_scene_to_file("res://ville.tscn")\n\tarbre.change_scene_to_file(c)\n'
+                       'func change_scene_to_file(c):\n\tpass\n',
+        })
+        self.assertEqual(s["prix.gd"]["charge"], ["rue.tscn", "ville.tscn"])
+        self.assertEqual(s["prix.gd"]["calculees"], [(3, "load_threaded_request(c)"), (5, "change_scene_to_file(c)")])
+        self.assertEqual([(a, b) for a, b, _ in ecarts(s)], [("prix.gd", "rue.tscn"), ("prix.gd", "ville.tscn")])
+
+    def test_motif_reduit_a_une_liste_seulement_dans_la_boucle(self):
+        dossier = {"reglages/joueur.gd": "", "reglages/scene.gd": "extends Node3D\n"}
+        tout, charge = ["reglages/joueur.gd", "reglages/scene.gd"], 'load("res://reglages/%s.gd" % d)'
+        cas = {
+            "hors_boucle.gd": f'const D := ["joueur"]\nstatic func module(d):\n\treturn {charge}\nstatic func noms():\n\tfor d in D:\n\t\tprint(d)\n',
+            "apres_boucle.gd": f'const D := ["joueur"]\nfunc m(d):\n\tif d:\n\t\tfor d in D:\n\t\t\tprint(d)\n\t\t{charge}\n',
+            "liste_var.gd": f'var D := ["joueur"]\nfunc _init():\n\tD.append("scene")\nfunc m():\n\tfor d in D:\n\t\t{charge}\n',
+            "liste_var_seule.gd": f'var D := ["joueur"]\nfunc m():\n\tfor d in D:\n\t\t{charge}\n',
+            "liste_lue_ailleurs.gd": f'const D := ["joueur"]\nfunc m(D):\n\tfor d in D:\n\t\t{charge}\n',
+            "liste_double.gd": f'func m():\n\tconst D := ["joueur"]\n\tfor d in D:\n\t\t{charge}\nfunc n():\n\tconst D := ["scene"]\n\treturn D\n',
+            "boucle_reaffectee.gd": f'const D := ["joueur"]\nfunc m(x):\n\tfor d in D:\n\t\td = x\n\t\t{charge}\n',
+            "autre_iterable.gd": f'const D := ["joueur"]\nfunc m(x):\n\tfor d in D:\n\t\tfor d in x.keys():\n\t\t\t{charge}\n',
+        }
+        reduits = {
+            "dans_boucle.gd": f'const D := ["joueur", "absent"]\nfunc m(x):\n\tfor d in D:\n\t\tif x:\n\n\t\t\t{charge}\n\tfor e in D:\n\t\tprint(e)\n',
+            "en_tete.gd": f'func m():\n\tfor d: String in ["joueur"]:\n\t\t{charge}\n',
+            "une_ligne.gd": f'func m():\n\tfor d in ["joueur"]: {charge}\n',
+        }
+        s = self.projet({**dossier, **cas, **reduits})
+        for nom in cas:                                    # dans le doute : tout le dossier, donc l'écart est vu
+            self.assertEqual((nom, s[nom]["charge"], s[nom]["calculees"]), (nom, tout, []))
+            self.assertIn((nom, "reglages/scene.gd"), [e[:2] for e in ecarts(s)])
+        for nom in reduits:
+            self.assertEqual((nom, s[nom]["charge"]), (nom, ["reglages/joueur.gd"]))
+
+    def test_pourcent_double_et_motif_a_deux_formats(self):
+        fichiers = ["a%/x.gd", "ab/x.gd", "a/x/x.gd", "a/x/y.gd", "a/z/y.gd"]
+        self.assertEqual(developper("a%%/%s.gd", fichiers), ["a%/x.gd"])                     # « %% » est un « % », pas un joker
+        self.assertEqual(developper("a%%/%s.gd", fichiers, ["x"]), ["a%/x.gd"])
+        self.assertEqual(developper("a/%s/%s.gd", fichiers, ["x"]), ["a/x/x.gd", "a/x/y.gd", "a/z/y.gd"])    # deux formats : borne haute
 
     def test_motif_developpe_en_fichiers_existants(self):
         s = self.projet({
@@ -136,6 +194,10 @@ class DependancesTests(unittest.TestCase):
         self.assertEqual(s["prix.gd"]["charge"], ["rue.gd", "taxi.glb", "suite.gd", "ab.glb"])
         self.assertEqual(s["prix.gd"]["calculees"], [])
 
+    def test_chaine_triple_qui_contient_un_guillemet(self):
+        s = self.projet({"prix.gd": 'const A := """ "\nload("res://faux.glb") """\nconst B := \'\'\' \'\nload(x) \'\'\'\n'})
+        self.assertEqual((s["prix.gd"]["charge"], s["prix.gd"]["calculees"]), ([], []))
+
     def test_extends_sur_deux_lignes(self):
         s = self.projet({"rue.gd": "extends \\\n\tNode3D\n", "carte.gd": 'extends \\\n\t"rue.gd"\n', "prix.gd": "# extends Node3D\nvar x := 1\n"})
         self.assertEqual([s[n]["base"] for n in ("rue.gd", "carte.gd", "prix.gd")], ["Node3D", "rue.gd", "RefCounted"])
@@ -155,6 +217,12 @@ class DependancesTests(unittest.TestCase):
         self.assertEqual([genre(s, n) for n in ("b.tscn", "d.tres", "a.gd")], ["ressource", "ressource", "scene"])
         self.assertEqual(cycles(s), [["a.gd", "b.gd", "b.tscn"], ["d.tres", "prix.gd"]])
         self.assertEqual(ecarts(s), [("prix.gd", "c.tscn", "ressource d'affichage")])
+
+    def test_ext_resource_sans_path_ignore(self):
+        s = self.projet({"a/b.tscn": '[gd_scene format=3]\n[ext_resource type="Script" uid="uid://abc" id="1"]\n'
+                                     '[ext_resource type="Script" path="c.gd" id="2"]\n', "a/c.gd": ""})
+        self.assertEqual(s["a/b.tscn"]["charge"], ["a/c.gd"])
+        self.assertEqual(aretes(s), [("a/b.tscn", "a/c.gd")])
 
     def test_script_sans_scene_qui_fabrique_des_noeuds(self):
         s = self.projet({
@@ -185,6 +253,8 @@ class DependancesTests(unittest.TestCase):
         self.assertEqual(controle({"ecarts": [ecart], "calcules": [calcule]})[0], 0)
         code, sortie = controle([ecart])                                                    # ancien format : une liste d'écarts
         self.assertEqual(code, 1)
+        self.assertEqual(lire_connues(connues), ([ecart], []))                              # ses écarts sont gardés
+        self.assertIn("dont 0 hors liste connue.\n  prix.gd -> t.png", sortie)
         self.assertIn("NOUVEAU style.gd:2 : load(dossier().path_join(c))", sortie)
         self.assertIn("  rue.gd:3 (scene) : load(c)", sortie)                               # listé, mais hors du cliquet
         code, sortie = controle({"ecarts": [ecart], "calcules": [calcule, {"de": "prix.gd", "expression": "load(x)", "raison": "r"}]})

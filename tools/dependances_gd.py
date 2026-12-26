@@ -7,15 +7,23 @@
 Une dépendance est lue dans le code, pas devinée :
 - `extends "x.gd"`, ou `extends Nom` quand Nom est le `class_name` d'un script du projet ;
 - l'usage d'un `class_name` d'un autre script (`Prix.new()`), qui se passe de preload ;
-- `preload(…)`, `load(…)` et `ResourceLoader.load(…)` dont le chemin est une chaîne, une
-  constante du même script, ou une somme des deux (`DOSSIER + "taches.png"`) ;
+- `preload(…)`, `load(…)`, `ResourceLoader.load(…)`, `ResourceLoader.load_threaded_request(…)`
+  et `….change_scene_to_file(…)` dont le chemin est une chaîne, une constante du même script,
+  ou une somme des deux (`DOSSIER + "taches.png"`). Une constante est un `const`, ou un `var`
+  déclaré une seule fois et jamais réaffecté dans le script (`x = …`, `self.x = …`) ; un nom
+  du script qui est aussi un paramètre ou une variable de boucle n'est pas retenu ;
 - un chemin à motif (`"res://reglages/%s.gd" % nom`) : une arête vers chaque fichier existant
-  qui correspond. Si nom parcourt une liste de chaînes écrite dans le script, seules ses
-  valeurs comptent ; sinon c'est une borne haute, le script peut n'en charger qu'une partie ;
-- dans un .tscn ou un .tres, chaque `ext_resource` de type Script ou PackedScene. Ces fichiers
-  sont des nœuds du graphe : un cycle peut passer par une scène.
-Tout autre chargement a un chemin calculé qui ne peut pas être suivi : il est listé script par
-script, avec sa ligne. `user://` est ignoré, `uid://` est listé comme non suivi.
+  qui correspond, un « %s » ne traversant pas un dossier. C'est une borne haute, le script
+  peut n'en charger qu'une partie. Elle n'est réduite aux valeurs d'une liste que si le motif
+  est écrit dans le corps d'une boucle `for nom in LISTE:` (lu à l'indentation), que nom n'y
+  est pas réaffecté, et que LISTE est une liste de chaînes écrite dans l'en-tête ou un `const`
+  qui ne sert qu'à des boucles (un `const` ne se modifie pas ; un `var`, si) ;
+- dans un .tscn ou un .tres, chaque `ext_resource` de type Script ou PackedScene qui a un
+  `path`. Ces fichiers sont des nœuds du graphe : un cycle peut passer par une scène.
+Tout autre chargement par ces fonctions a un chemin calculé qui ne peut pas être suivi : il est
+listé script par script, avec sa ligne. `user://` est ignoré, `uid://` est listé comme non suivi.
+En cas de doute, l'outil surestime ou liste. Il reste aveugle à un `var` réaffecté depuis un
+autre script (`objet.x = …`) et à un nom masqué par une variable locale d'un autre bloc.
 
 Une « règle » est un script sans scène : sa classe de base, en remontant les `extends`, est
 RefCounted, Resource ou Object, et il ne fabrique aucun nœud (`Node3D.new()`…, liste NOEUDS,
@@ -63,7 +71,10 @@ TERME = rf'(?:"\d+"|{NOM})'
 LISTE = r'\[\s*"\d+"(?:\s*,\s*"\d+")*\s*,?\s*\]'
 EXTENDS = re.compile(rf'^[ \t]*(?:class_name[ \t]+{NOM}[ \t]+)?extends(?:[ \t]+|\s*\\\s*\n\s*)(?:"(\d+)"|([A-Za-z_][\w.]*))', re.M)
 CLASSE = re.compile(rf'^[ \t]*class_name[ \t]+({NOM})', re.M)
-CHARGE = re.compile(r'(?:(?<![\w.])(?<!func )|\bResourceLoader\s*\.\s*)(preload|load)\s*\(')
+CHARGE = re.compile(r'(?:(?:(?<![\w.])(?<!func )|\bResourceLoader\s*\.\s*)(preload|load)'
+                    r'|\bResourceLoader\s*\.\s*(load_threaded_request)|(?<!\w)(?<!func )(change_scene_to_file))\s*\(')
+AFFECTE = r'\s*(?::|[-+*/%&|^]|\*\*|<<|>>)?=(?!=)'           # nom = …, nom += …, pas nom == …
+PARAMETRES = re.compile(r'\bfunc\b[ \t]*\w*[ \t]*\(([^)]*)\)')
 DECLARATION = re.compile(rf'^([ \t]*)(?:static[ \t]+)?(?:const|var)[ \t]+({NOM})[ \t]*(?::[ \t]*\w*[ \t]*)?=(?!=)[ \t]*(.+)$', re.M)
 FONCTION = re.compile(r'^[ \t]*(?:static[ \t]+)?func\b', re.M)
 EXPRESSION = re.compile(rf'\s*({TERME}(?:\s*\+\s*{TERME})*)\s*(%(?!\s*$).*)?$', re.S)
@@ -118,14 +129,15 @@ def argument(code, debut):
 
 
 def evaluer(expression, noms, chaines, position=None):
-    """Rend (valeur, motif) pour une somme de chaînes et de constantes connues, None sinon.
+    """Rend (valeur, motif, origine) pour une somme de chaînes et de constantes connues, None sinon.
 
     motif est None, ou l'argument de l'opérateur de format quand la valeur y passe : ses « %s » sont à développer.
+    origine est la position où ce format est écrit : ici, ou à la déclaration de la constante qui le porte.
     """
     m = EXPRESSION.match(expression.strip())
     if not m:
         return None
-    valeur, motif = "", m.group(2)[1:].strip() if m.group(2) else None
+    valeur, motif, origine = "", m.group(2)[1:].strip() if m.group(2) else None, position
     for terme in re.findall(TERME, m.group(1)):
         if terme[0] == '"':
             valeur += chaines[int(terme[1:-1])]
@@ -134,45 +146,76 @@ def evaluer(expression, noms, chaines, position=None):
         if not connu or (position is not None and not connu[2] <= position < connu[3]):
             return None
         valeur += connu[0]
-        motif = motif or connu[1]
-    return valeur, motif
+        if motif is None and connu[1] is not None:
+            motif, origine = connu[1], connu[4]
+    return valeur, motif, origine
 
 
 def constantes(code, chaines):
-    """Rend {nom: (valeur, motif, début, fin de portée)} pour les const et var qui valent une chaîne connue.
+    """Rend {nom: (valeur, motif, début, fin de portée, origine du motif)} pour les const et var qui valent une chaîne connue.
 
-    Un nom déclaré deux fois ou réaffecté ailleurs n'est pas retenu. Une déclaration
-    indentée ne vaut que jusqu'à la fonction suivante.
+    Un nom déclaré deux fois ou réaffecté ailleurs (`self.nom = …` compris) n'est pas retenu,
+    ni un nom du script qu'un paramètre ou une variable de boucle masque quelque part.
+    Une déclaration indentée ne vaut que jusqu'à la fonction suivante.
     """
     declarations = DECLARATION.findall(code)
     fonctions = [m.start() for m in FONCTION.finditer(code)]
+    masques = {n for p in PARAMETRES.findall(code) for n in re.findall(rf'(?:^|,)\s*({NOM})', p)}
+    masques |= set(re.findall(rf'\bfor[ \t]+({NOM})', code))
     noms = {}
     for _ in range(2):                                     # une constante peut en citer une autre, déclarée après
         for m in DECLARATION.finditer(code):
             retrait, nom, valeur = m.groups()
             if sum(1 for d in declarations if d[1] == nom) > 1:
                 continue
-            if re.search(rf'(?<![\w.])(?<!var )(?<!const ){nom}\s*[-+*/%]?=(?!=)', code):
+            if re.search(rf'(?<![\w.])(?:self\s*\.\s*)?(?<!var )(?<!const ){nom}{AFFECTE}', code) or (not retrait and nom in masques):
                 continue
             v = evaluer(valeur, noms, chaines, m.start())
             if v:
                 fin = next((f for f in fonctions if f > m.start()), len(code)) if retrait else len(code)
-                noms[nom] = (*v, m.start() if retrait else 0, fin)
+                noms[nom] = (v[0], v[1], m.start() if retrait else 0, fin, v[2])
     return noms
 
 
-def valeurs(nom, code, chaines):
-    """Valeurs que prend nom quand il parcourt une liste de chaînes écrite dans le script (`for nom in LISTE:`), None sinon."""
-    m = re.search(rf'\bfor\s+{nom}\s+in\s+(?:({NOM})|({LISTE}))\s*:', code) if re.fullmatch(NOM, nom) else None
-    if not m:
+def retrait(ligne):
+    """Largeur de l'indentation d'une ligne, None si elle est vide."""
+    return len(ligne) - len(ligne.lstrip()) if ligne.strip() else None
+
+
+def valeurs(nom, code, chaines, position):
+    """Valeurs que prend nom à position, dans le corps d'une boucle `for nom in LISTE:` sur une liste de chaînes sûre. None sinon.
+
+    La boucle est la plus proche qui contient position : chaque ligne entre son en-tête et
+    position est plus indentée que lui. nom n'est pas réaffecté dans son corps. LISTE est
+    écrite dans l'en-tête, ou un `const` déclaré une fois qui ne sert qu'à des boucles.
+    """
+    if not re.fullmatch(NOM, nom):
         return None
-    texte = m.group(2)
-    if m.group(1):                                         # une liste nommée : déclarée une fois, jamais réaffectée
-        declarations = re.findall(rf'^[ \t]*(?:static[ \t]+)?(?:const|var)[ \t]+{m.group(1)}[ \t]*(?::[^=\n]*)?=\s*({LISTE})', code, re.M)
-        if len(declarations) != 1 or len(re.findall(rf'(?<![\w.]){m.group(1)}\s*(?::[^=\n]*)?[-+]?=(?!=)', code)) != 1:
+    for m in reversed(list(re.finditer(rf'^([ \t]*)for[ \t]+{nom}\b', code[:position], re.M))):
+        marge = len(m.group(1))
+        tete = re.compile(rf'[ \t]*for[ \t]+{nom}(?:[ \t]*:[ \t]*[\w.\[\]]+)?[ \t]+in[ \t]+(?:({NOM})|({LISTE}))[ \t]*:').match(code, m.start())
+        debut = tete.end() if tete else m.end()
+        suite = code.find("\n", debut) + 1 or len(code)       # première ligne après l'en-tête
+        fin = suite
+        for ligne in code[suite:].splitlines(keepends=True):
+            if retrait(ligne) is not None and retrait(ligne) <= marge:
+                break
+            fin += len(ligne)
+        if not (debut <= position < suite or suite <= position < fin):
+            continue                                       # boucle déjà finie : voir la précédente
+        corps = code[debut:fin]
+        if not tete or re.search(rf'(?<![\w.]){nom}{AFFECTE}|\bfor[ \t]+{nom}\b', corps):
             return None
-        texte = declarations[0]
-    return [chaines[int(n)] for n in re.findall(r'"(\d+)"', texte)]
+        texte, liste = tete.group(2), tete.group(1)
+        if liste:
+            declarations = re.findall(rf'^[ \t]*(?:static[ \t]+)?(const|var)[ \t]+{liste}[ \t]*(?::[^=\n]*)?=\s*({LISTE})[ \t]*$', code, re.M)
+            usages = len(re.findall(rf'(?<!\w){liste}(?!\w)', code))
+            boucles = len(re.findall(rf'(?<![\w.])in[ \t]+{liste}[ \t]*:', code))
+            if len(declarations) != 1 or declarations[0][0] != "const" or usages != 1 + boucles:
+                return None
+            texte = declarations[0][1]
+        return [chaines[int(n)] for n in re.findall(r'"(\d+)"', texte)]
+    return None
 
 
 def developper(motif, fichiers, connues=None):
@@ -231,7 +274,8 @@ def lire(projet):
             charge = []
             for m in EXT_RESOURCE.finditer(texte):
                 attributs = dict(ATTRIBUT.findall(m.group(1)))
-                cible = resoudre(attributs.get("path", ""), rel, projet) if attributs.get("type") in ("Script", "PackedScene") else None
+                suivi = attributs.get("type") in ("Script", "PackedScene") and attributs.get("path")    # sans path (uid seul) : ignoré
+                cible = resoudre(attributs["path"], rel, projet) if suivi else None
                 if cible and cible not in charge:
                     charge.append(cible)
             scripts[nom] = dict(base=None, charge=charge, motifs=[], calculees=[], fabrique=[])
@@ -256,13 +300,13 @@ def lire(projet):
             if v and not v[0].startswith("uid://"):
                 cible = resoudre(v[0], rel, projet)
                 if cible and v[1] is not None:
-                    cibles = [c for c in developper(cible, fichiers, valeurs(v[1], code, chaines)) if c != nom]
+                    cibles = [c for c in developper(cible, fichiers, valeurs(v[1], code, chaines, v[2])) if c != nom]
                 else:
                     cibles = [cible] if cible else []
                 if v[1] is not None:
                     motifs += [c for c in cibles if c not in motifs]
             if not cibles:
-                calculees.append((code.count("\n", 0, m.start()) + 1, f"{m.group(1)}({restaurer(expression, chaines)})"))
+                calculees.append((code.count("\n", 0, m.start()) + 1, f"{m.group(m.lastindex)}({restaurer(expression, chaines)})"))
             charge += [c for c in cibles or [] if c not in charge]
         fabrique = sorted({c for c in FABRIQUE.findall(code) if c in NOEUDS})
         scripts[nom] = dict(base=base, charge=charge, motifs=motifs, calculees=calculees, fabrique=fabrique)
