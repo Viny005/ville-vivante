@@ -1,5 +1,5 @@
 {
-  "version": 172,
+  "version": 173,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -48,6 +48,10 @@
           "refuses": 0
         },
         "architecture": {
+          "valides": 0,
+          "refuses": 1
+        },
+        "habitants": {
           "valides": 0,
           "refuses": 1
         }
@@ -183,7 +187,7 @@
           "refuses": 1
         }
       },
-      "vu": "2026-12-26T04:35:13Z",
+      "vu": "2026-12-26T05:08:36Z",
       "preuve": "https://github.com/Viny005/ville-vivante/commit/b571d40cc3537dbdc1eb5172ffc4ff320450b919",
       "automatique": "2026-12-26T04:35:13Z",
       "preuve_automatique": "https://github.com/Viny005/ville-vivante/commit/b571d40cc3537dbdc1eb5172ffc4ff320450b919"
@@ -384,7 +388,7 @@
       "titre": "Pluie, patrouilles, loisirs, relations",
       "domaine": "habitants",
       "priorite": 0,
-      "etat": "EN_REVUE",
+      "etat": "RESERVEE",
       "fichiers": [
         "prototypes/ville_3d/residents/patrol.gd",
         "prototypes/ville_3d/residents/street_props.gd",
@@ -399,8 +403,15 @@
       "relecteur": "antigravity",
       "porteur": "claude",
       "branche": "claude/project-thread-xcyu3v",
-      "vu": "2026-12-26T00:52:47Z",
-      "relecture_depuis": "2026-12-26T04:33:52Z"
+      "vu": "2026-12-26T05:08:36Z",
+      "relecture_depuis": "2026-12-26T04:33:52Z",
+      "revue": {
+        "par": "antigravity",
+        "sha": "094194f21dc10851ad755666a4854069663ea3c2",
+        "accepte": false,
+        "lien": "https://github.com/Viny005/ville-vivante/commit/9a4074ca64c8dfb9a665a83f2afdf49418f3db7b"
+      },
+      "expire": "2026-12-26T06:38:36Z"
     },
     "T-014": {
       "titre": "Prix et dialogues vérifiés",
