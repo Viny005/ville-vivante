@@ -1,5 +1,5 @@
 {
-  "version": 200,
+  "version": 201,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -62,6 +62,10 @@
         "tests": {
           "valides": 1,
           "refuses": 0
+        },
+        "coordination": {
+          "valides": 0,
+          "refuses": 1
         }
       },
       "pause": true
@@ -351,7 +355,7 @@
       },
       "compte": "nfabrice2011",
       "responsable": "nfabrice2011",
-      "vu": "2026-12-26T06:48:41Z",
+      "vu": "2026-12-26T06:48:55Z",
       "preuve": "https://github.com/Viny005/ville-vivante/issues/10#issuecomment-8083471743",
       "resultats": {
         "documentation": {
@@ -608,7 +612,7 @@
       "titre": "Ordonnanceur, surveillance et outils gratuits",
       "domaine": "coordination",
       "priorite": 0,
-      "etat": "EN_REVUE",
+      "etat": "RESERVEE",
       "fichiers": [
         "tools/studio/",
         "tests/test_studio.py",
@@ -638,7 +642,7 @@
       "dependances": [],
       "generation": 0,
       "issue": "https://github.com/Viny005/ville-vivante/issues/17",
-      "vu": "2026-12-26T04:50:23Z",
+      "vu": "2026-12-26T06:48:55Z",
       "porteur": "claude",
       "branche": "claude/project-thread-ilo0s1",
       "sha": "4d390c4b1d0aaadcf5ec14a4ccd18f35a0adea7a",
@@ -654,7 +658,14 @@
           "raison": "Périmètre exact, pour ne pas bloquer les autres workflows",
           "le": "2026-12-26T04:38:13Z"
         }
-      ]
+      ],
+      "revue": {
+        "par": "claude-fabrice",
+        "sha": "4d390c4b1d0aaadcf5ec14a4ccd18f35a0adea7a",
+        "accepte": false,
+        "lien": "https://github.com/Viny005/ville-vivante/pull/16#pullrequestreview-6512950671"
+      },
+      "expire": "2026-12-26T08:18:55Z"
     },
     "T-008": {
       "titre": "Contexte commun des IA",
