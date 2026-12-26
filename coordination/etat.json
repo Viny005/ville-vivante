@@ -1,5 +1,5 @@
 {
-  "version": 169,
+  "version": 170,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -1814,7 +1814,7 @@
       "titre": "Gestes continus et passants variés",
       "domaine": "personnages",
       "priorite": 1,
-      "etat": "PRETE",
+      "etat": "EN_REVUE",
       "fichiers": [
         "prototypes/ville_3d/apparence/",
         "prototypes/ville_3d/personnage_realiste.gd",
@@ -1841,7 +1841,17 @@
       "criteres": "Tours de parole et expressions en continu, habitants différents sur un même modèle, quatre modèles scolaires et âgés, réglage F2, suite complète réussie",
       "issue": null,
       "propose_par": "claude",
-      "generation": 0
+      "generation": 1,
+      "contributeurs": [
+        "claude"
+      ],
+      "porteur": "claude",
+      "branche": "claude/gestes-et-passants",
+      "sha": "664a7ce70fca7429a354b9430a77743e4e2e577e",
+      "relecture_depuis": "2026-12-26T04:55:01Z",
+      "preuve": "https://github.com/Viny005/ville-vivante/pull/38",
+      "vu": "2026-12-26T04:55:01Z",
+      "relecteur": "antigravity"
     }
   },
   "prs": {
