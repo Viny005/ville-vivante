@@ -1,5 +1,5 @@
 {
-  "version": 124,
+  "version": 125,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -753,12 +753,12 @@
       "contributeurs": [
         "claude"
       ],
-      "sha": "c24bc174cf586e7173feed1cd9c6e05eb2acc6e9",
+      "sha": "40124e16b49dbedd9fc7d08bbdbe628e661f694d",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/32",
-      "vu": "2026-12-26T01:51:52Z",
+      "vu": "2026-12-26T02:07:23Z",
       "relecteur": "chatgpt",
       "reprise": "commencée avant l'intégration de T-005 et T-019, inscrite à la demande du coordinateur ; fusion après elles",
-      "relecture_depuis": "2026-12-26T01:51:52Z"
+      "relecture_depuis": "2026-12-26T02:07:23Z"
     },
     "T-120": {
       "titre": "Références photo de Douala, licences et écarts",
