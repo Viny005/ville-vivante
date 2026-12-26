@@ -1,5 +1,5 @@
 {
-  "version": 114,
+  "version": 115,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -1422,7 +1422,7 @@
       "titre": "Test de parcours joueur de bout en bout sur Akwa",
       "domaine": "tests",
       "priorite": 2,
-      "etat": "PRETE",
+      "etat": "RESERVEE",
       "fichiers": [
         "prototypes/ville_3d/test_parcours_joueur.gd",
         "docs/PARCOURS_JOUEUR_TESTS.md"
@@ -1431,7 +1431,14 @@
       "criteres": "Parcours Godot 4.8 headless (-- --verify) couvrant déplacement, cycle jour/pluie/nuit, salutation, mission complète, changement de protagoniste et réglages F2 en mémoire, 0 SCRIPT ERROR et 0 fuite d'orphelins",
       "issue": null,
       "propose_par": "antigravity",
-      "generation": 0
+      "generation": 1,
+      "contributeurs": [
+        "claude"
+      ],
+      "porteur": "claude",
+      "branche": "claude/parcours-joueur",
+      "expire": "2026-12-26T03:23:52Z",
+      "vu": "2026-12-26T01:53:52Z"
     },
     "T-151": {
       "titre": "Séparer les réglages graphiques du nœud de rendu",
