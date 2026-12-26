@@ -266,10 +266,28 @@ func tick(delta: float, minute: int, player: CharacterBody3D) -> void:
         var waiting := _candidates()
         if not waiting.is_empty():
             _embody(waiting[0], false, player.global_position)
+    _alleger(player.global_position)
     for id in cast.keys():
         _drive(id, delta, player.global_position)
     _check_bump(player)
     _check_rescue(delta)
+
+## Quand la limite baisse, les derniers arrivés s'en vont. Ceux que le joueur ne voit
+## pas disparaissent tout de suite, les autres marchent jusqu'à sortir du champ.
+func _alleger(player_position: Vector3) -> void:
+    var debout := cast.keys().filter(func(id): return cast[id].body.condition.mobility() > 0.0)
+    var surplus := maxi(0, cast.size()-maxi(limit, 0))
+    for i in debout.size():
+        cast[debout[i]]["trop"] = i >= debout.size()-surplus
+    for id in debout:
+        if cast[id].trop and _hors_champ(cast[id].body, player_position):
+            _release(id)
+
+func _hors_champ(body: CharacterBody3D, player_position: Vector3) -> bool:
+    if _flat(body.global_position, player_position) >= HIDE_DISTANCE*2.0:
+        return true
+    var vue := get_viewport().get_camera_3d()
+    return vue != null and not vue.is_position_in_frustum(body.global_position+Vector3.UP*.2) and not vue.is_position_in_frustum(body.global_position+Vector3.UP*1.6)
 
 func _drive(id: int, delta: float, player_position: Vector3) -> void:
     var actor: Dictionary = cast[id]
@@ -279,7 +297,7 @@ func _drive(id: int, delta: float, player_position: Vector3) -> void:
     if body.condition.mobility() == 0.0:
         body.drive(Vector2.ZERO, 0.0, false, delta, false)
         return
-    actor.part = not _present.has(id)
+    actor.part = not _present.has(id) or actor.get("trop", false)
     if not actor.part and actor.lieu != _present[id].lieu:
         actor.lieu = _present[id].lieu
         actor.but = _spot(actor.lieu, id)

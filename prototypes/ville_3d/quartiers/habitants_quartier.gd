@@ -67,7 +67,7 @@ func _drive(id: int, delta: float, player_position: Vector3) -> void:
         return
     if not acteur.has("ecart"):
         acteur["ecart"] = Simulation.Population.roll(id,95)*.9+.2
-    acteur.part = not _present.has(id)
+    acteur.part = not _present.has(id) or acteur.get("trop",false)
     if not acteur.part and acteur.lieu!=_present[id].lieu:
         acteur.lieu = _present[id].lieu
         acteur.but = _spot(acteur.lieu,id)
