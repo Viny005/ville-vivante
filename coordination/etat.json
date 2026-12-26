@@ -1,5 +1,5 @@
 {
-  "version": 79,
+  "version": 80,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -766,7 +766,7 @@
       "titre": "Droits d'auteur, licence et règle de contribution",
       "domaine": "documentation",
       "priorite": 2,
-      "etat": "VALIDEE",
+      "etat": "INTEGREE",
       "fichiers": [
         "LICENSE",
         "RESSOURCES_TIERCES.md",
@@ -792,7 +792,8 @@
         "sha": "c57b64872b35d5fdd90ecf1f90f5da96e2a604d2",
         "accepte": true,
         "lien": "https://github.com/Viny005/ville-vivante/pull/20#issuecomment-8080497833"
-      }
+      },
+      "fusion": "104da71be69ca4ead9ab30c54e9306bc8840a6d1"
     },
     "T-123": {
       "titre": "Écran Crédits et licences dans le jeu",
