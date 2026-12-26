@@ -1,0 +1,121 @@
+extends SceneTree
+
+const Traffic = preload("res://traffic.gd")
+const Conditions = preload("res://city_conditions.gd")
+const Vehicle = preload("res://traffic_vehicle.gd")
+var traffic
+var weather = Conditions.new()
+var passed := 0
+var failed := 0
+
+func check(condition: bool, message: String) -> void:
+    if condition:
+        passed += 1
+        print("OK • ",message)
+    else:
+        failed += 1
+        push_error(message)
+
+func _initialize() -> void:
+    call_deferred("run")
+
+func advance(count: int, camera_pos := Vector3(15,0,0), people: Array = [], minute := 720) -> void:
+    # Each step uses the engine's physics space, not a pure mocked position.
+    for _i in count:
+        await physics_frame
+        traffic.tick(1.0/60.0,camera_pos,people,weather,minute)
+
+func run() -> void:
+    traffic = Traffic.new()
+    root.add_child(traffic)
+    traffic.setup()
+    check(traffic.vehicles.size()==6,"six véhicules, flotte bornée")
+    var ids := {}
+    var taxis := 0
+    for car in traffic.vehicles:
+        ids[car.plate_id] = true
+        if car.is_taxi:
+            taxis += 1
+        check(car.wheels.size()==4 and car.collision_layer==1,"quatre roues et collision du véhicule "+car.plate_id)
+    check(ids.size()==6 and taxis==2,"plaques fictives uniques et taxis distincts")
+    var first = traffic.vehicles[0]
+    var opposite = traffic.vehicles[3]
+    var origin: Vector3 = first.position
+    var reverse: Vector3 = opposite.position
+    await advance(120)
+    check(first.position.z>origin.z+2.0 and opposite.position.z<reverse.z-2.0,"circulation réelle dans les deux sens")
+    check(absf(first.position.x-first.lane)<.01 and first.speed<=Traffic.MAX_SPEED,"respect de la voie et vitesse max")
+    check(absf(first.wheels[0].rotation.x)>.01,"rotation des roues")
+    # Place un personnage-test sur la voie, pas de layer collision : le
+    # corridor d'anticipation doit l'éviter même comme un PNJ social.
+    var person := Node3D.new()
+    root.add_child(person)
+    person.position = first.position+Vector3(0,0,8.0)
+    await advance(120,Vector3(15,0,0),[person])
+    check(first.speed<.05,"arrêt pour un passant sans collider")
+    check(person.position.z-first.position.z>=Vehicle.HALF_LENGTH+.35+Traffic.MIN_GAP-.03,"distance d'arrêt préservée")
+    check(first.brake_material.emission_energy_multiplier>1.0,"feux de frein allumés à l'arrêt")
+    person.position.x = 7.0
+    var stopped_at: float = first.position.z
+    await advance(120,Vector3(15,0,0),[person])
+    check(first.position.z>stopped_at+2.0 and first.speed>1.0,"reprise après libération de la voie")
+    # Test de file : la première voiture reste immobilisée devant le piéton,
+    # une suivante doit conserver son écart sans collision.
+    var follower = traffic.vehicles[1]
+    first.position = Vector3(first.lane,.035,0)
+    first.speed = 0
+    follower.position = Vector3(follower.lane,.035,-11)
+    follower.speed = 7
+    person.position = Vector3(first.lane,0,4.0)
+    await advance(180,Vector3(15,0,0),[person])
+    check(first.position.z-follower.position.z>=2*Vehicle.HALF_LENGTH+Traffic.MIN_GAP-.05,"file sans chevauchement ni réduction de l'écart minimal")
+    check(follower.speed<.05,"file arrêtée derrière la voiture")
+    # Extrémité de l'îlot : ne pas se téléporter devant le joueur.
+    first.position.z = Traffic.EDGE
+    first.speed = 0
+    await advance(2,Vector3(first.lane,0,Traffic.EDGE-5),[])
+    check(first.position.z>Traffic.EDGE-1,"aucun recyclage à proximité du joueur")
+    # Libérer le point d'entrée ; le recyclage est à distance des deux bouts.
+    follower.position.z = -20
+    traffic.vehicles[2].position.z = 20
+    await advance(2,Vector3(15,0,0),[])
+    check(first.position.z < -Traffic.EDGE+1,"réintroduction hors proximité du joueur")
+    check(traffic.vehicles.size()==6 and first.plate_id=="VV 0001","pas de création supplémentaire ni changement d'identité")
+    check(weather.schedule_event("bureaux","road",720,60),"événement de circulation fictif accepté")
+    first.position.z = -55
+    first.speed = 0
+    follower.position.z = -10
+    traffic.vehicles[2].position.z = 35
+    await advance(180,Vector3(15,0,0),[],720)
+    check(first.speed <= Traffic.MAX_SPEED*.48+.02,"réduction de vitesse dans le secteur perturbé")
+    # Voie entièrement occupée : aucun véhicule n'est posé de force.
+    var foule: Array = []
+    var voie: float = first.lane
+    for z in range(-85,86,4):
+        var gens := Node3D.new()
+        root.add_child(gens)
+        gens.position = Vector3(voie,0,z)
+        foule.append(gens)
+    var flotte: Dictionary = traffic.reglages.duplicate(true)
+    flotte.flotte[0].plaque = "VV 0100"
+    traffic.regler(flotte,foule)
+    var bloques: Array = traffic.vehicles.filter(func(v): return v.lane==voie)
+    var libres: Array = traffic.vehicles.filter(func(v): return v.lane!=voie)
+    check(bloques.size()==3 and bloques.all(func(v): return v.en_attente and not v.visible),"rue pleine : véhicules mis en attente")
+    check(libres.size()==3 and libres.all(func(v): return not v.en_attente and v.visible),"l'autre voie n'est pas touchée")
+    await advance(30,Vector3(15,0,0),foule)
+    check(bloques.all(func(v): return v.en_attente),"attente tant que l'entrée est occupée")
+    await advance(5,Vector3(voie,0,-Traffic.EDGE+5),[])
+    check(bloques.all(func(v): return v.en_attente),"aucune entrée sous les yeux du joueur")
+    await advance(900,Vector3(15,0,0),[])
+    check(bloques.all(func(v): return not v.en_attente and v.visible and v.position.z>-Traffic.EDGE),"entrée un par un quand la voie se libère")
+    # La dernière place essayée compte : une seule place libre dans la rue.
+    var seule: float = 0.0
+    for gens in foule:
+        gens.position.z = gens.position.z if absf(gens.position.z-seule)>7.0 else 500.0
+    flotte.flotte[0].plaque = "VV 0101"
+    traffic.regler(flotte,foule)
+    var poses: Array = traffic.vehicles.filter(func(v): return v.lane==voie and not v.en_attente)
+    check(poses.size()==1 and traffic.entry_clear(poses[0].position,poses[0],foule),"une place libre : un seul véhicule posé, à cet endroit")
+    print("BILAN CIRCULATION ",passed," réussis / ",failed," échecs")
+    quit(1 if failed>0 else 0)

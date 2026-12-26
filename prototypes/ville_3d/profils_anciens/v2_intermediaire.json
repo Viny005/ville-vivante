@@ -1,0 +1,283 @@
+{
+  "architecture": {
+    "detailed": true,
+    "grime": 0.55,
+    "signs": [
+      "IMMEUBLE K.",
+      "SNACK DU COIN",
+      "SERVICES",
+      "TÉLÉPHONIE",
+      "PAPETERIE",
+      "AUDIO PHOTO",
+      "ATELIER BÉA",
+      "LIBRAIRIE",
+      "CAFÉ",
+      "PRESSING",
+      "BUREAUX",
+      "TOUR BLEUE",
+      "BOULANGERIE",
+      "PIÈCES ET SERVICES",
+      "CHEZ LOUISE",
+      "OPTICIEN",
+      "ALIMENTATION"
+    ]
+  },
+  "day_minutes": 60,
+  "events": [
+    {
+      "accept": "Ah, je vois. Merci pour l'indication !",
+      "chance": 0.26,
+      "dark": false,
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "decline": "Pas de souci, je vais demander plus loin.",
+      "enabled": true,
+      "end": 1120,
+      "gap": 1440,
+      "id": "bureau_direction",
+      "line": "Excuse-moi, la tour vitrée, c'est bien par ici ?",
+      "open": false,
+      "start": 420,
+      "unique": false,
+      "zone": "bureaux"
+    },
+    {
+      "accept": "Passe un peu plus tard, ils sont encore là normalement.",
+      "chance": 0.25,
+      "dark": false,
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "decline": "D'accord, bonne journée.",
+      "enabled": true,
+      "end": 1080,
+      "gap": 1440,
+      "id": "service_jour",
+      "line": "Tu cherches quelqu'un pour réparer ton sac ? Il y a un atelier près du portail.",
+      "open": true,
+      "start": 480,
+      "unique": false,
+      "zone": "commerces"
+    },
+    {
+      "accept": "Ah, sympa ! À une prochaine, alors.",
+      "chance": 0.28,
+      "dark": false,
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "decline": "Tranquille, passe une bonne soirée.",
+      "enabled": true,
+      "end": 1380,
+      "gap": 2880,
+      "id": "salut_soir",
+      "line": "On se retrouve parfois pour discuter vers le snack. Tu connais le coin ?",
+      "open": false,
+      "start": 1020,
+      "unique": false,
+      "zone": "cour"
+    },
+    {
+      "accept": "D'accord, on verra bien. Bonne route !",
+      "chance": 0.22,
+      "dark": false,
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "decline": "Pas de problème, bonne nuit.",
+      "enabled": true,
+      "end": 120,
+      "gap": 1440,
+      "id": "retour_nuit",
+      "line": "Bonsoir ! Tu attends aussi un taxi ? Il y en passe encore quelques-uns.",
+      "open": false,
+      "start": 1200,
+      "unique": false,
+      "zone": "commerces"
+    },
+    {
+      "accept": "Tant mieux. Je continue par ici, merci.",
+      "chance": 0.32,
+      "dark": true,
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "decline": "D'accord, fais bonne route.",
+      "enabled": true,
+      "end": 330,
+      "gap": 4320,
+      "id": "rue_sombre",
+      "line": "Bonsoir ! Tu as vu, ici on voit à peine le trottoir. Ça va de ton côté ?",
+      "open": false,
+      "start": 1200,
+      "unique": false,
+      "zone": "cour"
+    },
+    {
+      "accept": "Merci, je vais prévenir mon collègue.",
+      "chance": 0.35,
+      "dark": false,
+      "days": [
+        5,
+        6
+      ],
+      "decline": "Pas grave, je vais regarder.",
+      "enabled": true,
+      "end": 720,
+      "gap": 10080,
+      "id": "livraison_weekend",
+      "line": "On prépare une livraison exceptionnelle ce matin. Tu sais si le passage est libre ?",
+      "open": false,
+      "start": 480,
+      "unique": false,
+      "zone": "commerces"
+    },
+    {
+      "accept": "Merci de m'avoir écouté. Je te souhaite le meilleur.",
+      "chance": 0.07,
+      "dark": false,
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "decline": "Je comprends. Bonne continuation.",
+      "enabled": true,
+      "end": 1080,
+      "gap": 1440,
+      "id": "dernier_jour",
+      "line": "Je quitte le quartier demain. Ça fait drôle de dire au revoir à tout le monde.",
+      "open": false,
+      "start": 540,
+      "unique": true,
+      "zone": "cour"
+    }
+  ],
+  "global_gap": 120,
+  "graphics": {
+    "actif": true,
+    "brume": 1.0,
+    "champ": 80,
+    "contraste": 1.0,
+    "echelle": 0.77,
+    "exposition": 1.0,
+    "feuillage": 1.0,
+    "halo": 0.3,
+    "images_max": 0,
+    "lampadaires": 1.0,
+    "nuages": 0.42,
+    "qualite": 1,
+    "reflets": true,
+    "salissure": 0.6,
+    "saturation": 1.0,
+    "soleil_reel": true,
+    "synchro": true,
+    "vitres": 0.45
+  },
+  "names": [
+    "Maya",
+    "Nom gardé",
+    "Nadia"
+  ],
+  "probe_gap": 15,
+  "speaker_gap": 720,
+  "version": 2,
+  "visuals": {
+    "cars": [
+      {
+        "color": "d6b43b",
+        "model": "taxi",
+        "plate": "VV 0001"
+      },
+      {
+        "color": "112233",
+        "model": "taxi",
+        "plate": "DLA 12 A"
+      },
+      {
+        "color": "dedbd0",
+        "model": "berline",
+        "plate": "VV 0003"
+      },
+      {
+        "color": "375d68",
+        "model": "berline",
+        "plate": "VV 0004"
+      },
+      {
+        "color": "d6b43b",
+        "model": "taxi",
+        "plate": "VV 0005"
+      },
+      {
+        "color": "575f63",
+        "model": "berline",
+        "plate": "VV 0006"
+      }
+    ],
+    "damage_factor": 0.5,
+    "distance": 40.0,
+    "drivers": true,
+    "glass_threshold": 0.55,
+    "max_speed": 10.0,
+    "people": true,
+    "protagonists": [
+      "maya",
+      "idriss",
+      "nadia"
+    ],
+    "vehicles": true
+  },
+  "weather": {
+    "episode_minutes": 180,
+    "fog": 0.012,
+    "intensity": 0.85,
+    "max_drops": 450,
+    "mode": "auto",
+    "puddles": true,
+    "rain_chance": 0.38,
+    "rain_visible": true,
+    "season": false,
+    "seed": 3817,
+    "start_day": 359,
+    "storm_chance": 0.24,
+    "traffic_factor": 0.62,
+    "wetness": 1.0,
+    "wind": 0.45
+  }
+}
