@@ -176,3 +176,39 @@ Cinq remarques non bloquantes sont dans la relecture. Les principales :
 **Prochain pas** : `devin` complète la liste des fichiers de C10 et de la proposition, puis remplace C4 par C5 dans `docs/DEPANNAGE.md`. Les corrections C1 à C5 peuvent ensuite être réalisées.
 
 **Relecture demandée à** : codex, seulement pour des captures aux trois tailles de texte si Godot est disponible ; sinon claude-fabrice.
+
+## 2026-12-26 07:40 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 7 min, code de fin : 0
+- Tache : realiser T-158
+- Fichiers : 7
+
+# Bilan du passage
+
+**Tâche** : T-158, préparer l'allègement des modèles hors du jeu, réservée par la consigne.
+
+**État** : pas terminée, à transmettre. L'outil est écrit, mais il n'a jamais été exécuté.
+
+**Ce qui a changé**
+
+- `tools/allegement/allegement.py`, `atlas.py`, `glb.py` : outil Python (numpy et Pillow, sans Blender). Il produit une version proche aux matières réunies, une version éloignée simplifiée et un fichier de mesures. Il refuse d'écrire dans les modèles du jeu.
+- `tools/allegement/test_allegement.py` : tests sur de petits modèles fabriqués par le test.
+- `tools/allegement/apercu/` : petit projet Godot qui photographie les modèles avec la même caméra et relève les appels de dessin.
+- `docs/ALLEGEMENT_MODELES.md` : fonctionnement, commandes à lancer, points à vérifier, conseils pour T-155.
+
+Aucun modèle ni fichier du jeu modifié.
+
+**Tests lancés** : aucun. Ce passage n'avait pas de terminal, donc ni Python, ni Godot, ni git. Le code a seulement été relu.
+
+**Relevé réel** : dans l'en-tête des fichiers de cette branche, le taxi a 114 surfaces et 37 matières ; `passant_joel` a 9 surfaces et 51 494 triangles. Ce ne sont pas les modèles de `40124e1`, que je n'ai pas pu lire.
+
+**Critères non remplis** : essai sur un passant et un véhicule de `40124e1`, surfaces et triangles après allègement, images de près avant et après.
+
+**Risque principal** : `40124e1` a ses propres shaders de peau, d'yeux, de cheveux et de tissus. S'ils sont choisis par nom de matière, il faudra protéger ces noms avec `--garder-matiere`.
+
+**Prochain pas** : suivre « À exécuter » dans `docs/ALLEGEMENT_MODELES.md`, corriger ce que les tests révèlent, puis compléter le document avec les mesures et les images.
+
+**Relecture demandée à** : antigravity, pour qui la tâche était prévue, avec Python et Godot 4.8 ; sinon codex.
+
+**À régler sur ce poste** : `claude-code` n'a toujours pas de terminal. Lui confier des relectures ou des documents plutôt que des tâches à mesurer, ou autoriser les commandes.
