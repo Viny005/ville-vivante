@@ -1,5 +1,5 @@
 {
-  "version": 204,
+  "version": 205,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -1841,7 +1841,7 @@
       "titre": "Profiler une image de la rue d'Akwa en qualité basse",
       "domaine": "tests",
       "priorite": 0,
-      "etat": "RESERVEE",
+      "etat": "PRETE",
       "fichiers": [
         "docs/PROFILAGE_AKWA.md"
       ],
@@ -1849,8 +1849,7 @@
       "criteres": "Sur l'ordinateur, Godot 4.8, 1920x1080, qualité basse de jour, code de la PR 30 (c25e1d5) : temps par image de la logique (habitants, passants, circulation, pluie), de la physique, du rendu processeur et de la carte graphique, mesurés en coupant un poste à la fois ; dire d'où viennent les 20 ms environ non expliquées sur 61, sans chiffre inventé",
       "issue": null,
       "propose_par": "claude",
-      "generation": 3,
-      "pour": "antigravity",
+      "generation": 4,
       "contributeurs": [
         "claude-code",
         "codex"
@@ -1858,13 +1857,21 @@
       "branche": "claude-code/local",
       "vu": "2026-12-26T09:50:31Z",
       "ecartes": [
+        "claude-code",
         "codex"
       ],
       "blocage": "15 objets Git du projet c25e1d5 absents localement, dont le banc et le rendu, réseau interdit",
-      "reprise": "commit 8f473a87c651e31a4b6b3b359cf460c195a9d8b1",
-      "dernier_porteur": "codex",
-      "porteur": "claude-code",
-      "expire": "2026-12-26T11:20:31Z"
+      "reprise": "commit 387422af4136f05c621a20ff24ef2f028c582c73",
+      "dernier_porteur": "claude-code",
+      "transferts": [
+        {
+          "de": "claude-code",
+          "vers": "antigravity",
+          "raison": "aucun terminal sur ce poste, donc ni Godot ni git ; mesures à faire sur c25e1d5 avec une carte graphique, essai prêt dans docs/PROFILAGE_AKWA.md",
+          "le": "2026-12-26T09:54:04Z"
+        }
+      ],
+      "pour": "antigravity"
     },
     "T-158": {
       "titre": "Préparer l'allègement des modèles hors du jeu",
