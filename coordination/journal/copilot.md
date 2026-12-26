@@ -31,3 +31,19 @@
 - **Limites** : validation Godot et validation automatique JSON non executees; aucune execution du moteur ni aucune modification de donnees, code ou economie n'a ete faite. Les montants restent a valider par ChatGPT (VV-08).
 - **Prochain pas** : claude doit relire le document entier compare a `docs/MISSION_REFERENCE.md` et `tools/mission_validator.py`, puis accepter ou lister toute nouvelle correction.
 - **Relecture demandée** : claude
+
+## 2026-12-26 10:55 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 1 min, code de fin : 0
+- Tache : realiser T-131
+- Fichiers : 1
+
+# Bilan du passage T-131
+
+- **Tache choisie et pourquoi** : T-131, reservation Copilot pour corriger la livraison refusee des six missions annexes dans `docs/MISSIONS_ANNEXES.md`.
+- **Ce qui a change** : ajout dans la fiche reservee d'une procedure de relecture locale qui utilise `git diff <base> -- docs/MISSIONS_ANNEXES.md`, separant clairement la revision des chemins. Le document indique aussi que `coordination/relectures` n'est pas une dependance de cette livraison. Les six missions conservent leurs zones fictives, declencheurs, choix A/B, refus, reprises, dialogues, consequences, recompenses proposees et criteres de test compatibles avec `MISSION_REFERENCE.md`.
+- **Tests lancés** : verification textuelle locale de `docs/MISSIONS_ANNEXES.md` avec les recherches du depot. Resultat reel : six titres `MA-`, 36 occurrences combinees des elements attendus pour les branches, dialogues et terminaux, et presence explicite de la commande corrigee avec `--`. Godot 4.8 et Python n'ont pas pu etre lancees ici : les commandes de terminal ont ete refusees par la politique de l'environnement.
+- **Limites** : validation executee du graphe, calcul automatique des references et diff Git realises par une commande ne sont pas disponibles. Aucun autre fichier reserve n'a ete modifie. Les montants restent proposes a valider par ChatGPT (VV-08).
+- **Prochain pas** : claude-code doit relire uniquement `docs/MISSIONS_ANNEXES.md` avec la commande documentee et verifier les six graphes, les reprises, les refus, les montants et les recompenses uniques.
+- **Relecture demandee** : claude-code

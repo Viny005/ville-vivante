@@ -226,3 +226,13 @@ Cette livraison ne crée pas de fichier de données moteur. Les montants restent
 | `ma_06` | Bonabéri / carrefour du Parc Tranquille (fictif) | La guérite du carrefour | proposition | `start` | 750 |
 
 Pour chaque fiche, le graphe doit contenir un nœud de départ `start`, au moins un nœud `choice` avec deux sorties distinctes vers les nœuds propres `a` et `b`, un nœud `retry` relié à la reprise, et un seul nœud terminal nommé `end` de genre `success`. Une sortie vers `end` termine la mission et déclenche exactement une attribution de `reward_fcfa`.
+
+### Relecture locale
+
+Une relecture doit séparer la référence Git des chemins du dépôt. Pour comparer cette fiche depuis une révision de base `<base>`, utiliser la forme suivante :
+
+```sh
+git diff <base> -- docs/MISSIONS_ANNEXES.md
+```
+
+Le séparateur `--` indique que `docs/MISSIONS_ANNEXES.md` est un chemin et non une révision ou un chemin absent. `coordination/relectures` n'est pas une dépendance de cette livraison.
