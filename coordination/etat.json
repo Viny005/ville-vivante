@@ -1,5 +1,5 @@
 {
-  "version": 152,
+  "version": 153,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -483,7 +483,7 @@
       "titre": "Quartier populaire de Bépanda",
       "domaine": "architecture",
       "priorite": 1,
-      "etat": "RESERVEE",
+      "etat": "PRETE",
       "fichiers": [
         "prototypes/ville_3d/quartiers/",
         "prototypes/ville_3d/architecture/",
@@ -494,12 +494,10 @@
       "dependances": [
         "T-152"
       ],
-      "generation": 0,
+      "generation": 1,
       "issue": "https://github.com/Viny005/ville-vivante/pull/18",
       "sha": "9681809d233a3931b30566d84ddfc2cbf2dd6dd6",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/18",
-      "relecteur": "chatgpt",
-      "porteur": "claude",
       "branche": "claude/quartier-populaire-douala",
       "precisions": [
         {
@@ -511,15 +509,15 @@
           "le": "2026-12-26T00:46:22Z"
         }
       ],
-      "relecture_depuis": "2026-12-26T04:33:52Z",
-      "revue": {
+      "vu": "2026-12-26T04:35:38Z",
+      "reprise": "Trois corrections à faire (coordination/relectures/T-018-claude-code.md sur claude-code/local) ; partir de claude/bepanda-photos (PR 34), qui contient déjà la PR 18, et livrer les corrections dans une seule branche",
+      "dernier_porteur": "claude",
+      "revue_passee": {
         "par": "claude-code",
         "sha": "9681809d233a3931b30566d84ddfc2cbf2dd6dd6",
         "accepte": false,
         "lien": "https://github.com/Viny005/ville-vivante/commit/6bebb2585bcb9334c776470d36fd95ba5f94cd12"
-      },
-      "expire": "2026-12-26T06:05:38Z",
-      "vu": "2026-12-26T04:35:38Z"
+      }
     },
     "T-006": {
       "titre": "Direction artistique et sources Blender",
