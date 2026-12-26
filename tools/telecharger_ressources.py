@@ -7,7 +7,9 @@ Chaque fichier est contrôlé par la taille et l'empreinte MD5 publiées par
 Poly Haven : ce contrôle détecte une erreur de transfert, pas un fichier
 remplacé sur le site. Le fichier est donc aussi comparé à l'empreinte SHA-256
 déjà inscrite au registre ; un écart est refusé, sauf avec l'option
---remplacer-empreinte. Rien n'est acheté, aucun compte n'est utilisé. Un
+--remplacer-empreinte. Il en va de même d'un fichier inscrit que le site ne
+propose plus ou propose sous un autre nom : son empreinte ne quitte pas le
+registre sans cette option. Rien n'est acheté, aucun compte n'est utilisé. Un
 fichier déjà conforme n'est pas repris.
 """
 from __future__ import annotations
@@ -108,9 +110,18 @@ def telecharger(article: dict, sortie: Path, lire=ouvrir, inscrites: dict | None
         raise ValueError(f"identifiant refusé : {identifiant}")
     fichiers = json.loads(lire(f"{API}/files/{identifiant}"))
     dossier = sortie / genre / identifiant
+    choix = [(destination_sure(dossier, relatif), relatif, description)
+             for relatif, description in choisir(fichiers, genre, resolution)]
+    # Avant toute lecture ou écriture : un chemin inscrit ne quitte pas le registre en silence,
+    # sinon un contenu remplacé, resservi plus tard sous ce nom, n'aurait plus rien à quoi être comparé.
+    proposes = {cible.relative_to(sortie).as_posix() for cible, _, _ in choix}
+    for chemin in sorted(set(inscrites or {}) - proposes):
+        if not remplacer:
+            raise ValueError(f"fichier inscrit au registre mais absent du site : {chemin} "
+                             "(--remplacer-empreinte pour l'accepter)")
+        print(f"ALERTE empreinte retirée du registre : {chemin}", file=sys.stderr)
     inscrits = []
-    for relatif, description in choisir(fichiers, genre, resolution):
-        cible = destination_sure(dossier, relatif)
+    for cible, relatif, description in choix:
         chemin = cible.relative_to(sortie).as_posix()
         present = cible.exists() and conforme(cible.read_bytes(), description)
         if present:
@@ -120,7 +131,8 @@ def telecharger(article: dict, sortie: Path, lire=ouvrir, inscrites: dict | None
                 raise ValueError(f"hôte inattendu : {description['url']}")
             if description["size"] > TAILLE_MAX:
                 raise ValueError(f"taille annoncée refusée : {relatif}")
-            contenu = lire(description["url"])
+            # Borne de lecture : la taille annoncée, pas seulement le plafond fixe.
+            contenu = lire(description["url"], description["size"])
             if not conforme(contenu, description):
                 raise ValueError(f"empreinte incorrecte : {relatif}")
         sha256 = hashlib.sha256(contenu).hexdigest()
@@ -176,7 +188,8 @@ def main() -> int:
     a.add_argument("--sortie", type=Path, default=RACINE / "prototypes" / "banc_rendu" / "tiers")
     a.add_argument("--verifier", action="store_true")
     a.add_argument("--remplacer-empreinte", action="store_true",
-                   help="accepte un fichier dont l'empreinte SHA-256 diffère de celle du registre")
+                   help="accepte un fichier dont l'empreinte SHA-256 diffère de celle du registre, "
+                        "ou qu'une empreinte inscrite quitte le registre")
     o = a.parse_args()
     if o.verifier:
         problemes = verifier(o.sortie)
