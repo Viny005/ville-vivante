@@ -44,6 +44,7 @@ var _demi := 0.0
 var _occupation: Dictionary = {}
 var _ampoules: StandardMaterial3D
 var _herbes: ShaderMaterial
+var cabanes := 0                ## baraques du dernier décor construit
 var _murets: Array[Vector3] = []
 
 func build() -> void:
@@ -278,6 +279,8 @@ func _maisons(b: RefCounted) -> void:
         enseignes.append(panneau)
 
 ## Murs de clôture en parpaings devant les cours, là où aucun passage n'existe.
+    cabanes = m.cabanes
+
 func _clotures(b: RefCounted, m: RefCounted) -> void:
     var g := RandomNumberGenerator.new()
     g.seed = hash([int(reglages.graine),"clotures"])
@@ -385,6 +388,8 @@ func _canal(b: RefCounted) -> void:
                     if muret>.1:
                         # Un peu plus haut que le muret : personne ne tombe à l'eau en marchant.
                         _solide(Transform3D(axe,sol+dehors*.11+Vector3.UP*.45),Vector3(long,.95,.24))
+                    else:
+                        _fermer_abords(b,ah.lerp(ae,.5),ch.lerp(ce,.5))
     flot.terminer(_plan_eau,["eau"])
     for q: Array in donnees.passerelles:
         _passerelle(b,q)
@@ -396,6 +401,49 @@ func _double(b: RefCounted, m: String, p0: Vector3, p1: Vector3, p2: Vector3, p3
 func _rive(p: Vector2, dehors: Vector2) -> float:
     var q := p+dehors*2.2
     return hauteur(q.x,q.y)+.10
+
+## Point de la berge le plus proche hors du canal, praticable à pied.
+func berge(depuis: Vector3) -> Vector3:
+    var choix := reseau.get_point_position(reseau.get_closest_point(depuis))
+    var proche := INF
+    for id in reseau.get_point_ids():
+        var p := reseau.get_point_position(id)
+        var d := p.distance_to(depuis)
+        if d<proche and distance_canal(p.x,p.z)>2.4:
+            proche = d
+            choix = p
+    return choix
+
+## Vrai sur la largeur d'une passerelle et de ses parapets.
+func _sur_passerelle(p: Vector2) -> bool:
+    for q: Array in donnees.passerelles:
+        var ecart := p-Vector2(q[0],q[1])
+        if ecart.length()<3.0 and absf(ecart.dot(Vector2(cos(float(q[2])),-sin(float(q[2])))))<.98:
+            return true
+    return false
+
+## De part et d'autre d'une passerelle, un muret ferme la berge jusqu'au parapet.
+func _fermer_abords(b: RefCounted, a: Vector3, c: Vector3) -> void:
+    var pas := maxi(1,ceili(a.distance_to(c)/.1))
+    var debut := -1
+    for k in pas+1:
+        var m: Vector3 = b.repere*a.lerp(c,(k+.5)/pas)
+        if k<pas and not _sur_passerelle(Vector2(m.x,m.z)):
+            debut = k if debut<0 else debut
+        elif debut>=0:
+            _muret(b,a.lerp(c,float(debut)/pas),a.lerp(c,float(k)/pas))
+            debut = -1
+
+func _muret(b: RefCounted, a: Vector3, c: Vector3) -> void:
+    var axe := (c-a).normalized()
+    var cote := Vector3(-axe.z,0,axe.x).normalized()*.11
+    var haut := Vector3.UP*.45
+    for s in [-1.0,1.0]:
+        _double(b,"ciment",a+cote*s+Vector3.DOWN*.4,c+cote*s+Vector3.DOWN*.4,c+cote*s+haut,a+cote*s+haut)
+    _double(b,"ciment",a-cote+haut,c-cote+haut,c+cote+haut,a+cote+haut)
+    for bout: Vector3 in [a,c]:
+        _double(b,"ciment",bout-cote+Vector3.DOWN*.4,bout+cote+Vector3.DOWN*.4,bout+cote+haut,bout-cote+haut)
+    _solide(Transform3D(Basis(Vector3.UP,atan2(-axe.z,axe.x)),b.repere*((a+c)*.5+Vector3.UP*.45)),Vector3(a.distance_to(c)+.04,.95,.22))
 
 func _pres_passerelle(p: Vector2, r: float) -> bool:
     for q: Array in donnees.passerelles:

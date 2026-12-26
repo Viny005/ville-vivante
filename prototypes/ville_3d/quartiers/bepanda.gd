@@ -23,12 +23,14 @@ class SansCirculation extends Node3D:
     func tick(_delta: float, _ici: Vector3, _personnes: Array, _conditions, _minute: int) -> void: pass
 
 var _lieu := ""
+var _au_fond := 0.0
 
 func _ready() -> void:
     test_mode = "--verify" in OS.get_cmdline_user_args()
     if not test_mode:
         configuration.load_file()
     quartier = "bepanda"
+    secteur_courant = "cour"
     conditions = ConditionsHabitat.new()
     # L'histoire de Béa se passe à Akwa : aucun appel ici.
     mission.stage = "completed"
@@ -133,8 +135,23 @@ func _afficher_lieu() -> void:
 func _physics_process(delta: float) -> void:
     super(delta)
     _afficher_lieu()
-    # Le courant de Bépanda suit le secteur « Habitat », pas les commerces d'Akwa.
-    residents.sim.set_power(quartier,conditions.conditions("cour",game_minute()).power)
+    _sortir_du_canal(delta)
+
+## Le canal n'a pas d'échelle : après deux secondes au fond, retour sur la berge.
+func _sortir_du_canal(delta: float) -> void:
+    if characters.is_empty():
+        return
+    var corps: CharacterBody3D = actor()
+    var p := corps.position
+    if city.distance_canal(p.x,p.z)>2.0 or p.y>city.hauteur(p.x,p.z)-.9:
+        _au_fond = 0.0
+        return
+    _au_fond += delta
+    if _au_fond<2.0:
+        return
+    _au_fond = 0.0
+    corps.velocity = Vector3.ZERO
+    corps.position = city.berge(p)+Vector3(0,.25,0)
 
 func _trajet(minute: int) -> Dictionary:
     var trajet := super(minute)

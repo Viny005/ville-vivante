@@ -25,6 +25,62 @@
       ]
     },
     {
+      "id": "overture:bepanda-220m",
+      "genre": "donnees",
+      "usage": "rues, canal et emprises bâties de Bépanda",
+      "source": "https://docs.overturemaps.org/",
+      "revision": "2026-12-16.0",
+      "auteur": "contributeurs OpenStreetMap, Overture Maps Foundation, Google, Microsoft",
+      "licence": "ODbL-1.0",
+      "licence_url": "https://docs.overturemaps.org/attribution",
+      "attribution_requise": true,
+      "attribution": "© OpenStreetMap contributors, Overture Maps Foundation",
+      "modifications": "tools/quartiers/extraire.py : projection locale, emprises en rectangles, passerelles, relief et hauteurs inventés",
+      "date_acces": "2026-12-25",
+      "dans_le_depot": true,
+      "fichiers": [
+        {
+          "chemin": "prototypes/ville_3d/quartiers/donnees/bepanda.json",
+          "octets": 402632,
+          "sha256": "63d42806a71a062458ccae4b5da7e6cbd28ec4336f8f446dba5391ab46b6c995"
+        }
+      ]
+    },
+    {
+      "id": "ville-vivante:accessoires-bepanda",
+      "genre": "modele",
+      "usage": "chaise, table, parasol et étal des rues de Bépanda",
+      "source": "tools/concepts_blender/accessoires.py",
+      "auteur": "projet Ville Vivante",
+      "licence": "projet, voir LICENSE",
+      "attribution_requise": false,
+      "modifications": "versions allégées de ressources/accessoires-glb/ : 972, 619, 156 et 3 194 triangles au lieu de 1 620, 1 032, 156 et 26 632 ; allègement fait dans Blender 5.3, commande non conservée",
+      "date_acces": "2026-12-25",
+      "dans_le_depot": true,
+      "fichiers": [
+        {
+          "chemin": "prototypes/ville_3d/quartiers/accessoires/chaise_plastique.glb",
+          "octets": 56352,
+          "sha256": "e11324df81bd22e644f39597ec5bbbe7cfab9539ed15129e41b3981bd4803c3e"
+        },
+        {
+          "chemin": "prototypes/ville_3d/quartiers/accessoires/table_bar.glb",
+          "octets": 33524,
+          "sha256": "65caecd7349274ffb7667d4e6cbcb083962b6a08057a3a72fe6fc031145eef5e"
+        },
+        {
+          "chemin": "prototypes/ville_3d/quartiers/accessoires/parasol_marche.glb",
+          "octets": 13668,
+          "sha256": "6341783b5599d99c7cfa2155b190029197496500e96a62266b73403cf25cf3e2"
+        },
+        {
+          "chemin": "prototypes/ville_3d/quartiers/accessoires/etal_fruits.glb",
+          "octets": 69828,
+          "sha256": "3fa6a0e8a04557ffdeff2e43324472374056b84b4c474643d9814331f3e31572"
+        }
+      ]
+    },
+    {
       "id": "ville-vivante:textures-procedurales",
       "genre": "texture",
       "usage": "matériaux provisoires du banc de rendu",

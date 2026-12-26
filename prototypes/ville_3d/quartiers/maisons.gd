@@ -11,6 +11,7 @@ var g := RandomNumberGenerator.new()
 var reglages: Dictionary
 var boutiques: Array = []      ## {"place":Transform3D,"large":float} pour les enseignes
 var details := true
+var cabanes := 0               ## nombre de baraques construites
 
 func ouverture(x0: float, x1: float, y0: float, y1: float, genre: String) -> Dictionary:
     return {"x0":x0,"x1":x1,"y0":y0,"y1":y1,"genre":genre}
@@ -249,6 +250,7 @@ func _lest(w: float, d: float, h: float, f: float) -> void:
             b.boite("parpaing",Vector3(x-.2,y-.05,z-.1),Vector3(x+.2,y+.15,z+.1))
 
 func cabane(w: float, d: float) -> float:
+    cabanes += 1
     var h := g.randf_range(2.1,2.4)
     var m: String = ["bois_gris","bois_gris","bois_gris","tole_rouille","tole_grise","parpaing"][g.randi()%6]
     var i := 0

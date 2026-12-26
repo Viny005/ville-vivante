@@ -25,6 +25,8 @@ var encounters = Encounters.new()
 var encounter_speaker: CharacterBody3D
 var city: Node3D
 var quartier := "akwa"   ## identifiant du quartier dans la simulation des habitants
+## Secteur dont les coupures touchent les habitants : les commerces représentent Akwa.
+var secteur_courant := "commerces"
 var sun: DirectionalLight3D
 var sky_material: ProceduralSkyMaterial
 var scene_environment: Environment
@@ -304,8 +306,7 @@ func _physics_process(delta: float) -> void:
         body.drive(movement,heading,Input.is_action_pressed("run"),delta,phone_open)
     update_detail()
     pedestrians.tick(delta)
-    # Le secteur des commerces représente Akwa dans la simulation des habitants.
-    residents.sim.set_power(quartier,conditions.conditions("commerces",game_minute()).power)
+    residents.sim.set_power(quartier,conditions.conditions(secteur_courant,game_minute()).power)
     residents.sim.set_rain(weather_state.get("rain",0.0))
     for item in standings:
         item.tick(game_minute(),quartier)

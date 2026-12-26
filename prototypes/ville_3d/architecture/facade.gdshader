@@ -22,7 +22,11 @@ void vertex() {
 void fragment() {
 	vec3 c = texture(couleur, UV).rgb * teinte;
 	// Sur de grands murs nus, les cloques de l'enduit ne doivent pas dessiner un motif.
-	c = mix(c, textureLod(couleur, UV, 5.0).rgb * teinte, max(attenuation, 0.80 * sol_en_relief * ecaillage));
+	// Sans effet demandé (Akwa), la texture n'est pas lue une deuxième fois.
+	float lisse = max(attenuation, 0.80 * sol_en_relief * ecaillage);
+	if (lisse > 0.0) {
+		c = mix(c, textureLod(couleur, UV, 5.0).rgb * teinte, lisse);
+	}
 	vec3 o = texture(orm, UV).rgb;
 	float coule = texture(salissure, UV * vec2(0.45, 0.31)).r;
 	float tache = texture(salissure, UV * 0.071 + vec2(0.31, 0.07)).g;
@@ -34,8 +38,10 @@ void fragment() {
 	// Eau noire sous les dalles.
 	float eau = coule * smoothstep(0.05, 1.0, COLOR.r) * encrassement;
 	// Longues coulures verticales des saisons des pluies.
-	float longue = smoothstep(0.25, 0.70, texture(salissure, UV * vec2(0.83, 0.045) + vec2(0.0, 0.4)).r);
-	eau = max(eau, longue * sqrt(COLOR.r) * encrassement * 1.9 * sol_en_relief * ecaillage);
+	if (sol_en_relief * ecaillage > 0.0) {
+		float longue = smoothstep(0.25, 0.70, texture(salissure, UV * vec2(0.83, 0.045) + vec2(0.0, 0.4)).r);
+		eau = max(eau, longue * sqrt(COLOR.r) * encrassement * 1.9 * sol_en_relief * ecaillage);
+	}
 	c = mix(c, vec3(0.055, 0.050, 0.040), eau * 0.55);
 	// Terre rouge projetée par la pluie sur le premier mètre.
 	float terre = smoothstep(1.15, 0.05, hauteur + (grain - 0.5) * 0.9);
