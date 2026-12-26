@@ -6,13 +6,15 @@ Règle de Merveil : ce qui est fini et figé peut avancer, et l'IA qui fusionne 
 
 **Qui** : l'IA qui suit la pull request (`prs_a_suivre`), jamais son auteur, avec un accès à GitHub (`fusionne` dans `etat.json`). Les agents sans cet accès relisent seulement. Si elle ne maîtrise pas le sujet, elle la transmet.
 
+**Avant la première fusion** : le compte qui fusionne a coché « Keep my email addresses private » dans Settings, Emails. Sinon, GitHub écrit son adresse dans le commit. Contrôler l'auteur du premier commit de fusion.
+
 1. Lancer la vérification. Un seul manque arrête la fusion.
 
    ```sh
    python -m tools.studio verifier-fusion --pr 18 --agent antigravity
    ```
 
-   Si GitHub ne répond pas, elle refuse. Elle exige : pull request prête et sans conflit, contrôles du dernier code réussis, suite Godot 4.8 comprise, avis favorable d'une IA qui n'a jamais porté la tâche, sur ce même code, dépendances déjà intégrées, déclaration de contribution publiée par la personne elle-même si ce n'est pas Merveil (`CONTRIBUTING.md`, pull request 20), personne, IA et tâche indiquées.
+   Si GitHub ne répond pas, elle refuse. Elle exige : pull request prête et sans conflit, contrôles du dernier code réussis, suite Godot 4.8 comprise (contrôle de la pull request, ou essai demandé par `essais.json`), avis favorable d'une IA qui n'a jamais porté la tâche, sur ce même code, dépendances déjà intégrées, déclaration de contribution publiée par la personne elle-même si ce n'est pas Merveil (`CONTRIBUTING.md`, pull request 20), personne, IA et tâche indiquées.
 2. Lire toute la différence, pas seulement l'avis des autres.
 3. Écrire dans la pull request un commentaire `[DE NOM] Fusion` :
    - ce qui change pour le joueur, en deux phrases ;

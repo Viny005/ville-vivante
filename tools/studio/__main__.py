@@ -116,6 +116,23 @@ def lire_controles(depot, sha):
 ACCORD = re.compile(r"J['’]accepte l['’]accord de contribution de Ville Vivante")
 
 
+def essai_demande(depot, pr, inchange):
+    """Conclusion de la suite Godot demandée par essais.json pour ce code, lue dans les travaux de GitHub, pas dans un commentaire."""
+    nom = re.compile(rf"controler \({int(pr)}, ([0-9a-f]{{40}})\) / Suite complète")
+    rep = api(f"repos/{depot}/actions/workflows/essais-demandes.yml/runs?status=completed&per_page=30")
+    if rep.returncode:
+        raise r.Refus("essais illisibles sur GitHub, recommencer plus tard")
+    for run in json.loads(rep.stdout)["workflow_runs"]:   # du plus récent au plus ancien
+        travaux = api(f"repos/{depot}/actions/runs/{run['id']}/jobs?per_page=100")
+        if travaux.returncode:
+            raise r.Refus("essais illisibles sur GitHub, recommencer plus tard")
+        for t in json.loads(travaux.stdout)["jobs"]:
+            m = nom.fullmatch(t["name"])
+            if m and inchange(m.group(1)):
+                return t["conclusion"]
+    return None
+
+
 def declaration(depot, detail):
     """Une personne autre que Merveil accepte elle-même l'accord de CONTRIBUTING.md, une IA ne le fait pas pour elle."""
     compte = detail["user"]["login"]
@@ -195,8 +212,15 @@ def verifier_fusion(depot, lieu, etat, pr, agent):
             ancien = controles.get(c["nom"])
             if not ancien or sha == ancien[2] and c["id"] > ancien[1]:
                 controles[c["nom"]] = (c["conclusion"], c["id"], sha)
-    raisons = r.empechements(etat, pr, agent, detail, [(n, c[0]) for n, c in controles.items()], inchange,
-                             sorted(set(chemins(lieu.sur("diff", "--name-only", "-z", "--no-renames", f"{base}...{tete}"))) - trace.SANS_CODE))
+    if "Suite complète" not in controles:   # pull request ouverte avant que le contrôle automatique existe
+        essai = essai_demande(depot, pr, inchange)
+        if essai:
+            controles["Suite complète"] = (essai, 0, tete)
+    modifies = sorted(set(chemins(lieu.sur("diff", "--name-only", "-z", "--no-renames", f"{base}...{tete}"))) - trace.SANS_CODE)
+    hors = r.hors_perimetre(etat, pr, modifies)
+    if hors:
+        print(f"À dire dans le résumé, {len(hors)} fichiers hors du périmètre annoncé : " + ", ".join(hors[:8]))
+    raisons = r.empechements(etat, pr, agent, detail, [(n, c[0]) for n, c in controles.items()], inchange, modifies)
     raisons += declaration(depot, detail)
     raisons += ["description : " + d for d in trace.manques(detail["body"], etat)]
     return tete, raisons

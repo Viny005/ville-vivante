@@ -754,9 +754,19 @@ class RelectureDeClaudeFabriceTests(unittest.TestCase):
     def test_fichiers_hors_perimetre_signales(self):
         r.terminer(self.e, T0, "a", "T-1", ABC, "lien", 1)
         r.suivre_prs(self.e, T0, [dict(numero=7, titre="PR", branche="a/x", sha=ABC, auteur="a")])
-        raisons = lambda *m: " ".join(r.empechements(self.e, 7, "b", {}, [], lambda s: True, m))
-        self.assertIn("hors de son périmètre, à compléter avec `preciser` : ailleurs.gd", raisons("jeu/world.gd", "ailleurs.gd"))
-        self.assertNotIn("hors de son", raisons("jeu/world.gd", r.PARTAGES[0]))
+        self.assertEqual(r.hors_perimetre(self.e, 7, ["jeu/world.gd", "ailleurs.gd", r.PARTAGES[0]]), ["ailleurs.gd"])
+        self.assertEqual(r.hors_perimetre(self.e, 8, ["ailleurs.gd"]), [])
+
+    def test_essai_demande_lu_dans_les_travaux(self):
+        travaux = [dict(name=f"controler (7, {ABC}) / Suite complète", conclusion="success"), dict(name=f"controler (77, {DEF}) / Suite complète", conclusion="failure"),
+                   dict(name=f"controler (8, {DEF}) / Autre", conclusion="success")]
+        def api(adresse):
+            return mock.Mock(returncode=0, stdout=json.dumps({"jobs": travaux} if "/jobs" in adresse else {"workflow_runs": [{"id": 1}]}))
+        with mock.patch.object(outil, "api", side_effect=api):
+            lire = lambda pr, bon=True: outil.essai_demande("d/d", pr, lambda s: bon)
+            self.assertEqual((lire(7), lire(7, False), lire(77), lire(8)), ("success", None, "failure", None))
+        with mock.patch.object(outil, "api", return_value=mock.Mock(returncode=1)), self.assertRaises(r.Refus):
+            outil.essai_demande("d/d", 7, lambda s: True)
 
     def test_une_ecriture_a_la_main_sous_un_titre_d_outil_est_vue(self):
         with tempfile.TemporaryDirectory() as d, mock.patch.object(trace, "CONDENSATS_DEPUIS", "2000-01-01T00:00:00Z"):

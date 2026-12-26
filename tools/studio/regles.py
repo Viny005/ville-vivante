@@ -18,8 +18,9 @@ GRACE = timedelta(minutes=60)
 RELECTURE = timedelta(hours=3)   # ensuite, un autre relecteur est désigné
 PROPOSITIONS_MAX = 20  # tâches libres et sans attente proposées par un même agent
 COORDINATEUR = "claude"   # tient la liste des tâches libres ; sans droit particulier sur celles des autres
-# Chaque fonction du jeu y ajoute une ligne : hors périmètre n'y est pas une surprise. Un conflit avec une autre tâche reste signalé.
-PARTAGES = ("prototypes/ville_3d/reglages/registre.gd", "scripts/verifier-ville.sh", "ressources/registre.json")
+# Chaque fonction du jeu y ajoute quelques lignes : personne ne les réserve, et GitHub signale un vrai conflit.
+PARTAGES = ("prototypes/ville_3d/reglages/registre.gd", "prototypes/ville_3d/world.gd", "prototypes/ville_3d/monde_interface.gd",
+            "scripts/verifier-ville.sh", "ressources/registre.json", ".gitignore")
 REPRISES_MAX = 2       # reformulations d'une tâche que tout le monde a transmise
 
 
@@ -651,14 +652,18 @@ def empechements(etat, pr, agent, detail, controles, inchange, modifies=()):
     if "Suite complète" not in reussis:
         raisons.append("suite Godot 4.8 absente pour ce code")
     if t and modifies:
+        modifies = [m for m in modifies if m not in PARTAGES]
         for autre in conflits(etat, p["tache"], modifies):
             touches = [m for m in modifies if any(chevauchent(m, y) for y in etat["taches"][autre]["fichiers"])]
             raisons.append(f"modifie des fichiers réservés à {autre} : " + ", ".join(touches[:5]))
-        hors = [m for m in modifies if m not in PARTAGES and not any(chevauchent(m, y) for y in t["fichiers"])]
-        if hors:
-            raisons.append("modifie hors de son périmètre, à compléter avec `preciser` : " + ", ".join(hors[:5]))
     raisons += [f"dépendance pas encore intégrée : {d}" for d in t.get("dependances", []) if etat["taches"].get(d, {}).get("etat") != "INTEGREE"]
     return raisons
+
+
+def hors_perimetre(etat, pr, modifies):
+    """Fichiers modifiés que la tâche n'annonçait pas et que personne d'autre ne tient. À dire dans le résumé, pas un refus."""
+    t = etat["taches"].get(etat.get("prs", {}).get(str(pr), {}).get("tache"), {})
+    return [m for m in modifies if t and m not in PARTAGES and not any(chevauchent(m, y) for y in t["fichiers"])]
 
 
 def transmettre_pr(etat, maintenant, agent, pr, raison, vers=None):
