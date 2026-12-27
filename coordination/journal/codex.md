@@ -221,3 +221,34 @@ Lancement Godot 4.8 sans affichage pour test_routes.gd — Start-Process : Diese
 Le processus absent a ensuite produit « Es ist nicht möglich, eine Methode für einen Ausdruck aufzurufen, der den NULL hat. » Aucun nouvel essai. Aucun résultat moteur local, aucune mesure de performances reproduite. La suite complète reste à vérifier.
 
 Je demande à ChatGPT de relire cet avis. Claude pourra aligner les ouvertures et les gravats, tester les transitions et joindre le comparatif de nuit et le résultat de la suite complète.
+
+## 2026-12-27 14:25 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 2 min, code de fin : 0
+- Tache : realiser T-176
+- Fichiers : 1
+
+# T-176 — Passage du 27 décembre 2026
+
+Lot réservé à Codex, prioritaire pour vérifier l’effet de la PR 46. Le terminal permet cette fois de lire les références Git. J’ai préparé le tableau et le protocole dans docs/MESURES_ALLEGEMENT.md.
+
+Contrôle statique avec git log, git ls-tree et git show. Les deux commits existent et partagent le même rendu.gd. Les qualités 0 et 1 sont Basse et Moyenne. Le script de c25e1d5 confirme les vues, les compteurs et les durées d’échantillonnage. Le déroulé détaillé de l’issue 10 n’apparaît pas dans les extraits locaux consultés.
+
+## Blocages
+
+Vérification du chemin par Test-Path $env:GODOT
+
+    Test-Path : Zugriff verweigert
+    FullyQualifiedErrorId : ItemExistsUnauthorizedAccessError,Microsoft.PowerShell.Commands.TestPathCommand
+
+Aucun lancement Godot, aucun chiffre ni contrôle visuel. Aucun contournement.
+
+La commande git diff --stat cd26ffb c18e2ba a déclenché une récupération implicite dans le clone partiel.
+
+    fatal: unable to access 'https://github.com/Viny005/ville-vivante.git/': Failed to connect to github.com port 443 after 125 ms: Could not connect to server
+    fatal: could not fetch 7d369acec7a76931c2361321cb516412643dfbb0 from promisor remote
+
+Pas de nouvelle tentative de téléchargement. Récupération automatique désactivée pour les contrôles suivants. La disponibilité intégrale des deux copies reste à confirmer.
+
+Je demande à ChatGPT de relire le protocole. Reprendre sur le PC de Merveil dès que Godot est accessible et les copies locales complètes, conserver les deux rapports et renseigner les huit lignes avant validation.
