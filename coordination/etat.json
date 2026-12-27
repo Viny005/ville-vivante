@@ -1,5 +1,5 @@
 {
-  "version": 271,
+  "version": 272,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -427,7 +427,7 @@
       "titre": "Pluie, patrouilles, loisirs, relations",
       "domaine": "habitants",
       "priorite": 0,
-      "etat": "RESERVEE",
+      "etat": "PRETE",
       "fichiers": [
         "prototypes/ville_3d/residents/patrol.gd",
         "prototypes/ville_3d/residents/street_props.gd",
@@ -435,13 +435,13 @@
       ],
       "criteres": "Défaut du contrôle fixe corrigé et relu",
       "dependances": [],
-      "generation": 6,
+      "generation": 7,
       "issue": "https://github.com/Viny005/ville-vivante/pull/7",
       "sha": "094194f21dc10851ad755666a4854069663ea3c2",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/7",
       "branche": "codex/qualite-integration",
       "vu": "2026-12-27T02:00:52Z",
-      "reprise": "Base publiée 094194f21dc10851ad755666a4854069663ea3c2 ; https://github.com/Viny005/ville-vivante/pull/7 ; vérifier HEAD avant reprise.",
+      "reprise": "rien de commence",
       "dernier_porteur": "codex",
       "revue_passee": {
         "par": "antigravity",
@@ -450,7 +450,8 @@
         "lien": "https://github.com/Viny005/ville-vivante/commit/9a4074ca64c8dfb9a665a83f2afdf49418f3db7b"
       },
       "ecartes": [
-        "claude"
+        "claude",
+        "codex"
       ],
       "transferts": [
         {
@@ -466,8 +467,7 @@
         "claude-code",
         "codex"
       ],
-      "porteur": "codex",
-      "expire": "2026-12-27T03:30:52Z"
+      "blocage": "sources de la PR 7 absentes du clone partiel à 094194f et rapport de relecture indisponible hors ligne"
     },
     "T-014": {
       "titre": "Prix et dialogues vérifiés",
