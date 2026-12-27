@@ -45,6 +45,7 @@ const Matieres = preload("res://apparence/matieres.gd")
 const PatrolSettings = preload("res://reglages/patrouilles.gd")
 const Patrol = preload("res://residents/patrol.gd")
 const PriceSettings = preload("res://reglages/tarifs.gd")
+const LanguageSettings = preload("res://reglages/langues.gd")
 var residents: Node3D
 var patrol: Node3D
 ## Réputation, population et police, propres à chaque protagoniste.
@@ -640,6 +641,7 @@ func configure_residents() -> void:
     for item in standings:
         item.configure(rules)
     residents.pricing.setup(residents.sim,modules.get(PriceSettings.CLE,PriceSettings.defaults()))
+    residents.pricing.tongues.setup(residents.sim.town.seed_value,modules.get(LanguageSettings.CLE,LanguageSettings.defaults()))
     residents.sim.configure_life(modules.get(LifeSettings.CLE,LifeSettings.defaults()))
     patrol.regler(modules.get(PatrolSettings.CLE,PatrolSettings.defaults()))
     Matieres.regler(modules.get(Matieres.Reglages.CLE,Matieres.Reglages.defaults()),get_tree())
