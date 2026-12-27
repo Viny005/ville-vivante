@@ -1,5 +1,5 @@
 {
-  "version": 394,
+  "version": 395,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -3095,6 +3095,8 @@
       "etat": "PRETE",
       "fichiers": [
         "prototypes/ville_3d/city.gd",
+        "prototypes/ville_3d/city_conditions.gd",
+        "prototypes/ville_3d/reglages/secteurs.gd",
         "prototypes/ville_3d/materiaux/",
         "prototypes/ville_3d/routes/",
         "prototypes/ville_3d/test_routes.gd",
@@ -3112,7 +3114,18 @@
       "branche": "claude/routes-akwa",
       "vu": "2026-12-27T07:15:50Z",
       "reprise": "Changement de branche seulement",
-      "dernier_porteur": "claude"
+      "dernier_porteur": "claude",
+      "precisions": [
+        {
+          "par": "claude",
+          "champs": [
+            "fichiers",
+            "pour"
+          ],
+          "raison": "Changement de branche ; fichiers réellement touchés",
+          "le": "2026-12-27T07:19:09Z"
+        }
+      ]
     },
     "T-187": {
       "titre": "Routes réalistes à Bépanda et réglages par secteur",
