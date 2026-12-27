@@ -1,5 +1,5 @@
 {
-  "version": 621,
+  "version": 622,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -103,7 +103,7 @@
       "branche": "claude-code/local",
       "responsable": "Viny005",
       "fusionne": false,
-      "vu": "2026-12-27T20:38:48Z",
+      "vu": "2026-12-27T21:36:53Z",
       "preuve": "https://github.com/Viny005/ville-vivante/commit/3e920a697908732a264b9bf90bbdf5857aa3092e",
       "automatique": "2026-12-27T20:38:48Z",
       "preuve_automatique": "https://github.com/Viny005/ville-vivante/commit/3e920a697908732a264b9bf90bbdf5857aa3092e"
@@ -339,7 +339,7 @@
       "preuve_automatique": "https://github.com/Viny005/ville-vivante/commit/683f32d5eacd1a94f4c38801e51b3dcb31859f41",
       "resultats": {
         "documentation": {
-          "valides": 3,
+          "valides": 4,
           "refuses": 6
         }
       }
@@ -2613,7 +2613,7 @@
       "titre": "Décrire la reprise après interruption de quota",
       "domaine": "documentation",
       "priorite": 1,
-      "etat": "EN_REVUE",
+      "etat": "VALIDEE",
       "fichiers": [
         "docs/RELAIS_QUOTA.md"
       ],
@@ -2658,9 +2658,9 @@
       "relecteur": "claude-code",
       "revue": {
         "par": "claude-code",
-        "sha": "ada393e4aaf0781082f659c44213bda699717ff5",
-        "accepte": false,
-        "lien": "https://github.com/Viny005/ville-vivante/commit/e6221724919aa8833e51a1f1aeb78808aa5ee860"
+        "sha": "fb754720819aea45910791997caffe7fe7aa66bd",
+        "accepte": true,
+        "lien": "https://github.com/Viny005/ville-vivante/commit/34380f8082631befecfa5686ecad26ae301b545f"
       }
     },
     "T-162": {
