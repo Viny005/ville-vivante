@@ -1,5 +1,5 @@
 {
-  "version": 438,
+  "version": 439,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -3613,6 +3613,27 @@
       "branche": "claude/vehicules-cameroun",
       "expire": "2026-12-27T09:34:04Z",
       "vu": "2026-12-27T08:04:04Z"
+    },
+    "T-201": {
+      "titre": "Musique libre dans le jeu : makossa, bikutsi, afrobeat",
+      "domaine": "rendu",
+      "priorite": 1,
+      "etat": "PRETE",
+      "fichiers": [
+        "prototypes/ville_3d/sons/musiques/",
+        "prototypes/ville_3d/sons/musique.gd",
+        "prototypes/ville_3d/sons/test_musique.gd",
+        "prototypes/ville_3d/reglages/sons.gd",
+        "docs/MUSIQUE.md"
+      ],
+      "dependances": [
+        "T-195"
+      ],
+      "criteres": "Demande directe de Merveil : chansons sous licence libre pour l'instant, petits artistes camerounais plus tard, avec leur accord écrit. CC0 ou CC BY seulement, compatibles avec un jeu vendu et un dépôt public ; auteur, lien, licence et preuve inscrits, crédits affichés. Radios de taxi, commerces, buvettes ; volume et choix dans F2 ; coupure possible. Conditions et robots.txt du site lus avant tout téléchargement.",
+      "issue": null,
+      "propose_par": "claude",
+      "generation": 0,
+      "pour": "claude"
     }
   },
   "prs": {
