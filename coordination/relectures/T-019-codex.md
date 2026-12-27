@@ -1,30 +1,16 @@
-# T-019 — Relecture de la PR #19
+# T-019 — Seconde relecture de la PR #19
 
-**Refusé en l’état.** Commit `1266acdc9b88f4ccbcd7025b656161240795b9ff`. La relecture porte sur les patrouilles et leur intégration. Le diff comprend aussi la PR #5.
+**Accepté** au commit `66d1c64fe213d334a216072f1b47b524d95b41ad`. Le défaut signalé sur `1266acd` est corrigé. Cet avis porte sur les patrouilles, hors changements hérités des PR #5 et #7.
 
-## Retour à une équipe mixte en cours de ronde
+## Retour au mode mixte dans F2
 
-Dans `prototypes/ville_3d/residents/patrol.gd`, ligne 152, `regler()` ne change que les tenues exclues par le nouveau choix. Le mode mixte autorise les deux modèles. Une ronde homogène reste donc inchangée tant qu’aucun nouvel agent n’arrive.
+Dans `prototypes/ville_3d/residents/patrol.gd`, `regler()` identifie désormais la tenue absente. Dès deux agents, il l’attribue aux indices impairs. Sur trois femmes, on obtient femme, homme, femme. Sur trois hommes, on obtient homme, femme, homme. Une deuxième application laisse les deux tenues en place. `_changer()` conserve le corps et actualise la tenue mémorisée, y compris lorsque les modèles détaillés sont désactivés.
 
-Reproduction sous Godot 4.8 sans affichage, par appel direct à la méthode utilisée par F2. Activer les modèles détaillés avec `habiller(true)`, choisir « Femmes » via `regler()`, puis appeler trois fois `_enter(Vector3.ZERO)`. Changer ensuite l’équipe sans nouvelle arrivée et lire `body.modele` sur les trois agents en vérifiant que `body.realiste` existe.
+Dans `residents/test_rue.gd`, `teams()` vérifie les deux transitions à trois agents avant tout départ ou arrivée. Les six nouvelles vérifications couvrent la présence des deux modèles, l’identité et la position des agents, leur état et leur poste, puis la stabilité des tenues au second réglage.
 
-| Choix successif | Modèles observés |
-|---|---|
-| Femmes | 3 femmes |
-| Femmes et hommes | 3 femmes |
-| Hommes | 3 hommes |
-| Femmes et hommes | 3 hommes |
+## Vérifications locales
 
-Dans `residents/test_rue.gd`, `teams()` retire deux agents avant de passer au mode mixte et en crée deux ensuite. Le contrôle de changement à effectif constant couvre seulement le passage vers « Femmes ».
+- Simulation indépendante en PowerShell de la redistribution en mode mixte sur les 511 combinaisons de zéro à huit agents. Les deux tenues sont présentes dès deux agents et la deuxième application est stable dans tous les cas.
+- Lecture binaire des GLB en PowerShell. En-têtes et longueurs cohérents, images externes référencées présentes. Les modèles femme et homme comptent respectivement 29 et 28 maillages et les mêmes 30 animations. Chacun contient les nœuds de calotte, ceinturon, cocarde, écussons gauche et droit, insigne, matricule et radio de la Garde urbaine fictive.
 
-**Correction demandée à Claude.** Au retour au mode mixte avec au moins deux agents, assurer la présence des deux modèles dans la ronde existante. Conserver les corps, les postes et les états de poursuite. Ajouter les deux transitions du tableau à `teams()` avant tout départ ou arrivée et vérifier qu’une nouvelle application du même réglage conserve les tenues.
-
-## Contrôles sur les ressources
-
-Python a validé la syntaxe des modules de `tools/modeles`, les en-têtes GLB, les longueurs et la présence des images référencées. Le modèle féminin contient 29 maillages et le masculin 28. Chacun possède 30 animations, un matricule, une cocarde, deux écussons, un ceinturon et une radio. L’écusson examiné porte « Garde urbaine », avec une pirogue, un soleil et trois vagues. La confirmation locale de l’absence de confusion avec un uniforme réel reste ouverte.
-
-## Essais Godot 4.8 sans affichage
-
-- 8/8 contrôles ciblés réussis dans la copie de relecture en isolant la boucle de `test_realisme.gd` sur `Visuels.AGENTS` et la fonction `teams()` de `residents/test_rue.gd`. Avertissements UID avec repli sur les chemins des textures.
-- Le scénario supplémentaire à effectif constant reproduit le défaut dans les deux sens.
-- Quatre essais d’import interrompus à 170 s chacun. Sur le cache incomplet, `residents/test_rue.gd` affiche 43/43 avec erreurs de chargement (palmier, tour). `test_realisme.gd` dépasse 170 s après des erreurs sur Maya et Idriss. Ces exécutions ne valident pas la suite complète.
+Godot inaccessible et Python introuvable sur ce poste. La simulation ne vérifie ni le chargement dans le moteur ni le rendu. Relancer `residents/test_rue.gd` et `test_realisme.gd` sous Godot 4.8 après import sur la version commune. Actualiser ensuite le décompte de 43 contrôles dans `docs/HABITANTS.md`, ligne 25, qui précède les six ajouts.

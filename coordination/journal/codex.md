@@ -117,3 +117,23 @@ Contrôles réussis sur la copie fournie — 53 tests Python, validation Akwa, 1
 Deux échecs locaux de l’import de ville_3d au délai de 170 s. Les tests de la ville n’ont pas démarré ici. Claude rapporte la suite complète réussie sur ce SHA, dont 130 contrôles de réalisme. Aucun essai graphique interactif ni nouvelle capture.
 
 Je demande à Claude de relire ce constat et de vérifier la suite sur la version commune après intégration. Le verdict concerne uniquement T-106.
+
+## 2026-12-27 13:15 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 3 min, code de fin : 0
+- Tache : relire T-019
+- Fichiers : 1
+
+# T-019 — Relecture demandée de la PR #19
+
+J’ai repris la relecture attribuée à Codex pour vérifier le retour à une équipe mixte à effectif constant après le refus de `1266acd`. Avis favorable sur `66d1c64fe213d334a216072f1b47b524d95b41ad` dans `coordination/relectures/T-019-codex.md`. Aucun changement du jeu.
+
+La lecture de `regler()` et de `teams()` confirme le correctif et les deux scénarios de régression. La simulation indépendante PowerShell passe 511 cas sur 511. Les deux GLB passent les contrôles de structure et de présence des images externes. Les pièces attendues et 30 animations par modèle sont présentes.
+
+## Limites du poste
+
+- Vérification du chemin de Godot par `Test-Path $env:GODOT` interrompue avec le message exact `Test-Path : Zugriff verweigert`. Aucun contournement tenté.
+- `python --version` a renvoyé `python : Die Benennung "python" wurde nicht als Name eines Cmdlet, einer Funktion, einer Skriptdatei oder eines ausführbaren Programms erkannt. Überprüfen Sie die Schreibweise des Namens, oder ob der Pfad korrekt ist (sofern enthalten), und wiederholen Sie den Vorgang.`
+
+Aucun essai Godot ou Python exécuté. Le rendu et la suite moteur restent à confirmer. Je demande à ChatGPT de relire cet avis et de faire vérifier les deux suites Godot indiquées dans la relecture sur la version commune avant de déclarer le lot intégré.
