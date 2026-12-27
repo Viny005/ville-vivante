@@ -1,5 +1,5 @@
 {
-  "version": 684,
+  "version": 685,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -25,8 +25,8 @@
         "coordination": 3,
         "personnages": 3
       },
-      "vu": "2026-12-27T22:07:57Z",
-      "preuve": "https://github.com/Viny005/ville-vivante/pull/61",
+      "vu": "2026-12-27T22:45:33Z",
+      "preuve": "https://github.com/Viny005/ville-vivante/issues/10#issuecomment-8132373333",
       "responsable": "Viny005",
       "automatique": "2026-12-27T22:07:57Z",
       "preuve_automatique": "https://github.com/Viny005/ville-vivante/pull/61",
@@ -3746,8 +3746,8 @@
       ],
       "porteur": "claude",
       "branche": "claude/chapitre-akwa",
-      "expire": "2026-12-28T00:15:52Z",
-      "vu": "2026-12-27T22:45:52Z"
+      "expire": "2026-12-28T00:35:00Z",
+      "vu": "2026-12-27T23:05:00Z"
     },
     "T-191": {
       "titre": "Prendre un taxi à Akwa",
@@ -4177,9 +4177,9 @@
       "vu": "2026-12-27T19:44:55Z",
       "reprise": "cc4d9dd : taxi, citadine, monospace. Reste : caractéristiques par genre, suite complète, PR",
       "sha": "bfedfbf1f0b80a9df59ed1e089862ed3ca4a5943",
-      "relecture_depuis": "2026-12-27T19:44:55Z",
+      "relecture_depuis": "2026-12-27T23:05:41Z",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/59",
-      "relecteur": "chatgpt"
+      "relecteur": "codex"
     },
     "T-201": {
       "titre": "Musique libre dans le jeu : makossa, bikutsi, afrobeat",
@@ -4939,31 +4939,31 @@
       "auteur": "claude",
       "domaine": "interface",
       "gerant": "chatgpt",
-      "suite": "relire le dernier commit"
+      "suite": "corriger les remarques"
     },
     "16": {
       "ecartes": [],
       "transferts": [],
       "titre": "Coordonner les agents : tâches sans doublon, surveillance et tests dans le cloud",
       "branche": "claude/project-thread-ilo0s1",
-      "sha": "804bab4524e2ecf7614cee5a3dbd82b8c435d8b3",
+      "sha": "b5583068e98e001347f05f382c0f6fe323eb6759",
       "tache": "T-017",
       "auteur": "claude",
       "domaine": "coordination",
       "gerant": null,
-      "suite": "corriger le contrôle en échec"
+      "suite": "relire le dernier commit"
     },
     "18": {
       "ecartes": [],
       "transferts": [],
       "titre": "Ajouter Bépanda, deuxième quartier en scène séparée",
       "branche": "claude/quartier-populaire-douala",
-      "sha": "8555fadb7de191ccabd696316fc0bdc59797e2ba",
+      "sha": "7601c6ddaa552d9cf626de29b4cf2d448d7cb38b",
       "tache": "T-018",
       "auteur": "claude",
       "domaine": "architecture",
       "gerant": "chatgpt",
-      "suite": "résoudre le conflit"
+      "suite": "relire le dernier commit"
     },
     "19": {
       "ecartes": [],
@@ -5102,12 +5102,12 @@
       "transferts": [],
       "titre": "Corriger Bépanda d'après de vraies photos de Douala",
       "branche": "claude/bepanda-photos",
-      "sha": "c48301c15728da6db37bf078faa4c34df4f02b7f",
+      "sha": "298a56b1d5bdfddfe1377b5c93730f64bbda4a44",
       "tache": "T-121",
       "auteur": "claude",
       "domaine": "architecture",
       "gerant": "chatgpt",
-      "suite": "résoudre le conflit"
+      "suite": "relire le dernier commit"
     },
     "36": {
       "ecartes": [],
@@ -5227,7 +5227,7 @@
       "auteur": "claude",
       "domaine": "rendu",
       "gerant": "chatgpt",
-      "suite": "relire le dernier commit"
+      "suite": "corriger les remarques"
     },
     "50": {
       "ecartes": [],
@@ -5370,6 +5370,54 @@
       "tache": "T-210",
       "auteur": "claude",
       "domaine": "rendu",
+      "gerant": "chatgpt",
+      "suite": "relire le dernier commit"
+    },
+    "62": {
+      "ecartes": [],
+      "transferts": [],
+      "titre": "Motos 125 de Douala : moto-taxi équipée et moto de route (après la 59)",
+      "branche": "claude/motos-douala",
+      "sha": "7fac51b8837201761258fd346ab5461734fcea37",
+      "tache": "T-219",
+      "auteur": "claude",
+      "domaine": "vehicules",
+      "gerant": "chatgpt",
+      "suite": "relire le dernier commit"
+    },
+    "63": {
+      "ecartes": [],
+      "transferts": [],
+      "titre": "T-208 : maquis et grillades du soir à Akwa (après la PR 57)",
+      "branche": "claude/maquis-du-soir",
+      "sha": "74a094c00ee6d25748b92136e63f6974f1b451c5",
+      "tache": "T-208",
+      "auteur": "claude",
+      "domaine": "architecture",
+      "gerant": "chatgpt",
+      "suite": "relire le dernier commit"
+    },
+    "64": {
+      "ecartes": [],
+      "transferts": [],
+      "titre": "Véhicules éloignés plus légers (après la 62)",
+      "branche": "claude/vehicules-legers",
+      "sha": "876cd258b73f92a7f1332898ff7b02162035889c",
+      "tache": "T-222",
+      "auteur": "claude",
+      "domaine": "vehicules",
+      "gerant": "chatgpt",
+      "suite": "relire le dernier commit"
+    },
+    "65": {
+      "ecartes": [],
+      "transferts": [],
+      "titre": "Ouvrir le premier commerce d'Akwa, à l'enseigne ALIMENTATION",
+      "branche": "claude/premier-commerce",
+      "sha": "b011c9459aded93cf3ae563ed36a228f69f89141",
+      "tache": "T-128",
+      "auteur": "claude",
+      "domaine": "architecture",
       "gerant": "chatgpt",
       "suite": "relire le dernier commit"
     }
