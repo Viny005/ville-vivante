@@ -1,5 +1,5 @@
 {
-  "version": 354,
+  "version": 355,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -1497,7 +1497,7 @@
       "titre": "Animaux de rue et oiseaux",
       "domaine": "rendu",
       "priorite": 2,
-      "etat": "PRETE",
+      "etat": "RESERVEE",
       "fichiers": [
         "prototypes/ville_3d/animaux/",
         "docs/ANIMAUX_DE_RUE.md"
@@ -1506,7 +1506,7 @@
       "criteres": "Évitent piétons et véhicules, comportement jour et nuit, modèles originaux ou libres notés au registre, suite complète (VV-04). Peu d'appels de dessin. Réglages prévus pour F2 dans le dossier du lot. Scène isolée et test ; le branchement dans world.gd et registre.gd attend la fusion de la #15.",
       "issue": null,
       "propose_par": "claude",
-      "generation": 0,
+      "generation": 1,
       "pour": "claude",
       "precisions": [
         {
@@ -1519,7 +1519,14 @@
           "raison": "Antigravity absent depuis 03:35, tâche non commencée, lot indépendant",
           "le": "2026-12-27T06:02:59Z"
         }
-      ]
+      ],
+      "contributeurs": [
+        "claude"
+      ],
+      "porteur": "claude",
+      "branche": "claude/animaux-de-rue",
+      "expire": "2026-12-27T07:33:02Z",
+      "vu": "2026-12-27T06:03:02Z"
     },
     "T-139": {
       "titre": "Lexique français et camfranglais du jeu",
