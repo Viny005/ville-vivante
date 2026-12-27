@@ -37,7 +37,8 @@ Données à ChatGPT le 27 décembre, commentaires [8115102579](https://github.co
 - une vraie histoire et des actions concrètes, pas seulement des conversations (T-190) ;
 - des conversations libres aussi importantes que celles des missions, qui peuvent s'apaiser ou mal tourner (T-197) ;
 - la petite zone d'Akwa n'a pas à contenir tout le jeu ; le reste garde sa place dans les quartiers et les étapes suivants ;
-- chaque type de lieu est placé où il existe vraiment à Douala, après vérification (T-198 pour Akwa). Un lieu inventé est indiqué comme tel.
+- chaque type de lieu est placé où il existe vraiment à Douala, après vérification (T-198 pour Akwa). Un lieu inventé est indiqué comme tel ;
+- un graphisme 3D moderne, crédible et soigné, jamais daté : une rue d'Akwa sert de référence de qualité avant d'étendre la carte, jugée sur captures et courte vidéo du moteur, même caméra ([8115220033](https://github.com/Viny005/ville-vivante/issues/10#issuecomment-8115220033)).
 
 ## Ordre
 
