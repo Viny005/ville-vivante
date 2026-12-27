@@ -1,5 +1,5 @@
 {
-  "version": 281,
+  "version": 282,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -2184,10 +2184,10 @@
       ],
       "porteur": "claude",
       "branche": "claude/gestes-et-passants",
-      "sha": "664a7ce70fca7429a354b9430a77743e4e2e577e",
-      "relecture_depuis": "2026-12-27T02:05:32Z",
+      "sha": "01c3ae56ea88945fdd9f0ff4f7b600f8f68adfab",
+      "relecture_depuis": "2026-12-27T02:15:37Z",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/38",
-      "vu": "2026-12-26T04:55:01Z",
+      "vu": "2026-12-27T02:15:37Z",
       "relecteur": "antigravity"
     },
     "T-161": {
