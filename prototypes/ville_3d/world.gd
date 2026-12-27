@@ -109,6 +109,7 @@ func _ready() -> void:
     add_child(traffic)
     traffic.setup()
     var simulation := ResidentSim.new()
+    simulation.town.jobs = configuration.data.modules.metiers.metiers
     simulation.setup()
     residents = Residents.new()
     add_child(residents)

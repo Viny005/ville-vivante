@@ -45,6 +45,7 @@ run_godot --headless --path prototypes/ville_3d --script test_realisme.gd -- --v
 run_godot --headless --fixed-fps 60 --path prototypes/ville_3d --script test_tenues.gd
 run_godot --headless --fixed-fps 60 --path prototypes/ville_3d --script test_gestes.gd
 run_godot --headless --path prototypes/ville_3d --script residents/test_residents.gd -- --verify
+run_godot --headless --path prototypes/ville_3d --script residents/test_metiers.gd -- --verify
 run_godot --headless --path prototypes/ville_3d --script residents/test_tarifs.gd
 run_godot --headless --path prototypes/ville_3d --script residents/test_langues.gd
 run_godot --headless --path prototypes/ville_3d --script residents/test_langues_rue.gd -- --verify

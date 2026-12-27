@@ -2,6 +2,7 @@ extends RefCounted
 ## Habitants fictifs générés à partir d'une graine : même graine, même ville.
 ## Rien ici ne dépend du rendu. Les proportions sont des réglages de jeu.
 const DATA_DIR := "res://residents/data/"
+const Jobs = preload("res://reglages/metiers.gd")
 const TRAITS := ["sociabilite", "courage", "solidarite", "patience", "energie", "calme", "ponctualite"]
 
 var routines: Dictionary
@@ -10,6 +11,10 @@ var social: Dictionary
 var residents: Array[Dictionary] = []
 var links: Array[Dictionary] = []   # habitant -> {autre_id: {"lien", "affinite"}}
 var seed_value := 0
+## Réglages F2 lus par generate(). Vide : les règles d'avant ces réglages, pour
+## retrouver les mêmes habitants dans une ancienne partie.
+var jobs: Array = Jobs.defaults().metiers
+var _jobs := {}
 
 func load_data() -> bool:
     routines = _json("routines.json")
@@ -36,6 +41,9 @@ static func minutes(text: String) -> int:
 
 func generate(count: int, seed_number: int) -> void:
     seed_value = seed_number
+    _jobs.clear()
+    for item in jobs:
+        _jobs[item.id] = item
     residents.clear()
     links.clear()
     var rng := RandomNumberGenerator.new()
@@ -105,13 +113,20 @@ func _job_for(rng: RandomNumberGenerator, table: Dictionary, level: int) -> Stri
 
 func _resident(rng: RandomNumberGenerator, household: int, district: String, home: String, level: int, job: String, age_min: int, age_max: int) -> void:
     var info: Dictionary = routines.metiers[job]
-    var body := "f" if rng.randf() < .5 else "h"
+    var rule: Dictionary = _jobs.get(job, {})
+    var body := "f" if rng.randf() < float(rule.get("femmes", .5)) else "h"
     var age := rng.randi_range(age_min, 32 if job == "etudiant" else age_max)
     var where: String = info.ou
     var work_district := district
     if routines.zones_travail.has(where):
         var options: Array = routines.zones_travail[where]
         work_district = options[rng.randi_range(0, options.size()-1)]
+    var work := "%s/%s/" % [work_district, info.travail]
+    var spot := rng.randi_range(0, maxi(0, int(routines.lieux[info.travail])-1))
+    # Tirage à part : régler Akwa ne change ni l'âge, ni le foyer, ni les autres.
+    if roll(seed_value, residents.size(), 95) < float(rule.get("akwa", 0.0)):
+        work = "akwa/%s/" % info.travail
+        spot = 0   # la même station, le même chantier : on s'y retrouve
     var names: Array = social.prenoms[body]
     var character := {}
     for key in TRAITS:
@@ -120,7 +135,7 @@ func _resident(rng: RandomNumberGenerator, household: int, district: String, hom
         "id":residents.size(), "prenom":names[rng.randi_range(0, names.size()-1)], "corps":body, "age":age,
         "metier":job, "mineur":bool(info.get("mineur", false)), "niveau":level, "foyer":household,
         "quartier":district, "domicile":home,
-        "travail":"%s/%s/%d" % [work_district, info.travail, rng.randi_range(0, maxi(0, int(routines.lieux[info.travail])-1))],
+        "travail":work+str(spot),
         "traits":character
     })
     links.append({})
