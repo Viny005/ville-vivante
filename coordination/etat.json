@@ -1,5 +1,5 @@
 {
-  "version": 355,
+  "version": 356,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -25,8 +25,8 @@
         "coordination": 3,
         "personnages": 3
       },
-      "vu": "2026-12-27T05:07:29Z",
-      "preuve": "https://github.com/Viny005/ville-vivante/issues/10#issuecomment-8112516943",
+      "vu": "2026-12-27T06:03:06Z",
+      "preuve": "https://github.com/Viny005/ville-vivante/issues/10#issuecomment-8113427607",
       "responsable": "Viny005",
       "automatique": "2026-12-27T05:07:29Z",
       "preuve_automatique": "https://github.com/Viny005/ville-vivante/issues/10#issuecomment-8112516943",
@@ -478,8 +478,8 @@
         }
       ],
       "porteur": "claude",
-      "relecture_depuis": "2026-12-27T02:53:53Z",
-      "relecteur": "antigravity"
+      "relecture_depuis": "2026-12-27T06:05:45Z",
+      "relecteur": "chatgpt"
     },
     "T-014": {
       "titre": "Prix et dialogues vérifiés",
@@ -2912,12 +2912,12 @@
       "transferts": [],
       "titre": "Coordonner les agents : tâches sans doublon, surveillance et tests dans le cloud",
       "branche": "claude/project-thread-ilo0s1",
-      "sha": "4494cbc3b2ad3096101ccdc7842fb1db89d28ab9",
+      "sha": "d5632614d352863bcd45a2a23ea58e32b3d3b4f8",
       "tache": "T-017",
       "auteur": "claude",
       "domaine": "coordination",
       "gerant": null,
-      "suite": "corriger le contrôle en échec"
+      "suite": "relire le dernier commit"
     },
     "18": {
       "ecartes": [],
@@ -3166,6 +3166,30 @@
       "branche": "claude/allegement-personnages",
       "sha": "17bb2e33e5454baa6afeec6fe3e8f32c6fe57bbf",
       "tache": "T-175",
+      "auteur": "claude",
+      "domaine": "personnages",
+      "gerant": "chatgpt",
+      "suite": "relire le dernier commit"
+    },
+    "47": {
+      "ecartes": [],
+      "transferts": [],
+      "titre": "Peau à l'ombre des cheveux, mêmes couleurs dans les deux rendus",
+      "branche": "claude/finitions-peau-tissu",
+      "sha": "21529480522dc12bdd1c74b0ce2f6430058f03d2",
+      "tache": "T-177",
+      "auteur": "claude",
+      "domaine": "personnages",
+      "gerant": "chatgpt",
+      "suite": "relire le dernier commit"
+    },
+    "48": {
+      "ecartes": [],
+      "transferts": [],
+      "titre": "Alléger les véhicules éloignés (T-155)",
+      "branche": "claude/allegement-vehicules",
+      "sha": "5baf2f7518144b34c7b4b259a32d559264c5aa16",
+      "tache": "T-155",
       "auteur": "claude",
       "domaine": "personnages",
       "gerant": "chatgpt",
