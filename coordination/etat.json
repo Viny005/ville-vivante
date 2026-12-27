@@ -1,5 +1,5 @@
 {
-  "version": 451,
+  "version": 452,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -3699,11 +3699,21 @@
         "T-184",
         "T-197"
       ],
-      "criteres": "Demande de Merveil : agresser ou voler peut rapporter l'argent de la victime, mais un témoin peut crier, alerter la foule ou appeler la police, et le joueur doit pouvoir s'enfuir. Réaction seulement si quelqu'un voit ou entend. Conséquences 0 à 5 et réputation existantes, retour à la normale toujours possible. Adultes seulement : aucun enfant visé ni impliqué. Violence sobre, réglable dans F2. Montants par ChatGPT.",
+      "criteres": "Demande de Merveil : agresser ou voler peut rapporter l'argent de la victime, mais un témoin peut crier, alerter la foule ou appeler la police, et le joueur doit pouvoir s'enfuir. Réaction seulement si quelqu'un voit ou entend. Conséquences 0 à 5 et réputation existantes, retour à la normale toujours possible. Adultes seulement : aucun enfant visé ni impliqué. Violence sobre, réglable dans F2. Montants par ChatGPT. Le joueur peut aussi menacer un passant ou un conducteur pour prendre son véhicule, et menacer un policier. Chacun réagit selon sa personnalité : obéir, fuir, crier, se défendre. Menacer un policier aggrave fortement les recherches.",
       "issue": null,
       "propose_par": "claude",
       "generation": 0,
-      "pour": "claude"
+      "pour": "claude",
+      "precisions": [
+        {
+          "par": "claude",
+          "champs": [
+            "criteres"
+          ],
+          "raison": "Suite de la demande de Merveil, 09:10",
+          "le": "2026-12-27T08:10:40Z"
+        }
+      ]
     },
     "T-204": {
       "titre": "Petits boulots, argent trouvé et revente d'objets volés, côté rue",
