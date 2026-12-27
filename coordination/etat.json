@@ -1,5 +1,5 @@
 {
-  "version": 677,
+  "version": 678,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -1408,7 +1408,7 @@
       "titre": "Un premier commerce avec intérieur accessible",
       "domaine": "architecture",
       "priorite": 0,
-      "etat": "RESERVEE",
+      "etat": "EN_REVUE",
       "fichiers": [
         "prototypes/ville_3d/interieurs/"
       ],
@@ -1467,7 +1467,7 @@
         "codex"
       ],
       "branche": "claude/premier-commerce",
-      "vu": "2026-12-27T22:44:19Z",
+      "vu": "2026-12-27T22:44:59Z",
       "reprise": "commit a185afa97f0bbd98b86dbb6d20075c53c4cb33ca",
       "dernier_porteur": "codex",
       "ecartes": [
@@ -1485,7 +1485,10 @@
       "pour": "claude",
       "blocage": "objets du commit de reprise manquants, accès Git et Godot refusés, raccordements hors réservation",
       "porteur": "claude",
-      "expire": "2026-12-28T00:14:19Z"
+      "sha": "b011c9459aded93cf3ae563ed36a228f69f89141",
+      "relecture_depuis": "2026-12-27T22:44:59Z",
+      "preuve": "https://github.com/Viny005/ville-vivante/pull/65",
+      "relecteur": "chatgpt"
     },
     "T-129": {
       "titre": "Ambiance sonore de la rue",
