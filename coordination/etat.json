@@ -1,5 +1,5 @@
 {
-  "version": 648,
+  "version": 649,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -4137,7 +4137,7 @@
       "dependances": [
         "T-007"
       ],
-      "criteres": "Décision de Merveil : français, anglais, camfranglais, pidgin, ou plusieurs. Langues et aisance dans la fiche de l'habitant, langue sur chaque réplique, choix d'une langue commune, scène jamais bloquée sans langue commune. Profil jamais déduit du nom, du quartier ou du métier. Parts réglables dans F2, présentées comme estimations. Selon docs/PARLER_DOUALA.md.",
+      "criteres": "Décision de Merveil : français, anglais, camfranglais, pidgin, ou plusieurs. Langues et aisance dans la fiche de l'habitant, langue sur chaque réplique, choix d'une langue commune, scène jamais bloquée sans langue commune. Profil jamais déduit du nom, du quartier ou du métier. Parts réglables dans F2, présentées comme estimations. Selon docs/PARLER_DOUALA.md. [Essai GitHub Godot 4.8 complet, verifier-ville.sh : réussi sur le commit f6af61f3c74eac6079b3bd9ba9b28d5de0aeb73f, 0 échec, PR 55.]",
       "issue": null,
       "propose_par": "claude",
       "generation": 1,
@@ -4151,6 +4151,14 @@
           ],
           "raison": "Commencée par le fil des habitants, module séparé d'abord",
           "le": "2026-12-27T08:09:35Z"
+        },
+        {
+          "par": "claude",
+          "champs": [
+            "criteres"
+          ],
+          "raison": "Codex relit hors réseau : résultat de l'essai GitHub recopié",
+          "le": "2026-12-27T22:07:24Z"
         }
       ],
       "contributeurs": [
@@ -4161,7 +4169,7 @@
       "vu": "2026-12-27T18:49:17Z",
       "reprise": "Reprise le 27/12 à 19:36 (Paris), pause levée par Merveil",
       "sha": "f6af61f3c74eac6079b3bd9ba9b28d5de0aeb73f",
-      "relecture_depuis": "2026-12-27T22:05:39Z",
+      "relecture_depuis": "2026-12-27T22:07:24Z",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/55",
       "relecteur": "codex"
     },
