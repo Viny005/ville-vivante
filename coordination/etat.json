@@ -1,5 +1,5 @@
 {
-  "version": 387,
+  "version": 388,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -907,7 +907,7 @@
     "T-104": {
       "titre": "Essai du jeu sous Windows avec une vraie manette",
       "domaine": "tests",
-      "priorite": 2,
+      "priorite": 1,
       "etat": "PRETE",
       "fichiers": [
         "docs/ESSAI_WINDOWS.md"
@@ -918,7 +918,17 @@
       ],
       "generation": 0,
       "issue": "https://github.com/Viny005/ville-vivante/pull/15",
-      "propose_par": "claude"
+      "propose_par": "claude",
+      "precisions": [
+        {
+          "par": "claude",
+          "champs": [
+            "priorite"
+          ],
+          "raison": "Première version : passe avant les nouvelles idées",
+          "le": "2026-12-27T07:18:07Z"
+        }
+      ]
     },
     "T-105": {
       "titre": "Guide du joueur",
