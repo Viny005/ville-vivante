@@ -1,5 +1,5 @@
 {
-  "version": 360,
+  "version": 361,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -1530,8 +1530,8 @@
       ],
       "porteur": "claude",
       "branche": "claude/animaux-de-rue",
-      "expire": "2026-12-27T07:47:42Z",
-      "vu": "2026-12-27T06:17:42Z"
+      "expire": "2026-12-27T08:36:32Z",
+      "vu": "2026-12-27T07:06:32Z"
     },
     "T-139": {
       "titre": "Lexique français et camfranglais du jeu",
