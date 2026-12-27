@@ -145,7 +145,7 @@ def make(id, anim=True):
             v2 = v+float(r2.normal(0, .16)); k = f'{a % sd}-{hi if v2 > 0 else lo}'; ci.setdefault(k, abs(v2))
     e = 'expression/units/african/'; ci[e+'mouth-corner-puller'] = d.get('humeur', .26); ci[e+'eyebrows-left-inner-up'] = .48+float(r2.normal(0, .05)); ci[e+'eyebrows-right-inner-up'] = .48+float(r2.normal(0, .05))
     ci[e+'eye-left-closure'] = .17+float(r2.normal(0, .02)); ci[e+'eye-right-closure'] = .17+float(r2.normal(0, .02))   # paupières au repos, pas écarquillées
-    m = d['macro']; d['cibles'] = ci; d['tex'] = d['T'](); arm, ob = char.build(d); c = ob.pop('_c')
+    m = d['macro']; d['cibles'] = ci; d['tex'] = d['T'](); arm, ob = char.build(d); c = ob.pop('_c'); d['_c'] = c
     ex = kaba(id, c, arm, W[d['kaba']]()) if d.get('kaba') else []
     dn = hair.scalp()
     if d.get('afro'): ex.append(hair.shells(id, c, arm, dn, col=(.030, .024, .022), name='afro', seed=len(id), **d['afro']))

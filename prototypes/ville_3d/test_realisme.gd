@@ -336,6 +336,38 @@ func test_monde() -> void:
     var afro := StandardMaterial3D.new()
     afro.resource_name = "essai_afro_cheveux"
     check(Matieres._pour(afro)==null,"les coques des cheveux crépus gardent leur matière d'origine")
+    # Boucles de près, coques de loin : jamais les deux, jamais aucune.
+    var sans := []
+    for modele: String in Visuels.ADULTES.keys()+Visuels.HABITANTS.keys():
+        var essai: Node3D = Personnage.new()
+        root.add_child(essai)
+        essai.installer(modele)
+        var mailles := essai.find_children("*","MeshInstance3D",true,false).filter(func(m): return String(m.name).ends_with("_afro") or String(m.name).ends_with("_nattes"))
+        var boucles := essai.find_child("Boucles",true,false) as MultiMeshInstance3D
+        if not mailles.is_empty():
+            var coque: MeshInstance3D = mailles[0]
+            var crepu := String(coque.name).ends_with("_afro")
+            var bien: bool = boucles!=null and boucles.get_parent().bone_name=="head" and boucles.multimesh.instance_count>=4000
+            if bien:
+                # Mêmes places que la coiffure d'origine, à deux centimètres près.
+                var pose: Transform3D = essai.squelette.get_bone_global_rest(essai.squelette.find_bone("head"))*boucles.transform
+                var tete := coque.mesh.get_aabb().grow(.02)
+                var donnees := boucles.multimesh.buffer
+                for i in range(0,donnees.size(),16):
+                    bien = bien and tete.has_point(pose*Vector3(donnees[i+3],donnees[i+7],donnees[i+11]))
+                bien = bien and is_equal_approx(boucles.visibility_range_end,Matieres.valeurs.distance_details)
+                bien = bien and is_equal_approx(coque.visibility_range_begin,Matieres.valeurs.distance_details if crepu else 0.0)
+                f2.call({"actif":false})
+                bien = bien and not boucles.visible and coque.visibility_range_begin==0.0
+                f2.call(Matieres.Reglages.defaults())
+                bien = bien and boucles.visible and essai.find_children("Boucles","",true,false).size()==1
+            if not bien:
+                sans.append(modele)
+        essai.free()
+    check(sans.is_empty(),"cheveux crépus et nattes : boucles posées sur le crâne, relais au loin et retour depuis F2 "+str(sans))
+    f2.call({"eclat_cheveux":.6})
+    check(is_equal_approx(Matieres._boucles.get_shader_parameter("eclat"),.6),"le reflet des cheveux de F2 atteint les boucles")
+    f2.call(Matieres.Reglages.defaults())
     apparence.actif = false
     Matieres.regler(apparence,world.get_tree())
     check(portees.call(maya.realiste).is_empty(),"matières d'origine rendues quand l'option est coupée")

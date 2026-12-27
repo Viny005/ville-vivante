@@ -11,6 +11,8 @@ const PORES = preload("res://apparence/pores.png")
 const TOILE = preload("res://apparence/toile.png")
 const SERGE = preload("res://apparence/serge.png")
 const GOUTTES = preload("res://apparence/gouttes.png")
+const BOUCLES = preload("res://apparence/boucles.png")
+const BOUCLES_MATIERE = preload("res://apparence/boucles.gdshader")
 const JERSEY = preload("res://apparence/jersey.png")
 ## Fin du nom de matière -> trame, répétitions, duvet, rugosité.
 const TISSUS := {
@@ -21,10 +23,13 @@ const TISSUS := {
 ## distance réglée, une barbe allégée prend le relais.
 const DE_PRES: Array[String] = ["_teeth_base","_tongue01","_eyelashes","_barbe"]
 const DE_LOIN := "_barbe_loin"
+## Cheveux crépus : vraies boucles de près, coques d'origine de loin.
+const COIFFURES := "res://modeles/coiffures/%s.res"
 const GROUPE := &"personnages_detailles"
 static var valeurs: Dictionary = Reglages.defaults()
 ## Matière d'origine -> matière détaillée, partagée par tous les personnages.
 static var _faites: Dictionary = {}
+static var _boucles: ShaderMaterial
 
 static func regler(nouvelles: Dictionary, arbre: SceneTree = null) -> void:
     var bascule: bool = nouvelles.actif!=valeurs.actif
@@ -39,9 +44,13 @@ static func regler(nouvelles: Dictionary, arbre: SceneTree = null) -> void:
                 racine.get_parent().varier(racine.get_parent().graine)
     for matiere: ShaderMaterial in _faites.values():
         _doser(matiere)
+    if _boucles!=null:
+        _doser(_boucles)
 
 static func habiller(racine: Node) -> void:
     racine.add_to_group(GROUPE)
+    if valeurs.actif:
+        _coiffer(racine)
     _eloigner(racine)
     for maille: MeshInstance3D in racine.find_children("*","MeshInstance3D",true,false):
         for i in maille.mesh.get_surface_count():
@@ -50,14 +59,50 @@ static func habiller(racine: Node) -> void:
 
 static func _eloigner(racine: Node) -> void:
     var limite: float = valeurs.distance_details
+    var boucles := racine.find_child("Boucles",true,false) as MultiMeshInstance3D
+    if boucles!=null:
+        boucles.visible = valeurs.actif
+        boucles.visibility_range_end = limite
+        boucles.visibility_range_end_margin = .5
     for maille: MeshInstance3D in racine.find_children("*","MeshInstance3D",true,false):
         var nom := String(maille.name)
         if nom.ends_with(DE_LOIN):
             maille.visibility_range_begin = limite
             maille.visibility_range_begin_margin = .5
+        elif nom.ends_with("_afro") and boucles!=null:
+            maille.visibility_range_begin = limite if valeurs.actif else 0.0
+            maille.visibility_range_begin_margin = .5 if valeurs.actif else 0.0
         elif DE_PRES.any(func(p): return p in nom):
             maille.visibility_range_end = limite
             maille.visibility_range_end_margin = .5
+
+## Un seul appel d'affichage par tête : toutes les boucles sont dans le même MultiMesh.
+static func _coiffer(racine: Node) -> void:
+    if racine.find_child("Boucles",true,false)!=null:
+        return
+    for maille: MeshInstance3D in racine.find_children("*","MeshInstance3D",true,false):
+        var nom := String(maille.name)
+        if not (nom.ends_with("_afro") or nom.ends_with("_nattes")):
+            continue
+        var chemin := COIFFURES % nom.trim_suffix("_afro").trim_suffix("_nattes")
+        if not ResourceLoader.exists(chemin):
+            return
+        if _boucles==null:
+            _boucles = ShaderMaterial.new()
+            _boucles.shader = BOUCLES_MATIERE
+            _boucles.set_shader_parameter("couleur",BOUCLES)
+            _doser(_boucles)
+        var squelette: Skeleton3D = racine.find_children("*","Skeleton3D",true,false)[0]
+        var tete := BoneAttachment3D.new()
+        tete.name = "Coiffure"
+        tete.bone_name = "head"
+        squelette.add_child(tete)
+        var boucles := MultiMeshInstance3D.new()
+        boucles.name = "Boucles"
+        boucles.multimesh = load(chemin)
+        boucles.material_override = _boucles
+        boucles.transform = squelette.get_bone_global_rest(squelette.find_bone("head")).affine_inverse()
+        tete.add_child(boucles)
 
 static func _pour(origine: BaseMaterial3D) -> ShaderMaterial:
     if _faites.has(origine):
@@ -115,5 +160,5 @@ static func _doser(m: ShaderMaterial) -> void:
         OEIL:
             m.set_shader_parameter("eclat",valeurs.eclat_yeux)
             (m.next_pass as ShaderMaterial).set_shader_parameter("eclat",valeurs.eclat_yeux)
-        CHEVEUX: m.set_shader_parameter("eclat",valeurs.eclat_cheveux)
+        CHEVEUX, BOUCLES_MATIERE: m.set_shader_parameter("eclat",valeurs.eclat_cheveux)
         TISSU: m.set_shader_parameter("grain",valeurs.grain_tissu)
