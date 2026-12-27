@@ -1,5 +1,5 @@
 {
-  "version": 302,
+  "version": 303,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -395,7 +395,7 @@
       "titre": "Véhicules, pannes, remorquage, chutes",
       "domaine": "vehicules",
       "priorite": 0,
-      "etat": "VALIDEE",
+      "etat": "INTEGREE",
       "fichiers": [
         "prototypes/ville_3d/traffic*",
         "prototypes/ville_3d/aleas_route.gd",
@@ -419,7 +419,9 @@
         "sha": "25abcc04cf89c3539e4aa99a1be3b9862f1dff94",
         "accepte": true,
         "lien": "https://github.com/Viny005/ville-vivante/pull/5#issuecomment-8081861292"
-      }
+      },
+      "fusion": "0acfdc79bbd0646d3ea181a8b9843e7870e3b03c",
+      "integree_par": "chatgpt"
     },
     "T-007": {
       "titre": "Pluie, patrouilles, loisirs, relations",
