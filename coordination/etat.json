@@ -1,5 +1,5 @@
 {
-  "version": 266,
+  "version": 267,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -670,11 +670,11 @@
       "criteres": "Tests Godot et Python réussis, branchement à la rue décrit",
       "dependances": [],
       "generation": 0,
-      "expire": "2026-12-26T13:38:51Z",
-      "vu": "2026-12-26T12:08:51Z",
+      "expire": "2026-12-27T03:32:08Z",
+      "vu": "2026-12-27T02:02:08Z",
       "porteur": "chatgpt",
       "branche": "chatgpt/economie",
-      "reprise": "Conserver chatgpt/economie ; reprendre HEAD réel et contrats portefeuille/sauvegarde après lot T-017. https://github.com/Viny005/ville-vivante/issues/10#issuecomment-8092546459"
+      "reprise": "Tester une copie de secours du dernier achat, compatible avec les anciens emplacements. Pas de modification de la scène commune."
     },
     "T-017": {
       "titre": "Ordonnanceur, surveillance et outils gratuits",
