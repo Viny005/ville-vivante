@@ -1,5 +1,5 @@
 {
-  "version": 282,
+  "version": 283,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -2270,7 +2270,7 @@
       "titre": "Tracer les états du taxi de la demande à la descente",
       "domaine": "documentation",
       "priorite": 1,
-      "etat": "RESERVEE",
+      "etat": "EN_REVUE",
       "fichiers": [
         "docs/AKWA_TAXI.md"
       ],
@@ -2285,8 +2285,11 @@
       ],
       "porteur": "devin",
       "branche": "devin/local",
-      "expire": "2026-12-27T03:34:33Z",
-      "vu": "2026-12-27T02:04:33Z"
+      "vu": "2026-12-27T02:15:41Z",
+      "sha": "2bb120191d530d7de0b0170811c54f7c5d38e451",
+      "relecture_depuis": "2026-12-27T02:15:41Z",
+      "preuve": "https://github.com/Viny005/ville-vivante/commit/2bb120191d530d7de0b0170811c54f7c5d38e451",
+      "relecteur": "chatgpt"
     },
     "T-165": {
       "titre": "Vérifier après redémarrage achat et récompense unique",
