@@ -1,5 +1,5 @@
 {
-  "version": 447,
+  "version": 448,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -3650,7 +3650,7 @@
       "titre": "Chaque habitant a ses langues",
       "domaine": "habitants",
       "priorite": 1,
-      "etat": "PRETE",
+      "etat": "RESERVEE",
       "fichiers": [
         "prototypes/ville_3d/reglages/langues.gd",
         "prototypes/ville_3d/residents/langues.gd",
@@ -3665,7 +3665,7 @@
       "criteres": "Décision de Merveil : français, anglais, camfranglais, pidgin, ou plusieurs. Langues et aisance dans la fiche de l'habitant, langue sur chaque réplique, choix d'une langue commune, scène jamais bloquée sans langue commune. Profil jamais déduit du nom, du quartier ou du métier. Parts réglables dans F2, présentées comme estimations. Selon docs/PARLER_DOUALA.md.",
       "issue": null,
       "propose_par": "claude",
-      "generation": 0,
+      "generation": 1,
       "pour": "claude",
       "precisions": [
         {
@@ -3677,7 +3677,14 @@
           "raison": "Commencée par le fil des habitants, module séparé d'abord",
           "le": "2026-12-27T08:09:35Z"
         }
-      ]
+      ],
+      "contributeurs": [
+        "claude"
+      ],
+      "porteur": "claude",
+      "branche": "claude/langues-habitants",
+      "expire": "2026-12-27T09:39:38Z",
+      "vu": "2026-12-27T08:09:38Z"
     },
     "T-203": {
       "titre": "Délits : témoins, foule, police et fuite",
