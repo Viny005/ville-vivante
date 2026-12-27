@@ -2778,5 +2778,45 @@
   "tache": "T-019",
   "titre": "Rendre les deux tenues à la ronde quand l'équipe redevient mixte",
   "branche": "claude/agents-patrouille"
+ },
+ "d9aba2f3558b6bd29915db3a34daa6b94cb70698": {
+  "date": "2026-12-27T03:34:11Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-175",
+  "titre": "Tester l'allègement des personnages de la PR 46",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "c18e2badc2709d725811a8e3a7c3f41814bdd241": {
+  "date": "2026-12-27T03:33:16Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-175",
+  "titre": "Alléger les personnages au loin : une seule pièce, poses espacées, ombres utiles",
+  "branche": "claude/allegement-personnages"
+ },
+ "d7dba115ab8350c37bdada3f51b1a8ab56296984": {
+  "date": "2026-12-27T03:10:53Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-174",
+  "titre": "Tester le balancement des tresses de la PR 45",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "cd26ffb948db6afe055fed92087af13546395417": {
+  "date": "2026-12-27T03:09:37Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-174",
+  "titre": "Faire balancer le bout des tresses, avec un réglage F2",
+  "branche": "claude/nattes-balancement"
  }
 }

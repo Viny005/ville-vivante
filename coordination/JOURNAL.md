@@ -10,6 +10,10 @@ Qui a fait quoi, mis à jour chaque heure par la surveillance. Ne pas modifier �
 
 | Heure | Personne | IA | Tâche | Ce qui a été fait | Branche |
 |---|---|---|---|---|---|
+| 04:34 | Viny005 ✓ | Claude (cloud) | T-175 | [Tester l'allègement des personnages de la PR 46](https://github.com/Viny005/ville-vivante/commit/d9aba2f3558b6bd29915db3a34daa6b94cb70698) | claude/project-thread-ilo0s1 |
+| 04:33 | Viny005 ✓ | Claude (cloud) | T-175 | [Alléger les personnages au loin : une seule pièce, poses espacées, ombres utiles](https://github.com/Viny005/ville-vivante/commit/c18e2badc2709d725811a8e3a7c3f41814bdd241) | claude/allegement-personnages |
+| 04:10 | Viny005 ✓ | Claude (cloud) | T-174 | [Tester le balancement des tresses de la PR 45](https://github.com/Viny005/ville-vivante/commit/d7dba115ab8350c37bdada3f51b1a8ab56296984) | claude/project-thread-ilo0s1 |
+| 04:09 | Viny005 | Claude (cloud) | T-174 | [Faire balancer le bout des tresses, avec un réglage F2](https://github.com/Viny005/ville-vivante/commit/cd26ffb948db6afe055fed92087af13546395417) | claude/nattes-balancement |
 | 04:03 | Viny005 ✓ | Claude (cloud) | T-172 | [Tester les nattes souples de la PR 44](https://github.com/Viny005/ville-vivante/commit/c9f0d6d76eace5e4a18b5d0ee35bc816e9f2d486) | claude/project-thread-ilo0s1 |
 | 04:03 | Viny005 ✓ | Claude (cloud) | T-172 | [Coucher les nattes sur le crâne au lieu de les dresser en arches](https://github.com/Viny005/ville-vivante/commit/fe471efb576a46a3056fedb057d528a20cd54d72) | claude/nattes-souples |
 | 04:00 | Viny005 ✓ | Devin | T-140 | [\[devin\] Corriger le guide de dépannage selon la relecture : écran noir, lenteur, boutons F2 et numérotation C5](https://github.com/Viny005/ville-vivante/commit/894dc43498340d233b638941d57ec45d87a0d695) | devin/local |
