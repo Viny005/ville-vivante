@@ -21,7 +21,8 @@ const SECTEURS := ["bureaux","commerces","cour"]
 var reglages: Array = Reglages.defaults()
 var detail := true
 var matieres: Array[ShaderMaterial] = []
-var dalles: Image
+var rangs_dalles: Image       ## ordre dans lequel les dalles disparaissent
+var dalles: Image             ## 1 = manquante ; la même image sert au jeu et au shader
 var pierres: MultiMeshInstance3D
 var dechets: MultiMeshInstance3D
 
@@ -32,8 +33,8 @@ func construire() -> void:
 	sol.set_shader_parameter("etat_tex",texture)
 	_poser(_maillage_chaussee(),sol,"Chaussee")
 	var ciment := _matiere("trottoir","beton")
-	dalles = _rangs_dalles()
-	ciment.set_shader_parameter("dalles_tex",ImageTexture.create_from_image(dalles))
+	rangs_dalles = _rangs_dalles()
+	dalles = Image.create(RANGS,2,false,Image.FORMAT_L8)
 	_poser(_maillage_trottoirs(),ciment,"Trottoirs")
 	pierres = _lot("Gravats",_caillou(),40.0)
 	dechets = _lot("Dechets",_papier(),32.0)
@@ -46,15 +47,13 @@ func regler(valeurs: Array, fin: bool, forcer := false) -> void:
 	reglages = valeurs.duplicate(true)
 	detail = fin
 	var etat := PackedVector4Array()
-	var ouverts := PackedFloat32Array()
 	for id in SECTEURS:
 		var s := secteur(id)
 		etat.append(Vector4(s.usure,s.trous,s.sable,s.marquage))
-		ouverts.append(s.dalles)
 	for m in matieres:
 		m.set_shader_parameter("etat",etat)
-		m.set_shader_parameter("ouverts",ouverts)
 		m.set_shader_parameter("detail",detail)
+	_ouvrir_dalles()
 	_semer()
 
 func secteur(id: String) -> Dictionary:
@@ -72,7 +71,15 @@ func valeur(champ: String, z: float) -> float:
 ## Vrai si la dalle de caniveau située en z manque de ce côté (-1 ou 1).
 func dalle_ouverte(cote: float, z: float) -> bool:
 	var rang := clampi(int(floorf((z+TROTTOIR)/DALLE)),0,RANGS-1)
-	return dalles.get_pixel(rang,1 if cote<0.0 else 0).r<valeur("dalles",z)-.0001
+	return dalles.get_pixel(rang,1 if cote<0.0 else 0).r>.5
+
+## Une dalle est ouverte ou fermée en entier : le réglage est lu en son milieu.
+func _ouvrir_dalles() -> void:
+	for rang in RANGS:
+		var seuil := valeur("dalles",-TROTTOIR+(rang+.5)*DALLE)-.0001
+		for ligne in 2:
+			dalles.set_pixel(rang,ligne,Color.WHITE if rangs_dalles.get_pixel(rang,ligne).r<seuil else Color.BLACK)
+	matieres[1].set_shader_parameter("dalles_tex",ImageTexture.create_from_image(dalles))
 
 func _matiere(shader: String, texture: String) -> ShaderMaterial:
 	var m := ShaderMaterial.new()

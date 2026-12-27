@@ -4,8 +4,7 @@ global uniform float vv_flaques;
 global uniform float vv_pluie;
 
 // Une ligne par secteur, du nord au sud : bureaux, commerces, habitat.
-uniform vec4 etat[3];     // usure, nids-de-poule, sable, marquage restant
-uniform float ouverts[3]; // dalles de caniveau manquantes
+uniform vec4 etat[3]; // usure, nids-de-poule, sable, marquage restant
 
 // Mêmes limites que city_conditions.gd, avec un passage progressif de 12 m.
 vec3 poids_secteurs(float z) {

@@ -93,7 +93,35 @@ func run() -> void:
 	var etat: PackedVector4Array = routes.matieres[0].get_shader_parameter("etat")
 	check(is_equal_approx(etat[0].x,.9) and is_equal_approx(etat[1].x,.52),"usure réglée pour un seul secteur")
 	check(avant>0 and ouvertes(routes)>avant and not routes.dalle_ouverte(1.0,0.0) and routes.dalle_ouverte(1.0,50.0),"dalles manquantes réglées par secteur")
+	var usure: Image = load("res://routes/etat_chaussee.webp").get_image()
+	check(usure!=null and usure.has_mipmaps(),"carte d'usure lisible de loin sans scintiller")
 	check(routes.dechets.multimesh.instance_count<dechets,"déchets retirés")
+	# Aux deux passages entre secteurs, réglages opposés dans les deux sens.
+	var ciment: ShaderMaterial = routes.matieres[1]
+	var melange := [0,0]
+	var entieres := true
+	var identiques := true
+	for milieu in [0.0,1.0]:
+		valeurs = world.configuration.data.duplicate(true)
+		for s in valeurs.modules.secteurs.routes:
+			s.dalles = milieu if s.id=="commerces" else 1.0-milieu
+		world.apply_configuration(valeurs)
+		var masque: Image = ciment.get_shader_parameter("dalles_tex").get_image()
+		for i in Routes.RANGS:
+			var debut := -Routes.TROTTOIR+i*Routes.DALLE
+			var z := debut+Routes.DALLE*.5
+			for ligne in 2:
+				var cote := -1.0 if ligne==1 else 1.0
+				var attendu: bool = routes.rangs_dalles.get_pixel(i,ligne).r<routes.valeur("dalles",z)-.0001
+				for p in [debut+.01,z,debut+Routes.DALLE-.01]:
+					entieres = entieres and routes.dalle_ouverte(cote,p)==attendu
+				identiques = identiques and (masque.get_pixel(i,ligne).r>.5)==attendu
+				if attendu and z>-34.0 and z<-22.0:
+					melange[0] += 1
+				if attendu and z>21.0 and z<33.0:
+					melange[1] += 1
+	check(entieres,"dalles entières d'un bout à l'autre, aux deux passages entre secteurs")
+	check(identiques and melange.min()>0,"image envoyée au shader identique au jeu (%d et %d dalles ouvertes aux passages)" % melange)
 	valeurs = world.configuration.data.duplicate(true)
 	valeurs.graphics.qualite = 0
 	world.apply_configuration(valeurs)

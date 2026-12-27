@@ -8,7 +8,7 @@ render_mode diffuse_burley, specular_schlick_ggx;
 uniform sampler2D couleur_tex : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
 uniform sampler2D normale_tex : hint_normal, filter_linear_mipmap_anisotropic, repeat_enable;
 uniform sampler2D taches_tex : filter_linear_mipmap, repeat_enable;
-uniform sampler2D dalles_tex : filter_nearest, repeat_disable; // rang d'ouverture, 1 ligne par côté
+uniform sampler2D dalles_tex : filter_nearest, repeat_disable; // 1 = dalle manquante, 1 ligne par côté
 uniform bool detail = true;
 const vec3 SABLE = vec3(0.335, 0.262, 0.172);
 const float CANIVEAU = 5.32;  // bord côté rue, en mètres depuis l'axe
@@ -19,17 +19,16 @@ const float RANGS = 348.0;
 
 varying vec3 monde;
 varying vec4 secteur;
-varying float manque;
 
 void vertex() {
 	monde = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	vec3 p = poids_secteurs(monde.z);
 	secteur = etat[0] * p.x + etat[1] * p.y + etat[2] * p.z;
-	manque = ouverts[0] * p.x + ouverts[1] * p.y + ouverts[2] * p.z;
 }
 
+// Le choix des dalles manquantes est fait par chaussee.gd : rien n'est recalculé ici.
 bool ouverte(float rang, float gauche) {
-	return texelFetch(dalles_tex, ivec2(int(clamp(rang, 0.0, RANGS - 1.0)), int(gauche)), 0).r < manque - 0.0001;
+	return texelFetch(dalles_tex, ivec2(int(clamp(rang, 0.0, RANGS - 1.0)), int(gauche)), 0).r > 0.5;
 }
 
 void fragment() {
@@ -67,9 +66,16 @@ void fragment() {
 				vec3 d = normalize(monde - CAMERA_POSITION_WORLD);
 				float t_fond = FOND / max(-d.y, 0.001);
 				float t_x = (((d.x * (gauche > 0.5 ? -1.0 : 1.0)) > 0.0 ? LARGEUR - bande : bande)) / max(abs(d.x), 0.001);
-				bool suite = ouverte(rang + sign(d.z), gauche);
-				float t_z = suite ? 1000.0 : (d.z > 0.0 ? 1.0 - dans : dans) * DALLE / max(abs(d.z), 0.001);
-				float t = min(t_fond, min(t_x, t_z));
+				float t = min(t_fond, t_x);
+				// Le regard file sous les dalles manquantes jusqu'à la première dalle en place.
+				float pas_z = DALLE / max(abs(d.z), 0.001);
+				float t_z = (d.z > 0.0 ? 1.0 - dans : dans) * pas_z;
+				for (int i = 1; i <= 12 && t_z < t; i++) {
+					if (!ouverte(rang + float(i) * sign(d.z), gauche)) {
+						t = t_z;
+					}
+					t_z += pas_z;
+				}
 				vec3 p = monde + d * t;
 				float prof = clamp((monde.y - p.y) / FOND, 0.0, 1.0);
 				vec3 mur = vec3(0.105, 0.092, 0.070) * mix(0.6, 1.2, texture(taches_tex, vec2(p.z + p.x, p.y) * 0.6).g);

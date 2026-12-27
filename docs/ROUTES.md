@@ -29,7 +29,7 @@ Les changements sont immédiats. Ce sont des valeurs de jeu, pas des mesures de 
 
 ## Coût
 
-Même vue de rue, même instant, qualité moyenne, sans carte graphique :
+Mesures sur 89aa30d. Même vue de rue, même instant, qualité moyenne, sans carte graphique :
 
 | | Appels de dessin | Appels pour les ombres | Primitives |
 | --- | --- | --- | --- |
@@ -39,15 +39,17 @@ Même vue de rue, même instant, qualité moyenne, sans carte graphique :
 Toute la rue tient en quatre objets : chaussée, trottoirs, gravats, déchets.
 
 Qualité basse : une lecture de texture en moins sur la chaussée et pas de relief sur le trottoir.
+Le jeu calcule une seule fois quelles dalles manquent et transmet cette image au shader.
 La fluidité reste à mesurer sur une vraie carte graphique, avec `mesurer_fluidite.gd`.
 
 ## Autre secteur
 
-Ajouter ses valeurs dans `reglages/routes.gd` et ses limites dans `poids_secteurs()` (`commun.gdshaderinc`) et `valeur()` (`chaussee.gd`).
+Un quatrième tronçon demande quatre changements : ses valeurs dans `reglages/routes.gd` ; son nom dans `SECTEURS` et son poids dans `valeur()` (`chaussee.gd`) ; la taille de `etat` et son poids dans `poids_secteurs()` (`commun.gdshaderinc`) ; les mélanges qui utilisent ces poids dans les deux shaders.
 Bépanda garde son propre sol, `quartiers/sol.gdshader` (T-187).
 
 ## Limites
 
 - Les roues ne descendent pas dans les trous et les véhicules ne les évitent pas.
 - Pas de pavés autobloquants, de terre-plein, de bornes bleues ni de rue en terre à Akwa Z0.
+- L'export vers Blender contient encore l'ancienne rue.
 - L'aspect sous la pluie n'est comparé à aucune photo d'Akwa.
