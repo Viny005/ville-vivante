@@ -1,5 +1,5 @@
 {
-  "version": 417,
+  "version": 418,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -3414,7 +3414,7 @@
       "titre": "Guide du parler de Douala pour les dialogues",
       "domaine": "documentation",
       "priorite": 1,
-      "etat": "RESERVEE",
+      "etat": "EN_REVUE",
       "fichiers": [
         "docs/PARLER_DOUALA.md"
       ],
@@ -3429,8 +3429,11 @@
       ],
       "porteur": "claude",
       "branche": "claude/project-thread-abuu4z",
-      "expire": "2026-12-27T09:07:42Z",
-      "vu": "2026-12-27T07:37:42Z"
+      "vu": "2026-12-27T07:40:39Z",
+      "sha": "0850f73f7c3ce023881f50fc4d76d943d07da15f",
+      "relecture_depuis": "2026-12-27T07:40:39Z",
+      "preuve": "https://github.com/Viny005/ville-vivante/pull/50",
+      "relecteur": "codex"
     }
   },
   "prs": {
