@@ -11,6 +11,7 @@ import sys
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from urllib.parse import urlencode
 
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
@@ -41,7 +42,7 @@ def observer(depot, etat, maintenant):
             elif "HTTP 404" not in rep.stderr:
                 activite[t["branche"]] = None
     for nom, a in etat["agents"].items():
-        fichier = lire(f"repos/{depot}/contents/{PROPOSITIONS}?ref={a['branche']}") if a.get("connecte") and a.get("branche") else None
+        fichier = lire(f"repos/{depot}/contents/{PROPOSITIONS}?ref={a['branche']}") if a.get("connecte") and r.admission_constatee(a) and a.get("branche") else None
         if fichier:
             try:
                 contenu = json.loads(base64.b64decode(fichier["content"]))
@@ -116,20 +117,40 @@ def lire_controles(depot, sha):
 ACCORD = re.compile(r"J['’]accepte l['’]accord de contribution de Ville Vivante")
 
 
-def essai_demande(depot, pr, inchange):
-    """Conclusion de la suite Godot demandée par essais.json pour ce code, lue dans les travaux de GitHub, pas dans un commentaire."""
+def essai_demande(depot, pr, inchange, branche_etat=None):
+    """Conclusion d'un essai Godot de la branche d'état autorisée, lue dans GitHub.
+
+    Le nom du job ne suffit pas : une branche de travail peut avoir le même workflow.
+    Les résultats hérités ne servent pas à valider un nouvel état après la migration.
+    """
+    branche_etat = branche_etat or BRANCHE
     nom = re.compile(rf"controler \({int(pr)}, ([0-9a-f]{{40}})\) / Suite complète")
-    rep = api(f"repos/{depot}/actions/workflows/essais-demandes.yml/runs?status=completed&per_page=30")
+    filtre = urlencode(dict(branch=branche_etat, event="push", status="completed", per_page=30))
+    rep = api(f"repos/{depot}/actions/workflows/essais-demandes.yml/runs?{filtre}")
     if rep.returncode:
         raise r.Refus("essais illisibles sur GitHub, recommencer plus tard")
-    for run in json.loads(rep.stdout)["workflow_runs"]:   # du plus récent au plus ancien
-        travaux = api(f"repos/{depot}/actions/runs/{run['id']}/jobs?per_page=100")
-        if travaux.returncode:
-            raise r.Refus("essais illisibles sur GitHub, recommencer plus tard")
-        for t in json.loads(travaux.stdout)["jobs"]:
-            m = nom.fullmatch(t["name"])
-            if m and inchange(m.group(1)):
-                return t["conclusion"]
+    try:
+        runs = json.loads(rep.stdout)["workflow_runs"]
+        if not isinstance(runs, list):
+            raise TypeError("workflow_runs")
+        for run in runs:   # du plus récent au plus ancien
+            if (run.get("head_branch") != branche_etat or run.get("event") != "push"
+                    or run.get("status") != "completed"):
+                continue
+            travaux = api(f"repos/{depot}/actions/runs/{int(run['id'])}/jobs?per_page=100")
+            if travaux.returncode:
+                raise r.Refus("essais illisibles sur GitHub, recommencer plus tard")
+            lu = json.loads(travaux.stdout)
+            if not isinstance(lu["jobs"], list) or lu["total_count"] != len(lu["jobs"]):
+                raise r.Refus("liste des travaux GitHub incomplète, recommencer plus tard")
+            for t in lu["jobs"]:
+                m = nom.fullmatch(t["name"])
+                if m and inchange(m.group(1)):
+                    return t["conclusion"]
+    except r.Refus:
+        raise
+    except (ValueError, KeyError, TypeError, AttributeError) as exc:
+        raise r.Refus("essais illisibles sur GitHub, recommencer plus tard") from exc
     return None
 
 
@@ -213,7 +234,7 @@ def verifier_fusion(depot, lieu, etat, pr, agent):
             if not ancien or sha == ancien[2] and c["id"] > ancien[1]:
                 controles[c["nom"]] = (c["conclusion"], c["id"], sha)
     if "Suite complète" not in controles:   # pull request ouverte avant que le contrôle automatique existe
-        essai = essai_demande(depot, pr, inchange)
+        essai = essai_demande(depot, pr, inchange, lieu.branche)
         if essai:
             controles["Suite complète"] = (essai, 0, tete)
     modifies = sorted(set(chemins(lieu.sur("diff", "--name-only", "-z", "--no-renames", f"{base}...{tete}"))) - trace.SANS_CODE)
@@ -268,6 +289,8 @@ def rapport(etat, maintenant, constats):
             statut = "Non connecté"
         elif a.get("pause"):
             statut = "En pause"
+        elif not r.admission_constatee(a):
+            statut = "Admission à vérifier"
         elif a.get("quota_jusqua"):
             statut = f"Quota épuisé jusqu'au {a['quota_jusqua']}"
         elif any(etat["taches"][c].get("a_confirmer") for c in cours):
@@ -359,6 +382,11 @@ def main(arguments=None):
     if "tache" in options:
         options["code"] = options.pop("tache")
     try:
+        # Un client migré ne doit pas écrire sur une ancienne branche d’état.
+        # --fichier reste isolé pour les tests ; les anciennes branches peuvent être lues.
+        lecture = a.action in ("etat", "resumer") or (a.action == "surveiller" and a.essai)
+        if not a.fichier and a.branche_etat != BRANCHE and not lecture:
+            raise r.Refus(f"branche d’état non autorisée : {a.branche_etat} ; seule {BRANCHE} reçoit les écritures")
         if a.action == "etat":
             print(rapport(lieu.lire()[0], maintenant, []))
         elif a.action == "suivante":
