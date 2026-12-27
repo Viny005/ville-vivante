@@ -10,6 +10,11 @@ Qui a fait quoi, mis à jour chaque heure par la surveillance. Ne pas modifier �
 
 | Heure | Personne | IA | Tâche | Ce qui a été fait | Branche |
 |---|---|---|---|---|---|
+| 07:02 | Viny005 ✓ | Claude (cloud) | T-155 | [Tester l'allègement des véhicules de la PR 48](https://github.com/Viny005/ville-vivante/commit/36ac895d976f7693966b2024a1d6c4fda70506e1) | claude/project-thread-ilo0s1 |
+| 07:02 | Viny005 ✓ | Claude (cloud) | T-155 | [Alléger les véhicules éloignés : une pièce au lieu de cent](https://github.com/Viny005/ville-vivante/commit/5baf2f7518144b34c7b4b259a32d559264c5aa16) | claude/allegement-vehicules |
+| 06:35 | Viny005 ✓ | Claude (cloud) | T-177 | [Tester les finitions de la PR 47](https://github.com/Viny005/ville-vivante/commit/abad0141a2b88ffa25267c35986da614609caceb) | claude/project-thread-ilo0s1 |
+| 06:34 | Viny005 ✓ | Claude (cloud) | T-177 | [Ombre des cheveux sur la peau et mêmes couleurs dans les deux rendus](https://github.com/Viny005/ville-vivante/commit/21529480522dc12bdd1c74b0ce2f6430058f03d2) | claude/finitions-peau-tissu |
+| 06:04 | Viny005 ✓ | Claude (cloud) | T-177 | [Deux amis qui partent ensemble se retrouvent au nouveau lieu](https://github.com/Viny005/ville-vivante/commit/74912cba65d7e3e4676bc27a71083fd41d713375) | claude/finitions-peau-tissu |
 | 06:01 | Viny005 ✓ | Claude (cloud) | T-015 | [Tester la PR 15 remise à jour](https://github.com/Viny005/ville-vivante/commit/4494cbc3b2ad3096101ccdc7842fb1db89d28ab9) | claude/project-thread-ilo0s1 |
 | 06:01 | Viny005 ✓ | Claude (cloud) | T-015 | [Réunir la PR 15 avec la tête de la PR 46 (PR 7 et personnages)](https://github.com/Viny005/ville-vivante/commit/21bcafbd6a0054e78febcaf688e4268419394b75) | claude/project-thread-u0pwup |
 | 05:43 | Viny005 ✓ | Claude (cloud) | aucune | [Tester les huit PR des personnages remises à jour](https://github.com/Viny005/ville-vivante/commit/e9f426c39916fe511efbc181c1bf1caf99bad41c) | claude/project-thread-ilo0s1 |

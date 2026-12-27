@@ -2908,5 +2908,55 @@
   "tache": "T-019",
   "titre": "Réponse d'un habitant entendue seulement à portée du joueur",
   "branche": "claude/agents-patrouille"
+ },
+ "36ac895d976f7693966b2024a1d6c4fda70506e1": {
+  "date": "2026-12-27T06:02:40Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-155",
+  "titre": "Tester l'allègement des véhicules de la PR 48",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "5baf2f7518144b34c7b4b259a32d559264c5aa16": {
+  "date": "2026-12-27T06:02:06Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-155",
+  "titre": "Alléger les véhicules éloignés : une pièce au lieu de cent",
+  "branche": "claude/allegement-vehicules"
+ },
+ "abad0141a2b88ffa25267c35986da614609caceb": {
+  "date": "2026-12-27T05:35:10Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-177",
+  "titre": "Tester les finitions de la PR 47",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "21529480522dc12bdd1c74b0ce2f6430058f03d2": {
+  "date": "2026-12-27T05:34:35Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-177",
+  "titre": "Ombre des cheveux sur la peau et mêmes couleurs dans les deux rendus",
+  "branche": "claude/finitions-peau-tissu"
+ },
+ "74912cba65d7e3e4676bc27a71083fd41d713375": {
+  "date": "2026-12-27T05:04:35Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-177",
+  "titre": "Deux amis qui partent ensemble se retrouvent au nouveau lieu",
+  "branche": "claude/finitions-peau-tissu"
  }
 }
