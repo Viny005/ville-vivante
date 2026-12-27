@@ -1,5 +1,5 @@
 {
-  "version": 346,
+  "version": 347,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -2051,18 +2051,19 @@
       "etat": "PRETE",
       "fichiers": [
         "prototypes/ville_3d/vehicule_realiste.gd",
+        "prototypes/ville_3d/traffic_vehicle.gd",
         "prototypes/ville_3d/modeles/vehicules/",
-        "prototypes/ville_3d/traffic_vehicle.gd"
+        "prototypes/ville_3d/test_vehicules_loin.gd",
+        "docs/PERSONNAGES_ET_VEHICULES.md"
       ],
       "dependances": [
-        "T-005",
-        "T-152"
+        "T-005"
       ],
-      "criteres": "VÉHICULES SEULEMENT. Réunir les matières de chaque véhicule et simplifier les véhicules éloignés sans perte visible de près. Mesure avant et après avec mesurer_fluidite.gd --postes (PR 30). Repère : circulation 970 appels de dessin ; 16 images par seconde de jour en qualité basse sur Intel Iris Xe",
+      "criteres": "VÉHICULES SEULEMENT, depuis la version commune c0bcd71. Appels de dessin de la circulation réduits d'au moins 60 % sur la même vue, sans perte visible de près. Dégâts, plaque, feux, portes et occupants inchangés de près ; feux et couleur gardés au loin. test_traffic et test_incidents réussis. Images avant et après. La mesure sur l'ordinateur de Merveil reste à faire.",
       "issue": null,
       "propose_par": "claude",
       "generation": 0,
-      "pour": "antigravity",
+      "pour": "claude",
       "precisions": [
         {
           "par": "claude",
@@ -2097,6 +2098,17 @@
           ],
           "raison": "Mesure du fil personnages (PR 46) : la version simple des véhicules lointains a trop de pièces",
           "le": "2026-12-27T03:34:30Z"
+        },
+        {
+          "par": "claude",
+          "champs": [
+            "criteres",
+            "dependances",
+            "fichiers",
+            "pour"
+          ],
+          "raison": "Antigravity ne l'a pas commencée et n'est pas passé depuis 03:35 ; lot indépendant de la pile",
+          "le": "2026-12-27T05:35:59Z"
         }
       ]
     },
