@@ -577,6 +577,72 @@
           "sha256": "71c9944f6b0e1a715da7467876fe0a2f5df085afbd0cc3c625e5e11a6eb3f859"
         }
       ]
+    },
+    {
+      "id": "ambiances:fond_axe",
+      "genre": "fond_sonore",
+      "usage": "fond sonore d'une zone",
+      "titre": "Circulation dense, toute proche.",
+      "source": "https://freesound.org/people/kyles/sounds/451118/",
+      "auteur": "kyles",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution_requise": false,
+      "attribution": "« traffic heavy dense close city big street center throaty mopeds horns Casablanca, Morocco MS » par kyles, https://freesound.org/people/kyles/sounds/451118/, CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/), modifié",
+      "modifications": "extraits de l'écoute publique, superposés, filtrés, bouclés, niveau ajusté",
+      "date_acces": "2026-12-27",
+      "dans_le_depot": true,
+      "fichiers": [
+        {
+          "chemin": "prototypes/ville_3d/ambiances/fichiers/fond_axe.ogg",
+          "octets": 385956,
+          "sha256": "86a254497775e4be713f42ac375cc4ce0025eb8be5a5b1b9e660ad57f37f4eb5"
+        }
+      ]
+    },
+    {
+      "id": "ambiances:fond_bureaux",
+      "genre": "fond_sonore",
+      "usage": "fond sonore d'une zone",
+      "titre": "La même ville derrière les immeubles : grave et sourde, sans voix.",
+      "source": "https://freesound.org/people/kyles/sounds/451118/",
+      "auteur": "kyles",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution_requise": false,
+      "attribution": "« traffic heavy dense close city big street center throaty mopeds horns Casablanca, Morocco MS » par kyles, https://freesound.org/people/kyles/sounds/451118/, CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/), modifié",
+      "modifications": "extraits de l'écoute publique, superposés, filtrés, bouclés, niveau ajusté",
+      "date_acces": "2026-12-27",
+      "dans_le_depot": true,
+      "fichiers": [
+        {
+          "chemin": "prototypes/ville_3d/ambiances/fichiers/fond_bureaux.ogg",
+          "octets": 327745,
+          "sha256": "f7088f34eb05b5f15b50f6fc27ee2d171fe2f300da1541ec6461e0d64793e78d"
+        }
+      ]
+    },
+    {
+      "id": "ambiances:fond_habitations",
+      "genre": "fond_sonore",
+      "usage": "fond sonore d'une zone",
+      "titre": "Rue calme de Bamako ; le voisinage s'entend à travers les murs, sans mot reconnaissable.",
+      "source": "https://freesound.org/people/felix.blume/sounds/176385/ ; https://freesound.org/people/felix.blume/sounds/173153/",
+      "auteur": "felix.blume",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution_requise": false,
+      "attribution": "« African Town : BAMAKO » par felix.blume, https://freesound.org/people/felix.blume/sounds/176385/, CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/), modifié ; « Market in Africa, in the small village of Diafarabé (Mali) » par felix.blume, https://freesound.org/people/felix.blume/sounds/173153/, CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/), modifié",
+      "modifications": "extraits de l'écoute publique, superposés, filtrés, bouclés, niveau ajusté",
+      "date_acces": "2026-12-27",
+      "dans_le_depot": true,
+      "fichiers": [
+        {
+          "chemin": "prototypes/ville_3d/ambiances/fichiers/fond_habitations.ogg",
+          "octets": 362338,
+          "sha256": "6fe22cc0e45ff24c38e9f0672b6b88f37918fc24d8afa7fbc43446370f2ff294"
+        }
+      ]
     }
   ]
 }
