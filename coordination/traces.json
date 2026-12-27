@@ -2542,7 +2542,7 @@
  "2dcb57030023ebc0328ef1c99cac2f31e6e53a4f": {
   "date": "2026-12-27T02:47:02Z",
   "personne": "Viny005",
-  "verifie": false,
+  "verifie": true,
   "agent": "claude",
   "deduit": false,
   "tache": "T-171",
@@ -2702,7 +2702,7 @@
  "c4a8b1d5b4eb82e76bfef31d9cc2841eef9852d7": {
   "date": "2026-12-27T02:21:53Z",
   "personne": "Viny005",
-  "verifie": false,
+  "verifie": true,
   "agent": "claude",
   "deduit": false,
   "tache": "T-170",
@@ -2812,11 +2812,101 @@
  "cd26ffb948db6afe055fed92087af13546395417": {
   "date": "2026-12-27T03:09:37Z",
   "personne": "Viny005",
-  "verifie": false,
+  "verifie": true,
   "agent": "claude",
   "deduit": false,
   "tache": "T-174",
   "titre": "Faire balancer le bout des tresses, avec un réglage F2",
   "branche": "claude/nattes-balancement"
+ },
+ "4494cbc3b2ad3096101ccdc7842fb1db89d28ab9": {
+  "date": "2026-12-27T05:01:58Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-015",
+  "titre": "Tester la PR 15 remise à jour",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "21bcafbd6a0054e78febcaf688e4268419394b75": {
+  "date": "2026-12-27T05:01:05Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-015",
+  "titre": "Réunir la PR 15 avec la tête de la PR 46 (PR 7 et personnages)",
+  "branche": "claude/project-thread-u0pwup"
+ },
+ "e9f426c39916fe511efbc181c1bf1caf99bad41c": {
+  "date": "2026-12-27T04:43:40Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "aucune",
+  "titre": "Tester les huit PR des personnages remises à jour",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "17bb2e33e5454baa6afeec6fe3e8f32c6fe57bbf": {
+  "date": "2026-12-27T04:42:20Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-175",
+  "titre": "Contrôle du parapluie en main de près et au loin",
+  "branche": "claude/allegement-personnages"
+ },
+ "d30c77e8d3a0b197569f1338563f37635711a671": {
+  "date": "2026-12-27T04:33:17Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-170",
+  "titre": "Parapluie ouvert : on reste sec quelle que soit l'activité",
+  "branche": "claude/peau-moite"
+ },
+ "4948aec1a23531ea3005061ac13b071dcd91b907": {
+  "date": "2026-12-27T04:31:24Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-170",
+  "titre": "Fusion de la PR 38 à jour (PR 7 et version commune) dans la peau moite",
+  "branche": "claude/peau-moite"
+ },
+ "98baf7c4972c05822dd0aedc67d494eb2c8d0ec6": {
+  "date": "2026-12-27T04:21:24Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-160",
+  "titre": "Fusion de la PR 32 à jour (PR 7 et version commune) dans les gestes",
+  "branche": "claude/gestes-et-passants"
+ },
+ "875a8058b51a5c489e9dc04a89cf06fb94e59852": {
+  "date": "2026-12-27T04:20:57Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-106",
+  "titre": "Fusion de la PR 19 à jour (PR 7 et version commune) dans les visages",
+  "branche": "claude/visages-realistes"
+ },
+ "66d1c64fe213d334a216072f1b47b524d95b41ad": {
+  "date": "2026-12-27T04:15:08Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-019",
+  "titre": "Réponse d'un habitant entendue seulement à portée du joueur",
+  "branche": "claude/agents-patrouille"
  }
 }
