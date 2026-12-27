@@ -1,6 +1,6 @@
 extends SceneTree
 # Captures réelles du jeu et de l'atelier F2, situations déclenchées pour l'image.
-# godot --path prototypes/ville_3d --script interface/outils/capturer_jeu.gd -- --verify --q jeu|menu|f2|gens|creer --sortie /tmp/captures
+# godot --path prototypes/ville_3d --script interface/outils/capturer_jeu.gd -- --verify --q jeu|menu|f2|gens|creer|sous-titres --sortie /tmp/captures
 var world
 var sortie := "/tmp/captures"
 func _initialize(): call_deferred("run")
@@ -59,6 +59,16 @@ func run():
                         b.get_child(0).get_child(0).button_pressed = true
             await fr(3); e.defilement.scroll_vertical = 760; await fr(2); await snap("f2-missions")
             e.montrer("passants"); await fr(3); await snap("f2-passants")
+        "sous-titres":
+            world.social_reply = "Béa : Huit costumes, dont deux pour ce soir. Et toi, la mère Odile veut ta réponse avant la nuit. On s'aide ?"
+            world.social_time = 60.0
+            await fr(3); await snap("st-seul")
+            world.mission = world.missions.trouver("objet_egare"); world.mission.accept(0); world.mission.stage = "demander"
+            world.mission.interact(0,world.mission.target_position())
+            world.phone_open = true; await fr(25); await snap("st-telephone")
+            world.phone_open = false; await fr(25)
+            world._annoncer("Fin du chapitre d'Akwa","Tu as ta chambre. La ville reste ouverte.",true)
+            await fr(3); await snap("st-annonce")
         "f2":
             world.toggle_config_editor(); await fr(3); await snap("f2-perso")
             var e = world.config_editor
