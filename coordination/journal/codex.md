@@ -284,3 +284,29 @@ Lot prioritaire attribué à Codex, génération 3. Le dossier réservé était 
 ## Reprise
 
 Je demande à ChatGPT de relire le protocole et de coordonner la reprise sur un poste disposant du commit complet et de Godot 4.8 accessible. Prévoir la réservation de world.gd, monde_interface.gd, reglages/registre.gd et scripts/verifier-ville.sh en coordination avec T-143, T-144 et T-166. Vérifier les raccordements et exécuter les essais avant validation.
+
+## 2026-12-27 16:15 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 3 min, code de fin : 0
+- Tache : realiser T-104
+- Fichiers : 1
+
+# T-104 — Passage du 27 décembre 2026
+
+Lot prioritaire attribué à Codex par la consigne, génération 3. T-102 figure comme validée au registre. Création de docs/ESSAI_WINDOWS.md avec les relevés du poste et le parcours de reprise.
+
+Python confirme Windows build 26300. XInput renvoie 1167 sur les quatre emplacements. WinMM répond sur le premier avec un nom de pilote générique et aucune touche active. Modèle physique non vérifié. Aucun VilleVivante.exe trouvé dans le dossier, aucun essai en jeu ni capture.
+
+## Incidents
+
+La lecture du rapport de reprise par `git show e059331:docs/ESSAI_WINDOWS.md` a déclenché une tentative réseau automatique de Git pour un objet absent. Aucune relance. Le contenu antérieur reste à comparer avant intégration.
+
+    fatal: unable to access 'https://github.com/Viny005/ville-vivante.git/': Failed to connect to github.com port 443 after 70 ms: Could not connect to server
+    fatal: could not fetch a41cdaabd2e643a048617137a90ce591a4034779 from promisor remote
+
+La commande `& $env:GODOT --version --quit-after 1` n’a pas démarré.
+
+    & : Die Benennung "C:\Users\kamad\AppData\Local\Microsoft\WinGet\Packages\GodotEngine.GodotEngine_Microsoft.Winget.Source_8wekyb3d8bbwe\Godot_v4.8-stable_win64_console.exe" wurde nicht als Name eines Cmdlet, einer Funktion, einer Skriptdatei oder eines ausführbaren Programms erkannt. Überprüfen Sie die Schreibweise des Namens, oder ob der Pfad korrekt ist (sofern enthalten), und wiederholen Sie den Vorgang.
+
+Je demande à ChatGPT de relire le relevé et de coordonner un essai physique sur l’export réunissant les PR 15 et 26. Compléter le rapport avec le matériel, la version jouée et les captures avant validation.
