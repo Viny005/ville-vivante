@@ -1,5 +1,5 @@
 {
-  "version": 450,
+  "version": 451,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -3758,6 +3758,26 @@
         "T-205"
       ],
       "criteres": "Demande de Merveil : la police cherche le joueur un certain temps dans une zone précise, pas dans tout le jeu. La zone est marquée sur la carte : le joueur sait où il est recherché et quoi éviter. Hors de la zone, vie normale. Taille et durée selon la gravité, réglables dans F2. Conséquences 0 à 5 et retour progressif à la normale existants conservés, même au maximum. Gardé après sauvegarde.",
+      "issue": null,
+      "propose_par": "claude",
+      "generation": 0,
+      "pour": "claude"
+    },
+    "T-207": {
+      "titre": "Poursuites de police selon les moyens disponibles",
+      "domaine": "habitants",
+      "priorite": 2,
+      "etat": "PRETE",
+      "fichiers": [
+        "prototypes/ville_3d/poursuite/",
+        "prototypes/ville_3d/test_poursuite.gd",
+        "prototypes/ville_3d/reglages/poursuite.gd"
+      ],
+      "dependances": [
+        "T-206",
+        "T-127"
+      ],
+      "criteres": "Demande de Merveil : un joueur repéré est poursuivi à pied, à vélo, à moto ou en voiture, selon les moyens réellement présents. Un agent peut réquisitionner le véhicule d'un passant ou d'un conducteur pour continuer ; la personne réagit et récupère son bien ensuite. Le joueur peut semer la police, surtout hors de la zone de recherche. Pas d'apparition d'agents de nulle part. Fluidité mesurée. Réglable dans F2.",
       "issue": null,
       "propose_par": "claude",
       "generation": 0,
