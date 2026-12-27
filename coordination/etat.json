@@ -1,5 +1,5 @@
 {
-  "version": 617,
+  "version": 618,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -68,7 +68,7 @@
           "refuses": 1
         },
         "personnages": {
-          "valides": 6,
+          "valides": 7,
           "refuses": 2
         }
       },
@@ -167,7 +167,7 @@
         "coordination": 2,
         "personnages": 2
       },
-      "vu": "2026-12-27T21:18:55Z",
+      "vu": "2026-12-27T21:23:56Z",
       "preuve": "https://github.com/Viny005/ville-vivante/commit/393a8f779498815e1269aebb0b67b32433195d29",
       "cadence_min": 60,
       "interdits": [
@@ -2554,7 +2554,7 @@
       "titre": "Gestes continus et passants variés",
       "domaine": "personnages",
       "priorite": 1,
-      "etat": "EN_REVUE",
+      "etat": "VALIDEE",
       "fichiers": [
         "prototypes/ville_3d/apparence/",
         "prototypes/ville_3d/personnage_realiste.gd",
@@ -2601,7 +2601,13 @@
           "raison": "Résultat rendu visible hors ligne pour le relecteur",
           "le": "2026-12-27T21:07:39Z"
         }
-      ]
+      ],
+      "revue": {
+        "par": "codex",
+        "sha": "98baf7c4972c05822dd0aedc67d494eb2c8d0ec6",
+        "accepte": true,
+        "lien": "https://github.com/Viny005/ville-vivante/commit/f2487a908e98a4038e0fcaa8155c6ebfd45e4804"
+      }
     },
     "T-161": {
       "titre": "Décrire la reprise après interruption de quota",
