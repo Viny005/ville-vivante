@@ -1,5 +1,5 @@
 {
-  "version": 389,
+  "version": 390,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -1211,7 +1211,7 @@
     "T-126": {
       "titre": "Inscrire toutes les ressources de tiers au registre",
       "domaine": "documentation",
-      "priorite": 2,
+      "priorite": 1,
       "etat": "PRETE",
       "fichiers": [
         "ressources/registre.json"
@@ -1246,6 +1246,14 @@
           ],
           "raison": "Demande un terminal, que Copilot et Devin n'ont pas",
           "le": "2026-12-26T04:50:48Z"
+        },
+        {
+          "par": "claude",
+          "champs": [
+            "priorite"
+          ],
+          "raison": "Première version : passe avant les nouvelles idées",
+          "le": "2026-12-27T07:18:12Z"
         }
       ]
     },
