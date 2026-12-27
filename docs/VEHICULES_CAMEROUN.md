@@ -27,9 +27,22 @@ Même façon de photographier ; la voiture est posée dans la rue pour l'image.
 - Genre `citadine` dans `gabarits.gd` : environ 3,5 m, cinq portes, hayon droit, peinture au choix. 194 842 triangles de près, 55 442 en version éloignée.
 - Elle apparaît dans F2, « Véhicules et circulation », champ « Genre de véhicule ». **Elle ne roule pas encore d'elle-même** : la flotte de départ est dans `reglages/vehicules.gd`, tenu par la PR 9.
 - Pas encore de bruit de moteur (demandé au fil des sons), ni de place dans la galerie.
-- Contrôles concernés réussis (dix scripts, dont `test_vehicules_loin` et `test_realisme`). Suite complète à relancer avant la PR.
+- Contrôles concernés réussis (dix scripts, dont `test_vehicules_loin` et `test_realisme`).
 
 À ajouter dans `VEHICULES` de `reglages_visuels.gd` après la fusion de la PR 38 : `"citadine":"Petite voiture de ville",`
+
+## Fait : le monospace familial
+
+![Monospace, avant](visuels/vehicules-cameroun/monospace-akwa-avant.jpg)
+![Monospace, arrière](visuels/vehicules-cameroun/monospace-akwa-arriere.jpg)
+![Monospace, hayon ouvert](visuels/vehicules-cameroun/monospace-akwa-hayon.jpg)
+
+- Genre `monospace` dans `gabarits.gd` : environ 4,25 m, pare-brise couché, longue vitre arrière, feux hauts, barres de toit. Silhouette de la même famille que les petits monospaces japonais vus dans les annonces, dessin original.
+- 205 185 triangles de près en 109 pièces, 65 479 en version éloignée, en une pièce.
+- Même situation que la petite voiture : dans F2, pas encore dans la flotte de départ ni dans la galerie. Deux rangées de sièges seulement.
+- Tous les contrôles de `scripts/verifier-ville.sh` sur `ville_3d`, Akwa et les outils réussis, avec les trois modèles en place. Banc de rendu, non modifié, pas relancé.
+
+À ajouter dans `VEHICULES` après la fusion de la PR 38 : `"monospace":"Monospace familial",`
 
 ## Refaire un modèle
 
@@ -40,9 +53,9 @@ python3 voiture.py taxi
 python3 alleger.py /tmp/work/glb/taxi.glb ../../prototypes/ville_3d/modeles/vehicules/taxi.glb
 ```
 
-Pour la petite voiture : `voiture.py citadine`, puis `alleger.py ... citadine.glb --teintable`. Le `.import` d'un nouveau modèle doit reprendre `embedded_image_handling=2` et `texture_map_mode=0`.
+Pour la petite voiture et le monospace : `voiture.py citadine` ou `monospace`, puis `alleger.py ... --teintable`. Le `.import` d'un nouveau modèle doit reprendre `embedded_image_handling=2` et `texture_map_mode=0`.
 
-Puis réimporter le projet et lancer `vehicules_loin/assembler.gd -- taxi` (ou `citadine`). `capture.gd` refait les captures.
+Puis réimporter le projet et lancer `vehicules_loin/assembler.gd -- taxi` (ou `citadine`, `monospace`). `capture.gd` refait les captures.
 `voiture.py`, `cad.py`, `gltfx.py` et `alleger.py` partent de copies de `tools/modeles`.
 
 ## Sources observées, jamais copiées dans le dépôt
@@ -60,7 +73,7 @@ Dans l'affaire Ferrari contre Take-Two (GTA 4), la justice française n'a pas re
 
 1. Taxi : la rouille et les éraflures se voient peu en plein soleil.
 2. Attendre la fusion de la PR 48 (squash), intégrer `developpement/regles-missions` par un merge, relancer la suite, ouvrir la PR.
-3. Mettre la petite voiture dans la flotte de départ après la PR 9. Lots suivants : monospace, berline, motos 125, minibus, 4x4, voitures de luxe plus rares.
+3. Mettre la petite voiture et le monospace dans la flotte de départ après la PR 9. Lots suivants : berline, motos 125, minibus, 4x4, voitures de luxe plus rares.
 4. Demande de Merveil : vitesse, bruit de moteur, stabilité, forme et solidité propres à chaque modèle, réglables dans F2. Réglages à mettre dans `reglages/modeles_vehicules.gd`, car `reglages/vehicules.gd` est tenu par la PR 9. Moteurs : fil des sons.
 
-**Prochaine étape** : dessiner le monospace en ajoutant une variante à `voiture.py`.
+**Prochaine étape** : les caractéristiques propres à chaque genre (point 4).

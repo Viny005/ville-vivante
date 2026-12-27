@@ -10,6 +10,8 @@ const TOUS := {
         "place":Vector3(.35,.265,-.10),"pose":&"Conduite_voiture"},
     "citadine":{"titre":"Petite voiture de ville","long":1.81,"large":.84,"haut":1.40,"rayon":.288,"plafond":1.47,"bord":0.0,
         "place":Vector3(.338,.255,-.13),"pose":&"Conduite_voiture"},
+    "monospace":{"titre":"Monospace familial","long":2.15,"large":.90,"haut":1.64,"rayon":.312,"plafond":1.56,"bord":0.0,
+        "place":Vector3(.355,.267,-.108),"pose":&"Conduite_voiture"},
     "tout_terrain":{"titre":"4x4","long":2.34,"large":.98,"haut":1.72,"rayon":.378,"plafond":1.61,"bord":0.0,
         "place":Vector3(.376,.37,-.107),"pose":&"Conduite_voiture"},
     "camion":{"titre":"Camion","long":3.12,"large":1.06,"haut":2.30,"rayon":.415,"plafond":2.20,"bord":0.0,

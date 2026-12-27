@@ -3,13 +3,15 @@ from PIL import Image, ImageFilter, ImageDraw, ImageFont
 bpy.ops.wm.read_factory_settings(use_empty=True)
 import cad; from cad import *
 OUT = '/tmp/work/tex/'; VAR = sys.argv[1] if len(sys.argv) > 1 else 'taxi'
-YEL = {'taxi': (238, 172, 12), 'berline_grise': (120, 126, 130), 'berline_bordeaux': (92, 18, 24), 'tout_terrain': (236, 236, 232), 'citadine': (226, 226, 222)}[VAR]
+YEL = {'taxi': (238, 172, 12), 'berline_grise': (120, 126, 130), 'berline_bordeaux': (92, 18, 24), 'tout_terrain': (236, 236, 232), 'citadine': (226, 226, 222), 'monospace': (188, 184, 172)}[VAR]
 # Le 4x4 est dessiné dans l'espace de la berline, puis étiré : seuls le pavillon, l'arrière et le capot changent.
 HAYON = VAR == 'taxi'   # berline à hayon incliné des années 1990, la forme la plus fréquente des taxis de Douala
 # La citadine reprend le découpage à hayon droit du 4x4, avec sa propre caisse courte et ronde.
-CITE = VAR == 'citadine'; SUV = VAR == 'tout_terrain' or CITE
-EX, ES, EZ = (.965, .875, 1.055) if CITE else (1.075, 1.065, 1.143) if SUV else (1, 1, 1); Z0 = .300 if CITE else .420 if SUV else .31
-ROUE, VOIE, LARGE = (.288, .735, .92) if CITE else (.378, .812, 1.22)   # rayon, demi-voie, largeur relative du pneu
+# Le monospace reprend le même découpage, avec un pare-brise avancé et très couché, un capot plongeant et une longue vitre arrière.
+CITE = VAR == 'citadine'; MONO = VAR == 'monospace'; ROND = CITE or MONO; SUV = VAR == 'tout_terrain' or ROND
+PB = .24 if MONO else .40   # position du haut du pare-brise
+EX, ES, EZ = (.965, .875, 1.055) if CITE else (1.015, 1.0, 1.140) if MONO else (1.075, 1.065, 1.143) if SUV else (1, 1, 1); Z0 = .300 if CITE else .318 if MONO else .420 if SUV else .31
+ROUE, VOIE, LARGE = (.288, .735, .92) if CITE else (.312, .772, 1.06) if MONO else (.378, .812, 1.22)   # rayon, demi-voie, largeur relative du pneu
 # ---------- formes ----------
 w_s = cur((-2.2, .775), (-1.9, .825), (-1.3, .858), (0, .868), (1.2, .855), (1.8, .815), (2.2, .765))
 ztop = cur((-2.2, .955), (-1.95, .985), (-1.45, 1.0), (.9, .985), (1.3, .925), (1.75, .835), (2.0, .755), (2.2, .69)) if not SUV else cur((-2.2, .985), (-1.45, 1.0), (.9, 1.005), (1.3, .985), (1.75, .935), (2.0, .860), (2.2, .78))
@@ -19,9 +21,13 @@ if HAYON:
 if CITE:
     w_s = cur((-2.2, .770), (-1.9, .822), (-1.3, .862), (0, .872), (1.2, .858), (1.8, .806), (2.2, .735))
     ztop = cur((-2.2, .975), (-1.45, .995), (.9, .990), (1.3, .930), (1.75, .838), (2.0, .762), (2.2, .67))
+if MONO:
+    w_s = cur((-2.2, .800), (-1.9, .838), (-1.3, .862), (0, .870), (1.2, .858), (1.8, .812), (2.2, .745))
+    ztop = cur((-2.2, .985), (-1.45, 1.0), (.9, 1.0), (1.3, .945), (1.75, .855), (2.0, .782), (2.2, .69))
 def F(x, s, z):
     if HAYON: return hayon(x, s, z)
     if CITE: return cite(x, s, z)
+    if MONO: return mono(x, s, z)
     ax = np.abs(x)
     prof = -.075*np.clip((.42-z)/.24, 0, 1.5)**1.6-.030*np.clip((z-.70)/.25, 0, 1.6)**2+.007*np.exp(-((z-.735)/.022)**2)*np.clip((1.9-np.abs(s))/.5, 0, 1)
     fl = .014*np.exp(-((np.hypot(np.abs(s)-1.32, z-.31)-.385)/.03)**2)*(z > .2)
@@ -59,6 +65,23 @@ def cite(x, s, z):
     c3 = (s-(1.02-1.26*h-.14*(ax/.7)**2))/1.6; hp = np.maximum(h, -.02); c4 = (-s-(1.995-.30*hp-.55*hp*hp-.10*(ax/.7)**2))/1.1
     cab = smax(smax(smax(c1, c3, .07), c4, .13), smax(c2, .7-z, .02), .085)
     return smin(low, cab, .03)
+def mono(x, s, z):
+    ax = np.abs(x)
+    # flanc tendu : une seule arête haute, creux léger au-dessus du bas de caisse
+    prof = -.060*np.clip((.42-z)/.24, 0, 1.5)**1.6-.034*np.clip((z-.78)/.22, 0, 1.6)**1.6-.010*np.exp(-((z-.60)/.09)**2)*np.clip((1.75-np.abs(s))/.5, 0, 1)
+    fl = .014*np.exp(-(np.clip(np.hypot(np.abs(s)-1.32, z-.31)-.368, 0, 1)/.055)**2)*(z > .2)
+    g1 = ax-(w_s(s)+prof+fl)
+    g2 = z-(ztop(s)-.070*(ax/.8)**2.4-.009*np.exp(-((ax-.36)/.06)**2)*(s > 1.0))
+    bum = .036/(1+np.exp((z-.565)/.009))-.05*np.clip((.36-z)/.16, 0, 1)**1.5
+    g3 = s-(2.105+bum-.215*(ax/.8)**2.5-.125*np.clip((z-.56)/.25, 0, 2)**1.4)
+    g4 = -s-(2.095+bum*.9-.100*(ax/.8)**3.2-.045*np.clip((z-.56)/.42, 0, 2)**1.6)
+    low = smax(smax(smax(g1, g3, .16), g4, .11), smax(g2, .17-z, .03), .08)
+    h = z-.95
+    c1 = ax-(.784-.29*h-.14*h*h*np.sign(h)-.020*np.clip((np.abs(s+.30)-.3)/.9, 0, 2)**2)
+    c2 = z-(1.464-.048*(ax/.6)**2-.050*np.clip(np.abs(s+.60)-.35, 0, 9)**1.8)
+    c3 = (s-(1.00-1.60*h-.13*(ax/.7)**2))/1.85; hp = np.maximum(h, -.02); c4 = (-s-(2.030-.20*hp-.42*hp*hp-.085*(ax/.7)**2))/1.05
+    cab = smax(smax(smax(c1, c3, .07), c4, .11), smax(c2, .7-z, .02), .08)
+    return smin(low, cab, .03)
 def hayon(x, s, z):
     ax = np.abs(x)
     # flanc presque droit, arête vive à mi-hauteur, passages de roue soulignés
@@ -91,8 +114,8 @@ sym = lambda h: np.vstack([h, (h*[-1, 1])[::-1]])
 ls = np.linspace
 G = .0035  # jeu entre panneaux
 # ---------- contours ----------
-xw = cur((.36, .505), (.93, .665)); sw = ls(.93, .40, 14)
-ws_top = np.vstack([np.stack([xw(sw), sw-.10*(xw(sw)/.665)**2*0], 1)]); front_curve = np.stack([ls(-.665, .665, 21), .93+.055*(1-(ls(-1, 1, 21))**2)], 1); topc = np.stack([ls(.515, -.515, 21), .40+.035*(1-ls(1, -1, 21)**2)], 1)
+xw = cur((PB-.04, .505), (.93, .665)); sw = ls(.93, PB, 14)
+ws_top = np.vstack([np.stack([xw(sw), sw-.10*(xw(sw)/.665)**2*0], 1)]); front_curve = np.stack([ls(-.665, .665, 21), .93+.055*(1-(ls(-1, 1, 21))**2)], 1); topc = np.stack([ls(.515, -.515, 21), PB+.035*(1-ls(1, -1, 21)**2)], 1)
 windshield = Polygon(np.vstack([front_curve, ws_top[1:-1], topc, (ws_top[1:-1]*[-1, 1])[::-1]]))
 xb = cur((-1.33, .655), (-.86, .505)); sb = ls(-1.33, -.88, 12)
 backc = np.stack([ls(.655, -.655, 21), -1.33-.045*(1-ls(-1, 1, 21)**2)], 1); btop = np.stack([ls(-.505, .505, 21), -.88-.03*(1-ls(-1, 1, 21)**2)], 1)
@@ -108,7 +131,7 @@ rs = ls(.36, -.84, 30); gut = np.stack([rs, Z(np.full(30, XR), rs)], 1)
 if HAYON: rs = ls(.36, SG1+.01, 30); gut = np.stack([rs, Z(np.full(30, XR), rs)], 1)
 SB = -1.70 if CITE else -1.82  # limite flanc / hayon du 4x4
 if SUV:
-    XR = .60; rs = ls(.36, SB, 44); gut = np.stack([rs, Z(np.full(44, XR), rs)], 1); rg_side = np.array([[SB, .985]])
+    XR = .60; rs = ls(PB-.04, SB, 44); gut = np.stack([rs, Z(np.full(44, XR), rs)], 1); rg_side = np.array([[SB, .985]])
 cabin = Polygon(np.vstack([ws_side, gut, rg_side[::-1]]))
 hs = ls(.80, 1.80, 30); hood_side = np.stack([hs, Z(xh(np.maximum(hs, .93)), hs)], 1)
 ts = ls(-1.36, -1.80, 16); ts = ls(SG0-.015, -1.80, 6) if HAYON else ts; trunk_side = np.stack([ts, Z(xt(ts), ts)], 1) if not SUV else np.array([[SB, .97], [SB, .80]])
@@ -124,22 +147,22 @@ uniside = side_all.difference(fdoor.buffer(G)).difference(rdoor.buffer(G))
 win = lambda d: rnd(d.intersection(box(-3, .978, 3, 2)).buffer(-.042), .02)
 fwin, rwin = win(fdoor), win(rdoor)
 if SUV:
-    cwin = rnd(Polygon([(-1.085, .99), (-1.045, 1.6), (-1.27, 1.6), (-1.50, .99)] if CITE else [(-1.075, .99), (-1.045, 1.6), (-1.66, 1.6), (-1.72, .99)]).intersection(cabin.buffer(-.075)), .03); uniside = uniside.difference(cwin)
+    cwin = rnd(Polygon([(-1.085, .99), (-1.045, 1.6), (-1.27, 1.6), (-1.50, .99)] if CITE else [(-1.085, .99), (-1.045, 1.6), (-1.60, 1.6), (-1.70, 1.02), (-1.67, .99)] if MONO else [(-1.075, .99), (-1.045, 1.6), (-1.66, 1.6), (-1.72, .99)]).intersection(cabin.buffer(-.075)), .03); uniside = uniside.difference(cwin)
 if HAYON:
     cwin = rnd(Polygon([(-1.045, .985), (-.925, 1.6), (-1.02, 1.6), (-1.40, 1.045), (-1.36, .985)]).intersection(cabin.buffer(-.055)), .02); uniside = uniside.difference(cwin)
 fq = np.array([[.30, 0]]); 
 qw = Polygon([(-.90, 1.0), (-.99, 1.0), (-1.06, 1.02), (-.90, 1.22)])
 HF = cur((0, 2.030), (.25, 2.024), (.45, 2.003), (.56, 1.975), (.6455, 1.93)); LR = cur((0, 2.028), (.30, 2.022), (.50, 2.006), (.60, 1.985), (.66, 1.95)); xe = ls(.645, 0, 26)
 if HAYON: LR = cur((0, 1.988), (.30, 1.983), (.50, 1.970), (.60, 1.955), (.66, 1.93))
-NEZ = 1.845 if CITE else 1.93   # fin du bord latéral du capot
-if CITE: HF = cur((0, 1.980), (.25, 1.966), (.45, 1.922), (.56, 1.884), (.6455, NEZ))
+NEZ = 1.845 if ROND else 1.93   # fin du bord latéral du capot
+if ROND: HF = cur((0, 1.980), (.25, 1.966), (.45, 1.922), (.56, 1.884), (.6455, NEZ))
 hood = Polygon(sym(np.vstack([[[.0, .955]], np.stack([ls(.05, .70, 8), .955-.055*ls(.05, 1, 8)**2], 1), np.stack([xh(ls(.93, NEZ, 20)), ls(.93, NEZ, 20)], 1), np.stack([xe, HF(xe)], 1)]))).buffer(0)
 cowl = Polygon(np.vstack([front_curve+[0, .006], [[.72, .80], [.715, .90]], np.stack([ls(.70, -.70, 15), .949-.055*ls(-1, 1, 15)**2], 1), [[-.715, .90], [-.72, .80]]])).buffer(0)
 lid = Polygon(sym(np.vstack([[[0, -1.50]], [[.3, -1.495], [.60, -1.475]], np.stack([xt(ls(-1.48, -1.945, 12)), ls(-1.48, -1.945, 12)], 1), np.stack([xe, -LR(xe)], 1)]))).buffer(0)
 if HAYON:
     sl_ = ls(SG0-.012, -1.925, 12); lid = Polygon(sym(np.vstack([[[0, SG0-.056]], np.stack([ls(.1, .60, 8), SG0-.056+.05*(ls(.1, .625, 8)/.625)**2], 1), np.stack([xt(sl_), sl_], 1), np.stack([xe, -LR(xe)], 1)]))).buffer(0)
 deck = Polygon(np.vstack([backc[::-1]+[0, -.006], [[.70, -1.33], [.665, -1.44], [.60, -1.468], [.3, -1.488], [0, -1.493], [-.3, -1.488], [-.60, -1.468], [-.665, -1.44], [-.70, -1.33]]])).buffer(0)
-roof = Polygon(np.vstack([np.stack([ls(-XR+.004, XR-.004, 21), .425+.035*(1-ls(-1, 1, 21)**2)], 1), np.stack([ls(XR-.004, -XR+.004, 21), (SG1+.006 if HAYON else -.905)-(.02 if HAYON else .03)*(1-ls(-1, 1, 21)**2)], 1)]))
+roof = Polygon(np.vstack([np.stack([ls(-XR+.004, XR-.004, 21), PB+.025+.035*(1-ls(-1, 1, 21)**2)], 1), np.stack([ls(XR-.004, -XR+.004, 21), (SG1+.006 if HAYON else -.905)-(.02 if HAYON else .03)*(1-ls(-1, 1, 21)**2)], 1)]))
 # avant (θ,z)
 def mirr(half): return Polygon(np.vstack([half, (half*[-1, 1])[::-1]])).buffer(0)
 he = conv(np.vstack([np.stack([xe[::-1], HF(xe[::-1])+.005], 1), np.stack([xh(ls(NEZ, 1.80, 5))+.004, ls(NEZ, 1.80, 5)], 1)]), 'top', 'front')
@@ -150,10 +173,12 @@ bsplit = conv(np.stack([1.32+np.sqrt(np.clip(.372**2-(ls(.56, .24, 14)-.31)**2, 
 bumperF = mirr(np.vstack([[[0, .562]], [[fe[-1, 0], .562]], bsplit, [[.8, .195], [0, .19]]]))
 hl = rnd(Polygon([(.33, .595), (.36, .692), (.70, .700), (fe[0, 0]-.03, .722), (fe[5, 0]-.02, .66), (fe[-1, 0]-.03, .60)]), .015).intersection(fascia.buffer(-.022)); 
 if HAYON: hl = rnd(Polygon([(.345, .600), (.345, .712), (.95, .716), (fe[0, 0]-.02, .70), (fe[-1, 0]-.02, .610)]).intersection(fascia.buffer(-.020)), .010)
+if MONO: hl = rnd(Polygon([(.36, .604), (.36, .690), (.60, .735), (fe[0, 0]-.04, .835), (fe[2, 0]-.02, .77), (fe[-1, 0]-.05, .640)]), .022).intersection(fascia.buffer(-.020))
 if CITE: hl = rnd(Polygon([(.40, .610), (.37, .665), (.62, .742), (fe[0, 0]-.05, .768), (fe[3, 0]-.02, .70), (fe[-1, 0]-.05, .618)]), .03).intersection(fascia.buffer(-.020))
 hl = rnd(hl, .012); hl = max(getattr(hl, 'geoms', [hl]), key=lambda g: g.area); hl2 = Polygon(np.array(hl.exterior.coords)*[-1, 1])
 grille = rnd(Polygon([(-.29, .60), (-.31, .705), (.31, .705), (.29, .60)]), .012); 
 if HAYON: grille = rnd(Polygon([(-.315, .612), (-.315, .700), (.315, .700), (.315, .612)]), .008)
+if MONO: grille = rnd(Polygon([(-.27, .600), (-.29, .690), (.29, .690), (.27, .600)]), .022)
 if CITE: grille = rnd(Polygon([(-.25, .628), (-.27, .672), (.27, .672), (.25, .628)]), .016)
 intake = rnd(Polygon([(-.40, .255), (-.42, .355), (.42, .355), (.40, .255)]), .02)
 fog = [rnd(Polygon([(q*.50, .27), (q*.50, .345), (q*.66, .345), (q*.68, .27)]).buffer(0), .012) for q in (1, -1)]
@@ -167,9 +192,12 @@ if HAYON: tail = rnd(Polygon([(.37, .640), (.37, .790), (rfe[2, 0]-.02, .800), (
 if SUV:
     xq = ls(XR, 0, 24); top_ = conv(np.stack([xq[::-1], -(-SB+.08-.08*(xq[::-1]/XR)**2)], 1), 'top', 'rear'); brd = conv(np.stack([np.full(24, SB-G), ls(gut[-1, 1]-.01, .568, 24)], 1), 'side', 'rear')
     tailp = mirr(np.vstack([top_, brd, [[0, .568]]]))
-    roof = Polygon(np.vstack([np.stack([ls(-XR+.004, XR-.004, 21), .425+.035*(1-ls(-1, 1, 21)**2)], 1), np.stack([ls(XR-.004, -XR+.004, 21), SB-.08+.08*ls(-1, 1, 21)**2+G], 1)]))
+    roof = Polygon(np.vstack([np.stack([ls(-XR+.004, XR-.004, 21), PB+.025+.035*(1-ls(-1, 1, 21)**2)], 1), np.stack([ls(XR-.004, -XR+.004, 21), SB-.08+.08*ls(-1, 1, 21)**2+G], 1)]))
     ta = lambda z: float(np.interp(z, brd[::-1, 1], brd[::-1, 0])); tail = rnd(Polygon([(.64, .64), (.64, .93), (ta(.93)-.03, .95), (ta(.66)-.03, .64)]), .02); tail = max(getattr(tail, 'geoms', [tail]), key=lambda g: g.area); tail2 = Polygon(np.array(tail.exterior.coords)*[-1, 1])
     hv = lambda e: Polygon([(-.60+e, .60), (.60-e, .60), (.60-e, .97), (ta(1.33)-.07-e, 1.33), (ta(1.33)-.10-e, 2), (-ta(1.33)+.10+e, 2), (-ta(1.33)+.07+e, 1.33), (-.60+e, .97)])
+if MONO:   # feux hauts, le long du hayon
+    tail = rnd(Polygon([(.655, .66), (.655, 1.13), (ta(1.13)-.02, 1.13), (ta(.68)-.03, .66)]), .02).intersection(tailp.buffer(-.016)); tail = max(getattr(tail, 'geoms', [tail]), key=lambda g: g.area); tail2 = Polygon(np.array(tail.exterior.coords)*[-1, 1])
+    hv = lambda e: Polygon([(-.62+e, .60), (.62-e, .60), (.625-e, 1.16), (.645-e, 2), (-.645+e, 2), (-.625+e, 1.16)])
 lidback = tailp.intersection(hv(0)).buffer(-.004) if SUV else tailp.intersection(box(-.352 if HAYON else -.50, .60, .352 if HAYON else .50, 2)); tailside = tailp.difference(lidback.buffer(G))
 if SUV: hwin = rnd(lidback.intersection(box(-1, .985, 1, 1.375)).buffer(-.035), .025)
 else: hwin = Polygon()
@@ -234,7 +262,7 @@ parech = mat('parechoc_noir', '#1d1e20', .68) if HAYON else paint   # pare-chocs
 ANNEAUX = np.array([[s0+(.368+e)*math.cos(a), .31+(.368+e)*math.sin(a)] for s0 in (1.32, -1.32) for e in (.014, .032, .055, .085) for a in ls(-.3, np.pi+.3, 48)])
 def P(poly, kind, **k):
     k.setdefault('uvf', UV[kind])
-    if (HAYON or CITE) and kind == 'side' and k.get('st', .05) <= .05: k.setdefault('sup', ANNEAUX)
+    if (HAYON or ROND) and kind == 'side' and k.get('st', .05) <= .05: k.setdefault('sup', ANNEAUX)
     return panel(b, poly, kind, **k)
 O = {}
 def add(name, parts, m, pivot=None): O[name] = merge(name, parts, m); O[name]['pv'] = pivot or (0, 0, 0); return O[name]
@@ -261,7 +289,7 @@ for sd, q in (('g', 1), ('d', -1)):
         zc = .70; sc = dr.centroid.x; g.append(rbox((q*.755, sc, .70), (.05, .42, .05), .02)); add(f'porte_{nm}_{sd}_garniture', g, dashm, pv)
         hs_ = hinge-.80 if nm == 'avant' else hinge-.62
         base = b.ray('side', np.array([hs_]), np.array([.83]))[0]*[q, 1, 1]; add(f'porte_{nm}_{sd}_poignee', [rbox(base+[q*.018, 0, .004], (.022, .155, .030), .010), rbox(base+[q*.002, 0, 0], (.012, .185, .055), .006)], black, pv)
-        st_ = dr.intersection(box(-3, .520, 3, .552) if HAYON or CITE else box(-3, .505, 3, .565)); add(f'porte_{nm}_{sd}_baguette', [P(rnd(st_.buffer(-.004), .008), 'side', mirror=q, off=.009, lip=.010, bst=.03)], black, pv)
+        st_ = dr.intersection(box(-3, .520, 3, .552) if HAYON or ROND else box(-3, .505, 3, .565)); add(f'porte_{nm}_{sd}_baguette', [P(rnd(st_.buffer(-.004), .008), 'side', mirror=q, off=.009, lip=.010, bst=.03)], black, pv)
     pv = (q*.80, .60, 1.0); m0 = np.array([q*.915, .615, 1.015])
     shp = lambda v: v*np.stack([1-.15*(v[:, 1] > 0), np.ones(len(v)), np.ones(len(v))], 1)
     add(f'retroviseur_{sd}', [rbox(m0, (.185, .10, .125), .045, taper=shp), rbox(m0-[q*.115, -.03, .045], (.09, .05, .04), .015)], paint if VAR not in ('taxi', 'citadine') else black, pv)
@@ -272,7 +300,7 @@ gu = lambda p: (lambda v: (v-np.array(p.bounds[:2]))/(np.array(p.bounds[2:])-np.
 add('parebrise', [P(windshield.buffer(-.004), 'top', lip=0, st=.08, uvf=gu(windshield))], glass); 
 if SUV: add('lunette', [P(hwin.buffer(.006), 'rear', off=-.006, lip=0, st=.08, uvf=gu(hwin))], glass, CP); add('custodes', [P(cwin.buffer(.006), 'side', mirror=q, off=-.006, lip=0, st=.08) for q in (1, -1)], glass)
 else: add('lunette', [P(rearglass.buffer(-.004), 'top', lip=0, st=.08, uvf=gu(rearglass))], glass, CP if HAYON else None)
-if CITE: add('joint_custodes', [P(cwin.buffer(.020).difference(cwin.buffer(-.010)), 'side', mirror=q, off=.0025, lip=.012, bst=.03) for q in (1, -1)], rubber); add('joint_lunette', [P(hwin.buffer(.018).intersection(lidback).difference(hwin.buffer(-.012)), 'rear', off=.0025, lip=.012, bst=.03)], rubber, CP)
+if ROND: add('joint_custodes', [P(cwin.buffer(.020).difference(cwin.buffer(-.010)), 'side', mirror=q, off=.0025, lip=.012, bst=.03) for q in (1, -1)], rubber); add('joint_lunette', [P(hwin.buffer(.018).intersection(lidback).difference(hwin.buffer(-.012)), 'rear', off=.0025, lip=.012, bst=.03)], rubber, CP)
 if HAYON:
     add('custodes', [P(cwin.buffer(.004), 'side', mirror=q, off=-.004, lip=0, st=.08) for q in (1, -1)], glass)
     add('joint_custodes', [P(cwin.buffer(.022).intersection(cabin.buffer(-.030)).difference(cwin.buffer(-.012)), 'side', mirror=q, off=.0025, lip=.012, bst=.03) for q in (1, -1)], rubber)
@@ -293,7 +321,7 @@ for sd, q, hp in (('g', 1, hl), ('d', -1, hl2)):
     for i, (cc, rr) in enumerate(zip(c, (.058, .050))):
         cc = cc-[q*.010*i, .075+.03*i, 0]; pr = [(max(r_, .001), 2.6*(r_/.058)**2*.018-.03) for r_ in ls(0, rr, 9)]; refl.append(lathe(pr, 32, 's', cc)); refl.append(lathe([(rr, .0168), (rr+.004, .020), (rr+.006, .012)], 32, 's', cc)); bl.append(lathe([(.001, .012), (.009, .008), (.010, -.02)], 16, 's', cc))
     add(f'phare_{sd}_fond', bw, mat('phare_fond_'+sd, '#8a8d90', .25, .8)); add(f'phare_{sd}_reflecteur', refl, chrome); add(f'phare_{sd}_ampoule', bl, bulb)
-    CL = .80 if CITE else .90; ind = rnd(hp.intersection(Polygon([(q*CL, 0), (q*(CL+.03), 2), (q*2, 2), (q*2, 0)])).buffer(-.008), .006); add(f'clignotant_avant_{sd}', [P(ind, 'front', off=-.012, lip=.02)], amber)
+    CL = .80 if ROND else .90; ind = rnd(hp.intersection(Polygon([(q*CL, 0), (q*(CL+.03), 2), (q*2, 2), (q*2, 0)])).buffer(-.008), .006); add(f'clignotant_avant_{sd}', [P(ind, 'front', off=-.012, lip=.02)], amber)
 for sd, q, tp in (('g', 1, tail), ('d', -1, tail2)):
     x0, z0, x1, z1 = tp.bounds; zz = [z0, z0+.085, z0+.145, z1+.01]
     if HAYON:
@@ -307,7 +335,7 @@ gr = [P(grille, 'front', off=-.05, lip=0), P(intake, 'front', off=-.06, lip=0)]+
 sl = [tube(b.ray('front', ls(-.30, .30, 15), np.full(15, z))-[0, .012, 0], .0065, 8, sm=False) for z in (.622, .645, .668, .690)]+[tube(b.ray('front', ls(-.40, .40, 15), np.full(15, z))-[0, .02, 0], .007, 8, sm=False) for z in (.28, .305, .33)]
 add('calandre_lames', sl, black); add('calandre_jonc', [P(grille.buffer(.006).difference(grille.buffer(-.004)), 'front', off=.004, lip=.01, bst=.015)], chrome)
 sb_ = lambda bp, z0, z1: rnd(bp.intersection(box(-3, z0, 3, z1)).buffer(-.004), .008)
-if not (HAYON or CITE): add('parechoc_avant_bande', [P(sb_(bumperF, .455, .515), 'front', off=.010, lip=.011, bst=.04)], black, (0, 2.0, .4)); add('parechoc_arriere_bande', [P(sb_(bumperR, .455, .515), 'rear', off=.010, lip=.011, bst=.04)], black, (0, -2.0, .4))
+if not (HAYON or ROND): add('parechoc_avant_bande', [P(sb_(bumperF, .455, .515), 'front', off=.010, lip=.011, bst=.04)], black, (0, 2.0, .4)); add('parechoc_arriere_bande', [P(sb_(bumperR, .455, .515), 'rear', off=.010, lip=.011, bst=.04)], black, (0, -2.0, .4))
 extra = []
 for q in (1, -1): extra += [P(rnd(uniside.intersection(box(-3, .185, .8, .245)), .006), 'side', mirror=q, off=.004, lip=.006, bst=.05)]
 add('bas_de_caisse', extra, black)
@@ -383,8 +411,8 @@ fs = seat(.35, .02, .48)+seat(-.35, .02, .48); add('sieges_avant', fs, fabric2 i
 add('banquette', seat(0, -.80, 1.24, .56)+[rbox((x, -1.13, 1.02), (.25, .08, .13), .04) for x in (-.36, .36)], fabric2 if VAR == 'taxi' else fabric); add('pieds_siege', [rbox((x, .02, .32), (.36, .42, .12), .02) for x in (.35, -.35)]+[rbox((0, -.80, .33), (1.2, .44, .12), .02)], under)
 add('plage_arriere', [rbox((0, -1.27, .955), (1.16, .30, .02), .008)] if not SUV else [rbox((0, -1.55, .60), (1.28, .74, .03), .01), rbox((.66, -1.5, .78), (.03, .74, .36), .01), rbox((-.66, -1.5, .78), (.03, .74, .36), .01)], carpet); hdl = P(roof.buffer(-.004), 'top', off=-.022, lip=0, st=.1); add('dessus_planche', [rbox((0, .87, .895), (1.30, .24, .05), .02)], dashm); add('ciel_toit', [(hdl[0], [f[::-1] for f in hdl[1]], -hdl[2], hdl[3])], head_)
 iu = P(uniside.intersection(cabin.buffer(.03)), 'side', off=-.016, lip=0); add('montants_interieurs', [(iu[0], [f[::-1] for f in iu[1]], -iu[2], iu[3]), mir((iu[0], [f[::-1] for f in iu[1]], -iu[2], iu[3]))], head_)
-MZ = .03 if HAYON else 0
-add('retroviseur_interieur', [rbox((0, .40, 1.325-MZ), (.21, .025, .065), .012), tube([(0, .41, 1.33-MZ), (0, .455, 1.375-MZ)], .008, 8, sm=False)], black)
+MZ = .03 if HAYON else 0; MS = PB-.40
+add('retroviseur_interieur', [rbox((0, .40+MS, 1.325-MZ), (.21, .025, .065), .012), tube([(0, .41+MS, 1.33-MZ), (0, .455+MS, 1.375-MZ)], .008, 8, sm=False)], black)
 add('levier_vitesse', [tube([(.02, .36, .45), (.02, .33, .62)], .008, 8, sm=False), lathe([(.001, .03), (.02, .02), (.026, 0), (.016, -.03)], 16, 'z', (.02, .33, .635)), rbox((-.02, .10, .49), (.03, .22, .03), .012, rot=rx(12))], black)
 add('pedales', [rbox((x, .74, .40), (.055, .02, .08), .006, rot=rx(25)) for x in (.24, .34, .45)], black)
 # ---------- plaques et taxi ----------
@@ -406,7 +434,7 @@ def flat(name, c, w, h, face, img, rot=0, m=None):
     return add(name, [fix(V, [[0, 1, 2, 3]], N, U)], m or mat(name, (1, 1, 1), .4, img=img))
 flat('cadran_compteurs', np.array([.34, .4885, .872]), .272, .058, -1, gauges(OUT+'compteurs.jpg')); flat('cadran_radio', np.array([0, .4745, .70]), .164, .050, -1, radio(OUT+'radio.jpg'))
 f0 = b.ray('front', np.array([0.]), np.array([.41]))[0]; add('plaque_avant_support', [rbox(f0+[0, .004, 0], (.45, .012, .12), .004)], black, (0, 2, .4)); flat('plaque_avant', f0+[0, .0115, 0], .44, .11, 1, pl)
-r0 = b.ray('rear', np.array([0.]), np.array([.655 if HAYON else .70 if CITE else .75]))[0]+[0, 0, .05 if HAYON or CITE else 0]; add('plaque_arriere_support', [rbox(r0+[0, .014, 0], (.47, .03, .13), .006)], black, CP); flat('plaque_arriere', r0-[0, .0025, 0], .44, .11, -1, pl); add('eclaire_plaque', [rbox(r0+[0, -.012, .078], (.52, .03, .024), .008)], chrome, CP)
+r0 = b.ray('rear', np.array([0.]), np.array([.655 if HAYON else .70 if ROND else .75]))[0]+[0, 0, .05 if HAYON or ROND else 0]; add('plaque_arriere_support', [rbox(r0+[0, .014, 0], (.47, .03, .13), .006)], black, CP); flat('plaque_arriere', r0-[0, .0025, 0], .44, .11, -1, pl); add('eclaire_plaque', [rbox(r0+[0, -.012, .078], (.52, .03, .024), .008)], chrome, CP)
 if VAR == 'taxi':
     zt = b.ray('top', np.array([0.]), np.array([-.02]))[0][2]; bx = rbox((0, -.02, zt+.062), (.36, .11, .085), .02, 3, taper=lambda v: v*np.stack([1-.12*(v[:, 2] > 0), 1-.35*(v[:, 2] > 0), np.ones(len(v))], 1)); add('enseigne_taxi', [bx], mat('enseigne', '#f0c02a', .35, coat=.4, emis=(1, .85, .5), est=.12)); add('enseigne_socle', [rbox((0, -.02, zt+.014), (.38, .13, .026), .008)], black)
     im = label(OUT+'taxi_txt.png', 'TAXI', (.36, .10), (22, 22, 26), None, .04)
@@ -430,7 +458,10 @@ def dmg(zone, P0):
     else:
         q = 1 if zone == 'gauche' else -1; w = sm(.24, .92, q*x)*(1-sm(.35, 1.75, abs(s)))*(1-.75*sm(.85, 1.4, z)); D[:, 0] = -q*.24*w*(1+.35*np.sin(s*5+z*4))-q*.016*w*n; D[:, 2] = .02*w*n
     return D
-if SUV and not CITE:
+if MONO:
+    ys = ls(.02, -1.60, 14); zr = Z(np.full(14, .565), ys)
+    add('barres_toit', [tube(np.stack([np.full(14, q*.565), ys, zr+.020*np.sin(np.pi*np.clip(ls(0, 1, 14)*6, 0, .5))*np.sin(np.pi*np.clip(ls(1, 0, 14)*6, 0, .5))+.004], 1), .011, 10) for q in (1, -1)], black)
+if SUV and not ROND:
     g_ = []
     for q in (1, -1):
         zr = Z(np.full(12, .56), ls(.20, -1.62, 12)); g_.append(tube(np.stack([np.full(12, q*.56), ls(.20, -1.62, 12), zr+.045], 1), .013, 10)); g_ += [rbox((q*.56, s_, float(Z(np.array([.56]), np.array([s_]))[0])+.022), (.03, .09, .05), .010) for s_ in (.18, -.70, -1.60)]
@@ -442,13 +473,13 @@ if SUV and not CITE:
             a = ls(-.10, np.pi+.10, 34); pp = np.stack([s0+.374*np.cos(a), .31+.374*np.sin(a)], 1); x_ = b.ray('side', pp[:, 0], pp[:, 1])*[q, 1, 1]; cr_.append(tube(x_, .017, 8, sm=False))
     add('elargisseurs', cr_, black)
 # Porte-à-faux raccourcis de la citadine : l'étirement change doucement derrière la roue arrière et devant la roue avant.
-_u = ls(-2.6, 2.6, 2601); _p = np.interp(_u, [-1.78, -1.60, 1.62, 1.85], [.50, ES, ES, .74]) if CITE else np.full(2601, ES); _w = np.concatenate([[0], np.cumsum((_p[1:]+_p[:-1])/2*np.diff(_u))]); _w -= np.interp(0, _u, _w)
+_u = ls(-2.6, 2.6, 2601); _p = np.interp(_u, [-1.78, -1.60, 1.62, 1.85], [.50, ES, ES, .74]) if CITE else np.interp(_u, [-1.80, -1.66, -.95, -.80, .80, .95, 1.64, 1.80], [.90, ES, ES, 1.075, 1.075, ES, ES, .74]) if MONO else np.full(2601, ES); _w = np.concatenate([[0], np.cumsum((_p[1:]+_p[:-1])/2*np.diff(_u))]); _w -= np.interp(0, _u, _w)
 def etirer(P0): return np.stack([P0[:, 0]*EX, np.interp(P0[:, 1], _u, _w), Z0+(P0[:, 2]-.31)*EZ], 1)
 RONDES = ('roue', 'frein')
 def dessiner(P0, n_):
     if not SUV: return P0
     if n_.startswith(RONDES):  # roues : agrandies sans être déformées
-        s0 = 1.32 if 'avant' in n_ else -1.32; q = 1 if n_.split('_')[2] == 'g' else -1; k = ROUE/.312; c = np.array([q*.752, s0, .312]); return (P0-c)*[LARGE, k, k]+[q*VOIE, s0*ES, ROUE]
+        s0 = 1.32 if 'avant' in n_ else -1.32; q = 1 if n_.split('_')[2] == 'g' else -1; k = ROUE/.312; c = np.array([q*.752, s0, .312]); return (P0-c)*[LARGE, k, k]+[q*VOIE, np.interp(s0, _u, _w), ROUE]
     return etirer(P0)
 SKIP = ('roue', 'frein', 'volant', 'siege', 'banq', 'pedal', 'levier', 'echap', 'pendent', 'boite', 'appuis', 'pieds', 'plage')
 for n_, o in O.items():
@@ -466,7 +497,7 @@ for n_, o in O.items():
     p = root
     if n_.startswith(('porte_', 'roue_')) and n_.count('_') > (2 if n_.startswith('porte') else 2): p = O['_'.join(n_.split('_')[:3])]
     elif n_.startswith('numero_portiere'): p = O['porte_avant_'+n_[-1]]
-    elif CITE and n_ == 'joint_lunette': p = O['coffre']
+    elif ROND and n_ == 'joint_lunette': p = O['coffre']
     elif n_ in ('plaque_arriere_support', 'plaque_arriere', 'eclaire_plaque', *(() if HAYON else ('devise_arriere',)))+(('lunette', 'feu_stop_haut') if SUV else ('lunette', 'joint_lunette', 'becquet') if HAYON else ()): p = O['coffre']
     elif n_ == 'numero_etoiles_avant': p = O['parechoc_avant']
     elif n_ in ('numero_etoiles_arriere', 'devise_arriere'): p = O['parechoc_arriere']
