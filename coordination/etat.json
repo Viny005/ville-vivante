@@ -1,5 +1,5 @@
 {
-  "version": 349,
+  "version": 350,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -2782,6 +2782,25 @@
       "preuve": "https://github.com/Viny005/ville-vivante/pull/47",
       "vu": "2026-12-27T05:35:28Z",
       "relecteur": "chatgpt"
+    },
+    "T-178": {
+      "titre": "Expressions selon la situation",
+      "domaine": "personnages",
+      "priorite": 2,
+      "etat": "PRETE",
+      "fichiers": [
+        "prototypes/ville_3d/personnage_realiste.gd",
+        "prototypes/ville_3d/residents/street_cast.gd",
+        "prototypes/ville_3d/test_realisme.gd"
+      ],
+      "dependances": [
+        "T-177"
+      ],
+      "criteres": "Peur, colère, surprise, joie et fatigue selon ce que vit la personne (accident, dispute, pluie, rencontre) : une expression par situation, contrôlée. Retour au calme progressif. Aucun coût au-delà de la distance des détails.",
+      "issue": null,
+      "propose_par": "claude",
+      "generation": 0,
+      "pour": "claude"
     }
   },
   "prs": {
