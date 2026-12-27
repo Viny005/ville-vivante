@@ -4,7 +4,7 @@ extends SceneTree
 ## xvfb-run -a godot --fixed-fps 60 --audio-driver Dummy --rendering-driver opengl3 --rendering-method gl_compatibility
 ##   --resolution 1600x900 --path prototypes/ville_3d --script <ce fichier> -- --verify --out=<dossier> --vues=rue,marche [--expo=.45]
 const VUES := {
-    "rue": [630,Vector3(6.4,1.65,-26),Vector3(-1.0,1.5,-52)],
+    "rue": [630,Vector3(6.6,1.65,-35),Vector3(-1.0,1.5,-60)],
     "marche": [600,Vector3(6.6,1.65,40),Vector3(8.0,1.2,30)],
     "boutique": [660],
     "maquis": [1260,Vector3(-7.4,1.65,17.7),Vector3(-15,1.25,19.5)],
