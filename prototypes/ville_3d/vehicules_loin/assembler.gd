@@ -20,6 +20,11 @@ const OMIS := ["pedales","pieds_siege","aerateurs","cadran_compteurs","cadran_ra
 ## Motos : crampons, vis et piqûres plus petits que MIETTE disparaissent, les tubes fins sont simplifiés davantage.
 const MIETTE := .06
 const ECART_MOTO := .02
+## Sommets regroupés par petits cubes : le côté du cube au premier niveau, puis pour chaque niveau plus
+## léger rangé dans la même pièce : écart annoncé au moteur (mètres) -> côté du cube.
+## Godot choisit selon la distance : avec lod_bias à .6 et 720 points de haut, environ 20, 36 et 63 m.
+const CUBE := .022
+const NIVEAUX := {.062:.042,.115:.075,.2:.13}
 const PANNEAUX := 4   ## bandes de couleur de la toile du parasol
 const ROLES := {"peinture":1,"peinture_moto":1,"ridelle":2,"plaque_avant":4,"plaque_arriere":4,"plaque_moto":4,
     "feu_rouge":5,"clignotant":7,"enseigne":8}
@@ -73,7 +78,10 @@ func reunir(modele: String) -> void:
         _toile_en_aplats(racine)
     var surfaces := [_vide(),_vide()]
     var deformees := []
+    var niveaux := [{},{}]
     for s in 2:
+        for palier: float in NIVEAUX:
+            niveaux[s][palier] = PackedInt32Array()
         deformees.append([])
         for f in FORMES:
             deformees[s].append([PackedVector3Array(),PackedVector3Array()])
@@ -118,25 +126,31 @@ func reunir(modele: String) -> void:
         var sources := maille.mesh.surface_get_blend_shape_arrays(0)
         var rangs := FORMES.map(func(f): return maille.find_blend_shape_by_name(f))
         var nouveaux := {}
+        var piece := _vide()
+        var piece_formes := FORMES.map(func(_f): return [PackedVector3Array(),PackedVector3Array()])
         for i in indices:
             if not nouveaux.has(i):
-                nouveaux[i] = but[Mesh.ARRAY_VERTEX].size()
-                but[Mesh.ARRAY_VERTEX].append(ou*tableaux[Mesh.ARRAY_VERTEX][i])
-                but[Mesh.ARRAY_NORMAL].append((ou.basis*tableaux[Mesh.ARRAY_NORMAL][i]).normalized())
+                nouveaux[i] = piece[Mesh.ARRAY_VERTEX].size()
+                piece[Mesh.ARRAY_VERTEX].append(ou*tableaux[Mesh.ARRAY_VERTEX][i])
+                piece[Mesh.ARRAY_NORMAL].append((ou.basis*tableaux[Mesh.ARRAY_NORMAL][i]).normalized())
                 var uv := Vector2.ZERO
                 if tableaux[Mesh.ARRAY_TEX_UV]!=null:
                     uv = tableaux[Mesh.ARRAY_TEX_UV][i]
                 if texte:
                     var cadre: Rect2 = textes[origine.resource_name]
                     uv = cadre.position+uv*cadre.size
-                but[Mesh.ARRAY_TEX_UV].append(uv)
-                but[Mesh.ARRAY_COLOR].append(couleur)
-                but[Mesh.ARRAY_CUSTOM0].append_array([role,second,axe.x,axe.y])
+                piece[Mesh.ARRAY_TEX_UV].append(uv)
+                piece[Mesh.ARRAY_COLOR].append(couleur)
+                piece[Mesh.ARRAY_CUSTOM0].append_array([role,second,axe.x,axe.y])
                 for f in FORMES.size():
                     var source: Array = tableaux if rangs[f]<0 else sources[rangs[f]]
-                    formes[f][0].append(ou*source[Mesh.ARRAY_VERTEX][i])
-                    formes[f][1].append((ou.basis*source[Mesh.ARRAY_NORMAL][i]).normalized())
-            but[Mesh.ARRAY_INDEX].append(nouveaux[i])
+                    piece_formes[f][0].append(ou*source[Mesh.ARRAY_VERTEX][i])
+                    piece_formes[f][1].append((ou.basis*source[Mesh.ARRAY_NORMAL][i]).normalized())
+            piece[Mesh.ARRAY_INDEX].append(nouveaux[i])
+        # Vitres et inscriptions, posées à quelques millimètres de la tôle, gardent leur forme exacte de près.
+        but[Mesh.ARRAY_INDEX].append_array(_regrouper(piece,piece_formes,.0005 if transparent else CUBE,but,formes))
+        for palier: float in NIVEAUX:
+            niveaux[1 if transparent else 0][palier].append_array(_regrouper(piece,piece_formes,NIVEAUX[palier],but,formes))
     var brut := ImporterMesh.new()
     brut.set_blend_shape_mode(Mesh.BLEND_SHAPE_MODE_NORMALIZED)
     var deformable := mailles.any(func(m): return m.get_blend_shape_count()>0)
@@ -159,10 +173,9 @@ func reunir(modele: String) -> void:
         matiere.shader = [Figure.CARROSSERIE,Figure.VITRAGE][s]
         if s==1 and planche!=null:
             matiere.set_shader_parameter("textes",planche)
-        brut.add_surface(Mesh.PRIMITIVE_TRIANGLES,surfaces[s],formes,{},matiere,["carrosserie","vitrage"][s],FORMAT)
+        brut.add_surface(Mesh.PRIMITIVE_TRIANGLES,surfaces[s],formes,niveaux[s],matiere,["carrosserie","vitrage"][s],FORMAT)
         total += surfaces[s][Mesh.ARRAY_INDEX].size()/3
-    brut.generate_lods(60.0,25.0,[])
-    var paliers := range(brut.get_surface_lod_count(0)).map(func(n): return brut.get_surface_lod_indices(0,n).size()/3)
+    var paliers := NIVEAUX.keys().map(func(e): return (niveaux[0][e].size()+niveaux[1][e].size())/3)
     var erreur := ResourceSaver.save(brut.get_mesh(),Figure.chemin(modele),ResourceSaver.FLAG_COMPRESS)
     print("%s : %d pièces, %d triangles -> 1 pièce, %d triangles puis %s, %s" % [modele,mailles.size(),avant,total,paliers,error_string(erreur)])
     racine.free()
@@ -265,6 +278,66 @@ func _simplifier(tableaux: Array, ecart: float) -> PackedInt32Array:
         if brut.get_surface_lod_size(0,n)<=ecart and essai.size()<choix.size():
             choix = essai
     return choix
+
+## Ajoute à la surface la même pièce, ses sommets regroupés par petits cubes, et rend ses triangles.
+## Un seul point par cube, donc aucune fente ; un sommet par orientation, pour garder les arêtes.
+func _regrouper(piece: Array, piece_formes: Array, pas: float, but: Array, formes: Array) -> PackedInt32Array:
+    var sources: PackedInt32Array = piece[Mesh.ARRAY_INDEX]
+    var points: PackedVector3Array = piece[Mesh.ARRAY_VERTEX]
+    var normales: PackedVector3Array = piece[Mesh.ARRAY_NORMAL]
+    var cubes := {}   # cube -> [somme, nombre, sommet le plus proche du milieu, écart]
+    var vus := {}
+    for i in sources:
+        if vus.has(i):
+            continue
+        vus[i] = Vector3i((points[i]/pas).floor())
+        if not cubes.has(vus[i]):
+            cubes[vus[i]] = [Vector3.ZERO,0,-1,INF]
+        cubes[vus[i]][0] += points[i]
+        cubes[vus[i]][1] += 1
+    for i: int in vus:
+        var cube: Array = cubes[vus[i]]
+        var ecart := points[i].distance_squared_to(cube[0]/cube[1])
+        if ecart<cube[3]:
+            cube[2] = i
+            cube[3] = ecart
+    var sommets := {}   # [point, orientation] -> nouveau sommet
+    var moyennes := {}
+    var faits := {}
+    var res := PackedInt32Array()
+    for t in range(0,sources.size(),3):
+        var coins := [0,0,0]
+        for k in 3:
+            coins[k] = cubes[vus[sources[t+k]]][2]
+        if coins[0]==coins[1] or coins[1]==coins[2] or coins[0]==coins[2]:
+            continue
+        # Les deux faces d'une tôle mince se confondent : n'en garder qu'une.
+        var tri := coins.duplicate()
+        tri.sort()
+        if faits.has(tri):
+            continue
+        faits[tri] = true
+        for k in 3:
+            var n := normales[sources[t+k]]
+            var cle := [coins[k],Vector3i((n*1.2).round())]
+            if not sommets.has(cle):
+                sommets[cle] = but[Mesh.ARRAY_VERTEX].size()
+                moyennes[cle] = Vector3.ZERO
+                var de: int = coins[k]
+                but[Mesh.ARRAY_VERTEX].append(points[de])
+                but[Mesh.ARRAY_NORMAL].append(n)
+                but[Mesh.ARRAY_TEX_UV].append(piece[Mesh.ARRAY_TEX_UV][de])
+                but[Mesh.ARRAY_COLOR].append(piece[Mesh.ARRAY_COLOR][de])
+                but[Mesh.ARRAY_CUSTOM0].append_array(piece[Mesh.ARRAY_CUSTOM0].slice(de*4,de*4+4))
+                for f in formes.size():
+                    formes[f][0].append(piece_formes[f][0][de])
+                    formes[f][1].append(piece_formes[f][1][de])
+            moyennes[cle] += n
+            res.append(sommets[cle])
+    for cle: Array in sommets:
+        var n: Vector3 = moyennes[cle].normalized()
+        but[Mesh.ARRAY_NORMAL][sommets[cle]] = n
+    return res
 
 ## Inscriptions à bords découpés, réunies dans une seule petite image.
 func _planche(mailles: Array, places: Dictionary) -> ImageTexture:

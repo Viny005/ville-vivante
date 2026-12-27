@@ -17,8 +17,8 @@ Captures réelles de Godot 4.8, mode Compatibility, exposition 0,45. Les personn
 
 | Modèle | De près | De loin |
 |---|---|---|
-| `moto_taxi_125` | 83 906 triangles, 68 pièces | 19 138 triangles, une pièce |
-| `moto_route_125` | 72 026 triangles, 64 pièces | 17 446 triangles, une pièce |
+| `moto_taxi_125` | 83 906 triangles, 68 pièces | 10 964 triangles au plus, une pièce |
+| `moto_route_125` | 72 026 triangles, 64 pièces | 8 931 triangles au plus, une pièce |
 
 ## Équipements de la moto-taxi
 
@@ -42,6 +42,8 @@ Dans F2, page « Caractère des modèles » :
 - Vitesse, accélération, freinage, stabilité et solidité propres à chaque moto. Ces écarts sont des choix de jeu, pas des mesures.
 
 ## Poids d'une rue chargée
+
+Mesures de T-219, avant l'allègement de T-222 décrit dans `ALLEGEMENT_VEHICULES.md`.
 
 Même rue, 17 véhicules dont 8 motos aux mêmes places, 1280 × 720, avant (`bfedfbf`) et après :
 
