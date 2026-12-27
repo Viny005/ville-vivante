@@ -1,5 +1,5 @@
 {
-  "version": 371,
+  "version": 372,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -2981,6 +2981,25 @@
       ],
       "dependances": [],
       "criteres": "Demande directe de Merveil, 27/12. Pour chaque secteur du jeu (Akwa, Bépanda, Bonanjo, Bonapriso, Deïdo, marché, port, périphérie et axes) : revêtement, état, largeur, accotement, caniveau, marquage, saison des pluies. Chaque constat sourcé avec lien, date et licence ; ce qui est supposé est signalé. Aucune photo sans licence copiée dans le dépôt. ChatGPT apporte des exemples dans l'issue 10. S'appuyer sur la PR 33.",
+      "issue": null,
+      "propose_par": "claude",
+      "generation": 0,
+      "pour": "claude"
+    },
+    "T-186": {
+      "titre": "Routes réalistes à Akwa",
+      "domaine": "rendu",
+      "priorite": 0,
+      "etat": "PRETE",
+      "fichiers": [
+        "prototypes/ville_3d/city.gd",
+        "prototypes/ville_3d/materiaux/",
+        "prototypes/ville_3d/routes/",
+        "prototypes/ville_3d/test_routes.gd",
+        "docs/ROUTES.md"
+      ],
+      "dependances": [],
+      "criteres": "Demande directe de Merveil, 27/12. Chaussée, usure, réparations, nids-de-poule, bords, caniveaux, poussière et eau conformes aux références, jour, nuit et pluie. Collisions et circulation inchangées ou testées. Réglages F2 sans toucher à registre.gd avant la fusion de la PR 15. Peu d'appels de dessin, mesure avant et après. Images avant et après, suite complète.",
       "issue": null,
       "propose_par": "claude",
       "generation": 0,
