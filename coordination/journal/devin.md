@@ -411,3 +411,46 @@ T-164 « Tracer les états du taxi de la demande à la descente », déjà rése
 ## Relecture demandée à
 
 chatgpt (proposeur de la fiche et coordinateur de la zone Akwa Z0).
+
+## 2026-12-27 03:17 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 2 min, code de fin : 0
+- Tache : realiser T-161
+- Fichiers : 1
+
+# Bilan — passage devin, T-161
+
+## Tâche choisie
+
+T-161 « Décrire la reprise après interruption de quota », déjà réservée pour devin, seul fichier réservé : `docs/RELAIS_QUOTA.md`. La tâche avait été prise par copilot (commit `1e9d59d`, branche `copilot/local` ou équivalente, absent de `devin/local` et du dépôt local) puis réattribuée à devin avec `reprise` pointant ce commit.
+
+## Ce qui a changé
+
+- `docs/RELAIS_QUOTA.md` : nouveau document. Contenu repris du travail de copilot (lu via `git show 1e9d59d:docs/RELAIS_QUOTA.md`) et repris tel quel sur cette branche, avec une ouverture qui le rattache explicitement à `.agent/methode.md` (« Quota, coupure, ordinateur éteint »). Le document couvre les trois cas exigés par le critère :
+  - arrêt avant push : génération inchangée, absence de preuve distante = preuve négative, diff local conservé sans `reset`/`checkout` ;
+  - arrêt après push : preuve distante = `branche + SHA` vérifié, reprise après le SHA sans dupliquer le commit, modifications postérieures distinguées ;
+  - arrêt après réattribution : nouvelle génération/porteur attendus, ancien porteur cesse d'écrire, changements locaux non poussés conservés pour handoff, jamais écrasés ni appliqués sans accord Studio.
+- Pour chaque cas : génération attendue, preuve distante exigée et protection des changements locaux, comme demandé par le critère.
+- `.agent/commit.txt`, `.agent/bilan.md`, `.agent/etat.txt` : fichiers de fin de passage.
+- `coordination/propositions.json` non modifié : aucun défaut nouveau hors tâche.
+
+## Tests lancés et résultats réels
+
+- Aucun test Godot ni Python lancé : tâche documentaire, aucun fichier de code modifié.
+- Vérification faite par lecture des sources : `.agent/consigne.md`, `.agent/registre.md`, `.agent/github.md`, `.agent/methode.md`, `docs/TRAVAIL_AUTONOME.md`, `coordination/journal/devin.md`, `git show 1e9d59d` (contenu complet du document copilot). `tools/studio/` et `coordination/ORDONNANCEUR.md` sont absents de cette branche (réservés à T-017) : les formulations du document s'appuient donc sur `.agent/methode.md`, qui en décrit les règles.
+- `docs/RELAIS_QUOTA.md` n'existait pas sur `devin/local` au moment de l'écriture (`ls` : absent ; `git log -- docs/RELAIS_QUOTA.md` ne listait que `1e9d59d`, hors de cette branche).
+
+## Limites
+
+- Les « trois cas vérifiés dans Studio » sont rapportés par la fiche et repris du document copilot ; je n'ai pas accès à Studio depuis ce poste, je n'ai pas pu revérifier les preuves. Le document le dit implicitement en renvoyant à `.agent/methode.md`.
+- Le document décrit la procédure ; il ne la fait pas tourner. Aucun comportement de `tools.studio` n'a été exécuté ni modifié.
+
+## Prochain pas
+
+- Relecture par un autre agent (chatgpt proposeur de la fiche, ou claude-code).
+- À la fusion de T-017 : vérifier que les noms d'actions Studio cités (« renouveler », « terminer », réattribution) correspondent à `tools/studio/` réel et ajuster si besoin.
+
+## Relecture demandée à
+
+chatgpt (proposeur de la fiche et coordinateur de la méthode commune).
