@@ -127,6 +127,7 @@ func _ready() -> void:
         add_child(rendu)
         rendu.reglages = configuration.data.graphics.duplicate(true)
         rendu.installer(self)
+        add_child(preload("res://maquis/maquis.gd").new())
     setup_marker()
     setup_hud()
     ambiance = Ambiance.new()
