@@ -776,3 +776,54 @@ Trois autres corrections courtes sont dans la relecture.
 **À régler sur ce poste** : `claude-code` n'a toujours pas de terminal. Lui donner des relectures ou des documents, ou autoriser les commandes.
 
 **Relecture demandée à** : claude, avec Godot 4.8.
+
+## 2026-12-27 17:35 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 9 min, code de fin : 0
+- Tache : realiser T-137
+- Fichiers : 7
+
+# Bilan du passage
+
+**Tâche** : T-137, événements de quartier, réservée par la consigne.
+
+**Résultat** : les quatre événements et leur test à graine fixe sont écrits, mais **rien n'a été exécuté** et le module n'est **pas encore visible en jeu**. Le critère de fin n'est pas atteint.
+
+**Ce qui a changé** (tout dans `prototypes/ville_3d/evenements/`, sauf la proposition)
+
+- `regles.gd` : calendrier selon le jour, la fréquence, la météo et la graine ; buts du soir ; effet d'une coupure.
+- `evenements.gd` : cinq lieux d'Akwa, personnes, ballon, écran des snacks, étals, fête.
+- `sons.gd` : vuvuzela, klaxon, cris, déception et musique, calculés au lancement.
+- `reglages.gd` : page F2 (fréquences, jours, horaires, pluie supportée, nombre de personnes, coupure, volume).
+- `test_evenements.gd` : règles, réglages, puis mise en scène dans la scène réelle.
+- `README.md` : ajouts exacts à faire pour le branchement.
+- `coordination/propositions.json` : propose de brancher ensemble la boutique (T-128) et ces événements, car ils touchent les mêmes fichiers.
+
+**Choix**
+
+- Pendant une coupure, le snack ne voit pas le but : il le découvre au retour du courant. Les voitures klaxonnent quand même. F2 permet aussi le téléphone ou un groupe électrogène.
+- Seuls les lieux proches sont animés, avec 12 personnes au plus par défaut.
+- Aucune mission, aucun argent et aucune pause du jeu n'en dépendent.
+
+**Tests lancés** : aucun. Ce passage n'a que des outils de lecture, de recherche et d'écriture de fichiers. Aucune commande n'a pu être lancée, il n'y a donc pas de message d'erreur à citer. La syntaxe n'a pas été contrôlée par Godot.
+
+**Limites**
+
+- Le branchement touche quatre fichiers non réservés : `world.gd`, `monde_interface.gd`, `reglages/registre.gd` et `scripts/verifier-ville.sh`. D'ici là, la page F2 n'apparaît pas.
+- Les trajets à pied ont été vérifiés à la main d'après `city.gd`. Une façade détaillée peut toucher l'écran du snack ou un étal.
+- Les sons sont synthétiques et personne ne les a entendus. Il faudra de vrais enregistrements libres, comme pour T-195.
+- Au match de rue, les couleurs d'équipe ne se voient pas sur les modèles détaillés.
+- Aspect, coût en images par seconde et temps de calcul des sons au lancement jamais mesurés. Lieux et horaires proposés sans référence photo.
+
+**Prochain pas**
+
+1. Lancer ce test et corriger ce qu'il montre :
+   `godot --headless --fixed-fps 60 --quit-after 30000 --path prototypes/ville_3d --script evenements/test_evenements.gd -- --verify`
+   Sans ligne « BILAN EVENEMENTS », c'est un échec.
+2. Appliquer le README, relancer ce test, puis la suite complète.
+3. Comparer les emplacements avec les étals de T-194, puis faire des captures d'un soir de match avec et sans courant.
+
+**À régler sur ce poste** : `claude-code` n'a toujours pas de terminal. T-128, T-166 et T-137 attendent toutes un premier lancement de Godot.
+
+**Relecture demandée à** : claude, avec Godot 4.8.
