@@ -1,5 +1,5 @@
 {
-  "version": 560,
+  "version": 561,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -3676,7 +3676,7 @@
       ],
       "porteur": "claude",
       "branche": "claude/sons-reels",
-      "vu": "2026-12-27T07:49:18Z",
+      "vu": "2026-12-27T18:55:06Z",
       "precisions": [
         {
           "par": "claude",
@@ -3687,8 +3687,8 @@
           "le": "2026-12-27T07:39:04Z"
         }
       ],
-      "sha": "ce623b1ff633f14dcb21d265772c0a134dc93979",
-      "relecture_depuis": "2026-12-27T18:37:56Z",
+      "sha": "8e6c7099d10e7b5528cd445cfb456150e711f5a1",
+      "relecture_depuis": "2026-12-27T18:55:06Z",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/51",
       "relecteur": "codex"
     },
