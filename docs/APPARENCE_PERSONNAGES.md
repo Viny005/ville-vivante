@@ -60,6 +60,10 @@ Même caméra, même pose et même lumière avant (`d30c77e`) et après (`880ebd
 Après, le bord de casque et les paliers ont disparu, les cheveux s'éclaircissent vers le front et la tempe, et le crâne n'est plus nu
 entre les nattes. Restent visibles : un reflet clair de la peau à la lisière du front, et les nattes du sommet qui montent en arc.
 
+![Nattes avant et après, dans les deux modes de rendu](visuels/personnages-vehicules/nattes-avant-apres.jpg)
+
+Même banc, Maya et Estelle, avant (`880ebdf`) et après (`b1f6da3`) : les nattes ne montent plus en arc, elles suivent le crâne.
+
 - De près, 8 modèles aux cheveux ras portent 6 500 petites touffes en ressort, plus courtes et plus rares aux tempes. Au-delà
   de la distance F2 « détails », les coques d'origine prennent le relais.
 - Sous les nattes de 5 modèles, 4 000 touffes couchées tirent les cheveux vers le départ de chaque natte. Les raies restent visibles.
@@ -69,10 +73,6 @@ entre les nattes. Restent visibles : un reflet clair de la peau à la lisière d
 - Tout est calculé, sans photo : `tools/modeles/coiffure.py` place les touffes et dessine `boucles.png`, puis
   `apparence/assembler_coiffures.gd` range le résultat dans `modeles/coiffures/` (3,6 Mo).
 - F2 : « Reflets des cheveux » et la distance des détails s'appliquent aussi aux boucles.
-
-![Nattes avant et après, dans les deux modes de rendu](visuels/personnages-vehicules/nattes-avant-apres.jpg)
-
-Même banc, Maya et Estelle, avant (`880ebdf`) et après (`b1f6da3`) : les nattes ne montent plus en arc, elles suivent le crâne.
 
 ## Des habitants différents
 
