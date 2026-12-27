@@ -25,8 +25,12 @@ func attendre(images: int) -> void:
     for _i in images:
         await physics_frame
 
+## Pendant l'attente, seule la 3D est coupée : arrêter toute la boucle de dessin bloque Forward+.
+func dessiner(oui: bool) -> void:
+    root.disable_3d = not oui
+
 func run() -> void:
-    RenderingServer.render_loop_enabled = false
+    dessiner(false)
     var dossier := option("out","/tmp/captures")
     DirAccess.make_dir_recursive_absolute(dossier)
     for nom in option("vues",",".join(VUES.keys())).split(","):
@@ -42,15 +46,15 @@ func run() -> void:
         for corps in world.everyone()+world.traffic.vehicles:
             if corps.realiste!=null and corps.global_position.distance_to(root.get_camera_3d().global_position)<14.0:
                 corps.montrer_detail(true)
-        RenderingServer.render_loop_enabled = true
-        for _i in 14:
+        dessiner(true)
+        for _i in int(option("images","14")):
             await process_frame
         if option("expo","")!="" and nom not in ["maquis"]:
             world.scene_environment.tonemap_exposure = float(option("expo",""))
         await RenderingServer.frame_post_draw
         root.get_texture().get_image().save_png(dossier.path_join(nom+".png"))
         print("vue %s : exposition %.2f, %d appels, %d triangles" % [nom,world.scene_environment.tonemap_exposure,Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME),Performance.get_monitor(Performance.RENDER_TOTAL_PRIMITIVES_IN_FRAME)])
-        RenderingServer.render_loop_enabled = false
+        dessiner(false)
         camera.queue_free()
         world.queue_free()
         await attendre(3)
