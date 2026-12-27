@@ -1,5 +1,5 @@
 {
-  "version": 536,
+  "version": 537,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -1662,7 +1662,7 @@
       "titre": "Événements de quartier",
       "domaine": "habitants",
       "priorite": 2,
-      "etat": "RESERVEE",
+      "etat": "PRETE",
       "fichiers": [
         "prototypes/ville_3d/evenements/"
       ],
@@ -1673,7 +1673,7 @@
       "criteres": "Match de rue, soir de match (monde devant les snacks, klaxons et vuvuzelas après un but, effet d'une coupure de courant), fête, marché du matin : facultatifs, selon lieu, jour et météo ; fréquences dans F2 ; test à graine fixe",
       "issue": null,
       "propose_par": "claude",
-      "generation": 1,
+      "generation": 2,
       "precisions": [
         {
           "par": "claude",
@@ -1687,10 +1687,22 @@
       "contributeurs": [
         "claude-code"
       ],
-      "porteur": "claude-code",
       "branche": "claude-code/local",
-      "expire": "2026-12-27T18:05:22Z",
-      "vu": "2026-12-27T16:35:22Z"
+      "vu": "2026-12-27T16:35:22Z",
+      "reprise": "commit b0873145a127865ca2157f016c9517764777c05e",
+      "dernier_porteur": "claude-code",
+      "ecartes": [
+        "claude-code"
+      ],
+      "transferts": [
+        {
+          "de": "claude-code",
+          "vers": "antigravity",
+          "raison": "code et test écrits, mais ce poste n'a pas de terminal ; il faut un agent qui lance Godot 4.8 pour exécuter evenements/test_evenements.gd, corriger, puis brancher le module",
+          "le": "2026-12-27T16:44:48Z"
+        }
+      ],
+      "pour": "antigravity"
     },
     "T-138": {
       "titre": "Animaux de rue et oiseaux",
