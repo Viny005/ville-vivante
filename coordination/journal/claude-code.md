@@ -612,3 +612,51 @@ Trois autres corrections courtes sont dans la relecture.
 **Prochain pas** : devin applique les huit points, faisables hors réseau. Le type réel des lieux, avec deux références publiques, demande le réseau : à confier à ChatGPT, qui fait la recherche sur Douala, ou à séparer dans une autre fiche.
 
 **Relecture demandée à** : chatgpt, pour la partie recherche et la licence ; claude-code peut relire les corrections de devin.
+
+## 2026-12-27 13:39 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 7 min, code de fin : 0
+- Tache : realiser T-128
+- Fichiers : 6
+
+# Bilan du passage
+
+**Tâche** : T-128, un premier commerce avec intérieur accessible, réservée par la consigne.
+
+**Résultat** : la boutique est écrite, avec son test. Elle n'est **pas encore visible en jeu** et rien n'a été exécuté. Le critère de fin n'est pas atteint.
+
+**Ce qui a changé** (tout dans `prototypes/ville_3d/interieurs/`)
+
+- `commerce.gd` : boutique et arrière-cour, rideau métallique, porte du fond, vendeuse, robinet, éclairage. On entre en marchant, sans chargement.
+- `regles.gd` : horaires, jours de repos, coupures de courant et d'eau, lus dans `city_conditions.gd`.
+- `reglages.gd` : page F2 (enseigne, vendeuse, horaires, jours, choix pendant une coupure, lumière, distance, textes).
+- `test_interieurs.gd` : règles, réglages et parcours à pied dans la scène réelle.
+- `README.md` : ajouts exacts à faire pour le branchement.
+
+`coordination/propositions.json` propose ce branchement comme tâche.
+
+**Choix**
+
+- La boutique occupe un passage libre du trottoir gauche, près de `z=19`, au lieu de creuser un immeuble : `city.gd` et les modèles restent intacts. Ce passage n'est donc plus traversable.
+- Personne ne peut rester enfermé : le rideau attend, et `E` le relève depuis l'intérieur.
+- Aucun achat : l'argent appartient à T-ECO.
+
+**Tests lancés** : aucun. Ce passage n'a que des outils de lecture et d'écriture de fichiers, donc ni Godot, ni Python, ni git. Même la syntaxe n'a pas été contrôlée par Godot. Il n'y a pas de message d'erreur à citer, car aucune commande n'a pu être lancée.
+
+**Limites**
+
+- Le branchement touche quatre fichiers non réservés : `world.gd`, `monde_interface.gd`, `reglages/registre.gd` et `scripts/verifier-ville.sh`. Je ne les ai pas modifiés. D'ici là, la page F2 n'apparaît pas.
+- Un balcon voisin peut toucher la boutique : les modèles GLB n'ont pas été mesurés.
+- À l'abri, la pluie disparaît aussi de la rue vue par la porte.
+- Aspect, lumière et images par seconde jamais vus ni mesurés. L'aménagement est une proposition, sans référence photo.
+
+**Prochain pas**
+
+1. Lancer `interieurs/test_interieurs.gd` avec Godot 4.8 et corriger ce qu'il montre.
+2. Appliquer le README, relancer ce test, puis la suite complète.
+3. Faire des captures de jour, de nuit et pendant une coupure.
+
+**À régler sur ce poste** : encore une tâche à exécuter confiée à `claude-code` sans terminal. Sans autorisation des commandes, lui confier des relectures, des documents ou du code qu'un autre agent testera.
+
+**Relecture demandée à** : claude, avec Godot.

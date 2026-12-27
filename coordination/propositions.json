@@ -1,9 +1,9 @@
 [
   {
-    "titre": "Contrôler les passages entre immeubles et le contournement du portail noir",
+    "titre": "Brancher le commerce accessible dans la rue d'Akwa",
     "domaine": "architecture",
-    "fichiers": ["prototypes/ville_3d/city.gd", "prototypes/ville_3d/test_passages_akwa.gd"],
-    "criteres": "Un test Godot fait marcher le joueur vers l'ouverture de 0,85 m entre le muret sud du portail (z=24.15) et AUDIO PHOTO (z=25), et dans les passages entre les lots. Si la cour est accessible, prolonger le muret dans city.gd jusqu'à l'immeuble. Les autres passages restent ouverts : le joueur y entre et en ressort. Suite complète réussie",
-    "pour": "codex"
+    "fichiers": ["prototypes/ville_3d/world.gd", "prototypes/ville_3d/monde_interface.gd", "prototypes/ville_3d/reglages/registre.gd", "scripts/verifier-ville.sh"],
+    "criteres": "Appliquer les ajouts écrits dans prototypes/ville_3d/interieurs/README.md, après réussite de interieurs/test_interieurs.gd (T-128). La page F2 « Commerce avec intérieur » s'affiche et s'enregistre, un appui sur E ne sert qu'une fois, la pluie ne tombe pas dans la boutique, suite complète réussie avec le nouveau test",
+    "pour": "claude"
   }
 ]
