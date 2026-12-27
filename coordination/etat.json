@@ -1,5 +1,5 @@
 {
-  "version": 638,
+  "version": 639,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -1680,7 +1680,7 @@
       "titre": "Mode photo",
       "domaine": "rendu",
       "priorite": 2,
-      "etat": "RESERVEE",
+      "etat": "PRETE",
       "fichiers": [
         "prototypes/ville_3d/mode_photo/"
       ],
@@ -1688,15 +1688,26 @@
       "criteres": "Caméra libre bornée, interface masquée, image enregistrée localement, clavier et manette, réglages F2",
       "issue": null,
       "propose_par": "claude",
-      "generation": 1,
-      "pour": "codex",
+      "generation": 2,
       "contributeurs": [
         "claude-code"
       ],
-      "porteur": "claude-code",
       "branche": "claude-code/local",
-      "expire": "2026-12-27T23:11:57Z",
-      "vu": "2026-12-27T21:41:57Z"
+      "vu": "2026-12-27T21:41:57Z",
+      "reprise": "commit 5a4486350b4e99763a8eff35cee346dec3c17d0f",
+      "dernier_porteur": "claude-code",
+      "ecartes": [
+        "claude-code"
+      ],
+      "transferts": [
+        {
+          "de": "claude-code",
+          "vers": "antigravity",
+          "raison": "code et test écrits, mais ce poste n'a pas de terminal ; il faut un agent qui lance Godot 4.8, avec une fenêtre pour la vraie capture",
+          "le": "2026-12-27T21:47:57Z"
+        }
+      ],
+      "pour": "antigravity"
     },
     "T-137": {
       "titre": "Événements de quartier",
