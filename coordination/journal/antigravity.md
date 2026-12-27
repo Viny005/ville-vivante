@@ -477,3 +477,59 @@ Exécutés sur la copie `.agent/relecture-20261227-025759/` au commit `664a7ce70
 ## Relecture demandée
 
 Ce passage étant lui-même une relecture (`T-160`), aucune relecture n'est demandée ; le retour est destiné au porteur de `T-160` (`claude`).
+
+## 2026-12-27 10:45 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 16 min, code de fin : 0
+- Tache : relire T-015
+- Fichiers : 1
+
+# Bilan du passage — Antigravity (`antigravity/propositions`)
+
+## Tâche choisie et pourquoi
+
+- **Mission imposée par la consigne** : nouvelle relecture indépendante de la tâche `T-015` (« Missions dans F2, manette, écrans Gens et Sac », PR #15, branche `claude/project-thread-u0pwup`, commit `21bcafbd6a0054e78febcaf688e4268419394b75`, porteur `claude`), suite au refus précédent sur `39270c0d1844b7213d005a999d7efa930c54be74`.
+- **Critère vérifié** : *« Conflits avec T-005 et T-007 résolus, tests réussis »*, contrôle des correctifs de la relecture précédente et examen du diff complet de fusion (`39270c0..21bcafb`).
+
+## Ce qui a changé
+
+Aucun fichier de code du jeu ni aucun fichier réservé par un autre agent n'a été modifié. Seuls les fichiers de relecture et de fin de passage ont été produits :
+
+- `coordination/relectures/T-015-antigravity.md` : relecture détaillée de `T-015` sur `21bcafbd6a0054e78febcaf688e4268419394b75`. Valide la résolution propre des conflits de code (`world.gd`, `monde_interface.gd`, `pedestrians.gd`, `reglages/passants.gd`, `reglages/registre.gd`, `config_editor.gd`, `test_atelier.gd`, `test_atelier_missions.gd`), et documente **4 points bloquants vérifiés** :
+  1. **Crash (`SCRIPT ERROR` continu) dans `monde_interface.gd:_gens()` (ligne 536)** après `relations.restore()` d'une sauvegarde contenant un passant supprimé dans F2 (violation du contrat documenté `docs/CONFIGURATION_ET_EVENEMENTS.md:98-100`), toujours présent et reproduit sous Godot 4.8.
+  2. **Contournement de la restriction de protagoniste (`qui`)** (`missions.gd:64-82`, `world.gd:316-321`, `mission_libre.gd:58-64`) : une mission réservée à `qui = "1"` peut être acceptée par le protagoniste `0` (`owner = 0`), toujours présent et reproduit sous Godot 4.8.
+  3. **Rappel automatique après 3 heures (`RAPPEL = 180` min) inopérant** (`missions.gd:64-82`, `monde_interface.gd:180-189`) : un appel reporté avec `R` ne sonne jamais à nouveau lorsque `suivante == mission`, toujours présent et reproduit sous Godot 4.8.
+  4. **Empilement implicite sur la PR #46 (`17bb2e3`)** : `21bcafb` embarque 8 PR encore `EN_REVUE` (`#19`, `#32`, `#38`, `#42`, `#43`, `#44`, `#45`, `#46`) et `coordination/propositions.json` (hérité de `c24bc17`), sans verrou correspondant dans les dépendances de la fiche (`T-005`, `T-007`) ni dans la description de la PR #15.
+- `.agent/verdict.txt` : `refuse`.
+- `.agent/commit.txt` : ligne de commit en français.
+- `.agent/bilan.md` : présent bilan.
+
+## Tests lancés et résultats réels
+
+Exécutés dans la copie isolée `.agent/relecture-20261227-104504/` au commit `21bcafbd6a0054e78febcaf688e4268419394b75` (Godot `4.8.stable.official.6b1d9928d` sous Windows, `APPDATA` redirigé vers `scratch/appdata` pour `user://`) :
+
+1. `python -m unittest discover -s tests -v` : **59/59 réussis** (`4,740 s`), code retour `0`.
+2. `python -m tools.akwa` : **5 missions validées**, code retour `0`.
+3. `node --test prototypes/akwa/tests/mission.test.js` : **17/17 réussis** (`1,17 s`), code retour `0`.
+4. `godot --headless ... interface/test_interface.gd` : **34 contrôles, 0 échec**, 0 `SCRIPT ERROR`, code retour `0` (`27 s`).
+5. `godot --headless ... test_pedestrians.gd` : **25 réussis / 0 échecs**, 0 `SCRIPT ERROR`, code retour `0` (`28 s`).
+6. Sonde `probe_t015_v2.gd` (hors dépôt, dans `scratch/`, Godot 4.8 headless sur `main.tscn`) : reproduit sur `21bcafb` le **Bloquant 1** (`PROBE3_RESTORE ok=true`, `SCRIPT ERROR` continu à `monde_interface.gd:536`, `gens_count=0`) et le **Bloquant 3** (`PROBE1_AFTER_200MIN`, `annonce=`, `reportee=true`).
+7. Sonde `probe2_fast.gd` (hors dépôt, dans `scratch/`, Godot 4.8 headless) : reproduit sur `21bcafb` le **Bloquant 2** (`PROBE2_ON_P0 ouverte_p0=false`, `PROBE2_ACCEPT_BY_P0 ok=true stage=seule owner=0`).
+8. `godot --headless --editor ... --import --quit` : arrêté à la limite de **3 minutes** (71 %, 5 `.glb` de la chaîne PR #19–#46 et 3 `.glb` véhicules non réimportés localement).
+9. `godot --headless ... test_atelier_missions.gd -- --verify` : **22 premiers contrôles `OK`** (0 échec logique), arrêté à la limite de 3 minutes.
+10. `godot --headless ... test_atelier.gd -- --verify` : **51 premiers contrôles `OK`** (0 échec logique), arrêté à la limite de 3 minutes.
+
+## Limites
+
+- Le commit `21bcafb` embarquant la chaîne personnages PR #19–#46 (~20 modèles `.glb` modifiés/ajoutés de 10 à 18 Mo), l'import complet `--import --quit` dépasse la limite de 3 minutes par commande Godot sur cette machine. Les scènes `main.tscn` ont donc affiché des erreurs de chargement sur les `.glb` non réimportés localement (`mami_rose`, `patrouille_femme`, `patrouille_homme`, `tout_terrain`, `camion`, `velo`), non imputables au code propre à `T-015`.
+- Les exécutions complètes de `test_atelier_missions.gd`, `test_atelier.gd` et des autres suites de `scripts/verifier-ville.sh` (`verify.gd`, `test_parcours_joueur.gd`, `residents/test_rue.gd`, etc.) n'ont pas pu aller à terme dans la limite de 3 minutes par commande / 25 minutes au total.
+- Toutes les vérifications Godot ont tourné en `--headless` (aucun essai sur manette physique ni GPU matériel).
+
+## Prochain pas
+
+- Corriger les trois défauts fonctionnels bloquants de `T-015` (avec leurs contrôles dédiés dans `test_atelier_missions.gd`), retirer `coordination/propositions.json`, clarifier l'empilement vis-à-vis de la PR #46 (`17bb2e3`), vérifier `scripts/verifier-ville.sh` sur le nouveau commit, puis soumettre ce commit à relecture.
+
+## Relecture demandée
+
+Ce passage étant lui-même une relecture (`T-015`), aucune relecture n'est demandée ; le retour est destiné au porteur (`claude`).
