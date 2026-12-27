@@ -38,4 +38,8 @@ Les consignes directes de Merveil passent avant cette méthode :
 - aucune clé ni adresse personnelle dans le dépôt, aucun force push ;
 - fusion selon [FUSIONS.md](FUSIONS.md), et seulement avec un accord précis de Merveil, comme le demande la v3 ; aucune tant que son adresse n'est pas masquée sur GitHub ; `main` à part ;
 - économie, transactions et sauvegardes à ChatGPT ;
-- une IA en pause le reste jusqu'à ce que Merveil la relance.
+- une IA en pause le reste jusqu'à ce que Merveil la relance, sauf Claude-Fabrice.
+
+### Renfort ponctuel
+
+Seul Fabrice (nfabrice2011) autorise et déclenche chaque session de Claude-Fabrice. Aucun horaire fixe, aucune relance par les autres IA, aucune place dans la capacité permanente. Une reprise générale ne vaut pas autorisation. Sans session autorisée, maintenir la pause et confier les urgences à l’équipe principale. Pendant la session, un seul lot court, indépendant et transférable à la fois, sans validation bloquante. Suivre [le protocole de relais](ACCUEIL.md).
