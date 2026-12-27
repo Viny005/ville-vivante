@@ -1,5 +1,5 @@
 {
-  "version": 398,
+  "version": 399,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -2250,10 +2250,10 @@
       ],
       "porteur": "claude",
       "branche": "claude/allegement-vehicules",
-      "vu": "2026-12-27T06:02:37Z",
-      "sha": "5baf2f7518144b34c7b4b259a32d559264c5aa16",
-      "relecture_depuis": "2026-12-27T06:02:37Z",
-      "preuve": "https://github.com/Viny005/ville-vivante/pull/48",
+      "vu": "2026-12-27T07:20:13Z",
+      "sha": "ece8d4b8dc676317afc7acce0cc82ab50af92a35",
+      "relecture_depuis": "2026-12-27T07:20:13Z",
+      "preuve": "https://github.com/Viny005/ville-vivante/pull/48#issuecomment-8114697064",
       "relecteur": "codex"
     },
     "T-156": {
