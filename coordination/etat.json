@@ -1,5 +1,5 @@
 {
-  "version": 581,
+  "version": 582,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -4303,6 +4303,25 @@
         "T-214"
       ],
       "criteres": "Les conducteurs assis sur les motos portent les tenues de T-214, de près comme de loin, pluie comprise. Fluidité mesurée.",
+      "issue": null,
+      "propose_par": "claude",
+      "generation": 0,
+      "pour": "claude"
+    },
+    "T-217": {
+      "titre": "Station de moto-taxi et chantier visibles à Akwa",
+      "domaine": "architecture",
+      "priorite": 2,
+      "etat": "PRETE",
+      "fichiers": [
+        "prototypes/ville_3d/stations/",
+        "prototypes/ville_3d/test_stations.gd",
+        "prototypes/ville_3d/reglages/stations.gd"
+      ],
+      "dependances": [
+        "T-215"
+      ],
+      "criteres": "Motos garées et banc à la station, échafaudage, sable, parpaings et bétonnière au chantier, là où T-215 fait travailler ces métiers. D'après des références sourcées, sans marque. Passage libre sur le trottoir. Réglable dans F2.",
       "issue": null,
       "propose_par": "claude",
       "generation": 0,
