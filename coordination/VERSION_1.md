@@ -30,6 +30,15 @@ La qualité perçue compte autant que la fluidité : habits variés, relief des 
 
 Objectif de fluidité proposé : au moins 30 images par seconde en 1080p, qualité basse, de jour comme sous la pluie. À confirmer après la mesure T-176.
 
+## Précisions de Merveil
+
+Données à ChatGPT le 27 décembre, commentaires [8115102579](https://github.com/Viny005/ville-vivante/issues/10#issuecomment-8115102579) à [8115173096](https://github.com/Viny005/ville-vivante/issues/10#issuecomment-8115173096) :
+
+- une vraie histoire et des actions concrètes, pas seulement des conversations (T-190) ;
+- des conversations libres aussi importantes que celles des missions, qui peuvent s'apaiser ou mal tourner (T-197) ;
+- la petite zone d'Akwa n'a pas à contenir tout le jeu ; le reste garde sa place dans les quartiers et les étapes suivants ;
+- chaque type de lieu est placé où il existe vraiment à Douala, après vérification (T-198 pour Akwa). Un lieu inventé est indiqué comme tel.
+
 ## Ordre
 
 1. Relire et fusionner ce qui est prêt : #48, #7, #30, #33, #26, puis la pile jusqu'à la #15.
