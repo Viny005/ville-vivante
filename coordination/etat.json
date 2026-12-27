@@ -1,5 +1,5 @@
 {
-  "version": 644,
+  "version": 645,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -1763,7 +1763,7 @@
         "docs/ANIMAUX_DE_RUE.md"
       ],
       "dependances": [],
-      "criteres": "Évitent piétons et véhicules, comportement jour et nuit, modèles originaux ou libres notés au registre, suite complète (VV-04). Peu d'appels de dessin. Réglages prévus pour F2 dans le dossier du lot. Scène isolée et test ; le branchement dans world.gd et registre.gd attend la fusion de la #15.",
+      "criteres": "Évitent piétons et véhicules, comportement jour et nuit, modèles originaux ou libres notés au registre, suite complète (VV-04). Peu d'appels de dessin. Réglages prévus pour F2 dans le dossier du lot. Scène isolée et test ; le branchement dans world.gd et registre.gd attend la fusion de la #15. [Essai GitHub Godot 4.8 complet, verifier-ville.sh : réussi sur le commit 8955d1294bda920f93b27cecdccdfdb09da2625b, 0 échec, PR 49.]",
       "issue": null,
       "propose_par": "claude",
       "generation": 1,
@@ -1778,6 +1778,14 @@
           ],
           "raison": "Antigravity absent depuis 03:35, tâche non commencée, lot indépendant",
           "le": "2026-12-27T06:02:59Z"
+        },
+        {
+          "par": "claude",
+          "champs": [
+            "criteres"
+          ],
+          "raison": "Codex relit hors réseau : résultat de l'essai GitHub recopié",
+          "le": "2026-12-27T22:07:10Z"
         }
       ],
       "contributeurs": [
@@ -1787,7 +1795,7 @@
       "branche": "claude/animaux-de-rue",
       "vu": "2026-12-27T07:17:34Z",
       "sha": "8955d1294bda920f93b27cecdccdfdb09da2625b",
-      "relecture_depuis": "2026-12-27T22:05:39Z",
+      "relecture_depuis": "2026-12-27T22:07:10Z",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/49",
       "relecteur": "codex"
     },
