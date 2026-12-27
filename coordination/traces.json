@@ -2958,5 +2958,55 @@
   "tache": "T-177",
   "titre": "Deux amis qui partent ensemble se retrouvent au nouveau lieu",
   "branche": "claude/finitions-peau-tissu"
+ },
+ "3bc263c4eb619ceaae4a9bed6fa11c2d5f39a8ad": {
+  "date": "2026-12-27T06:36:12Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-007",
+  "titre": "Tester la PR 7 après la remarque de CodeRabbit",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "7f309f9513b766bbb81307b79bf3b8937f22a744": {
+  "date": "2026-12-27T06:27:21Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-007",
+  "titre": "Laisser la recherche retomber même en vue du contrôle fixe",
+  "branche": "claude/project-thread-xcyu3v"
+ },
+ "07147061097aae5c5a28508cbf9cd501d8fa83ff": {
+  "date": "2026-12-27T06:17:42Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-138",
+  "titre": "Animaux : le museau et le bec atteignent le sol",
+  "branche": "claude/animaux-de-rue"
+ },
+ "fca8edcaffcf7ceb7ad4484688d0e84a8dfeef5c": {
+  "date": "2026-12-27T06:16:04Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-138",
+  "titre": "Animaux de rue : chien, chèvre, poule et milan sculptés et animés",
+  "branche": "claude/animaux-de-rue"
+ },
+ "abe9320d2771d5ff10eb83a55e94d07cc34ea0bb": {
+  "date": "2026-12-27T06:06:46Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "aucune",
+  "titre": "Suivi des agents : état du 27 décembre à 07:10",
+  "branche": "claude/project-thread-ilo0s1"
  }
 }

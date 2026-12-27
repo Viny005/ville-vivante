@@ -10,6 +10,11 @@ Qui a fait quoi, mis à jour chaque heure par la surveillance. Ne pas modifier �
 
 | Heure | Personne | IA | Tâche | Ce qui a été fait | Branche |
 |---|---|---|---|---|---|
+| 07:36 | Viny005 ✓ | Claude (cloud) | T-007 | [Tester la PR 7 après la remarque de CodeRabbit](https://github.com/Viny005/ville-vivante/commit/3bc263c4eb619ceaae4a9bed6fa11c2d5f39a8ad) | claude/project-thread-ilo0s1 |
+| 07:27 | Viny005 ✓ | Claude (cloud) | T-007 | [Laisser la recherche retomber même en vue du contrôle fixe](https://github.com/Viny005/ville-vivante/commit/7f309f9513b766bbb81307b79bf3b8937f22a744) | claude/project-thread-xcyu3v |
+| 07:17 | Viny005 ✓ | Claude (cloud) | T-138 | [Animaux : le museau et le bec atteignent le sol](https://github.com/Viny005/ville-vivante/commit/07147061097aae5c5a28508cbf9cd501d8fa83ff) | claude/animaux-de-rue |
+| 07:16 | Viny005 ✓ | Claude (cloud) | T-138 | [Animaux de rue : chien, chèvre, poule et milan sculptés et animés](https://github.com/Viny005/ville-vivante/commit/fca8edcaffcf7ceb7ad4484688d0e84a8dfeef5c) | claude/animaux-de-rue |
+| 07:06 | Viny005 ✓ | Claude (cloud) | aucune | [Suivi des agents : état du 27 décembre à 07:10](https://github.com/Viny005/ville-vivante/commit/abe9320d2771d5ff10eb83a55e94d07cc34ea0bb) | claude/project-thread-ilo0s1 |
 | 07:02 | Viny005 ✓ | Claude (cloud) | T-155 | [Tester l'allègement des véhicules de la PR 48](https://github.com/Viny005/ville-vivante/commit/36ac895d976f7693966b2024a1d6c4fda70506e1) | claude/project-thread-ilo0s1 |
 | 07:02 | Viny005 ✓ | Claude (cloud) | T-155 | [Alléger les véhicules éloignés : une pièce au lieu de cent](https://github.com/Viny005/ville-vivante/commit/5baf2f7518144b34c7b4b259a32d559264c5aa16) | claude/allegement-vehicules |
 | 06:35 | Viny005 ✓ | Claude (cloud) | T-177 | [Tester les finitions de la PR 47](https://github.com/Viny005/ville-vivante/commit/abad0141a2b88ffa25267c35986da614609caceb) | claude/project-thread-ilo0s1 |
