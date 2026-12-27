@@ -175,7 +175,7 @@ func _maillage_trottoirs() -> ArrayMesh:
 			var teinte := Color(0,0,rng.randf(),.16 if pres_grille else 1.0)
 			if pres_grille:
 				haut = .088             # avaloir : bouche noire sous la bordure
-			_bordure(outil,s,z+.007,fin-.007,4.5+avance,4.7,haut,teinte,nul)
+			_bordure(outil,s,z,fin,4.5+avance,4.7,haut,teinte,nul)
 			z = fin
 		for g in GRILLES:
 			var uv := [Vector2(-1,-1),Vector2(1,-1),Vector2(1,1),Vector2(-1,1)]

@@ -65,7 +65,7 @@ def rectangle(cx, cz, lx, lz, valeur):
     coins = [(cx - lx, cz - lz), (cx + lx, cz - lz), (cx + lx, cz + lz), (cx - lx, cz + lz)]
     points = [((a + biais[2 * i] + 5.12) / MX, (b + biais[2 * i + 1] + 89) / MZ) for i, (a, b) in enumerate(coins)]
     stylo.polygon(points, fill=int(valeur))
-    trait.line(points + points[:1], fill=120, width=1)
+    trait.line(points + points[:1], fill=150, width=1)
 
 
 for k in range(42):
@@ -102,7 +102,7 @@ d = cKDTree(graines).query(ici, k=2, workers=-1)[0].reshape(H, L, 2)
 plaques = lisse(0.66, 0.84, 0.65 * large + 0.35 * moyen)
 fissures = np.maximum(fissures, (1 - lisse(0.0, 0.022, d[..., 1] - d[..., 0])) * plaques * 0.8)
 # Lignes interrompues, plus fines par endroits.
-fissures *= 0.35 + 0.65 * lisse(0.25, 0.6, 0.5 * fin + 0.5 * moyen)
+fissures *= 0.6 + 0.4 * lisse(0.25, 0.55, 0.5 * fin + 0.5 * moyen)
 # Le tour des trous est toujours fissuré.
 fissures = np.maximum(fissures, (1 - lisse(0.0, 0.03, d[..., 1] - d[..., 0])) * lisse(0.02, 0.2, trous) * 0.7)
 

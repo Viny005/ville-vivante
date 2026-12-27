@@ -41,7 +41,7 @@ void fragment() {
 	float haut = step(0.7, n.y);
 	float a = abs(monde.x);
 	float gauche = step(monde.x, 0.0);
-	vec3 couleur = vec3(0.195, 0.180, 0.152) * mix(vec3(1.0), brut, 0.75);
+	vec3 couleur = vec3(0.195, 0.180, 0.152) * mix(vec3(1.0), brut, 0.60);
 	float rugosite = 0.92, noir = 0.0, eau = 0.0, ombre = 1.0;
 	bool vide = false;
 
@@ -95,14 +95,16 @@ void fragment() {
 		terre = clamp(terre * (0.2 + 0.8 * secteur.z), 0.0, 0.85);
 		if (!vide) {
 			couleur = mix(couleur, SABLE * mix(0.72, 1.05, moyen.b), terre);
-			couleur *= 1.0 - 0.40 * smoothstep(0.60, 0.80, moyen.a) * (1.0 - terre); // taches grasses
+			couleur *= 1.0 - 0.40 * smoothstep(0.62, 0.82, moyen.b) * (1.0 - terre); // taches grasses
 			couleur = mix(couleur, vec3(0.012, 0.011, 0.009), noir * 0.92);
 		}
 	} else {
 		// Bordure : pied noirci par l'eau du caniveau, arête claire.
-		couleur *= mix(0.42, 1.12, smoothstep(0.0, 0.085, monde.y + (moyen.g - 0.5) * 0.05)) * mix(0.75, 1.1, COLOR.b);
+		couleur *= mix(0.68, 1.12, smoothstep(0.0, 0.085, monde.y + (moyen.g - 0.5) * 0.05)) * mix(0.75, 1.1, COLOR.b);
 		couleur = mix(couleur, SABLE * 0.8, 0.35 * secteur.z * smoothstep(0.45, 0.7, large.r) * haut);
 		couleur *= COLOR.a;
+		float joint_bloc = min(fract(monde.z), 1.0 - fract(monde.z));
+		couleur *= 1.0 - 0.75 * smoothstep(0.012, 0.004, joint_bloc);
 	}
 
 	float mouille = clamp(vv_humidite * (0.7 + 0.6 * moyen.g), 0.0, 1.0);

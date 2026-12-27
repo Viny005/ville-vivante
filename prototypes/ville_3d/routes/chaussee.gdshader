@@ -56,8 +56,8 @@ void fragment() {
 	couleur = mix(couleur, SABLE * mix(0.82, 1.12, moyen.r), sable * mix(0.75, 1.0, amas));
 
 	// Fissures : creuses et noires, ou remplies de sable.
-	float fissure = smoothstep(0.95 - usure, 1.20 - usure, e.a);
-	couleur = mix(couleur, mix(vec3(0.030, 0.028, 0.025), SABLE * 0.95, smoothstep(0.42, 0.72, moyen.b * 0.6 + secteur.z * 0.4)), fissure * mix(0.45, 0.8, moyen.g));
+	float fissure = smoothstep(0.72 - 0.75 * usure, 0.95 - 0.75 * usure, e.a);
+	couleur = mix(couleur, mix(vec3(0.030, 0.028, 0.025), SABLE * 0.95, smoothstep(0.42, 0.72, moyen.b * 0.6 + secteur.z * 0.4)), fissure * mix(0.55, 0.85, moyen.g));
 
 	// Nids-de-poule : couche de base à nu, ou pouzzolane versée pour les combler.
 	float seuil_trou = 1.0 - pow(max(secteur.y, 0.0), 0.6);
