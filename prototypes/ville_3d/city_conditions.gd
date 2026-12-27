@@ -2,6 +2,7 @@ extends RefCounted
 ## Profils de demande et événements fictifs, réglables par zone.
 ## Les taux ne constituent pas une estimation statistique de Douala.
 const DAY := 1440
+const Routes = preload("res://reglages/routes.gd")
 const PROFILES := {
     "bureaux":{"label":"Bureaux","base_flow":0.30,"rush_flow":0.92,"open_min":420,"close_min":1140},
     "commerces":{"label":"Commerces","base_flow":0.52,"rush_flow":0.82,"open_min":480,"close_min":1200},
@@ -11,6 +12,8 @@ var events: Array[Dictionary] = []
 var profiles: Dictionary = PROFILES.duplicate(true)
 var peaks: Array = [[420,540],[990,1140]]
 var night_flow := .3
+## État des routes par secteur, lu par city.gd.
+var chaussees: Array = Routes.defaults()
 var weather: Dictionary = {"rain":0.0,"wetness":0.0,"traffic_factor":1.0}
 
 func sector(position: Vector3) -> String:
@@ -27,6 +30,7 @@ func regler(donnees: Dictionary) -> void:
         profiles[s.id] = {"label":s.nom,"base_flow":s.calme,"rush_flow":s.pointe,"open_min":s.ouverture,"close_min":s.fermeture}
     peaks = [[donnees.pointe_matin_debut,donnees.pointe_matin_fin],[donnees.pointe_soir_debut,donnees.pointe_soir_fin]]
     night_flow = donnees.nuit
+    chaussees = donnees.get("routes",Routes.defaults())
     events = events.filter(func(e): return not e.has("reglage"))
     for c in donnees.coupures:
         var debut: int = c.jour*DAY+c.debut

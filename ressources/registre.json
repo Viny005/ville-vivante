@@ -643,6 +643,25 @@
           "sha256": "6fe22cc0e45ff24c38e9f0672b6b88f37918fc24d8afa7fbc43446370f2ff294"
         }
       ]
+    },
+    {
+      "id": "ville-vivante:etat-chaussee",
+      "genre": "texture",
+      "usage": "usure de la chaussée d'Akwa",
+      "source": "prototypes/ville_3d/routes/generer_etat.py",
+      "auteur": "projet Ville Vivante",
+      "licence": "projet, voir LICENSE",
+      "attribution_requise": false,
+      "modifications": "création originale par calcul, sans photo",
+      "date_acces": "2026-12-27",
+      "dans_le_depot": true,
+      "fichiers": [
+        {
+          "chemin": "prototypes/ville_3d/routes/etat_chaussee.webp",
+          "octets": 391770,
+          "sha256": "82e18cc43fa6d9f9d8948151e19ae8129c091b6a006d955204c4c33a1c4ed97f"
+        }
+      ]
     }
   ]
 }
