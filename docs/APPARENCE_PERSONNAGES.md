@@ -53,6 +53,13 @@ Vraies captures Godot 4.8 sur un banc d'essai, même cadre et même lumière.
 
 ## Cheveux crépus et nattes
 
+![Cheveux ras et racines des nattes, avant et après, dans les deux modes de rendu](visuels/personnages-vehicules/cheveux-avant-apres.jpg)
+
+Vraies captures Godot 4.8 sur un banc d'essai : Armand, Barthélemy, Maya et Estelle, de trois quarts sur la tempe puis en plongée.
+Même caméra, même pose et même lumière avant (`d30c77e`) et après (`880ebdf`) ; l'exposition ne diffère que d'un mode de rendu à l'autre.
+Après, le bord de casque et les paliers ont disparu, les cheveux s'éclaircissent vers le front et la tempe, et le crâne n'est plus nu
+entre les nattes. Restent visibles : un reflet clair de la peau à la lisière du front, et les nattes du sommet qui montent en arc.
+
 - De près, 8 modèles aux cheveux ras portent 6 500 petites touffes en ressort, plus courtes et plus rares aux tempes. Au-delà
   de la distance F2 « détails », les coques d'origine prennent le relais.
 - Sous les nattes de 5 modèles, 4 000 touffes couchées tirent les cheveux vers le départ de chaque natte. Les raies restent visibles.
