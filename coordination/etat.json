@@ -1,5 +1,5 @@
 {
-  "version": 613,
+  "version": 614,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -4420,6 +4420,24 @@
         "T-215"
       ],
       "criteres": "Motos garées et banc à la station, échafaudage, sable, parpaings et bétonnière au chantier, là où T-215 fait travailler ces métiers. D'après des références sourcées, sans marque. Passage libre sur le trottoir. Réglable dans F2.",
+      "issue": null,
+      "propose_par": "claude",
+      "generation": 0,
+      "pour": "claude"
+    },
+    "T-218": {
+      "titre": "Garder les réglages F2 inconnus d'une version plus ancienne",
+      "domaine": "interface",
+      "priorite": 2,
+      "etat": "PRETE",
+      "fichiers": [
+        "prototypes/ville_3d/game_config.gd",
+        "prototypes/ville_3d/test_profil_inconnu.gd"
+      ],
+      "dependances": [
+        "T-015"
+      ],
+      "criteres": "Signalé par CodeRabbit sur la PR 57 : une ancienne version du jeu qui enregistre le profil F2 efface les réglages qu'elle ne connaît pas. Les conserver tels quels à l'enregistrement, pour tous les domaines, dans la limite de taille, sans les appliquer. Un contrôle.",
       "issue": null,
       "propose_par": "claude",
       "generation": 0,
