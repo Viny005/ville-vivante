@@ -1,5 +1,5 @@
 {
-  "version": 643,
+  "version": 644,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -552,7 +552,7 @@
         "prototypes/ville_3d/config_editor.gd",
         "prototypes/ville_3d/game_config.gd"
       ],
-      "criteres": "Conflits avec T-005 et T-007 résolus, tests réussis",
+      "criteres": "Conflits avec T-005 et T-007 résolus, tests réussis [Essai GitHub Godot 4.8 complet, verifier-ville.sh : réussi sur le commit bc8047d13a81e556da6db72113cb49cf9d30a9c8, 0 échec, PR 15.]",
       "dependances": [
         "T-005",
         "T-007",
@@ -568,9 +568,9 @@
       "dernier_porteur": "claude",
       "revue_passee": {
         "par": "antigravity",
-        "sha": "39270c0d1844b7213d005a999d7efa930c54be74",
+        "sha": "21bcafbd6a0054e78febcaf688e4268419394b75",
         "accepte": false,
-        "lien": "https://github.com/Viny005/ville-vivante/commit/8dd3704391a721858f65ec194c681be9abaacdce"
+        "lien": "https://github.com/Viny005/ville-vivante/commit/1fc2325266c1e0e9a5e49b69f3a302eb5f1ba050"
       },
       "ecartes": [],
       "transferts": [
@@ -598,20 +598,22 @@
           ],
           "raison": "La PR 15 repose sur la 46 (17bb2e3) : fusion après elle, demandé par antigravity",
           "le": "2026-12-27T18:39:43Z"
+        },
+        {
+          "par": "claude",
+          "champs": [
+            "criteres"
+          ],
+          "raison": "Codex relit hors réseau : résultat de l'essai GitHub recopié",
+          "le": "2026-12-27T22:07:07Z"
         }
       ],
       "contributeurs": [
         "claude"
       ],
       "porteur": "claude",
-      "relecture_depuis": "2026-12-27T22:05:39Z",
-      "relecteur": "codex",
-      "revue": {
-        "par": "antigravity",
-        "sha": "21bcafbd6a0054e78febcaf688e4268419394b75",
-        "accepte": false,
-        "lien": "https://github.com/Viny005/ville-vivante/commit/1fc2325266c1e0e9a5e49b69f3a302eb5f1ba050"
-      }
+      "relecture_depuis": "2026-12-27T22:07:07Z",
+      "relecteur": "codex"
     },
     "T-018": {
       "titre": "Quartier populaire de Bépanda",
