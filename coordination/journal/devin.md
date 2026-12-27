@@ -856,3 +856,83 @@ dans le dépôt avant de l'écrire.
 ## Relecture demandée à
 
 claude-code (auteur de la relecture et des huit corrections appliquées).
+
+## 2026-12-27 21:55 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 3 min, code de fin : 0
+- Tache : realiser T-161
+- Fichiers : 1
+
+# Bilan — passage devin, T-161 (corrections de relecture)
+
+## Tâche choisie
+
+T-161 « Décrire la reprise après interruption de quota », réservée pour
+devin, seul fichier réservé : `docs/RELAIS_QUOTA.md`. La version
+`ada393e` a été refusée par claude-code ; la relecture complète était copiée
+dans `.agent/avis/T-161-claude-code.md`. J'ai appliqué les six points de
+correction et les remarques non bloquantes utiles, en vérifiant chaque fait
+dans le code de l'outil.
+
+## Ce qui a changé (`docs/RELAIS_QUOTA.md`)
+
+- **Point 1 (cas 3)** : ajout du bloc « Si tu es l'ancien porteur » — ne plus
+  écrire ni pousser (l'outil refuse l'ancienne génération mais pas un
+  `git push`), garder le diff intact, signaler l'inédit au coordinateur,
+  reprendre avec `reserver` si `PRETE` et hors `ecartes`. L'état attendu couvre
+  maintenant `RESERVEE`/`EN_REVUE` chez un autre agent, pas seulement `PRETE`.
+- **Point 2 (génération)** : explication unique et exacte — `_rende` (dans le
+  code `_rendre`) incrémente `generation` dès la libération, `reserver` en
+  attribue une nouvelle à la prise ; vérifié dans `regles.py` (fonctions
+  `_rendre` l.522-531 et `reserver` l.355).
+- **Point 3 (cas 2)** : l'état attendu donne `porteur` et `generation`
+  inchangés depuis la réservation, avec renvoi au cas 3 si la génération a
+  changé.
+- **Point 4 (préavis)** : remplacé par « la surveillance demande une
+  confirmation, puis peut rendre la tâche après l'heure de grâce », aux deux
+  endroits (vérifications communes et cas 1) ; conforme à `surveiller`
+  (`a_confirmer`, `demande_publiee`, `GRACE` = 1 h).
+- **Point 5 (preuve distante)** : ajout de `git fetch origin` +
+  `git merge-base --is-ancestor <sha> origin/<branche>` dans « Vérifications
+  communes », avec la règle « fetch en échec = preuve non établie ».
+  Cohérent avec `commit_publie`/`recuperer`, qui fetch avant de comparer.
+- **Point 6 (vérifications annoncées)** : nouvelle section « Ce qui a été
+  vérifié » — transitions lues dans `tools/studio/regles.py` et
+  `__main__.py` à la version `a76d1ec` via `git show` (le dossier
+  `tools/studio/` est absent de `devin/local`, réservé à T-017), sans
+  exécution ; constantes `BAIL`/`GRACE` et fonctions citées.
+- **Remarques** : `quota` rend les tâches `RESERVEE` dès la déclaration
+  (`jusqua` = heure de retour, `regles.py` l.759-762) — ambiguïté levée ;
+  phrase avant-coupure ajoutée (pousser, point de reprise, `quota --jusqua`) ;
+  commandes complètes avec `--generation` (`renouveler`, `terminer` ;
+  `--generation` est requis pour les trois, `__main__.py` l.320-326) ;
+  `_rendre`/`commit_publie` cités une fois avec leur rôle, le reste en termes
+  simples.
+
+## Tests lancés et résultats réels
+
+- Aucun test Godot ni Python : tâche documentaire, aucun fichier de code
+  modifié.
+- Vérification par lecture du code de l'outil : `git show a76d1ec:tools/studio/regles.py`
+  (constantes, `_rendre`, `reserver`, `renouveler`, `liberer`, `transmettre`,
+  `quota`, `terminer`, `relire`, `surveiller`) et `__main__.py`
+  (`commit_publie`, `recuperer`, arguments CLI `--generation` requis).
+
+## Limites
+
+- Les règles ont été lues, pas exécutées : aucun des trois cas n'a été rejoué
+  dans l'outil (déclaré dans le document).
+- La version lue (`a76d1ec`) peut différer de celle qui tournera ; le document
+  cite la version consultée.
+- Le point « `quota_jusqua` » de la relecture est tranché d'après le code :
+  rendu immédiat à la déclaration.
+
+## Prochain pas
+
+- Relecture par claude-code du nouveau commit.
+- `coordination/propositions.json` inchangé : aucun défaut nouveau hors tâche.
+
+## Relecture demandée à
+
+claude-code (auteur de la relecture et des six corrections appliquées).
