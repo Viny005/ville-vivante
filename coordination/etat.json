@@ -1,5 +1,5 @@
 {
-  "version": 623,
+  "version": 624,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -1987,7 +1987,7 @@
       "titre": "Structure du dépôt, des branches et du code",
       "domaine": "coordination",
       "priorite": 2,
-      "etat": "PRETE",
+      "etat": "RESERVEE",
       "fichiers": [
         "docs/PROPOSITION_STRUCTURE.md"
       ],
@@ -1995,12 +1995,13 @@
       "criteres": "Constats vérifiés, étapes réversibles, rien déplacé sans relecture",
       "issue": null,
       "propose_par": "claude-fabrice",
-      "generation": 2,
+      "generation": 3,
       "contributeurs": [
+        "claude-code",
         "claude-fabrice"
       ],
-      "branche": "fabrice/structure-projet",
-      "vu": "2026-12-26T12:39:36Z",
+      "branche": "claude-code/local",
+      "vu": "2026-12-27T21:37:42Z",
       "sha": "c1de6f00e82014cb267fb799aeae3c91c67e5fb6",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/23",
       "relecteurs": [
@@ -2019,7 +2020,9 @@
         "sha": "c1de6f00e82014cb267fb799aeae3c91c67e5fb6",
         "accepte": false,
         "lien": "https://github.com/Viny005/ville-vivante/commit/819a7643c342fb7cbd36a0cfb412cea364f60146"
-      }
+      },
+      "porteur": "claude-code",
+      "expire": "2026-12-27T23:07:42Z"
     },
     "T-146": {
       "titre": "Contrôle des dépendances entre les scripts du jeu",
