@@ -104,5 +104,32 @@ func _suite() -> void:
     verifier(_sans_decor(VV.dossier()),"aucun fichier du jeu n'utilise l'image akwa.png")
     touche(ui,KEY_ESCAPE)
     verifier(ui.ecran==null and ui.affichage.visible,"retour à la rue")
+    _sous_titres(ui)
     print("%d contrôles, %d échec(s)" % [essais,echecs])
     quit(1 if echecs>0 else 0)
+
+## Le téléphone et les annonces ne cachent jamais la fin d'une phrase.
+func _sous_titres(ui) -> void:
+    var a = ui.affichage
+    var phrase := "Huit costumes, dont deux pour ce soir. Et toi, la mère Odile veut ta réponse avant la nuit. On s'aide ?"
+    ui.telephone.ouvert = false
+    ui.telephone.sortie = 0.0
+    for taille in [1.0,1.4]:
+        VV.echelle_texte = taille
+        for ecran in [Vector2(1920,1080),Vector2(1440,1080),Vector2(2560,1080)]:
+            a.size = ecran
+            var cas := "%d x %d, texte %d %%" % [ecran.x,ecran.y,roundi(taille*100)]
+            ui.etat.definir({"indications":true,"variation":{},"annonce":{},"sous_titre":{"qui":"Béa","texte":phrase}})
+            var seul: Rect2 = a.zone_sous_titre()
+            verifier(ecran.x<1920 or is_equal_approx(seul.get_center().x,ecran.x*.5),"sous-titre au milieu quand rien ne gêne : "+cas)
+            ui.telephone.ouvert = true
+            var tel: Rect2 = a.zone_sous_titre()
+            verifier(tel.end.x<=ecran.x-560 and tel.position.x>=464 and tel.size.y>=seul.size.y and is_equal_approx(tel.end.y,ecran.y-40),"sous-titre entre la carte et le téléphone : "+cas)
+            ui.telephone.ouvert = false
+            var titre := "Fin du chapitre d'Akwa"
+            var detail := "Tu as ta chambre. La ville reste ouverte."
+            ui.etat.definir({"annonce":{"titre":titre,"detail":detail,"bien":true}})
+            var occupe := maxf(VV.largeur(titre,"enseigne",42),VV.largeur(detail,"texte",24))
+            var place: Rect2 = a.zone_sous_titre()
+            verifier(place.end.x<ecran.x-64-occupe or place.end.y<ecran.y-84-42*taille,"sous-titre sans toucher le message de fin : "+cas)
+    VV.echelle_texte = 1.0

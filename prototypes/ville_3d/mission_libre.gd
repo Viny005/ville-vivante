@@ -5,6 +5,7 @@ const Passants = preload("res://reglages/passants.gd")
 var fiche: Dictionary = {}
 var parcours: Array = []         ## identifiants des étapes déjà faites, dans l'ordre
 var bonus := 0
+var primes: Array = []           ## réponses dont le supplément est déjà compté : "étape/réponse"
 var en_choix := ""               ## étape dont on attend la réponse
 var localiser := Callable()      ## (id de passant) -> Vector3, INF s'il est absent
 var nommer := Callable()         ## (id de passant) -> nom affiché
@@ -85,7 +86,8 @@ func interact(character: int, position: Vector3) -> bool:
     if Vector2(position.x-but.x,position.z-but.z).length()>float(textes.rayon):
         return false
     var e := etape(stage)
-    if sac!=null:
+    var refaite: bool = e.id in parcours   # retour en arrière : les objets ont déjà changé de main
+    if sac!=null and not refaite:
         if not e.donne.is_empty() and not sac.possede(owner,e.donne):
             note = "Il te manque : %s." % sac.nom(e.donne)
             return false
@@ -96,7 +98,8 @@ func interact(character: int, position: Vector3) -> bool:
             sac.retirer(owner,e.donne)
     if not e.replique.is_empty():
         replique = {"qui":nommer.call(e.personne) if not e.personne.is_empty() and nommer.is_valid() else fiche.contact,"texte":e.replique,"id":e.personne}
-    parcours.append(e.id)
+    if not refaite:
+        parcours.append(e.id)
     if e.choix.is_empty():
         _suivre(e.suite,e.id)
     else:
@@ -128,7 +131,10 @@ func choose(character: int, option: int) -> bool:
         return false
     var c: Dictionary = etape(en_choix).choix[option-1]
     outcome = c.id
-    bonus += int(c.bonus)
+    var prime := "%s/%s" % [en_choix,c.id]
+    if not prime in primes:
+        primes.append(prime)
+        bonus += int(c.bonus)
     _suivre(c.suite,en_choix)
     if not c.resultat.is_empty():
         note = c.resultat+(" + "+montant(reward) if stage=="completed" and reward>0 else "")
@@ -149,7 +155,7 @@ func finish(result: String) -> void:
 func etapes() -> Array:
     var res := []
     for id in parcours:
-        if lieux.has(id):
+        if lieux.has(id) and id!=stage:
             res.append([lieux[id].but,true])
     if stage=="choice":
         res.append(["Répondre au téléphone",false])
@@ -158,7 +164,7 @@ func etapes() -> Array:
     return res
 
 func snapshot() -> Dictionary:
-    return super().merged({"parcours":parcours.duplicate(),"bonus":bonus,"en_choix":en_choix})
+    return super().merged({"parcours":parcours.duplicate(),"bonus":bonus,"primes":primes.duplicate(),"en_choix":en_choix})
 
 func restore(d: Dictionary) -> bool:
     var s: Variant = d.get("stage")
@@ -167,7 +173,11 @@ func restore(d: Dictionary) -> bool:
         return false
     if not _etat_lisible(d) or not chemin is Array or not chemin.all(func(v): return v is String) or not (d.get("bonus") is int or d.get("bonus") is float):
         return false
+    var comptees: Variant = d.get("primes",[])
+    if not comptees is Array or not comptees.all(func(v): return v is String):
+        return false
     parcours = chemin.duplicate()
+    primes = comptees.duplicate()
     bonus = int(d.bonus)
     en_choix = d.get("en_choix","")
     _reprendre(d)
