@@ -8,7 +8,7 @@ const Personnage = preload("res://personnage_realiste.gd")
 const Circulation = preload("res://traffic.gd")
 const Vehicule = preload("res://traffic_vehicle.gd")
 const Figure = preload("res://vehicules_loin/figure_vehicule.gd")
-const MODELES := ["taxi","berline","citadine","monospace","tout_terrain","camion","moto_taxi","velo"]
+const MODELES := ["taxi","berline","citadine","monospace","tout_terrain","camion","moto_taxi","velo","moto_taxi_125","moto_route_125"]
 ## Écart accepté avec le modèle détaillé, en mètres, selon ce que l'œil en voit à SEUIL mètres :
 ## un point d'écran y mesure environ 1,5 cm. Le calcul de Godot est large, l'écart vrai est plus petit.
 const ECARTS := {"peinture":.009,"peinture_moto":.009,"vitre":.009,"pneu":.032,"sac_jute":.03}
@@ -17,6 +17,10 @@ const ECART_INTERIEUR := .045
 const INTERIEUR := ["siege_tissu","siege_simili","housse_siege","moquette","tableau_de_bord","ciel_de_toit","tole_interieure","cadran","chassis"]
 ## Trop petits ou cachés à cette distance.
 const OMIS := ["pedales","pieds_siege","aerateurs","cadran_compteurs","cadran_radio","disque_avant_g","disque_avant_d","disque_arriere_g","disque_arriere_d"]
+## Motos : crampons, vis et piqûres plus petits que MIETTE disparaissent, les tubes fins sont simplifiés davantage.
+const MIETTE := .06
+const ECART_MOTO := .02
+const PANNEAUX := 4   ## bandes de couleur de la toile du parasol
 const ROLES := {"peinture":1,"peinture_moto":1,"ridelle":2,"plaque_avant":4,"plaque_arriere":4,"plaque_moto":4,
     "feu_rouge":5,"clignotant":7,"enseigne":8}
 const FORMES := ["degat_avant","degat_arriere","degat_gauche","degat_droite"]
@@ -63,7 +67,10 @@ func _vide() -> Array:
     return t
 
 func reunir(modele: String) -> void:
-    var racine: Node3D = (load(Realiste.DOSSIER % modele) as PackedScene).instantiate()
+    var racine: Node3D = (load(Realiste.chemin(modele)) as PackedScene).instantiate()
+    var moto := modele in Gabarits.MOTOS
+    if moto:
+        _toile_en_aplats(racine)
     var surfaces := [_vide(),_vide()]
     var deformees := []
     for s in 2:
@@ -84,6 +91,11 @@ func reunir(modele: String) -> void:
         if nom in OMIS:
             continue
         var ecart: float = ECART_INTERIEUR if origine.resource_name in INTERIEUR or nom=="volant" else ECARTS.get(origine.resource_name,ECART)
+        if moto:
+            ecart = maxf(ecart,ECART_MOTO)
+            tableaux[Mesh.ARRAY_INDEX] = _sans_miettes(tableaux)
+            if tableaux[Mesh.ARRAY_INDEX].is_empty():
+                continue
         var indices := _simplifier(tableaux,ecart)
         var texte: bool = textes.has(origine.resource_name)
         var transparent := texte or origine.transparency==BaseMaterial3D.TRANSPARENCY_ALPHA_DEPTH_PRE_PASS
@@ -151,9 +163,72 @@ func reunir(modele: String) -> void:
         total += surfaces[s][Mesh.ARRAY_INDEX].size()/3
     brut.generate_lods(60.0,25.0,[])
     var paliers := range(brut.get_surface_lod_count(0)).map(func(n): return brut.get_surface_lod_indices(0,n).size()/3)
-    var erreur := ResourceSaver.save(brut.get_mesh(),Figure.CHEMIN % modele,ResourceSaver.FLAG_COMPRESS)
+    var erreur := ResourceSaver.save(brut.get_mesh(),Figure.chemin(modele),ResourceSaver.FLAG_COMPRESS)
     print("%s : %d pièces, %d triangles -> 1 pièce, %d triangles puis %s, %s" % [modele,mailles.size(),avant,total,paliers,error_string(erreur)])
     racine.free()
+
+## Retire les morceaux détachés trop petits pour être vus à SEUIL mètres.
+func _sans_miettes(tableaux: Array) -> PackedInt32Array:
+    var points: PackedVector3Array = tableaux[Mesh.ARRAY_VERTEX]
+    var indices: PackedInt32Array = tableaux[Mesh.ARRAY_INDEX]
+    var chef := {}   # union des sommets de même position
+    for i in indices:
+        chef[points[i].snappedf(.0001)] = points[i].snappedf(.0001)
+    var racine_de := func(p: Vector3) -> Vector3:
+        while chef[p]!=p:
+            chef[p] = chef[chef[p]]
+            p = chef[p]
+        return p
+    for t in range(0,indices.size(),3):
+        var a: Vector3 = racine_de.call(points[indices[t]].snappedf(.0001))
+        for k in [1,2]:
+            chef[racine_de.call(points[indices[t+k]].snappedf(.0001))] = a
+            a = racine_de.call(a)
+    var boites := {}
+    for p: Vector3 in chef:
+        var r: Vector3 = racine_de.call(p)
+        boites[r] = boites[r].expand(p) if boites.has(r) else AABB(p,Vector3.ZERO)
+    var gardes := PackedInt32Array()
+    for t in range(0,indices.size(),3):
+        if boites[racine_de.call(points[indices[t]].snappedf(.0001))].size.length()>=MIETTE:
+            gardes.append_array(indices.slice(t,t+3))
+    return gardes
+
+## De loin, les images ne sont pas gardées : chaque panneau de la toile reçoit sa couleur moyenne.
+func _toile_en_aplats(racine: Node3D) -> void:
+    var toile := racine.find_child("parasol_toile",true,false) as MeshInstance3D
+    if toile==null:
+        return
+    var tableaux := toile.mesh.surface_get_arrays(0)
+    var origine := toile.mesh.surface_get_material(0) as StandardMaterial3D
+    var image := origine.albedo_texture.get_image()
+    image.decompress()
+    image.clear_mipmaps()
+    image.resize(PANNEAUX,1,Image.INTERPOLATE_TRILINEAR)
+    var indices: PackedInt32Array = tableaux[Mesh.ARRAY_INDEX]
+    for n in PANNEAUX:
+        var choisis := PackedInt32Array()
+        for t in range(0,indices.size(),3):
+            var u := 0.0
+            for k in 3:
+                u += tableaux[Mesh.ARRAY_TEX_UV][indices[t+k]].x/3.0
+            if clampi(int(u*PANNEAUX),0,PANNEAUX-1)==n:
+                choisis.append_array(indices.slice(t,t+3))
+        var part: Array = tableaux.duplicate()
+        part[Mesh.ARRAY_INDEX] = choisis
+        var matiere := StandardMaterial3D.new()
+        matiere.resource_name = "bache"
+        matiere.albedo_color = image.get_pixel(n,0)
+        matiere.roughness = origine.roughness
+        var maille := ArrayMesh.new()
+        maille.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,part)
+        maille.surface_set_material(0,matiere)
+        var panneau := MeshInstance3D.new()
+        panneau.name = "parasol_panneau_%d" % n
+        panneau.mesh = maille
+        panneau.transform = toile.transform
+        toile.get_parent().add_child(panneau)
+    toile.free()
 
 func _place(noeud: Node3D, racine: Node3D) -> Transform3D:
     var ou := Transform3D.IDENTITY

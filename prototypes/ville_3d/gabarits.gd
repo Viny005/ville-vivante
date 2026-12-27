@@ -20,6 +20,10 @@ const TOUS := {
         "place":Vector3(0,0,-.28),"pose":&"Conduite_moto"},
     "velo":{"titre":"Vélo","long":.90,"large":.35,"haut":1.55,"rayon":.338,"bord":1.70,
         "place":Vector3(0,0,-.27),"pose":&"Conduite_velo"}}
+## Motos montrées dans la rue, toutes du genre « moto_taxi » : rangées dans modeles/motos.
+const MOTO_TAXI := "moto_taxi_125"
+const MOTO_PARTICULIERE := "moto_route_125"   ## moto privée : jamais de client derrière
+const MOTOS := [MOTO_TAXI,MOTO_PARTICULIERE]
 ## Distance parcourue en un tour de pédalier.
 const DEVELOPPEMENT_VELO := 5.5
 
@@ -32,14 +36,20 @@ static func titres() -> Dictionary:
         resultat[genre] = TOUS[genre].titre
     return resultat
 
-## Modèle détaillé à afficher : une voiture est un taxi ou une berline.
+## Modèle détaillé à afficher : une voiture est un taxi ou une berline, une moto est d'abord une moto-taxi.
 static func modele(genre: String, taxi: bool) -> String:
     if genre==DEFAUT or not TOUS.has(genre):
         return "taxi" if taxi else "berline"
+    if genre=="moto_taxi":
+        return MOTO_TAXI
     return genre
 
 static func genre_du_modele(nom: String) -> String:
-    return nom if TOUS.has(nom) else DEFAUT
+    return "moto_taxi" if nom in MOTOS else nom if TOUS.has(nom) else DEFAUT
+
+## Une part (0 à 1) des motos est particulière, répartie dans l'ordre de la flotte.
+static func modele_moto(rang: int, part: float) -> String:
+    return MOTO_PARTICULIERE if floorf((rang+1)*part+.0001)>floorf(rang*part+.0001) else MOTO_TAXI
 
 static func deux_roues(genre: String) -> bool:
     return genre=="moto_taxi" or genre=="velo"

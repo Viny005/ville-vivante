@@ -301,7 +301,7 @@ func habiller(modele: String, peinture: Color, plaque: String, conducteur: Strin
         label.text = plaque
     for node in taxi_sign:
         node.visible = is_taxi
-    var client := genre=="moto_taxi" and passagers and direction>0 and not conducteur.is_empty()
+    var client := genre=="moto_taxi" and modele!=Gabarits.MOTO_PARTICULIERE and passagers and direction>0 and not conducteur.is_empty()
     var voulu := {"modele":modele,"peinture":peinture,"plaque":plaque,"conducteur":conducteur,"client":client} if detaille else {}
     if voulu==aspect:
         return
