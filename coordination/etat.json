@@ -1,5 +1,5 @@
 {
-  "version": 694,
+  "version": 695,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -4932,7 +4932,7 @@
       "titre": "Version d'essai réunie avec tous les lots en attente",
       "domaine": "tests",
       "priorite": 0,
-      "etat": "PRETE",
+      "etat": "RESERVEE",
       "fichiers": [
         "docs/VERSION_ESSAI.md"
       ],
@@ -4942,8 +4942,15 @@
       "criteres": "Branche d'essai jamais fusionnée : toutes les PR prêtes ou en relecture réunies, conflits résolus et notés, suite complète. Sert à trouver les défauts entre lots avant les fusions, à préparer celles-ci, et à montrer à Merveil le jeu réuni (captures, puis fichier Windows non officiel). Ne remplace aucune relecture ni fusion.",
       "issue": null,
       "propose_par": "claude",
-      "generation": 0,
-      "pour": "claude"
+      "generation": 1,
+      "pour": "claude",
+      "contributeurs": [
+        "claude"
+      ],
+      "porteur": "claude",
+      "branche": "claude/version-essai",
+      "expire": "2026-12-28T00:40:08Z",
+      "vu": "2026-12-27T23:10:08Z"
     }
   },
   "prs": {
