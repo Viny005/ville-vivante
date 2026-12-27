@@ -1,5 +1,5 @@
 {
-  "version": 351,
+  "version": 352,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -2048,7 +2048,7 @@
       "titre": "Alléger les personnages et les véhicules dans la rue",
       "domaine": "personnages",
       "priorite": 2,
-      "etat": "RESERVEE",
+      "etat": "EN_REVUE",
       "fichiers": [
         "prototypes/ville_3d/vehicule_realiste.gd",
         "prototypes/ville_3d/traffic_vehicle.gd",
@@ -2125,8 +2125,11 @@
       ],
       "porteur": "claude",
       "branche": "claude/allegement-vehicules",
-      "expire": "2026-12-27T07:06:16Z",
-      "vu": "2026-12-27T05:36:16Z"
+      "vu": "2026-12-27T06:02:37Z",
+      "sha": "5baf2f7518144b34c7b4b259a32d559264c5aa16",
+      "relecture_depuis": "2026-12-27T06:02:37Z",
+      "preuve": "https://github.com/Viny005/ville-vivante/pull/48",
+      "relecteur": "codex"
     },
     "T-156": {
       "titre": "Inscrire les ressources de tiers hors-ligne dans le registre",
