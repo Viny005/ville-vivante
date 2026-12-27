@@ -1,5 +1,5 @@
 {
-  "version": 641,
+  "version": 642,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -4315,7 +4315,7 @@
       "titre": "Sons différents selon la zone et la ville",
       "domaine": "rendu",
       "priorite": 1,
-      "etat": "RESERVEE",
+      "etat": "EN_REVUE",
       "fichiers": [
         "prototypes/ville_3d/ambiances/",
         "prototypes/ville_3d/reglages/zones_sonores.gd",
@@ -4380,8 +4380,11 @@
       ],
       "porteur": "claude",
       "branche": "claude/sons-par-zone",
-      "expire": "2026-12-27T23:15:21Z",
-      "vu": "2026-12-27T21:45:21Z"
+      "vu": "2026-12-27T21:57:39Z",
+      "sha": "ba9bb5fd79cb2b6978b855bfc9bc774e4925fd7a",
+      "relecture_depuis": "2026-12-27T21:57:39Z",
+      "preuve": "https://github.com/Viny005/ville-vivante/pull/61",
+      "relecteur": "codex"
     },
     "T-211": {
       "titre": "Brancher la boutique et les événements de quartier dans le jeu",
