@@ -1,5 +1,5 @@
 {
-  "version": 693,
+  "version": 694,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -4927,6 +4927,23 @@
       "vu": "2026-12-27T22:43:10Z",
       "reprise": "97929a60ad345d5f480f02687a1c21e78a00a746 : mesure faite ; ensuite arbres légers dès 25 m puis façades réunies, après les fusions et une mesure sur le PC",
       "dernier_porteur": "claude"
+    },
+    "T-224": {
+      "titre": "Version d'essai réunie avec tous les lots en attente",
+      "domaine": "tests",
+      "priorite": 0,
+      "etat": "PRETE",
+      "fichiers": [
+        "docs/VERSION_ESSAI.md"
+      ],
+      "dependances": [
+        "T-152"
+      ],
+      "criteres": "Branche d'essai jamais fusionnée : toutes les PR prêtes ou en relecture réunies, conflits résolus et notés, suite complète. Sert à trouver les défauts entre lots avant les fusions, à préparer celles-ci, et à montrer à Merveil le jeu réuni (captures, puis fichier Windows non officiel). Ne remplace aucune relecture ni fusion.",
+      "issue": null,
+      "propose_par": "claude",
+      "generation": 0,
+      "pour": "claude"
     }
   },
   "prs": {
