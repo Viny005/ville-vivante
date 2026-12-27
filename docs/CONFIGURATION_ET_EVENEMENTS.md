@@ -56,7 +56,7 @@ L'atelier F2 construit maintenant ses pages à partir de fichiers de données, `
 | Déplacement et caméra | marche, course, distance et champ de la caméra, souris | immédiat |
 | Passants et conversations | nom, réponse, tenue, teint, phrases entendues, allure | immédiat, sans recréer la personne |
 | Mission « Je suis devant » | titre, contact, textes, lieux, distance, récompense | immédiat, avancement gardé |
-| Horaires, affluence et coupures | heures de pointe, ouverture, affluence, coupures à ajouter ou supprimer, hebdomadaires ou non | immédiat |
+| Horaires, affluence, coupures et routes | heures de pointe, ouverture, affluence, coupures à ajouter ou supprimer, hebdomadaires ou non, état de la chaussée et des caniveaux par secteur | immédiat |
 | Véhicules et circulation | flotte de 1 à 10 véhicules, plaque, peinture, taxi, sens, vitesse, reprise, freinage, solidité | flotte refaite seulement si sa composition change |
 | Prix et négociation | voir [TARIFS_ET_NEGOCIATION.md](TARIFS_ET_NEGOCIATION.md) | prochain prix demandé |
 | Réputation, population et police | voir [HABITANTS.md](HABITANTS.md) | immédiat |
