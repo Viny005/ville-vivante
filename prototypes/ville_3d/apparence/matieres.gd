@@ -10,6 +10,7 @@ const CHEVEUX = preload("res://apparence/cheveux.gdshader")
 const PORES = preload("res://apparence/pores.png")
 const TOILE = preload("res://apparence/toile.png")
 const SERGE = preload("res://apparence/serge.png")
+const GOUTTES = preload("res://apparence/gouttes.png")
 const JERSEY = preload("res://apparence/jersey.png")
 ## Fin du nom de matière -> trame, répétitions, duvet, rugosité.
 const TISSUS := {
@@ -68,6 +69,7 @@ static func _pour(origine: BaseMaterial3D) -> ShaderMaterial:
         m.set_shader_parameter("relief",origine.normal_texture)
         m.set_shader_parameter("orm",origine.roughness_texture)
         m.set_shader_parameter("pores",PORES)
+        m.set_shader_parameter("gouttes",GOUTTES)
     elif nom.ends_with("_yeux"):
         m.shader = OEIL
         var cornee := ShaderMaterial.new()

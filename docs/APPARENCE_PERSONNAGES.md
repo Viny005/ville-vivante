@@ -37,6 +37,19 @@ trop clair : ce mode calcule sur les couleurs affichées, Forward+ sur la lumiè
 - Les pores et les fils s'effacent dès qu'ils sont plus fins qu'un pixel, pour éviter le moirage.
 - Fabrication : `tools/modeles/grains.py` (textures), `poils.py` (barbes), `char.py` et `cast.py` (modèles).
 
+## Peau moite, sueur et pluie
+
+![Peau sèche, chaleur, course, averse](visuels/personnages-vehicules/peau-moite.jpg)
+
+Vraies captures Godot 4.8 sur un banc d'essai, même cadre et même lumière.
+
+- La chaleur du moment fait briller la peau, le plus vers 14 h par ciel dégagé. Courir plus de 2,2 m/s fait transpirer en
+  une demi-minute ; la sueur sèche en deux minutes environ. La pluie mouille en quinze secondes et sèche en trois minutes.
+- Un film brillant apparaît d'abord par plaques, puis des perles, les petites avant les grosses. Un parapluie protège.
+- Aucune matière ni appel de dessin en plus : une valeur propre à chaque personne, `moiteur`. Au loin, les perles s'effacent.
+- F2, page « Peau, yeux et tissus » : « Sueur et peau mouillée », de 0 (coupée) à 2.
+- Durées choisies pour le jeu, sans source médicale. Les gouttes ne coulent pas ; vêtements et cheveux restent secs.
+
 ## Des habitants différents
 
 Un même modèle sert à plusieurs habitants. Chacun reçoit une graine tirée de son numéro, donc toujours la même apparence :

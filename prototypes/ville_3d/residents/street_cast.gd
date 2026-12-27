@@ -382,6 +382,7 @@ func _drive(id: int, delta: float, player_position: Vector3) -> void:
             actor.sens = -actor.sens   # le joueur regarde : faire demi-tour
     var step := _step(body.position, goal)
     body.geste_continu = GESTES.get(pose, &"") if step == Vector2.ZERO else &""
+    body.a_l_abri = pose == "parapluie" or (sheltering and _flat(body.position, goal) < 1.0)
     body.interlocuteur = _interlocuteur(id) if step == Vector2.ZERO else null
     # Un passant bloqué longe l'obstacle par la bande libre au lieu de pousser.
     if step != Vector2.ZERO and body.velocity.length() < .15:

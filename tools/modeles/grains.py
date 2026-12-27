@@ -1,5 +1,5 @@
 """Textures de détail raccordables : pores de la peau et trames de tissu. Calculées, aucune photo.
-Canaux : R et V = pente, B = creux, A = nuance. Usage : python3 grains.py dossier"""
+Canaux : R et V = pente, B = creux, A = nuance. Gouttes : B = goutte, A = rang d'apparition. Usage : python3 grains.py dossier"""
 import sys
 import numpy as np
 from PIL import Image
@@ -48,6 +48,31 @@ def peau(chemin):
     ecrire(chemin, h, np.clip(pore * .9 + sillon * .22, 0, 1), bruit(r, 26) * .6 + bruit(r, 7) * .4, .42)
 
 
+def gouttes(chemin):
+    """Perles d'eau ou de sueur. B = goutte, A = rang d'apparition : les petites d'abord."""
+    r = np.random.default_rng(31)
+    y, x = np.mgrid[0:S, 0:S]
+    h = np.zeros((S, S)); masque = np.zeros((S, S)); rang = np.ones((S, S))
+    for _ in range(760):
+        taille = 3.2 + 7.5 * r.random() ** 5
+        cx, cy = r.random(2) * S
+        dx = (x - cx + S / 2) % S - S / 2
+        dy = (y - cy + S / 2) % S - S / 2
+        angle = np.arctan2(dy, dx)
+        bord = taille * (1 + .13 * np.sin(2 * angle + r.random() * 6) + .07 * np.sin(3 * angle + r.random() * 6))
+        d = np.hypot(dx, dy) / bord
+        if masque[d < 1.25].max(initial=0) > 0:   # les gouttes ne se chevauchent pas
+            continue
+        dome = np.sqrt(np.clip(1 - d ** 2, 0, 1)) * taille
+        h = np.maximum(h, dome)
+        masque = np.maximum(masque, np.clip((1.06 - d) * taille * .7, 0, 1))
+        rang[d < 1.25] = np.clip(.10 + .55 * (taille - 3.2) / 7.5 + .35 * r.random(), .05, .98)
+    gx = (np.roll(h, -1, 1) - np.roll(h, 1, 1)) * .25
+    gy = (np.roll(h, -1, 0) - np.roll(h, 1, 0)) * .25
+    a = np.stack([.5 - gx, .5 + gy, masque, rang], 2)
+    Image.fromarray((np.clip(a, 0, 1) * 255 + .5).astype(np.uint8), 'RGBA').save(chemin)
+
+
 def trame(chemin, sorte):
     r = np.random.default_rng(5)
     y, x = np.mgrid[0:S, 0:S]
@@ -76,5 +101,6 @@ def trame(chemin, sorte):
 if __name__ == '__main__':
     d = sys.argv[1]
     peau(d + '/pores.png')
+    gouttes(d + '/gouttes.png')
     for s in ('toile', 'serge', 'jersey'):
         trame(f'{d}/{s}.png', s)

@@ -14,6 +14,10 @@ uniform float grain : hint_range(0, 2) = 1.0;
 // Carnation propre à chaque personne, sans matière de plus.
 instance uniform float carnation : hint_range(.5, 1.5) = 1.0;
 uniform float brillance : hint_range(0, 2) = 1.0;
+// Eau sur la peau, propre à chaque personne : 0 sèche, .3 moite, 1 trempée.
+uniform sampler2D gouttes : hint_default_black, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform float repetition_gouttes = 29.0;
+instance uniform float moiteur : hint_range(0, 1) = 0.0;
 
 void fragment() {
     vec3 base = texture(couleur, UV).rgb;
@@ -31,14 +35,24 @@ void fragment() {
     // Marbrures : ni plus claires ni plus foncées en moyenne.
     base *= 1.0 + (large.w - .5) * vec3(.16, .22, .24) * grain;
     base *= 1.0 - creux * .16;
+    // Le film brille d'abord par plaques, puis des perles se forment, les petites avant les grosses.
+    float film = moiteur * smoothstep(-.10, .45, moiteur + (large.w - .5) * 1.4);
+    vec4 perle = texture(gouttes, UV * repetition_gouttes);
+    float pres_perle = 1.0 - smoothstep(.015, .06, length(fwidth(UV * repetition_gouttes)));
+    float perles = perle.z * smoothstep(perle.w, perle.w + .06, moiteur * 1.25 - .28) * pres_perle;
+    // Peau mouillée un peu plus sombre ; une perle laisse passer la lumière, elle n'assombrit pas.
+    base *= (1.0 - .10 * film) * (1.0 + .45 * perles);
     ALBEDO = base * mix(vec3(1.0), vec3(carnation), vec3(.85, 1.0, 1.08));
-    NORMAL_MAP = vec3(r.xy + pente * grain, r.z);
+    // L'eau comble les pores ; chaque perle a son propre relief.
+    pente = mix(pente * grain * (1.0 - .45 * film), (perle.xy - .5) * .75, perles);
+    NORMAL_MAP = vec3(r.xy + pente, r.z);
     NORMAL_MAP_DEPTH = 1.0;
     ROUGHNESS = clamp(rugosite * 1.04 + (large.w - .5) * .22 * grain - .06 * (brillance - 1.0), .28, .9);
+    ROUGHNESS = mix(mix(ROUGHNESS, .34, film * .75), .12, perles);
     SPECULAR = .42 * (1.0 - creux * .30);
     // Seconde couche, plus nette et faible : le sébum.
-    CLEARCOAT = .05 * brillance * (1.0 - creux);
-    CLEARCOAT_ROUGHNESS = .58;
+    CLEARCOAT = mix(.05 * brillance * (1.0 - creux), .55, max(film * .6, perles));
+    CLEARCOAT_ROUGHNESS = mix(.58, .20, max(film, perles));
 #if CURRENT_RENDERER == RENDERER_FORWARD_PLUS
     SSS_STRENGTH = .09;
 #endif
