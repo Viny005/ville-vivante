@@ -1,5 +1,5 @@
 {
-  "version": 646,
+  "version": 647,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -3028,7 +3028,7 @@
       "dependances": [
         "T-171"
       ],
-      "criteres": "Nattes sans arche dressée au sommet, visage dégagé ; seuls les maillages des nattes changent ; captures avant et après ; suite complète réussie",
+      "criteres": "Nattes sans arche dressée au sommet, visage dégagé ; seuls les maillages des nattes changent ; captures avant et après ; suite complète réussie [Essai GitHub Godot 4.8 complet, verifier-ville.sh : réussi sur le commit b1f6da387ec2498bf08fb9cc84293c08197a2ac7, 0 échec, PR 44.]",
       "issue": null,
       "propose_par": "claude",
       "generation": 1,
@@ -3039,10 +3039,20 @@
       "porteur": "claude",
       "branche": "claude/nattes-souples",
       "sha": "b1f6da387ec2498bf08fb9cc84293c08197a2ac7",
-      "relecture_depuis": "2026-12-27T22:05:39Z",
+      "relecture_depuis": "2026-12-27T22:07:17Z",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/44",
       "vu": "2026-12-27T04:43:32Z",
-      "relecteur": "codex"
+      "relecteur": "codex",
+      "precisions": [
+        {
+          "par": "claude",
+          "champs": [
+            "criteres"
+          ],
+          "raison": "Codex relit hors réseau : résultat de l'essai GitHub recopié",
+          "le": "2026-12-27T22:07:17Z"
+        }
+      ]
     },
     "T-173": {
       "titre": "Contrôler les passages entre immeubles et le contournement du portail noir",
