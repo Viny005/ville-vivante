@@ -1,5 +1,5 @@
 {
-  "version": 309,
+  "version": 310,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -2373,7 +2373,7 @@
       "titre": "Vérifier après redémarrage achat et récompense unique",
       "domaine": "tests",
       "priorite": 1,
-      "etat": "VALIDEE",
+      "etat": "INTEGREE",
       "fichiers": [
         "tests/test_akwa_restart.py"
       ],
@@ -2398,7 +2398,9 @@
         "sha": "9443e7d0b4f282d20ee3dc52e284ff7ccb9892ce",
         "accepte": true,
         "lien": "https://github.com/Viny005/ville-vivante/commit/dcbff287c3ec7db218f9630fb084dd2324ba76bd"
-      }
+      },
+      "fusion": "c0bcd714418c3bbcad8d0d42873806a495439a34",
+      "integree_par": "claude"
     },
     "T-166": {
       "titre": "Vérifier les transitions entre intérieur et rue sans double interaction",
