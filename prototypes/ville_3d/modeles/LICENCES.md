@@ -7,6 +7,7 @@
 | Squelette `game_engine` et poids | Données `mpfb2` du paquet PyPI `anny` 0.6.2 | CC0 1.0 |
 | Coupes afro, barbes, nattes, kaba, foulards, motifs de wax, recolorations | Générés par les scripts du projet | Projet Ville Vivante |
 | Uniforme, casquette, insigne et écussons de la « Garde urbaine » | Dessinés par `tools/modeles/uniforme.py`, sur la coupe de chemise et de pantalon MakeHuman | Projet Ville Vivante |
+| Barbes, pores de la peau, trames de tissu, matières détaillées | Calculés par `tools/modeles/poils.py`, `grains.py` et `apparence/`, sans photo ni scan | Projet Ville Vivante |
 | Plis et grain des vêtements | Calculés par `tools/modeles/plis.py` | Projet Ville Vivante |
 | 30 animations | Calculées par `tools/modeles/anims.py`, sans capture de mouvement | Projet Ville Vivante |
 | Bassine, tabouret, corde, triangle, rayures, fumée | Générés dans le jeu par `personnage_realiste.gd`, `vehicule_realiste.gd`, `rayures.gdshader` | Projet Ville Vivante |
