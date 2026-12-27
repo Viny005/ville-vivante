@@ -1,5 +1,5 @@
 {
-  "version": 518,
+  "version": 519,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -1345,7 +1345,7 @@
       "titre": "Un premier commerce avec intérieur accessible",
       "domaine": "architecture",
       "priorite": 0,
-      "etat": "RESERVEE",
+      "etat": "PRETE",
       "fichiers": [
         "prototypes/ville_3d/interieurs/"
       ],
@@ -1355,7 +1355,7 @@
       "criteres": "Entrer et sortir sans écran de chargement, horaires et coupures respectés, avec un étage ou une arrière-cour si possible, réglages F2, suite complète (VV-06)",
       "issue": null,
       "propose_par": "claude",
-      "generation": 3,
+      "generation": 4,
       "precisions": [
         {
           "par": "claude",
@@ -1388,10 +1388,11 @@
       ],
       "branche": "codex/qualite-integration",
       "vu": "2026-12-27T14:15:24Z",
-      "reprise": "commit 740f0a302872ea94e230b59ca65cab96d76dd37b",
-      "dernier_porteur": "claude-code",
+      "reprise": "commit a185afa97f0bbd98b86dbb6d20075c53c4cb33ca",
+      "dernier_porteur": "codex",
       "ecartes": [
-        "claude-code"
+        "claude-code",
+        "codex"
       ],
       "transferts": [
         {
@@ -1402,8 +1403,7 @@
         }
       ],
       "pour": "antigravity",
-      "porteur": "codex",
-      "expire": "2026-12-27T15:45:24Z"
+      "blocage": "objets du commit de reprise manquants, accès Git et Godot refusés, raccordements hors réservation"
     },
     "T-129": {
       "titre": "Ambiance sonore de la rue",
