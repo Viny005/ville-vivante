@@ -1,5 +1,5 @@
 {
-  "version": 460,
+  "version": 461,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -3594,8 +3594,9 @@
       ],
       "porteur": "claude",
       "branche": "claude/project-thread-tjfhnq",
-      "expire": "2026-12-27T09:32:44Z",
-      "vu": "2026-12-27T08:02:44Z"
+      "expire": "2026-12-27T09:45:43Z",
+      "vu": "2026-12-27T08:15:43Z",
+      "reprise": "Pause demandée par Merveil le 27/12 à 09:15, reprise vers 12:15 (Paris)"
     },
     "T-200": {
       "titre": "Véhicules fidèles à ceux qui roulent à Douala",
