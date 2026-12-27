@@ -385,7 +385,7 @@ func _drive(id: int, delta: float, player_position: Vector3) -> void:
         if absf(body.position.z-end_z) < 1.0 and not actor.part:
             actor.sens = -actor.sens   # le joueur regarde : faire demi-tour
     var step := _step(body.position, goal)
-    body.a_l_abri = pose == "parapluie" or (sheltering and _flat(body.position, goal) < 1.0)
+    body.a_l_abri = _umbrella_open(id) or (sheltering and _flat(body.position, goal) < 1.0)
     body.interlocuteur = _interlocuteur(id) if step == Vector2.ZERO else null
     # Un passant bloqué longe l'obstacle par la bande libre au lieu de pousser.
     if step != Vector2.ZERO and body.velocity.length() < .15:
@@ -426,12 +426,16 @@ static func _right_hand(body: CharacterBody3D) -> Vector3:
         return body.realiste.telephone.get_parent().global_position
     return body.right_forearm.global_transform*Vector3(0, -.29, 0)
 
+## Le parapluie affiché est aussi celui qui protège de la pluie, quelle que soit l'activité.
+func _umbrella_open(id: int) -> bool:
+    return _present.get(id, {}).get("parapluie", false) and cast[id].reste == 0.0
+
 ## Parapluie à la main, étal devant le vendeur et bâche sous la pluie.
 func _show_props(id: int, still: bool) -> void:
     var actor: Dictionary = cast[id]
     var body: CharacterBody3D = actor.body
     var state: Dictionary = _present.get(id, {})
-    var open: bool = state.get("parapluie", false) and actor.reste == 0.0
+    var open := _umbrella_open(id)
     if open and actor.parapluie == null:
         actor.parapluie = Props.umbrella(id)
         body.add_child(actor.parapluie)
