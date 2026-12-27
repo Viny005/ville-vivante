@@ -1,5 +1,5 @@
 {
-  "version": 652,
+  "version": 653,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -4626,12 +4626,13 @@
         "prototypes/ville_3d/modeles/motos/",
         "prototypes/ville_3d/test_motos.gd",
         "docs/MOTOS_DOUALA.md",
-        "tools/motos/"
+        "tools/motos/",
+        "docs/visuels/motos-douala/"
       ],
       "dependances": [
         "T-200"
       ],
-      "criteres": "Demande de Merveil : véhicules nombreux, inspirés des vrais, sans copie, logo ni marque. Deux motos 125 de conception propre, dont une de moto-taxi avec ses équipements observés dans des sources. Version de près et de loin. Lot posé sur la PR 59 ; branchement dans gabarits.gd et vehicule_realiste.gd seulement après la relecture de T-200.",
+      "criteres": "Demande de Merveil : véhicules nombreux, inspirés des vrais, sans copie, logo ni marque. Deux motos 125 de conception propre, dont une moto-taxi avec ses équipements observés dans des sources. Version de près et de loin, présentes dans la circulation, choix dans F2. PR 62 posée sur la PR 59 : son second commit modifie aussi, pour le branchement seulement, gabarits.gd, vehicule_realiste.gd, vehicules_loin/, traffic.gd, traffic_vehicle.gd et reglages/modeles_vehicules.gd, tenus par T-200 (même porteur).",
       "issue": null,
       "propose_par": "claude",
       "generation": 1,
@@ -4651,6 +4652,15 @@
           ],
           "raison": "Fusion après la PR 59",
           "le": "2026-12-27T21:45:08Z"
+        },
+        {
+          "par": "claude",
+          "champs": [
+            "criteres",
+            "fichiers"
+          ],
+          "raison": "Même fil que T-200, branche posée sur la PR 59 : le branchement se fait dans la PR 62",
+          "le": "2026-12-27T22:08:35Z"
         }
       ]
     },
