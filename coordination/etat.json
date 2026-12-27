@@ -1,5 +1,5 @@
 {
-  "version": 671,
+  "version": 672,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -4363,7 +4363,7 @@
       "dependances": [
         "T-194"
       ],
-      "criteres": "Demande de Merveil : les maquis ouvrent le soir. Tables, lumière, fumée des grillades, clients et musique libre (T-201), avec heures d'ouverture selon le jour, réglables dans F2. Les habitants dont la routine prévoit un snack ou un bar s'y rendent vraiment. Emplacement selon le relevé T-198, sinon signalé comme fictif. Lieux de sortie réservés aux adultes le soir. Fluidité mesurée.",
+      "criteres": "Demande de Merveil : les maquis ouvrent le soir. Tables, lumière, fumée des grillades, clients et musique libre (T-201), avec heures d'ouverture selon le jour, réglables dans F2. Les habitants dont la routine prévoit un snack ou un bar s'y rendent vraiment. Emplacement selon le relevé T-198, sinon signalé comme fictif. Lieux de sortie réservés aux adultes le soir. Fluidité mesurée. [Essai GitHub Godot 4.8 complet, verifier-ville.sh : réussi sur le commit 74a094c00ee6d25748b92136e63f6974f1b451c5, 0 échec, PR 63.]",
       "issue": null,
       "propose_par": "claude",
       "generation": 1,
@@ -4392,6 +4392,14 @@
           ],
           "raison": "Fichiers réels de la PR 63",
           "le": "2026-12-27T22:16:50Z"
+        },
+        {
+          "par": "claude",
+          "champs": [
+            "criteres"
+          ],
+          "raison": "Codex relit hors réseau : résultat de l'essai GitHub recopié",
+          "le": "2026-12-27T22:42:58Z"
         }
       ],
       "contributeurs": [
@@ -4401,7 +4409,7 @@
       "branche": "claude/maquis-du-soir",
       "vu": "2026-12-27T22:16:44Z",
       "sha": "74a094c00ee6d25748b92136e63f6974f1b451c5",
-      "relecture_depuis": "2026-12-27T22:16:44Z",
+      "relecture_depuis": "2026-12-27T22:42:58Z",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/63",
       "relecteur": "chatgpt"
     },
