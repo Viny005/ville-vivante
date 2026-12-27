@@ -26,6 +26,8 @@ func _figer(modele: String, geste: String, sortie: String) -> void:
 	root.add_child(personne)
 	personne.installer(modele)
 	personne.jouer(StringName(geste),0.0)
+	# Toujours la même pose : le jeu peut varier les gestes d'une personne à l'autre.
+	personne.lecteur.play(StringName(geste),0.0)
 	personne.lecteur.seek(.6,true)
 	personne.lecteur.pause()
 	if sans_tabouret:
@@ -44,6 +46,11 @@ func _figer(modele: String, geste: String, sortie: String) -> void:
 	print("%s : %d triangles, %d surface(s), hauteur %.2f" % [sortie,total,fini.get_surface_count(),fini.get_aabb().end.y])
 	personne.free()
 
+## Matière du modèle, avant tout shader d'apparence : c'est elle qui porte la texture.
+func _matiere(maille: MeshInstance3D, s: int) -> Material:
+	var matiere := maille.mesh.surface_get_material(s)
+	return matiere if matiere!=null else maille.get_active_material(s)
+
 func _ajouter_surface(final: ImporterMesh, personne: Node3D, modele: String, tissu: int) -> void:
 	var points := PackedVector3Array()
 	var normales := PackedVector3Array()
@@ -53,15 +60,19 @@ func _ajouter_surface(final: ImporterMesh, personne: Node3D, modele: String, tis
 	for maille: MeshInstance3D in personne.find_children("*","MeshInstance3D",true,false):
 		if not maille.is_visible_in_tree() or maille.name.contains("teeth") or maille.name.contains("tongue") or maille.name.contains("lashes"):
 			continue
-		var nom := maille.get_active_material(0).resource_name
+		# La figure éloignée du personnage double son corps ; la barbe allégée suffit de loin.
+		if maille.name=="Figure_eloignee" or (maille.name.ends_with("_barbe") and personne.find_child(maille.name+"_loin",true,false)!=null):
+			continue
+		var origine := _matiere(maille,0)
+		var nom := origine.resource_name
 		var corsage := nom.ends_with("_tunic")
-		if int(corsage or nom.ends_with("_kaba") or nom.ends_with("_foulard"))!=tissu:
+		if int(load("res://marche/marche.gd").en_pagne(origine))!=tissu:
 			continue
 		var pose: Mesh = maille.bake_mesh_from_current_skeleton_pose() if maille.skin!=null else maille.mesh
 		var place := personne.global_transform.affine_inverse()*maille.global_transform
 		for s in pose.get_surface_count():
 			var d := pose.surface_get_arrays(s)
-			var matiere := maille.get_active_material(s) as BaseMaterial3D
+			var matiere := _matiere(maille,s) as BaseMaterial3D
 			var image: Image = null
 			if matiere!=null and matiere.albedo_texture!=null:
 				image = matiere.albedo_texture.get_image()
@@ -92,6 +103,9 @@ func _ajouter_surface(final: ImporterMesh, personne: Node3D, modele: String, tis
 	donnees[Mesh.ARRAY_NORMAL] = normales
 	donnees[Mesh.ARRAY_COLOR] = couleurs
 	donnees[Mesh.ARRAY_INDEX] = indices
+	if tissu==1:
+		# Sans ces repères, les deux bords d'une couture seraient soudés et le motif s'étirerait.
+		donnees[Mesh.ARRAY_TEX_UV] = reperes
 	var brut := ImporterMesh.new()
 	brut.add_surface(Mesh.PRIMITIVE_TRIANGLES,donnees)
 	brut.generate_lods(60.0,60.0,[])
