@@ -1,5 +1,5 @@
 {
-  "version": 535,
+  "version": 536,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -1662,7 +1662,7 @@
       "titre": "Événements de quartier",
       "domaine": "habitants",
       "priorite": 2,
-      "etat": "PRETE",
+      "etat": "RESERVEE",
       "fichiers": [
         "prototypes/ville_3d/evenements/"
       ],
@@ -1673,7 +1673,7 @@
       "criteres": "Match de rue, soir de match (monde devant les snacks, klaxons et vuvuzelas après un but, effet d'une coupure de courant), fête, marché du matin : facultatifs, selon lieu, jour et météo ; fréquences dans F2 ; test à graine fixe",
       "issue": null,
       "propose_par": "claude",
-      "generation": 0,
+      "generation": 1,
       "precisions": [
         {
           "par": "claude",
@@ -1683,7 +1683,14 @@
           "raison": "Idée tirée d'une veille sur des jeux comparables",
           "le": "2026-12-27T07:10:41Z"
         }
-      ]
+      ],
+      "contributeurs": [
+        "claude-code"
+      ],
+      "porteur": "claude-code",
+      "branche": "claude-code/local",
+      "expire": "2026-12-27T18:05:22Z",
+      "vu": "2026-12-27T16:35:22Z"
     },
     "T-138": {
       "titre": "Animaux de rue et oiseaux",
