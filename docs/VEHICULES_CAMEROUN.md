@@ -17,7 +17,21 @@ Captures réelles de Godot 4.8, mode Compatibility, exposition réduite à 0,45,
 
 Contrôles : tous ceux de `scripts/verifier-ville.sh`, lancés un par un, sans échec. **Fluidité non mesurée**, faute de carte graphique.
 
-## Refaire le modèle
+## Fait : la petite voiture de ville
+
+![Petite voiture, avant](visuels/vehicules-cameroun/citadine-akwa-avant.jpg)
+![Petite voiture, arrière](visuels/vehicules-cameroun/citadine-akwa-arriere.jpg)
+
+Même façon de photographier ; la voiture est posée dans la rue pour l'image.
+
+- Genre `citadine` dans `gabarits.gd` : environ 3,5 m, cinq portes, hayon droit, peinture au choix. 194 842 triangles de près, 55 442 en version éloignée.
+- Elle apparaît dans F2, « Véhicules et circulation », champ « Genre de véhicule ». **Elle ne roule pas encore d'elle-même** : la flotte de départ est dans `reglages/vehicules.gd`, tenu par la PR 9.
+- Pas encore de bruit de moteur (demandé au fil des sons), ni de place dans la galerie.
+- Contrôles concernés réussis (dix scripts, dont `test_vehicules_loin` et `test_realisme`). Suite complète à relancer avant la PR.
+
+À ajouter dans `VEHICULES` de `reglages_visuels.gd` après la fusion de la PR 38 : `"citadine":"Petite voiture de ville",`
+
+## Refaire un modèle
 
 Depuis `tools/vehicules` (`pip install bpy scipy shapely pillow`, dossiers `/tmp/work/tex` et `/tmp/work/glb` créés) :
 
@@ -26,7 +40,9 @@ python3 voiture.py taxi
 python3 alleger.py /tmp/work/glb/taxi.glb ../../prototypes/ville_3d/modeles/vehicules/taxi.glb
 ```
 
-Puis réimporter le projet et lancer `vehicules_loin/assembler.gd -- taxi`. `capture_taxi.gd` refait les captures.
+Pour la petite voiture : `voiture.py citadine`, puis `alleger.py ... citadine.glb --teintable`. Le `.import` d'un nouveau modèle doit reprendre `embedded_image_handling=2` et `texture_map_mode=0`.
+
+Puis réimporter le projet et lancer `vehicules_loin/assembler.gd -- taxi` (ou `citadine`). `capture.gd` refait les captures.
 `voiture.py`, `cad.py`, `gltfx.py` et `alleger.py` partent de copies de `tools/modeles`.
 
 ## Sources observées, jamais copiées dans le dépôt
@@ -44,7 +60,7 @@ Dans l'affaire Ferrari contre Take-Two (GTA 4), la justice française n'a pas re
 
 1. Taxi : la rouille et les éraflures se voient peu en plein soleil.
 2. Attendre la fusion de la PR 48 (squash), intégrer `developpement/regles-missions` par un merge, relancer la suite, ouvrir la PR.
-3. Lots suivants : petite voiture, berline, monospace, motos 125, minibus, 4x4, voitures de luxe plus rares.
+3. Mettre la petite voiture dans la flotte de départ après la PR 9. Lots suivants : monospace, berline, motos 125, minibus, 4x4, voitures de luxe plus rares.
 4. Demande de Merveil : vitesse, bruit de moteur, stabilité, forme et solidité propres à chaque modèle, réglables dans F2. Réglages à mettre dans `reglages/modeles_vehicules.gd`, car `reglages/vehicules.gd` est tenu par la PR 9. Moteurs : fil des sons.
 
-**Prochaine étape** : dessiner la petite voiture en ajoutant une variante à `voiture.py`.
+**Prochaine étape** : dessiner le monospace en ajoutant une variante à `voiture.py`.

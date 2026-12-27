@@ -319,7 +319,7 @@ func ouvrir(nom: String, part: float) -> void:
     match nom:
         "hayon": _pieces[nom].rotation.x = -1.6*part
         "capot": _pieces[nom].rotation.x = -.95*part
-        "coffre": _pieces[nom].rotation.x = (1.35 if genre=="tout_terrain" else .95)*part
+        "coffre": _pieces[nom].rotation.x = (1.35 if genre in ["tout_terrain","citadine"] else .95)*part
         _: _pieces[nom].rotation.y = (-1.1 if nom.ends_with("_g") else 1.1)*part
     var avant := est_ouvert()
     if part>0.0:
