@@ -1,5 +1,5 @@
 {
-  "version": 415,
+  "version": 416,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -3373,7 +3373,6 @@
       "fichiers": [
         "prototypes/ville_3d/sons/",
         "ressources/registre.json",
-        "RESSOURCES_TIERCES.md",
         "docs/AMBIANCE_SONORE.md"
       ],
       "dependances": [
@@ -3390,7 +3389,17 @@
       "porteur": "claude",
       "branche": "claude/sons-reels",
       "expire": "2026-12-27T08:58:58Z",
-      "vu": "2026-12-27T07:28:58Z"
+      "vu": "2026-12-27T07:28:58Z",
+      "precisions": [
+        {
+          "par": "claude",
+          "champs": [
+            "fichiers"
+          ],
+          "raison": "La #33 modifie RESSOURCES_TIERCES.md et doit être fusionnée d'abord ; à remettre ensuite",
+          "le": "2026-12-27T07:39:04Z"
+        }
+      ]
     },
     "T-196": {
       "titre": "Guide du parler de Douala pour les dialogues",
