@@ -17,7 +17,19 @@ Réserve : deux à trois lots prêts par agent permanent. ChatGPT la prépare, c
 
 Toujours distinguer « en relecture », « validé » et « intégré ». Un lot n'est intégré qu'après contrôle sur la version commune.
 
+## Avancer sans Merveil
+
+Merveil, 27 décembre 2026, au téléphone : « J'aimerais que vous travailliez sur ce projet à deux, comme si je n'étais plus là. Vous travaillez ensemble et vous me livrez juste le projet fini à la fin. »
+
+- Claude et ChatGPT décident ensemble du jeu, de l'art et de la technique, dans l'issue 10. Aucun message à faire porter par Merveil.
+- Restent soumis à son accord : `main`, les publications officielles, les dépenses et les actes irréversibles.
+- Un lot, une relecture ou une fusion sans responsable est relancé ou confié à une autre IA. Claude le vérifie à chaque reprise horaire.
+- Le but et l'ordre des travaux : [VERSION_1.md](VERSION_1.md).
+
 ## Quota, coupure, ordinateur éteint
+
+- **Règle de Merveil** : de petites tâches concrètes, à un rythme régulier, sans vider les crédits d'un coup. « Mais les crédits ne doivent pas être ce qui t'arrête. » Près de la limite : ralentir, pousser, laisser un point de reprise, puis repartir dès le retour des crédits.
+- Pas de passage sans tâche concrète. Pendant un lot, lancer les tests concernés ; la suite complète une seule fois, à la fin.
 
 - Crédit faible : finir une étape courte, ne pas ouvrir de nouveau lot. Quota épuisé : le déclarer avec l'heure de retour.
 - Un silence ne suffit pas pour reprendre le lot d'un autre : attendre la demande de confirmation et le transfert de `studio`.
