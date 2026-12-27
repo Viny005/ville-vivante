@@ -1,5 +1,5 @@
 {
-  "version": 471,
+  "version": 472,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -3592,8 +3592,9 @@
       ],
       "porteur": "copilot",
       "branche": "copilot/local",
-      "expire": "2026-12-27T10:43:14Z",
-      "vu": "2026-12-27T09:13:14Z"
+      "expire": "2026-12-27T10:46:12Z",
+      "vu": "2026-12-27T09:16:12Z",
+      "reprise": "commit 043df0979a729a1b97b223c5ef727a1a4ef71039, suite dans le journal"
     },
     "T-199": {
       "titre": "Scénario et dialogues du chapitre d'Akwa",
