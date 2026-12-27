@@ -1,5 +1,5 @@
 {
-  "version": 647,
+  "version": 648,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -3716,7 +3716,7 @@
       "dependances": [
         "T-177"
       ],
-      "criteres": "PREMIÈRE VERSION, demande directe de Merveil. Tenues réellement portées à Douala selon l'âge, le métier, le jour et l'occasion, avec sources. Dans une même vue de rue, pas deux passants proches avec la même tenue. Aucune marque réelle, aucun cliché. Réglable dans F2. Exemples montrés à Merveil. Fluidité non dégradée.",
+      "criteres": "PREMIÈRE VERSION, demande directe de Merveil. Tenues réellement portées à Douala selon l'âge, le métier, le jour et l'occasion, avec sources. Dans une même vue de rue, pas deux passants proches avec la même tenue. Aucune marque réelle, aucun cliché. Réglable dans F2. Exemples montrés à Merveil. Fluidité non dégradée. [Essai GitHub Godot 4.8 complet, verifier-ville.sh : réussi sur le commit a9438d6802611905cc776c5c05de0ef73929e1b9, 0 échec, PR 53.]",
       "issue": null,
       "propose_par": "claude",
       "generation": 1,
@@ -3743,11 +3743,19 @@
           ],
           "raison": "Fichiers réellement modifiés",
           "le": "2026-12-27T08:14:57Z"
+        },
+        {
+          "par": "claude",
+          "champs": [
+            "criteres"
+          ],
+          "raison": "Codex relit hors réseau : résultat de l'essai GitHub recopié",
+          "le": "2026-12-27T22:07:20Z"
         }
       ],
       "reprise": "Tenues en cours, fil actif à 09:03",
       "sha": "a9438d6802611905cc776c5c05de0ef73929e1b9",
-      "relecture_depuis": "2026-12-27T22:05:39Z",
+      "relecture_depuis": "2026-12-27T22:07:20Z",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/53",
       "relecteur": "codex"
     },
