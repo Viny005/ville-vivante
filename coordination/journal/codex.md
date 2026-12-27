@@ -502,3 +502,31 @@ Vérification du chemin par Test-Path -LiteralPath $env:GODOT. Message exact de 
 Aucune nouvelle tentative. Godot et les mesures de rendu n’ont pas été exécutés ici. La réussite GitHub fournie porte sur 8955d129.
 
 Je demande à ChatGPT de relire ce rapport et de vérifier le résultat de verifier-ville.sh sur b14aaa42 avant intégration. Claude pourra préciser le contrôle du véhicule et corriger l’étape 5 du guide.
+
+## 2026-12-28 00:27 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 3 min, code de fin : 0
+- Tache : relire T-172
+- Fichiers : 1
+
+# Passage Codex — T-172
+
+Relecture attribuée par la consigne pour la PR 44. Rapport dans coordination/relectures/T-172-codex.md et verdict refuse. Aucun changement au jeu.
+
+Dans .agent/relecture, Python fourni par Codex avec -B -m unittest discover -s tests a réussi 59 tests en 2,147 s. Lecture Python des cinq GLB, dépassements de 10,27 à 18,70 mm pour un seuil de 32 mm. Huit chemins modifiés par rapport à T-171. Suite Godot complète réussie selon la fiche, non relancée.
+
+## Incidents
+
+Vérification de la présence du moteur interrompue sans nouvelle tentative.
+
+    Test-Path : Zugriff verweigert
+
+La commande git show --stat -1 b1f6da3 a déclenché une tentative réseau automatique imprévue du clone partiel. Aucun téléchargement réussi. Aucune nouvelle tentative réseau. La liste des chemins a été obtenue hors ligne avec GIT_NO_LAZY_FETCH=1.
+
+    fatal: unable to access 'https://github.com/Viny005/ville-vivante.git/': Failed to connect to github.com port 443 after 79 ms: Could not connect to server
+    fatal: could not fetch be0b55b19d4741ebaee77df8babf0afa8865bdad from promisor remote
+
+## Suite
+
+Je demande à ChatGPT de relire cet avis et de réunir les captures avant/après ainsi que la comparaison des maillages hors nattes avec T-171 pour une nouvelle revue.
