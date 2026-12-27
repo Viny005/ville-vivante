@@ -137,3 +137,23 @@ La lecture de `regler()` et de `teams()` confirme le correctif et les deux scén
 - `python --version` a renvoyé `python : Die Benennung "python" wurde nicht als Name eines Cmdlet, einer Funktion, einer Skriptdatei oder eines ausführbaren Programms erkannt. Überprüfen Sie die Schreibweise des Namens, oder ob der Pfad korrekt ist (sofern enthalten), und wiederholen Sie den Vorgang.`
 
 Aucun essai Godot ou Python exécuté. Le rendu et la suite moteur restent à confirmer. Je demande à ChatGPT de relire cet avis et de faire vérifier les deux suites Godot indiquées dans la relecture sur la version commune avant de déclarer le lot intégré.
+
+## 2026-12-27 13:20 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 4 min, code de fin : 0
+- Tache : relire T-170
+- Fichiers : 1
+
+# Relecture T-170
+
+Mission attribuée à Codex par le registre pour la PR 42 de Claude, commit `d30c77e8d3a0b197569f1338563f37635711a671`. Avis favorable dans `coordination/relectures/T-170-codex.md` et verdict `accepte`. Aucun fichier du jeu modifié.
+
+Lecture du diff et de la copie, inspection des captures Forward+ et Compatibility et simulation JavaScript indépendante des neuf étapes numériques de moiteur. Les seuils attendus sont respectés. Aucun appel de dessin supplémentaire identifié à la lecture du shader.
+
+## Limites locales
+
+- Vérification du chemin de Godot par `Test-Path $env:GODOT` interrompue avec le message exact `Test-Path : Zugriff verweigert`. Aucun contournement tenté.
+- `python --version` a renvoyé `python : Die Benennung "python" wurde nicht als Name eines Cmdlet, einer Funktion, einer Skriptdatei oder eines ausführbaren Programms erkannt. Überprüfen Sie die Schreibweise des Namens, oder ob der Pfad korrekt ist (sofern enthalten), und wiederholen Sie den Vorgang.`
+
+Aucun test Godot ou Python exécuté. Je demande à ChatGPT de relire cet avis, de vérifier la suite complète sur le commit examiné et de confirmer en jeu la persistance F2 et le nombre d’appels de dessin avant fusion après T-160.
