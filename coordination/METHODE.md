@@ -38,7 +38,8 @@ Les consignes directes de Merveil passent avant cette méthode :
 
 - offres gratuites et abonnements existants seulement ;
 - aucune clé ni adresse personnelle dans le dépôt, aucun force push ;
-- fusion selon [FUSIONS.md](FUSIONS.md), et seulement avec l'autorisation de Merveil, confirmée le 27 décembre ; essais d'intégration permis sur des branches isolées ; aucune tant que son adresse n'est pas masquée sur GitHub ; `main` à part ;
+- chaque commit porte une adresse « noreply » contrôlée avant l'envoi : `186547739+Viny005@users.noreply.github.com` pour les agents de Merveil, celle de son compte pour nfabrice2011, `noreply@anthropic.com` pour Claude dans le cloud. Contrôle : `git log -5 --format='%ae %ce'`. Ne jamais recopier une adresse personnelle trouvée dans l'historique ;
+- fusion selon [FUSIONS.md](FUSIONS.md), et seulement avec l'autorisation de Merveil, confirmée le 27 décembre ; essais d'intégration permis sur des branches isolées ; aucune tant que Merveil n'a pas confirmé que son adresse est masquée sur GitHub (pas encore fait le 27 décembre) ; `main` à part ;
 - économie, transactions et sauvegardes à ChatGPT ;
 - une IA en pause le reste jusqu'à ce que Merveil la relance, sauf Claude-Fabrice.
 
