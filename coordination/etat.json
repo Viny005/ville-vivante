@@ -1,5 +1,5 @@
 {
-  "version": 343,
+  "version": 344,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -2705,7 +2705,9 @@
         "prototypes/ville_3d/test_realisme.gd",
         "docs/APPARENCE_PERSONNAGES.md",
         "prototypes/ville_3d/residents/street_cast.gd",
-        "prototypes/ville_3d/residents/test_rue.gd"
+        "prototypes/ville_3d/residents/test_rue.gd",
+        "prototypes/ville_3d/modeles/coiffures/",
+        "docs/visuels/"
       ],
       "dependances": [
         "T-175"
@@ -2724,6 +2726,14 @@
           ],
           "raison": "Remarque de Codex sur la PR 46, défaut mineur venu de la 7 : corrigé en premier",
           "le": "2026-12-27T04:47:02Z"
+        },
+        {
+          "par": "claude",
+          "champs": [
+            "fichiers"
+          ],
+          "raison": "Fichiers réellement touchés : images d'ombre des coiffures et captures",
+          "le": "2026-12-27T05:35:05Z"
         }
       ]
     }
