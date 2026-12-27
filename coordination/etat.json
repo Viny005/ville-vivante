@@ -1,5 +1,5 @@
 {
-  "version": 367,
+  "version": 368,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -1493,10 +1493,20 @@
         "T-007",
         "T-018"
       ],
-      "criteres": "Match de rue, fête, marché du matin : facultatifs, selon lieu, jour et météo ; fréquences dans F2 ; test à graine fixe",
+      "criteres": "Match de rue, soir de match (monde devant les snacks, klaxons et vuvuzelas après un but, effet d'une coupure de courant), fête, marché du matin : facultatifs, selon lieu, jour et météo ; fréquences dans F2 ; test à graine fixe",
       "issue": null,
       "propose_par": "claude",
-      "generation": 0
+      "generation": 0,
+      "precisions": [
+        {
+          "par": "claude",
+          "champs": [
+            "criteres"
+          ],
+          "raison": "Idée tirée d'une veille sur des jeux comparables",
+          "le": "2026-12-27T07:10:41Z"
+        }
+      ]
     },
     "T-138": {
       "titre": "Animaux de rue et oiseaux",
