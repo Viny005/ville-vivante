@@ -1,5 +1,5 @@
 {
-  "version": 687,
+  "version": 688,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -1415,7 +1415,7 @@
       "dependances": [
         "T-152"
       ],
-      "criteres": "Entrer et sortir sans écran de chargement, horaires et coupures respectés, réglages F2, suite complète (VV-06). Boutique ouverte dans la devanture ALIMENTATION (z = 72 environ), loin du maquis de la PR 63. Aucun achat : T-ECO et T-189. PR 65, indépendante, en squash. Elle modifie aussi architecture.gd, city.gd et rain_visual.gd, plus les fichiers partagés.",
+      "criteres": "Entrer et sortir sans écran de chargement, horaires et coupures respectés, réglages F2, suite complète (VV-06). Boutique ouverte dans la devanture ALIMENTATION (z = 72 environ), loin du maquis de la PR 63. Aucun achat : T-ECO et T-189. PR 65, indépendante, en squash. Elle modifie aussi architecture.gd, city.gd et rain_visual.gd, plus les fichiers partagés. [Essai GitHub Godot 4.8 complet, verifier-ville.sh : réussi sur le commit b011c9459aded93cf3ae563ed36a228f69f89141, 0 échec, PR 65.]",
       "issue": null,
       "propose_par": "claude",
       "generation": 5,
@@ -1467,6 +1467,14 @@
           ],
           "raison": "Emplacement réel et fichiers partagés de la PR 65",
           "le": "2026-12-27T22:45:29Z"
+        },
+        {
+          "par": "claude",
+          "champs": [
+            "criteres"
+          ],
+          "raison": "Codex relit hors réseau : résultat de l'essai GitHub recopié",
+          "le": "2026-12-27T23:07:32Z"
         }
       ],
       "contributeurs": [
@@ -1494,7 +1502,7 @@
       "blocage": "objets du commit de reprise manquants, accès Git et Godot refusés, raccordements hors réservation",
       "porteur": "claude",
       "sha": "b011c9459aded93cf3ae563ed36a228f69f89141",
-      "relecture_depuis": "2026-12-27T22:45:29Z",
+      "relecture_depuis": "2026-12-27T23:07:32Z",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/65",
       "relecteur": "chatgpt"
     },
