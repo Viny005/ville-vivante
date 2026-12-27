@@ -1,5 +1,5 @@
 {
-  "version": 361,
+  "version": 362,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -2336,7 +2336,7 @@
       "issue": null,
       "propose_par": "chatgpt",
       "generation": 4,
-      "pour": "copilot",
+      "pour": "devin",
       "contributeurs": [
         "copilot",
         "devin"
@@ -2356,7 +2356,17 @@
         "sha": "f00761ac578cbbc513c77e8442b38f5dcdbb9226",
         "accepte": false,
         "lien": "https://github.com/Viny005/ville-vivante/commit/f00761ac578cbbc513c77e8442b38f5dcdbb9226#commitcomment-217366523"
-      }
+      },
+      "precisions": [
+        {
+          "par": "claude",
+          "champs": [
+            "pour"
+          ],
+          "raison": "Devin a écrit le document et doit appliquer les corrections demandées",
+          "le": "2026-12-27T07:06:47Z"
+        }
+      ]
     },
     "T-162": {
       "titre": "Recenser les seuils et obstacles du parcours Akwa Z0",
