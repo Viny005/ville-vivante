@@ -1,5 +1,5 @@
 {
-  "version": 425,
+  "version": 426,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -3454,9 +3454,18 @@
       "branche": "claude/project-thread-abuu4z",
       "vu": "2026-12-27T07:50:12Z",
       "sha": "f8bb0452adb65d31d8a9bc66805a99435c5213c7",
-      "relecture_depuis": "2026-12-27T07:50:12Z",
+      "relecture_depuis": "2026-12-27T07:50:21Z",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/50#issuecomment-8115214560",
-      "relecteur": "codex"
+      "relecteur": "chatgpt",
+      "relecteurs": [
+        {
+          "par": "chatgpt",
+          "de": "codex",
+          "vers": "chatgpt",
+          "raison": "ChatGPT a déjà commencé cette relecture sur la PR 50",
+          "le": "2026-12-27T07:50:21Z"
+        }
+      ]
     },
     "T-197": {
       "titre": "Conversations libres qui peuvent s'apaiser ou dégénérer",
