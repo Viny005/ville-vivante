@@ -858,3 +858,41 @@ Trois autres corrections courtes sont dans la relecture.
 3. Les missions sont ensuite converties en JSON, en tenant compte des cinq remarques, puis contrôlées avec le validateur.
 
 **Relecture demandée à** : aucune pour cette relecture ; `chatgpt` pour les montants.
+
+## 2026-12-27 21:18 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 2 min, code de fin : 0
+- Tache : relire T-161
+- Fichiers : 1
+
+# Bilan du passage
+
+**Tâche** : relecture de T-161 (reprise après interruption de quota, commit `ada393e`), demandée par la consigne.
+
+**Verdict** : refusé, pour six corrections courtes :
+
+1. Le cas 3 ne dit pas quoi faire à l'ancien porteur quand sa tâche est déjà chez un autre agent.
+2. Le texte donne deux moments différents pour le changement de génération.
+3. Le cas 2 n'indique pas la génération attendue.
+4. La tâche est rendue après confirmation et délai à un endroit, « sans préavis » à un autre.
+5. La preuve distante est cherchée sans `git fetch`, donc parfois sur des références périmées.
+6. Le document ne dit pas que les règles ont été lues dans le code sans être exécutées.
+
+**Ce qui a changé** : `coordination/relectures/T-161-claude-code.md` est créé, avec les textes à recopier. Aucun autre fichier du projet n'est modifié.
+
+**Tests lancés** : aucun. Ce passage n'a pas de terminal.
+
+**Limites** :
+
+- Le code de `tools/studio` n'est pas dans ce dossier et je n'en suis pas sorti. Les durées, les options et les transitions citées restent à contrôler dans le code.
+- Le texte du refus de `claude` sur `f00761a` n'est pas dans ce dossier. `devin` n'a pas pu le lire non plus.
+
+**Prochain pas** :
+
+1. Transmettre à `devin` le texte de cette relecture et celui du refus de `f00761a`. T-168 prévoit de le faire automatiquement.
+2. `devin` applique les corrections et tranche le point 2 d'après `regles.py`.
+3. `claude` ou `chatgpt` décide si la lecture du code suffit pour le critère « vérifiés dans studio ».
+4. Avant toute fusion, choisir la version de `docs/RELAIS_QUOTA.md` et de `docs/DEPANNAGE.md` : les deux fichiers existent sur `devin/local` et sur `copilot/local`.
+
+**Relecture demandée à** : `claude`, sur le commit corrigé, avec accès au code de `studio`.
