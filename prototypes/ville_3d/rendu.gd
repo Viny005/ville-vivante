@@ -4,6 +4,7 @@ extends Node3D
 ## (material_override) ou on les masque. Retirer ce nœud rend l'ancien aspect.
 ## La météo reste décidée par weather.gd et l'heure par world.gd.
 
+const Depart = preload("res://reglages/rendu.gd")
 const QUALITES := ["Basse","Moyenne","Élevée","Ultra"]
 ## Réglages modifiables dans l'atelier F2. La validation, les valeurs par défaut
 ## et le formulaire se construisent tous depuis cette table : ajouter une ligne
@@ -105,7 +106,19 @@ func installer(monde: Node3D) -> void:
     _habiller()
     _planter()
     _regler_flaques()
+    if not world.test_mode:
+        _choisir_depart()
     regler(reglages)
+
+## Sans profil enregistré, une carte intégrée démarre en qualité basse. La valeur
+## est aussi posée dans la configuration, pour que F2 montre la qualité réelle.
+## Rien n'est écrit sur le disque : seul le joueur enregistre un profil.
+func _choisir_depart() -> void:
+    # load() et non preload() : game_config.gd précharge déjà ce script.
+    var profil: String = load("res://game_config.gd").FILE
+    var qualite := Depart.qualite_de_depart(RenderingServer.get_video_adapter_type(),FileAccess.file_exists(profil),int(reglages.qualite))
+    reglages.qualite = qualite
+    world.configuration.data.graphics.qualite = qualite
 
 # --- Matières -----------------------------------------------------------------
 

@@ -25,6 +25,17 @@ La page « Graphismes » contient 17 réglages : qualité, résolution interne, 
 
 Pour en ajouter un, écrire une ligne dans `CHAMPS` ou `OPTIONS` de `rendu.gd` : la valeur par défaut, la validation, la sauvegarde et le champ de l'atelier en découlent. Un ancien fichier de configuration est complété sans perte.
 
+### Qualité au premier lancement
+
+Tant qu'aucun profil n'est enregistré (`user://ville_vivante_config.json` absent), une carte graphique intégrée démarre en qualité basse, les autres en qualité moyenne. F2 affiche la qualité réellement utilisée.
+
+- Dès que le joueur enregistre dans F2, son choix est gardé à chaque lancement, même « moyenne » ou « ultra » sur une carte intégrée.
+- Le jeu n'écrit pas de profil à la place du joueur. S'il n'enregistre rien, le lancement suivant refait le même calcul.
+- « Tout rétablir » et le rétablissement de la page « Graphismes » proposent la qualité moyenne, quelle que soit la carte.
+- En Compatibility (web) et sans affichage, Godot ne donne pas le type de carte : la qualité reste moyenne.
+
+La règle est dans `reglages/rendu.gd`. Elle reçoit le type de carte en paramètre et se teste donc sans carte graphique.
+
 ## Matières
 
 `materiaux/generer.py` fabrique sept matières originales de 1024 pixels (bitume, béton, enduit, métal peint, tôle, terre, écorce), un rameau et une carte de taches. Aucune photo ni ressource tierce. Même graine, mêmes images. La tôle n'est pas encore employée dans la rue.
@@ -41,5 +52,5 @@ Pour passer à des photos libres (Poly Haven, ambientCG), remplacer les fichiers
 
 ## Limites
 
-- Images par seconde non mesurées : aucune carte graphique ici. La vue de rue demande environ 3 100 appels de dessin, comme avant. Commencer en qualité « moyenne » et mesurer sur la machine cible.
+- Images par seconde non mesurées : aucune carte graphique ici. La vue de rue demande environ 3 100 appels de dessin, comme avant. Commencer avec la qualité choisie au premier lancement et mesurer sur la machine cible.
 - Les textures sont procédurales. Des photographies de vraies rues de Douala apporteraient davantage de vérité.

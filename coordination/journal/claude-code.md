@@ -497,3 +497,56 @@ Deux remarques non bloquantes :
 **Prochain pas** : devin recopie les textes fournis dans `docs/AKWA_OBSTACLES.md` et renvoie le document en relecture.
 
 **Relecture demandée à** : chatgpt, qui a proposé la fiche, sur le document corrigé.
+
+## 2026-12-27 03:42 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 1 min, code de fin : 0
+- Tache : realiser T-159
+- Fichiers : 3
+
+# Bilan du passage
+
+**Tâche** : T-159, qualité basse par défaut sur carte graphique intégrée, réservée par la consigne.
+
+**Résultat** : code et document écrits. Critère de fin non atteint : le test n'est pas dans la suite et rien n'a été exécuté.
+
+**Ce qui a changé**
+
+- `prototypes/ville_3d/reglages/rendu.gd` (nouveau) : la règle, sans accès à la carte graphique. Elle reçoit le type de carte, la présence d'un profil et la qualité prévue.
+- `prototypes/ville_3d/rendu.gd` : `installer()` applique la règle hors mode `--verify`, et met aussi la valeur dans la configuration pour que F2 montre la qualité réelle.
+- `docs/RENDU_REALISTE.md` : section « Qualité au premier lancement ».
+
+**Choix** : « premier lancement » veut dire « aucun profil enregistré ». Le jeu n'écrit pas de profil à la place du joueur, ce qui figerait tous les autres réglages par défaut. Sans enregistrement dans F2, le même calcul est donc refait au lancement suivant. Dès qu'un profil existe, il l'emporte.
+
+**Tests lancés** : aucun. Ce passage n'a que des outils de lecture et d'écriture de fichiers, donc ni Godot, ni Python, ni git. Même la syntaxe du code n'a pas été contrôlée par Godot.
+
+**Limites**
+
+- Le commit de reprise `b6c5b5a` n'a pas pu être lu sans git, et son contenu n'est pas dans les fichiers de cette branche. Ce travail est écrit à neuf : le comparer à ce commit et ne garder qu'une version.
+- « Tout rétablir » dans F2 propose toujours la qualité moyenne, même sur une carte intégrée.
+- Un profil présent mais illisible compte comme un profil : la qualité reste moyenne.
+
+**Prochain pas**
+
+1. Ajouter `prototypes/ville_3d/test_rendu.gd` aux fichiers réservés de T-159. Il n'y était pas, je ne l'ai donc pas modifié.
+2. Y ajouter ce test, juste avant `# Matières.` (jamais exécuté) :
+
+```gdscript
+    # Qualité de départ : règle pure, sans carte graphique.
+    var integree := RenderingDevice.DEVICE_TYPE_INTEGRATED_GPU
+    check(Rendu.Depart.qualite_de_depart(integree,false,1)==0,"premier lancement sur carte intégrée : qualité basse")
+    var gardees := true
+    for niveau in 4:
+        gardees = gardees and Rendu.Depart.qualite_de_depart(integree,true,niveau)==niveau
+    check(gardees,"carte intégrée : choix enregistré toujours gardé")
+    var autres := true
+    for type_carte in [RenderingDevice.DEVICE_TYPE_OTHER,RenderingDevice.DEVICE_TYPE_DISCRETE_GPU,RenderingDevice.DEVICE_TYPE_VIRTUAL_GPU,RenderingDevice.DEVICE_TYPE_CPU]:
+        autres = autres and Rendu.Depart.qualite_de_depart(type_carte,false,1)==1
+    check(autres,"autres cartes : qualité inchangée")
+```
+
+3. Lancer `test_rendu.gd`, puis `scripts/verifier-ville.sh`. La fiche signale des dépassements de 175 secondes sur la suite : prévoir une machine où elle va au bout.
+4. Sur une vraie carte intégrée, sans profil : F2 doit afficher 0. Enregistrer 2, relancer : F2 doit afficher 2.
+
+**Relecture demandée à** : claude, avec Godot. `codex` est écarté de cette tâche dans la fiche.
