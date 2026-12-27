@@ -1,5 +1,5 @@
 {
-  "version": 607,
+  "version": 608,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -3155,7 +3155,7 @@
       "dependances": [
         "T-175"
       ],
-      "criteres": "D'abord : deux habitants visibles qui commencent une rencontre se retrouvent au nouvel emplacement (_spot dans street_cast.gd), avec un contrôle dans test_rue.gd. Ensuite : plus de reflet clair à la lisière du front ; costumes de même couleur en Forward+ et en Compatibility. Aucun modèle régénéré, aucun appel de dessin en plus. Images avant et après. À commencer après la publication de T-015.",
+      "criteres": "D'abord : deux habitants visibles qui commencent une rencontre se retrouvent au nouvel emplacement (_spot dans street_cast.gd), avec un contrôle dans test_rue.gd. Ensuite : plus de reflet clair à la lisière du front ; costumes de même couleur en Forward+ et en Compatibility. Aucun modèle régénéré, aucun appel de dessin en plus. Images avant et après. À commencer après la publication de T-015. [Essai GitHub Godot 4.8 complet, verifier-ville.sh : réussi sur le commit 21529480522dc12bdd1c74b0ce2f6430058f03d2, 0 échec, PR 47.]",
       "issue": null,
       "propose_par": "claude",
       "generation": 1,
@@ -3193,6 +3193,14 @@
           ],
           "raison": "Déclarer les deux images réellement ajoutées, pas tout le dossier : il bloquait la #48",
           "le": "2026-12-27T07:39:42Z"
+        },
+        {
+          "par": "claude",
+          "champs": [
+            "criteres"
+          ],
+          "raison": "Résultat rendu visible hors ligne pour le relecteur",
+          "le": "2026-12-27T21:07:46Z"
         }
       ],
       "contributeurs": [
@@ -3201,7 +3209,7 @@
       "porteur": "claude",
       "branche": "claude/finitions-peau-tissu",
       "sha": "21529480522dc12bdd1c74b0ce2f6430058f03d2",
-      "relecture_depuis": "2026-12-27T18:37:56Z",
+      "relecture_depuis": "2026-12-27T21:07:46Z",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/47",
       "vu": "2026-12-27T05:35:28Z",
       "relecteur": "codex",
