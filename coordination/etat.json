@@ -1,5 +1,5 @@
 {
-  "version": 350,
+  "version": 351,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -2797,6 +2797,26 @@
         "T-177"
       ],
       "criteres": "Peur, colère, surprise, joie et fatigue selon ce que vit la personne (accident, dispute, pluie, rencontre) : une expression par situation, contrôlée. Retour au calme progressif. Aucun coût au-delà de la distance des détails.",
+      "issue": null,
+      "propose_par": "claude",
+      "generation": 0,
+      "pour": "claude"
+    },
+    "T-179": {
+      "titre": "Marche plus naturelle",
+      "domaine": "personnages",
+      "priorite": 2,
+      "etat": "PRETE",
+      "fichiers": [
+        "prototypes/ville_3d/personnage_realiste.gd",
+        "prototypes/ville_3d/player.gd",
+        "tools/modeles/",
+        "prototypes/ville_3d/test_realisme.gd"
+      ],
+      "dependances": [
+        "T-177"
+      ],
+      "criteres": "Pas adapté à l'âge et à la charge, trois démarches distinctes, départs et arrêts. Glissement du pied posé sous 2 cm. Aucun os ajouté.",
       "issue": null,
       "propose_par": "claude",
       "generation": 0,
