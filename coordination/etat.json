@@ -1,5 +1,5 @@
 {
-  "version": 446,
+  "version": 447,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -3652,19 +3652,32 @@
       "priorite": 1,
       "etat": "PRETE",
       "fichiers": [
+        "prototypes/ville_3d/reglages/langues.gd",
         "prototypes/ville_3d/residents/langues.gd",
         "prototypes/ville_3d/residents/data/langues.json",
-        "prototypes/ville_3d/residents/test_langues.gd"
+        "prototypes/ville_3d/residents/test_langues.gd",
+        "prototypes/ville_3d/pricing.gd",
+        "prototypes/ville_3d/residents/pricing.gd"
       ],
       "dependances": [
-        "T-184",
-        "T-196"
+        "T-007"
       ],
       "criteres": "Décision de Merveil : français, anglais, camfranglais, pidgin, ou plusieurs. Langues et aisance dans la fiche de l'habitant, langue sur chaque réplique, choix d'une langue commune, scène jamais bloquée sans langue commune. Profil jamais déduit du nom, du quartier ou du métier. Parts réglables dans F2, présentées comme estimations. Selon docs/PARLER_DOUALA.md.",
       "issue": null,
       "propose_par": "claude",
       "generation": 0,
-      "pour": "claude"
+      "pour": "claude",
+      "precisions": [
+        {
+          "par": "claude",
+          "champs": [
+            "dependances",
+            "fichiers"
+          ],
+          "raison": "Commencée par le fil des habitants, module séparé d'abord",
+          "le": "2026-12-27T08:09:35Z"
+        }
+      ]
     },
     "T-203": {
       "titre": "Délits : témoins, foule, police et fuite",
