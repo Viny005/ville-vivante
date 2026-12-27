@@ -82,6 +82,17 @@ class SaveStore:
         return self.directory / f'slot-{slot}.json', self.directory / f'slot-{slot}.bak'
 
     def save(self, slot, state):
+        self._save(slot, state, mirror=False)
+
+    def save_protected(self, slot, state):
+        """Return False if the primary committed but the extra copy failed.
+
+        Do not repeat the transaction on False. The previous generation is
+        still in .bak. Errors before the primary commit propagate normally.
+        """
+        return self._save(slot, state, mirror=True)
+
+    def _save(self, slot, state, *, mirror):
         path, backup = self.paths(slot)
         validate_state(state, self.runtime)
         raw = json.dumps({'version': 2, 'state': state}, allow_nan=False).encode()
@@ -92,11 +103,23 @@ class SaveStore:
             # Never overwrite an incompatible/corrupt primary implicitly.
             decode(previous, self.runtime)
             atomic_write(backup, previous)
+        # A stale mirror must never supersede a newer .bak after a crash.
+        replica = path.with_suffix('.mirror')
+        replica.unlink(missing_ok=True)
         atomic_write(path, raw)
+        if mirror:
+            try:
+                atomic_write(replica, raw)
+            except OSError:
+                return False
+            return True
 
     def load(self, slot):
         path, backup = self.paths(slot)
         try:
             return decode(read_raw(path), self.runtime), False
         except (OSError, ValueError, RecursionError):
-            return decode(read_raw(backup), self.runtime), True
+            try:
+                return decode(read_raw(path.with_suffix('.mirror')), self.runtime), True
+            except (OSError, ValueError, RecursionError):
+                return decode(read_raw(backup), self.runtime), True
