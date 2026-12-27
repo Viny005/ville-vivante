@@ -89,6 +89,10 @@ func un_vehicule(genre: String, taxi: bool) -> void:
     figure.actualiser()
     check(is_equal_approx(reglage(figure,0,"feux").x,2.2),"feux de stop : "+nom)
     check(is_equal_approx(reglage(figure,0,"angle_roues"),realiste._angle) and realiste._angle>0.0,"roues qui tournent : "+nom)
+    var immobile: Basis = realiste._roues[0].basis
+    v.animate(.3,true)
+    figure.actualiser()
+    check(realiste._roues[0].basis==immobile and is_equal_approx(reglage(figure,0,"angle_roues"),realiste._angle),"aucun travail sur les roues cachées : "+nom)
     realiste.regler_feux(false,true)
     check(is_equal_approx(reglage(figure,0,"feux").x,.6) and (genre=="velo" or reglage(figure,0,"feux").y==5.0),"feux de nuit : "+nom)
     # Au-delà de la distance F2 : même figure, occupants figés, rien d'autre.
@@ -110,6 +114,11 @@ func un_vehicule(genre: String, taxi: bool) -> void:
     reculer(6.0)
     figure.actualiser()
     check(realiste.visible and realiste.racine.visible and realiste.conducteur.visible and not figure.occupants[0].visible,"retour au détail : "+nom)
+    var tournee: Basis = (realiste._roues_repos[0] if Gabarits.deux_roues(genre) else Basis.IDENTITY)*Basis(Vector3.RIGHT,realiste._angle)
+    check(realiste._roues[0].basis!=immobile and realiste._roues[0].basis.is_equal_approx(tournee),"roues à leur angle au retour : "+nom)
+    if genre=="velo":
+        var lecteur: AnimationPlayer = realiste.conducteur.lecteur
+        check(is_equal_approx(realiste._pieces["pedalier"].rotation.x,realiste._pedalage*TAU) and absf(lecteur.current_animation_position-realiste._pedalage*lecteur.current_animation_length)<.001,"jambes et pédales ensemble au retour")
     # Panne : capot ouvert, donc pièces détaillées et leur propre ombre ; feux de détresse.
     reculer(17.0)
     realiste.signaler_panne(true,false)

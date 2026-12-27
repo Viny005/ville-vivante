@@ -49,6 +49,8 @@ Un nouveau conducteur ajouté à `traffic.gd` doit y passer aussi : `test_vehicu
 
 Les figures dérivent des modèles du projet et des personnages déjà décrits dans `modeles/LICENCES.md`, sans nouvelle source.
 
+Côté processeur, les roues, le pédalier et les jambes du cycliste ne sont plus recalculés tant qu'ils sont cachés ; leur angle est repris au retour. Pour les 11 véhicules au loin, `animate` passe de 41 à 26 µs par pas dans le conteneur. C'est la seule partie mesurée, pas la fluidité du jeu.
+
 ## Limites
 
 - La galerie garde toujours le modèle détaillé.

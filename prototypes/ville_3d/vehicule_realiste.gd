@@ -52,6 +52,7 @@ var _vitre: StandardMaterial3D
 var _stop: StandardMaterial3D
 var _phare: StandardMaterial3D
 var _angle := 0.0
+var _braquage := 0.0
 var _nuit := false
 
 static func disponible(modele: String) -> bool:
@@ -240,15 +241,30 @@ func vitre_cassee(zone: StringName) -> bool:
 
 func rouler(distance: float, braquage: float = 0.0) -> void:
     _angle = fmod(_angle+distance/float(gabarit.rayon),TAU)
+    _braquage = braquage
+    if genre=="velo":
+        _pedalage = fposmod(_pedalage+distance/Gabarits.DEVELOPPEMENT_VELO,1.0)
+    if figure==null or not figure.entiere:
+        poser_roues()
+    if Gabarits.deux_roues(genre):
+        if distance>.0005:
+            poser_cycliste()
+        _poser_pied(distance<.0005)
+
+## Roues et pédalier à leur angle du moment. La figure éloignée suit seule cet angle :
+## elle rappelle cette fonction en rendant la main aux pièces.
+func poser_roues() -> void:
     if Gabarits.deux_roues(genre):
         for i in _roues.size():
             _roues[i].basis = _roues_repos[i]*Basis(Vector3.RIGHT,_angle)
         if genre=="velo":
-            _pedaler(distance)
-        _poser_pied(distance<.0005)
+            var tour := _pedalage*TAU
+            _pieces["pedalier"].rotation.x = tour
+            for nom: String in ["pedale_g","pedale_d"]:
+                _pieces[nom].rotation.x = -tour
         return
     for i in _roues.size():
-        _roues[i].basis = Basis(Vector3.UP,braquage if i<2 else 0.0)*Basis(Vector3.RIGHT,_angle)
+        _roues[i].basis = Basis(Vector3.UP,_braquage if i<2 else 0.0)*Basis(Vector3.RIGHT,_angle)
 
 ## Un deux-roues arrêté pose un pied par terre et penche un peu de ce côté.
 func _poser_pied(arrete: bool) -> void:
@@ -260,15 +276,12 @@ func _poser_pied(arrete: bool) -> void:
     else:
         conducteur.jouer(gabarit.pose,.3,0.0 if genre=="velo" else 1.0)
 
-## Pédalier, pédales et jambes du cycliste avancent ensemble. Sur les derniers
-## centimètres avant l'arrêt, rien ne tourne plus que la roue.
-func _pedaler(distance: float) -> void:
-    _pedalage = fposmod(_pedalage+distance/Gabarits.DEVELOPPEMENT_VELO,1.0)
-    var tour := _pedalage*TAU
-    _pieces["pedalier"].rotation.x = tour
-    for nom: String in ["pedale_g","pedale_d"]:
-        _pieces[nom].rotation.x = -tour
-    if distance>.0005 and conducteur!=null and conducteur.lecteur!=null and conducteur.lecteur.current_animation==&"Conduite_velo":
+## Les jambes du cycliste suivent le pédalier. Sur les derniers centimètres avant
+## l'arrêt, rien ne tourne plus que la roue. Rien à faire quand il est figé au loin.
+func poser_cycliste() -> void:
+    if genre!="velo" or figure!=null and figure.figes:
+        return
+    if conducteur!=null and conducteur.lecteur!=null and conducteur.lecteur.current_animation==&"Conduite_velo":
         conducteur.lecteur.seek(_pedalage*conducteur.lecteur.current_animation_length,true)
 
 ## Faisceau de nuit, sans ombre portée pour rester léger.

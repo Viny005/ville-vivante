@@ -70,6 +70,8 @@ func actualiser() -> void:
 
 func _montrer(oui: bool) -> void:
     entiere = oui
+    if not oui:
+        modele.poser_roues()
     modele.racine.visible = not oui
     visible = oui or not modele.est_ouvert()
     cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if oui else GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
@@ -105,6 +107,8 @@ func _figer(oui: bool) -> void:
         # Sans figure préparée, le personnage reste affiché tant que le modèle l'est.
         if personnes[i]!=null and occupants[i].mesh!=null:
             personnes[i].visible = not oui
+    if not oui:
+        modele.poser_cycliste()
     _suivre()
 
 func _suivre() -> void:
