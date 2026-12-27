@@ -71,7 +71,7 @@ func _decode(job: String, kind: String) -> Array:
 
 func set_rain(amount: float) -> void:
     rain = clampf(amount, 0.0, 1.0)
-    felt_rain = clampf(felt_rain, rain, rain+RAIN_SLACK)
+    felt_rain = clampf(felt_rain, rain, rain+RAIN_SLACK) if rain > 0.0 else 0.0
 
 ## Chacun a sa limite : les plus patients restent dehors un peu plus longtemps.
 func rain_limit(id: int) -> float:
@@ -239,7 +239,7 @@ func state_at(id: int, minute: int) -> Dictionary:
     result.activite = activity
     result.nom = info.nom
     result.animation = info.animation
-    result.pose = info.pose
+    result.pose = "parapluie" if result.parapluie else info.pose
     result.dehors = info.dehors
     result.dispo = int(info.dispo)
     return result

@@ -20,6 +20,7 @@ const GREET_DISTANCE := 2.2
 const WITNESS_DISTANCE := 16.0
 const STANDING_SHARE := .65     # part maximale de personnes immobiles
 const WALKERS := ["trajet", "trajet_pluie", "trajet_parapluie", "courses", "courir"]
+const TURN_SECONDS := 3.5       # temps de parole de chacun quand deux amis sont réunis
 const BUMP_DISTANCE := .72
 const SWEEP := 12               # habitants réévalués par image physique
 const SHIRTS := [Color("#8d7454"), Color("#c97d58"), Color("#548476"), Color("#ad8d58"), Color("#5d7790"), Color("#8d687b"), Color("#d9d2c0"), Color("#4c5f86")]
@@ -60,6 +61,7 @@ var _pairs := {}                # "a-b" -> secondes avant de se saluer à nouvea
 var _talk_wait := 0.0
 var _answer := {}               # réponse attendue d'un échange : {"id", "texte", "reste"}
 var _listener := Vector3.INF
+var _beat := 0.0                # secondes de jeu, règle les tours de parole
 var _rescue := {}               # corps -> secondes restantes avant la prise en charge
 
 func setup(simulation: Simulation, current: Standing, minute: int, maximum: int = 14) -> void:
@@ -296,6 +298,7 @@ func tick(delta: float, minute: int, player: CharacterBody3D) -> void:
     if sim == null or delta <= 0.0:
         return
     _minute = minute
+    _beat += delta
     sim.advance(minute)
     for _i in mini(SWEEP, sim.size()):
         _watch(_cursor)
@@ -356,7 +359,8 @@ func _drive(id: int, delta: float, player_position: Vector3) -> void:
         var end_z: float = EDGE*actor.sens if not actor.part else EDGE if body.position.z > 0.0 else -EDGE
         if _is_walker(id) and _present[id].activite == "courir":
             pace = .85
-        if actor.part and absf(player_position.z-end_z) < HIDE_DISTANCE:
+        # Un mètre de marge : le but est atteint un peu avant le bout de la rue.
+        if actor.part and absf(player_position.z-end_z) < HIDE_DISTANCE+1.0:
             end_z = -end_z
         goal = Vector3(signf(body.position.x)*WALK_X, 0, end_z)
         if absf(body.position.z-end_z) < 1.0 and _flat(player_position, body.position) >= HIDE_DISTANCE:
@@ -365,7 +369,6 @@ func _drive(id: int, delta: float, player_position: Vector3) -> void:
         if absf(body.position.z-end_z) < 1.0 and not actor.part:
             actor.sens = -actor.sens   # le joueur regarde : faire demi-tour
     var step := _step(body.position, goal)
-    body.geste_continu = GESTES.get(pose, &"") if step == Vector2.ZERO else &""
     # Un passant bloqué longe l'obstacle par la bande libre au lieu de pousser.
     if step != Vector2.ZERO and body.velocity.length() < .15:
         actor.bloque += delta
@@ -373,15 +376,21 @@ func _drive(id: int, delta: float, player_position: Vector3) -> void:
         actor.bloque = maxf(0.0, actor.bloque-delta*.5)
     if actor.bloque > .8:
         step = Vector2(signf(body.position.x)*WALK_X-body.position.x, signf(step.y)).limit_length(1.0)
+    var mate := _mate(id) if step == Vector2.ZERO and actor.reste == 0.0 else -1
+    if mate >= 0 and _flat(cast[mate].body.position, body.position) >= 2.2:
+        mate = -1
+    if mate >= 0:
+        # Deux amis réunis parlent à tour de rôle ; celui qui écoute se tait.
+        if (int(_beat/TURN_SECONDS)+(0 if id < mate else 1))%2 == 0:
+            pose = "discuter"
+        elif pose == "discuter":
+            pose = "attendre"
+    # Avant drive(), qui transmet le geste au modèle détaillé.
+    body.geste_continu = GESTES.get(pose, &"") if step == Vector2.ZERO else &""
     body.drive(step*pace, 0.0, false, delta, false)
     if step == Vector2.ZERO:
-        var mate := _mate(id) if actor.reste == 0.0 else -1
-        if mate >= 0 and _flat(cast[mate].body.position, body.position) < 2.2:
-            # Deux amis se font face et parlent à tour de rôle.
+        if mate >= 0:
             _face(body, cast[mate].body.global_position)
-            if (int(Time.get_ticks_msec()/3500.0)+(0 if id < mate else 1))%2 == 0:
-                pose = "discuter"
-                body.geste_continu = GESTES.discuter
         elif actor.reste > 0.0 and actor.vers.is_finite():
             _face(body, actor.vers)
         else:

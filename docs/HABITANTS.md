@@ -96,7 +96,7 @@ Depuis le niveau 5, le seul fait d'éviter tout incident ramène à 0 en environ
 
 La nuit hors des lampadaires, la pluie, un mur ou le dos de l'agent empêchent d'être reconnu. Reconnu à chaque ronde, le joueur revient tout de même de 5 à 0. Aucun agent ne blesse le joueur. Ces règles sont fictives.
 
-**Loisirs et relations.** Deux amis réunis se font face et parlent à tour de rôle. Deux proches qui se croisent s'arrêtent parfois. Le joueur entend l'échange à moins de 7 m. Couples, ruptures, amitiés et disputes deviennent des nouvelles (`sim.news(id, jour)`), qu'un habitant ami du joueur raconte (`sim.confidence(id, minute)`), avec ses rendez-vous du jour. Parler à quelqu'un laisse un léger bon souvenir, une fois par jour. Partager son loisir en laisse un plus fort.
+**Loisirs et relations.** Deux amis réunis se font face et parlent à tour de rôle. Deux proches qui se croisent s'arrêtent parfois. Le joueur entend l'échange à moins de 7 m. Couples, ruptures, amitiés et disputes deviennent des nouvelles (`sim.news(id, jour)`), qu'un habitant ami du joueur raconte (`sim.confidence(id, minute)`), avec ses rendez-vous du jour. Parler à quelqu'un laisse un léger bon souvenir, une fois par jour. Partager son loisir en laisse un plus fort. G salue toujours la personne la plus proche, passant, habitant ou agent, à moins de 2,2 m : celle que l'écran nomme.
 
 `snapshot()` contient maintenant une clé facultative `nouvelles`. Un instantané antérieur, sans elle, reste accepté.
 

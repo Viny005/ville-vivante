@@ -30,6 +30,7 @@ func run() -> void:
     world.set_physics_process(false)   # le test fait avancer la rue lui-même
     await rain_in_street()
     await friends_in_street()
+    await greetings()
     await patrols()
     print("BILAN RUE ", passed, " réussis / ", failed, " échecs")
     quit(1 if failed > 0 else 0)
@@ -52,6 +53,7 @@ func rain() -> void:
     check(steady >= covered[2] and steady == range(600).filter(func(id): return sim.state_at(id, noon).raison == "pluie").size(), "une petite variation ne fait pas entrer et sortir les gens")
     sim.set_rain(0.0)
     check(range(600).all(func(id): return sim.state_at(id, noon).raison != "pluie"), "après la pluie, tout reprend")
+    check(sim.felt_rain == 0.0, "une pluie finie ne compte plus dans la suivante")
     sim.set_rain(.9)
     var dry := 0
     var running := 0
@@ -59,6 +61,8 @@ func rain() -> void:
         var state := sim.state_at(id, DAY+7*60+20)
         dry += 1 if state.activite == "trajet_parapluie" else 0
         running += 1 if state.activite == "trajet_pluie" else 0
+    var covered_up := range(600).filter(func(id): return sim.state_at(id, DAY+10*60).parapluie)
+    check(not covered_up.is_empty() and covered_up.all(func(id): return sim.state_at(id, DAY+10*60).pose == "parapluie"), "le bras tient le parapluie, courses comprises (%d)" % covered_up.size())
     check(dry > 0 and running > dry, "certains ont un parapluie, les autres se pressent (%d et %d)" % [dry, running])
     var values: Dictionary = Life.defaults()
     values.parapluies = 1.0
@@ -258,6 +262,52 @@ func friends_in_street() -> void:
     var gap: float = cast._flat(a.position, b.position)
     var toward := Vector2(-sin(a.direction), -cos(a.direction)).dot(Vector2(b.position.x-a.position.x, b.position.z-a.position.z).normalized())
     check(gap > .7 and gap < 1.6 and toward > .9, "deux amis réunis se font face (%.2f m)" % gap)
+    for id in pair:
+        cast.cast[id].body.habiller(cast.modele_pour(cast.sim.resident(id)))
+        cast.cast[id].body.montrer_detail(true)
+    # Assis, puis debout : la même personne parle pendant tout son tour, puis l'autre.
+    for scene in [["boire_un_verre", "assis"], ["discuter_dehors", "discuter"]]:
+        var turns := []
+        for turn in 2:
+            cast._beat = cast.TURN_SECONDS*(turn+.1)
+            for id in pair:
+                cast._present[id].merge({"activite":scene[0], "pose":scene[1]}, true)
+            for _i in 60:
+                for id in pair:
+                    cast._drive(id, 1.0/60.0, player.global_position)
+                await physics_frame
+            turns.append(pair.map(func(id): return cast.cast[id].body.realiste.lecteur.current_animation == &"Conversation"))
+        check(turns[0] != turns[1] and turns.all(func(t): return t[0] != t[1]), "un seul des deux amis parle, à tour de rôle : %s" % scene[0])
+
+## L'invite, la touche G et la personne qui répond doivent toujours s'accorder.
+func greetings() -> void:
+    var player = world.actor()
+    var patrol = world.patrol
+    for body in world.everyone():
+        if body != player:
+            body.position = Vector3(-6.35, .12, 60)
+    player.position = Vector3(6.35, .12, 0)
+    patrol._enter(player.position)
+    var agent: CharacterBody3D = patrol.people[0]
+    var passer: CharacterBody3D = world.pedestrians.par_id.joel
+    var local: CharacterBody3D = world.residents.people[0]
+    world.social_time = 0.0
+    var answers := []
+    for order in [[passer, agent, local], [local, agent, passer], [agent, passer, local]]:
+        for i in 3:
+            order[i].position = player.position+Vector3(0, 0, [1.0, 1.6, 2.1][i])
+        await physics_frame
+        world.update_hud()
+        var shown: String = world.social_label.text.get_slice("\n", 0)
+        var reply: String = world.greet_nearby()
+        answers.append(shown == "G   Saluer "+str(order[0].identity) and reply.begins_with(str(order[0].identity)))
+    check(answers == [true, true, true], "G salue la personne affichée, la plus proche %s" % [answers])
+    passer.position.z = 40
+    local.position.z = 40
+    agent.position = player.position+Vector3(0, 0, 2.4)
+    world.update_hud()
+    check(world.person_nearby() == null and world.greet_nearby().is_empty() and not world.social_label.text.contains("Saluer"), "hors de portée, ni invite ni salut")
+    patrol._leave(patrol.agents[0])
 
 func patrol_for(seconds: float, minute: int, moving: bool = false) -> void:
     for _i in int(seconds*60.0):

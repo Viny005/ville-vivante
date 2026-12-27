@@ -251,6 +251,29 @@ func switch_person() -> void:
     update_camera(0)
     update_hud()
 
+## Personne la plus proche à portée de salut, tous groupes confondus. L'invite
+## affichée et la touche G s'en servent toutes les deux.
+func person_nearby() -> CharacterBody3D:
+    var at := actor().global_position
+    var found: CharacterBody3D
+    for group in [pedestrians,residents,patrol]:
+        var body: CharacterBody3D = group.nearest(at)
+        if body!=null and (found==null or _flat_gap(at,body)<_flat_gap(at,found)):
+            found = body
+    return found
+
+static func _flat_gap(at: Vector3, body: CharacterBody3D) -> float:
+    return Vector2(at.x-body.global_position.x,at.z-body.global_position.z).length()
+
+func greet_nearby() -> String:
+    var body := person_nearby()
+    if body==null:
+        return ""
+    var at := actor().global_position
+    if patrol.people.has(body):
+        return patrol.greet(at,standing)
+    return pedestrians.greet(at) if pedestrians.people.has(body) else residents.greet(at)
+
 func action_use() -> void:
     if mission.stage == "incoming" and phone_open:
         mission.accept(player_index)
@@ -281,11 +304,7 @@ func read_actions() -> void:
     if Input.is_action_just_pressed("encounter_decline"):
         answer_encounter("declined")
     if Input.is_action_just_pressed("greet"):
-        var reply: String = patrol.greet(actor().global_position,standing)
-        if reply.is_empty():
-            reply = pedestrians.greet(actor().global_position)
-        if reply.is_empty():
-            reply = residents.greet(actor().global_position)
+        var reply := greet_nearby()
         if not reply.is_empty():
             social_reply = reply
             social_time = 4.0
@@ -666,11 +685,7 @@ func update_hud() -> void:
     district_label.text = " · ".join(alerts)
     contact_label.text = mission.textes.contact
     message_label.text = mission.note
-    var nearby = pedestrians.nearest(actor().global_position,2.2)
-    if nearby == null:
-        nearby = residents.nearest(actor().global_position,2.2)
-    if nearby == null:
-        nearby = patrol.nearest(actor().global_position,2.2)
+    var nearby := person_nearby()
     if not encounters.pending.is_empty() and not phone_open:
         social_label.text = str(encounters.pending.speaker)+" : "+str(encounters.pending.line)+ "\nH  Répondre   •   N  Décliner   •   Continuer librement"
     elif social_time > 0.0:
