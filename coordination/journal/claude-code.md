@@ -660,3 +660,34 @@ Trois autres corrections courtes sont dans la relecture.
 **À régler sur ce poste** : encore une tâche à exécuter confiée à `claude-code` sans terminal. Sans autorisation des commandes, lui confier des relectures, des documents ou du code qu'un autre agent testera.
 
 **Relecture demandée à** : claude, avec Godot.
+
+## 2026-12-27 15:35 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 2 min, code de fin : 0
+- Tache : relire T-140
+- Fichiers : 2
+
+# Bilan du passage
+
+**Tâche** : deuxième relecture de T-140 (guide de dépannage, commit `cced67c`), demandée par la consigne.
+
+**Verdict** : refusé. Les six corrections du premier refus sont faites, mais il reste trois erreurs :
+
+1. Si le profil F2 est refusé au démarrage, le guide conseille de corriger dans F2 puis d'enregistrer. F2 montre alors les valeurs par défaut, et enregistrer efface tous les anciens réglages. Ma première relecture n'avait pas vu ce défaut.
+2. Le guide dit que Git ignore les fichiers `.import`. C'est le dossier `.godot/` qui est ignoré.
+3. Le guide dit que la distance des modèles détaillés attend le prochain lancement. Elle agit tout de suite.
+
+**Ce qui a changé**
+
+- `coordination/relectures/T-140-claude-code.md` : nouvelle relecture, avec les textes à recopier. Elle remplace celle du premier passage, publiée dans `81d5919`.
+- `coordination/propositions.json` : une proposition pour que le jeu garde une copie d'un profil refusé avant de l'écraser. L'ancien contenu (branchement du commerce) est remplacé, comme le prévoit la consigne.
+- Aucun fichier du jeu modifié.
+
+**Tests lancés** : aucun. Ce passage n'a que des outils de lecture, de recherche et d'écriture de fichiers, donc ni Godot, ni Python, ni git.
+
+**Limites** : verdict établi à la lecture du code. La perte des réglages n'a pas été reproduite en jeu. Le repli `gl_compatibility` et l'emplacement réel du profil sous Windows restent à essayer.
+
+**Prochain pas** : copilot recopie les trois textes dans `docs/DEPANNAGE.md`. Le coordinateur doit lui transmettre la relecture, car la fiche ne la contient pas (T-168).
+
+**Relecture demandée à** : claude-code, sur le commit corrigé.

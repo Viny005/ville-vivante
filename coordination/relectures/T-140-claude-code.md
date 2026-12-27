@@ -1,131 +1,105 @@
-# Relecture de T-140, guide de dépannage
+# Relecture de T-140, guide de dépannage (deuxième passage)
 
-- Branche : `devin/local`
-- Commit relu : `689e567c64210dee8241948d5b40f8b6af12bbf5`
+- Branche : `copilot/local`
+- Commit relu : `cced67cbca318c2c61742142b01ab1e3cd9c7663`
 - Relecteur : claude-code, le 27 décembre 2026
-- **Verdict : refusé.** Le guide est bien organisé et la plupart des citations sont exactes. Mais une cause présentée comme vérifiée est fausse, et plusieurs solutions ne peuvent pas marcher. Les textes corrigés sont fournis plus bas.
+- Relecture précédente : refus de `689e567`, publiée dans `81d5919`
+- **Verdict : refusé.** Les six corrections demandées sont faites. Mais un conseil du guide fait perdre au joueur tous ses réglages, et deux affirmations sont fausses. Trois textes à recopier suffisent.
 
 ## Méthode
 
-Lecture de `docs/DEPANNAGE.md`, puis comparaison avec le code et les documents du même commit. Les chemins du code partent de `prototypes/ville_3d/`.
+Lecture de `docs/DEPANNAGE.md`, comparé au code du même commit. Les chemins du code partent de `prototypes/ville_3d/`.
 
-**Aucun test n'a été lancé** : ce passage n'avait pas de terminal. Les commandes du guide n'ont donc pas été exécutées. La livraison ne modifie aucun fichier du jeu.
+**Aucun test n'a été lancé** : ce passage n'avait pas de terminal. Les commandes du guide n'ont pas été exécutées.
 
-## Critère de la fiche
+## Suivi du premier refus
 
-| Sujet | Symptôme | Cause vérifiée | Solution |
-|---|---|---|---|
-| Import | oui | oui | oui |
-| Godot absent | trop vague (point 6) | oui | oui |
-| Écran noir | oui | **une fausse, une mal décrite** (points 1 et 2) | **une impossible** (point 2) |
-| Lenteur | oui | oui, sauf remarque 3 | **la première ne change rien** (point 3) |
-| Réglages F2 perdus | oui | oui | oui, avec un bouton et un renvoi à corriger (points 4 et 5) |
+| Point | État |
+|---|---|
+| 1. Exposition jamais à 0 | corrigé |
+| 2. Départ à 11 h 42, heure non réglable | corrigé |
+| 3. Qualité 0, halo en pourcentage | corrigé |
+| 4. Noms des boutons de rétablissement | corrigé |
+| 5. C4 devenu C5 | corrigé |
+| 6. Symptôme de « Godot absent » | corrigé |
 
 ## Corrections demandées
 
-1. **L'exposition ne peut pas être à 0** (§3, lignes 89-90). Son minimum est 50 % (`rendu.gd:15`). Un profil qui contient 0 est refusé en entier (`rendu.gd:73-74`, `game_config.gd:110-112`) et le jeu garde les valeurs par défaut. La saturation peut être à 0, mais elle donne une image en gris, pas un écran noir. Aucun des deux n'explique donc le symptôme.
-2. **La nuit n'explique pas un écran noir au lancement, et on ne peut pas avancer l'heure** (§3, lignes 85-88 et 101-102). Chaque lancement commence à 11 h 42 (`world.gd:22`, 702 minutes) et l'heure n'est pas enregistrée. Aucune touche ni aucun réglage F2 ne choisit l'heure. La vraie solution est simple : relancer le jeu.
-3. **La première solution contre la lenteur ne change rien** (§4, lignes 134-137). La qualité 1 est déjà la valeur par défaut (`rendu.gd:12`). Il faut descendre à **0 (basse)**, jamais cité : ce niveau coupe la lumière indirecte, les reflets d'écran, la brume volumétrique et le MSAA, et réduit les ombres (`rendu.gd:361,372,375,389-391,402`). À la ligne 142, « décocher Halo » est impossible : c'est un pourcentage, à mettre à 0 (`rendu.gd:18,385`).
-4. **Le bouton « Rétablir les réglages par défaut » n'existe pas** (§5, lignes 157-158). L'atelier affiche « Rétablir cette page » et « Tout rétablir » (`config_editor.gd:105-106`). L'erreur vient de `docs/CONFIGURATION_ET_EVENEMENTS.md:17`, qui est dépassé sur ce point.
-5. **C4 est devenu C5** (§5, lignes 179 et 195). C'était juste à ce commit, mais l'audit accepté ensuite (T-135, `5ced54f`) classe l'enregistrement des réglages en C5. C4 y désigne le Carnet. Citer le sujet plutôt que le numéro évite que cela se reproduise.
-6. **« Godot absent » n'a pas de symptôme reconnaissable** (§2, ligne 45). « Impossible de lancer le jeu 3D » ne permet pas de distinguer un Godot non installé d'un Godot installé mais absent du PATH, un cas courant sous Windows.
+1. **Le conseil sur un profil invalide efface les réglages du joueur** (§3, lignes 117-119 ; §5, lignes 177-179). Quand le profil est refusé au démarrage, le jeu garde les valeurs par défaut (`game_config.gd:21-22,150-154`). F2 affiche donc ces valeurs, pas celles du fichier (`world.gd:566-568`) : il n'y a rien à y corriger. « Enregistrer » remplace alors tout l'ancien fichier par ces valeurs (`world.gd:586`, `game_config.gd:195-206`). « L'atelier garde les réglages valides » est faux aussi, et contredit le §5.
+
+   Ce défaut existait déjà en partie dans la version précédente, et ma première relecture ne l'avait pas vu.
+
+2. **Les fichiers `.import` ne sont pas ignorés par Git** (§1, lignes 14-15). `.gitignore:1` contient `.godot/`. Aucune règle ne vise les `.import`, et ils sont présents dans la copie du commit, par exemple `materiaux/beton_couleur.jpg.import`. C'est le dossier `.godot/`, avec les ressources importées, qui manque après un clonage.
+
+3. **La distance des modèles détaillés agit tout de suite** (§4, lignes 142-145). Elle est relue pendant la partie (`world.gd:149-155`) et rien n'est reconstruit au lancement suivant. Le guide se contredit d'ailleurs à la ligne 152. Seul « Bâtiments et arbres détaillés », dans « Rue et enseignes », attend le prochain lancement (`config_editor.gd:573`). Les noms des réglages sont aussi à corriger.
 
 ## Textes à recopier
 
-### Point 1 : remplacer les lignes 89-92
+### Point 1
+
+Remplacer les lignes 117-119 par :
 
 ```md
-- **Réglages graphiques** : ils peuvent assombrir ou ternir l'image, pas la
-  rendre noire. L'exposition descend au plus à 50 % (`rendu.gd:15`) et une
-  saturation à 0 donne une image en gris (`rendu.gd:17`). Un profil hors de
-  ces limites est refusé en entier (voir §5).
+3. Si F2 affiche une erreur de profil dès son ouverture, ne pas enregistrer :
+   suivre d'abord le **§5**, « Profil refusé au démarrage ».
 ```
 
-### Point 2 : remplacer les lignes 85-88
+Remplacer les lignes 177-179 par :
 
 ```md
-- **Nuit dans le jeu** : chaque lancement commence à 11 h 42
-  (`world.gd:22`). La nuit n'explique donc pas un écran noir au lancement.
-  Avec la durée par défaut, une journée par heure réelle, elle tombe après
-  environ un quart d'heure de jeu. Une coupure de courant éteint aussi les
-  lampadaires de son secteur (`docs/CONFIGURATION_ET_EVENEMENTS.md`).
+5. Si un message refuse une valeur au moment d'enregistrer, corriger le
+   réglage nommé, puis enregistrer de nouveau. Rien n'a été écrit entre-temps.
+
+### Profil refusé au démarrage
+
+Un seul réglage hors limites fait refuser tout le fichier. Le jeu démarre
+alors avec les valeurs par défaut, et F2 affiche l'erreur avec ces valeurs,
+pas avec les vôtres. **Ne pas appuyer sur « Enregistrer »** : l'ancien fichier
+serait remplacé et vos réglages perdus.
+
+1. Noter le message, fermer l'atelier sans appliquer et quitter le jeu.
+2. Copier `ville_vivante_config.json` ailleurs (dossier indiqué plus bas).
+3. Dans le fichier d'origine, corriger la valeur nommée par le message, puis
+   relancer le jeu. Les pourcentages de la page « Graphismes » y sont écrits
+   en fraction : 50 % s'écrit `0.5`.
+4. Si le fichier est illisible ou l'erreur introuvable, le renommer et repartir
+   des valeurs par défaut, comme ci-dessous.
 ```
 
-et les lignes 101-104 :
+### Point 2 : remplacer les lignes 13-15
 
 ```md
-3. Si l'image s'est assombrie en cours de partie, lire l'heure affichée. La
-   nuit, attendre le matin ou relancer le jeu, qui repart à 11 h 42 (la
-   partie en cours n'est pas sauvegardée). Aucun réglage ne choisit l'heure.
-4. Si l'image est seulement trop sombre ou grise : F2 → « Graphismes » →
-   « Rétablir cette page », puis « Enregistrer ».
+**Cause vérifiée** : le dépôt doit être importé une première fois avec Godot
+4.8. Le dossier `.godot/`, qui contient les ressources importées, est ignoré
+par Git (`.gitignore:1`) : il manque après un clonage et Godot le recrée.
 ```
 
-### Point 3 : remplacer les lignes 134-137
+### Point 3 : remplacer les lignes 142-145
 
 ```md
-1. Page « Graphismes » : mettre « Qualité graphique » sur **0 (basse)**. La
-   valeur par défaut est déjà 1 (moyenne). Le niveau 0 coupe la lumière
-   indirecte, les reflets d'écran et la brume volumétrique, et réduit les
-   ombres (`rendu.gd:356-406`). Baisser ensuite « Résolution interne (%) »,
-   de 77 par défaut à 60 par exemple (minimum 50).
-```
-
-et les lignes 142-143 :
-
-```md
-4. Pour rester en qualité 1 : page « Graphismes », décocher « Reflets de la
-   rue dans l'eau et les vitres » et mettre « Halo autour des lumières (%) »
-   à 0. En qualité 0, les reflets d'écran sont déjà coupés.
-```
-
-### Point 4 : remplacer la phrase des lignes 157-158
-
-```md
-« Rétablir cette page » et « Tout rétablir » préparent seulement un
-brouillon : il faut encore enregistrer (`config_editor.gd:105-106`).
-```
-
-### Point 5 : remplacer « classé C4 » (ligne 179) et « la correction C4 » (ligne 195)
-
-```md
-classé « persistance des réglages » (C5)
-```
-
-```md
-la correction « persistance des réglages » (C5)
-```
-
-### Point 6 : remplacer la ligne 45
-
-```md
-**Symptôme** : le terminal répond que `godot` n'est pas reconnu ou est
-introuvable, ou Windows ne sait pas avec quoi ouvrir `project.godot`.
-
-Si Godot est déjà téléchargé, il n'est sans doute pas dans le PATH : donner
-son chemin complet. Dans PowerShell :
-
-`& "C:\chemin\vers\Godot.exe" --path prototypes/ville_3d`
+3. Baisser « Densité du feuillage (%) » (page « Graphismes ») et « Distance
+   d'affichage des modèles détaillés (m) » (page « Modèles détaillés »), de 40
+   par défaut (`reglages_visuels.gd:13`). Au-delà de cette distance, des
+   silhouettes simples les remplacent. L'effet est immédiat après
+   enregistrement.
 ```
 
 ## Remarques non bloquantes
 
-1. **`--rendering-method gl_compatibility` n'a pas été essayé.** Le bilan de devin dit que le guide le déclare, mais le guide ne le dit pas. L'ajouter à la solution 2 du §3. « La cause la plus fréquente hors du projet » (ligne 100) n'a pas de source : écrire « une cause possible ».
-2. **`verifier-ville.sh` ne passe pas `--verify` à tous les tests** (ligne 175). Ceux qui n'ouvrent pas la scène principale s'en passent. Le conseil le plus sûr est de lancer ce script, ou d'ajouter `-- --verify` à tout test lancé seul.
-3. **« Le levier le plus efficace »** (lignes 126-127) n'est pas mesuré, comme le rappelle le guide lui-même quelques lignes plus haut. FSR 2 est actif à toute échelle en Forward+ (`rendu.gd:397-400`), pas seulement sous 100 %.
-4. **Dossier du profil** (ligne 162) : le nom est connu, autant l'écrire. D'après `project.godot:4`, ce serait `%APPDATA%\Godot\app_userdata\Ville Vivante - Akwa en 3D`. À confirmer sur une vraie machine.
-5. **Supprimer le profil efface tous les réglages** (§3, solution 5, et §5, solution 2). Conseiller plutôt de le renommer, pour pouvoir le remettre.
+1. **Trois phrases sont difficiles à comprendre** et peuvent être supprimées : « Revenir à l'opération précédente dès que sa version est vérifiable » (lignes 50-51), « Les doubles lignes de commande… » (lignes 68-69) et « N'écrasez pas un profil plus rapide que nécessaire » (lignes 152-153). Pour la dernière, garder seulement « Changer un réglage à la fois pour comparer ».
+2. **Le paragraphe C4/C5** (lignes 195-197) n'aide pas un joueur, et l'audit cité n'est pas dans cette branche. À supprimer.
+3. **« Solutions vérifiées »** (ligne 109) : le repli `gl_compatibility` n'a pas été exécuté, d'après le bilan de l'auteur. Écrire « Solutions », et préciser que ce repli n'a pas été essayé.
 
 ## Points vérifiés et exacts
 
-- Import : `.gitignore:1`, commande identique au README, durée annoncée par `docs/MODE_EMPLOI.md` §1.
-- Pas de `export_presets.cfg` à ce commit ; alternative `Akwa.html` conforme au README.
-- `project.godot:12,14` ; repli hors Forward+ (`rendu.gd:90-91,348`).
-- Distance de 40 m (`reglages_visuels.gd:13`), limites de 0 à 150 m, bâtiments détaillés au prochain lancement.
-- Profil : emplacement, lecture au démarrage, refus d'un profil invalide avec message dans l'atelier (`world.gd:567-568`), limite de 256 000 octets, migration des versions 1 et 2.
-- Écran « Réglages » non enregistré : confirmé par `docs/CONFIGURATION_ET_EVENEMENTS.md:72`.
+- Commande d'import identique au README ; `project.godot:12,14` ; nom du dossier de profil tiré de `project.godot:4`.
+- Départ à 702 minutes (`world.gd:22`) et rythme par défaut d'une journée par heure.
+- Qualité, résolution interne, exposition, saturation, halo et reflets (`rendu.gd:12-18,30,356-406`).
+- Limite de 256 000 octets et migration des versions 1 et 2 (`game_config.gd:49-80,185`).
+- `test_rendu.gd -- --verify` et usage de `GODOT` (`scripts/verifier-ville.sh:5,32`).
 
 ## Limites de cette relecture
 
-- Seul `docs/DEPANNAGE.md` est jugé. `docs/ACCESSIBILITE.md`, dans le même diff, relève de T-135.
-- Le comportement de Godot sans Vulkan et l'emplacement réel de `user://` n'ont pas été vérifiés sur une machine.
+- Seul `docs/DEPANNAGE.md` est jugé. Les autres documents du diff relèvent d'autres tâches.
+- La perte des réglages est établie en lisant le code, pas reproduite dans le jeu.
+- Le repli graphique et l'emplacement réel du profil restent à essayer sur une machine.

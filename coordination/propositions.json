@@ -1,9 +1,9 @@
 [
   {
-    "titre": "Brancher le commerce accessible dans la rue d'Akwa",
-    "domaine": "architecture",
-    "fichiers": ["prototypes/ville_3d/world.gd", "prototypes/ville_3d/monde_interface.gd", "prototypes/ville_3d/reglages/registre.gd", "scripts/verifier-ville.sh"],
-    "criteres": "Appliquer les ajouts écrits dans prototypes/ville_3d/interieurs/README.md, après réussite de interieurs/test_interieurs.gd (T-128). La page F2 « Commerce avec intérieur » s'affiche et s'enregistre, un appui sur E ne sert qu'une fois, la pluie ne tombe pas dans la boutique, suite complète réussie avec le nouveau test",
+    "titre": "Ne pas écraser un profil F2 refusé au démarrage",
+    "domaine": "interface",
+    "fichiers": ["prototypes/ville_3d/game_config.gd", "prototypes/ville_3d/world.gd", "prototypes/ville_3d/test_config.gd"],
+    "criteres": "Aujourd'hui, un profil refusé au démarrage laisse les valeurs par défaut dans F2, et Enregistrer remplace tout l'ancien fichier. Attendu : avant ce premier enregistrement, l'ancien fichier est copié sous un autre nom et l'atelier l'indique. Test avec un profil hors limites et un fichier illisible : la copie est identique à l'original. Suite complète réussie. game_config.gd est réservé par T-015 : à faire avec cette tâche ou après elle",
     "pour": "claude"
   }
 ]
