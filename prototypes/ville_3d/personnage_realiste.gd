@@ -42,6 +42,14 @@ var moiteur := 0.0
 var _sueur := 0.0
 var _pluie := 0.0
 var _peaux: Array[MeshInstance3D] = []
+## Bout des tresses : il suit la tête avec un peu de retard, comme au bout d'un ressort.
+const RAPPEL := 42.0
+const FROTTEMENT := 5.5
+const ECART_MAX := .05
+var _nattes: Array[MeshInstance3D] = []
+var _bout := Vector3.INF
+var _elan := Vector3.ZERO
+var _penche := Vector3.ZERO
 var stature := 1.0
 ## Uniforme scolaire ou de patrouille : mêmes couleurs pour tous.
 const UNIFORMES := ["junior_ecolier","mireille_ecoliere","lyceen_boris","lyceenne_aicha","patrouille_femme","patrouille_homme"]
@@ -72,6 +80,8 @@ func installer(modele: String) -> bool:
             var matiere := maille.mesh.surface_get_material(i) as BaseMaterial3D
             if matiere!=null and matiere.resource_name.ends_with("_peau"):
                 _peaux.append(maille)
+            if matiere!=null and matiere.resource_name.ends_with("_nattes"):
+                _nattes.append(maille)
             if diffusion and matiere!=null and matiere.resource_name.ends_with("_peau"):
                 # Lumière qui diffuse sous la peau, propre à Forward+.
                 matiere.subsurf_scatter_enabled = true
@@ -126,6 +136,29 @@ func transpirer(delta: float, allure: float, chaleur: float, pluie: float) -> vo
     moiteur = voulue
     for peau in _peaux:
         peau.set_instance_shader_parameter(&"moiteur",moiteur)
+
+func balancer(delta: float) -> void:
+    var camera := get_viewport().get_camera_3d()
+    var force: float = Matieres.valeurs.balancement if Matieres.valeurs.actif else 0.0
+    var loin: bool = camera!=null and camera.global_position.distance_squared_to(global_position)>pow(Matieres.valeurs.distance_details*2.0,2.0)
+    var tete := hauteur_yeux()
+    if force==0.0 or loin or not _bout.is_finite() or _bout.distance_squared_to(tete)>1.0:
+        # Personne lointaine, déplacée d'un coup ou réglage coupé : tresses au repos.
+        _bout = tete
+        _elan = Vector3.ZERO
+    var pas := minf(delta,.06)
+    _elan += ((tete-_bout)*RAPPEL-_elan*FROTTEMENT)*pas
+    _bout += _elan*pas
+    var ecart := (_bout-tete)*.16*force
+    ecart.y *= .3
+    var penche := squelette.global_basis.inverse()*ecart.limit_length(ECART_MAX)
+    penche.z = maxf(penche.z,-.012)   # au freinage, le dos retient les tresses
+    # Moins d'un millimètre d'écart ne se voit pas.
+    if penche.distance_squared_to(_penche)<1e-6 and not (penche==Vector3.ZERO and _penche!=Vector3.ZERO):
+        return
+    _penche = penche
+    for natte in _nattes:
+        natte.set_instance_shader_parameter(&"balancement",_penche)
 
 func _creer_telephone() -> void:
     var main := BoneAttachment3D.new()
@@ -298,6 +331,8 @@ func exprimer(nom: StringName, force: float = 1.0) -> void:
 func _process(delta: float) -> void:
     if _visages.is_empty() or not is_visible_in_tree():
         return
+    if not _nattes.is_empty():
+        balancer(delta)
     _clin -= delta
     if _clin<-DUREE_CLIN:
         _clin = randf_range(2.0,6.0)
