@@ -1,5 +1,5 @@
 {
-  "version": 686,
+  "version": 687,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -4834,7 +4834,7 @@
       "dependances": [
         "T-219"
       ],
-      "criteres": "Fluidité de la première version. Quatre niveaux automatiques dans la figure éloignée de chaque véhicule, ombres comprises : image de la rue de départ 3 161 000 puis 2 452 000 triangles. Le second niveau séparé n'a pas été nécessaire. PR 64 posée sur la PR 62 : relire seulement 876cd25, qui modifie aussi vehicules_loin/, tenu par T-200 (même porteur). Images par seconde non mesurées.",
+      "criteres": "Fluidité de la première version. Quatre niveaux automatiques dans la figure éloignée de chaque véhicule, ombres comprises : image de la rue de départ 3 161 000 puis 2 452 000 triangles. Le second niveau séparé n'a pas été nécessaire. PR 64 posée sur la PR 62 : relire seulement 876cd25, qui modifie aussi vehicules_loin/, tenu par T-200 (même porteur). Images par seconde non mesurées. [Essai GitHub Godot 4.8 complet, verifier-ville.sh : réussi sur le commit 876cd258b73f92a7f1332898ff7b02162035889c, 0 échec, PR 64.]",
       "issue": null,
       "propose_par": "claude",
       "generation": 1,
@@ -4862,10 +4862,18 @@
           ],
           "raison": "Fichiers réels de la PR 64",
           "le": "2026-12-27T22:43:04Z"
+        },
+        {
+          "par": "claude",
+          "champs": [
+            "criteres"
+          ],
+          "raison": "Codex relit hors réseau : résultat de l'essai GitHub recopié",
+          "le": "2026-12-27T23:07:29Z"
         }
       ],
       "sha": "876cd258b73f92a7f1332898ff7b02162035889c",
-      "relecture_depuis": "2026-12-27T22:43:04Z",
+      "relecture_depuis": "2026-12-27T23:07:29Z",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/64",
       "relecteur": "chatgpt"
     },
