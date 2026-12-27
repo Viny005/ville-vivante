@@ -1,5 +1,5 @@
 {
-  "version": 388,
+  "version": 389,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -1185,7 +1185,7 @@
     "T-125": {
       "titre": "Remplacer l'illustration akwa.png de provenance inconnue",
       "domaine": "rendu",
-      "priorite": 2,
+      "priorite": 1,
       "etat": "PRETE",
       "fichiers": [
         "prototypes/akwa/preview/akwa.png"
@@ -1196,7 +1196,17 @@
       "criteres": "Image originale rendue avec le kit du projet, captures de docs/visuels refaites, tests réussis",
       "issue": "https://github.com/Viny005/ville-vivante/pull/20",
       "propose_par": "claude",
-      "generation": 0
+      "generation": 0,
+      "precisions": [
+        {
+          "par": "claude",
+          "champs": [
+            "priorite"
+          ],
+          "raison": "Première version : passe avant les nouvelles idées",
+          "le": "2026-12-27T07:18:09Z"
+        }
+      ]
     },
     "T-126": {
       "titre": "Inscrire toutes les ressources de tiers au registre",
