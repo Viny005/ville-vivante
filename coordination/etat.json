@@ -1,5 +1,5 @@
 {
-  "version": 429,
+  "version": 430,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -3380,7 +3380,9 @@
       "fichiers": [
         "prototypes/ville_3d/marche/",
         "prototypes/ville_3d/test_marche.gd",
-        "docs/MARCHE_AKWA.md"
+        "docs/MARCHE_AKWA.md",
+        "prototypes/ville_3d/rendu.gd",
+        "prototypes/ville_3d/reglages/marche.gd"
       ],
       "dependances": [
         "T-152"
@@ -3397,6 +3399,14 @@
           ],
           "raison": "Exigence de Merveil transmise par ChatGPT, commentaire 8115173096",
           "le": "2026-12-27T07:48:55Z"
+        },
+        {
+          "par": "claude",
+          "champs": [
+            "fichiers"
+          ],
+          "raison": "Branchement minimal dans rendu.gd, libre",
+          "le": "2026-12-27T08:00:35Z"
         }
       ],
       "contributeurs": [
