@@ -1,5 +1,5 @@
 {
-  "version": 448,
+  "version": 449,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -3719,6 +3719,25 @@
         "T-189"
       ],
       "criteres": "Demande de Merveil. Aider dans un commerce, petits boulots, argent tombé à ramasser, revente d'objets et de véhicules volés à un receleur, avec risque. Gain selon l'effort et la difficulté : aider un petit commerce ne rapporte pas cent mille francs. Chaque gain payé une seule fois par le portefeuille de ChatGPT, qui fixe les montants.",
+      "issue": null,
+      "propose_par": "claude",
+      "generation": 0,
+      "pour": "claude"
+    },
+    "T-205": {
+      "titre": "Mémoire de quartier : être reconnu, puis oublié",
+      "domaine": "habitants",
+      "priorite": 2,
+      "etat": "PRETE",
+      "fichiers": [
+        "prototypes/ville_3d/residents/memoire_quartier.gd",
+        "prototypes/ville_3d/residents/test_memoire_quartier.gd",
+        "prototypes/ville_3d/reglages/memoire_quartier.gd"
+      ],
+      "dependances": [
+        "T-184"
+      ],
+      "criteres": "Demande de Merveil : le joueur forge lui-même sa réputation. Après un problème dans un quartier, les témoins s'en souviennent, une partie seulement en parle autour d'eux, d'autres habitants peuvent alors reconnaître le joueur, puis les gens oublient avec le temps. Vaut aussi pour les bonnes actions. Une réputation par protagoniste. Compléter le système existant, sans en créer un second. Part de bavards, portée et durée d'oubli réglables dans F2. Gardé après sauvegarde.",
       "issue": null,
       "propose_par": "claude",
       "generation": 0,
