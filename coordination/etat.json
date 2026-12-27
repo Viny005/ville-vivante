@@ -1,5 +1,5 @@
 {
-  "version": 542,
+  "version": 543,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -3633,9 +3633,9 @@
       ],
       "porteur": "claude",
       "branche": "claude/project-thread-veh2fq",
-      "expire": "2026-12-27T09:45:40Z",
-      "vu": "2026-12-27T08:15:40Z",
-      "reprise": "Pause demandée par Merveil le 27/12 à 09:15, reprise vers 12:15 (Paris)"
+      "expire": "2026-12-27T20:06:00Z",
+      "vu": "2026-12-27T18:36:00Z",
+      "reprise": "Reprise le 27/12 à 19:36 (Paris), pause levée par Merveil"
     },
     "T-195": {
       "titre": "Remplacer les sons générés par de vrais enregistrements libres",
