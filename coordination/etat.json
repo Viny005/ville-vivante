@@ -1,5 +1,5 @@
 {
-  "version": 375,
+  "version": 376,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -1522,7 +1522,7 @@
       "titre": "Animaux de rue et oiseaux",
       "domaine": "rendu",
       "priorite": 2,
-      "etat": "RESERVEE",
+      "etat": "EN_REVUE",
       "fichiers": [
         "prototypes/ville_3d/animaux/",
         "docs/ANIMAUX_DE_RUE.md"
@@ -1550,8 +1550,11 @@
       ],
       "porteur": "claude",
       "branche": "claude/animaux-de-rue",
-      "expire": "2026-12-27T08:36:32Z",
-      "vu": "2026-12-27T07:06:32Z"
+      "vu": "2026-12-27T07:17:34Z",
+      "sha": "8955d1294bda920f93b27cecdccdfdb09da2625b",
+      "relecture_depuis": "2026-12-27T07:17:34Z",
+      "preuve": "https://github.com/Viny005/ville-vivante/pull/49",
+      "relecteur": "antigravity"
     },
     "T-139": {
       "titre": "Lexique français et camfranglais du jeu",
