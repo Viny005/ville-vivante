@@ -1,5 +1,5 @@
 {
-  "version": 559,
+  "version": 560,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -3835,7 +3835,9 @@
         "docs/VEHICULES_CAMEROUN.md",
         "tools/vehicules/",
         "prototypes/ville_3d/gabarits.gd",
-        "prototypes/ville_3d/reglages/modeles_vehicules.gd"
+        "prototypes/ville_3d/reglages/modeles_vehicules.gd",
+        "prototypes/ville_3d/traffic.gd",
+        "docs/visuels/vehicules-cameroun/"
       ],
       "dependances": [
         "T-155"
@@ -3861,6 +3863,14 @@
           ],
           "raison": "Caractéristiques par modèle, petite voiture de ville",
           "le": "2026-12-27T18:46:05Z"
+        },
+        {
+          "par": "claude",
+          "champs": [
+            "fichiers"
+          ],
+          "raison": "Conduite propre à chaque modèle ; fichier libre",
+          "le": "2026-12-27T18:54:05Z"
         }
       ],
       "contributeurs": [
