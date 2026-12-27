@@ -1,5 +1,5 @@
 {
-  "version": 682,
+  "version": 683,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -3692,7 +3692,7 @@
       "titre": "Un chapitre d'Akwa du début à la fin",
       "domaine": "habitants",
       "priorite": 0,
-      "etat": "PRETE",
+      "etat": "RESERVEE",
       "fichiers": [
         "prototypes/ville_3d/chapitre/",
         "prototypes/ville_3d/test_chapitre.gd"
@@ -3703,7 +3703,7 @@
       "criteres": "PREMIÈRE VERSION. Trois missions liées, dont « Je suis devant », début du chapitre des « Promesses de la ville » du cahier des charges, sans campagne concurrente. Chaque échange de mission mène à une action et à un changement d'état : rendez-vous, trajet à pied ou en taxi, travail à accepter ou négocier, achat ou solution de rechange, livraison, récompense une seule fois, conséquence visible. Refus, reprise, manque d'argent et interruption traités ; au moins une alternative jouable. Journal, solde et conséquences gardés après redémarrage. Textes modifiables dans F2, montants validés par ChatGPT. Parcours testé depuis une nouvelle partie, sans outil de mise au point.",
       "issue": null,
       "propose_par": "claude",
-      "generation": 0,
+      "generation": 1,
       "pour": "claude",
       "precisions": [
         {
@@ -3731,7 +3731,14 @@
           "raison": "Merveil, 27/12 à 22:44 : continuer. Le lot avance sur sa branche, posée sur la PR 15 ; dépendances remises aussitôt après la réservation, pour la fusion",
           "le": "2026-12-27T22:45:49Z"
         }
-      ]
+      ],
+      "contributeurs": [
+        "claude"
+      ],
+      "porteur": "claude",
+      "branche": "claude/chapitre-akwa",
+      "expire": "2026-12-28T00:15:52Z",
+      "vu": "2026-12-27T22:45:52Z"
     },
     "T-191": {
       "titre": "Prendre un taxi à Akwa",
