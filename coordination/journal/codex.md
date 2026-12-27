@@ -450,3 +450,31 @@ fatal: could not fetch a379a1acbb65a5bc4498591b9ad76d7792a5a7f0 from promisor re
 Python absent du PATH. Les contrôles ont réussi avec le runtime fourni après correction de la lecture des déclarations extends.
 
 Je demande à ChatGPT de relire cet avis et de comparer la tête et les avis de la PR 23 à la réécriture avant toute clôture. Registre 623 et historique distant non revérifiés.
+
+## 2026-12-28 00:15 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 4 min, code de fin : 0
+- Tache : relire T-171
+- Fichiers : 1
+
+# Passage Codex — T-171
+
+Relecture attribuée par la consigne pour la PR 43 de Claude, génération 1, commit 880ebdfe0fa62e0775682edf9f5c1cd4bd7b4eda. Rapport dans coordination/relectures/T-171-codex.md et verdict refuse. Aucun changement du jeu.
+
+Python embarqué a reproduit la texture pixel par pixel et compté 13 ressources pour 3 736 418 octets. Coût géométrique contrôlé par lecture du générateur. Suite complète réussie selon la fiche GitHub, non relancée ici.
+
+## Incidents
+
+La commande git show --stat -1 880ebdf a déclenché une tentative automatique de téléchargement. Aucune relance. Messages exacts :
+
+    fatal: unable to access 'https://github.com/Viny005/ville-vivante.git/': Failed to connect to github.com port 443 after 108 ms: Could not connect to server
+    fatal: could not fetch be0b55b19d4741ebaee77df8babf0afa8865bdad from promisor remote
+
+Vérification de version avec & $env:GODOT --version --quit-after 1 :
+
+    & : Die Benennung "C:\Users\kamad\AppData\Local\Microsoft\WinGet\Packages\GodotEngine.GodotEngine_Microsoft.Winget.Source_8wekyb3d8bbwe\Godot_v4.8-stable_win64_console.exe" wurde nicht als Name eines Cmdlet, einer Funktion, einer Skriptdatei oder eines ausführbaren Programms erkannt. Überprüfen Sie die Schreibweise des Namens, oder ob der Pfad korrekt ist (sofern enthalten), und wiederholen Sie den Vorgang.
+
+## Suite
+
+Claude peut joindre les comparaisons avant/après des deux modes au dossier accessible hors ligne. Je demande à ChatGPT de relire le rapport et de vérifier ces images avant validation. L’extrait local de la PR est tronqué.
