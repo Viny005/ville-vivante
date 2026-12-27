@@ -58,6 +58,9 @@ static func coherence(v: Dictionary) -> String:
         suivante[m.id] = m.apres
         if m.active and m.etapes.is_empty():
             return "« %s » : ajouter une étape, ou ne pas la proposer." % m.titre
+        var bloquee := sans_issue(m.etapes)
+        if not bloquee.is_empty():
+            return "« %s » : après l'étape « %s », la mission tourne en rond sans jamais finir. Choisir une suite qui mène à la fin." % [m.titre,bloquee.but]
     for m in v.missions:
         var vus := {}
         var id: String = m.id
@@ -67,3 +70,25 @@ static func coherence(v: Dictionary) -> String:
             vus[id] = true
             id = suivante[id]
     return ""
+
+## Première étape d'où aucune suite ne mène à la fin, sinon {}. Toutes les étapes
+## comptent, même hors du chemin : modifier une mission en cours peut y reprendre.
+static func sans_issue(etapes: Array) -> Dictionary:
+    var ids: Array = etapes.map(func(e): return e.id)
+    var finit := {"fin":true}
+    var avance := true
+    while avance:   # remonter depuis la fin, d'étape en étape
+        avance = false
+        for i in etapes.size():
+            if finit.has(ids[i]):
+                continue
+            var suites: Array = [etapes[i].suite] if etapes[i].choix.is_empty() else etapes[i].choix.map(func(c): return c.suite)
+            for s in suites:
+                if finit.has((ids[i+1] if i+1<ids.size() else "fin") if s=="suivante" else s):
+                    finit[ids[i]] = true
+                    avance = true
+                    break
+    for e in etapes:
+        if not finit.has(e.id):
+            return e
+    return {}

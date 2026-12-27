@@ -261,6 +261,14 @@ func refus() -> void:
             ["choix vers une étape absente",func(x): x.modules.missions.missions[0].etapes[1].choix[0].suite = "ailleurs",["missions","missions","objet_egare","etapes","demander","choix","lire","suite"]],
             ["objet supprimé encore demandé",func(x): x.modules.objets.objets = x.modules.objets.objets.filter(func(o): return o.id!="enveloppe"),["missions","missions","objet_egare","etapes","chercher","recoit"]],
             ["missions qui s'attendent",func(x): x.modules.missions.missions[0].apres = "objet_egare",[]],
+            ["étape qui revient sur elle-même",func(x): x.modules.missions.missions[0].etapes[0].suite = "chercher",[]],
+            ["deux étapes qui se renvoient l'une à l'autre",func(x):
+                x.modules.missions.missions[0].etapes[2].suite = "deposer"
+                x.modules.missions.missions[0].etapes[3].suite = "rendre",[]],
+            ["toutes les réponses tournent en rond",func(x):
+                for reponse in x.modules.missions.missions[0].etapes[1].choix:
+                    reponse.suite = "chercher",[]],
+            ["une seule des deux réponses mène à une boucle",func(x): x.modules.missions.missions[0].etapes[2].suite = "rendre",[]],
             ["une personne dans deux conversations",func(x): x.modules.passants.conversations[1].a = x.modules.passants.conversations[0].a,[]],
             ["conversation incomplète",func(x): x.modules.passants.conversations[1].a = "",[]],
             ["seuils de relation inversés",func(x): x.modules.relations.seuil_confie = 2.0,[]],
@@ -270,6 +278,12 @@ func refus() -> void:
         faux[1].call(x)
         var refuse: bool = not c.apply(x) and c.data==avant
         check(refuse and (faux[2].is_empty() or c.last_error_path==faux[2]),"refusé : "+faux[0]+" ("+c.last_error+")")
+    # Un retour en arrière reste permis tant qu'une réponse mène à la fin.
+    var retour: Dictionary = avant.duplicate(true)
+    retour.modules.missions.missions[0].etapes[1].choix[0].merge({"suite":"chercher","bonus":100},true)
+    check(c.apply(retour),"accepté : revenir en arrière avec une sortie "+c.last_error)
+    check(c.apply(avant),"accepté : mission livrée "+c.last_error)
+    boucles(retour.modules.missions.missions[0])
     var ancien: Dictionary = avant.duplicate(true)
     for cle in ["missions","objets","relations","manette"]:
         ancien.modules.erase(cle)
@@ -280,6 +294,49 @@ func refus() -> void:
         for k in ["a","b","trottoir","z"]:
             q.erase(k)
     check(c.apply(ancien) and c.data.modules.passants.personnes[0].debut==-42.0 and c.data.modules.missions.missions.size()==1,"un profil d'avant est repris, avec les nouveautés par défaut")
+
+## Revenir en arrière ne multiplie ni l'argent, ni les objets, ni le carnet.
+func boucles(fiche: Dictionary) -> void:
+    var Libre = preload("res://mission_libre.gd")
+    var tours := func(combien: int, reprise: bool):
+        var m = Libre.new(fiche)
+        m.sac = load("res://inventaire.gd").new()
+        m.sac.regler(world.configuration.data.modules.objets)
+        m.accept(0)
+        for i in combien:
+            m.interact(0,m.target_position())
+            m.interact(0,m.target_position())
+            if i<combien-1:
+                m.choose(0,1)
+                if reprise:
+                    var copie = Libre.new(fiche)
+                    copie.sac = m.sac
+                    check(copie.restore(JSON.parse_string(JSON.stringify(m.snapshot()))),"partie reprise au milieu d'un retour")
+                    m = copie
+        return m
+    for reprise in [false,true]:
+        var m = tours.call(4,reprise)
+        check(m.parcours==["chercher","demander"] and m.etapes().size()==3,"trois retours : le carnet ne s'allonge pas")
+        m.choose(0,2)
+        m.interact(0,m.target_position())
+        check(m.stage=="completed" and m.reward==600,"trois retours : le supplément de 100 F compte une fois (%d)" % m.reward)
+    var directe = tours.call(1,false)
+    directe.choose(0,2)
+    directe.interact(0,directe.target_position())
+    check(directe.reward==500 and not directe.sac.possede(0,"enveloppe"),"sans retour, la récompense ne change pas")
+    # Une étape déjà faite ne redemande pas l'objet qu'on y a remis.
+    var remise: Dictionary = fiche.duplicate(true)
+    remise.etapes[1].donne = "enveloppe"
+    remise.etapes[1].choix[0].suite = "demander"
+    remise.etapes[1].choix[1].suite = "fin"
+    var n = Libre.new(remise)
+    n.sac = load("res://inventaire.gd").new()
+    n.sac.regler(world.configuration.data.modules.objets)
+    n.accept(0)
+    n.interact(0,n.target_position())
+    n.interact(0,n.target_position())
+    n.choose(0,1)
+    check(n.interact(0,n.target_position()) and n.choose(0,2) and n.stage=="completed","revenir sur une étape ne redemande pas l'objet déjà remis")
 
 func sac() -> void:
     while world.player_index!=0:
