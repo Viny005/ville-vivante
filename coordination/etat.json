@@ -1,5 +1,5 @@
 {
-  "version": 278,
+  "version": 279,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -2380,6 +2380,30 @@
       "propose_par": "devin",
       "generation": 0,
       "pour": "claude-code"
+    },
+    "T-170": {
+      "titre": "Peau moite : sueur, chaleur et pluie",
+      "domaine": "personnages",
+      "priorite": 1,
+      "etat": "PRETE",
+      "fichiers": [
+        "prototypes/ville_3d/apparence/",
+        "prototypes/ville_3d/personnage_realiste.gd",
+        "prototypes/ville_3d/player.gd",
+        "prototypes/ville_3d/reglages/apparence.gd",
+        "prototypes/ville_3d/test_realisme.gd",
+        "prototypes/ville_3d/world.gd",
+        "tools/modeles/grains.py",
+        "docs/APPARENCE_PERSONNAGES.md"
+      ],
+      "dependances": [
+        "T-160"
+      ],
+      "criteres": "Reflets et gouttes sur la peau selon l'effort, la chaleur et la pluie, réglage F2, sans appel de dessin en plus ; captures avant et après prises dans le moteur, même cadrage ; suite complète réussie",
+      "issue": null,
+      "propose_par": "claude",
+      "generation": 0,
+      "pour": "claude"
     }
   },
   "prs": {
