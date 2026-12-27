@@ -1,5 +1,5 @@
 {
-  "version": 427,
+  "version": 428,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -3157,7 +3157,7 @@
       "titre": "Routes réalistes à Akwa",
       "domaine": "rendu",
       "priorite": 0,
-      "etat": "RESERVEE",
+      "etat": "EN_REVUE",
       "fichiers": [
         "prototypes/ville_3d/city.gd",
         "prototypes/ville_3d/city_conditions.gd",
@@ -3177,7 +3177,7 @@
         "claude"
       ],
       "branche": "claude/project-thread-oxokzm",
-      "vu": "2026-12-27T07:19:15Z",
+      "vu": "2026-12-27T07:58:46Z",
       "reprise": "Changement de branche seulement",
       "dernier_porteur": "claude",
       "precisions": [
@@ -3192,7 +3192,10 @@
         }
       ],
       "porteur": "claude",
-      "expire": "2026-12-27T08:49:15Z"
+      "sha": "89aa30d90a0b93df4db09ec63a45fc709e8df984",
+      "relecture_depuis": "2026-12-27T07:58:46Z",
+      "preuve": "https://github.com/Viny005/ville-vivante/pull/52",
+      "relecteur": "codex"
     },
     "T-187": {
       "titre": "Routes réalistes à Bépanda et réglages par secteur",
