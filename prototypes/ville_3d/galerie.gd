@@ -49,8 +49,9 @@ func _ready() -> void:
     for id: String in Visuels.ADULTES:
         choix.add_item(Visuels.ADULTES[id])
         choix.set_item_metadata(choix.item_count-1,["personne",id])
-    choix.add_item("Junior, écolier")
-    choix.set_item_metadata(choix.item_count-1,["personne","junior_ecolier"])
+    for id: String in Visuels.HABITANTS:
+        choix.add_item(Visuels.HABITANTS[id])
+        choix.set_item_metadata(choix.item_count-1,["personne",id])
     for id: String in Visuels.AGENTS:
         choix.add_item(Visuels.AGENTS[id])
         choix.set_item_metadata(choix.item_count-1,["personne",id])

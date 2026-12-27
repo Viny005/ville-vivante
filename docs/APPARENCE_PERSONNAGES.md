@@ -1,6 +1,6 @@
 # Peau, yeux, cheveux et tissus
 
-Matières détaillées des 17 personnages, dans `prototypes/ville_3d/apparence/`. Elles se posent par-dessus les matières des
+Matières détaillées des 21 personnages, dans `prototypes/ville_3d/apparence/`. Elles se posent par-dessus les matières des
 modèles et s'enlèvent dans F2, page « Peau, yeux et tissus ». Aucune règle du jeu n'en dépend.
 
 ![Avant et après au soleil, à l'ombre et le soir](visuels/personnages-vehicules/visages-soleil-ombre-soir.jpg)
@@ -37,6 +37,37 @@ trop clair : ce mode calcule sur les couleurs affichées, Forward+ sur la lumiè
 - Les pores et les fils s'effacent dès qu'ils sont plus fins qu'un pixel, pour éviter le moirage.
 - Fabrication : `tools/modeles/grains.py` (textures), `poils.py` (barbes), `char.py` et `cast.py` (modèles).
 
+## Des habitants différents
+
+Un même modèle sert à plusieurs habitants. Chacun reçoit une graine tirée de son numéro, donc toujours la même apparence :
+taille, nuance de peau, couleur, usure et clarté des vêtements. Les uniformes, les agents et les trois protagonistes ne
+changent pas. Tout passe par des valeurs propres à chaque personne dans les programmes de matière : aucune matière en plus.
+Réglage « Différences entre habitants » dans F2, page « Peau, yeux et tissus » (0 : tous identiques).
+
+![Même modèle, habitantes différentes](visuels/personnages-vehicules/habitants-varies.jpg)
+
+Vraie capture Godot 4.8 sur un banc d'essai.
+
+Rang de 24 personnes, mode Compatibility : 545 appels de dessin sans ces différences, de 540 à 549 avec.
+
+Quatre modèles ajoutés : `mireille_ecoliere`, `lyceen_boris`, `lyceenne_aicha`, `mami_rose`.
+
+## Gestes et expressions en continu
+
+`a_la_parole()` donne la parole à tour de rôle entre deux interlocuteurs connus du jeu (`interlocuteur` dans `player.gd`),
+même si un troisième habitant est plus proche. La personne qui parle fait des gestes et des phrases ; l'autre écoute,
+sourit et hoche la tête. Téléphone en main, le regard descend vers l'écran.
+
+![Images de la séquence](visuels/personnages-vehicules/sequence-gestes.jpg)
+
+Vidéo : `visuels/personnages-vehicules/sequence-gestes.mp4`, vraies images du jeu en mode Compatibility, 15 images par
+seconde calculées une à une. Ce n'est pas une mesure de fluidité. Les deux moitiés ont été rendues en deux passages.
+
+`sequence_gestes.gd` joue 25 secondes dans la vraie rue : téléphone, marche, arrêt, salut, conversation, au revoir, départ.
+Les deux personnes sont placées et dirigées pour la prise ; les passants trop proches sont masqués.
+
+    godot --path prototypes/ville_3d --fixed-fps 24 --write-movie sortie.avi --script res://sequence_gestes.gd
+
 ## Coût mesuré
 
 Vingt personnages dont seize barbus, un soleil avec ombres, mode Compatibility, sans carte graphique :
@@ -47,10 +78,23 @@ Vingt personnages dont seize barbus, un soleil avec ombres, mode Compatibility, 
 | 14 m | 588 appels, 490 000 triangles | 428 appels, 266 000 triangles |
 | 30 m | 588 appels, 415 000 triangles | 428 appels, 228 000 triangles |
 
+Les quatre modèles ajoutés dans la vraie rue, 14 habitants, sans affichage (relecture de claude-fabrice sur `664a7ce`) :
+
+| Heure | Maillages | Triangles | Mémoire |
+|---|---|---|---|
+| 7 h 30 | 122 puis 149 | 620 738 puis 749 822 | 1 185 puis 1 309 Mo |
+| 17 h | 134 puis 152 | 734 976 puis 834 426 | 1 232 puis 1 360 Mo |
+
+Chaque modèle arrête le jeu 0,6 à 0,75 s à son premier affichage, comme les modèles déjà présents. À traiter avec l'allègement.
+
 ## Limites
 
+- Uniformes scolaires provisoires : les filles portent la chemise et le pantalon du modèle garçon. Coupe et couleurs à faire
+  valider par des habitants de Douala.
 - Les visages restent en dessous d'un scan : la forme vient de MakeHuman et l'éclairage du banc est simple.
 - Les cheveux crépus courts gardent des coques, avec un bord irrégulier aux tempes.
 - Une barbe complète ajoute jusqu'à 33 000 triangles et 5 Mo par modèle. Images par seconde non mesurées.
 - La lumière diffusée sous la peau n'existe qu'en Forward+. En mode Compatibility, le reste s'affiche.
-- Expressions, gestes et vêtements en mouvement : pas encore montrés par une séquence continue.
+- Défauts visibles dans la vidéo : cuir chevelu apparent entre les tresses vu de dessus, et départ d'Estelle trop près de Joël.
+- Les vêtements suivent le corps mais ne flottent pas : aucune simulation de tissu.
+- Les lèvres bougent pendant la parole sans suivre des mots précis. Aucune voix enregistrée.

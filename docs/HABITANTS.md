@@ -110,7 +110,7 @@ Maya, Idriss et Nadia (indices 0, 1, 2) ont chacun leurs souvenirs chez les habi
 
 ## Corps et animations
 
-1. `street_cast.gd` choisit le modèle dans `modele_pour()` selon `corps`, `age`, `niveau`. Un mineur n'a jamais un modèle d'adulte : seul l'écolier de 13 ans ou moins a un modèle, les autres gardent la silhouette simple.
+1. `street_cast.gd` choisit le modèle dans `modele_pour()` selon `corps`, `age`, `niveau`. Un mineur n'a jamais un modèle d'adulte : enfants et adolescents, filles et garçons, ont leurs propres modèles, à une taille réduite pour les plus jeunes.
 2. Ajouter une animation : l'inscrire dans `GESTES` de `street_cast.gd`, qui relie une pose à une animation du modèle. `data/activities.json` et `data/social.json` donnent la liste des noms attendus.
 3. Garder `drive()`, `condition`, `figure` et `identity`, utilisés par la circulation et le HUD.
 4. Remplacer `anchor()` par des `Marker3D` nommés d'après le lieu, puis `_step()` par un `NavigationAgent3D` quand la carte aura un maillage de navigation.
