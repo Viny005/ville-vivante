@@ -105,7 +105,7 @@ func _candidates() -> Array:
     # Celui qu'un habitant déjà visible attend passe avant les autres.
     var expected := ids.filter(func(id): return _mate(id) >= 0)
     var others := ids.filter(func(id): return not id in expected)
-    if detaille and Matieres.valeurs.tenues_voisines:
+    if Matieres.valeurs.tenues_voisines:
         # D'abord une tenue que personne ne porte encore dans la rue.
         var pareils := others.filter(_meme_tenue)
         others = others.filter(func(id): return not id in pareils)+pareils

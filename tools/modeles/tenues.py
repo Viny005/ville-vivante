@@ -71,11 +71,11 @@ def tailleur(motif, bas, taille=2.):
 
 COURTE = 1.75       # longueur de manche courte depuis l'épaule, en décimètres
 TENUES = {
- 'maya': dict(pieces=[F1, 'shoes_shoes05'], coupes={'shoes_shoes05': dict(cheville=.10, couvert=True)}, peint=tee('#e9e1cf', '#34506f', [('DOUALA', .95, 2.0), ('VILLE DEBOUT', 1.42, 1.7)], '#b5371f', '#b5371f')),
+ 'maya': dict(pieces=[F1, 'shoes_shoes05'], coupes={'shoes_shoes05': dict(cheville=.10, couvert=True)}, peint=tee('#e9e1cf', '#34506f', [('DOUALA', .95, 2.0), ('VILLE DEBOUT', 1.42, 1.7)], '#b5371f')),
  'idriss': dict(pieces=[H3, 'shoes_shoes02'], coupes={H3: dict(manche=COURTE)}, peint=chemise('#1c4e8a', '#2c3d54', motif='vagues', taille=2.3, poche=False, jean=True)),
  'nadia': dict(pieces=[TAIL, 'shoes_shoes04'], coupes={'shoes_shoes04': dict(cheville=.12)}, peint=tailleur('ecailles', '#1c2438', 3.6)),
  'barthelemy_taximan': dict(pieces=[H3], coupes={H3: dict(manche=COURTE+.15)}, peint=chemise('#5f86ad', '#4b4a48', raye=('#dfe6ea', .34, .10)), sandales=('claquette', CUIR, CUIR)),
- 'ngo_vendeuse': dict(pieces=[F1], coupes={F1: dict(sans_bas=True)}, peint=tee('#d8c23a', mots=[('BONNE JOURNÉE', 1.0, 1.9)], encre='#2d4a2c'), jupe=dict(tissu='disques', noeud=True, bas=.55), foulard=('feuilles', 'noue'), tablier='#7d2f38', sandales=('tong', SEMELLE, '#2f6fae')),
+ 'ngo_vendeuse': dict(pieces=[F1], coupes={F1: dict(sans_bas=True)}, peint=tee('#d8c23a', mots=[('BONNE JOURNÉE', .95, 2.2)], encre='#2d4a2c'), jupe=dict(tissu='disques', noeud=True, bas=.55), foulard=('feuilles', 'noue'), tablier='#7d2f38', sandales=('tong', SEMELLE, '#2f6fae')),
  'rodrigue_bendskineur': dict(pieces=[H4], peint=maillot('#1f7a45', '#f0c93a', '8', '#54708f'), sandales=('tong', SEMELLE, '#c7402f')),
  'eboa_notable': dict(pieces=[H3, 'hat_fedora01'], coupes={H3: dict(sans_bas=True)}, peint=chemise('#f3f0e8', KAKI), jupe=dict(tissu='sandja', noeud=False, bas=.35, ampleur=.28), sandales=('claquette', CUIR, CUIR)),
  'junior_ecolier': dict(pieces=[H3, 'shoes_shoes04'], coupes={H3: dict(manche=COURTE*.78, genou=.15)}, peint=chemise(KAKI, KAKI, boutons='#6d5a38'), sac=('#a8322c', '#1c1c20')),

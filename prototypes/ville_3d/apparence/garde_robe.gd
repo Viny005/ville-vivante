@@ -5,7 +5,7 @@ extends RefCounted
 const CHAMPS := ["femme_1","femme_2","homme_1","homme_2"]
 const METIERS := {
     "vendeuse_beignets":["Vente de beignets","ngo_vendeuse","passante_claudine","passant_joel","rodrigue_bendskineur"],
-    "bayam_sellam":["Bayam-sellam","ngo_vendeuse","passante_claudine","rodrigue_bendskineur","barthelemy_taximan"],
+    "bayam_sellam":["Bayam-sellam","ngo_vendeuse","passante_estelle","rodrigue_bendskineur","barthelemy_taximan"],
     "mototaxi":["Moto-taxi","passante_nadine","passante_estelle","rodrigue_bendskineur","passant_joel"],
     "taxi":["Taxi","passante_nadine","passante_sandrine","barthelemy_taximan","passant_joel"],
     "callbox":["Call-box","passante_nadine","passante_estelle","passant_joel","rodrigue_bendskineur"],
@@ -13,11 +13,11 @@ const METIERS := {
     "mecanicien":["Mécanique","passante_nadine","passante_nadine","passant_armand","passant_armand"],
     "docker":["Port","passante_nadine","passante_estelle","passant_armand","passant_joel"],
     "cadre":["Bureau","passante_sandrine","passante_sandrine","tchoumi_affaires","tchoumi_affaires"],
-    "fonctionnaire":["Administration","passante_sandrine","passante_claudine","tchoumi_affaires","barthelemy_taximan"],
+    "fonctionnaire":["Administration","passante_sandrine","passante_estelle","tchoumi_affaires","barthelemy_taximan"],
     "enseignant":["Enseignement","passante_sandrine","passante_estelle","barthelemy_taximan","tchoumi_affaires"],
     "infirmiere":["Hôpital","passante_sandrine","passante_nadine","barthelemy_taximan","passant_joel"],
     "vigile":["Gardiennage","passante_sandrine","passante_nadine","barthelemy_taximan","passant_armand"],
-    "couturier":["Couture","passante_claudine","passante_estelle","barthelemy_taximan","rodrigue_bendskineur"],
+    "couturier":["Couture","passante_estelle","passante_claudine","barthelemy_taximan","rodrigue_bendskineur"],
     "commercant":["Boutique","passante_claudine","passante_sandrine","barthelemy_taximan","passant_joel"],
     "serveuse":["Service au bar","passante_estelle","passante_nadine","passant_joel","rodrigue_bendskineur"],
     "poisson_braise":["Poisson braisé","ngo_vendeuse","passante_estelle","passant_joel","rodrigue_bendskineur"],
@@ -26,7 +26,7 @@ const METIERS := {
     "etudiant":["Études","passante_nadine","passante_estelle","passant_joel","rodrigue_bendskineur"],
     "parent_foyer":["Foyer","ngo_vendeuse","passante_estelle","barthelemy_taximan","rodrigue_bendskineur"]}
 ## Visages trop jeunes pour quarante-cinq ans et plus, et tenue proche pour cet âge.
-const JEUNES := {"passante_estelle":"passante_claudine","passante_nadine":"ngo_vendeuse","passante_sandrine":"passante_claudine",
+const JEUNES := {"passante_estelle":"passante_claudine","passante_nadine":"ngo_vendeuse",
     "passant_joel":"barthelemy_taximan","rodrigue_bendskineur":"passant_armand"}
 ## Le dimanche, une partie des adultes sort en tenue d'église ou de cérémonie.
 const DIMANCHE := {"f":["passante_claudine","passante_sandrine"],"h":["tchoumi_affaires","barthelemy_taximan"]}

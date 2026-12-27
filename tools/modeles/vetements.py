@@ -112,7 +112,7 @@ class Toile:
             if k.any(): s.ombre[k] = np.clip(l[k]/max(np.median(l[k]), .02), .55, 1.18)**.8
         s.C = np.ones((S, S, 3), np.float32)*.8; s.r = np.random.default_rng(4)
         # distance le long du bras, depuis l'épaule, et tour du corps en décimètres
-        q = np.stack([np.abs(s.x), s.y, s.z], -1); e, h = J('l-shoulder'), J('l-hand'); ax = (h-e)/np.linalg.norm(h-e); s.long = (q-e)@ax; s.bras &= s.long > .30; s.tronc = s.haut & ~s.bras; n2 = np.cross(ax, [0, 0, 1]); n2 /= np.linalg.norm(n2); s.rond = np.arctan2((q-e)@np.cross(n2, ax), (q-e)@n2)*.55; s.tour = np.arctan2(s.x, s.z-s.zm)*1.45
+        q = np.stack([np.abs(s.x), s.y, s.z], -1); e, h = J('l-shoulder'), J('l-hand'); ax = (h-e)/np.linalg.norm(h-e); s.long = (q-e)@ax; s.bras &= s.long > .30; s.tronc = s.haut & ~s.bras; n2 = np.cross(ax, [0, 0, 1]); n2 /= np.linalg.norm(n2); s.rond = np.arctan2((q-e)@np.cross(n2, ax), (q-e)@n2)*.55; d = s.z-s.zm; s.tour = np.arctan2(s.x, np.where(d >= 0, 1, -1)*np.maximum(np.abs(d), np.clip((s.y-(s.ep-1.6))/1.2, 0, 1)*1.25))*1.45      # couture d'épaule entre devant et dos
 
     def teindre(s, k, col, a=1.):
         col = hexrgb(col) if isinstance(col, str) else np.asarray(col); s.C[k] = s.C[k]*(1-a)+(col[k] if col.ndim == 3 else col)*a; return s
@@ -146,7 +146,7 @@ class Toile:
         n, m = T.shape; k = s.tronc & (~s.av if dos else s.av); u = ((-s.x if dos else s.x)/large+.5)*(m-1); v = ((s.ep-y)-s.y)/h*(n-1); k = k & (u >= 0) & (u < m-1) & (v >= 0) & (v < n-1)
         use = np.clip(1.15-.5*(gaussian_filter(s.r.random((s.S, s.S)), 2)*2.0), 0, 1)[k]; al = (map_coordinates(T, [v[k], u[k]], order=1)*use*a)[:, None]; s.C[k] = s.C[k]*(1-al)+hexrgb(col)*al; return s
     def col_et_poignets(s, col, l=.16, manche=None):
-        u = s.y-s.ep; R = np.hypot(s.x, s.z-s.zm); s.teindre(s.tronc & (u > .42) & (R < .78+l), col)
+        u = s.y-s.ep; R = np.hypot(s.x, s.z-s.zm); s.teindre(s.tronc & (u > .50) & (R < .62+l), col)
         if manche: s.teindre(s.bras & (s.long > manche-l) & (s.long < manche+.4), col)
         return s
     def jean(s, k, ton='#3d5674', use=.35, dechire=False):
@@ -165,34 +165,32 @@ def couper(piece, p, a, c, sans_bas=False, genou=None, manche=None, ceinture=Non
     """Sommets gardés et sommets déplacés, pour un ourlet net à la hauteur voulue."""
     G = char.groups(); J = lambda k: c[G['joint-'+k]].mean(0); p = p.copy(); bas = bas_de(a, p, J('pelvis')[1]); garde = np.ones(len(p), bool)
     if sans_bas: garde &= ~bas
-    fv = a['faceVerts'].astype(int); fs = a['faceSizes'].astype(int); suiv = fv[np.concatenate([np.roll(np.arange(o, o+n), -1) for o, n in zip(np.cumsum(fs)-fs, fs)])]
+    fv = a['faceVerts'].astype(int); fs = a['faceSizes'].astype(int); face = np.repeat(np.arange(len(fs)), fs)
     def ourlet(t, zone, sens):
-        """t : abscisse le long du membre ; on garde t < 0. Les sommets juste après sont ramenés sur la coupe."""
-        dehors = zone & (t > 0); q = np.concatenate([np.stack([fv, suiv], 1), np.stack([suiv, fv], 1)]); q = q[dehors[q[:, 0]] & zone[q[:, 1]] & (t[q[:, 1]] <= 0)]; vus = np.zeros(len(p), bool)
-        for i, j in q:
-            if not vus[i]: f = t[j]/(t[j]-t[i]); p[i] = p0[j]+(p0[i]-p0[j])*f; vus[i] = True
-        garde[dehors & ~vus] = False
+        """t : abscisse le long de la direction `sens` ; on garde t < 0. Les sommets juste après sont ramenés sur la coupe."""
+        dehors = zone & (t > 0); entame = np.zeros(len(fs), bool); entame[face[(zone & (t <= 0))[fv]]] = True; bord = np.zeros(len(p), bool); bord[fv[entame[face]]] = True; bord &= dehors
+        d = sens*np.where((np.arange(3) == 0) & (p0[:, :1] < 0), -1, 1); p[bord] = (p0-d*t[:, None])[bord]; garde[dehors & ~bord] = False
     p0 = p.copy()
     if ceinture is not None:                # le tissu se resserre sous la ceinture
-        z = abs(p0[:, 0]) < J('l-elbow')[0]; q = z & (abs(p0[:, 1]-ceinture) < .5); m = p0[q].mean(0); f = 1-.13*np.clip((ceinture+.42-p0[:, 1])/.3, 0, 1)*z; p0[:, 0] *= f; p0[:, 2] = m[2]+(p0[:, 2]-m[2])*f; p[:] = p0
-    if ceinture is not None: ourlet(ceinture-p0[:, 1], abs(p0[:, 0]) < J('l-elbow')[0], 1)      # le haut est rentré dans la jupe
-    if cheville is not None: ourlet(p0[:, 1]-J('l-ankle')[1]-cheville, np.ones(len(p), bool), 1)
-    if genou is not None: ourlet(genou-p0[:, 1], bas & (p0[:, 1] < J('pelvis')[1]), 1)
+        z = abs(p0[:, 0]) < J('l-elbow')[0]; q = z & (abs(p0[:, 1]-ceinture) < .5); m = p0[q].mean(0); f = 1-.24*np.clip((ceinture+.42-p0[:, 1])/.36, 0, 1)*z; p0[:, 0] *= f; p0[:, 2] = m[2]+(p0[:, 2]-m[2])*f; p[:] = p0
+    if ceinture is not None: ourlet(ceinture-p0[:, 1], abs(p0[:, 0]) < J('l-elbow')[0], np.array([0, -1., 0]))      # le haut est rentré dans la jupe
+    if cheville is not None: ourlet(p0[:, 1]-J('l-ankle')[1]-cheville, np.ones(len(p), bool), np.array([0, 1., 0]))
+    if genou is not None: ourlet(genou-p0[:, 1], bas & (p0[:, 1] < J('pelvis')[1]), np.array([0, -1., 0]))
     if manche is not None:
         e, h = J('l-shoulder'), J('l-hand'); ax = (h-e)/np.linalg.norm(h-e); q = np.stack([abs(p0[:, 0]), p0[:, 1], p0[:, 2]], 1); long = (q-e)@ax
-        ourlet(long-manche, ~bas & (abs(p0[:, 0]) > e[0]*.9) & (np.linalg.norm(q-e-long[:, None]*ax, axis=1) < 1.3), 1)
+        ourlet(long-manche, ~bas & (abs(p0[:, 0]) > e[0]*.9) & ((np.linalg.norm(q-e-long[:, None]*ax, axis=1) < 1.3) | (abs(p0[:, 0]) > e[0]*1.35)), ax)
     return garde, p
 
 
 def peau_visible(c, genou=None, manche=None, jambes=False, pieds=False, cheville=None):
     """Peau à rendre sous un habit coupé, un peu plus haut que l'ourlet."""
     G = char.groups(); J = lambda k: c[G['joint-'+k]].mean(0); b = c[:13380]; k = np.zeros(len(b), bool); jambe = (abs(b[:, 0]) < J('l-upper-leg')[0]*3) & (b[:, 1] < J('l-upper-leg')[1])
-    if genou is not None: k |= jambe & (b[:, 1] < genou+.55)
+    if genou is not None: k |= jambe & (b[:, 1] < genou+.12)
     if jambes: k |= jambe
     if cheville is not None: k |= jambe & (b[:, 1] > J('l-ankle')[1]+cheville-.35)
     if pieds: k |= b[:, 1] < J('l-ankle')[1]+1.2
     if manche is not None:
-        e, h = J('l-shoulder'), J('l-hand'); ax = (h-e)/np.linalg.norm(h-e); q = np.stack([abs(b[:, 0]), b[:, 1], b[:, 2]], 1); l = (q-e)@ax; k |= (l > manche-.45) & (np.linalg.norm(q-e-l[:, None]*ax, axis=1) < 1.6) & (abs(b[:, 0]) > e[0])
+        e, h = J('l-shoulder'), J('l-hand'); ax = (h-e)/np.linalg.norm(h-e); q = np.stack([abs(b[:, 0]), b[:, 1], b[:, 2]], 1); l = (q-e)@ax; k |= (l > manche-.12) & (np.linalg.norm(q-e-l[:, None]*ax, axis=1) < 1.6) & (abs(b[:, 0]) > e[0])
     return k
 
 
@@ -305,8 +303,8 @@ def sac_a_dos(n, c, arm, S, m, sangle):
 
 def ruban(nom, pts, l, m, arm, W, S):
     """Sangle plate posée sur le vêtement : à plat selon sa surface, jamais enfoncée dedans."""
-    t = np.gradient(pts, axis=0); t /= np.linalg.norm(t, axis=1, keepdims=True); v = []
-    for p in pts: q, _, _, r = S.t.find_nearest(Vector(p)); e = p-np.array(q); v.append(e/max(r, 1e-6))
+    t = np.gradient(pts, axis=0); t /= np.linalg.norm(t, axis=1, keepdims=True); v = []; axe = pts[:, 2].min()*.4+pts[:, 2].max()*.6
+    for p in pts: q, _, _, r = S.t.find_nearest(Vector(p)); e = (p-np.array(q))/max(r, 1e-6); v.append(e if e@(p-[0, p[1]-.5, axe]) > 0 else -e)
     v = np.stack([gaussian_filter(np.array(v)[:, k], 3, mode='nearest') for k in range(3)], 1); v -= t*(v*t).sum(1, keepdims=True); v /= np.linalg.norm(v, axis=1, keepdims=True); u = np.cross(t, v); k = [(-1, 0), (-.8, 1), (.8, 1), (1, 0), (.8, -1), (-.8, -1), (-1, 0)]
     for i, p in enumerate(pts):
         for a in (-l, 0, l):
