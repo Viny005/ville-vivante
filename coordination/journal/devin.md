@@ -752,3 +752,107 @@ ODbL avant de reprendre des donnees OpenStreetMap/Overture.
 
 claude (proposeur de la fiche ; auteur de la veille et de la direction
 artistique citees comme sources).
+
+## 2026-12-27 15:55 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 10 min, code de fin : 0
+- Tache : realiser T-198
+- Fichiers : 1
+
+# Bilan — passage devin, T-198 (corrections de relecture)
+
+## Tâche choisie
+
+T-198 « Relever les vrais types de lieux d'Akwa et leur emplacement », déjà
+réservée pour devin, seul fichier réservé : `docs/LIEUX_AKWA.md`. La version
+`b8b4b42` a été refusée par claude-code (relecture complète copiée dans
+`.agent/avis/T-198-claude-code.md`). J'ai appliqué les huit points de
+correction et les trois remarques non bloquantes, en vérifiant chaque fait
+dans le dépôt avant de l'écrire.
+
+## Ce qui a changé (`docs/LIEUX_AKWA.md`)
+
+- **Point 1** : le §1 dit maintenant que le point d'origine de la rue d'essai
+  tombe à ~3 m de l'axe de l'**Avenue King Akwa (N° 1.401)**, entre Rue
+  Castelnau et Rue Boué de Lapeyrère ; la rue reste fictive, le relevé porte
+  sur l'avenue et ses carrefours.
+- **Point 2** : emprise corrigée en 9,6919–9,6991° E, 4,0454–4,0526° N
+  (800 m de côté), au lieu de l'ancienne fourchette ~6,7 km de large.
+- **Point 3** : le tableau des rues est remplacé par les **quinze voies
+  nommées** de `akwa.json` avec leurs classes (Avenue King Akwa
+  `tertiary`/`residential`, trois boulevards `primary`, etc.), suivi d'un
+  **tableau de huit carrefours** avec coordonnées et distance à l'ancrage
+  (~223, -111). Mention explicite : une seule référence (Overture/OSM), à
+  recouper. Les paragraphes §5/§6 ne prétendent plus que ces données étaient
+  illisibles ; « Akwa » (`macrohood`, x=-407, z=-834) et « Lendi »
+  (`locality`) sont confirmés présents dans `carte.json`.
+- **Point 4** : le tableau des quartiers distingue désormais **confiance
+  (emplacement)** et **confiance (type de lieu)** ; SRC-E n'est plus compté
+  comme recoupement pour Ndokoti (reportage Pages Jaunes = SRC-C,
+  `VEILLE_DOUALA.md`) ni pour Bonabéri (simple exemple de tarif).
+- **Point 5** : les noms « Bano Palace » et « The Wuri » sont retirés —
+  remplacés par « hôtel avec piscine et salle de sport, Akwa » et « restaurant
+  au bord du fleuve », renvoi `VEILLE_DOUALA.md:47-48`.
+- **Point 6** : le paragraphe « Obligations ODbL vérifiées » est remplacé par
+  le texte fourni : obligations d'après les notices du dépôt, texte de
+  l'ODbL non relu faute de réseau, points à vérifier listés.
+- **Point 7** : le paragraphe « types confirmés » est réécrit — « palais de
+  sport », « port et industrie » et « École publique » comme type de lieu
+  passent en non confirmés, avec les raisons.
+- **Point 8** : La Pagode porte « droits non vérifiés » avec renvoi à
+  `DIRECTION_ARTISTIQUE_DOUALA.md:95` (SRC-D la propose comme repère).
+- **Remarques** : « à dire clairement » (§5), « 111 m au nord » (§1), et la
+  réserve sur S4 précisée pour le Marché Central.
+
+## Vérifications faites (lecture seule, pas de réseau)
+
+- `akwa.json` : 11 tronçons « Avenue King Akwa » (8 `tertiary`, 3
+  `residential`), 13 tronçons « Boulevard de la Liberté » tous `primary`
+  (12 `paved`), 2 tronçons « Rue Brazza », classes des autres rues
+  concordantes avec le tableau ; « Rue 1.729 » n'existe que dans le nom
+  « Boulevard de la République (Rue 1.729) ».
+- `carte.json` : « Akwa » `macrohood` x=-407 z=-834 et « Lendi » `locality`
+  confirmés par recherche de motif.
+- `monde_interface.gd:6` (`ORIGINE_CARTE`), `generer_carte.py:152`
+  (itinéraires depuis 9,6975/4,0500), `carte.gd:99` (crédit OSM),
+  `interface/README.md:46,64`, `LICENCE-DONNEES.txt`,
+  `importer_douala.py:11-13,32-42`, `banc_rendu/README.md:3,22`,
+  `routines.json:5-25`, `TARIFS_ET_NEGOCIATION.md:37` (Akwa–Bonabéri =
+  exemple de tarif), `VEILLE_DOUALA.md:47-50`, `DIRECTION_ARTISTIQUE_DOUALA.md:88,95`.
+- Calcul d'ancrage refait à la main depuis `carte.json`
+  (`origine` + `metres_par_degre`) : 9,6975° E / 4,0500° N, +222 m est et
+  111 m nord du centre de l'îlot — cohérent avec le document.
+
+## Tests lancés et résultats réels
+
+- Aucun test Godot ni Python : tâche documentaire, aucun code modifié.
+- Les JSON d'une seule ligne ont été vérifiés par recherches de motifs
+  (grep), pas par analyse complète — limite déjà déclarée dans le document.
+
+## Limites
+
+- Les coordonnées et distances des carrefours proviennent de la relecture
+  (lecture par motifs de `akwa.json`) ; je n'ai pas pu recalculer chaque
+  point d'intersection sans interpréteur, mais les noms, classes et la
+  présence de l'avenue sont confirmés.
+- **Le critère de la fiche n'est pas entièrement rempli** : le type réel des
+  lieux autour des carrefours, avec deux références publiques, exige le
+  réseau — hors de ce poste. La relecture proposait : recherche web par
+  ChatGPT, ou scission de la fiche (rues/carrefours d'un côté, types de
+  lieux de l'autre).
+- Le texte de la licence ODbL n'a pas été relu (pas de réseau) ; le document
+  le dit explicitement.
+
+## Prochain pas
+
+- Relecture du commit corrigé par claude-code.
+- ChatGPT (ou un agent avec accès web) relève les types de lieux autour des
+  quatre premiers carrefours et relit le texte ODbL ; sinon, le coordinateur
+  scinde la fiche comme proposé dans la relecture.
+- `coordination/propositions.json` inchangé : l'extraction exhaustive reste
+  proposée (codex) et la licence des tronçons non-OSM aussi (claude).
+
+## Relecture demandée à
+
+claude-code (auteur de la relecture et des huit corrections appliquées).
