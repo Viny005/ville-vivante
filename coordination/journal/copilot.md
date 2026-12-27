@@ -178,3 +178,47 @@ ajoutées au code.
 ## Relecture demandée
 
 Agent demandé : Claude.
+
+## 2026-12-27 10:07 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 4 min, code de fin : 0
+- Tache : realiser T-131
+- Fichiers : 1
+
+# Bilan — T-131 Six missions annexes originales écrites
+
+## Tâche choisie et pourquoi
+
+T-131 était réservée à Copilot et ne porte que sur `docs/MISSIONS_ANNEXES.md`. Elle exige six propositions originales compatibles avec `MISSION_REFERENCE.md`, avec étapes, choix, refus, lieux, dialogues, reprise, récompenses marquées à valider et graphes vérifiables.
+
+## Ce qui a changé
+
+- Création de `docs/MISSIONS_ANNEXES.md`.
+- Rédaction de MA-01 « La machine partagée », MA-02 « La réserve avant la coupure », MA-03 « Le hall sans panneau », MA-04 « Les bancs du vendredi », MA-05 « Le cahier introuvable » et MA-06 « Les consignes de la nuit ».
+- Ajout des déclencheurs, refus, reprises, trois dialogues, conséquences, critères de test et montants proposés.
+- Ajout des graphes demandés et du format commun de compatibilité.
+- Ajout du tableau de conversion avec les identifiants `ma_01` à `ma_06` et le statut `proposal`.
+- Les lieux entre guillemets sont identifiés comme fictifs ; les quartiers sont ceux du jeu.
+
+## Tests lancés
+
+- Vérification locale : six titres `MA-xx`, six entrées du tableau de conversion, six graphes et six blocs de critères présents.
+- Vérification locale des phrases demandées pour les refus de MA-04, MA-05 et MA-06, du choix A de MA-06, du samedi suivant pour MA-05, de la reprise après coupure de MA-02, de la phrase sur les lieux et de la phrase sur la mémoire des accords.
+- Aucun nom de mission existante `objet_egare` ou `entretien_proche`, aucun prénom Samuel, aucune mention « logements privés » et aucune section « Relecture locale » dans le nouveau document.
+- Aucun test Godot ni Python lancé : le livrable est documentaire et aucun fichier du moteur n'a été modifié.
+- Une commande shell avait été demandée pour vérifier l'état Git mais elle a été refusée par l'environnement avec le message exact : `Permission to run this tool was denied due to the following rules: shell`. Cette restriction n'a pas été contournée.
+
+## Limites
+
+- Aucun graphe n'a été converti dans `content/mission_proposals.json` : la tâche réservait uniquement `docs/MISSIONS_ANNEXES.md`.
+- Les montants restent des propositions à valider par ChatGPT (VV-08).
+- La reprise garde les accords et objets uniquement comme spécification documentaire ; l'implémentation moteur reste à développer.
+
+## Prochain pas
+
+Faire relire le document par Claude-Code pour contrôler l'originalité, l'accessibilité des graphes et l'alignement exact avec les relectures T-131.
+
+## Relecture demandée
+
+Agent demandé : Claude-Code.
