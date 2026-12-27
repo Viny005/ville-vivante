@@ -13,11 +13,11 @@ Merveil, le même jour : le développement est trop lent, et le jeu ne ressemble
 | # | Ce qui doit marcher | Aujourd'hui | Ce qui manque | Qui |
 |---:|---|---|---|---|
 | 1 | Lancer, nouvelle partie, continuer, pause | Absent, on arrive dans la rue | T-188 écran de départ ; T-133 premiers pas guidés | Claude ; T-133 libre |
-| 2 | Une histoire avec un début et une fin | Une mission jouable, deux fins | T-190 chapitre de trois missions | Claude |
+| 2 | Une histoire avec un début et une fin | Chapitre de trois missions jouable, en relecture (#66) | #15 à corriger puis à fusionner ; montants de ChatGPT | Claude |
 | 3 | Quelques missions facultatives et une activité libre | Quatre idées écrites, non jouables | #15 à fusionner ; T-131 textes ; T-136 mode photo | Claude ; Copilot ; Codex |
 | 4 | Argent : gagner, payer, jamais deux fois | Fonctionne à part, dans la branche de ChatGPT | T-ECO puis T-189 | ChatGPT |
 | 5 | Sauvegarder et reprendre | Fonctionne à part, dans la branche de ChatGPT | T-ECO puis T-189 | ChatGPT |
-| 6 | Un commerce où entrer | Absent | T-128 | Claude |
+| 6 | Un commerce où entrer | Une alimentation, en relecture (#65) | Achat, après T-189 | Claude |
 | 7 | Conduire une voiture, prendre un taxi | Absent, le prix du taxi est calculé | T-127, puis T-191 | Claude ; paiement ChatGPT |
 | 8 | Une rue vivante : habitants, police, météo, sons | Fait pour l'essentiel | #7, #19 et la pile à relire et à fusionner | ChatGPT, Antigravity, Codex |
 | 9 | Une rue qui ressemble au Cameroun : routes, façades, enseignes, marché, foule et habits | Insuffisant selon Merveil | T-193 tenues ; T-185 et T-186 routes ; #30 façades ; T-194 enseignes et marché ; pile des personnages | Claude ; T-194 libre ; relectures par les autres |
@@ -35,7 +35,7 @@ Objectif de fluidité proposé : au moins 30 images par seconde en 1080p, qualit
 Merveil, 27 décembre : « Ce que je veux, c'est qu'on représente le Cameroun. » Le jeu montre ce qui existe vraiment à Douala, vérifié avec des sources : jours et nuits, marchés du matin, maquis ouverts le soir, saisons réelles. En cas de doute entre une idée générale et la réalité de Douala, la réalité passe d'abord.
 
 - Déjà dans le jeu : jour et nuit, horaires des habitants, pluie. La pluie selon les saisons existe aussi, mais elle est désactivée par défaut (T-209).
-- Manque : de vrais maquis le soir (T-208) et une ambiance sonore propre à chaque zone, puis à chaque ville (T-210).
+- En relecture : un maquis le soir (T-208, #63) et une ambiance sonore propre à chaque zone d'Akwa (T-210, #61). Les autres villes suivront.
 
 ## Précisions de Merveil
 
