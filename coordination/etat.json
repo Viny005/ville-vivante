@@ -1,5 +1,5 @@
 {
-  "version": 588,
+  "version": 589,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -103,7 +103,7 @@
       "branche": "claude-code/local",
       "responsable": "Viny005",
       "fusionne": false,
-      "vu": "2026-12-27T20:16:20Z",
+      "vu": "2026-12-27T20:20:31Z",
       "preuve": "https://github.com/Viny005/ville-vivante/commit/a7f811e669fb2a0c8c8ed139b92e3f36705845fc",
       "automatique": "2026-12-27T20:16:20Z",
       "preuve_automatique": "https://github.com/Viny005/ville-vivante/commit/a7f811e669fb2a0c8c8ed139b92e3f36705845fc"
@@ -340,7 +340,7 @@
       "resultats": {
         "documentation": {
           "valides": 2,
-          "refuses": 5
+          "refuses": 6
         }
       }
     },
@@ -2580,7 +2580,7 @@
       "titre": "Décrire la reprise après interruption de quota",
       "domaine": "documentation",
       "priorite": 1,
-      "etat": "EN_REVUE",
+      "etat": "RESERVEE",
       "fichiers": [
         "docs/RELAIS_QUOTA.md"
       ],
@@ -2595,7 +2595,7 @@
         "devin"
       ],
       "branche": "devin/local",
-      "vu": "2026-12-27T09:15:54Z",
+      "vu": "2026-12-27T20:20:31Z",
       "ecartes": [
         "copilot"
       ],
@@ -2622,7 +2622,14 @@
       ],
       "porteur": "devin",
       "relecture_depuis": "2026-12-27T18:37:56Z",
-      "relecteur": "claude-code"
+      "relecteur": "claude-code",
+      "revue": {
+        "par": "claude-code",
+        "sha": "ada393e4aaf0781082f659c44213bda699717ff5",
+        "accepte": false,
+        "lien": "https://github.com/Viny005/ville-vivante/commit/e6221724919aa8833e51a1f1aeb78808aa5ee860"
+      },
+      "expire": "2026-12-27T21:50:31Z"
     },
     "T-162": {
       "titre": "Recenser les seuils et obstacles du parcours Akwa Z0",
