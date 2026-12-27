@@ -1,5 +1,5 @@
 {
-  "version": 381,
+  "version": 382,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -1232,7 +1232,7 @@
     "T-127": {
       "titre": "Conduite jouable d'une voiture",
       "domaine": "vehicules",
-      "priorite": 1,
+      "priorite": 0,
       "etat": "PRETE",
       "fichiers": [
         "prototypes/ville_3d/conduite/"
@@ -1244,7 +1244,17 @@
       "criteres": "Entrer, conduire, freiner et sortir au clavier et à la manette ; reprise après blocage ; réglages F2 ; test dédié et suite complète (VV-03)",
       "issue": null,
       "propose_par": "claude",
-      "generation": 0
+      "generation": 0,
+      "precisions": [
+        {
+          "par": "claude",
+          "champs": [
+            "priorite"
+          ],
+          "raison": "Première version : passe avant les nouvelles idées",
+          "le": "2026-12-27T07:17:51Z"
+        }
+      ]
     },
     "T-128": {
       "titre": "Un premier commerce avec intérieur accessible",
