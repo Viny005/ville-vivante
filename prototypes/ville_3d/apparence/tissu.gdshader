@@ -1,6 +1,7 @@
 shader_type spatial;
 render_mode diffuse_burley, cull_disabled;
 // Tissu : fils visibles de près et duvet qui accroche la lumière rasante.
+#include "res://apparence/couleurs.gdshaderinc"
 uniform sampler2D couleur : source_color, filter_linear_mipmap_anisotropic;
 uniform sampler2D relief : hint_normal, filter_linear_mipmap_anisotropic;
 uniform sampler2D trame : hint_default_black, filter_linear_mipmap_anisotropic, repeat_enable; // xy pente, z creux, w nuance
@@ -32,7 +33,7 @@ vec3 virer(vec3 c) {
 }
 
 void fragment() {
-    vec3 base = texture(couleur, UV).rgb;
+    vec3 base = vers_lumiere(texture(couleur, UV).rgb, OUTPUT_IS_SRGB);
     if (virage != 0.0 || clarte != 1.0) { base = virer(base); }
     vec3 r = texture(relief, UV).rgb;
     vec4 fil = texture(trame, UV * repetition);
@@ -41,7 +42,7 @@ void fragment() {
     base *= 1.0 - fil.z * .24 * net;
     base *= 1.0 + (fil.w - .5) * .14 * net;
     float rase = pow(1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0), 3.0);
-    ALBEDO = base + (base * .8 + .035) * rase * duvet;
+    ALBEDO = vers_sortie(base + (base * .8 + .035) * rase * duvet, OUTPUT_IS_SRGB);
     NORMAL_MAP = vec3(r.xy + (fil.xy - .5) * .50 * net, r.z);
     NORMAL_MAP_DEPTH = force_relief;
     ROUGHNESS = rugosite;

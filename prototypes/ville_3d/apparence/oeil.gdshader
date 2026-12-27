@@ -2,13 +2,10 @@ shader_type spatial;
 render_mode diffuse_burley;
 // Globe opaque : blanc jamais pur, ombre des paupières, iris qui capte la lumière.
 // La cornée est la même surface, dessinée ensuite par cornee.gdshader.
+#include "res://apparence/couleurs.gdshaderinc"
 uniform sampler2D couleur : source_color, filter_linear_mipmap_anisotropic;
 uniform float eclat : hint_range(0, 2) = 1.0;
 
-// Le mode Compatibility calcule sur les couleurs telles qu'affichées, Forward+ sur la
-// lumière réelle. Tout est calculé ici en lumière réelle, puis rendu dans l'espace attendu.
-vec3 vers_lumiere(vec3 c, bool affichee) { return affichee ? pow(c, vec3(2.2)) : c; }
-vec3 vers_sortie(vec3 c, bool affichee) { return affichee ? pow(max(c, vec3(0.0)), vec3(1.0 / 2.2)) : c; }
 
 void fragment() {
     vec4 t = texture(couleur, UV);
