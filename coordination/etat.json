@@ -1,5 +1,5 @@
 {
-  "version": 505,
+  "version": 506,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -33,7 +33,7 @@
       "resultats": {
         "documentation": {
           "valides": 2,
-          "refuses": 0
+          "refuses": 1
         },
         "construction": {
           "valides": 1,
@@ -168,7 +168,7 @@
         "coordination": 2,
         "personnages": 2
       },
-      "vu": "2026-12-27T12:30:05Z",
+      "vu": "2026-12-27T13:18:28Z",
       "preuve": "https://github.com/Viny005/ville-vivante/commit/618bae17773cd49b6910498edd4c9d44455495a3",
       "cadence_min": 60,
       "interdits": [
@@ -3204,7 +3204,7 @@
       "titre": "Références des routes camerounaises par secteur",
       "domaine": "documentation",
       "priorite": 0,
-      "etat": "EN_REVUE",
+      "etat": "RESERVEE",
       "fichiers": [
         "docs/REFERENCES_ROUTES_CAMEROUN.md"
       ],
@@ -3218,14 +3218,21 @@
         "claude"
       ],
       "branche": "claude/project-thread-oxokzm",
-      "vu": "2026-12-27T07:58:43Z",
+      "vu": "2026-12-27T13:18:28Z",
       "reprise": "Changement de branche seulement",
       "dernier_porteur": "claude",
       "porteur": "claude",
       "sha": "89aa30d90a0b93df4db09ec63a45fc709e8df984",
       "relecture_depuis": "2026-12-27T07:58:43Z",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/52",
-      "relecteur": "codex"
+      "relecteur": "codex",
+      "revue": {
+        "par": "codex",
+        "sha": "89aa30d90a0b93df4db09ec63a45fc709e8df984",
+        "accepte": false,
+        "lien": "https://github.com/Viny005/ville-vivante/commit/5bb94e94955c25806fceacba6d741e92004cca5b"
+      },
+      "expire": "2026-12-27T14:48:28Z"
     },
     "T-186": {
       "titre": "Routes réalistes à Akwa",
