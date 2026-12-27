@@ -225,6 +225,10 @@ func umbrella_hand(id: int) -> void:
     check(far < .03 and grip(id) < .03, "le manche reste en main quand le niveau de détail change")
     await act(id, .5, {"activite":"tenir_callbox", "pose":"telephone", "parapluie":false}, true)
     check(not cast.cast[id].parapluie.visible and phone.visible and arm.melange == 0.0, "le téléphone remplace le parapluie, jamais les deux")
+    await act(id, .5, {"activite":"reparer", "pose":"travail"}, true)
+    check(body.geste_continu == &"Reparer" and cast.cast[id].etabli.visible, "le mécanicien travaille sur un moteur")
+    await act(id, .5, {"activite":"vendre", "pose":"vendre"}, true)
+    check(body.geste_continu == &"Vendre" and not cast.cast[id].etabli.visible, "le vendeur a ses propres gestes")
     await act(id, .5, {"activite":"trajet", "pose":"aucune"})
     check(not phone.visible and arm.melange == 0.0, "l'appel fini, le bras revient au repos")
     await act(id, .5, {"activite":"trajet_parapluie", "pose":"parapluie", "parapluie":true})
@@ -314,7 +318,7 @@ func friends_in_street() -> void:
                 for id in pair:
                     cast._drive(id, 1.0/60.0, player.global_position)
                 await physics_frame
-            turns.append(pair.map(func(id): return cast.cast[id].body.realiste.lecteur.current_animation == &"Conversation"))
+            turns.append(pair.map(func(id): return cast.cast[id].body.realiste._demande == &"Conversation"))
         check(turns[0] != turns[1] and turns.all(func(t): return t[0] != t[1]), "un seul des deux amis parle, à tour de rôle : %s" % scene[0])
 
 ## L'invite, la touche G et la personne qui répond doivent toujours s'accorder.

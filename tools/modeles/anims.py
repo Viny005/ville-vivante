@@ -51,15 +51,16 @@ class Rig:
         cl=q(Y,sg*(9-.16*abs(swing)-.12*out)); p['clavicle_'+sd]=cl
         p['upperarm_'+sd]=cl.inverted()@U; p['lowerarm_'+sd]=U.inverted()@F
         p['hand_'+sd]=F.inverted()@(up@q(Z,sg*twist)@q(X,elbow+hand)@q(Z,sg*(70 if wrist is None else wrist))@f)
-    def reach(s,p,loc,sd,target,pole=(.5,-.3,-1),hand=(0,.75,-.55)):
-        """IK du bras : poignet au point cible (repère du personnage)"""
+    def reach(s,p,loc,sd,target,pole=(.5,-.3,-1),hand=(0,.75,-.55),croise=False,travers=None):
+        """IK du bras : poignet au point cible (repère du personnage). croise : la main passe de l'autre
+        côté du corps ; travers : direction voulue de l'auriculaire vers l'index."""
         for b in s.a.pose.bones:
             q_=p.get(b.name); b.rotation_quaternion=s.rest[b.name].inverted()@q_@s.rest[b.name] if q_ else Quaternion()
         s.a.pose.bones['pelvis'].location=s.rest['pelvis'].inverted()@Vector(loc); s.a.animation_data.action=None; bpy.context.view_layer.update()
-        pb=s.a.pose.bones; sg=1 if sd=='r' else -1; A=pb['upperarm_'+sd].head.copy(); Pd=pb['clavicle_'+sd].matrix.to_quaternion()@s.rest['clavicle_'+sd].inverted(); T=Vector(target); T.x=sg*abs(T.x)
+        pb=s.a.pose.bones; sg=1 if sd=='r' else -1; A=pb['upperarm_'+sd].head.copy(); Pd=pb['clavicle_'+sd].matrix.to_quaternion()@s.rest['clavicle_'+sd].inverted(); T=Vector(target); T.x=sg*(T.x if croise else abs(T.x))
         H=s.H; u=H('lowerarm_'+sd)-H('upperarm_'+sd); f=H('hand_'+sd)-H('lowerarm_'+sd); a,b=u.length,f.length; d=T-A; L=min(d.length,(a+b)*.995); d.normalize(); po=Vector((pole[0]*sg,pole[1],pole[2])); po=(po-d*po.dot(d)).normalized()
         ca=(a*a+L*L-b*b)/(2*a*L); el=A+d*a*ca+po*a*math.sqrt(max(0,1-ca*ca)); U=u.rotation_difference(el-A); F_=f.rotation_difference(A+d*L-el)
-        hv=H('middle_01_'+sd)-H('hand_'+sd); hd=Vector((hand[0]*sg,hand[1],hand[2])); Hq=hv.rotation_difference(hd); k=H('index_01_'+sd)-H('pinky_01_'+sd); k2=Hq@k; want=Vector((-sg,0,.12)); want=(want-hd.normalized()*want.dot(hd.normalized())); k2=k2-hd.normalized()*k2.dot(hd.normalized()); Hq=k2.rotation_difference(want)@Hq
+        hv=H('middle_01_'+sd)-H('hand_'+sd); hd=Vector((hand[0]*sg,hand[1],hand[2])); Hq=hv.rotation_difference(hd); k=H('index_01_'+sd)-H('pinky_01_'+sd); k2=Hq@k; want=Vector((-sg,0,.12)) if travers is None else Vector((sg*travers[0],travers[1],travers[2])); want=(want-hd.normalized()*want.dot(hd.normalized())); k2=k2-hd.normalized()*k2.dot(hd.normalized()); Hq=k2.rotation_difference(want)@Hq
         p['upperarm_'+sd]=Pd.inverted()@U; p['lowerarm_'+sd]=U.inverted()@F_; p['hand_'+sd]=F_.inverted()@Hq; s.a.animation_data.action=s.act
     def fingers(s,p,sd,c,idx=None):
         for i,fn in enumerate(('index','middle','ring','pinky')):
@@ -103,9 +104,9 @@ def gait(r,name,speed,T,st,lift,bob,lean,arm_sw,elb,tw,crouch,limp=0,fem=0,toe=2
         r.key(f,p,loc)
 def stand(r,p,t,w=1):
     b=S(2*PI*t); loc=(.012*S(2*PI*t)*w,0,-.012); pel=q(Y,1.2*S(2*PI*t)*w)
-    for sd in('r','l'): r.leg(p,sd,.02 if sd=='r' else -.03,0,0,loc,pel,abd=.5)
+    for sd in('r','l'): r.leg(p,sd,.02 if sd=='r' else -.03,0,0,loc,pel,abd=-3)
     return loc,pel,b
-def make(arm,fem=0):
+def make(arm,fem=0,quotidien=False):
     r=Rig(arm)
     gait(r,'Marche_1m05',1.05,1.14,.62,.055,.011,2,19,14,4,.022,fem=fem)
     gait(r,'Marche_1m40',1.40,1.02,.61,.06,.015,3,25,17,5,.03,fem=fem)
@@ -274,6 +275,8 @@ def make(arm,fem=0):
         r.leg(p,'r',.02,0,0,loc,pel); r.leg(p,'l',-.03-.12*g,0,-8*g,loc,pel); r.torso(p,pel,12*g,16*g,8*g,-14*g,14*g,8*g)
         for sd in('r','l'): r.arm(p,sd,3+28*g,16+44*g,3+10*g,6+14*g); r.fingers(p,sd,24)
         r.key(f,p,loc)
+    if quotidien:   # rangés à part du modèle, voir gestes.py
+        import anims_quotidien; anims_quotidien.make(r)
     arm.animation_data.action=None
     for b in arm.pose.bones: b.rotation_quaternion=(1,0,0,0); b.location=(0,0,0)
     return r
