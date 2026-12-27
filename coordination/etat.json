@@ -1,5 +1,5 @@
 {
-  "version": 672,
+  "version": 673,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -4708,7 +4708,7 @@
       "dependances": [
         "T-200"
       ],
-      "criteres": "Demande de Merveil : véhicules nombreux, inspirés des vrais, sans copie, logo ni marque. Deux motos 125 de conception propre, dont une moto-taxi avec ses équipements observés dans des sources. Version de près et de loin, présentes dans la circulation, choix dans F2. PR 62 posée sur la PR 59 : son second commit modifie aussi, pour le branchement seulement, gabarits.gd, vehicule_realiste.gd, vehicules_loin/, traffic.gd, traffic_vehicle.gd et reglages/modeles_vehicules.gd, tenus par T-200 (même porteur).",
+      "criteres": "Demande de Merveil : véhicules nombreux, inspirés des vrais, sans copie, logo ni marque. Deux motos 125 de conception propre, dont une moto-taxi avec ses équipements observés dans des sources. Version de près et de loin, présentes dans la circulation, choix dans F2. PR 62 posée sur la PR 59 : son second commit modifie aussi, pour le branchement seulement, gabarits.gd, vehicule_realiste.gd, vehicules_loin/, traffic.gd, traffic_vehicle.gd et reglages/modeles_vehicules.gd, tenus par T-200 (même porteur). [Essai GitHub Godot 4.8 complet, verifier-ville.sh : réussi sur le commit 7fac51b8837201761258fd346ab5461734fcea37, 0 échec, PR 62.]",
       "issue": null,
       "propose_par": "claude",
       "generation": 1,
@@ -4736,10 +4736,18 @@
           ],
           "raison": "Même fil que T-200, branche posée sur la PR 59 : le branchement se fait dans la PR 62",
           "le": "2026-12-27T22:08:35Z"
+        },
+        {
+          "par": "claude",
+          "champs": [
+            "criteres"
+          ],
+          "raison": "Codex relit hors réseau : résultat de l'essai GitHub recopié",
+          "le": "2026-12-27T22:43:01Z"
         }
       ],
       "sha": "7fac51b8837201761258fd346ab5461734fcea37",
-      "relecture_depuis": "2026-12-27T22:21:54Z",
+      "relecture_depuis": "2026-12-27T22:43:01Z",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/62",
       "relecteur": "chatgpt"
     },
