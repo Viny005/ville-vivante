@@ -10,7 +10,8 @@ const EDGE := 79.0
 const WALK_X := 6.35
 const POST := Vector3(WALK_X, .12, -42.0)   # contrôle fixe, près du carrefour
 const HIDE := 24.0
-const TALK := 2.6
+const TALK := 2.6               # distance d'un contrôle
+const GREET_DISTANCE := 2.2     # même portée que les passants et les habitants
 const ESCAPE := 8.0
 const LOST_SECONDS := 5.0
 ## Tenue fictive de la « Garde urbaine », voir docs/PERSONNAGES_ET_VEHICULES.md.
@@ -52,16 +53,24 @@ func _say(id: String) -> void:
     last_line = "Agent : "+words(id)
     _line_left = 4.0
 
-func nearest(at: Vector3, distance: float = TALK) -> CharacterBody3D:
+func nearest(at: Vector3, distance: float = GREET_DISTANCE) -> CharacterBody3D:
+    var found: CharacterBody3D
+    var best := distance
     for body in people:
-        if _flat(at, body.global_position) <= distance:
-            return body
-    return null
+        var gap := _flat(at, body.global_position)
+        if gap <= best and absf(at.y-body.global_position.y) < 1.5:
+            best = gap
+            found = body
+    return found
 
 func greet(at: Vector3, standing: Standing) -> String:
     if nearest(at) == null:
         return ""
     return "Agent : "+words("convoque" if standing.police.level > int(settings.apaise) else "calme")
+
+## Trottoir le plus proche, même au milieu exact de la chaussée.
+static func _side(body: CharacterBody3D) -> float:
+    return 1.0 if body.position.x >= 0.0 else -1.0
 
 static func _flat(a: Vector3, b: Vector3) -> float:
     return Vector2(a.x-b.x, a.z-b.z).length()
@@ -145,14 +154,26 @@ func _tenue_suivante() -> String:
     _arrives += 1
     return tenues[(_arrives-1)%tenues.size()]
 
-## Réglages F2. Les agents déjà dans la rue suivent aussi l'équipe choisie.
+## Réglages F2. Les agents déjà dans la rue suivent aussi l'équipe choisie, à leur
+## poste : une ronde d'au moins deux agents montre toutes les tenues de l'équipe.
 func regler(nouveaux: Dictionary) -> void:
     settings = nouveaux
+    var tenues := _tenues()
     for body in people:
-        if not body.get_meta("tenue") in _tenues():
-            body.set_meta("tenue", _tenue_suivante())
-            if detaille:
-                body.habiller(body.get_meta("tenue"))
+        if not body.get_meta("tenue") in tenues:
+            _changer(body, _tenue_suivante())
+    var portees := people.map(func(b): return b.get_meta("tenue"))
+    for tenue: String in tenues:
+        if tenue in portees or people.size() < tenues.size():
+            continue
+        # Une tenue manque : la donner à un agent sur deux.
+        for i in range(1, people.size(), 2):
+            _changer(people[i], tenue)
+
+func _changer(body: CharacterBody3D, tenue: String) -> void:
+    body.set_meta("tenue", tenue)
+    if detaille:
+        body.habiller(tenue)
 
 func habiller(oui: bool) -> void:
     detaille = oui
@@ -236,18 +257,19 @@ func _drive(agent: Dictionary, delta: float, player: CharacterBody3D, standing: 
     if agent.etat == "ronde":
         if leaving:
             var end := EDGE if body.position.z > 0.0 else -EDGE
-            if absf(at.z-end) < HIDE:
+            # Un mètre de marge : le but est atteint un peu avant le bout de la rue.
+            if absf(at.z-end) < HIDE+1.0:
                 end = -end
-            goal = Vector3(signf(body.position.x)*WALK_X, 0, end)
+            goal = Vector3(_side(body)*WALK_X, 0, end)
             if absf(body.position.z-end) < 1.0 and gap >= HIDE:
                 _leave(agent)
                 return false
         elif agent.poste:
-            goal = Vector3(signf(body.position.x)*POST.x, 0, POST.z)
+            goal = Vector3(_side(body)*POST.x, 0, POST.z)
         else:
             if absf(body.position.z-EDGE*agent.sens) < 1.0:
                 agent.sens = -agent.sens
-            goal = Vector3(signf(body.position.x)*WALK_X, 0, EDGE*agent.sens)
+            goal = Vector3(_side(body)*WALK_X, 0, EDGE*agent.sens)
     var way := Vector2(goal.x-body.position.x, goal.z-body.position.z)
     var stop := 1.6 if agent.etat in ["approche", "controle"] else .8 if agent.etat == "poursuite" else .3
     var step := Vector2.ZERO if way.length() < stop else way.normalized()
@@ -257,7 +279,7 @@ func _drive(agent: Dictionary, delta: float, player: CharacterBody3D, standing: 
     else:
         agent.bloque = maxf(0.0, agent.bloque-delta*.5)
     if agent.bloque > .8:
-        step = Vector2(signf(body.position.x)*WALK_X-body.position.x, signf(step.y)).limit_length(1.0)
+        step = Vector2(_side(body)*WALK_X-body.position.x, signf(step.y)).limit_length(1.0)
     body.drive(step*pace, 0.0, agent.etat == "poursuite", delta, false)
     body.geste_continu = &"Conversation" if step == Vector2.ZERO and agent.etat == "controle" else &"Repos"
     if step == Vector2.ZERO:
@@ -265,7 +287,7 @@ func _drive(agent: Dictionary, delta: float, player: CharacterBody3D, standing: 
             body.direction = atan2(-(at.x-body.position.x), -(at.z-body.position.z))
         elif agent.poste:
             # Le regard balaie le carrefour au lieu de fixer un mur.
-            body.direction = PI*.5*signf(body.position.x)+sin(Time.get_ticks_msec()*.0004)*1.2
+            body.direction = PI*.5*_side(body)+sin(Time.get_ticks_msec()*.0004)*1.2
     return known
 
 func _settle(agent: Dictionary, standing: Standing) -> void:
