@@ -1,5 +1,5 @@
 {
-  "version": 696,
+  "version": 697,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -69,7 +69,7 @@
         },
         "personnages": {
           "valides": 8,
-          "refuses": 2
+          "refuses": 3
         }
       },
       "pause": false
@@ -173,7 +173,7 @@
         "coordination": 2,
         "personnages": 2
       },
-      "vu": "2026-12-27T22:28:41Z",
+      "vu": "2026-12-27T23:19:57Z",
       "preuve": "https://github.com/Viny005/ville-vivante/commit/c8d0aa975d11e5f5aae46d3f656b58ffa61a20f9",
       "cadence_min": 60,
       "interdits": [
@@ -3061,7 +3061,7 @@
       "titre": "Cheveux ras et tresses plus naturels",
       "domaine": "personnages",
       "priorite": 1,
-      "etat": "EN_REVUE",
+      "etat": "RESERVEE",
       "fichiers": [
         "tools/modeles/hair.py",
         "tools/modeles/cast.py",
@@ -3086,7 +3086,7 @@
       "sha": "880ebdfe0fa62e0775682edf9f5c1cd4bd7b4eda",
       "relecture_depuis": "2026-12-27T22:07:14Z",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/43",
-      "vu": "2026-12-27T04:43:29Z",
+      "vu": "2026-12-27T23:19:57Z",
       "relecteur": "codex",
       "precisions": [
         {
@@ -3097,7 +3097,14 @@
           "raison": "Codex relit hors réseau : résultat de l'essai GitHub recopié",
           "le": "2026-12-27T22:07:14Z"
         }
-      ]
+      ],
+      "revue": {
+        "par": "codex",
+        "sha": "880ebdfe0fa62e0775682edf9f5c1cd4bd7b4eda",
+        "accepte": false,
+        "lien": "https://github.com/Viny005/ville-vivante/commit/95455e0e505b6f616f3beac7cff2ab3eb989b5bc"
+      },
+      "expire": "2026-12-28T00:49:57Z"
     },
     "T-172": {
       "titre": "Nattes couchées qui tombent naturellement",
