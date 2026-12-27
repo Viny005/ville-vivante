@@ -77,6 +77,8 @@ func _accessoires() -> void:
                 var modele := GardeRobe.choisir(_qui(corps,30,metier,id),tenues)
                 var pieces: Array = ["blouson"] if metier=="mototaxi" else ["gilet","casque","bottes"]
                 check(pieces.all(func(p): return Accessoires.existe(modele,p)),"%s : pièces taillées pour %s" % [metier,modele])
+    for modele in ["passant_armand","passant_joel","rodrigue_bendskineur","barthelemy_taximan","tchoumi_affaires","passante_nadine","passante_estelle"]:
+        check(Accessoires.existe(modele,"impermeable"),"imperméable taillé pour "+modele)
     var macon := _qui("h",30,"macon",4)
     check(Accessoires.choisir(macon,false,false)==["gilet","casque","bottes"],"chantier équipé en semaine")
     check(Accessoires.choisir(macon,true,false).is_empty(),"pas de casque le dimanche")
@@ -164,3 +166,7 @@ func _rue() -> void:
     check(plus<=4,"jamais plus de quatre fois la même tenue (%d)" % plus)
     _averse(rue)
     world.free()
+    # Le mélangeur audio, en temps réel, doit rendre les moteurs qui tournaient avant la fermeture.
+    for _i in 10:
+        await process_frame
+        OS.delay_msec(30)

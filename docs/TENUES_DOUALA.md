@@ -1,4 +1,4 @@
-# Tenues des habitants de Douala (T-193)
+# Tenues des habitants de Douala (T-193, T-214)
 
 But : que la rue ressemble à Douala par ses habits ordinaires, et que deux personnes proches ne soient pas habillées pareil.
 
@@ -52,4 +52,28 @@ Réglages : F2, page « Peau, yeux et tissus » : tableau des tenues par métier
 - Douze tenues d'adultes seulement pour les passants : deux personnes peuvent encore porter la même, avec d'autres couleurs.
 - À valider par des Camerounais : tenue de Papa Eboa hors cérémonie, couleurs du primaire (non vérifiées), jupe marine d'Aïcha (seule la longueur est sourcée), écritures des tee-shirts.
 - Réseaux sociaux non consultables depuis l'atelier. Les photos ont plusieurs années et ne prouvent pas la fréquence de ces tenues aujourd'hui.
-- Il manque les bottes et gilets de chantier, le blouson de moto-taxi et les habits de pluie.
+
+## Pièces de métier et de pluie (T-214)
+
+Ces pièces s'ajoutent par-dessus la tenue. Elles sont à part dans `apparence/accessoires/` (environ 3 Mo) : les modèles ne sont pas réécrits.
+
+| Qui | Pièces | Modèles |
+|---|---|---|
+| Maçons et manutentionnaires, du lundi au samedi | gilet orange ou jaune à bandes claires, casque, bottes ou chaussures montantes | Armand, Rodrigue, Barthélemy, Nadine ; Joël sans bottes |
+| Trois conducteurs de moto-taxi sur quatre, du lundi au samedi | blouson léger à fermeture ; les autres restent en maillot ou tee-shirt | Rodrigue, Joël, Barthélemy, Nadine |
+| Environ sept adultes sur dix, sous l'averse et sans parapluie ouvert | imperméable à capuche | les mêmes, plus Estelle et M. Tchoumi |
+
+- L'imperméable se met quand la pluie dépasse 0,20 et s'enlève sous 0,03 : personne ne se change à chaque goutte.
+- Le sac, la casquette ou le foulard qui se trouve dessous disparaît, puis revient.
+- Aucune pièce d'adulte sur un mineur. Aucun logo, aucun nom d'entreprise.
+- F2, page « Peau, yeux et tissus » : habits de travail et habits de pluie se coupent séparément.
+- Refaire une pièce : `tools/modeles/accessoires.py <modele> <sortie.glb>`, puis `apparence/assembler_accessoires.gd -- <dossier> <modele>`.
+
+Sources : gilets, casques, chemisettes et blousons viennent du relevé de l'[issue 10](https://github.com/Viny005/ville-vivante/issues/10#issuecomment-8114811670). Le relevé montre des parapluies sous la pluie, mais ne décrit pas les vêtements : **la forme et les couleurs des imperméables sont une hypothèse**, à confirmer par des habitants.
+
+Limites :
+
+- Les femmes en kaba ou en pagne noué n'ont pas d'imperméable : elles gardent le parapluie ou l'abri.
+- Les conducteurs assis sur les motos de la circulation ne portent encore ni blouson ni imperméable.
+- La simulation place très peu de ces métiers à pied à Akwa. Sur les 620 habitants, neuf sont maçons, et les deux seuls conducteurs de moto-taxi qui y travaillent sont des femmes de 30 et 58 ans. À corriger dans la population, pas dans les tenues.
+- Les personnes de 45 ans et plus reçoivent une tenue de leur âge, parfois sans pièce de métier taillée pour elle.

@@ -20,6 +20,8 @@ PIECES = {
     'rodrigue_bendskineur': ('gilet', 'casque', 'bottes', 'blouson', 'impermeable'),
     'barthelemy_taximan': ('gilet', 'casque', 'bottes', 'blouson', 'impermeable'),
     'passante_nadine': ('gilet', 'casque', 'bottes', 'blouson', 'impermeable'),
+    'passante_estelle': ('impermeable',),
+    'tchoumi_affaires': ('impermeable',),
 }
 ETROITS = ('passante_nadine',)
 I = char.WN.index
@@ -216,7 +218,9 @@ def capuche(t, m, marge=.16):
         # Ouverture du visage : du front jusque sous le menton.
         ouvre = np.interp(y, [bas, milieu, haut - .62, haut - .35], [150, 122, 128, 180])
         th = np.radians(np.linspace(-ouvre, ouvre, nc))
-        P[i] = np.stack([rx * k * np.sin(th), np.full(nc, y) - .05 * np.cos(th), cz - rz * k * np.cos(th)], 1)
+        # La nuque descend plus bas que le devant et rejoint le dos du vêtement.
+        nuque = np.maximum(np.cos(th), 0) * .45 * np.clip((f - .7) / .3, 0, 1)
+        P[i] = np.stack([rx * k * np.sin(th), np.full(nc, y) - nuque, cz - rz * k * np.cos(th)], 1)
         cap = np.clip((y - bas) / 1.1, 0, 1)
         W[i, :, I('head')] = cap
         W[i, :, I('neck_01')] = (1 - cap) * .6
@@ -242,7 +246,7 @@ def impermeable(t):
     pan.modifiers.clear()
     pan.vertex_groups.clear()
     char.bind(pan, W, t.arm)
-    return O + manches(t, 'impermeable', m, .25) + [capuche(t, m)]
+    return O + manches(t, 'impermeable', m, .25) + [capuche(t, m, .22)]
 
 
 def casque(t):
