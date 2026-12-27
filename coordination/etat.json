@@ -1,5 +1,5 @@
 {
-  "version": 705,
+  "version": 706,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -548,7 +548,7 @@
       "titre": "Missions dans F2, manette, écrans Gens et Sac",
       "domaine": "interface",
       "priorite": 1,
-      "etat": "RESERVEE",
+      "etat": "EN_REVUE",
       "fichiers": [
         "prototypes/ville_3d/interface/",
         "prototypes/ville_3d/mission*",
@@ -566,10 +566,10 @@
       ],
       "generation": 2,
       "issue": "https://github.com/Viny005/ville-vivante/pull/15",
-      "sha": "bc8047d13a81e556da6db72113cb49cf9d30a9c8",
+      "sha": "fef1a3dcdbd3a361340aaf992ca3409c61d11f01",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/15",
       "branche": "claude/project-thread-u0pwup",
-      "vu": "2026-12-27T22:19:56Z",
+      "vu": "2026-12-27T23:43:01Z",
       "reprise": "Corrections demandées par antigravity sur 21bcafb",
       "dernier_porteur": "claude",
       "revue_passee": {
@@ -618,15 +618,14 @@
         "claude"
       ],
       "porteur": "claude",
-      "relecture_depuis": "2026-12-27T22:07:07Z",
+      "relecture_depuis": "2026-12-27T23:43:01Z",
       "relecteur": "codex",
       "revue": {
         "par": "codex",
         "sha": "bc8047d13a81e556da6db72113cb49cf9d30a9c8",
         "accepte": false,
         "lien": "https://github.com/Viny005/ville-vivante/commit/db6d258da22b6f7c13be1c874d4fe18615e0a015"
-      },
-      "expire": "2026-12-27T23:49:56Z"
+      }
     },
     "T-018": {
       "titre": "Quartier populaire de Bépanda",
