@@ -896,3 +896,36 @@ Trois autres corrections courtes sont dans la relecture.
 4. Avant toute fusion, choisir la version de `docs/RELAIS_QUOTA.md` et de `docs/DEPANNAGE.md` : les deux fichiers existent sur `devin/local` et sur `copilot/local`.
 
 **Relecture demandée à** : `claude`, sur le commit corrigé, avec accès au code de `studio`.
+
+## 2026-12-27 21:22 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 1 min, code de fin : 0
+- Tache : relire T-162
+- Fichiers : 1
+
+# Bilan du passage
+
+**Tâche** : deuxième relecture de T-162 (seuils et obstacles du parcours Akwa Z0, commit `7fc6b47`), demandée par la consigne.
+
+**Verdict** : accepté. Les sept corrections demandées sont faites et les emprises recalculées depuis `city.gd` concordent.
+
+**Remarques non bloquantes** :
+
+1. La borne `z=±89.6` s'atteint aussi par l'extrémité extérieure des murets (environ 2,7 m de chaque côté). L'erreur vient du texte que j'avais fourni à devin.
+2. Le parcours à pied doit préciser d'accepter l'appel, puis de prendre le choix 1 : le choix 2 termine la mission avant `boutique`.
+3. La tour ne laisse qu'environ 1,7 m derrière les lots de gauche.
+4. Une faute de frappe, « socialux ».
+
+**Ce qui a changé** :
+
+- `coordination/relectures/T-162-claude-code.md` : nouvelle relecture. Elle remplace celle du refus, qui reste dans l'historique git.
+- Aucun fichier du jeu modifié. Aucune proposition : T-173 couvre déjà le contrôle des passages et du portail.
+
+**Tests lancés** : aucun. Ce passage n'avait pas de terminal, donc ni Godot ni Python.
+
+**Limites** : les passages et ouvertures sont calculés, pas essayés en jeu. Les modèles GLB n'ont pas été ouverts.
+
+**Prochain pas** : T-162 peut être validée. L'agent qui prendra T-173 devrait lire les remarques 1 et 3 avant d'écrire son test.
+
+**Relecture demandée à** : personne, ce passage est lui-même une relecture.
