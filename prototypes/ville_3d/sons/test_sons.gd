@@ -68,7 +68,7 @@ func niveau_bus(nom: String) -> float:
 
 ## Les véhicules à moteur ; un vélo n'en a pas.
 func motorises() -> Array:
-    return world.traffic.vehicles.filter(func(v): return v.get("genre")==null or Ambiance.MOTEURS.has(v.genre))
+    return world.traffic.vehicles.filter(func(v): return v.get("genre")!="velo")
 
 func run() -> void:
     regles()
@@ -121,6 +121,9 @@ func regles() -> void:
     var voiture: Array = Ambiance.MOTEURS.voiture
     check(Ambiance.regime(0,voiture)<Ambiance.regime(13,voiture) and Ambiance.regime(15,voiture)<Ambiance.regime(13,voiture),"régime : montée puis passage de rapport")
     check(is_equal_approx(Ambiance.regime(200,voiture),1.65),"régime borné à grande vitesse")
+    var citadine: Array = Ambiance.fiche_moteur("citadine")
+    check([0,10,20,40,60].all(func(k): return Ambiance.regime(k,citadine)>Ambiance.regime(k,voiture)) and citadine[4]<voiture[4],"petite voiture : moteur plus aigu et plus discret")
+    check(Ambiance.fiche_moteur("genre_a_venir")==voiture and Ambiance.fiche_moteur(null)==voiture and Ambiance.fiche_moteur("velo").is_empty(),"genre inconnu : bruit de voiture ; vélo muet")
     check(Ambiance.foulee(1.5)<Ambiance.foulee(3.2) and Ambiance.foulee(3.2)<Ambiance.foulee(5.6),"foulée plus longue en courant")
 
 func fichiers() -> void:
@@ -134,6 +137,18 @@ func fichiers() -> void:
     var places: Array = Ambiance.COUCHES.keys().filter(func(n): return Ambiance.COUCHES[n][2])+noms.filter(func(n): return not Ambiance.COUCHES.has(n) and not n.begins_with("pas"))
     check(places.all(func(n): return canaux(n)==1),"les sons placés dans l'espace sont en mono")
     check(noms.all(func(n): return ResourceLoader.exists(Ambiance.DOSSIER+n+".ogg") and load(Ambiance.DOSSIER+n+".ogg").get_length()>.2),"chaque son demandé existe et se lit")
+
+## Vrai si, sur 40 klaxons, au moins un part de ce véhicule, écouté à 70 m.
+func klaxonne(v: Node3D, portee: int) -> bool:
+    son.reglages.portee = portee
+    son._hasard.seed = 5
+    var entendu := false
+    for _i in 40:
+        taire()
+        son._klaxon(v.global_position+Vector3(70,0,0))
+        entendu = entendu or son._breves[0].global_position.distance_to(v.global_position)<2.0
+    taire()
+    return entendu
 
 ## Nombre de canaux, lu dans l'en-tête Vorbis du fichier.
 func canaux(nom: String) -> int:
@@ -153,6 +168,9 @@ func frequences() -> void:
     var motos := compter("moto_passage",20,plein)
     var tonnerre := compter("tonnerre",20,orage)
     check(absi(klaxons-100)<=30 and absi(motos-80)<=27 and absi(tonnerre-60)<=23,"fréquences par minute respectées : %d klaxons, %d motos, %d coups de tonnerre en 20 minutes" % [klaxons,motos,tonnerre])
+    var de_nuit := compter("klaxon",20,{"affluence":.8,"minute":0})
+    var calme := compter("klaxon",20,{"affluence":.2})
+    check(de_nuit<klaxons*.75 and calme<klaxons*.5 and de_nuit>0 and calme>0,"klaxons moins nombreux la nuit (%d) et en temps calme (%d)" % [de_nuit,calme])
     check(compter("chien",5,{})==0,"pas de chien en plein jour")
     son.reglages.nuit_debut = 600
     son.reglages.nuit_fin = 900
@@ -208,6 +226,9 @@ func vehicules() -> void:
     son.reglages.portee = 90
     son._moteurs()
     check(moteur.max_distance==90.0,"F2 : distance d'écoute des véhicules")
+    # Un véhicule arrêté à 70 m klaxonne si la portée est de 90 m, jamais si elle est de 30 m.
+    v.speed = 0.0
+    check(klaxonne(v,90) and not klaxonne(v,30),"F2 : la distance choisit aussi le véhicule qui klaxonne")
     v.speed = vitesse
     v.attendre(true)
     son._moteurs()

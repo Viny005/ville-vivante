@@ -1,9 +1,10 @@
-"""Fabrique tous les sons du jeu par calcul : aucun enregistrement, aucune voix réelle.
+"""Fabrique par calcul les sons du jeu qui n'ont pas encore de vrai enregistrement.
 
     pip install numpy scipy      (et ffmpeg)
     python tools/sons/generer.py            tout refaire
     python tools/sons/generer.py pas coq    seulement les noms qui commencent ainsi
 
+Les sons montés par tools/sons/monter.py ne sont pas touchés.
 Chaque son a sa propre graine : en refaire un ne change pas les autres.
 """
 import hashlib
@@ -487,23 +488,29 @@ def fabriquer(nom):
     return f"{nom:15} {x.shape[1] / FE:5.1f} s  {'stéréo' if len(x) == 2 else 'mono':6}  crête {20 * np.log10(np.abs(x).max()):6.1f} dB"
 
 
+def reels():
+    """Noms des sons déjà remplacés par un vrai enregistrement, d'après le registre."""
+    registre = json.loads(REGISTRE.read_text(encoding="utf-8"))
+    return {Path(f["chemin"]).stem for r in registre["ressources"] if r["genre"] == "son" and r["id"] != "ville-vivante:sons" for f in r["fichiers"]}
+
+
 def inscrire_au_registre():
     """Tient à jour la fiche de provenance, avec l'empreinte de chaque fichier."""
-    registre = json.loads(REGISTRE.read_text(encoding="utf-8"))
+    registre, remplaces = json.loads(REGISTRE.read_text(encoding="utf-8")), reels()
     fiche = {
         "id": "ville-vivante:sons", "genre": "son", "usage": "ambiance sonore de la ville, véhicules, météo et pas",
         "source": "tools/sons/generer.py", "auteur": "projet Ville Vivante", "licence": "projet, voir LICENSE",
         "attribution_requise": False, "modifications": "création originale par synthèse, sans enregistrement ni voix réelle",
         "date_acces": "2026-12-26", "dans_le_depot": True,
         "fichiers": [{"chemin": str(f.relative_to(RACINE)), "octets": f.stat().st_size, "sha256": hashlib.sha256(f.read_bytes()).hexdigest()}
-                     for f in sorted(SORTIE.glob("*.ogg"))]}
-    registre["ressources"] = [r for r in registre["ressources"] if r["id"] != fiche["id"]] + [fiche]
+                     for f in sorted(SORTIE.glob("*.ogg")) if f.stem not in remplaces]}
+    registre["ressources"] = [fiche if r["id"] == fiche["id"] else r for r in registre["ressources"]]
     REGISTRE.write_text(json.dumps(registre, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
     SORTIE.mkdir(parents=True, exist_ok=True)
-    voulus = [n for n in SONS if len(sys.argv) < 2 or any(n.startswith(a) for a in sys.argv[1:])]
+    voulus = [n for n in SONS if n not in reels() and (len(sys.argv) < 2 or any(n.startswith(a) for a in sys.argv[1:]))]
     with ProcessPoolExecutor() as equipe:
         for ligne in equipe.map(fabriquer, voulus):
             print(ligne, flush=True)
