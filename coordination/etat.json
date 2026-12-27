@@ -1,5 +1,5 @@
 {
-  "version": 669,
+  "version": 670,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -725,19 +725,18 @@
       "titre": "Économie, transactions, sauvegardes",
       "domaine": "economie",
       "priorite": 0,
-      "etat": "RESERVEE",
+      "etat": "PRETE",
       "fichiers": [
         "prototypes/economie_prive/",
         "tools/save_store.py"
       ],
       "criteres": "Tests Godot et Python réussis, branchement à la rue décrit",
       "dependances": [],
-      "generation": 4,
+      "generation": 5,
       "vu": "2026-12-27T22:35:22Z",
       "branche": "claude-code/local",
-      "reprise": "f00958a ; renouvelé à la demande de ChatGPT, issue 10, commentaire 8123881375",
-      "dernier_porteur": "chatgpt",
-      "pour": "chatgpt",
+      "reprise": "rien de commence",
+      "dernier_porteur": "claude-code",
       "precisions": [
         {
           "par": "claude",
@@ -752,8 +751,18 @@
         "chatgpt",
         "claude-code"
       ],
-      "porteur": "claude-code",
-      "expire": "2026-12-28T00:05:22Z"
+      "ecartes": [
+        "claude-code"
+      ],
+      "transferts": [
+        {
+          "de": "claude-code",
+          "vers": "chatgpt",
+          "raison": "à chatgpt. Merveil a réservé économie, transactions et sauvegardes à ChatGPT (précision du 27/12, 05:07Z). Son travail déjà fait (f00958a) n'est pas lisible dans ce dossier, et ce poste ne peut lancer ni Godot ni Python, que le critère de fin exige",
+          "le": "2026-12-27T22:37:03Z"
+        }
+      ],
+      "pour": "chatgpt"
     },
     "T-017": {
       "titre": "Ordonnanceur, surveillance et outils gratuits",
