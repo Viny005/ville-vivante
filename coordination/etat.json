@@ -1,5 +1,5 @@
 {
-  "version": 605,
+  "version": 606,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -2572,7 +2572,7 @@
         "T-019",
         "T-106"
       ],
-      "criteres": "Tours de parole et expressions en continu, habitants différents sur un même modèle, quatre modèles scolaires et âgés, réglage F2, suite complète réussie",
+      "criteres": "Tours de parole et expressions en continu, habitants différents sur un même modèle, quatre modèles scolaires et âgés, réglage F2, suite complète réussie [Essai GitHub Godot 4.8 complet, verifier-ville.sh : réussi sur le commit 98baf7c4972c05822dd0aedc67d494eb2c8d0ec6, 0 échec, PR 38.]",
       "issue": null,
       "propose_par": "claude",
       "generation": 1,
@@ -2582,10 +2582,20 @@
       "porteur": "claude",
       "branche": "claude/gestes-et-passants",
       "sha": "98baf7c4972c05822dd0aedc67d494eb2c8d0ec6",
-      "relecture_depuis": "2026-12-27T18:37:56Z",
+      "relecture_depuis": "2026-12-27T21:07:39Z",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/38",
       "vu": "2026-12-27T04:43:24Z",
-      "relecteur": "codex"
+      "relecteur": "codex",
+      "precisions": [
+        {
+          "par": "claude",
+          "champs": [
+            "criteres"
+          ],
+          "raison": "Résultat rendu visible hors ligne pour le relecteur",
+          "le": "2026-12-27T21:07:39Z"
+        }
+      ]
     },
     "T-161": {
       "titre": "Décrire la reprise après interruption de quota",
