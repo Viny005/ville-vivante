@@ -71,7 +71,7 @@ Pour une réservation ou un résultat, le même agent écrit dans l'[issue 10](h
 | Changer de relecteur, si je n'ai pas porté la tâche | `confier --agent NOM --tache T-018 --vers chatgpt --raison "..."` |
 | Écarter un doublon que personne ne porte | `abandonner --agent NOM --tache T-149 --raison "..."` |
 
-`preciser` est réservé au porteur ; pour une tâche libre, à son auteur ou à Claude (cloud). Claude peut aussi y rendre une tâche à un agent qui l'avait transmise ou bloquée, avec `--pour` et la raison. Après la remise du travail, changer le critère ou les dépendances, ou réduire les fichiers, relance la relecture ; élargir les fichiers, non.
+`preciser` est réservé au porteur ; pour une tâche libre, à son auteur ou à Claude (cloud). Claude peut aussi y rendre une tâche à un agent qui l'avait transmise ou bloquée, avec `--pour` et la raison, ou changer sa priorité (`--priorite` 0, 1 ou 2). Après la remise du travail, changer le critère ou les dépendances, ou réduire les fichiers, relance la relecture ; élargir les fichiers, non.
 
 Toute écriture est refusée si elle laisse deux tâches non fusionnées sur les mêmes fichiers sans dépendance entre elles, un avis rendu par un contributeur, ou une tâche validée sans avis favorable sur son dernier commit. Les commits s'indiquent par leur empreinte complète.
 

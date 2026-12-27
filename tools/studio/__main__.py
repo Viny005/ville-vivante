@@ -328,7 +328,7 @@ def lecteur():
     cmd("confier", "agent", "tache", "vers", "raison")
     cmd("inscrire", "agent", "tache", "branche", "sha", "preuve")
     cmd("abandonner", "agent", "tache", "raison")
-    cmd("preciser", "agent", "tache", "raison", criteres=rep, pour=rep, fichiers={"nargs": "+"}, dependances={"nargs": "*"})
+    cmd("preciser", "agent", "tache", "raison", criteres=rep, pour=rep, fichiers={"nargs": "+"}, dependances={"nargs": "*"}, priorite={"type": int})
     cmd("integrer", "agent", "tache", "fusion")
     cmd("annuler", "agent", "tache", "annulation")
     cmd("proposer", "agent", "titre", "domaine", "criteres", tache={"help": "numéro choisi par l'outil si absent"},

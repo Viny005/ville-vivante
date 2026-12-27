@@ -435,7 +435,7 @@ def reformuler(etat, maintenant, agent, code, titre=None, criteres=None, fichier
     t.pop("ecartes", None)
 
 
-def preciser(etat, maintenant, agent, code, raison, criteres=None, fichiers=None, dependances=None, pour=None):
+def preciser(etat, maintenant, agent, code, raison, criteres=None, fichiers=None, dependances=None, pour=None, priorite=None):
     """Corrige la description d'une tâche. La raison reste dans l'état.
 
     Réservé au porteur ; tâche libre : à son auteur ou au coordinateur. Après la remise du travail, tout
@@ -451,13 +451,18 @@ def preciser(etat, maintenant, agent, code, raison, criteres=None, fichiers=None
         raise Refus("la raison est obligatoire")
     if pour is not None:
         _agent(etat, pour)
+    if priorite is not None:   # l'ordre des travaux est commun : il ne se change pas chacun pour soi
+        if agent != COORDINATEUR:
+            raise Refus(f"la priorité n'est changée que par {COORDINATEUR}")
+        if priorite not in (0, 1, 2):
+            raise Refus("priorité : 0, 1 ou 2")
     if dependances is not None:
         inconnues = [d for d in dependances if d not in etat["taches"]]
         if inconnues:
             raise Refus("dépendances inconnues : " + ", ".join(inconnues))
         if any(d == code or code in amont(etat, d) for d in dependances):
             raise Refus(f"{code} dépendrait d'elle-même")
-    champs = {k: v for k, v in dict(criteres=criteres, fichiers=fichiers and _perimetre(fichiers), dependances=dependances, pour=pour).items() if v is not None}
+    champs = {k: v for k, v in dict(criteres=criteres, fichiers=fichiers and _perimetre(fichiers), dependances=dependances, pour=pour, priorite=priorite).items() if v is not None}
     leve = pour is not None and pour in t.get("ecartes", [])
     if leve and agent != COORDINATEUR:
         raise Refus(f"{pour} a transmis ou bloqué {code} : seul {COORDINATEUR} peut la lui rendre, avec la raison")

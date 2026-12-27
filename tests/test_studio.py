@@ -730,6 +730,14 @@ class RelectureDeClaudeFabriceTests(unittest.TestCase):
         self.refuse("que par b ou claude", r.preciser, "a", "T-4", "x", criteres="autre")
         r.preciser(self.e, T0, "b", "T-4", "x", criteres="autre")
 
+    def test_seul_le_coordinateur_change_la_priorite(self):
+        self.e["agents"][r.COORDINATEUR] = agent("Coordinateur")
+        r.proposer(self.e, T0, "a", "Libre", "jeu", ["neuf/"], "test", code="T-4")
+        self.refuse("la priorité", r.preciser, "a", "T-4", "x", priorite=0)
+        self.refuse("priorité : 0, 1 ou 2", r.preciser, r.COORDINATEUR, "T-4", "x", priorite=3)
+        r.preciser(self.e, T0, r.COORDINATEUR, "T-4", "première version", priorite=0)
+        self.assertEqual(self.e["taches"]["T-4"]["priorite"], 0)
+
     def test_preciser_rend_une_tache_a_un_agent_ecarte(self):
         self.e["agents"][r.COORDINATEUR] = agent("Coordinateur")
         r.proposer(self.e, T0, "a", "Libre", "jeu", ["neuf/"], "test", code="T-4")
