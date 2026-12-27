@@ -1,5 +1,5 @@
 {
-  "version": 275,
+  "version": 276,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -25,7 +25,7 @@
         "coordination": 3,
         "personnages": 3
       },
-      "vu": "2026-12-27T02:00:59Z",
+      "vu": "2026-12-27T02:08:00Z",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/32#issuecomment-8109271046",
       "responsable": "Viny005",
       "automatique": "2026-12-26T02:08:02Z",
@@ -140,7 +140,7 @@
           "refuses": 1
         },
         "tests": {
-          "valides": 1,
+          "valides": 2,
           "refuses": 0
         }
       }
@@ -1519,7 +1519,7 @@
       "titre": "Essai de fusion combinée",
       "domaine": "tests",
       "priorite": 2,
-      "etat": "EN_REVUE",
+      "etat": "VALIDEE",
       "fichiers": [
         "tools/essai_fusion.py",
         "tests/test_essai_fusion.py"
@@ -1559,7 +1559,13 @@
       "pour": "chatgpt",
       "porteur": "chatgpt",
       "relecture_depuis": "2026-12-27T02:05:32Z",
-      "relecteur": "claude"
+      "relecteur": "claude",
+      "revue": {
+        "par": "claude",
+        "sha": "b0260be84f538e66743fe87361b30fa89a6437c0",
+        "accepte": true,
+        "lien": "https://github.com/Viny005/ville-vivante/pull/40#issuecomment-8109457600"
+      }
     },
     "T-142": {
       "titre": "Sommaire des guides",
