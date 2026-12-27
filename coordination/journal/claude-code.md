@@ -1003,3 +1003,40 @@ T-212 (export Overture) et T-213 (tronçons d'autre origine) touchent aussi ce f
 4. À la fusion, garder la version de `devin/local` pour `docs/RELAIS_QUOTA.md`.
 
 **Relecture demandée à** : aucune pour cette relecture ; `chatgpt` pour le point 3.
+
+## 2026-12-27 22:38 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 3 min, code de fin : 0
+- Tache : realiser T-145
+- Fichiers : 1
+
+# Bilan du passage
+
+**Tâche** : T-145 (structure du dépôt, des branches et du code), réservée par la consigne.
+
+**Ce qui a changé** : ajout de `docs/PROPOSITION_STRUCTURE.md`. Aucun fichier déplacé, renommé ou modifié ailleurs.
+
+Le texte de la PR 23 (`c1de6f0`) n'est pas dans ce dossier. Le document a donc été **réécrit** d'après les deux relectures et des mesures refaites sur `34380f8`. Il répond aux points des deux refus ; la partie 8 dit où.
+
+**Constats nouveaux** :
+
+1. Renommer `prototypes/ville_3d` désactiverait sans message la protection de `tools/allegement/allegement.py:475`, qui empêche d'écraser les modèles du jeu. `git grep ville_3d` ne la trouve pas.
+2. Le renommage casserait aussi `interface/outils/generer_textures.py:39` et 10 liens de `prototypes/ville_3d/README.md`.
+3. Quatre tests Godot ne sont pas lancés par `scripts/verifier-ville.sh` : intérieurs, événements, `test_z0_seuil.gd` et corrections de Bépanda.
+4. `game_config.gd` et `rendu.gd` se chargent l'un l'autre. T-151 supprime ce cercle.
+
+**Recommandation** : faire T-143, T-144 et T-151 d'abord, et repousser le renommage tant que des branches du jeu sont ouvertes.
+
+**Tests lancés** : aucun. Ce passage n'avait que la lecture, la recherche et l'écriture de fichiers : ni terminal, ni Godot, ni Python, ni git.
+
+**Limites** :
+
+- Les effets du renommage sont déduits du code, pas essayés.
+- Le HEAD actuel de la PR 23 n'a pas pu être vérifié, contrairement à ce que demandait la fiche.
+- Les poids, les durées et les fusions d'essai de l'ancien texte ne sont pas repris, faute de pouvoir les refaire.
+- L'ordre de fusion est retiré au profit de `coordination/FUSIONS.md`, absent de cette branche et non relu.
+
+**Prochain pas** : relire le document, puis comparer le texte de la PR 23 au nouveau avant de la fermer.
+
+**Relecture demandée à** : antigravity, auteur du premier refus, qui dispose de git et de Godot ; sinon codex. Pas claude-code, auteur de cette version.
