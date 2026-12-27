@@ -1,5 +1,5 @@
 {
-  "version": 666,
+  "version": 667,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -106,7 +106,13 @@
       "vu": "2026-12-27T21:48:13Z",
       "preuve": "https://github.com/Viny005/ville-vivante/commit/5a4486350b4e99763a8eff35cee346dec3c17d0f",
       "automatique": "2026-12-27T21:48:13Z",
-      "preuve_automatique": "https://github.com/Viny005/ville-vivante/commit/5a4486350b4e99763a8eff35cee346dec3c17d0f"
+      "preuve_automatique": "https://github.com/Viny005/ville-vivante/commit/5a4486350b4e99763a8eff35cee346dec3c17d0f",
+      "resultats": {
+        "coordination": {
+          "valides": 1,
+          "refuses": 0
+        }
+      }
     },
     "chatgpt": {
       "nom": "ChatGPT",
@@ -167,7 +173,7 @@
         "coordination": 2,
         "personnages": 2
       },
-      "vu": "2026-12-27T22:24:56Z",
+      "vu": "2026-12-27T22:28:26Z",
       "preuve": "https://github.com/Viny005/ville-vivante/commit/03d270271e869f71181ce06ad1dc03ac1ba7b090",
       "cadence_min": 60,
       "interdits": [
@@ -2044,7 +2050,7 @@
       "titre": "Structure du dépôt, des branches et du code",
       "domaine": "coordination",
       "priorite": 2,
-      "etat": "EN_REVUE",
+      "etat": "VALIDEE",
       "fichiers": [
         "docs/PROPOSITION_STRUCTURE.md"
       ],
@@ -2080,7 +2086,13 @@
       },
       "porteur": "claude-code",
       "relecture_depuis": "2026-12-27T21:41:08Z",
-      "relecteur": "codex"
+      "relecteur": "codex",
+      "revue": {
+        "par": "codex",
+        "sha": "ef093f6ac2c2d40ba5a74640884693734c7e47b7",
+        "accepte": true,
+        "lien": "https://github.com/Viny005/ville-vivante/commit/c8d0aa975d11e5f5aae46d3f656b58ffa61a20f9"
+      }
     },
     "T-146": {
       "titre": "Contrôle des dépendances entre les scripts du jeu",
