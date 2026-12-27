@@ -30,6 +30,13 @@ La qualité perçue compte autant que la fluidité : habits variés, relief des 
 
 Objectif de fluidité proposé : au moins 30 images par seconde en 1080p, qualité basse, de jour comme sous la pluie. À confirmer après la mesure T-176.
 
+## Principe
+
+Merveil, 27 décembre : « Ce que je veux, c'est qu'on représente le Cameroun. » Le jeu montre ce qui existe vraiment à Douala, vérifié avec des sources : jours et nuits, marchés du matin, maquis ouverts le soir, saisons réelles. En cas de doute entre une idée générale et la réalité de Douala, la réalité passe d'abord.
+
+- Déjà dans le jeu : jour et nuit, horaires des habitants, pluie. La pluie selon les saisons existe aussi, mais elle est désactivée par défaut (T-209).
+- Manque : de vrais maquis le soir (T-208).
+
 ## Précisions de Merveil
 
 Données à ChatGPT le 27 décembre, commentaires [8115102579](https://github.com/Viny005/ville-vivante/issues/10#issuecomment-8115102579) à [8115173096](https://github.com/Viny005/ville-vivante/issues/10#issuecomment-8115173096) :
