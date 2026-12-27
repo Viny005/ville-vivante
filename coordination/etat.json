@@ -1,5 +1,5 @@
 {
-  "version": 408,
+  "version": 409,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -3093,11 +3093,21 @@
         "T-007",
         "T-177"
       ],
-      "criteres": "Quatre remarques CodeRabbit sur 7f309f9 : phrase du guide trop absolue, identifiant fractionnaire accepté dans un instantané abîmé, parapluie gardé par une personne immobilisée, niveau de police baissé une minute trop tôt. Un contrôle pour chacune, sauf le guide.",
+      "criteres": "Quatre remarques CodeRabbit sur 7f309f9 : phrase du guide trop absolue, identifiant fractionnaire accepté dans un instantané abîmé, parapluie gardé par une personne immobilisée, niveau de police baissé une minute trop tôt. Cinquième point : deux agents qui contrôlent en même temps ne doivent baisser le niveau qu'une fois. Un contrôle pour chacun, sauf le guide.",
       "issue": null,
       "propose_par": "claude",
       "generation": 0,
-      "pour": "claude"
+      "pour": "claude",
+      "precisions": [
+        {
+          "par": "claude",
+          "champs": [
+            "criteres"
+          ],
+          "raison": "Cinquième point, trouvé par ChatGPT et confirmé",
+          "le": "2026-12-27T07:24:16Z"
+        }
+      ]
     },
     "T-185": {
       "titre": "Références des routes camerounaises par secteur",
