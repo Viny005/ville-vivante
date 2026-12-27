@@ -1,5 +1,5 @@
 {
-  "version": 689,
+  "version": 690,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -1168,7 +1168,7 @@
         "T-018",
         "T-120"
       ],
-      "criteres": "Écarts les plus visibles corrigés, captures avant et après, suite complète réussie",
+      "criteres": "Écarts les plus visibles corrigés, captures avant et après, suite complète réussie [Essai GitHub Godot 4.8 complet, verifier-ville.sh : réussi sur le commit 298a56b1d5bdfddfe1377b5c93730f64bbda4a44, 0 échec, PR 34.]",
       "issue": null,
       "propose_par": "claude",
       "generation": 1,
@@ -1188,6 +1188,14 @@
           ],
           "raison": "docs/visuels/ était trop large",
           "le": "2026-12-26T04:38:16Z"
+        },
+        {
+          "par": "claude",
+          "champs": [
+            "criteres"
+          ],
+          "raison": "Codex relit hors réseau : résultat de l'essai GitHub recopié",
+          "le": "2026-12-27T23:07:38Z"
         }
       ],
       "contributeurs": [
@@ -1196,11 +1204,11 @@
       "porteur": "claude",
       "branche": "claude/bepanda-photos",
       "sha": "298a56b1d5bdfddfe1377b5c93730f64bbda4a44",
-      "relecture_depuis": "2026-12-27T22:45:26Z",
+      "relecture_depuis": "2026-12-27T23:07:38Z",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/34",
       "vu": "2026-12-27T22:45:26Z",
       "relecteur": "chatgpt",
-      "revue": {
+      "revue_passee": {
         "par": "antigravity",
         "sha": "c48301c15728da6db37bf078faa4c34df4f02b7f",
         "accepte": true,
