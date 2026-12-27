@@ -8,10 +8,12 @@ const SORTIE := "res://modeles/silhouettes/"
 const COTE := 512
 ## Invisibles à cette distance.
 const OMIS := ["_barbe","_barbe_loin","_teeth_base","_tongue01","_eyelashes",
-    "_antenne","_boucle","_lampe","_micro","_matricule","_insigne","_cocarde"]
+    "_antenne","_pagne_noeud","_sandale_bride","_boucle","_lampe","_micro","_matricule","_insigne","_cocarde"]
 ## Fin du nom -> triangles visés, place dans l'image (en huitièmes de côté).
 const PARTS := {"_corps":[2400,4],"_eyebrow":[192,1],"_high-poly":[260,1],"_nattes":[1500,1],"_afro":[700,2],"shoes":[260,1],
-    "_hair":[900,2],"tunic":[500,2],"_foulard":[500,2],"suit":[1500,4],"_kaba":[1500,4]}
+    "_hair":[900,2],"tunic":[500,2],"_foulard":[500,2],"suit":[1500,4],"_kaba":[1500,4],
+    "_jupe":[1000,4],"_foulard_pan":[60,1],"_tablier":[160,1],"_pagne_ourlet":[80,1],"_casquette":[300,2],"_casquette_visiere":[60,1],
+    "_sac":[220,2],"_sac_poche":[60,1],"_sac_bretelle":[80,1],"_sandale":[90,1]}
 const SOUS_HABITS := ["pelvis","spine","thigh","calf","clavicle","upperarm"]
 const ACCESSOIRE := [120,1]
 
@@ -105,10 +107,10 @@ func _ajouter(maille: MeshInstance3D, but: int, place: Rect2i, image: Image, tot
     _peindre(image,place,origine,Rect2(0,0,1,1) if uni else cadre,origine.transparency!=BaseMaterial3D.TRANSPARENCY_DISABLED and not nom.contains("_high-poly"),uni)
     var fin := origine.resource_name
     var peau := fin.ends_with("_peau")
-    var tissu := not peau and not (nom.contains("_eyebrow") or nom.contains("_high-poly") or nom.contains("_nattes") or nom.contains("_afro") or nom.contains("shoes") or fin.ends_with("_cheveux"))
+    var tissu := not peau and not (nom.contains("_eyebrow") or nom.contains("_high-poly") or nom.contains("_nattes") or nom.contains("_afro") or nom.contains("shoes") or nom.contains("_sandale") or nom.contains("_bretelle") or fin.ends_with("_cheveux"))
     # Rouge : peau. Vert : tissu. Bleu : jean à garder, ou costume. Alpha : décoloration.
     var costume := fin.ends_with("suit") and not "casualsuit" in fin
-    var pagne := ["kaba","foulard","tunic","casualsuit03","fedora01"].any(func(f): return fin.ends_with(f))
+    var pagne := ["kaba","foulard","tunic","pagne","jupe","tablier","_sac","casquette","elegantsuit01","casualsuit03","fedora01"].any(func(f): return fin.ends_with(f))
     var role := Color(1.0 if peau else 0.0,1.0 if tissu else 0.0,1.0 if "casualsuit" in fin else .5 if costume else 0.0,.35 if pagne and not "casualsuit" in fin else 1.0)
     var os: PackedInt32Array = tableaux[Mesh.ARRAY_BONES]
     var poids: PackedFloat32Array = tableaux[Mesh.ARRAY_WEIGHTS]

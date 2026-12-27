@@ -5,7 +5,7 @@ import sys as _s; _s.modules.setdefault('cast', _s.modules[__name__])
 import char, anims, mh
 from char import OUT, TEX, wax, hexrgb, B3
 from PIL import Image
-import hair, uniforme, poils
+import hair, uniforme, poils, tenues, vetements
 def pantalon(src, S):
     """masque du pantalon : pièces du patron (îlots UV) dont le centre est sous la taille"""
     from PIL import ImageDraw
@@ -92,7 +92,7 @@ def grid(name, P, uv, m, close=True):
     me = bpy.data.meshes.new(name); me.from_pydata(B3(P.reshape(-1, 3)).tolist(), [], F); u = me.uv_layers.new(name='UVMap')
     L = np.array(F).ravel(); u.data.foreach_set('uv', uv.reshape(-1, 2)[L].astype(np.float32).ravel()); me.polygons.foreach_set('use_smooth', [True]*len(F)); me.materials.append(m); me.validate(); me.update()
     o = bpy.data.objects.new(name, me); bpy.context.collection.objects.link(o); return o
-def kaba(n, c, arm, tex):
+def kaba(n, c, arm, tex, coiffe=True):
     """Kaba : robe ample traditionnelle sawa. Corps évasé à plis, volant bas ; buste fourni par la tunique."""
     G = char.groups(); J = lambda k: c[G['joint-'+k]].mean(0)
     top = J('l-shoulder')[1]-1.55; bot = J('l-ankle')[1]+.45; bd = c[:13380]
@@ -105,12 +105,13 @@ def kaba(n, c, arm, tex):
         rx = max(rx, pr[0]*.995); rz = max(rz, pr[1]*.995); pr = [rx, rz, cz*.3+pr[2]*.7]; cz = pr[2]
         e = .12+.75*t**.8; fold = (.03+.20*t**1.1)*(np.sin(th*17+np.sin(th*3)*1.4)*.6+.4*np.sin(th*29+2+t*2))
         if t > .84: fold = fold+.12*np.sin(th*46)*(t-.84)/.16+.10*(1 if t > .85 else 0)
-        P[i] = np.stack([(rx+e+fold)*np.sin(th), np.full(nc, y), cz+(rz+e*.9+fold)*np.cos(th)], 1); uv[i] = np.stack([th/(2*np.pi)*3, np.full(nc, 1-t*2.1)], 1)
+        P[i] = np.stack([(rx+e+fold)*np.sin(th), np.full(nc, y), cz+(rz+e*.9+fold)*np.cos(th)], 1); uv[i] = np.stack([th/(2*np.pi)*5, np.full(nc, 1-t*4.2)], 1)
         side = np.clip(np.sin(th)*1.4*.5+.5, 0, 1); hip = J('l-upper-leg')[1]; knee = J('l-knee')[1]
         up = np.clip((y-hip)/3.0, 0, 1); lo = np.clip((hip-y)/3.5, 0, 1); kn = np.clip((knee+.6-y)/3, 0, .55)
         WS[i, :, I('spine_02')] = up; pe = (1-up)*(1-.8*lo); WS[i, :, I('pelvis')] = pe; r = (1-up)-pe
         for sd, s in (('l', side), ('r', 1-side)): WS[i, :, I('thigh_'+sd)] = r*s*(1-kn); WS[i, :, I('calf_'+sd)] = r*s*kn
     o = grid(n+'_kaba', P, uv, char.mat(n+'_kaba', tex, .85, two=True, spec=.25)); char.bind(o, WS.reshape(-1, len(char.WN)), arm)
+    if not coiffe: return [o]
     # foulard noué assorti
     hd = bd[bd[:, 1] > J('head')[1]]; ear = c[G['joint-head-2']].mean(0) if 'joint-head-2' in G else None
     ytop = bd[:, 1].max(); h = bd[(bd[:, 1] > ytop-1.35)]; rx = np.abs(h[:, 0]).max(); z0, z1 = h[:, 2].min(), h[:, 2].max(); cz = (z0+z1)/2; rz = (z1-z0)/2
@@ -133,7 +134,7 @@ def kaba(n, c, arm, tex):
         w = np.zeros((len(ob.data.vertices), len(char.WN)), np.float32); w[:, I('head')] = 1; char.bind(ob, w, arm)
     return [o]+objs
 def make(id, anim=True):
-    d = dict(CAST[id]); d['id'] = id; r = np.random.default_rng(sum(map(ord, id))*7); ci = dict(d['cibles']); r2 = np.random.default_rng(sum(map(ord, id))*13)
+    d = dict(CAST[id]); d['id'] = id; d = tenues.appliquer(d); r = np.random.default_rng(sum(map(ord, id))*7); ci = dict(d['cibles']); r2 = np.random.default_rng(sum(map(ord, id))*13)
     PAIRS = [('nose/nose-scale-horiz', 'decr', 'incr'), ('nose/nose-scale-vert', 'decr', 'incr'), ('nose/nose-point', 'down', 'up'), ('nose/nose-width3', 'decr', 'incr'), ('nose/nose-hump', 'decr', 'incr'), ('nose/nose-trans', 'down', 'up'), ('mouth/mouth-scale-horiz', 'decr', 'incr'), ('mouth/mouth-scale-vert', 'decr', 'incr'), ('mouth/mouth-lowerlip-volume', 'decr', 'incr'), ('mouth/mouth-trans', 'down', 'up'), ('chin/chin-height', 'decr', 'incr'), ('chin/chin-prominent', 'decr', 'incr'), ('chin/chin-width', 'decr', 'incr'), ('forehead/forehead-scale-vert', 'decr', 'incr'), ('eyebrows/eyebrows-angle', 'down', 'up'), ('eyebrows/eyebrows-trans', 'down', 'up'), ('head/head-scale-vert', 'decr', 'incr'), ('neck/neck-scale-horiz', 'decr', 'incr')]
     for a, lo, hi in PAIRS:
         v = float(np.clip(r.normal(0, .38), -.75, .75)); k = f'{a}-{hi if v > 0 else lo}'
@@ -145,9 +146,9 @@ def make(id, anim=True):
             v2 = v+float(r2.normal(0, .16)); k = f'{a % sd}-{hi if v2 > 0 else lo}'; ci.setdefault(k, abs(v2))
     e = 'expression/units/african/'; ci[e+'mouth-corner-puller'] = d.get('humeur', .26); ci[e+'eyebrows-left-inner-up'] = .48+float(r2.normal(0, .05)); ci[e+'eyebrows-right-inner-up'] = .48+float(r2.normal(0, .05))
     ci[e+'eye-left-closure'] = .17+float(r2.normal(0, .02)); ci[e+'eye-right-closure'] = .17+float(r2.normal(0, .02))   # paupières au repos, pas écarquillées
-    m = d['macro']; d['cibles'] = ci; d['tex'] = d['T'](); arm, ob = char.build(d); c = ob.pop('_c'); d['_c'] = c
-    ex = kaba(id, c, arm, W[d['kaba']]()) if d.get('kaba') else []
-    dn = hair.scalp()
+    m = d['macro']; d['cibles'] = ci; d['tex'] = tenues.textures(d); arm, ob = char.build(d); c = ob.pop('_c'); d['_c'] = c
+    ex = kaba(id, c, arm, tenues.tissu_de(d, d['kaba'], 'kaba'), not d.get('foulard')) if d.get('kaba') else []
+    ex += tenues.ajouter(d, c, arm, ob); dn = hair.scalp()
     if d.get('afro'): ex.append(hair.shells(id, c, arm, dn, col=(.030, .024, .022), name='afro', seed=len(id), **d['afro']))
     if d.get('barbe'): ex += [poils.barbe(id, c, arm, hair.beard(), seed=len(id)+1, loin=l, **d['barbe']) for l in (False, True)]
     if d.get('nattes'): ex.append(hair.braids(id, c, arm, dn, **d['nattes']))

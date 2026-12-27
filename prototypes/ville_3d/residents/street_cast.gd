@@ -7,6 +7,8 @@ const Standing = preload("res://residents/standing.gd")
 const Pricing = preload("res://residents/pricing.gd")
 const Simulation = preload("res://residents/resident_sim.gd")
 const Props = preload("res://residents/street_props.gd")
+const Matieres = preload("res://apparence/matieres.gd")
+const GardeRobe = preload("res://apparence/garde_robe.gd")
 const EDGE := 79.0
 const WALK_X := 6.35            # bande libre du trottoir
 const STAND_X := 7.55
@@ -37,8 +39,6 @@ const POSES := {
 ## Même pose, avec une animation du modèle détaillé. Les autres restent au repos.
 const GESTES := {"telephone":&"Telephone_main_droite", "discuter":&"Conversation",
     "assis":&"Assis", "vendre":&"Negociation"}
-const FEMMES := ["passante_estelle", "passante_sandrine", "passante_claudine", "passante_nadine"]
-const HOMMES := ["passant_joel", "passant_armand", "rodrigue_bendskineur", "barthelemy_taximan"]
 
 var detaille := false
 var sim: Simulation
@@ -104,7 +104,12 @@ func _candidates() -> Array:
     ids.sort_custom(func(a, b): return Simulation.Population.roll(a, 31, hour) < Simulation.Population.roll(b, 31, hour))
     # Celui qu'un habitant déjà visible attend passe avant les autres.
     var expected := ids.filter(func(id): return _mate(id) >= 0)
-    return expected+ids.filter(func(id): return not id in expected)
+    var others := ids.filter(func(id): return not id in expected)
+    if Matieres.valeurs.tenues_voisines:
+        # D'abord une tenue que personne ne porte encore dans la rue.
+        var pareils := others.filter(_meme_tenue)
+        others = others.filter(func(id): return not id in pareils)+pareils
+    return expected+others
 
 ## Partenaire du moment, s'il est incarné et au même endroit ; -1 sinon.
 func _mate(id: int) -> int:
@@ -190,29 +195,28 @@ func _embody(id: int, already_there: bool, player_position := Vector3.INF) -> vo
     body.graine = id+1
     if r.mineur:
         body.stature = clampf(lerpf(.80, 1.0, (float(r.age)-6.0)/5.0), .80, 1.0)
+    var tenue := _tenue(id)
     if detaille:
-        body.habiller(modele_pour(r))
-    cast[id] = {"body":body, "but":goal, "lieu":_present[id].lieu, "sens":-signf(start.z) if start.z != 0.0 else 1.0, "part":false, "reaction":"", "reste":0.0, "vers":Vector3.INF, "repos":0.0, "bloque":0.0, "abri":Vector3.INF, "parapluie":null, "etal":null, "ami":-1}
+        body.habiller(tenue)
+    cast[id] = {"body":body, "tenue":tenue, "but":goal, "lieu":_present[id].lieu, "sens":-signf(start.z) if start.z != 0.0 else 1.0, "part":false, "reaction":"", "reste":0.0, "vers":Vector3.INF, "repos":0.0, "bloque":0.0, "abri":Vector3.INF, "parapluie":null, "etal":null, "ami":-1}
 
-## Un modèle d'adulte ne représente jamais un mineur : écoliers jusqu'à 13 ans,
-## lycéens ensuite.
-static func modele_pour(r: Dictionary) -> String:
-    if r.mineur:
-        if int(r.age) <= 13:
-            return "mireille_ecoliere" if r.corps == "f" else "junior_ecolier"
-        return "lyceenne_aicha" if r.corps == "f" else "lyceen_boris"
-    if r.corps == "f":
-        if int(r.age) >= 62:
-            return "mami_rose"
-        return "ngo_vendeuse" if int(r.age) >= 45 else FEMMES[int(r.id)%FEMMES.size()]
-    if int(r.age) >= 60:
-        return "eboa_notable"
-    return "tchoumi_affaires" if int(r.niveau) >= 3 else HOMMES[int(r.id)%HOMMES.size()]
+## Tenue stable d'une personne ; voir apparence/garde_robe.gd.
+static func modele_pour(r: Dictionary, dimanche: bool = false) -> String:
+    var valeurs: Dictionary = Matieres.valeurs
+    return GardeRobe.choisir(r, valeurs.tenues, dimanche, valeurs.part_dimanche)
+
+func _tenue(id: int) -> String:
+    return modele_pour(sim.resident(id), Simulation.day_kind(floori(_minute/float(Simulation.DAY))) == "dimanche")
+
+## Quelqu'un porte déjà cette tenue dans la rue.
+func _meme_tenue(id: int) -> bool:
+    var tenue := _tenue(id)
+    return cast.values().any(func(present): return present.tenue == tenue)
 
 func habiller(oui: bool) -> void:
     detaille = oui
     for id in cast:
-        cast[id].body.habiller(modele_pour(sim.resident(id)) if oui else "")
+        cast[id].body.habiller(cast[id].tenue if oui else "")
 
 func _release(id: int) -> void:
     var body: CharacterBody3D = cast[id].body
