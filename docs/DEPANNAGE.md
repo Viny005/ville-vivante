@@ -11,8 +11,8 @@ F2 tant que le jeu ouvre cet atelier.
 chargées, ou le lancement reste bloqué sur l'import.
 
 **Cause vérifiée** : le dépôt doit être importé une première fois avec Godot
-4.8. Les fichiers `.import` sont ignorés par Git (`.gitignore:1`) : ils sont
-recréés localement.
+4.8. Le dossier `.godot/`, qui contient les ressources importées, est ignoré
+par Git (`.gitignore:1`) : il manque après un clonage et Godot le recrée.
 
 **Solution** :
 
@@ -47,8 +47,7 @@ exécutable.
 
 **Solution** :
 
-1. Télécharger ou installer Godot 4.8. Revenir à l'opération précédente dès que
-   sa version est vérifiable.
+1. Télécharger ou installer Godot 4.8.
 2. Si Godot est déjà téléchargé, il n'est probablement pas dans le `PATH`.
    Donner son chemin complet à la commande. Dans PowerShell :
 
@@ -64,9 +63,6 @@ Pour lancer une importation complète depuis le même exécutable :
 ```powershell
 & "C:\chemin\vers\Godot.exe" --headless --editor --path prototypes/ville_3d --import --quit
 ```
-
-Les doubles lignes de commande ne sont pas des alternatives à tester en boucle :
-si l'une fonctionne, vérifier avec elle toutes les autres étapes.
 
 ## 3. L'image est noire ou fortement assombrie
 
@@ -88,7 +84,8 @@ godot --rendering-method gl_compatibility --path prototypes/ville_3d
 ```
 
 Cette solution est un repli possible, pas une modification permanente du
-profil.
+profil. Ce repli graphique n'a pas été essayé dans le dépôt lors du dernier
+passage de relecture : le résultat dépend de la carte graphique.
 
 4. Si l'import n'a jamais été lancé, retourner au **§1** avant de modifier les
    réglages.
@@ -106,7 +103,7 @@ profil.
   saturation à 0 donne une image en gris (`rendu.gd:17`). Un profil hors de
   ces limites est refusé en entier (voir **§5**).
 
-**Solutions vérifiées** :
+**Solutions** :
 
 1. Si l'image s'est assombrie en cours de partie, lire l'heure affichée. La
    nuit est une cause possible si elle est devenue visible. Attendre le matin
@@ -114,9 +111,8 @@ profil.
    enregistrée comme partie complète. Aucun réglage ne choisit l'heure.
 2. Si l'image est seulement trop sombre ou grise : F2 → « Graphismes » →
    « Rétablir cette page », puis « Enregistrer ».
-3. Si un profil invalide a déjà été enregistré : ouvrir F2, corriger les
-   limites indiquées dans le message et enregistrer. L'atelier garde les
-   réglages valides en cas de fichier invalide.
+3. Si F2 affiche une erreur de profil dès son ouverture, ne pas enregistrer :
+   suivre d'abord le **§5**, « Profil refusé au démarrage ».
 4. Si Forward+ échoue, relancer avec `gl_compatibility`. Si Compatibility
    reste noire, vérifier la sortie du terminal pour une erreur GPU et retirer
    toute modification du profil avant le prochain essai.
@@ -139,18 +135,19 @@ dans `rendu.gd:12-18`.
    de 77 par défaut à 60 par exemple (minimum 50).
 2. Dans « Graphismes », désactiver « Synchronisation verticale » si elle réduit
    trop la fluidité. Garder cette option selon les tests locaux de la carte.
-3. Abaisser « Feuillage » ou « Distance des modèles détaillés » si ces pages
-   sont disponibles. Les modèles détaillés au-delà de 40 m peuvent être
-   remplacés, mais ils sont reconstruits au prochain lancement
-   (`reglages_visuels.gd:13`).
+3. Baisser « Densité du feuillage (%) » (page « Graphismes ») et « Distance
+   d'affichage des modèles détaillés (m) » (page « Modèles détaillés »), de 40
+   par défaut (`reglages_visuels.gd:13`). Au-delà de cette distance, des
+   silhouettes simples les remplacent. L'effet est immédiat après
+   enregistrement.
 4. Pour rester en qualité 1 : page « Graphismes », décocher « Reflets de la rue
    dans l'eau et les vitres » et mettre « Halo autour des lumières (%) » à 0.
    En qualité 0, les reflets d'écran sont déjà coupés.
 5. Limiter les images par seconde uniquement si la cadence reste instable.
    Une valeur à 0 signifie illimité.
 
-Ces changements sont immédiats après l'application. N'écrasez pas un profil
-plus rapide que nécessaire : comparer chaque modification séparément.
+Ces changements sont immédiats après l'application. Changer un réglage à la
+fois pour comparer.
 
 « Résolution interne » n'est pas un résultat de mesure FPS : aucun nombre
 de FPS n'est garanti sur une carte graphique non testée.
@@ -174,9 +171,23 @@ les valeurs par défaut validées. Voir `game_config.gd:181-201`.
    prépare seulement un brouillon : il faut encore enregistrer
    (`config_editor.gd:105-106`).
 4. Fermer puis relancer le jeu. Les réglages doivent être relus au démarrage.
-5. Si un profil apparaît invalide, corriger le champ nommé dans le message.
-   Le fichier complet est refusé pour un réglage hors limites ; les anciennes
-   valeurs validées ne sont pas appliquées comme mélange partiel.
+5. Si un message refuse une valeur au moment d'enregistrer, corriger le
+   réglage nommé, puis enregistrer de nouveau. Rien n'a été écrit entre-temps.
+
+### Profil refusé au démarrage
+
+Un seul réglage hors limites fait refuser tout le fichier. Le jeu démarre
+alors avec les valeurs par défaut, et F2 affiche l'erreur avec ces valeurs,
+pas avec les vôtres. **Ne pas appuyer sur « Enregistrer »** : l'ancien fichier
+serait remplacé et vos réglages perdus.
+
+1. Noter le message, fermer l'atelier sans appliquer et quitter le jeu.
+2. Copier `ville_vivante_config.json` ailleurs (dossier indiqué plus bas).
+3. Dans le fichier d'origine, corriger la valeur nommée par le message, puis
+   relancer le jeu. Les pourcentages de la page « Graphismes » y sont écrits
+   en fraction : 50 % s'écrit `0.5`.
+4. Si le fichier est illisible ou l'erreur introuvable, le renommer et repartir
+   des valeurs par défaut, comme ci-dessous.
 
 Pour isoler un ancien profil sans effacer tous les réglages :
 
@@ -191,10 +202,6 @@ Pour isoler un ancien profil sans effacer tous les réglages :
 4. Lorsqu'une configuration propre fonctionne, remettre les réglages souhaités
    depuis F2 et enregistrer. Ne pas supprimer l'ancien fichier si vous souhaitez
    garder une copie de repli.
-
-Le statut « persistance des réglages » (C5) désigne cette fonction dans l'audit
-d'accessibilité. Le carnet est une fonction différente (C4). Citer le sujet
-évite toute ambiguïté si les numéros changent.
 
 ## 6. Les tests échouent ou ne démarrent pas
 

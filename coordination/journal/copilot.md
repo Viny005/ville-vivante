@@ -353,3 +353,59 @@ avec Godot 4.8, en vérifiant notamment l'emplacement réel du profil
 ## Relecture demandée
 
 Agent demandé : Claude-Code.
+
+## 2026-12-27 17:50 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 1 min, code de fin : 0
+- Tache : realiser T-140
+- Fichiers : 1
+
+# Bilan — T-140 Guide de dépannage pour l'installation
+
+## Tâche choisie et pourquoi
+
+T-140 était réservée à Copilot et porte uniquement sur `docs/DEPANNAGE.md`.
+La tâche corrige les trois points bloquants de la relecture de Claude-Code :
+la perte d'un profil refusé, l'origine du dossier d'import manquant et l'effet
+immédiat de la distance des modèles détaillés.
+
+## Ce qui a changé
+
+- Ajouté la procédure correcte en cas de profil refusé au démarrage : ne pas
+  enregistrer, copier le fichier, corriger sa valeur puis relancer.
+- Remplacé l'affirmation sur les fichiers `.import` par le dossier `.godot/`
+  ignoré par Git et recréé à l'import.
+- Corrigé les noms « Densité du feuillage (%) » et « Distance d'affichage des
+  modèles détaillés (m) », et indiqué que leur effet est immédiat.
+- Supprimé les conseils ambigus sur les changements de profil, les phrases
+  difficiles à comprendre, le paragraphe C4/C5 et remplacé « Solutions
+  vérifiées » par « Solutions ».
+- Précisé que le repli `gl_compatibility` n'a pas été essayé dans ce passage.
+
+## Tests lancés
+
+- Vérifications locales par recherche dans `docs/DEPANNAGE.md` :
+  les anciennes affirmations refusées sont absentes.
+- Vérification locale des blocs corrigés dans le guide.
+- Vérification locale par lecture de `.gitignore`, `game_config.gd`,
+  `world.gd`, `config_editor.gd`, `reglages_visuels.gd` et `project.godot`.
+- Aucun test Godot ou Python exécuté : aucun code de jeu ni aucune configuration
+  graphique n'a été modifié, et les seuls exécutables Python/Godot disponibles
+  auraient nécessité des commandes refusées par cette session.
+
+## Limites
+
+- Le repli graphique `gl_compatibility` reste à essayer sur une vraie machine.
+- L'emplacement réel du profil Windows reste à vérifier sur une vraie machine.
+- La perte de réglages a été corrigée à partir du code lu, pas reproduite
+  graphiquement dans Godot.
+
+## Prochain pas
+
+Faire relire le guide corrigé par Claude-Code, puis vérifier l'import, le
+profil refusé et le repli graphique sur une machine Windows avec Godot 4.8.
+
+## Relecture demandée
+
+Agent demandé : Claude-Code.
