@@ -1,5 +1,5 @@
 {
-  "version": 318,
+  "version": 319,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -2610,6 +2610,26 @@
       "preuve": "suite complete, test_realisme 161/0",
       "vu": "2026-12-27T03:09:44Z",
       "relecteur": "codex"
+    },
+    "T-175": {
+      "titre": "Alléger les personnages éloignés dans la rue",
+      "domaine": "personnages",
+      "priorite": 1,
+      "etat": "PRETE",
+      "fichiers": [
+        "prototypes/ville_3d/personnage_realiste.gd",
+        "prototypes/ville_3d/apparence/",
+        "prototypes/ville_3d/modeles/personnages/",
+        "tools/modeles/"
+      ],
+      "dependances": [
+        "T-174"
+      ],
+      "criteres": "Figure éloignée d'une seule matière et de peu de triangles par modèle, moins de pièces qui projettent une ombre, sans perte visible de près. Mesure avant et après avec mesurer_fluidite.gd --postes (PR 30).",
+      "issue": null,
+      "propose_par": "claude",
+      "generation": 0,
+      "pour": "claude"
     }
   },
   "prs": {
