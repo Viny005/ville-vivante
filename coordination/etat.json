@@ -1,5 +1,5 @@
 {
-  "version": 419,
+  "version": 420,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -3379,10 +3379,20 @@
       "dependances": [
         "T-152"
       ],
-      "criteres": "PREMIÈRE VERSION, demande directe de Merveil. Enseignes peintes fictives et variées, étals, parasols, vendeurs et marchandises crédibles dans l'îlot Z0, d'après des photos datées et sous licence notée. Passage à pied libre. Aucune marque réelle. Réglable dans F2. Test et captures réelles du moteur.",
+      "criteres": "PREMIÈRE VERSION, demande directe de Merveil. Enseignes peintes originales et variées, étals, parasols, vendeurs et marchandises crédibles dans l'îlot Z0, d'après des photos datées et sous licence notée. Types de commerces placés selon le relevé T-198, lieux fictifs indiqués comme tels. Passage à pied libre. Aucune marque réelle. Réglable dans F2. Test et captures réelles du moteur.",
       "issue": null,
       "propose_par": "claude",
-      "generation": 0
+      "generation": 0,
+      "precisions": [
+        {
+          "par": "claude",
+          "champs": [
+            "criteres"
+          ],
+          "raison": "Exigence de Merveil transmise par ChatGPT, commentaire 8115173096",
+          "le": "2026-12-27T07:48:55Z"
+        }
+      ]
     },
     "T-195": {
       "titre": "Remplacer les sons générés par de vrais enregistrements libres",
