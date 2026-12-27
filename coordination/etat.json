@@ -1,5 +1,5 @@
 {
-  "version": 369,
+  "version": 370,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -2947,6 +2947,29 @@
       "issue": null,
       "propose_par": "claude",
       "generation": 0
+    },
+    "T-184": {
+      "titre": "Suites mineures de la relecture de la pluie et des patrouilles",
+      "domaine": "habitants",
+      "priorite": 1,
+      "etat": "PRETE",
+      "fichiers": [
+        "docs/HABITANTS.md",
+        "prototypes/ville_3d/residents/resident_sim.gd",
+        "prototypes/ville_3d/residents/street_cast.gd",
+        "prototypes/ville_3d/residents/patrol.gd",
+        "prototypes/ville_3d/residents/police.gd",
+        "prototypes/ville_3d/residents/test_rue.gd"
+      ],
+      "dependances": [
+        "T-007",
+        "T-177"
+      ],
+      "criteres": "Quatre remarques CodeRabbit sur 7f309f9 : phrase du guide trop absolue, identifiant fractionnaire accepté dans un instantané abîmé, parapluie gardé par une personne immobilisée, niveau de police baissé une minute trop tôt. Un contrôle pour chacune, sauf le guide.",
+      "issue": null,
+      "propose_par": "claude",
+      "generation": 0,
+      "pour": "claude"
     }
   },
   "prs": {
