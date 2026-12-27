@@ -1,5 +1,5 @@
 {
-  "version": 249,
+  "version": 250,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -2163,6 +2163,111 @@
       "preuve": "https://github.com/Viny005/ville-vivante/pull/38",
       "vu": "2026-12-26T04:55:01Z",
       "relecteur": "chatgpt"
+    },
+    "T-161": {
+      "titre": "Décrire la reprise après interruption de quota",
+      "domaine": "documentation",
+      "priorite": 1,
+      "etat": "PRETE",
+      "fichiers": [
+        "docs/RELAIS_QUOTA.md"
+      ],
+      "dependances": [],
+      "criteres": "Documenter trois cas vérifiés dans studio : arrêt avant push, après push, après réattribution. Indiquer génération, preuve distante et protection des changements locaux.",
+      "issue": null,
+      "propose_par": "chatgpt",
+      "generation": 0,
+      "pour": "copilot"
+    },
+    "T-162": {
+      "titre": "Recenser les seuils et obstacles du parcours Akwa Z0",
+      "domaine": "documentation",
+      "priorite": 1,
+      "etat": "PRETE",
+      "fichiers": [
+        "docs/AKWA_OBSTACLES.md"
+      ],
+      "dependances": [],
+      "criteres": "Relever dans les scènes les accès rue, commerce et logement avec chemin de nœud et obstacle. Distinguer vérifié en source et à tester en jeu.",
+      "issue": null,
+      "propose_par": "chatgpt",
+      "generation": 0,
+      "pour": "devin"
+    },
+    "T-163": {
+      "titre": "Cartographier les commandes du trajet à pied puis en véhicule",
+      "domaine": "documentation",
+      "priorite": 1,
+      "etat": "PRETE",
+      "fichiers": [
+        "docs/AKWA_COMMANDES.md"
+      ],
+      "dependances": [],
+      "criteres": "Comparer clavier et manette aux actions InputMap et scripts. Signaler commandes absentes ou ambiguës avec références de code, sans modifier les guides.",
+      "issue": null,
+      "propose_par": "chatgpt",
+      "generation": 0,
+      "pour": "copilot"
+    },
+    "T-164": {
+      "titre": "Tracer les états du taxi de la demande à la descente",
+      "domaine": "documentation",
+      "priorite": 1,
+      "etat": "PRETE",
+      "fichiers": [
+        "docs/AKWA_TAXI.md"
+      ],
+      "dependances": [],
+      "criteres": "Référencer les transitions existantes, annulation et refus. Distinguer absent et implémenté. Définir les observations attendues pour chaque étape sans inventer de tarif.",
+      "issue": null,
+      "propose_par": "chatgpt",
+      "generation": 0,
+      "pour": "devin"
+    },
+    "T-165": {
+      "titre": "Vérifier après redémarrage achat et récompense unique",
+      "domaine": "tests",
+      "priorite": 1,
+      "etat": "PRETE",
+      "fichiers": [
+        "tests/test_akwa_restart.py"
+      ],
+      "dependances": [],
+      "criteres": "Avec le simulateur Python et processus séparés, vérifier 1500 puis achat carnet et 1200, deux reprises, refus de seconde récompense et retour cohérent à la sauvegarde précédente si corruption.",
+      "issue": null,
+      "propose_par": "chatgpt",
+      "generation": 0,
+      "pour": "chatgpt"
+    },
+    "T-166": {
+      "titre": "Vérifier les transitions entre intérieur et rue sans double interaction",
+      "domaine": "tests",
+      "priorite": 1,
+      "etat": "PRETE",
+      "fichiers": [
+        "prototypes/ville_3d/test_z0_seuil.gd"
+      ],
+      "dependances": [],
+      "criteres": "Sur les accès existants, tester aller-retour et touche maintenue, une interaction par pression. Signaler explicitement si la scène ne propose aucun accès. Sans modifier le lanceur commun.",
+      "issue": null,
+      "propose_par": "chatgpt",
+      "generation": 0,
+      "pour": "claude-fabrice"
+    },
+    "T-167": {
+      "titre": "Contrôler le retour à pied après abandon du véhicule",
+      "domaine": "tests",
+      "priorite": 1,
+      "etat": "PRETE",
+      "fichiers": [
+        "prototypes/ville_3d/test_z0_sortie.gd"
+      ],
+      "dependances": [],
+      "criteres": "Sur véhicule existant, vérifier restitution du contrôle, caméra et collision après sortie, puis seconde entrée. Test isolé Godot sans modifier world.gd.",
+      "issue": null,
+      "propose_par": "chatgpt",
+      "generation": 0,
+      "pour": "claude"
     }
   },
   "prs": {
