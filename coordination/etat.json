@@ -1,5 +1,5 @@
 {
-  "version": 347,
+  "version": 348,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -2053,8 +2053,9 @@
         "prototypes/ville_3d/vehicule_realiste.gd",
         "prototypes/ville_3d/traffic_vehicle.gd",
         "prototypes/ville_3d/modeles/vehicules/",
+        "prototypes/ville_3d/vehicules_loin/",
         "prototypes/ville_3d/test_vehicules_loin.gd",
-        "docs/PERSONNAGES_ET_VEHICULES.md"
+        "docs/ALLEGEMENT_VEHICULES.md"
       ],
       "dependances": [
         "T-005"
@@ -2109,6 +2110,14 @@
           ],
           "raison": "Antigravity ne l'a pas commencée et n'est pas passé depuis 03:35 ; lot indépendant de la pile",
           "le": "2026-12-27T05:35:59Z"
+        },
+        {
+          "par": "claude",
+          "champs": [
+            "fichiers"
+          ],
+          "raison": "Guide séparé, pour ne pas toucher un fichier de T-160",
+          "le": "2026-12-27T05:36:13Z"
         }
       ]
     },
