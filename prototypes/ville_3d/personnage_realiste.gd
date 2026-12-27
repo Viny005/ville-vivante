@@ -36,6 +36,12 @@ var _demande: StringName
 ## Personne représentée : deux habitants qui partagent un modèle diffèrent par la
 ## taille, la carnation et les couleurs. 0 : le modèle tel quel.
 var graine := 0
+## Eau sur la peau : la chaleur, l'effort et la pluie s'ajoutent, puis tout sèche.
+const ESSOUFFLE := 2.2   ## allure, en m/s, à partir de laquelle on transpire
+var moiteur := 0.0
+var _sueur := 0.0
+var _pluie := 0.0
+var _peaux: Array[MeshInstance3D] = []
 var stature := 1.0
 ## Uniforme scolaire ou de patrouille : mêmes couleurs pour tous.
 const UNIFORMES := ["junior_ecolier","mireille_ecoliere","lyceen_boris","lyceenne_aicha","patrouille_femme","patrouille_homme"]
@@ -64,6 +70,8 @@ func installer(modele: String) -> bool:
             _visages.append(maille)
         for i in maille.mesh.get_surface_count():
             var matiere := maille.mesh.surface_get_material(i) as BaseMaterial3D
+            if matiere!=null and matiere.resource_name.ends_with("_peau"):
+                _peaux.append(maille)
             if diffusion and matiere!=null and matiere.resource_name.ends_with("_peau"):
                 # Lumière qui diffuse sous la peau, propre à Forward+.
                 matiere.subsurf_scatter_enabled = true
@@ -102,6 +110,22 @@ func varier(nouvelle: int) -> void:
     for maille: MeshInstance3D in squelette.find_children("*","MeshInstance3D",true,false):
         for nom: StringName in reglages:
             maille.set_instance_shader_parameter(nom,reglages[nom])
+
+## chaleur et pluie de 0 à 1. Courir fait transpirer en une demi-minute ; la peau
+## met environ deux minutes à sécher, trois après une averse.
+func transpirer(delta: float, allure: float, chaleur: float, pluie: float) -> void:
+    if allure>ESSOUFFLE:
+        _sueur = minf(1.0,_sueur+delta/lerpf(45.0,25.0,chaleur))
+    else:
+        _sueur = maxf(0.0,_sueur-delta/lerpf(90.0,140.0,chaleur))
+    _pluie = move_toward(_pluie,pluie,delta/(15.0 if pluie>_pluie else 180.0))
+    var voulue := clampf((chaleur*.30+_sueur*.60+_pluie*.80)*Matieres.valeurs.moiteur,0.0,1.0)
+    # La matière n'est touchée que si la différence se voit.
+    if absf(voulue-moiteur)<.01 and not (voulue==0.0 and moiteur>0.0):
+        return
+    moiteur = voulue
+    for peau in _peaux:
+        peau.set_instance_shader_parameter(&"moiteur",moiteur)
 
 func _creer_telephone() -> void:
     var main := BoneAttachment3D.new()

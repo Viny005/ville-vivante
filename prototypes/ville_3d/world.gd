@@ -383,10 +383,19 @@ func _physics_process(delta: float) -> void:
     time_elapsed += delta
     update_daylight()
     update_rain(delta)
+    var chaud := chaleur()
+    for body in everyone():
+        body.transpirer(delta,chaud,weather_state.rain)
     if not test_mode:
         update_encounters()
     update_camera(delta)
     update_hud()
+
+## Chaleur ressentie à Douala, de .35 la nuit à 1 vers 14 h par ciel dégagé.
+func chaleur() -> float:
+    var heure := float(game_minute()%1440)/60.0
+    var jour := maxf(0.0,cos((heure-14.0)/8.0*PI*.5)) if absf(heure-14.0)<8.0 else 0.0
+    return .35+.65*jour*(1.0-.6*float(weather_state.get("cloud",0.0)))
 
 func update_daylight() -> void:
     var minute := game_minute()

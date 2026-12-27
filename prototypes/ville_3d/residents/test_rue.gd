@@ -170,6 +170,14 @@ func rain_in_street() -> void:
     cast._embody(walker, true)
     cast._drive(walker, 1.0/60.0, world.actor().global_position)
     check(cast.cast[walker].parapluie != null and cast.cast[walker].parapluie.visible, "le parapluie est ouvert")
+    var dry: bool = cast.cast[walker].body.a_l_abri
+    cast._present[walker].merge({"activite":"courses", "pose":"discuter"}, true)
+    cast._drive(walker, 1.0/60.0, world.actor().global_position)
+    check(dry and cast.cast[walker].parapluie.visible and cast.cast[walker].body.a_l_abri, "sous son parapluie, on reste sec en faisant ses courses")
+    cast._present[walker].parapluie = false
+    cast._drive(walker, 1.0/60.0, world.actor().global_position)
+    check(not cast.cast[walker].parapluie.visible and not cast.cast[walker].body.a_l_abri, "le parapluie fermé, la pluie mouille")
+    cast._present[walker] = cast.sim.state_at(walker, DAY+7*60+20)
     await umbrella_hand(walker)
     cast._release(walker)
     cast.sim.set_rain(0.0)

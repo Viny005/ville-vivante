@@ -12,6 +12,7 @@ var stature := 1.0   ## enfants plus jeunes que leur modèle
 var graine := 0   ## distingue deux habitants qui partagent un modèle
 ## Geste continu à l'arrêt (« Conversation » pour un groupe), puis geste bref.
 var geste_continu := &"Repos"
+var a_l_abri := false   ## sous un parapluie ou un auvent : la pluie ne mouille pas
 var interlocuteur: Node3D   ## personne avec qui celle-ci parle, sinon null
 var _geste_bref := &""
 var porte_charge := false   ## bassine sur la tête, modèle détaillé seulement
@@ -403,6 +404,11 @@ func montrer_detail(proche: bool) -> void:
     realiste.visible = proche
     realiste.process_mode = Node.PROCESS_MODE_INHERIT if proche else Node.PROCESS_MODE_DISABLED
     hips.visible = not proche
+
+## Chaleur et pluie du moment, de 0 à 1. Affichage seulement.
+func transpirer(delta: float, chaleur: float, pluie: float) -> void:
+    if realiste!=null and realiste.visible:
+        realiste.transpirer(delta,Vector2(velocity.x,velocity.z).length(),chaleur,0.0 if a_l_abri else pluie)
 
 func faire_geste(nom: StringName, duree: float) -> void:
     _geste_bref = nom

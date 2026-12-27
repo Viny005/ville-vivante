@@ -262,6 +262,38 @@ func test_monde() -> void:
     check(bouches[0].regard.cible==Vector3(9,1,9),"en attente de secours, le regard quitte l'écran")
     for p in jumeaux:
         p.free()
+    # Eau sur la peau : chaleur, effort et pluie, puis séchage.
+    var peau: Node3D = preload("res://personnage_realiste.gd").new()
+    world.add_child(peau)
+    peau.installer("passant_joel")
+    var vivre := func(secondes: int, allure: float, chaleur: float, pluie: float) -> float:
+        for _s in secondes*4:
+            peau.transpirer(.25,allure,chaleur,pluie)
+        return peau.moiteur
+    var frais: float = vivre.call(5,0.0,.35,0.0)
+    var chaud: float = vivre.call(5,0.0,1.0,0.0)
+    check(frais>0.0 and chaud>frais+.1 and chaud<.4,"à 14 h la peau brille plus que la nuit, sans gouttes")
+    var course: float = vivre.call(30,4.0,1.0,0.0)
+    check(course>.8 and is_equal_approx(peau._peaux[0].get_instance_shader_parameter(&"moiteur"),course),"une course fait transpirer, et la matière le montre")
+    check(vivre.call(20,1.05,1.0,0.0)>chaud+.3 and absf(vivre.call(180,1.05,1.0,0.0)-chaud)<.02,"la sueur sèche peu à peu en marchant")
+    check(vivre.call(20,0.0,.35,1.0)>.8 and vivre.call(60,0.0,.35,0.0)>.4 and absf(vivre.call(200,0.0,.35,0.0)-frais)<.02,"la pluie mouille vite et sèche lentement")
+    var au_sec: Dictionary = Matieres.Reglages.defaults()
+    au_sec.moiteur = 0.0
+    Matieres.regler(au_sec,world.get_tree())
+    check(vivre.call(1,4.0,1.0,1.0)==0.0 and peau._peaux[0].get_instance_shader_parameter(&"moiteur")==0.0,"sueur coupée depuis les réglages")
+    Matieres.regler(Matieres.Reglages.defaults(),world.get_tree())
+    peau.free()
+    var abritee = world.characters[0]
+    abritee.montrer_detail(true)
+    abritee.velocity = Vector3.ZERO
+    abritee.a_l_abri = true
+    for _s in 80:
+        abritee.transpirer(.25,.35,1.0)
+    var sous_abri: float = abritee.realiste.moiteur
+    abritee.a_l_abri = false
+    for _s in 80:
+        abritee.transpirer(.25,.35,1.0)
+    check(sous_abri<.4 and abritee.realiste.moiteur>.8,"sous un parapluie, la pluie ne mouille pas")
     var barbu: Node3D = preload("res://personnage_realiste.gd").new()
     world.add_child(barbu)
     barbu.installer("idriss")
@@ -278,7 +310,7 @@ func test_monde() -> void:
     Matieres.regler(apparence,world.get_tree())
     check(is_equal_approx(vues[Matieres.PEAU].get_shader_parameter("grain"),1.5),"grain de peau réglable")
     # Chaque matière reçoit ses images et chaque réglage arrive par le vrai chemin de F2.
-    var images := {Matieres.PEAU:["couleur","relief","orm","pores"],Matieres.OEIL:["couleur"],Matieres.CHEVEUX:["couleur"],Matieres.TISSU:["couleur","relief","trame"]}
+    var images := {Matieres.PEAU:["couleur","relief","orm","pores","gouttes"],Matieres.OEIL:["couleur"],Matieres.CHEVEUX:["couleur"],Matieres.TISSU:["couleur","relief","trame"]}
     for shader: Shader in images:
         check(images[shader].all(func(i): return vues[shader].get_shader_parameter(i) is Texture2D),"%s : toutes les images transmises" % shader.resource_path.get_file())
     var cornee: ShaderMaterial = vues[Matieres.OEIL].next_pass
