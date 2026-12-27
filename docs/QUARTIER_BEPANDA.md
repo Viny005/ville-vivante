@@ -54,7 +54,7 @@ dans le jeu. Voir `quartiers/donnees/LICENCE-DONNEES.txt`.
 | `quartiers/*.gdshader` | Latérite et goudron, eau du canal, herbe |
 | `reglages/bepanda.gd` | Champs de l'atelier F2 |
 | `tools/quartiers/extraire.py` | Extrait un secteur de la carte ; sert aussi pour d'autres quartiers |
-| `test_quartier.gd` | 29 contrôles, inclus dans `scripts/verifier-ville.sh` |
+| `test_quartier.gd` | 31 contrôles, inclus dans `scripts/verifier-ville.sh` |
 
 `quartier.gd` offre les mêmes fonctions que `city.gd` (`set_wetness`, `update_street_lighting`, `lit_at`).
 Un gestionnaire de secteurs peut donc l'instancier, appeler `build()` puis le libérer.

@@ -12,6 +12,8 @@ const Soleil = preload("res://soleil.gd")
 const RainVisual = preload("res://rain_visual.gd")
 const Rendu = preload("res://rendu.gd")
 var rendu: Node3D
+const Ambiance = preload("res://sons/ambiance.gd")
+var ambiance: Node3D
 var weather_model = Weather.new()
 var weather_state: Dictionary = {}
 var rain_visual: MultiMeshInstance3D
@@ -130,6 +132,9 @@ func _ready() -> void:
         rendu.installer(self)
     setup_marker()
     setup_hud()
+    ambiance = Ambiance.new()
+    add_child(ambiance)
+    ambiance.installer(self)
     apply_modules()
     update_camera(0)
     update_daylight()
@@ -156,6 +161,26 @@ func update_detail() -> void:
             continue
         var distance: float = body.global_position.distance_to(actor().global_position)
         body.montrer_detail(distance<limit+(3.0 if body.realiste.visible else 0.0))
+    croiser_regards()
+
+const PORTEE_REGARD := 3.6
+
+## Chaque personne proche regarde la plus proche des autres : le protagoniste
+## croise ainsi le regard des passants. Aucune décision sociale n'en dépend.
+func croiser_regards() -> void:
+    var presents: Array = []
+    for body in characters+pedestrians.people+residents.people:
+        if body.realiste!=null and body.realiste.visible and body.visible:
+            presents.append(body)
+    for body in presents:
+        var proche: Node3D = null
+        var portee := PORTEE_REGARD
+        for autre in presents:
+            var ecart: float = body.global_position.distance_to(autre.global_position)
+            if autre!=body and ecart<portee:
+                portee = ecart
+                proche = autre
+        body.realiste.regarder(proche.realiste.hauteur_yeux() if proche!=null else null)
 
 func setup_inputs() -> void:
     var bindings := {
@@ -560,6 +585,7 @@ func apply_modules() -> void:
     look_invert = m.joueur.inverser
     configure_residents()
     apply_visuals()
+    ambiance.regler(m.get(Ambiance.Reglages.CLE,Ambiance.Reglages.defaults()))
 
 func toggle_config_editor() -> void:
     if config_editor.visible:

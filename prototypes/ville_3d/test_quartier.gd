@@ -162,6 +162,11 @@ func courant() -> void:
     await frames(4)
 
 func lumiere() -> void:
+    var vitres: Dictionary = world.city._vitres
+    world.city.update_street_lighting(true,world.conditions,20*60)
+    check(vitres.size()==4 and vitres.vitre_a.emission_energy_multiplier>0.0,"fenêtres éclairées le soir")
+    world.city.update_street_lighting(false,world.conditions,12*60)
+    check(vitres.vitre_a.emission_energy_multiplier==0.0 and world.ambiance.niveaux.size()>0,"fenêtres éteintes à midi, ambiance sonore branchée")
     world.city.update_street_lighting(true,world.conditions,20*60)
     check(world.city.street_lights.size()<=24 and world.city.street_lights.any(func(l): return l.visible),"lampes allumées la nuit quand il y a du courant")
     world.city.update_street_lighting(false,world.conditions,12*60)
