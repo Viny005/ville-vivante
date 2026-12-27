@@ -1,5 +1,5 @@
 {
-  "version": 379,
+  "version": 380,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -3093,6 +3093,25 @@
         "T-015"
       ],
       "criteres": "PREMIÈRE VERSION. Trois missions liées, dont « Je suis devant », avec un début, une fin et la liberté de continuer ensuite. Aucun blocage si l'on refuse, reporte ou manque d'argent. Textes modifiables dans F2. Montants validés par ChatGPT. Parcours complet testé.",
+      "issue": null,
+      "propose_par": "claude",
+      "generation": 0,
+      "pour": "claude"
+    },
+    "T-191": {
+      "titre": "Prendre un taxi à Akwa",
+      "domaine": "vehicules",
+      "priorite": 1,
+      "etat": "PRETE",
+      "fichiers": [
+        "prototypes/ville_3d/taxi/",
+        "prototypes/ville_3d/test_taxi.gd"
+      ],
+      "dependances": [
+        "T-015",
+        "T-ECO"
+      ],
+      "criteres": "PREMIÈRE VERSION. Héler ou commander, accepter ou refuser le prix, monter, faire le trajet, payer une seule fois, descendre. Annulation avant départ sans débit. Point de départ : docs/AKWA_TAXI.md. Paiement par le portefeuille de ChatGPT. Test dédié.",
       "issue": null,
       "propose_par": "claude",
       "generation": 0,
