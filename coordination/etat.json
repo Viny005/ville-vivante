@@ -1,5 +1,5 @@
 {
-  "version": 348,
+  "version": 349,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -2048,7 +2048,7 @@
       "titre": "Alléger les personnages et les véhicules dans la rue",
       "domaine": "personnages",
       "priorite": 2,
-      "etat": "PRETE",
+      "etat": "RESERVEE",
       "fichiers": [
         "prototypes/ville_3d/vehicule_realiste.gd",
         "prototypes/ville_3d/traffic_vehicle.gd",
@@ -2063,7 +2063,7 @@
       "criteres": "VÉHICULES SEULEMENT, depuis la version commune c0bcd71. Appels de dessin de la circulation réduits d'au moins 60 % sur la même vue, sans perte visible de près. Dégâts, plaque, feux, portes et occupants inchangés de près ; feux et couleur gardés au loin. test_traffic et test_incidents réussis. Images avant et après. La mesure sur l'ordinateur de Merveil reste à faire.",
       "issue": null,
       "propose_par": "claude",
-      "generation": 0,
+      "generation": 1,
       "pour": "claude",
       "precisions": [
         {
@@ -2119,7 +2119,14 @@
           "raison": "Guide séparé, pour ne pas toucher un fichier de T-160",
           "le": "2026-12-27T05:36:13Z"
         }
-      ]
+      ],
+      "contributeurs": [
+        "claude"
+      ],
+      "porteur": "claude",
+      "branche": "claude/allegement-vehicules",
+      "expire": "2026-12-27T07:06:16Z",
+      "vu": "2026-12-27T05:36:16Z"
     },
     "T-156": {
       "titre": "Inscrire les ressources de tiers hors-ligne dans le registre",
