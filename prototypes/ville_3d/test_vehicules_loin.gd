@@ -38,6 +38,17 @@ func triangles(maille: Mesh) -> int:
         total += maille.surface_get_arrays(s)[Mesh.ARRAY_INDEX].size()/3
     return total
 
+## Triangles de chaque niveau choisi par le moteur selon la distance, du plus fin au plus léger.
+func niveaux(maille: Mesh) -> Array:
+    var res := [0,0,0,0]
+    for s in maille.get_surface_count():
+        var donnees := RenderingServer.mesh_get_surface(maille.get_rid(),s)
+        res[0] += donnees.index_count/3
+        var octets := 2 if donnees.vertex_count<=65536 else 4
+        for n in donnees.get("lods",[]).size():
+            res[n+1] += donnees.lods[n].index_data.size()/octets/3
+    return res
+
 func tout() -> void:
     oeil = Camera3D.new()
     root.add_child(oeil)
@@ -64,6 +75,8 @@ func un_vehicule(genre: String, taxi: bool) -> void:
     for piece: MeshInstance3D in pieces:
         avant += triangles(piece.mesh)
     check(triangles(figure.mesh)<avant*.45,"moins de la moitié des triangles : "+nom)
+    var paliers := niveaux(figure.mesh)
+    check(paliers.size()==4 and paliers[0]<40000 and paliers[1]<paliers[0]*.75 and paliers[2]<paliers[1]*.65 and paliers[3]<7500,"de plus en plus légère avec la distance : %s %s" % [nom,paliers])
     formes(nom,realiste,figure)
     # De près : le modèle détaillé, dont la figure porte l'ombre.
     reculer(6.0)
@@ -95,6 +108,17 @@ func un_vehicule(genre: String, taxi: bool) -> void:
     check(realiste._roues[0].basis==immobile and is_equal_approx(reglage(figure,0,"angle_roues"),realiste._angle),"aucun travail sur les roues cachées : "+nom)
     realiste.regler_feux(false,true)
     check(is_equal_approx(reglage(figure,0,"feux").x,.6) and (genre=="velo" or reglage(figure,0,"feux").y==5.0),"feux de nuit : "+nom)
+    # Un peu plus loin, le conducteur se fige ; pas un cycliste, ni quelqu'un qui pose le pied à moto.
+    reculer(27.0)
+    v.animate(.4,false)
+    figure.actualiser()
+    check(figure.figes==(genre!="velo"),"conducteur figé à 27 m en roulant : "+nom)
+    v.animate(0.0,true)
+    figure.actualiser()
+    check(figure.figes==(not Gabarits.deux_roues(genre)),"pied posé visible à l'arrêt : "+nom)
+    v.animate(.4,false)
+    reculer(17.0)
+    figure.actualiser()
     # Au-delà de la distance F2 : même figure, occupants figés, rien d'autre.
     v.montrer_detail(false)
     check(not realiste.visible and figure.is_visible_in_tree() and figure.entiere,"figure au bout de la rue : "+nom)

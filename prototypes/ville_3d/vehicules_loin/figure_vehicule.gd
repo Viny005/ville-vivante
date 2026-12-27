@@ -12,7 +12,7 @@ const OCCUPANT = preload("res://vehicules_loin/occupant.gdshader")
 ## Ordre des zones de vehicle_damage.gd dans les vecteurs des shaders.
 const ZONES: Array[StringName] = [&"front",&"rear",&"right",&"left"]
 const SEUIL := 13.0
-## Derrière les vitres, le conducteur se fige un peu plus loin.
+## Derrière les vitres ou à moto, le conducteur se fige un peu plus loin.
 const SEUIL_OCCUPANTS := 22.0
 const MARGE := 1.0
 var modele: Node3D            ## vehicule_realiste.gd
@@ -71,7 +71,11 @@ func actualiser() -> void:
     if entiere:
         _corps.set_shader_parameter("angle_roues",modele._angle)
         _corps.set_shader_parameter("angle_pedalier",0.0 if figes else modele._pedalage*TAU)
-    _figer(not detaille or (distance>SEUIL_OCCUPANTS-(MARGE if figes else 0.0) and not modele.deux_roues() and not modele._descendu))
+    _figer(not detaille or (distance>SEUIL_OCCUPANTS-(MARGE if figes else 0.0) and _peut_figer()))
+
+## À moto, on ne se fige qu'en roulant : à l'arrêt, un pied se pose. Un cycliste pédale toujours.
+func _peut_figer() -> bool:
+    return not modele._descendu and modele.genre!="velo" and not modele._a_l_arret
 
 func _montrer(oui: bool) -> void:
     entiere = oui
