@@ -17,10 +17,12 @@ Statuts employés :
 - Les graphies varient : kwat ou kwatt, assia ou ashia, ben skin ou ben sikin. En cas d'écart, suivre le lexique une fois ses doutes tranchés.
 - « Chef » est attesté ici pour un policier ou un supérieur [4]. Son emploi par une moto envers un client reste à vérifier, comme le note le lexique.
 
-## L'essentiel en sept règles
+## L'essentiel en sept tendances
 
-1. **Le français domine, le camfranglais épice.** Le camfranglais est d'abord un parler de jeunes citadins entre eux. On l'évite avec les parents, les enseignants et les supérieurs [1]. Un vendeur de 50 ans ne parle pas comme un élève.
-2. **On s'adresse d'abord à la personne, puis on parle.** « Asso », « la mère », « grand » ou « chef » portent la relation. Un personnage qui n'emploie aucun terme d'adresse sonne étranger.
+Ce sont des tendances, pas des règles de code. Le registre dépend de la relation, du lieu, de la personnalité et de l'intention, jamais de l'âge seul. Garder aussi des variantes neutres.
+
+1. **Le français domine, le camfranglais épice.** Le camfranglais est surtout décrit comme un parler de jeunes citadins entre eux, moins employé avec les parents, les enseignants et les supérieurs [1]. Il se répand aussi comme style de solidarité et d'identité camerounaise urbaine [20]. Un adulte peut donc l'employer selon son milieu et son interlocuteur.
+2. **Le terme d'adresse porte souvent la relation.** « Asso », « la mère », « grand » ou « chef » disent le lien entre deux personnes. Une phrase neutre, sans terme d'adresse, reste naturelle.
 3. **On salue avant de demander.** Le jeu récompense déjà le salut dans la négociation.
 4. **Un ou deux mots marqués par réplique, pas plus.** Au-delà, cela devient une caricature.
 5. **« Pardon » veut souvent dire « s'il te plaît ».** Il sert à demander, à insister ou à interpeller, pas seulement à s'excuser [2].
@@ -60,7 +62,7 @@ Statuts employés :
 | Assia | Compassion, courage | courant | [5][9] |
 | C'est gentil de ta part | Remerciement qui valorise l'autre | neutre | [10] |
 
-En duala, à réserver à un personnage douala et à faire relire, car l'orthographe varie : *Mônè* (bonjour), *Na sôm* (merci), *É ma alā nɛ̂ ?* (comment vas-tu ?) [11].
+En duala, à réserver à un personnage dont la fiche dit qu'il parle cette langue, sans la déduire de son origine supposée. À faire relire, car l'orthographe varie : *Mônè* (bonjour), *Na sôm* (merci), *É ma alā nɛ̂ ?* (comment vas-tu ?) [11]. Aucun enregistrement sans validation de la prononciation ni licence ou accord de la voix.
 
 ### Marché
 
@@ -76,7 +78,7 @@ Les tournures « ce n'est pas le prix », « ajouter », « dernier prix » et �
 
 ### Taxi et moto
 
-- Le client donne vite sa destination, un repère connu et son prix. Un klaxon veut dire oui. Le chauffeur qui continue refuse. Source : Yaoundé, 2016 [13].
+- **Hypothèse à confirmer pour Douala :** le client donne vite sa destination, un repère connu et son prix. Un klaxon veut dire oui, le chauffeur qui continue refuse. Cette description vient d'un blog de Yaoundé, 2016 [13]. Pour Douala, `docs/TARIFS_ET_NEGOCIATION.md` ne cite qu'un blog de 2012 sur le klaxon et l'accélération, et rien sur le prix annoncé d'emblée.
 - On prévient dès l'entrée si l'on n'a qu'un gros billet [13].
 - « Je te verse là ? » est expliqué par « Je te dépose où ? » [8].
 - *Taco* désigne le taxi. *Ben skin* désigne la moto-taxi [5].
@@ -103,7 +105,7 @@ Les tournures « ce n'est pas le prix », « ajouter », « dernier prix » et �
 
 ### Avec les aînés
 
-Terme d'adresse d'abord, phrase complète, peu ou pas de camfranglais [1][4]. « Vous » avec un inconnu de statut élevé. Le « tu » est possible avec « le père » ou « la mère » au marché [3]. Un refus passe par une excuse et une raison (Jeu).
+Souvent un terme d'adresse, une phrase complète et peu de camfranglais [1][4], sauf complicité entre les deux personnes. « Vous » avec un inconnu de statut élevé. Le « tu » est possible avec « le père » ou « la mère » au marché [3]. Un refus passe par une excuse et une raison (Jeu).
 
 ### Disputes
 
@@ -128,9 +130,9 @@ Terme d'adresse d'abord, phrase complète, peu ou pas de camfranglais [1][4]. «
 
 Ce classement est une proposition tirée des sources, pas un relevé.
 
-**Sans risque pour tous les personnages :** asso, le père, la mère, grand, pardon, on est ensemble, assia, on dit quoi, c'est comment.
+**Large emploi probable, selon la relation et le lieu :** asso, le père, la mère, grand, pardon, on est ensemble, assia, on dit quoi, c'est comment.
 
-**Seulement entre jeunes ou amis :** mbom, mola, tara, nkap, jong, nang, wanda, ndem, falla, comot, sciencer.
+**Plutôt entre jeunes ou entre proches :** mbom, mola, tara, nkap, jong, nang, wanda, ndem, falla, comot, sciencer.
 
 **À garder pour une vraie scène de tension :** mouf, aka, « on t'a demandé quelqu'un ? ».
 
@@ -141,11 +143,13 @@ Ce classement est une proposition tirée des sources, pas un relevé.
 - Les accusations de sorcellerie contre un personnage (« vendre quelqu'un », « attaché au village ») [17], sauf scène écrite avec soin.
 - Les moqueries sur le corps ou la couleur de peau.
 
-**Vieilli ou incertain :** *nguess* et *ngui* pour une jeune femme sont donnés comme vieillis [5]. *Mazembe* aurait cédé la place à *djansang* [7]. L'argot des jeunes change vite : la liste « entre jeunes ou amis » peut dater et passe en premier dans la relecture.
+**Vieilli ou incertain :** *nguess* et *ngui* pour une jeune femme sont donnés comme vieillis [5]. *Mazembe* aurait cédé la place à *djansang* [7]. L'argot des jeunes change vite : la liste « entre jeunes ou entre proches » peut dater et passe en premier dans la relecture.
 
 ## Répliques originales pour le jeu
 
 Toutes sont écrites pour le jeu. Beaucoup reprennent une tournure sourcée plus haut, d'autres sont entièrement inventées. Toutes sont à faire relire.
+
+**Les montants sont des exemples, pas des tarifs.** Dans les répliques 9, 11, 12 et 13, ne jamais les écrire en dur : à l'intégration, les remplacer par les valeurs configurables du module économique de ChatGPT et de `reglages/tarifs.gd`.
 
 **Salutations**
 
@@ -208,8 +212,8 @@ Toutes sont écrites pour le jeu. Beaucoup reprennent une tournure sourcée plus
 
 Propositions pour les responsables des habitants et des tarifs. Rien n'a été modifié dans leur code.
 
-1. **Choisir le terme d'adresse selon l'âge des deux personnes.** `reglages/tarifs.gd` connaît seulement asso, mon frère, ma sœur et patron. Il manque surtout « la mère » et « le père » pour un client âgé.
-2. **Donner un registre à chaque réplique** : tous, jeunes, amis, aîné, tension. Un habitant de plus de 45 ans ne devrait pas tirer une réplique « jeunes ».
+1. **Choisir le terme d'adresse selon la relation, le lieu, l'intention et l'âge des deux personnes**, avec une variante neutre. `reglages/tarifs.gd` connaît seulement asso, mon frère, ma sœur et patron. Il manque surtout « la mère » et « le père » pour un client âgé.
+2. **Donner un registre à chaque réplique** : neutre, familier, complice, respectueux, tension. Le choix dépend de la relation, du lieu, de la personnalité et de l'intention, sans seuil d'âge.
 3. **Garder le statut existant** « attesté » ou « écrit pour le jeu », et ajouter « relu à Douala » quand ce sera fait.
 4. **Ajouter ces listes à F2**, comme les autres textes.
 
@@ -219,7 +223,7 @@ Pour les sons : aucune voix tirée d'une vidéo n'entre dans le jeu sans licence
 
 - Sur des vidéos publiques : débit, intonation, emploi réel de « hein », « là », « non », « même » et « wèé » en fin de phrase. Une thèse étudie « là », « par exemple », « ékyé » et « wèé » [19], mais son texte n'a pas pu être lu.
 - Argot de 2025 et 2026 à Douala : une seule source récente trouvée [18].
-- Manière de héler un taxi à Douala même.
+- Manière de héler un taxi à Douala même : klaxon, prix annoncé ou demandé.
 - Relecture des 36 répliques par une personne de Douala.
 
 ## Sources
@@ -245,3 +249,4 @@ Consultées le 27 décembre 2026, parfois à travers une copie en cache et un r�
 17. [Afrik.com, « Le français est élastique », 14/02/2013](https://www.afrik.com/le-francais-est-elastique)
 18. [Vitrine du Cameroun, cinq expressions, 03/2026](https://vitrineducameroun.com/2026/03/29/les-origines-de-5-expressions-et-mots-camfranglais-a-connaitre-en-2026/)
 19. [Thèse sur quatre marqueurs du français camerounais, AfricArXiv](https://africarxiv.ubuntunet.net/items/36f378bb-eda6-41e8-8565-968a96853a0a)
+20. [Kießling, « Grammatical Hybridity in Camfranglais? », Cambridge University Press, 2021](https://doi.org/10.1017/9781316759769.008), p. 115 à 140, résumé seul lu
