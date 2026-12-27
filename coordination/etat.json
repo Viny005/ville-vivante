@@ -1,5 +1,5 @@
 {
-  "version": 435,
+  "version": 436,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -3586,7 +3586,7 @@
         "prototypes/ville_3d/vehicules_loin/",
         "prototypes/ville_3d/test_vehicules_loin.gd",
         "docs/VEHICULES_CAMEROUN.md",
-        "tools/modeles/vehicules/"
+        "tools/vehicules/"
       ],
       "dependances": [
         "T-155"
@@ -3595,7 +3595,17 @@
       "issue": null,
       "propose_par": "claude",
       "generation": 0,
-      "pour": "claude"
+      "pour": "claude",
+      "precisions": [
+        {
+          "par": "claude",
+          "champs": [
+            "fichiers"
+          ],
+          "raison": "tools/modeles est tenu par T-175 et T-193",
+          "le": "2026-12-27T08:04:01Z"
+        }
+      ]
     }
   },
   "prs": {
