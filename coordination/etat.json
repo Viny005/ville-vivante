@@ -1,5 +1,5 @@
 {
-  "version": 547,
+  "version": 548,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -564,8 +564,8 @@
       "sha": "21bcafbd6a0054e78febcaf688e4268419394b75",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/15",
       "branche": "claude/project-thread-u0pwup",
-      "vu": "2026-12-27T10:02:15Z",
-      "reprise": "Base publiée 39270c0d1844b7213d005a999d7efa930c54be74 ; https://github.com/Viny005/ville-vivante/pull/15 ; vérifier HEAD avant reprise.",
+      "vu": "2026-12-27T18:36:17Z",
+      "reprise": "Corrections demandées par antigravity sur 21bcafb",
       "dernier_porteur": "claude",
       "revue_passee": {
         "par": "antigravity",
@@ -605,7 +605,7 @@
         "accepte": false,
         "lien": "https://github.com/Viny005/ville-vivante/commit/1fc2325266c1e0e9a5e49b69f3a302eb5f1ba050"
       },
-      "expire": "2026-12-27T11:32:15Z"
+      "expire": "2026-12-27T20:06:17Z"
     },
     "T-018": {
       "titre": "Quartier populaire de Bépanda",
