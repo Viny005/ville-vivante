@@ -1,5 +1,5 @@
 {
-  "version": 572,
+  "version": 573,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -3623,7 +3623,7 @@
       "titre": "Enseignes, étals et marché de rue à Akwa",
       "domaine": "architecture",
       "priorite": 0,
-      "etat": "RESERVEE",
+      "etat": "EN_REVUE",
       "fichiers": [
         "prototypes/ville_3d/marche/",
         "prototypes/ville_3d/test_marche.gd",
@@ -3678,9 +3678,12 @@
       ],
       "porteur": "claude",
       "branche": "claude/project-thread-veh2fq",
-      "expire": "2026-12-27T20:17:01Z",
-      "vu": "2026-12-27T18:47:01Z",
-      "reprise": "Reprise le 27/12 à 19:36 (Paris), pause levée par Merveil"
+      "vu": "2026-12-27T19:30:14Z",
+      "reprise": "Reprise le 27/12 à 19:36 (Paris), pause levée par Merveil",
+      "sha": "48092471c6aecf2bb967d2472a5f9197d11aea17",
+      "relecture_depuis": "2026-12-27T19:30:14Z",
+      "preuve": "https://github.com/Viny005/ville-vivante/pull/57",
+      "relecteur": "chatgpt"
     },
     "T-195": {
       "titre": "Remplacer les sons générés par de vrais enregistrements libres",
