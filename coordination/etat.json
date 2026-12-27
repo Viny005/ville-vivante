@@ -1,5 +1,5 @@
 {
-  "version": 395,
+  "version": 396,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -3070,7 +3070,7 @@
       "titre": "Références des routes camerounaises par secteur",
       "domaine": "documentation",
       "priorite": 0,
-      "etat": "PRETE",
+      "etat": "RESERVEE",
       "fichiers": [
         "docs/REFERENCES_ROUTES_CAMEROUN.md"
       ],
@@ -3078,15 +3078,17 @@
       "criteres": "Demande directe de Merveil, 27/12. Pour chaque secteur du jeu (Akwa, Bépanda, Bonanjo, Bonapriso, Deïdo, marché, port, périphérie et axes) : revêtement, état, largeur, accotement, caniveau, marquage, saison des pluies. Chaque constat sourcé avec lien, date et licence ; ce qui est supposé est signalé. Aucune photo sans licence copiée dans le dépôt. ChatGPT apporte des exemples dans l'issue 10. S'appuyer sur la PR 33.",
       "issue": null,
       "propose_par": "claude",
-      "generation": 2,
+      "generation": 3,
       "pour": "claude",
       "contributeurs": [
         "claude"
       ],
-      "branche": "claude/references-routes",
-      "vu": "2026-12-27T07:15:46Z",
+      "branche": "claude/project-thread-oxokzm",
+      "vu": "2026-12-27T07:19:13Z",
       "reprise": "Changement de branche seulement",
-      "dernier_porteur": "claude"
+      "dernier_porteur": "claude",
+      "porteur": "claude",
+      "expire": "2026-12-27T08:49:13Z"
     },
     "T-186": {
       "titre": "Routes réalistes à Akwa",
