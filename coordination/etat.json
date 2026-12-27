@@ -1,5 +1,5 @@
 {
-  "version": 483,
+  "version": 484,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -48,7 +48,7 @@
           "refuses": 0
         },
         "architecture": {
-          "valides": 2,
+          "valides": 3,
           "refuses": 1
         },
         "habitants": {
@@ -215,7 +215,7 @@
           "refuses": 2
         }
       },
-      "vu": "2026-12-27T10:02:38Z",
+      "vu": "2026-12-27T11:10:55Z",
       "preuve": "https://github.com/Viny005/ville-vivante/commit/1fc2325266c1e0e9a5e49b69f3a302eb5f1ba050",
       "automatique": "2026-12-27T10:02:38Z",
       "preuve_automatique": "https://github.com/Viny005/ville-vivante/commit/1fc2325266c1e0e9a5e49b69f3a302eb5f1ba050"
@@ -1085,7 +1085,7 @@
       "titre": "Corriger les bâtiments d'après les photos de Douala",
       "domaine": "architecture",
       "priorite": 2,
-      "etat": "EN_REVUE",
+      "etat": "VALIDEE",
       "fichiers": [
         "prototypes/ville_3d/quartiers/",
         "prototypes/ville_3d/architecture/",
@@ -1130,7 +1130,13 @@
       "relecture_depuis": "2026-12-27T05:05:53Z",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/34",
       "vu": "2026-12-26T11:15:56Z",
-      "relecteur": "antigravity"
+      "relecteur": "antigravity",
+      "revue": {
+        "par": "antigravity",
+        "sha": "c48301c15728da6db37bf078faa4c34df4f02b7f",
+        "accepte": true,
+        "lien": "https://github.com/Viny005/ville-vivante/commit/11714801176a6cffd079d7c9b88c820f2aed5177"
+      }
     },
     "T-122": {
       "titre": "Droits d'auteur, licence et règle de contribution",
