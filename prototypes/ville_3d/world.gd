@@ -639,6 +639,7 @@ func apply_modules() -> void:
     missions.regler(m.mission,m.missions)
     if not missions.liste.has(mission):
         mission = missions.liste[0]
+    traffic.regler_modeles(m.modeles_vehicules)
     traffic.regler(m.vehicules,everyone())
     for body in characters:
         body.marche = m.joueur.marche

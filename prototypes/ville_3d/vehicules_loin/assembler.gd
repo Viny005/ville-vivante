@@ -8,7 +8,7 @@ const Personnage = preload("res://personnage_realiste.gd")
 const Circulation = preload("res://traffic.gd")
 const Vehicule = preload("res://traffic_vehicle.gd")
 const Figure = preload("res://vehicules_loin/figure_vehicule.gd")
-const MODELES := ["taxi","berline","tout_terrain","camion","moto_taxi","velo"]
+const MODELES := ["taxi","berline","citadine","monospace","tout_terrain","camion","moto_taxi","velo"]
 ## Écart accepté avec le modèle détaillé, en mètres, selon ce que l'œil en voit à SEUIL mètres :
 ## un point d'écran y mesure environ 1,5 cm. Le calcul de Godot est large, l'écart vrai est plus petit.
 const ECARTS := {"peinture":.009,"peinture_moto":.009,"vitre":.009,"pneu":.032,"sac_jute":.03}

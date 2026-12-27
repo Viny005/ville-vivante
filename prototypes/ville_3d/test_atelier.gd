@@ -157,6 +157,23 @@ func workshop() -> void:
     var occupee: float = habitant.position.z
     await edit(func(d): d.modules.vehicules.flotte[0].plaque = "VV 0099")
     check(world.traffic.vehicles.all(func(v): return absf(v.position.x+2.15)>1.6 or absf(v.position.z-occupee)>4.0),"aucun véhicule posé sur un habitant")
+    # Caractère d'un modèle : la page F2 agit sur les véhicules en train de rouler.
+    var berlines: Array = world.traffic.vehicles.filter(func(v): return v.genre=="voiture" and not v.is_taxi)
+    var pointe := func(images: int) -> float:
+        var maxi := 0.0
+        for _i in images:
+            await physics_frame
+            maxi = maxf(maxi,berlines.map(func(v): return v.speed).max())
+        return maxi
+    var libre: float = await pointe.call(180)
+    var roulantes: Array = world.traffic.vehicles.duplicate()
+    await edit(func(d):
+        for l in d.modules.modeles_vehicules.modeles:
+            if l.id=="berline":
+                l.merge({"vitesse":25,"solidite":200},true))
+    await pointe.call(180)   # le temps de ralentir
+    var bride: float = await pointe.call(180)
+    check(world.traffic.vehicles==roulantes and libre>4.0 and bride>.5 and bride<=30.6*.25/3.6+.01 and berlines.all(func(v): return is_equal_approx(v.solidite,2.0)),"caractère d'un modèle appliqué aux véhicules qui roulent")
     # Même garantie pour un agent de patrouille, puis pour une voie saturée d'agents.
     habitant.position = Vector3(7.5,habitant.position.y,-61)
     world.patrol._enter(world.actor().global_position)

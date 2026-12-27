@@ -120,6 +120,7 @@ func run() -> void:
     var poses: Array = traffic.vehicles.filter(func(v): return v.lane==voie and not v.en_attente)
     check(poses.size()==1 and traffic.entry_clear(poses[0].position,poses[0],foule),"une place libre : un seul véhicule posé, à cet endroit")
     await autres_genres()
+    await caracteres_modeles()
     await pannes()
     await chutes()
     await gestes()
@@ -321,6 +322,50 @@ func gestes() -> void:
         if traffic.aleas.phase(voiture)=="attente":
             break
     check(rapide and pousse and not trop_tot,"moteur détruit : le conducteur pousse seulement une fois ralenti")
+
+## Chaque modèle suit son caractère réglé dans F2.
+func caracteres_modeles() -> void:
+    var loin := Vector3(15,0,0)
+    var Caracteres = preload("res://reglages/modeles_vehicules.gd")
+    var Gabarits = preload("res://gabarits.gd")
+    var connus: Array = traffic.caracteres.keys()
+    check(Gabarits.TOUS.keys().all(func(g): return Gabarits.modele(g,false) in connus) and Gabarits.modele(Gabarits.DEFAUT,true) in connus,"chaque modèle a son caractère")
+    var flotte: Dictionary = preload("res://reglages/vehicules.gd").defaults()
+    flotte.flotte = flotte.flotte.slice(0,3)
+    for i in 3:
+        flotte.flotte[i].merge({"plaque":"VV 30%d" % i,"taxi":false,"sens":["nord","sud","sud"][i],"modele":["voiture","citadine","monospace"][i]},true)
+    traffic.regler(flotte)
+    var allures := func(minute: int) -> Array:
+        for i in 3:
+            traffic.vehicles[i].position.z = [-60.0,60.0,20.0][i]
+            traffic.vehicles[i].speed = 0.0
+        await advance(360,loin,[],minute)
+        return traffic.vehicles.map(func(v): return v.speed)
+    var saison = weather
+    weather = Meteo.new()
+    var sec: Array = await allures.call(720)
+    check(sec[1]<sec[2]-.1 and sec[2]<sec[0]-.1,"vitesses différentes : petite voiture, monospace, berline")
+    check(is_equal_approx(sec[0],30.6/3.6),"la berline garde sa vitesse d'origine")
+    check(traffic.vehicles[1].solidite<1.0 and traffic.vehicles[2].solidite>1.0 and is_equal_approx(traffic.vehicles[0].solidite,1.0),"solidités différentes")
+    var choix: Dictionary = Caracteres.defaults()
+    for l in choix.modeles:
+        l.merge({"vitesse":100,"tenue":50 if l.id=="citadine" else 200 if l.id=="monospace" else 100,"solidite":300},true)
+    var place: Vector3 = traffic.vehicles[0].position
+    traffic.regler_modeles(choix)
+    check(is_equal_approx(traffic.vehicles[0].solidite,3.0) and traffic.vehicles[0].position==place,"solidité réglée sans replacer les véhicules")
+    weather.facteur = .8
+    var pluie: Array = await allures.call(720)
+    weather = saison
+    check(pluie[1]<pluie[0]-.1 and pluie[0]<pluie[2]-.1,"sous la pluie, un modèle stable ralentit moins")
+    traffic.regler_modeles(Caracteres.defaults())
+
+## Même temps partout, pour comparer les modèles.
+class Meteo:
+    var facteur := 1.0
+    func sector(_ou: Vector3) -> String:
+        return ""
+    func conditions(_secteur: String, _minute: int) -> Dictionary:
+        return {"weather_speed":facteur}
 
 func _geste(car) -> StringName:
     return car.realiste.conducteur._demande
