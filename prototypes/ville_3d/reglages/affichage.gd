@@ -2,10 +2,13 @@ extends RefCounted
 ## Affichage pendant la partie. Les réglages d'accessibilité du joueur restent
 ## dans le menu Réglages ; ici on règle ce que le jeu montre à tout le monde.
 const CLE := "affichage"
-const TITRE := "Affichage en jeu"
+const TITRE := "Affichage et marché de rue"
+const Marche = preload("res://reglages/marche.gd")
 
 static func defaults() -> Dictionary:
-    return {"mini_carte":true,"zoom_carte":1.05,"rue":"Avenue King Akwa","quartier":"Akwa","afficher_population":true,"afficher_police":true,"afficher_retour":true}
+    var valeurs := {"mini_carte":true,"zoom_carte":1.05,"rue":"Avenue King Akwa","quartier":"Akwa","afficher_population":true,"afficher_police":true,"afficher_retour":true}
+    valeurs.merge(Marche.defaults())
+    return valeurs
 
 static func schema() -> Array:
     return [
@@ -16,4 +19,7 @@ static func schema() -> Array:
         {"id":"afficher_population","titre":"Montrer les réactions des gens","type":"bool"},
         {"id":"afficher_police","titre":"Montrer les recherches de police","type":"bool"},
         {"id":"afficher_retour","titre":"Montrer comment revenir au calme","type":"bool"}
-    ]
+    ]+Marche.champs()
+
+static func coherence(v: Dictionary) -> String:
+    return Marche.coherence(v)

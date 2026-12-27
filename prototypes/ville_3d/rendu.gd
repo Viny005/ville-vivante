@@ -32,6 +32,8 @@ const OPTIONS := {
     "facades_detaillees":{"titre":"Fenêtres, boutiques, enseignes et feuillages détaillés (toujours simples en qualité basse)","defaut":true},
     "synchro":{"titre":"Synchronisation verticale","defaut":true}
 }
+const Marche = preload("res://marche/marche.gd")
+var marche: Node3D
 const LATITUDE := 4.05
 const LONGITUDE := 9.70
 ## 25 décembre. weather.start_day, s'il existe dans la configuration, le remplace.
@@ -107,6 +109,9 @@ func installer(monde: Node3D) -> void:
     _habiller()
     _planter()
     _regler_flaques()
+    marche = Marche.new()
+    add_child(marche)
+    marche.installer(world)
     regler(reglages)
 
 # --- Matières -----------------------------------------------------------------
@@ -437,6 +442,8 @@ static func direction_soleil(heure: float, jour_annee: int = JOUR_ANNEE) -> Vect
 ## Appelé par world.gd après son propre calcul, une fois par minute de jeu.
 ## Toutes les valeurs sont recalculées depuis l'heure et la météo : aucune dérive.
 func actualiser(minute: int) -> void:
+    if marche!=null:
+        marche.actualiser(minute)
     if world==null or not actif:
         return
     var meteo: Dictionary = world.weather_state
