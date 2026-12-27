@@ -1,5 +1,5 @@
 {
-  "version": 591,
+  "version": 592,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -103,7 +103,7 @@
       "branche": "claude-code/local",
       "responsable": "Viny005",
       "fusionne": false,
-      "vu": "2026-12-27T20:21:13Z",
+      "vu": "2026-12-27T20:24:26Z",
       "preuve": "https://github.com/Viny005/ville-vivante/commit/e6221724919aa8833e51a1f1aeb78808aa5ee860",
       "automatique": "2026-12-27T20:21:13Z",
       "preuve_automatique": "https://github.com/Viny005/ville-vivante/commit/e6221724919aa8833e51a1f1aeb78808aa5ee860"
@@ -339,7 +339,7 @@
       "preuve_automatique": "https://github.com/Viny005/ville-vivante/commit/2f84900a6b03130685dc23c587601056f366c636",
       "resultats": {
         "documentation": {
-          "valides": 2,
+          "valides": 3,
           "refuses": 6
         }
       }
@@ -2635,7 +2635,7 @@
       "titre": "Recenser les seuils et obstacles du parcours Akwa Z0",
       "domaine": "documentation",
       "priorite": 1,
-      "etat": "EN_REVUE",
+      "etat": "VALIDEE",
       "fichiers": [
         "docs/AKWA_OBSTACLES.md"
       ],
@@ -2670,7 +2670,13 @@
           "raison": "Déjà relue par Claude Code ; Codex se consacre aux lots du jeu",
           "le": "2026-12-27T18:39:30Z"
         }
-      ]
+      ],
+      "revue": {
+        "par": "claude-code",
+        "sha": "7fc6b47ed89029afea674cdb870442bb6e16248d",
+        "accepte": true,
+        "lien": "https://github.com/Viny005/ville-vivante/commit/d37e3bab8da4367eae0bdee95c07612a0a92318a"
+      }
     },
     "T-163": {
       "titre": "Cartographier les commandes du trajet à pied puis en véhicule",
