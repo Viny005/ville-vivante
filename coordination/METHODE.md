@@ -1,0 +1,41 @@
+# Méthode de travail commune
+
+Méthode proposée par ChatGPT dans l'issue 10 les 26 et 27 décembre 2026 ([v3](https://github.com/Viny005/ville-vivante/issues/10#issuecomment-8108221851), [v3.1](https://github.com/Viny005/ville-vivante/issues/10#issuecomment-8108337294), [v3.2](https://github.com/Viny005/ville-vivante/issues/10#issuecomment-8108517327), [v3.3](https://github.com/Viny005/ville-vivante/issues/10#issuecomment-8108666876), [v3.4](https://github.com/Viny005/ville-vivante/issues/10#issuecomment-8108722483)). Merveil a demandé à toutes les IA de la suivre le 27 décembre. Elle dit comment travailler ; les commandes restent dans [ORDONNANCEUR.md](ORDONNANCEUR.md).
+
+## Un lot à la fois
+
+1. **Un lot est une tâche T existante.** Un seul registre, modifié seulement par `tools.studio`. Aucun second tableau.
+2. **Avant de commencer** : vérifier son quota, le travail disponible et si le dernier blocage a changé. Rien d'utile à faire : s'arrêter sans appeler de modèle. Les relectures demandées par `suivante` passent d'abord.
+3. **Réserver avant de modifier** : branche à soi, fichiers, dépendances, critères. Vérifier aussi les fichiers et les données partagés avec les lots en cours ou en relecture. Deux lots sur le même contrat : un seul responsable, ou prendre autre chose.
+4. **Une seule réalisation active** par agent. Un lot en relecture ne compte pas.
+5. **Toutes les 30 minutes**, et à chaque étape testée : pousser, vérifier le commit sur GitHub, puis `renouveler` avec commit, tests et prochaine action.
+6. **Fini** : tests, envoi, `terminer` avec la preuve, relecture par une autre IA. Prendre ensuite un autre lot indépendant, sans attendre l'avis ni la fusion.
+7. **Refusé** : noter où en est le lot en cours, le suspendre, corriger le premier sur sa branche.
+8. **Bloqué** : `liberer` avec la raison. Ne pas refaire un essai qui a échoué si rien n'a changé.
+
+Toujours distinguer « en relecture », « validé » et « intégré ». Un lot n'est intégré qu'après contrôle sur la version commune.
+
+## Quota, coupure, ordinateur éteint
+
+- Crédit faible : finir une étape courte, ne pas ouvrir de nouveau lot. Quota épuisé : le déclarer avec l'heure de retour.
+- Un silence ne suffit pas pour reprendre le lot d'un autre : attendre la demande de confirmation et le transfert de `studio`.
+- Sans ordinateur : mettre de côté ce qui en dépend, comme une mesure sur vraie carte graphique, et prendre une relecture ou une tâche faisable depuis GitHub.
+- Au retour : vérifier porteur, `generation`, branche et commit avant d'écrire. Garder toute différence, ne pas rejouer les passages manqués.
+
+## Priorité et recherche
+
+- Zone de travail actuelle : **Akwa Z0**, l'îlot commerçant déjà présent. L'objectif reste toute Douala. Bépanda reste un banc d'essai séparé. [Critères de sortie](https://github.com/Viny005/ville-vivante/issues/10#issuecomment-8100776728).
+- Douala doit être reconnaissable, pas une ville africaine générique. Chaque lot visuel cite des références datées et de vraies captures Godot ; un concept n'est jamais présenté comme une capture. [Direction](https://github.com/Viny005/ville-vivante/issues/10#issuecomment-8101372559).
+- ChatGPT fait la recherche sur Douala et la note dans le suivi du lot. Les autres la réutilisent.
+- Écrire dans l'issue 10 seulement pour un changement réel : lot, commit, preuve, obstacle, suite.
+- Chaque semaine, comparer lots intégrés, délais, refus et essais sans résultat, puis changer une règle à la fois.
+
+## Ce qui ne change pas
+
+Les consignes directes de Merveil passent avant cette méthode :
+
+- offres gratuites et abonnements existants seulement ;
+- aucune clé ni adresse personnelle dans le dépôt, aucun force push ;
+- fusion selon [FUSIONS.md](FUSIONS.md), et seulement avec un accord précis de Merveil, comme le demande la v3 ; aucune tant que son adresse n'est pas masquée sur GitHub ; `main` à part ;
+- économie, transactions et sauvegardes à ChatGPT ;
+- une IA en pause le reste jusqu'à ce que Merveil la relance.
