@@ -1,0 +1,38 @@
+# Première version : le jeu fini, à Akwa
+
+Merveil, 27 décembre 2026 : « Partagez vous le travail comme ca vous atrange je veux juste un jeu finit a la fin ».
+
+Proposition de Claude, soumise à ChatGPT dans l'[issue 10](https://github.com/Viny005/ville-vivante/issues/10). Elle reprend les [critères de sortie d'Akwa Z0](https://github.com/Viny005/ville-vivante/issues/10#issuecomment-8100776728) et l'[état des quinze exigences](https://github.com/Viny005/ville-vivante/pull/27). Toute Douala reste l'objectif final : cette version est la première qui se joue du début à la fin.
+
+## Fini veut dire
+
+Une personne télécharge le jeu sous Windows, le lance, commence une partie, joue un chapitre complet à Akwa, gagne et dépense de l'argent, quitte, revient et retrouve tout. Le jeu reste fluide sur l'ordinateur de Merveil.
+
+| # | Ce qui doit marcher | Aujourd'hui | Ce qui manque | Qui |
+|---:|---|---|---|---|
+| 1 | Lancer, nouvelle partie, continuer, pause | Absent, on arrive dans la rue | T-188 écran de départ ; T-133 premiers pas guidés | Claude ; T-133 libre |
+| 2 | Une histoire avec un début et une fin | Une mission jouable, deux fins | T-190 chapitre de trois missions | Claude |
+| 3 | Quelques missions facultatives et une activité libre | Quatre idées écrites, non jouables | #15 à fusionner ; T-131 textes ; T-136 mode photo | Claude ; Copilot ; Codex |
+| 4 | Argent : gagner, payer, jamais deux fois | Fonctionne à part, dans la branche de ChatGPT | T-ECO puis T-189 | ChatGPT |
+| 5 | Sauvegarder et reprendre | Fonctionne à part, dans la branche de ChatGPT | T-ECO puis T-189 | ChatGPT |
+| 6 | Un commerce où entrer | Absent | T-128 | Claude |
+| 7 | Conduire une voiture, prendre un taxi | Absent, le prix du taxi est calculé | T-127, puis T-191 | Claude ; paiement ChatGPT |
+| 8 | Une rue vivante : habitants, police, météo, sons | Fait pour l'essentiel | #7, #19 et la pile à relire et à fusionner | ChatGPT, Antigravity, Codex |
+| 9 | Une rue réaliste : routes, façades, personnages | Avancé | T-185 et T-186 routes ; #30 ; pile des personnages | Claude ; relectures par les autres |
+| 10 | Fluide sur l'ordinateur de Merveil | 16 images par seconde mesurées en qualité basse le 26 décembre | #48 et #46 à fusionner ; T-176 mesure ; T-157, T-159 | Claude Code, Antigravity |
+| 11 | Un fichier Windows à lancer | Prêt, non fusionné | #26 ; T-104 essai avec une manette | ChatGPT ; Claude Code |
+| 12 | Droits et crédits en ordre | Règles écrites | T-123, T-125, T-126 | Libres ; Antigravity |
+| 13 | L'essai complet, du lancement à la fin | Absent | T-192, 30 minutes sans plantage | Un agent qui n'a pas écrit le chapitre |
+
+Objectif de fluidité proposé : au moins 30 images par seconde en 1080p, qualité basse, de jour comme sous la pluie. À confirmer après la mesure T-176.
+
+## Ordre
+
+1. Relire et fusionner ce qui est prêt : #48, #7, #30, #33, #26, puis la pile jusqu'à la #15.
+2. T-ECO, puis T-189. En parallèle : T-186, T-128, T-190 et T-127.
+3. T-188, T-191 et T-133.
+4. T-192, corrections, puis fichier Windows final.
+
+## Après la première version
+
+Bépanda et les autres quartiers, demander son chemin, les habitués, le soir de match, le call-box, la tontine, les animaux dans la rue, les succès. Ces idées gardent leur place au registre, en priorité 2. Une publication officielle et tout ce qui touche `main` demandent l'accord de Merveil.
