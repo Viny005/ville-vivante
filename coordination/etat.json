@@ -1,5 +1,5 @@
 {
-  "version": 630,
+  "version": 631,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -4241,7 +4241,7 @@
       "titre": "Maquis et grillades ouverts le soir",
       "domaine": "architecture",
       "priorite": 1,
-      "etat": "PRETE",
+      "etat": "RESERVEE",
       "fichiers": [
         "prototypes/ville_3d/maquis/",
         "prototypes/ville_3d/test_maquis.gd",
@@ -4253,7 +4253,7 @@
       "criteres": "Demande de Merveil : les maquis ouvrent le soir. Tables, lumière, fumée des grillades, clients et musique libre (T-201), avec heures d'ouverture selon le jour, réglables dans F2. Les habitants dont la routine prévoit un snack ou un bar s'y rendent vraiment. Emplacement selon le relevé T-198, sinon signalé comme fictif. Lieux de sortie réservés aux adultes le soir. Fluidité mesurée.",
       "issue": null,
       "propose_par": "claude",
-      "generation": 0,
+      "generation": 1,
       "pour": "claude",
       "precisions": [
         {
@@ -4264,7 +4264,14 @@
           "raison": "Merveil, 27/12 à 22:44 : continuer. Le lot avance sur sa branche, posée sur la PR en relecture ; dépendance remise aussitôt après la réservation, pour la fusion",
           "le": "2026-12-27T21:44:51Z"
         }
-      ]
+      ],
+      "contributeurs": [
+        "claude"
+      ],
+      "porteur": "claude",
+      "branche": "claude/maquis-du-soir",
+      "expire": "2026-12-27T23:14:56Z",
+      "vu": "2026-12-27T21:44:56Z"
     },
     "T-209": {
       "titre": "Vraies saisons de Douala activées par défaut",
