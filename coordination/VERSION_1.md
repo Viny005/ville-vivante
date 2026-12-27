@@ -35,7 +35,7 @@ Objectif de fluidité proposé : au moins 30 images par seconde en 1080p, qualit
 Merveil, 27 décembre : « Ce que je veux, c'est qu'on représente le Cameroun. » Le jeu montre ce qui existe vraiment à Douala, vérifié avec des sources : jours et nuits, marchés du matin, maquis ouverts le soir, saisons réelles. En cas de doute entre une idée générale et la réalité de Douala, la réalité passe d'abord.
 
 - Déjà dans le jeu : jour et nuit, horaires des habitants, pluie. La pluie selon les saisons existe aussi, mais elle est désactivée par défaut (T-209).
-- Manque : de vrais maquis le soir (T-208).
+- Manque : de vrais maquis le soir (T-208) et une ambiance sonore propre à chaque zone, puis à chaque ville (T-210).
 
 ## Précisions de Merveil
 
