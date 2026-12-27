@@ -1,5 +1,5 @@
 {
-  "version": 332,
+  "version": 333,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -2622,10 +2622,10 @@
       ],
       "porteur": "claude",
       "branche": "claude/nattes-balancement",
-      "sha": "cd26ffb948db6afe055fed92087af13546395417",
-      "relecture_depuis": "2026-12-27T03:09:44Z",
-      "preuve": "suite complete, test_realisme 161/0",
-      "vu": "2026-12-27T03:09:44Z",
+      "sha": "3adc1e31c7dc9f1be8f031149a0e56b5e7337079",
+      "relecture_depuis": "2026-12-27T04:43:35Z",
+      "preuve": "https://github.com/Viny005/ville-vivante/pull/45",
+      "vu": "2026-12-27T04:43:35Z",
       "relecteur": "codex"
     },
     "T-175": {
