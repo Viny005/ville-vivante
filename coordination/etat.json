@@ -1,5 +1,5 @@
 {
-  "version": 268,
+  "version": 269,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -2209,7 +2209,7 @@
       "titre": "Recenser les seuils et obstacles du parcours Akwa Z0",
       "domaine": "documentation",
       "priorite": 1,
-      "etat": "RESERVEE",
+      "etat": "EN_REVUE",
       "fichiers": [
         "docs/AKWA_OBSTACLES.md"
       ],
@@ -2224,8 +2224,11 @@
       ],
       "porteur": "devin",
       "branche": "devin/local",
-      "expire": "2026-12-27T03:28:37Z",
-      "vu": "2026-12-27T01:58:37Z"
+      "vu": "2026-12-27T02:03:47Z",
+      "sha": "497ac593e5ef2f650a42ef11bdcf7595b7e8d6ff",
+      "relecture_depuis": "2026-12-27T02:03:47Z",
+      "preuve": "https://github.com/Viny005/ville-vivante/commit/497ac593e5ef2f650a42ef11bdcf7595b7e8d6ff",
+      "relecteur": "claude-code"
     },
     "T-163": {
       "titre": "Cartographier les commandes du trajet à pied puis en véhicule",
