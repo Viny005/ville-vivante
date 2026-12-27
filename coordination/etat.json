@@ -1,5 +1,5 @@
 {
-  "version": 407,
+  "version": 408,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -52,7 +52,7 @@
           "refuses": 1
         },
         "habitants": {
-          "valides": 0,
+          "valides": 1,
           "refuses": 2
         },
         "interface": {
@@ -131,7 +131,7 @@
         "coordination": 3,
         "personnages": 2
       },
-      "vu": "2026-12-27T07:20:18Z",
+      "vu": "2026-12-27T07:24:14Z",
       "preuve": "https://github.com/Viny005/ville-vivante/issues/10#issuecomment-8114442625",
       "responsable": "Viny005",
       "resultats": {
@@ -427,7 +427,7 @@
       "titre": "Pluie, patrouilles, loisirs, relations",
       "domaine": "habitants",
       "priorite": 0,
-      "etat": "EN_REVUE",
+      "etat": "VALIDEE",
       "fichiers": [
         "prototypes/ville_3d/residents/patrol.gd",
         "prototypes/ville_3d/residents/street_props.gd",
@@ -479,7 +479,13 @@
       ],
       "porteur": "claude",
       "relecture_depuis": "2026-12-27T06:36:09Z",
-      "relecteur": "chatgpt"
+      "relecteur": "chatgpt",
+      "revue": {
+        "par": "chatgpt",
+        "sha": "7f309f9513b766bbb81307b79bf3b8937f22a744",
+        "accepte": true,
+        "lien": "https://github.com/Viny005/ville-vivante/pull/7#issuecomment-8114767895"
+      }
     },
     "T-014": {
       "titre": "Prix et dialogues vérifiés",
