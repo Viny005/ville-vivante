@@ -1,5 +1,5 @@
 {
-  "version": 409,
+  "version": 410,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -2088,7 +2088,7 @@
       "titre": "Façades, boutiques et arbres d'Akwa",
       "domaine": "rendu",
       "priorite": 2,
-      "etat": "VALIDEE",
+      "etat": "INTEGREE",
       "fichiers": [
         "prototypes/ville_3d/architecture/",
         "prototypes/ville_3d/rendu.gd",
@@ -2114,7 +2114,9 @@
         "sha": "c25e1d531998b2ea0426cd48877e318c5e2b095d",
         "accepte": true,
         "lien": "https://github.com/Viny005/ville-vivante/pull/30#issuecomment-8081841194"
-      }
+      },
+      "fusion": "062978229a7d79699efc407b173d42b25803df82",
+      "integree_par": "chatgpt"
     },
     "T-153": {
       "titre": "Déclaration de contribution : exclure les ressources de tiers",
