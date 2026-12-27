@@ -1,5 +1,5 @@
 {
-  "version": 410,
+  "version": 411,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -3358,6 +3358,26 @@
       "issue": null,
       "propose_par": "claude",
       "generation": 0
+    },
+    "T-195": {
+      "titre": "Remplacer les sons générés par de vrais enregistrements libres",
+      "domaine": "rendu",
+      "priorite": 1,
+      "etat": "PRETE",
+      "fichiers": [
+        "prototypes/ville_3d/sons/",
+        "ressources/registre.json",
+        "RESSOURCES_TIERCES.md",
+        "docs/AMBIANCE_SONORE.md"
+      ],
+      "dependances": [
+        "T-129"
+      ],
+      "criteres": "PREMIÈRE VERSION, demande directe de Merveil. Rue, marché, motos-taxis, klaxons, voix, puis coq et chien. CC0 ou domaine public, sinon CC BY avec crédit ; jamais NC ni ND. Provenance et licence de chaque fichier inscrites. Aucune voix d'une personne identifiable sans droit clair. Réglages F2 gardés. Test des sons et poids total indiqué.",
+      "issue": null,
+      "propose_par": "claude",
+      "generation": 0,
+      "pour": "claude"
     }
   },
   "prs": {
