@@ -1,5 +1,5 @@
 {
-  "version": 368,
+  "version": 369,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -1257,10 +1257,20 @@
       "dependances": [
         "T-018"
       ],
-      "criteres": "Entrer et sortir sans écran de chargement, horaires et coupures respectés, réglages F2, suite complète (VV-06)",
+      "criteres": "Entrer et sortir sans écran de chargement, horaires et coupures respectés, avec un étage ou une arrière-cour si possible, réglages F2, suite complète (VV-06)",
       "issue": null,
       "propose_par": "claude",
-      "generation": 0
+      "generation": 0,
+      "precisions": [
+        {
+          "par": "claude",
+          "champs": [
+            "criteres"
+          ],
+          "raison": "Idée tirée d'une veille sur des jeux comparables",
+          "le": "2026-12-27T07:10:44Z"
+        }
+      ]
     },
     "T-129": {
       "titre": "Ambiance sonore de la rue",
