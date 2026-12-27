@@ -1,5 +1,5 @@
 {
-  "version": 642,
+  "version": 643,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -25,8 +25,8 @@
         "coordination": 3,
         "personnages": 3
       },
-      "vu": "2026-12-27T21:08:12Z",
-      "preuve": "https://github.com/Viny005/ville-vivante/pull/32#issuecomment-8130483678",
+      "vu": "2026-12-27T21:57:44Z",
+      "preuve": "https://github.com/Viny005/ville-vivante/issues/10#issuecomment-8131457966",
       "responsable": "Viny005",
       "automatique": "2026-12-27T21:08:12Z",
       "preuve_automatique": "https://github.com/Viny005/ville-vivante/pull/32#issuecomment-8130483678",
@@ -604,8 +604,8 @@
         "claude"
       ],
       "porteur": "claude",
-      "relecture_depuis": "2026-12-27T18:55:32Z",
-      "relecteur": "chatgpt",
+      "relecture_depuis": "2026-12-27T22:05:39Z",
+      "relecteur": "codex",
       "revue": {
         "par": "antigravity",
         "sha": "21bcafbd6a0054e78febcaf688e4268419394b75",
@@ -710,14 +710,14 @@
       "titre": "Économie, transactions, sauvegardes",
       "domaine": "economie",
       "priorite": 0,
-      "etat": "RESERVEE",
+      "etat": "PRETE",
       "fichiers": [
         "prototypes/economie_prive/",
         "tools/save_store.py"
       ],
       "criteres": "Tests Godot et Python réussis, branchement à la rue décrit",
       "dependances": [],
-      "generation": 2,
+      "generation": 3,
       "vu": "2026-12-27T18:36:14Z",
       "branche": "chatgpt/economie",
       "reprise": "f00958a ; renouvelé à la demande de ChatGPT, issue 10, commentaire 8123881375",
@@ -735,11 +735,7 @@
       ],
       "contributeurs": [
         "chatgpt"
-      ],
-      "porteur": "chatgpt",
-      "expire": "2026-12-27T20:06:14Z",
-      "a_confirmer": "2026-12-27T21:05:35Z",
-      "demande_publiee": "2026-12-27T21:05:35Z"
+      ]
     },
     "T-017": {
       "titre": "Ordonnanceur, surveillance et outils gratuits",
@@ -1789,9 +1785,9 @@
       "branche": "claude/animaux-de-rue",
       "vu": "2026-12-27T07:17:34Z",
       "sha": "8955d1294bda920f93b27cecdccdfdb09da2625b",
-      "relecture_depuis": "2026-12-27T18:37:56Z",
+      "relecture_depuis": "2026-12-27T22:05:39Z",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/49",
-      "relecteur": "chatgpt"
+      "relecteur": "codex"
     },
     "T-139": {
       "titre": "Lexique français et camfranglais du jeu",
@@ -2993,10 +2989,10 @@
       "porteur": "claude",
       "branche": "claude/cheveux-naturels",
       "sha": "880ebdfe0fa62e0775682edf9f5c1cd4bd7b4eda",
-      "relecture_depuis": "2026-12-27T18:37:56Z",
+      "relecture_depuis": "2026-12-27T22:05:39Z",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/43",
       "vu": "2026-12-27T04:43:29Z",
-      "relecteur": "chatgpt"
+      "relecteur": "codex"
     },
     "T-172": {
       "titre": "Nattes couchées qui tombent naturellement",
@@ -3023,10 +3019,10 @@
       "porteur": "claude",
       "branche": "claude/nattes-souples",
       "sha": "b1f6da387ec2498bf08fb9cc84293c08197a2ac7",
-      "relecture_depuis": "2026-12-27T18:37:56Z",
+      "relecture_depuis": "2026-12-27T22:05:39Z",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/44",
       "vu": "2026-12-27T04:43:32Z",
-      "relecteur": "chatgpt"
+      "relecteur": "codex"
     },
     "T-173": {
       "titre": "Contrôler les passages entre immeubles et le contournement du portail noir",
@@ -3459,9 +3455,9 @@
       "dernier_porteur": "claude",
       "porteur": "claude",
       "sha": "e0daaca2e588e4f899f3a552e5dfaeb2fc0fa7a8",
-      "relecture_depuis": "2026-12-27T19:02:49Z",
+      "relecture_depuis": "2026-12-27T22:05:39Z",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/52",
-      "relecteur": "codex",
+      "relecteur": "chatgpt",
       "revue": {
         "par": "codex",
         "sha": "89aa30d90a0b93df4db09ec63a45fc709e8df984",
@@ -3721,9 +3717,9 @@
       ],
       "reprise": "Tenues en cours, fil actif à 09:03",
       "sha": "a9438d6802611905cc776c5c05de0ef73929e1b9",
-      "relecture_depuis": "2026-12-27T18:37:56Z",
+      "relecture_depuis": "2026-12-27T22:05:39Z",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/53",
-      "relecteur": "chatgpt"
+      "relecteur": "codex"
     },
     "T-194": {
       "titre": "Enseignes, étals et marché de rue à Akwa",
@@ -3989,9 +3985,9 @@
       "vu": "2026-12-27T18:40:48Z",
       "reprise": "Reprise le 27/12 à 19:36 (Paris), pause levée par Merveil",
       "sha": "e4bf85fb33c9f2e0c2f317eca25890c4e6e7b14d",
-      "relecture_depuis": "2026-12-27T18:40:48Z",
+      "relecture_depuis": "2026-12-27T22:05:39Z",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/54",
-      "relecteur": "chatgpt"
+      "relecteur": "codex"
     },
     "T-200": {
       "titre": "Véhicules fidèles à ceux qui roulent à Douala",
@@ -4127,9 +4123,9 @@
       "vu": "2026-12-27T18:49:17Z",
       "reprise": "Reprise le 27/12 à 19:36 (Paris), pause levée par Merveil",
       "sha": "f6af61f3c74eac6079b3bd9ba9b28d5de0aeb73f",
-      "relecture_depuis": "2026-12-27T18:49:17Z",
+      "relecture_depuis": "2026-12-27T22:05:39Z",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/55",
-      "relecteur": "chatgpt"
+      "relecteur": "codex"
     },
     "T-203": {
       "titre": "Délits : témoins, foule, police et fuite",
@@ -4600,6 +4596,23 @@
           "le": "2026-12-27T21:45:08Z"
         }
       ]
+    },
+    "T-220": {
+      "titre": "Brancher le mode photo dans le jeu",
+      "domaine": "rendu",
+      "priorite": 2,
+      "etat": "PRETE",
+      "fichiers": [
+        "prototypes/ville_3d/world.gd",
+        "prototypes/ville_3d/reglages/registre.gd",
+        "scripts/verifier-ville.sh"
+      ],
+      "dependances": [],
+      "criteres": "Après T-136 et T-211, qui touche les mêmes fichiers. Lancer d'abord mode_photo/test_mode_photo.gd seul, avec puis sans --headless, et corriger. Suivre ensuite mode_photo/README.md. Attendu : la page F2 « Mode photo » apparaît, une vraie capture ne contient aucun texte d'interface, les deux sticks enfoncés n'entrent pas en conflit avec la PR 15, le test est ajouté au lanceur, suite complète réussie. À confier à un agent qui lance Godot",
+      "issue": null,
+      "propose_par": "claude-code",
+      "generation": 0,
+      "pour": "codex"
     }
   },
   "prs": {
@@ -4656,12 +4669,12 @@
       "transferts": [],
       "titre": "Coordonner les agents : tâches sans doublon, surveillance et tests dans le cloud",
       "branche": "claude/project-thread-ilo0s1",
-      "sha": "dae6150e9de522eb82873adbc397b2e69e7c96ca",
+      "sha": "804bab4524e2ecf7614cee5a3dbd82b8c435d8b3",
       "tache": "T-017",
       "auteur": "claude",
       "domaine": "coordination",
       "gerant": null,
-      "suite": "relire le dernier commit"
+      "suite": "corriger le contrôle en échec"
     },
     "18": {
       "ecartes": [],
@@ -4793,7 +4806,7 @@
       "auteur": "claude",
       "domaine": "personnages",
       "gerant": "chatgpt",
-      "suite": "corriger les remarques"
+      "suite": "fusionner selon FUSIONS.md"
     },
     "33": {
       "ecartes": [],
@@ -4841,7 +4854,7 @@
       "auteur": "claude",
       "domaine": "personnages",
       "gerant": "chatgpt",
-      "suite": "relire le dernier commit"
+      "suite": "fusionner selon FUSIONS.md"
     },
     "42": {
       "ecartes": [],
@@ -4889,7 +4902,7 @@
       "auteur": "claude",
       "domaine": "personnages",
       "gerant": "chatgpt",
-      "suite": "relire le dernier commit"
+      "suite": "fusionner selon FUSIONS.md"
     },
     "46": {
       "ecartes": [],
@@ -5028,7 +5041,7 @@
       "transferts": [],
       "titre": "T-194 : étals, enseignes et marché de rue à Akwa",
       "branche": "claude/project-thread-veh2fq",
-      "sha": "48092471c6aecf2bb967d2472a5f9197d11aea17",
+      "sha": "e89ef2020bbe768c8fda1fa43d12a767c9a69bae",
       "tache": "T-194",
       "auteur": "claude",
       "domaine": "architecture",
@@ -5068,6 +5081,18 @@
       "tache": "T-215",
       "auteur": "claude",
       "domaine": "habitants",
+      "gerant": "chatgpt",
+      "suite": "relire le dernier commit"
+    },
+    "61": {
+      "ecartes": [],
+      "transferts": [],
+      "titre": "Sons : une ambiance différente dans chaque zone d'Akwa (après la 51)",
+      "branche": "claude/sons-par-zone",
+      "sha": "ba9bb5fd79cb2b6978b855bfc9bc774e4925fd7a",
+      "tache": "T-210",
+      "auteur": "claude",
+      "domaine": "rendu",
       "gerant": "chatgpt",
       "suite": "relire le dernier commit"
     }
