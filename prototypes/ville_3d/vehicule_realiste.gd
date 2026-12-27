@@ -7,6 +7,7 @@ const VITRE_BRISEE = preload("res://modeles/vehicules/vitre_brisee.png")
 const CARACTERES = preload("res://modeles/vehicules/plaque_caracteres.png")
 const Personnage = preload("res://personnage_realiste.gd")
 const Gabarits = preload("res://gabarits.gd")
+const Figure = preload("res://vehicules_loin/figure_vehicule.gd")
 const RAYURES = preload("res://rayures.gdshader")
 const ALPHABET := "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ"
 const FOND_PLAQUE := Color8(236,234,224)
@@ -22,6 +23,7 @@ var genre := Gabarits.DEFAUT
 var gabarit: Dictionary = Gabarits.de(Gabarits.DEFAUT)
 var seuil_vitre := .55
 var racine: Node3D
+var figure: MeshInstance3D   ## le véhicule en une seule pièce, vu de loin ; null dans la galerie
 var conducteur: Node3D
 var niveaux := {&"front":0.0,&"rear":0.0,&"left":0.0,&"right":0.0}
 var _mailles: Array[MeshInstance3D] = []
@@ -41,8 +43,11 @@ var _couche := 0.0
 var _a_l_arret := false
 var _descendu := false   ## conducteur hors du véhicule : ses gestes viennent de l'aléa en cours
 var passager: Node3D
+var conducteur_nom := ""
+var passager_nom := ""
 var _place := Vector3.ZERO
 var _pieces: Dictionary = {}
+var _ouverts: Dictionary = {}   ## portes, capot ou coffre ouverts
 var _vitre: StandardMaterial3D
 var _stop: StandardMaterial3D
 var _phare: StandardMaterial3D
@@ -51,6 +56,20 @@ var _nuit := false
 
 static func disponible(modele: String) -> bool:
     return not modele.is_empty() and ResourceLoader.exists(DOSSIER % modele)
+
+## Dans la rue : place la version d'une seule pièce à côté de ce modèle, déjà installé.
+func alleger(modele: String) -> void:
+    if not Figure.disponible(modele):
+        return
+    figure = Figure.new()
+    get_parent().add_child(figure)
+    figure.installer(modele,self)
+
+func deux_roues() -> bool:
+    return Gabarits.deux_roues(genre)
+
+func est_ouvert() -> bool:
+    return not _ouverts.is_empty()
 
 func installer(modele: String, peinture: Color, plaque: String) -> bool:
     var scene := load(DOSSIER % modele) as PackedScene
@@ -182,6 +201,8 @@ func appliquer_degats(zone: StringName, niveau: float) -> void:
             (_pieces[nom] as MeshInstance3D).material_override = _vitre if vitre_cassee(zone) else null
             if vitre_cassee(zone) and not etait_cassee and is_inside_tree():
                 _projeter_eclats(_pieces[nom])
+    if figure!=null:
+        figure.degats(niveaux,FORMES,seuil_vitre)
 
 ## Petits éclats de verre feuilleté, une seule fois au moment du bris.
 func _projeter_eclats(vitre: MeshInstance3D) -> void:
@@ -272,6 +293,8 @@ func regler_feux(freinage: bool, nuit: bool) -> void:
         var allume: bool = nuit and niveaux[&"front"]<SEUIL_PHARE
         _phare.emission_energy_multiplier = 5.0 if allume else 0.0
         _faisceau.visible = allume
+    if figure!=null:
+        figure.feux(_stop.emission_energy_multiplier if _stop!=null else 0.0,_phare.emission_energy_multiplier if _phare!=null else 0.0)
 
 func freiner(freinage: bool) -> void:
     regler_feux(freinage,_nuit)
@@ -285,6 +308,13 @@ func ouvrir(nom: String, part: float) -> void:
         "capot": _pieces[nom].rotation.x = -.95*part
         "coffre": _pieces[nom].rotation.x = (1.35 if genre=="tout_terrain" else .95)*part
         _: _pieces[nom].rotation.y = (-1.1 if nom.ends_with("_g") else 1.1)*part
+    var avant := est_ouvert()
+    if part>0.0:
+        _ouverts[nom] = true
+    else:
+        _ouverts.erase(nom)
+    if figure!=null and est_ouvert()!=avant:
+        figure.ouvrir(est_ouvert())
 
 ## Feux de détresse, capot, triangle et fumée d'un véhicule immobilisé.
 func signaler_panne(oui: bool, fume: bool) -> void:
@@ -293,6 +323,8 @@ func signaler_panne(oui: bool, fume: bool) -> void:
     set_process(oui)
     if _clignotant!=null and not oui:
         _clignotant.emission_energy_multiplier = 0.0
+    if figure!=null:
+        figure.detresse(oui)
     ouvrir("capot",1.0 if oui else 0.0)
     if _triangle==null and oui:
         _triangle = _creer_triangle()
@@ -437,6 +469,7 @@ func prendre_passager(modele: String) -> bool:
     if genre!="moto_taxi" or passager!=null or not Personnage.disponible(modele):
         return false
     passager = Personnage.new()
+    passager_nom = modele
     add_child(passager)
     if not passager.installer(modele):
         return false
@@ -453,6 +486,7 @@ func asseoir(modele: String) -> bool:
     if not Personnage.disponible(modele):
         return false
     conducteur = Personnage.new()
+    conducteur_nom = modele
     add_child(conducteur)
     if not conducteur.installer(modele):
         return false

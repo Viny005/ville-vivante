@@ -307,6 +307,8 @@ func habiller(modele: String, peinture: Color, plaque: String, conducteur: Strin
         return
     aspect = voulu
     if realiste!=null:
+        if realiste.figure!=null:
+            realiste.figure.retirer()
         realiste.queue_free()
         realiste = null
     _montrer_simple(true)
@@ -322,13 +324,14 @@ func habiller(modele: String, peinture: Color, plaque: String, conducteur: Strin
         realiste.asseoir(conducteur)
         if client:
             realiste.prendre_passager(CLIENTS[plaque.hash()%CLIENTS.size()])
+    realiste.alleger(modele)
     _montrer_simple(false)
     refresh_damage()
 
 func _montrer_simple(montre: bool) -> void:
     # Par couche de rendu : « visible » garde son sens (phares cassés, enseigne).
     for child in get_children():
-        if child==realiste:
+        if child==realiste or (realiste!=null and realiste.figure!=null and (child==realiste.figure or child in realiste.figure.occupants)):
             continue
         var noeuds := child.find_children("*","GeometryInstance3D",true,false)
         noeuds.append(child)
@@ -337,11 +340,16 @@ func _montrer_simple(montre: bool) -> void:
                 node.layers = 1 if montre else 0
 
 func montrer_detail(proche: bool) -> void:
+    # Conducteur descendu (panne, chute) : sa pose change, il reste un vrai personnage.
+    proche = proche or (realiste!=null and realiste.figure!=null and realiste._descendu)
     if realiste==null or realiste.visible==proche:
         return
     realiste.visible = proche
     realiste.process_mode = Node.PROCESS_MODE_INHERIT if proche else Node.PROCESS_MODE_DISABLED
-    _montrer_simple(not proche)
+    if realiste.figure!=null:
+        realiste.figure.actualiser()   # le même véhicule, en une seule pièce
+    else:
+        _montrer_simple(not proche)
 
 func refresh_damage() -> void:
     for entry in shell_parts:
@@ -386,6 +394,6 @@ func animate(distance: float, braking: bool) -> void:
     for wheel in wheels:
         wheel.rotate_x(distance/rayon_roue)
     brake_material.emission_energy_multiplier = 1.8 if braking else .12
-    if realiste!=null and realiste.visible:
+    if realiste!=null and (realiste.visible or realiste.figure!=null):
         realiste.rouler(distance)
         realiste.freiner(braking)
