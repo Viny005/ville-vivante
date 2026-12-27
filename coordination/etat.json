@@ -1,5 +1,5 @@
 {
-  "version": 444,
+  "version": 445,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -3670,6 +3670,25 @@
         "T-197"
       ],
       "criteres": "Demande de Merveil : agresser ou voler peut rapporter l'argent de la victime, mais un témoin peut crier, alerter la foule ou appeler la police, et le joueur doit pouvoir s'enfuir. Réaction seulement si quelqu'un voit ou entend. Conséquences 0 à 5 et réputation existantes, retour à la normale toujours possible. Adultes seulement : aucun enfant visé ni impliqué. Violence sobre, réglable dans F2. Montants par ChatGPT.",
+      "issue": null,
+      "propose_par": "claude",
+      "generation": 0,
+      "pour": "claude"
+    },
+    "T-204": {
+      "titre": "Petits boulots, argent trouvé et revente d'objets volés, côté rue",
+      "domaine": "habitants",
+      "priorite": 2,
+      "etat": "PRETE",
+      "fichiers": [
+        "prototypes/ville_3d/gains/",
+        "prototypes/ville_3d/test_gains.gd"
+      ],
+      "dependances": [
+        "T-203",
+        "T-189"
+      ],
+      "criteres": "Demande de Merveil. Aider dans un commerce, petits boulots, argent tombé à ramasser, revente d'objets et de véhicules volés à un receleur, avec risque. Gain selon l'effort et la difficulté : aider un petit commerce ne rapporte pas cent mille francs. Chaque gain payé une seule fois par le portefeuille de ChatGPT, qui fixe les montants.",
       "issue": null,
       "propose_par": "claude",
       "generation": 0,
