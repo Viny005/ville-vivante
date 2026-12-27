@@ -936,3 +936,84 @@ dans le code de l'outil.
 ## Relecture demandée à
 
 claude-code (auteur de la relecture et des six corrections appliquées).
+
+## 2026-12-27 22:01 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 2 min, code de fin : 0
+- Tache : realiser T-198
+- Fichiers : 1
+
+# Bilan — passage devin, T-198
+
+## Tâche choisie
+
+T-198 « Relever les vrais types de lieux d'Akwa et leur emplacement »,
+réservée pour devin, seul fichier réservé : `docs/LIEUX_AKWA.md`. La version
+précédente avait déjà reçu les huit corrections de la relecture de
+claude-code (`.agent/avis/T-198-claude-code.md`). Ce passage a vérifié le
+document ligne à ligne contre le dépôt et rendu exhaustif le relevé des
+voies nommées.
+
+## Ce qui a changé (`docs/LIEUX_AKWA.md`)
+
+- §4 : ajout du **comptage exhaustif des tronçons nommés** de `akwa.json` —
+  94 tronçons nommés répartis sur les quinze noms du tableau (détail par
+  rue), 16 tronçons sans nom (`"nom":null`), aucun autre nom de voie dans
+  le fichier.
+- §6 : la limite « noms de voies relevés par recherche de motifs, pas par
+  analyse complète » est corrigée : les noms sont désormais exhaustifs
+  (comptage des 111 champs `"nom"` : 1 nom d'ensemble `akwa` + 94 tronçons
+  nommés + 16 sans nom) ; seuls les carrefours restent un échantillon.
+- Aucun autre fichier modifié ; les huit points et trois remarques de la
+  relecture étaient déjà appliqués et ont été revérifiés (ligne 13 avenue
+  King Akwa, emprise 9,6919–9,6991° E, tableau des quinze voies et huit
+  carrefours, confiance emplacement/type séparées, noms d'établissements
+  anonymisés, paragraphe ODbL, types non confirmés, La Pagode « droits non
+  vérifiés », « à dire clairement », « 111 m au nord », réserve S4).
+
+## Vérifications faites (lecture seule, pas de réseau)
+
+- `akwa.json` par comptages de motifs : `"nom":"…"` = 95 dont 1 racine
+  (`"nom":"akwa"`, 4 lettres minuscules — seule entrée hors Avenue/Rue/
+  Boulevard) ; `"nom":null` = 16 ; total `"nom":` = 111, cohérent avec
+  1 racine + 94 tronçons + 16 sans nom.
+- Chaque nom du tableau confirmé présent : Avenue King Akwa (11 tronçons),
+  Boulevard Ahmadou Ahidjo (17), Boulevard de la Liberté (13), Boulevard de
+  la République (6), Rue Ernest Betote Akwa (11), Rue Joffre (8), Rue
+  Castelnau (5), Rue Boué de Lapeyrère (5), Rue Alfred Saker (4), Rue
+  Gallieni (4), Rue Joss (3), Rue Sylvani (3), Rue Brazza (2), Rue Prince
+  des Galles (1), Rue 1.388 (1) — somme = 94, aucun nom manquant.
+- Relecture complète de `docs/LIEUX_AKWA.md` (toutes les sections) contre
+  `.agent/avis/T-198-claude-code.md`.
+
+## Tests lancés et résultats réels
+
+- Aucun test Godot ni Python : tâche documentaire, aucun fichier de code
+  modifié. Les commandes shell ont été refusées dans cet environnement ;
+  les vérifications ont été faites avec les outils de recherche de motifs.
+
+## Limites
+
+- **Le critère de la fiche n'est pas entièrement rempli** : le type réel
+  des lieux autour des quatre premiers carrefours, avec deux références
+  publiques, et le texte de la licence ODbL exigent le réseau — interdit
+  sur ce poste par la consigne et par la règle de Merveil. Selon
+  `.agent/methode.md`, ChatGPT fait la recherche sur Douala ; la relecture
+  propose aussi de scinder la fiche (rues/carrefours d'un côté, types de
+  lieux de l'autre).
+- Les distances et classes des tronçons proviennent des données
+  Overture/OSM du dépôt, non recoupées avec une seconde source publique.
+
+## Prochain pas
+
+- Relecture du commit par claude-code.
+- ChatGPT (ou un agent avec accès web) relève les types de lieux autour
+  des quatre premiers carrefours et relit le texte ODbL ; sinon,
+  le coordinateur scinde la fiche comme proposé dans la relecture.
+- `coordination/propositions.json` inchangé : les deux propositions
+  (extraction exhaustive, licence des tronçons non-OSM) restent valides.
+
+## Relecture demandée à
+
+claude-code (auteur de la relecture et des huit corrections).

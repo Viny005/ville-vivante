@@ -86,6 +86,15 @@ le nom et le tracé restent à recouper avec une seconde source publique.
 | Rue Alfred Saker (N° 1.383) | `residential` |
 | Rue Sylvani, Rue Prince des Galles, Rue 1.388, Rue Brazza | `residential` |
 
+Relevé par comptage des tronçons dans `akwa.json` : **94 tronçons nommés** se
+répartissent sur ces quinze noms — Boulevard du Président Ahmadou Ahidjo (17),
+Boulevard de la Liberté (13), Avenue King Akwa et Rue Ernest Betote Akwa (11
+chacun), Rue Joffre (8), Boulevard de la République (6), Rue Castelnau et Rue
+Boué de Lapeyrère (5 chacun), Rue Alfred Saker, Rue Gallieni (4 chacun), Rue
+Joss et Rue Sylvani (3 chacun), Rue Brazza (2), Rue Prince des Galles et Rue
+1.388 (1 chacun) ; **16 tronçons de voies n'ont pas de nom** (`"nom":null`).
+Aucun autre nom de voie n'apparaît dans le fichier.
+
 Carrefours les plus utiles, en mètres depuis le centre de l'îlot (x vers l'est,
 z vers le sud). L'ancrage de Z0 est à environ (223, -111).
 
@@ -160,10 +169,12 @@ pour réels.
 
 - Lecture statique uniquement : aucun script, aucun Godot, aucun réseau.
   `carte.json` (~19 700 car.) et `akwa.json` (~472 000 car.) sont des JSON
-  d'une seule ligne ; les noms de voies et les carrefours du §4 ont été
-  relevés par recherche de motifs, pas par analyse complète. Une extraction
-  exhaustive (toutes les divisions avec types, toutes les étapes des
-  itinéraires `akwa_bonapriso`/`akwa_deido`) demande un petit script Python —
+  d'une seule ligne ; les noms de voies du §4 sont désormais **exhaustifs**
+  (comptage des 111 champs `"nom"` : 1 nom d'ensemble `akwa` + 94 tronçons
+  nommés + 16 sans nom), mais les carrefours restent un échantillon
+  pertinent relevé par recherche de motifs. Une extraction exhaustive
+  (toutes les divisions avec types, toutes les étapes des itinéraires
+  `akwa_bonapriso`/`akwa_deido`) demande un petit script Python —
   déjà proposé dans `coordination/propositions.json`.
 - **Types de lieux** : la fiche demande le type réel des lieux autour des
   carrefours, avec deux références publiques. Cela exige le réseau ; selon
