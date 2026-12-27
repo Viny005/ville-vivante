@@ -491,8 +491,8 @@
  },
  "4c7930b4ff0c1f99ccc4384b83bfb47ff24a4b98": {
   "date": "2026-12-25T16:07:42Z",
-  "personne": "",
-  "verifie": false,
+  "personne": "Viny005",
+  "verifie": true,
   "agent": "claude",
   "deduit": true,
   "tache": "",
@@ -1234,8 +1234,8 @@
   "personne": "Viny005",
   "verifie": true,
   "agent": "claude",
-  "deduit": true,
-  "tache": "",
+  "deduit": false,
+  "tache": "T-007",
   "titre": "Mettre le manche du parapluie dans la main affichée",
   "branche": "claude/project-thread-xcyu3v"
  },
@@ -2448,5 +2448,335 @@
   "tache": "T-007",
   "titre": "[antigravity] Relire T-007 (PR #7) : deux défauts reproduits sur l'animation d'amis réunis et la touche G",
   "branche": "antigravity/propositions"
+ },
+ "c9f0d6d76eace5e4a18b5d0ee35bc816e9f2d486": {
+  "date": "2026-12-27T03:03:45Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-172",
+  "titre": "Tester les nattes souples de la PR 44",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "fe471efb576a46a3056fedb057d528a20cd54d72": {
+  "date": "2026-12-27T03:03:11Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-172",
+  "titre": "Coucher les nattes sur le crâne au lieu de les dresser en arches",
+  "branche": "claude/nattes-souples"
+ },
+ "894dc43498340d233b638941d57ec45d87a0d695": {
+  "date": "2026-12-27T03:00:35Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "devin",
+  "deduit": false,
+  "tache": "T-140",
+  "titre": "[devin] Corriger le guide de dépannage selon la relecture : écran noir, lenteur, boutons F2 et numérotation C5",
+  "branche": "devin/local"
+ },
+ "9d8402481764139dfe0640eafbaf790600891e34": {
+  "date": "2026-12-27T02:53:55Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-007",
+  "titre": "Tester la PR 7 corrigée",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "40a50dad437ab533577e39508d801467ad396a18": {
+  "date": "2026-12-27T02:53:17Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-007",
+  "titre": "Reprendre la version commune : véhicules, sons, parcours, licences",
+  "branche": "claude/project-thread-xcyu3v"
+ },
+ "9e52036761e022e22e3cf83325b062b41626963d": {
+  "date": "2026-12-27T02:50:51Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "aucune",
+  "titre": "Corriger la demande d'essais : version commune et PR 43",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "e7c51952bc950cbecce6afb8a3d0c251f113369e": {
+  "date": "2026-12-27T02:49:50Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "aucune",
+  "titre": "Tester les cheveux naturels de la PR 43",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "5941f00623af0d37670e4d9c87416f549cba729b": {
+  "date": "2026-12-27T02:49:36Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "aucune",
+  "titre": "Tester la version commune après les fusions 35, 31, 5 et 41",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "c0bcd714418c3bbcad8d0d42873806a495439a34": {
+  "date": "2026-12-27T02:49:18Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "chatgpt",
+  "deduit": false,
+  "tache": "T-165",
+  "titre": "Vérifier les achats et récompenses après redémarrage (#41)",
+  "branche": "developpement/regles-missions"
+ },
+ "2dcb57030023ebc0328ef1c99cac2f31e6e53a4f": {
+  "date": "2026-12-27T02:47:02Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-171",
+  "titre": "Remplacer les coques des cheveux ras par de vraies boucles et habiller le départ des nattes",
+  "branche": "claude/cheveux-naturels"
+ },
+ "88930df3ad2542b0d55016dfd67de6dcd0da0c91": {
+  "date": "2026-12-27T02:44:46Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-007",
+  "titre": "Réunir les sons (PR 31) avec la pluie et les patrouilles",
+  "branche": "claude/project-thread-xcyu3v"
+ },
+ "9ffac93a05e37a0417390940eb730062937f4407": {
+  "date": "2026-12-27T02:43:46Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude-code",
+  "deduit": false,
+  "tache": "T-159",
+  "titre": "[claude-code] [claude-code] T-159 : qualité basse au premier lancement sur carte graphique intégrée, choix F2 gardé, tests Godot non lancés",
+  "branche": "claude-code/local"
+ },
+ "abe20ea9fa8a44722418426566355c31adf0723c": {
+  "date": "2026-12-27T02:41:08Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude-code",
+  "deduit": false,
+  "tache": "T-162",
+  "titre": "[claude-code] Relire T-162 (seuils et obstacles d'Akwa Z0) : refus, passages entre immeubles, contournement du portail, murets et six lots oubliés, textes à recopier fournis",
+  "branche": "claude-code/local"
+ },
+ "6730b1f7600140fdbdbed3dac5e28e8a44767474": {
+  "date": "2026-12-27T02:38:23Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "chatgpt",
+  "deduit": false,
+  "tache": "T-005",
+  "titre": "Coordination : constater la fusion #5",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "968d1e5888849f03f6d653db1f391bbc31a07dfc": {
+  "date": "2026-12-27T02:37:39Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "chatgpt",
+  "deduit": false,
+  "tache": "T-129",
+  "titre": "Coordination : constater la fusion #31",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "81d59193527effaeff2c33685077ce42da99a9b9": {
+  "date": "2026-12-27T02:37:33Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude-code",
+  "deduit": false,
+  "tache": "T-140",
+  "titre": "[claude-code] Relire T-140 (guide de dépannage) : refus, une cause d'écran noir fausse et des solutions sans effet, six corrections avec textes de remplacement",
+  "branche": "claude-code/local"
+ },
+ "558c94e098a087b78b7abb46ae12480aa756dbc0": {
+  "date": "2026-12-27T02:37:33Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-129",
+  "titre": "Ambiance sonore réglable dans F2 (#31)",
+  "branche": "claude/project-thread-xcyu3v"
+ },
+ "240f29a8cea8346b1b5be46e94b27235fe3be5fb": {
+  "date": "2026-12-27T02:37:05Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "chatgpt",
+  "deduit": false,
+  "tache": "T-153",
+  "titre": "Coordination : constater la fusion #35",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "7674a83a5a6e0aee18c01332af79e55809e75295": {
+  "date": "2026-12-27T02:35:23Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "antigravity",
+  "deduit": false,
+  "tache": "T-160",
+  "titre": "[antigravity] Relire T-160 (664a7ce7) : refus sur les tours de parole à trois, la clarté des uniformes et la base T-106 obsolète",
+  "branche": "antigravity/propositions"
+ },
+ "ce99f9ebb4607020fec1f20c8e0931687fcb7424": {
+  "date": "2026-12-27T02:35:05Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-153",
+  "titre": "Exclure les ressources tierces de la déclaration de contribution (#35)",
+  "branche": "claude/project-thread-xcyu3v"
+ },
+ "333e806c0984ca4ffe65ef623d67af73cd07f9c4": {
+  "date": "2026-12-27T02:31:23Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-106",
+  "titre": "[codex] Accepter la reprise de T-106 après vérification des yeux et des réglages des personnages",
+  "branche": "codex/qualite-integration"
+ },
+ "ef6964f26322f0429a698a4d37f9de0a4895843f": {
+  "date": "2026-12-27T02:31:11Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-007",
+  "titre": "Accorder paroles, gestes et saluts dans la rue",
+  "branche": "claude/project-thread-xcyu3v"
+ },
+ "b2f008d0cffffd8c8de96b552aef24efe4a974e6": {
+  "date": "2026-12-27T02:29:35Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "aucune",
+  "titre": "Demander l'essai Godot des pull requests 29 et 41 et de la version commune",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "b28921849663cf6e61efb0eac60abc3d44a28201": {
+  "date": "2026-12-27T02:28:22Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-017",
+  "titre": "Règle de fusion permanente de Merveil ; rendre une tâche à un agent écarté",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "53adcf7c43adec34267d61367a6a7ce057dd5bdd": {
+  "date": "2026-12-27T02:26:22Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-170",
+  "titre": "Filtrer les gouttes au loin pour éviter le scintillement",
+  "branche": "claude/peau-moite"
+ },
+ "c4a8b1d5b4eb82e76bfef31d9cc2841eef9852d7": {
+  "date": "2026-12-27T02:21:53Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-170",
+  "titre": "Ajouter sueur, peau moite et peau mouillée par la pluie",
+  "branche": "claude/peau-moite"
+ },
+ "f00761ac578cbbc513c77e8442b38f5dcdbb9226": {
+  "date": "2026-12-27T02:18:42Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "devin",
+  "deduit": false,
+  "tache": "T-161",
+  "titre": "[devin] [devin] Documenter la reprise après interruption de quota pour les trois cas vérifiés (T-161)",
+  "branche": "devin/local"
+ },
+ "b2c01a5d2d0aea05adaaf8756d2b470af796dd03": {
+  "date": "2026-12-27T02:16:01Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-160",
+  "titre": "Demander l'essai Godot de la pull request 38",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "2bb120191d530d7de0b0170811c54f7c5d38e451": {
+  "date": "2026-12-27T02:15:27Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "devin",
+  "deduit": false,
+  "tache": "T-164",
+  "titre": "[devin] Rédiger docs/AKWA_TAXI.md : états du taxi de la demande à la descente (T-164)",
+  "branche": "devin/local"
+ },
+ "18c07c46921d62dd95bb2ef2c4cb46547fc0b579": {
+  "date": "2026-12-27T02:08:58Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "copilot",
+  "deduit": false,
+  "tache": "T-163",
+  "titre": "[copilot] Cartographier les commandes clavier et manette du trajet Akwa",
+  "branche": "copilot/local"
+ },
+ "cc48850b5178098e013e6023f713b9641ee04919": {
+  "date": "2026-12-27T02:08:06Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-019",
+  "titre": "Demander l'essai Godot de la pull request 19",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "01c3ae56ea88945fdd9f0ff4f7b600f8f68adfab": {
+  "date": "2026-12-27T02:06:43Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-160",
+  "titre": "Reprendre T-019 et écrire le coût des nouveaux modèles et les uniformes à valider",
+  "branche": "claude/gestes-et-passants"
+ },
+ "4114342df082351a6691656a8866d3ddf4cd53d5": {
+  "date": "2026-12-27T02:06:30Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-019",
+  "titre": "Rendre les deux tenues à la ronde quand l'équipe redevient mixte",
+  "branche": "claude/agents-patrouille"
  }
 }
