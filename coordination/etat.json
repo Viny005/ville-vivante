@@ -1,5 +1,5 @@
 {
-  "version": 703,
+  "version": 704,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -69,7 +69,7 @@
         },
         "personnages": {
           "valides": 8,
-          "refuses": 3
+          "refuses": 4
         }
       },
       "pause": false
@@ -173,7 +173,7 @@
         "coordination": 2,
         "personnages": 2
       },
-      "vu": "2026-12-27T23:26:02Z",
+      "vu": "2026-12-27T23:30:27Z",
       "preuve": "https://github.com/Viny005/ville-vivante/commit/ba7262ead7792469cf56519f9f7178de6dc0d751",
       "cadence_min": 60,
       "interdits": [
@@ -3112,7 +3112,7 @@
       "titre": "Nattes couchées qui tombent naturellement",
       "domaine": "personnages",
       "priorite": 1,
-      "etat": "EN_REVUE",
+      "etat": "RESERVEE",
       "fichiers": [
         "tools/modeles/hair.py",
         "prototypes/ville_3d/modeles/personnages/",
@@ -3135,7 +3135,7 @@
       "sha": "b1f6da387ec2498bf08fb9cc84293c08197a2ac7",
       "relecture_depuis": "2026-12-27T22:07:17Z",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/44",
-      "vu": "2026-12-27T04:43:32Z",
+      "vu": "2026-12-27T23:30:27Z",
       "relecteur": "codex",
       "precisions": [
         {
@@ -3146,7 +3146,14 @@
           "raison": "Codex relit hors réseau : résultat de l'essai GitHub recopié",
           "le": "2026-12-27T22:07:17Z"
         }
-      ]
+      ],
+      "revue": {
+        "par": "codex",
+        "sha": "b1f6da387ec2498bf08fb9cc84293c08197a2ac7",
+        "accepte": false,
+        "lien": "https://github.com/Viny005/ville-vivante/commit/05dd2c287547504c04db6a59b54cdb186fadd8e5"
+      },
+      "expire": "2026-12-28T01:00:27Z"
     },
     "T-173": {
       "titre": "Contrôler les passages entre immeubles et le contournement du portail noir",
