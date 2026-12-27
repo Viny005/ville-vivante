@@ -1,5 +1,5 @@
 {
-  "version": 616,
+  "version": 617,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -3759,10 +3759,10 @@
       ],
       "porteur": "claude",
       "branche": "claude/project-thread-veh2fq",
-      "vu": "2026-12-27T19:30:14Z",
+      "vu": "2026-12-27T21:20:32Z",
       "reprise": "Reprise le 27/12 à 19:36 (Paris), pause levée par Merveil",
-      "sha": "48092471c6aecf2bb967d2472a5f9197d11aea17",
-      "relecture_depuis": "2026-12-27T19:30:14Z",
+      "sha": "e89ef2020bbe768c8fda1fa43d12a767c9a69bae",
+      "relecture_depuis": "2026-12-27T21:20:32Z",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/57",
       "relecteur": "chatgpt"
     },
