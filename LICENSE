@@ -1,0 +1,56 @@
+VILLE VIVANTE
+Copyright (c) 2026 Merveil Kamadjou. Tous droits réservés.
+
+1. Titulaire
+Ville Vivante est le projet de Merveil Kamadjou, son seul titulaire. Dans la
+mesure où la loi les protège, sont réservés : le code, les textes, le scénario,
+les missions, les dialogues, les personnages, l'interface, les images, les
+modèles 3D, les textures, les animations et les sons créés pour le projet, ainsi
+que leur sélection et leur agencement.
+
+2. Ce qui est permis
+- Consulter ce dépôt et en créer une copie (« fork ») sur GitHub, comme le
+  prévoient les conditions d'utilisation de GitHub.
+- Copier, exécuter et modifier le projet dans le seul but de préparer une
+  contribution, selon CONTRIBUTING.md.
+
+3. Ce qui demande l'accord écrit préalable de Merveil Kamadjou
+- Publier, distribuer, vendre ou louer le jeu, en entier ou en partie, modifié
+  ou non.
+- Réutiliser ses éléments dans un autre jeu, produit ou service.
+- Présenter le projet comme le sien ou retirer cette mention.
+- Fouiller le dépôt ou s'en servir pour entraîner un modèle d'intelligence
+  artificielle. Merveil Kamadjou s'oppose à la fouille de textes et de données,
+  notamment au sens de l'article 4, paragraphe 3, de la directive (UE) 2019/790.
+  Les droits accordés à GitHub par ses propres conditions restent inchangés, de
+  même que l'usage d'assistants par les contributeurs pour travailler au projet.
+
+4. Ressources de tiers
+Ce copyright ne couvre pas les ressources de tiers : données de carte, icônes,
+polices, corps et vêtements de personnages, objets et autres éléments signalés
+dans RESSOURCES_TIERCES.md ou à côté des fichiers concernés. Chacune reste à ses
+auteurs et sous sa propre licence, qui l'emporte sur le présent texte. Rien ici
+ne limite les droits que ces licences accordent.
+
+5. Contributions
+Chaque personne garde la paternité de ce qu'elle crée. Les droits accordés au
+projet sont décrits dans CONTRIBUTING.md.
+
+6. Droits prévus par la loi
+Les exceptions légales, comme la citation, s'appliquent normalement.
+
+7. Absence de garantie
+Le projet est fourni en l'état, sans garantie, dans les limites permises par la
+loi.
+
+Demande d'autorisation : https://github.com/Viny005/ville-vivante/issues
+
+--------------------------------------------------------------------------------
+English summary (the French text prevails)
+
+Copyright (c) 2026 Merveil Kamadjou. All rights reserved. This repository is
+public but not open source. You may view it, fork it on GitHub, and copy or
+modify it only to prepare a contribution. Any other use, including publishing,
+selling, reusing its assets, or text and data mining and AI training, requires
+prior written permission. Third-party materials are excluded and remain under
+their own licences: see RESSOURCES_TIERCES.md. Provided as is, without warranty.

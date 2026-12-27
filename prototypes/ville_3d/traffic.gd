@@ -2,6 +2,9 @@ extends Node3D
 ## Circulation autonome à deux sens pour l'axe expérimental, pas un simulateur
 ## de conduite. Recyclage des véhicules uniquement à distance du joueur.
 const Vehicle = preload("res://traffic_vehicle.gd")
+const Gabarits = preload("res://gabarits.gd")
+const Aleas = preload("res://aleas_route.gd")
+var aleas := Aleas.new()
 const EDGE := 82.0
 const MIN_GAP := 2.0
 const RECYCLE_DISTANCE := 48.0
@@ -11,8 +14,16 @@ var reglages: Dictionary = Reglages.defaults()
 var vehicles: Array[CharacterBody3D] = []
 ## Un conducteur différent par véhicule, dans l'ordre des identifiants.
 const CONDUCTEURS := ["barthelemy_taximan","tchoumi_affaires","passante_sandrine","passant_armand","barthelemy_taximan","passant_joel"]
+## Les autres genres ont leurs conducteurs propres.
+const CONDUCTEURS_PAR_GENRE := {"moto_taxi":["rodrigue_bendskineur","passant_joel"],"velo":["passant_joel","passante_estelle"],
+    "camion":["passant_armand"],"tout_terrain":["tchoumi_affaires","passante_sandrine"]}
+
+func _init() -> void:
+    aleas.circulation = self
+    add_child(aleas)
 
 func setup() -> void:
+    aleas.vider()
     for vehicle in vehicles:
         vehicle.queue_free()
         remove_child(vehicle)
@@ -24,7 +35,8 @@ func setup() -> void:
     for v in reglages.flotte:
         var direction := 1.0 if v.sens=="nord" else -1.0
         var body := Vehicle.new()
-        body.configure(v.plaque,Color(v.couleur),v.taxi,-direction*2.15,direction)
+        var genre: String = v.get("modele",Gabarits.DEFAUT)
+        body.configure(v.plaque,Color(v.couleur),v.taxi,-direction*(2.15+float(Gabarits.de(genre).bord)),direction,genre)
         body.solidite = v.solidite/100.0
         add_child(body)
         # Jusqu'à trois véhicules par sens : positions d'origine. Au-delà, on resserre.
@@ -37,11 +49,24 @@ func setup() -> void:
 func configurer(visuels: Dictionary) -> void:
     for i in vehicles.size():
         var fiche: Dictionary = reglages.flotte[i]
-        vehicles[i].habiller("taxi" if fiche.taxi else "berline",Color(fiche.couleur),fiche.plaque,
-            CONDUCTEURS[i%CONDUCTEURS.size()] if visuels.drivers else "",visuels.vehicles)
+        # Un deux-roues sans personne dessus tomberait : il garde toujours son conducteur.
+        var genre: String = vehicles[i].genre
+        var conducteur := _conducteur(i,genre) if visuels.drivers or Gabarits.deux_roues(genre) else ""
+        vehicles[i].passagers = visuels.drivers
+        vehicles[i].habiller(Gabarits.modele(genre,fiche.taxi),Color(fiche.couleur),fiche.plaque,conducteur,visuels.vehicles)
         if vehicles[i].realiste!=null:
             vehicles[i].realiste.seuil_vitre = visuels.glass_threshold
             vehicles[i].refresh_damage()
+
+func _conducteur(rang: int, genre: String) -> String:
+    if not CONDUCTEURS_PAR_GENRE.has(genre):
+        return CONDUCTEURS[rang%CONDUCTEURS.size()]
+    var avant := 0
+    for i in rang:
+        if vehicles[i].genre==genre:
+            avant += 1
+    var choix: Array = CONDUCTEURS_PAR_GENRE[genre]
+    return choix[avant%choix.size()]
 
 func regler_nuit(nuit: bool) -> void:
     for car in vehicles:
@@ -51,7 +76,7 @@ func regler_nuit(nuit: bool) -> void:
 ## Réglages F2. La flotte n'est refaite que si sa composition change ; sinon les
 ## véhicules gardent leur position et leurs dégâts.
 func regler(donnees: Dictionary, personnes: Array = []) -> void:
-    var nature := func(l): return [l.plaque,l.couleur,l.taxi,l.sens]
+    var nature := func(l): return [l.plaque,l.couleur,l.taxi,l.sens,l.get("modele",Gabarits.DEFAUT)]
     var refaire: bool = reglages.flotte.map(nature)!=donnees.flotte.map(nature)
     reglages = donnees.duplicate(true)
     if not refaire:
@@ -74,11 +99,11 @@ func _trouver_place(car: CharacterBody3D, personnes: Array) -> bool:
 func gap_ahead(car: CharacterBody3D, people: Array) -> float:
     var gap: float = EDGE-car.position.z*car.direction
     for other in vehicles:
-        if other==car or other.en_attente or other.direction!=car.direction:
+        if other==car or other.en_attente or other.direction!=car.direction or not _meme_file(other,car,car.position.x):
             continue
         var ahead: float = (other.position.z-car.position.z)*car.direction
         if ahead>0:
-            gap = minf(gap,ahead-2.0*Vehicle.HALF_LENGTH)
+            gap = minf(gap,ahead-other.demi_longueur-car.demi_longueur)
     # Passants et protagonistes : anticipation dans un corridor élargi,
     # indépendamment des layers physiques propres à leur simulation sociale.
     for person in people:
@@ -89,16 +114,23 @@ func gap_ahead(car: CharacterBody3D, people: Array) -> float:
         if person is CharacterBody3D:
             predicted += person.velocity*.65
         for point in [pos,predicted]:
-            if absf(point.x-car.global_position.x)>Vehicle.HALF_WIDTH+.54 or absf(point.y-car.global_position.y)>1.8:
+            if absf(point.x-car.global_position.x)>car.demi_largeur+.54 or absf(point.y-car.global_position.y)>1.8:
                 continue
             var ahead: float = (point.z-car.global_position.z)*car.direction
-            if ahead>=-Vehicle.HALF_LENGTH:
-                gap = minf(gap,ahead-Vehicle.HALF_LENGTH-.35)
+            if ahead>=-car.demi_longueur:
+                gap = minf(gap,ahead-car.demi_longueur-.35)
     return maxf(0.0,gap)
+
+## Deux véhicules se gênent si leurs largeurs se recouvrent, marge comprise. Un
+## vélo au bord de la chaussée peut donc être doublé.
+func _meme_file(a: CharacterBody3D, b: CharacterBody3D, x: float) -> bool:
+    return absf(a.position.x-x)<a.demi_largeur+b.demi_largeur+.10
 
 func tick(delta: float, player: Vector3, people: Array, conditions, minute: int) -> void:
     # Les distances sont déterminées avant les déplacements, même si les
     # voitures sont ensuite déplacées successivement par le moteur physique.
+    aleas.tirer(minute,func(car): return float(conditions.conditions(conditions.sector(car.position),minute).get("weather_speed",1.0))<.86)
+    aleas.tick(delta,player)
     var gaps: Array[float] = []
     for car in vehicles:
         gaps.append(gap_ahead(car,people))
@@ -111,9 +143,17 @@ func tick(delta: float, player: Vector3, people: Array, conditions, minute: int)
                 car.position = place
                 car.attendre(false)
             continue
-        if car.damage.speed_factor()==0.0:
+        if aleas.est_remorque(car):
+            continue
+        # Moteur détruit : on pousse la voiture au bord pour libérer la voie.
+        if car.damage.speed_factor()==0.0 and not aleas.en_cours(car) and (not reglages.depannage or not aleas.declarer_panne(car,true)):
             car.speed = 0.0
             car.animate(0,true)
+            continue
+        if at_end and aleas.client(car)!=null and aleas.phase(aleas.client(car))=="remorque":
+            car.speed = 0.0
+            car.animate(0,true)
+            aleas.tirer_client(car,0.0)
             continue
         if at_end:
             car.speed = 0.0
@@ -127,6 +167,10 @@ func tick(delta: float, player: Vector3, people: Array, conditions, minute: int)
         var limit: float = (fiche.vitesse/3.6)*(reglages.facteur_pointe if local.get("rush",false) else 1.0)*car.damage.speed_factor()*float(local.get("weather_speed",1.0))
         if local.get("road_event",false):
             limit *= reglages.facteur_travaux
+        var imposee: float = aleas.limite(car)
+        limit = minf(limit,imposee) if car.damage.speed_factor()>0.0 else imposee
+        if aleas.passage_occupe(car,people,true):
+            limit = 0.0
         var gap := gaps[i]
         # Freinage progressif puis immobilisation ; la distance restante est
         # une borne dure même pour un grand delta ou un obstacle soudain.
@@ -136,9 +180,19 @@ func tick(delta: float, player: Vector3, people: Array, conditions, minute: int)
         var before: float = car.speed
         car.speed = move_toward(car.speed,desired,delta*(float(fiche.reprise) if desired>car.speed else float(fiche.freinage)))
         var distance := minf(car.speed*delta,allowed)
+        var libre: float = aleas.course_libre(car,people,distance)
+        var retenu := libre<distance-.0001
+        distance = libre
         var prior: Vector3 = car.position
-        var collision := car.move_and_collide(Vector3(0,0,distance*car.direction))
+        # Changement de ligne progressif ; très lent, à l'arrêt derrière un obstacle.
+        var ecart: float = aleas.ligne(car)-car.position.x
+        var lateral := 0.0
+        if absf(ecart)>.001 and imposee>0.0 and not retenu:
+            lateral = clampf(ecart,-1.0,1.0)*minf(1.0,delta*maxf(.32*car.speed,.45 if gap<5.0 or aleas.en_cours(car) else 0.0)/absf(clampf(ecart,-1.0,1.0)))
+        var collision := car.move_and_collide(Vector3(lateral,0,distance*car.direction))
         var travelled := absf(car.position.z-prior.z)
+        car.orienter(car.position.x-prior.x,travelled)
+        aleas.tirer_client(car,travelled)
         if collision!=null and distance>0.0:
             # Impulsion normalisée pour le jeu, pas un modèle de sécurité routière.
             var other := collision.get_collider()
@@ -147,6 +201,9 @@ func tick(delta: float, player: Vector3, people: Array, conditions, minute: int)
                 relative = Vector3(0,0,car.direction*car.speed-other.direction*other.speed)
             var intensity := clampf(-relative.dot(collision.get_normal())/MAX_SPEED,0.0,1.0)
             if car.register_contact(car.to_local(collision.get_position()),intensity):
+                for touche in [car,other]:
+                    if touche is Vehicle and intensity>float(reglages.seuil_chute):
+                        aleas.declarer_chute(touche)
                 if other is Vehicle:
                     other.register_contact(other.to_local(collision.get_position()),intensity)
                 elif is_instance_valid(other) and other.has_method("apply_incident") and intensity>.26:
@@ -160,9 +217,9 @@ func tick(delta: float, player: Vector3, people: Array, conditions, minute: int)
 
 func entry_clear(entry: Vector3, car: CharacterBody3D, people: Array) -> bool:
     for other in vehicles:
-        if other!=car and not other.en_attente and absf(other.position.x-entry.x)<1.9 and absf(other.position.z-entry.z)<Vehicle.HALF_LENGTH*2+MIN_GAP:
+        if other!=car and not other.en_attente and _meme_file(other,car,entry.x) and absf(other.position.z-entry.z)<other.demi_longueur+car.demi_longueur+MIN_GAP:
             return false
     for person in people:
-        if is_instance_valid(person) and absf(person.global_position.x-entry.x)<1.6 and absf(person.global_position.z-entry.z)<5.0:
+        if is_instance_valid(person) and absf(person.global_position.x-entry.x)<1.6 and absf(person.global_position.z-entry.z)<car.demi_longueur+2.82:
             return false
     return true

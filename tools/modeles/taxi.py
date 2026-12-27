@@ -3,10 +3,12 @@ from PIL import Image, ImageFilter, ImageDraw, ImageFont
 bpy.ops.wm.read_factory_settings(use_empty=True)
 import cad; from cad import *
 OUT = '/tmp/work/tex/'; VAR = sys.argv[1] if len(sys.argv) > 1 else 'taxi'
-YEL = {'taxi': (232, 172, 14), 'berline_grise': (120, 126, 130), 'berline_bordeaux': (92, 18, 24)}[VAR]
+YEL = {'taxi': (232, 172, 14), 'berline_grise': (120, 126, 130), 'berline_bordeaux': (92, 18, 24), 'tout_terrain': (236, 236, 232)}[VAR]
+# Le 4x4 est dessiné dans l'espace de la berline, puis étiré : seuls le pavillon, l'arrière et le capot changent.
+SUV = VAR == 'tout_terrain'; EX, ES, EZ = (1.075, 1.065, 1.143) if SUV else (1, 1, 1); Z0 = .420 if SUV else .31
 # ---------- formes ----------
 w_s = cur((-2.2, .775), (-1.9, .825), (-1.3, .858), (0, .868), (1.2, .855), (1.8, .815), (2.2, .765))
-ztop = cur((-2.2, .955), (-1.95, .985), (-1.45, 1.0), (.9, .985), (1.3, .925), (1.75, .835), (2.0, .755), (2.2, .69))
+ztop = cur((-2.2, .955), (-1.95, .985), (-1.45, 1.0), (.9, .985), (1.3, .925), (1.75, .835), (2.0, .755), (2.2, .69)) if not SUV else cur((-2.2, .985), (-1.45, 1.0), (.9, 1.005), (1.3, .985), (1.75, .935), (2.0, .860), (2.2, .78))
 def F(x, s, z):
     ax = np.abs(x)
     prof = -.075*np.clip((.42-z)/.24, 0, 1.5)**1.6-.030*np.clip((z-.70)/.25, 0, 1.6)**2+.007*np.exp(-((z-.735)/.022)**2)*np.clip((1.9-np.abs(s))/.5, 0, 1)
@@ -18,6 +20,12 @@ def F(x, s, z):
     g4 = -s-(2.115+bum*.9-.11*(ax/.8)**3-.09*np.clip((z-.56)/.42, 0, 2)**1.6)
     low = smax(smax(smax(g1, g3, .16), g4, .13), smax(g2, .17-z, .03), .07)
     h = z-.95
+    if SUV:
+        c1 = ax-(.790-.27*h-.12*h*h*np.sign(h)-.012*np.clip((np.abs(s+.15)-.3)/.9, 0, 2)**2)
+        c2 = z-(1.462-.045*(ax/.6)**2-.030*np.abs(np.clip(np.abs(s+.80)-.85, 0, 9)/.5)**2.3)
+        c3 = (s-(.99-1.22*h-.13*(ax/.7)**2))/1.6; c4 = (-s-(2.02-.24*h-.10*(ax/.7)**2))/1.05
+        cab = smax(smax(smax(c1, c3, .06), c4, .10), smax(c2, .7-z, .02), .07)
+        return smin(low, cab, .02)
     c1 = ax-(.775-.40*h-.18*h*h*np.sign(h)-.030*np.clip((np.abs(s+.15)-.3)/.9, 0, 1.5)**2)
     c2 = z-(1.452-.052*(ax/.6)**2-.030*np.abs((s+.18)/.62)**2.3)
     c3 = (s-(.99-1.33*h-.13*(ax/.7)**2))/1.6; c4 = (-s-(1.36-1.05*h-.11*(ax/.7)**2))/1.45
@@ -46,20 +54,25 @@ backc = np.stack([ls(.655, -.655, 21), -1.33-.045*(1-ls(-1, 1, 21)**2)], 1); bto
 rearglass = Polygon(np.vstack([backc, np.stack([-xb(sb), sb], 1)[1:-1], btop, np.stack([xb(sb), sb], 1)[::-1][1:-1]]))
 ws_side = conv(np.stack([xw(sw)+.012, sw], 1), 'top', 'side'); rg_side = conv(np.stack([xb(sb)+.012, sb], 1), 'top', 'side')
 rs = ls(.36, -.84, 30); gut = np.stack([rs, Z(np.full(30, XR), rs)], 1)
+SB = -1.82  # limite flanc / hayon du 4x4
+if SUV:
+    XR = .60; rs = ls(.36, SB, 44); gut = np.stack([rs, Z(np.full(44, XR), rs)], 1); rg_side = np.array([[SB, .985]])
 cabin = Polygon(np.vstack([ws_side, gut, rg_side[::-1]]))
 hs = ls(.80, 1.80, 30); hood_side = np.stack([hs, Z(xh(np.maximum(hs, .93)), hs)], 1)
-ts = ls(-1.36, -1.80, 16); trunk_side = np.stack([ts, Z(xt(ts), ts)], 1)
+ts = ls(-1.36, -1.80, 16); trunk_side = np.stack([ts, Z(xt(ts), ts)], 1) if not SUV else np.array([[SB, .97], [SB, .80]])
 arch = lambda s0, r=.368: Point(s0, .31).buffer(r, 48).union(box(s0-r, -.2, s0+r, .31))
 fender = Polygon(np.vstack([[[.80, .275]], hood_side+[0, -G], [[1.80, .565]], [[1.60, .565]], [[1.60, .275]]])).difference(arch(1.32)).difference(box(1.32, 0, 3, .565)); fender = max(getattr(fender, 'geoms', [fender]), key=lambda g: g.area)
 below = box(-1.02, .275, .795, .955)
 dreg = unary_union([cabin.buffer(-.05), below, box(-.95, .90, .72, 1.0)])
 fdoor = rnd(box(-.145, .275, .795, 1.6).intersection(dreg), .025)
-rdoor = rnd(Polygon([(-.152, .275), (-.152, 1.6), (-.80, 1.6), (-.83, 1.30), (-1.0, .97), (-1.02, .3)]).intersection(dreg).difference(arch(-1.32, .405)), .025)
-side_all = Polygon(np.vstack([[[.797, .205]], [[.797, .94]], [ws_side[0]+[.012, -.03]], ws_side, gut, rg_side[::-1], trunk_side+[0, -G], [[-1.80, .565]], [[-1.36, .565]], [[-1.36, .205]]])).buffer(0).difference(arch(-1.32)).difference(box(-3, 0, -1.32, .565))
+rdoor = rnd(Polygon([(-.152, .275), (-.152, 1.6), (-.80, 1.6), (-.83, 1.30), (-1.0, .97), (-1.02, .3)] if not SUV else [(-.152, .275), (-.152, 1.6), (-.93, 1.6), (-.96, 1.2), (-1.0, .97), (-1.02, .3)]).intersection(dreg).difference(arch(-1.32, .405)), .025)
+side_all = Polygon(np.vstack([[[.797, .205]], [[.797, .94]], [ws_side[0]+[.012, -.03]], ws_side, gut, rg_side[::-1], trunk_side+[0, -G], [[SB if SUV else -1.80, .565]], [[-1.36, .565]], [[-1.36, .205]]])).buffer(0).difference(arch(-1.32)).difference(box(-3, 0, -1.32, .565))
 side_all = max(getattr(side_all, 'geoms', [side_all]), key=lambda g: g.area)
 uniside = side_all.difference(fdoor.buffer(G)).difference(rdoor.buffer(G))
 win = lambda d: rnd(d.intersection(box(-3, .978, 3, 2)).buffer(-.042), .02)
 fwin, rwin = win(fdoor), win(rdoor)
+if SUV:
+    cwin = rnd(Polygon([(-1.075, .99), (-1.045, 1.6), (-1.66, 1.6), (-1.72, .99)]).intersection(cabin.buffer(-.075)), .03); uniside = uniside.difference(cwin)
 fq = np.array([[.30, 0]]); 
 qw = Polygon([(-.90, 1.0), (-.99, 1.0), (-1.06, 1.02), (-.90, 1.22)])
 HF = cur((0, 2.030), (.25, 2.024), (.45, 2.003), (.56, 1.975), (.6455, 1.93)); LR = cur((0, 2.028), (.30, 2.022), (.50, 2.006), (.60, 1.985), (.66, 1.95)); xe = ls(.645, 0, 26)
@@ -85,7 +98,15 @@ tailp = mirr(np.vstack([re_, rfe, [[0, .568]]]))
 rsplit = conv(np.stack([-1.32-np.sqrt(np.clip(.372**2-(ls(.56, .24, 14)-.31)**2, 0, 1)), ls(.56, .24, 14)], 1), 'side', 'rear')
 bumperR = mirr(np.vstack([[[0, .562]], [[rfe[-1, 0], .562]], rsplit, [[.8, .215], [0, .21]]]))
 tlx = rfe[3, 0]-.03; tail = rnd(Polygon([(.53, .635), (.53, .85), (tlx-.02, .865), (tlx, .66), (tlx-.02, .635)]), .018); tail2 = Polygon(np.array(tail.exterior.coords)*[-1, 1])
-lidback = tailp.intersection(box(-.50, .60, .50, 2)); tailside = tailp.difference(lidback.buffer(G))
+if SUV:
+    xq = ls(XR, 0, 24); top_ = conv(np.stack([xq[::-1], -(1.90-.08*(xq[::-1]/XR)**2)], 1), 'top', 'rear'); brd = conv(np.stack([np.full(24, SB-G), ls(gut[-1, 1]-.01, .568, 24)], 1), 'side', 'rear')
+    tailp = mirr(np.vstack([top_, brd, [[0, .568]]]))
+    roof = Polygon(np.vstack([np.stack([ls(-XR+.004, XR-.004, 21), .425+.035*(1-ls(-1, 1, 21)**2)], 1), np.stack([ls(XR-.004, -XR+.004, 21), -1.90+.08*ls(-1, 1, 21)**2+G], 1)]))
+    ta = lambda z: float(np.interp(z, brd[::-1, 1], brd[::-1, 0])); tail = rnd(Polygon([(.64, .64), (.64, .93), (ta(.93)-.03, .95), (ta(.66)-.03, .64)]), .02); tail2 = Polygon(np.array(tail.exterior.coords)*[-1, 1])
+    hv = lambda e: Polygon([(-.60+e, .60), (.60-e, .60), (.60-e, .97), (ta(1.33)-.07-e, 1.33), (ta(1.33)-.10-e, 2), (-ta(1.33)+.10+e, 2), (-ta(1.33)+.07+e, 1.33), (-.60+e, .97)])
+lidback = tailp.intersection(hv(0)).buffer(-.004) if SUV else tailp.intersection(box(-.50, .60, .50, 2)); tailside = tailp.difference(lidback.buffer(G))
+if SUV: hwin = rnd(lidback.intersection(box(-1, .985, 1, 1.375)).buffer(-.035), .025)
+else: hwin = Polygon()
 platep = box(-.215, .70, .215, .80)
 # ---------- textures ----------
 def tex_paint(fn, base):
@@ -141,13 +162,14 @@ O = {}
 def add(name, parts, m, pivot=None): O[name] = merge(name, parts, m); O[name]['pv'] = pivot or (0, 0, 0); return O[name]
 both = lambda poly, kind, **k: [P(poly, kind, mirror=q, **k) for q in (1, -1)]
 # ---------- carrosserie ----------
-add('caisse', both(uniside, 'side')+both(fender, 'side')*0+[P(roof, 'top', st=.07), P(deck, 'top')], paint)
+add('caisse', both(uniside, 'side')+both(fender, 'side')*0+[P(roof, 'top', st=.07)]+([] if SUV else [P(deck, 'top')]), paint)
 add('aile_g', [P(fender, 'side')], paint); add('aile_d', [P(fender, 'side', mirror=-1)], paint)
 add('capot', [P(hood, 'top', st=.06, lip=.02)], paint, (0, .95, .97))
 add('calandre_support', [P(fascia.difference(unary_union([hl.buffer(.003), hl2.buffer(.003), grille])), 'front', st=.05, lip=.045)], paint)
 add('parechoc_avant', [P(bumperF.difference(unary_union([intake]+fog)), 'front', st=.05, lip=.03)], paint, (0, 2.0, .4))
 add('parechoc_arriere', [P(bumperR, 'rear', st=.05, lip=.03)], paint, (0, -2.0, .4))
-add('coffre', [P(lid, 'top', lip=.02), P(lidback.difference(platep.buffer(.004)), 'rear', lip=.02)], paint, (0, -1.5, .99))
+CP = (0, -1.87, 1.43) if SUV else (0, -1.5, .99)
+add('coffre', ([] if SUV else [P(lid, 'top', lip=.02)])+[P(lidback.difference(platep.buffer(.004)).difference(hwin), 'rear', lip=.02)], paint, CP)
 add('face_arriere', [P(tailside.difference(unary_union([tail.buffer(.003), tail2.buffer(.003)])), 'rear', lip=.03)], paint)
 for sd, q in (('g', 1), ('d', -1)):
     for nm, dr, wi, hinge in (('avant', fdoor, fwin, .795), ('arriere', rdoor, rwin, -.152)):
@@ -168,8 +190,10 @@ for sd, q in (('g', 1), ('d', -1)):
     wx = [P(rnd(qw, .012).intersection(uniside).buffer(-.004), 'side', mirror=q, off=.002, lip=.004)] if False else []
 # ---------- vitrages ----------
 gu = lambda p: (lambda v: (v-np.array(p.bounds[:2]))/(np.array(p.bounds[2:])-np.array(p.bounds[:2])))
-add('parebrise', [P(windshield.buffer(-.004), 'top', lip=0, st=.08, uvf=gu(windshield))], glass); add('lunette', [P(rearglass.buffer(-.004), 'top', lip=0, st=.08, uvf=gu(rearglass))], glass)
-add('joints_vitrage', [P(windshield.buffer(.004).difference(windshield.buffer(-.022)), 'top', off=.0015, lip=.012, bst=.04), P(rearglass.buffer(.004).difference(rearglass.buffer(-.022)), 'top', off=.0015, lip=.012, bst=.04), P(cowl, 'top', off=-.010)], rubber)
+add('parebrise', [P(windshield.buffer(-.004), 'top', lip=0, st=.08, uvf=gu(windshield))], glass); 
+if SUV: add('lunette', [P(hwin.buffer(.006), 'rear', off=-.006, lip=0, st=.08, uvf=gu(hwin))], glass, CP); add('custodes', [P(cwin.buffer(.006), 'side', mirror=q, off=-.006, lip=0, st=.08) for q in (1, -1)], glass)
+else: add('lunette', [P(rearglass.buffer(-.004), 'top', lip=0, st=.08, uvf=gu(rearglass))], glass)
+add('joints_vitrage', [P(windshield.buffer(.004).difference(windshield.buffer(-.022)), 'top', off=.0015, lip=.012, bst=.04), *([] if SUV else [P(rearglass.buffer(.004).difference(rearglass.buffer(-.022)), 'top', off=.0015, lip=.012, bst=.04)]), P(cowl, 'top', off=-.010)], rubber)
 # essuie-glaces
 wp = []
 for x0, x1, s1 in ((.50, -.02, .74), (-.08, -.56, .72)):
@@ -233,10 +257,20 @@ add('echappement', [lathe([(.024, -2.14), (.028, -2.14), (.028, -1.98)], 20, 's'
 # bavettes
 add('bavettes', [rbox((q*.76, s_, .235), (.17, .008, .20), .003) for q in (1, -1) for s_ in (.93, -1.715)], rubber)
 # ---------- habitacle ----------
-floor = [rbox((0, -.10, .25), (1.42, 1.9, .03), .01), rbox((0, .02, .30), (.20, 1.7, .12), .04), rbox((0, .87, .48), (1.40, .04, .50), .01), rbox((0, -1.18, .62), (1.24, .05, .66), .02)]; add('plancher', floor, carpet)
+floor = [rbox((0, -.10, .25), (1.42, 1.9, .03), .01), rbox((0, .02, .30), (.20, 1.7, .12), .04), rbox((0, .87, .48), (1.40, .04, .50), .01), rbox((0, -1.18, .62), (1.24, .05, .66 if not SUV else .5), .02)]; add('plancher', floor, carpet)
 Sd = lambda s: b.ray('top', np.array([0.]), np.array([s]))
 dv = rbox((0, .74, .80), (1.36, .40, .24), .07, 4, taper=lambda v: v+np.stack([0*v[:, 0], -.05*(v[:, 2] < 0)*1., .03*np.exp(-((v[:, 0]-.34)/.16)**2)*(v[:, 2] > .05)], 1)); add('planche_de_bord', [dv, rbox((0, .60, .62), (.26, .24, .30), .04), rbox((.34, .575, .885), (.36, .16, .09), .04), rbox((0, .28, .40), (.17, .46, .12), .03)], dashm)
 add('cadrans', [rbox((.34, .492, .872), (.28, .006, .062), .002), rbox((0, .478, .70), (.17, .006, .055), .002)], screen)
+def gauges(fn):
+    im = Image.new('RGB', (1024, 512), (6, 7, 9)); d = ImageDraw.Draw(im); f = ImageFont.truetype(FT, 26); w = (214, 219, 214)
+    for cx, R_, n, st, unit, val in ((250, 190, 9, 20, 'km/h', .02), (770, 190, 7, 1, 'x1000', .10)):
+        for i in range((n-1)*4+1):
+            a = math.radians(215-250*i/((n-1)*4)); c, s_ = math.cos(a), -math.sin(a); L = 26 if i % 4 == 0 else 13; d.line([(cx+c*R_, 235+s_*R_), (cx+c*(R_-L), 235+s_*(R_-L))], fill=w, width=5 if i % 4 == 0 else 2)
+            if i % 4 == 0: d.text((cx+c*(R_-54), 235+s_*(R_-54)), str(i//4*st), font=f, fill=w, anchor='mm')
+        a = math.radians(215-250*val); d.line([(cx, 235), (cx+math.cos(a)*150, 235-math.sin(a)*150)], fill=(226, 74, 28), width=9); d.ellipse([cx-22, 213, cx+22, 257], fill=(24, 25, 28)); d.text((cx, 330), unit, font=f, fill=(150, 155, 152), anchor='mm')
+    d.text((512, 455), '184 302', font=f, fill=(170, 176, 170), anchor='mm'); im.save(fn, quality=92); return fn
+def radio(fn):
+    im = Image.new('RGB', (768, 256), (10, 13, 15)); d = ImageDraw.Draw(im); d.text((384, 105), '88.5 FM', font=ImageFont.truetype(FT, 92), fill=(74, 168, 190), anchor='mm'); d.text((384, 205), 'STÉRÉO    11:42', font=ImageFont.truetype(FT, 34), fill=(44, 104, 120), anchor='mm'); im.save(fn, quality=92); return fn
 vents = [rbox((x, .533, .80), (.10, .006, .05), .002) for x in (-.56, -.06, .06, .58)]; add('aerateurs', vents, black)
 Rw = rx(-24); C = np.array([.34, .43, .80]); ring = [C+Rw@np.array([.185*math.cos(a), 0, .185*math.sin(a)]) for a in ls(0, 2*np.pi, 29)[:-1]]
 sw_ = [tube(ring, .0145, 12, closed=True), rbox(C+Rw@np.array([0, .035, 0]), (.13, .05, .10), .03, rot=Rw), rbox(C+Rw@np.array([0, .02, -.01]), (.33, .016, .036), .007, rot=Rw), rbox(C+Rw@np.array([0, .02, -.09]), (.036, .016, .17), .007, rot=Rw)]
@@ -248,7 +282,7 @@ def seat(x, s, w, back=.60, m2=None):
 hr = lambda x, s: [rbox((x, s-.375, 1.115), (.25, .09, .155), .04, rot=rx(-10), puff=.008)]
 fs = seat(.35, .02, .48)+seat(-.35, .02, .48); add('sieges_avant', fs, fabric2 if VAR == 'taxi' else fabric); add('appuis_tete', hr(.35, .02)+hr(-.35, .02), fabric)
 add('banquette', seat(0, -.80, 1.24, .56)+[rbox((x, -1.13, 1.02), (.25, .08, .13), .04) for x in (-.36, .36)], fabric2 if VAR == 'taxi' else fabric); add('pieds_siege', [rbox((x, .02, .32), (.36, .42, .12), .02) for x in (.35, -.35)]+[rbox((0, -.80, .33), (1.2, .44, .12), .02)], under)
-add('plage_arriere', [rbox((0, -1.27, .955), (1.16, .30, .02), .008)], carpet); hdl = P(roof.buffer(-.004), 'top', off=-.022, lip=0, st=.1); add('ciel_toit', [(hdl[0], [f[::-1] for f in hdl[1]], -hdl[2], hdl[3])], head_)
+add('plage_arriere', [rbox((0, -1.27, .955), (1.16, .30, .02), .008)] if not SUV else [rbox((0, -1.55, .60), (1.28, .74, .03), .01), rbox((.66, -1.5, .78), (.03, .74, .36), .01), rbox((-.66, -1.5, .78), (.03, .74, .36), .01)], carpet); hdl = P(roof.buffer(-.004), 'top', off=-.022, lip=0, st=.1); add('dessus_planche', [rbox((0, .87, .895), (1.30, .24, .05), .02)], dashm); add('ciel_toit', [(hdl[0], [f[::-1] for f in hdl[1]], -hdl[2], hdl[3])], head_)
 iu = P(uniside.intersection(cabin.buffer(.03)), 'side', off=-.016, lip=0); add('montants_interieurs', [(iu[0], [f[::-1] for f in iu[1]], -iu[2], iu[3]), mir((iu[0], [f[::-1] for f in iu[1]], -iu[2], iu[3]))], head_)
 add('retroviseur_interieur', [rbox((0, .40, 1.325), (.21, .025, .065), .012), tube([(0, .41, 1.33), (0, .455, 1.375)], .008, 8, sm=False)], black)
 add('levier_vitesse', [tube([(.02, .36, .45), (.02, .33, .62)], .008, 8, sm=False), lathe([(.001, .03), (.02, .02), (.026, 0), (.016, -.03)], 16, 'z', (.02, .33, .635)), rbox((-.02, .10, .49), (.03, .22, .03), .012, rot=rx(12))], black)
@@ -262,15 +296,16 @@ pl = label(OUT+'plaque.png', 'VV 204 DL', (.44, .11), (16, 16, 18), (236, 234, 2
 def flat(name, c, w, h, face, img, rot=0, m=None):
     R_ = rx(rot); s_ = 1 if face > 0 else -1; V = np.array([[-w/2, 0, -h/2], [w/2, 0, -h/2], [w/2, 0, h/2], [-w/2, 0, h/2]])@R_.T+c; N = np.tile(R_@np.array([0, s_, 0]), (4, 1)); U = np.array([[0, 0], [1, 0], [1, 1], [0, 1]] if s_ < 0 else [[1, 0], [0, 0], [0, 1], [1, 1]], float); U[:, 0] = 1-U[:, 0]
     return add(name, [fix(V, [[0, 1, 2, 3]], N, U)], m or mat(name, (1, 1, 1), .4, img=img))
+flat('cadran_compteurs', np.array([.34, .4885, .872]), .272, .058, -1, gauges(OUT+'compteurs.jpg')); flat('cadran_radio', np.array([0, .4745, .70]), .164, .050, -1, radio(OUT+'radio.jpg'))
 f0 = b.ray('front', np.array([0.]), np.array([.41]))[0]; add('plaque_avant_support', [rbox(f0+[0, .004, 0], (.45, .012, .12), .004)], black, (0, 2, .4)); flat('plaque_avant', f0+[0, .0115, 0], .44, .11, 1, pl)
-r0 = b.ray('rear', np.array([0.]), np.array([.75]))[0]; add('plaque_arriere_support', [rbox(r0+[0, .014, 0], (.47, .03, .13), .006)], black, (0, -1.5, .99)); flat('plaque_arriere', r0-[0, .0025, 0], .44, .11, -1, pl); add('eclaire_plaque', [rbox(r0+[0, -.012, .078], (.52, .03, .024), .008)], chrome, (0, -1.5, .99))
+r0 = b.ray('rear', np.array([0.]), np.array([.75]))[0]; add('plaque_arriere_support', [rbox(r0+[0, .014, 0], (.47, .03, .13), .006)], black, CP); flat('plaque_arriere', r0-[0, .0025, 0], .44, .11, -1, pl); add('eclaire_plaque', [rbox(r0+[0, -.012, .078], (.52, .03, .024), .008)], chrome, CP)
 if VAR == 'taxi':
     zt = b.ray('top', np.array([0.]), np.array([-.02]))[0][2]; bx = rbox((0, -.02, zt+.085), (.44, .15, .125), .03, 4, taper=lambda v: v*np.stack([1-.12*(v[:, 2] > 0), 1-.35*(v[:, 2] > 0), np.ones(len(v))], 1)); add('enseigne_taxi', [bx], mat('enseigne', '#f3ead0', .35, coat=.4, emis=(1, .85, .5), est=.12)); add('enseigne_socle', [rbox((0, -.02, zt+.014), (.46, .17, .03), .008)], black)
     im = label(OUT+'taxi_txt.png', 'TAXI', (.36, .10), (22, 22, 26), None, .04)
     flat('enseigne_texte_av', np.array([0, .053, zt+.083]), .34, .085, 1, im, 20); flat('enseigne_texte_ar', np.array([0, -.093, zt+.083]), .34, .085, -1, im, -20)
     num = label(OUT+'num.png', 'DL 0427', (.50, .15), (20, 20, 24), None, .04, .25); 
     for sd, q in (('g', 1), ('d', -1)): decal('numero_portiere_'+sd, box(.10, .60, .62, .70), 'side', num, q, flip=q > 0, piv=(q*.8, .795, .6))
-    decal('devise_arriere', box(-.30, .625, .30, .682), 'rear', label(OUT+'devise.png', 'ON EST ENSEMBLE', (.62, .057), (150, 22, 20), None, .04, .2), 1, flip=True, piv=(0, -1.5, .99))
+    decal('devise_arriere', box(-.30, .625, .30, .682), 'rear', label(OUT+'devise.png', 'ON EST ENSEMBLE', (.62, .057), (150, 22, 20), None, .04, .2), 1, flip=True, piv=CP)
     sun = rnd(windshield.buffer(-.012).intersection(box(-1, .10, 1, .505)), .004); add('bandeau_parebrise', [P(sun, 'top', off=.0012, lip=0)], mat('film_bandeau', '#0e2a1c', .3, alpha=.94))
     # grigri suspendu, boîte de mouchoirs sur la plage arrière
     add('pendentif', [tube([(0, .39, 1.30), (0, .388, 1.23)], .0015, 5, sm=False), lathe([(.001, .012), (.012, .006), (.016, 0), (.012, -.006), (.001, -.012)], 20, 's', (0, .388, 1.215))], mat('pendentif', '#1b7a4b', .4)); add('boite_mouchoirs', [rbox((.28, -1.25, 1.0), (.24, .12, .075), .01)], mat('carton', '#a8452f', .6))
@@ -286,15 +321,33 @@ def dmg(zone, P0):
     else:
         q = 1 if zone == 'gauche' else -1; w = sm(.24, .92, q*x)*(1-sm(.35, 1.75, abs(s)))*(1-.75*sm(.85, 1.4, z)); D[:, 0] = -q*.24*w*(1+.35*np.sin(s*5+z*4))-q*.016*w*n; D[:, 2] = .02*w*n
     return D
+if SUV:
+    g_ = []
+    for q in (1, -1):
+        zr = Z(np.full(12, .56), ls(.20, -1.62, 12)); g_.append(tube(np.stack([np.full(12, q*.56), ls(.20, -1.62, 12), zr+.045], 1), .013, 10)); g_ += [rbox((q*.56, s_, float(Z(np.array([.56]), np.array([s_]))[0])+.022), (.03, .09, .05), .010) for s_ in (.18, -.70, -1.60)]
+    add('barres_toit', g_, chrome); add('marchepieds', [rbox((q*.86, -.02, .235), (.17, 1.72, .035), .015) for q in (1, -1)], black)
+    add('sabot_avant', [rbox((0, 2.03, .235), (.86, .10, .09), .03)], steel); add('feu_stop_haut', [rbox((0, -1.955, 1.415), (.30, .03, .018), .006)], red, CP)
+    cr_ = []
+    for s0 in (1.32, -1.32):
+        for q in (1, -1):
+            a = ls(-.10, np.pi+.10, 34); pp = np.stack([s0+.374*np.cos(a), .31+.374*np.sin(a)], 1); x_ = b.ray('side', pp[:, 0], pp[:, 1])*[q, 1, 1]; cr_.append(tube(x_, .017, 8, sm=False))
+    add('elargisseurs', cr_, black)
+def etirer(P0): return np.stack([P0[:, 0]*EX, P0[:, 1]*ES, Z0+(P0[:, 2]-.31)*EZ], 1)
+RONDES = ('roue', 'frein')
+def dessiner(P0, n_):
+    if not SUV: return P0
+    if n_.startswith(RONDES):  # roues : agrandies sans être déformées
+        s0 = 1.32 if 'avant' in n_ else -1.32; q = 1 if n_.split('_')[2] == 'g' else -1; k = .378/.312; c = np.array([q*.752, s0, .312]); return (P0-c)*[1.22, k, k]+[q*.812, s0*ES, .378]
+    return etirer(P0)
 SKIP = ('roue', 'frein', 'volant', 'siege', 'banq', 'pedal', 'levier', 'echap', 'pendent', 'boite', 'appuis', 'pieds', 'plage')
 for n_, o in O.items():
-    pv = np.array(o['pv'], float); del o['pv']; me = o.data; co = np.zeros(len(me.vertices)*3); me.vertices.foreach_get('co', co); co = co.reshape(-1, 3); P0 = co*[1, -1, 1]; off = B(pv[None])[0]
+    pv = np.array(o['pv'], float); del o['pv']; me = o.data; co = np.zeros(len(me.vertices)*3); me.vertices.foreach_get('co', co); co = co.reshape(-1, 3); P0 = co*[1, -1, 1]; off = B(pv[None])[0]; pv2 = dessiner(pv[None], n_)[0]; off = B(pv2[None])[0]; co = B(dessiner(P0, n_)); mis = lambda Q: B(dessiner(Q, n_))
     if not n_.startswith(SKIP):
         o.shape_key_add(name='Basis'); 
         for z in ('avant', 'arriere', 'gauche', 'droite'):
             D = dmg(z, P0)
             if abs(D).max() < 1e-3: continue
-            k = o.shape_key_add(name='degat_'+z, from_mix=False); k.value = 0; k.data.foreach_set('co', (B(P0+D)-off).astype(np.float32).ravel())
+            k = o.shape_key_add(name='degat_'+z, from_mix=False); k.value = 0; k.data.foreach_set('co', (mis(P0+D)-off).astype(np.float32).ravel())
         o.data.shape_keys.key_blocks[0].data.foreach_set('co', (co-off).astype(np.float32).ravel())
     me.vertices.foreach_set('co', (co-off).astype(np.float32).ravel()); o.location = off
 root = bpy.data.objects.new(VAR, None); bpy.context.collection.objects.link(root)
@@ -302,7 +355,7 @@ for n_, o in O.items():
     p = root
     if n_.startswith(('porte_', 'roue_')) and n_.count('_') > (2 if n_.startswith('porte') else 2): p = O['_'.join(n_.split('_')[:3])]
     elif n_.startswith('numero_portiere'): p = O['porte_avant_'+n_[-1]]
-    elif n_ in ('plaque_arriere_support', 'plaque_arriere', 'eclaire_plaque', 'devise_arriere'): p = O['coffre']
+    elif n_ in ('plaque_arriere_support', 'plaque_arriere', 'eclaire_plaque', 'devise_arriere')+(('lunette', 'feu_stop_haut') if SUV else ()): p = O['coffre']
     elif n_ in ('plaque_avant', 'plaque_avant_support', 'parechoc_avant_bande'): p = O['parechoc_avant']
     elif n_ == 'parechoc_arriere_bande': p = O['parechoc_arriere']
     o.parent = p; 

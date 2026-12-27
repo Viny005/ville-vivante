@@ -124,10 +124,18 @@ func run() -> void:
     check(champs.size()==Rendu.CHAMPS.size()+Rendu.OPTIONS.size(),"%d réglages graphiques dans F2" % champs.size())
     check(identiques(world.config_editor.collect().graphics,world.configuration.data.graphics),"ouvrir et valider sans rien toucher ne change rien")
     champs.exposition.value = 150
+    champs.qualite.value = 0
+    champs.relief_murs.value = 120
     champs.saturation.value = 50
     world.config_editor._submit()
     var env: Environment = world.scene_environment
     check(is_equal_approx(world.configuration.data.graphics.exposition,1.5) and is_equal_approx(env.tonemap_exposure,1.8) and is_equal_approx(env.adjustment_saturation,.55),"réglages appliqués immédiatement")
+    var archi: Node3D = world.city.architecture
+    check(archi._niveau==0 and archi._detail==0.0 and is_equal_approx(archi._relief,1.2) and not env.ssao_enabled and not env.sdfgi_enabled,"qualité basse transmise aux façades")
+    world.toggle_config_editor()
+    world.config_editor.graphics_fields.qualite.value = 2
+    world.config_editor._submit()
+    check(archi._niveau==2 and archi._detail==1.0,"façades détaillées en qualité élevée")
     world.toggle_config_editor()
     world.config_editor.graphics_fields.actif.button_pressed = false
     world.config_editor._submit()
