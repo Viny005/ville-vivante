@@ -1,5 +1,5 @@
 {
-  "version": 476,
+  "version": 477,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -2508,7 +2508,7 @@
       "titre": "Recenser les seuils et obstacles du parcours Akwa Z0",
       "domaine": "documentation",
       "priorite": 1,
-      "etat": "RESERVEE",
+      "etat": "EN_REVUE",
       "fichiers": [
         "docs/AKWA_OBSTACLES.md"
       ],
@@ -2522,9 +2522,9 @@
         "devin"
       ],
       "branche": "devin/local",
-      "vu": "2026-12-27T09:17:25Z",
-      "sha": "497ac593e5ef2f650a42ef11bdcf7595b7e8d6ff",
-      "preuve": "https://github.com/Viny005/ville-vivante/commit/497ac593e5ef2f650a42ef11bdcf7595b7e8d6ff",
+      "vu": "2026-12-27T09:21:38Z",
+      "sha": "7fc6b47ed89029afea674cdb870442bb6e16248d",
+      "preuve": "https://github.com/Viny005/ville-vivante/commit/7fc6b47ed89029afea674cdb870442bb6e16248d",
       "dernier_porteur": "devin",
       "revue_passee": {
         "par": "claude-code",
@@ -2533,7 +2533,8 @@
         "lien": "https://github.com/Viny005/ville-vivante/commit/abe20ea9fa8a44722418426566355c31adf0723c"
       },
       "porteur": "devin",
-      "expire": "2026-12-27T10:47:25Z"
+      "relecture_depuis": "2026-12-27T09:21:38Z",
+      "relecteur": "claude"
     },
     "T-163": {
       "titre": "Cartographier les commandes du trajet à pied puis en véhicule",
