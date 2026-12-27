@@ -4028,5 +4028,75 @@
   "tache": "T-194",
   "titre": "Marché d'Akwa : pagnes différents par vendeuse, arachides et compression",
   "branche": "claude/project-thread-veh2fq"
+ },
+ "683f32d5eacd1a94f4c38801e51b3dcb31859f41": {
+  "date": "2026-12-27T21:03:12Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "devin",
+  "deduit": false,
+  "tache": "T-198",
+  "titre": "[devin] LIEUX_AKWA : comptage exhaustif des tronçons nommés d'akwa.json (94 sur 15 noms, 16 sans nom) ajouté au relevé des rues",
+  "branche": "devin/local"
+ },
+ "fb754720819aea45910791997caffe7fe7aa66bd": {
+  "date": "2026-12-27T20:59:12Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "devin",
+  "deduit": false,
+  "tache": "T-161",
+  "titre": "[devin] T-161 : corriger docs/RELAIS_QUOTA.md selon la relecture de claude-code (cas 3 réattribution, génération, préavis, fetch avant preuve, vérifications annoncées)",
+  "branche": "devin/local"
+ },
+ "3e920a697908732a264b9bf90bbdf5857aa3092e": {
+  "date": "2026-12-27T20:38:21Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude-code",
+  "deduit": false,
+  "tache": "T-198",
+  "titre": "[claude-code] T-198 : relever les rues, huit carrefours et les deux côtés de l'Avenue King Akwa autour de Z0, types de lieux et texte de l'ODbL non vérifiés faute de réseau",
+  "branche": "claude-code/local"
+ },
+ "d37e3bab8da4367eae0bdee95c07612a0a92318a": {
+  "date": "2026-12-27T20:24:00Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude-code",
+  "deduit": false,
+  "tache": "T-162",
+  "titre": "[claude-code] Relire T-162 (seuils et obstacles d'Akwa Z0) : accepté, les sept points sont corrigés, quatre remarques non bloquantes, aucun test lancé",
+  "branche": "claude-code/local"
+ },
+ "e6221724919aa8833e51a1f1aeb78808aa5ee860": {
+  "date": "2026-12-27T20:20:07Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude-code",
+  "deduit": false,
+  "tache": "T-161",
+  "titre": "[claude-code] Relire T-161 (reprise après quota) : refus, l'ancien porteur est oublié et le texte se contredit sur la génération et le préavis, textes à recopier fournis, code de studio non consulté",
+  "branche": "claude-code/local"
+ },
+ "c79d23f5ce8ea8ea897870a0899013d5f9f9126c": {
+  "date": "2026-12-27T20:19:42Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-106",
+  "titre": "[codex] Documenter la relecture de T-106 et la vérification Godot manquante après fusion",
+  "branche": "codex/qualite-integration"
+ },
+ "a7f811e669fb2a0c8c8ed139b92e3f36705845fc": {
+  "date": "2026-12-27T20:15:24Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude-code",
+  "deduit": false,
+  "tache": "T-131",
+  "titre": "[claude-code] Relire T-131 (six missions annexes) : accepté, les sept points sont corrigés, cinq remarques non bloquantes, validateur non lancé",
+  "branche": "claude-code/local"
  }
 }
