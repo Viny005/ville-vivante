@@ -1,5 +1,5 @@
 {
-  "version": 443,
+  "version": 444,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -3651,6 +3651,25 @@
         "T-196"
       ],
       "criteres": "Décision de Merveil : français, anglais, camfranglais, pidgin, ou plusieurs. Langues et aisance dans la fiche de l'habitant, langue sur chaque réplique, choix d'une langue commune, scène jamais bloquée sans langue commune. Profil jamais déduit du nom, du quartier ou du métier. Parts réglables dans F2, présentées comme estimations. Selon docs/PARLER_DOUALA.md.",
+      "issue": null,
+      "propose_par": "claude",
+      "generation": 0,
+      "pour": "claude"
+    },
+    "T-203": {
+      "titre": "Délits : témoins, foule, police et fuite",
+      "domaine": "habitants",
+      "priorite": 2,
+      "etat": "PRETE",
+      "fichiers": [
+        "prototypes/ville_3d/delits/",
+        "prototypes/ville_3d/test_delits.gd"
+      ],
+      "dependances": [
+        "T-184",
+        "T-197"
+      ],
+      "criteres": "Demande de Merveil : agresser ou voler peut rapporter l'argent de la victime, mais un témoin peut crier, alerter la foule ou appeler la police, et le joueur doit pouvoir s'enfuir. Réaction seulement si quelqu'un voit ou entend. Conséquences 0 à 5 et réputation existantes, retour à la normale toujours possible. Adultes seulement : aucun enfant visé ni impliqué. Violence sobre, réglable dans F2. Montants par ChatGPT.",
       "issue": null,
       "propose_par": "claude",
       "generation": 0,
