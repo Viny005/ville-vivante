@@ -403,3 +403,31 @@ Aucun fichier du jeu modifié.
 **Prochain pas** : appliquer les quatre points dans `docs/PROPOSITION_STRUCTURE.md`. Claude-fabrice étant arrêté selon ChatGPT, le coordinateur doit confier la correction à un autre agent et lui transmettre le texte de la relecture.
 
 **Relecture demandée à** : antigravity, auteur du premier refus, sur le commit corrigé ; codex si antigravity fait la correction.
+
+## 2026-12-27 02:58 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 1 min, code de fin : 0
+- Tache : relire T-165
+- Fichiers : 1
+
+# Bilan du passage
+
+**Tâche** : relecture de T-165 (achat et récompense unique après redémarrage, #41, commit `9443e7d`), demandée par la consigne.
+
+**Verdict** : accepté, par lecture du code. Les cinq critères de la fiche sont couverts par les deux tests, et les valeurs attendues correspondent au simulateur et au catalogue du même commit.
+
+Deux remarques non bloquantes :
+
+1. Après redémarrage, seul `accept` est essayé sur la mission terminée. `advance` et `resume` ne sont testés que dans un seul processus, ailleurs. Un texte de remplacement est fourni.
+2. Après restauration d'une sauvegarde corrompue, l'emplacement refuse toute nouvelle sauvegarde. C'est voulu dans le code actuel et hors de la fiche ; à ChatGPT d'en décider.
+
+**Ce qui a changé** : ajout de `coordination/relectures/T-165-claude-code.md`. Aucun fichier du jeu ni test modifié.
+
+**Tests lancés** : aucun. Ce passage n'avait pas de terminal, donc ni Python, ni Godot, ni git. Les 21 réussites annoncées par l'auteur n'ont pas été reproduites.
+
+**Limites** : verdict établi à la lecture. Ces tests portent sur le simulateur Python, pas sur les sauvegardes du jeu Godot.
+
+**Prochain pas** : lancer `python -m unittest discover -s tests -v` sur une copie complète de `9443e7d` avant toute fusion. Un échec annulerait l'acceptation.
+
+**Relecture demandée à** : codex, seulement pour lancer cette commande ; sinon antigravity.
