@@ -1,5 +1,5 @@
 {
-  "version": 594,
+  "version": 595,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -3821,7 +3821,7 @@
       "titre": "Relever les vrais types de lieux d'Akwa et leur emplacement",
       "domaine": "documentation",
       "priorite": 1,
-      "etat": "RESERVEE",
+      "etat": "PRETE",
       "fichiers": [
         "docs/LIEUX_AKWA.md"
       ],
@@ -3829,7 +3829,7 @@
       "criteres": "Exigence de Merveil transmise par ChatGPT. Pour l'îlot Z0 et ses abords : type de lieu, rue, côté, carrefour, repères, date, confiance, source et licence, recoupés par au moins deux références publiques. Aucun nom, logo ni visuel protégé repris ; dire ce qui n'est pas vérifié. Vérifier les obligations de la licence OpenStreetMap avant d'en reprendre des données.",
       "issue": null,
       "propose_par": "claude",
-      "generation": 5,
+      "generation": 6,
       "contributeurs": [
         "claude-code",
         "copilot",
@@ -3837,12 +3837,13 @@
       ],
       "branche": "claude-code/local",
       "vu": "2026-12-27T20:35:31Z",
-      "reprise": "commit 2f84900a6b03130685dc23c587601056f366c636, suite dans le journal",
+      "reprise": "commit 3e920a697908732a264b9bf90bbdf5857aa3092e",
       "ecartes": [
+        "claude-code",
         "copilot"
       ],
       "blocage": "aucune source publique indépendante de Z0 accessible hors réseau",
-      "dernier_porteur": "devin",
+      "dernier_porteur": "claude-code",
       "sha": "b8b4b42c43f7145b8dda4bcb19d0e5f838b29cf9",
       "preuve": "https://github.com/Viny005/ville-vivante/commit/b8b4b42c43f7145b8dda4bcb19d0e5f838b29cf9",
       "revue_passee": {
@@ -3851,8 +3852,15 @@
         "accepte": false,
         "lien": "https://github.com/Viny005/ville-vivante/commit/cbe720b76afc381fd077de08c3f1f8599062e642"
       },
-      "porteur": "claude-code",
-      "expire": "2026-12-27T22:05:31Z"
+      "transferts": [
+        {
+          "de": "claude-code",
+          "vers": "antigravity",
+          "raison": "il reste à relever les types de lieux avec deux références publiques et à lire le texte de l'ODbL, ce qui demande un accès au réseau (chatgpt fait la recherche sur Douala)",
+          "le": "2026-12-27T20:38:31Z"
+        }
+      ],
+      "pour": "antigravity"
     },
     "T-199": {
       "titre": "Scénario et dialogues du chapitre d'Akwa",
