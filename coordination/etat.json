@@ -1,5 +1,5 @@
 {
-  "version": 335,
+  "version": 336,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -2680,6 +2680,25 @@
       "propose_par": "claude",
       "generation": 0,
       "pour": "claude-code"
+    },
+    "T-177": {
+      "titre": "Finitions de peau et de tissu",
+      "domaine": "personnages",
+      "priorite": 2,
+      "etat": "PRETE",
+      "fichiers": [
+        "prototypes/ville_3d/apparence/",
+        "prototypes/ville_3d/test_realisme.gd",
+        "docs/APPARENCE_PERSONNAGES.md"
+      ],
+      "dependances": [
+        "T-175"
+      ],
+      "criteres": "Plus de reflet clair à la lisière du front sous les cheveux. Costumes de même couleur en Forward+ et en Compatibility. Aucun modèle régénéré, aucun appel de dessin en plus. Images avant et après dans les deux rendus. À commencer après la publication de T-015.",
+      "issue": null,
+      "propose_par": "claude",
+      "generation": 0,
+      "pour": "claude"
     }
   },
   "prs": {
