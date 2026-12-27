@@ -2,13 +2,15 @@ extends RefCounted
 ## Domaines présentés dans l'atelier F2, dans l'ordre des pages. Un module
 ## absent du projet est ignoré : chaque chantier peut livrer le sien.
 const Schema = preload("res://reglages/schema.gd")
-const DOMAINES := ["joueur","manette","passants","relations","mission","missions","objets","secteurs","vehicules","modeles_vehicules","tarifs","consequences","patrouilles","vie_rue","apparence","affichage","maquis","sons","zones_sonores"]
+const DOMAINES := ["joueur","manette","passants","relations","mission","missions","objets","secteurs","vehicules","modeles_vehicules","tarifs","consequences","patrouilles","vie_rue","apparence","affichage","maquis","sons","interieurs","zones_sonores"]
 static var _modules: Array = []
 
 static func modules() -> Array:
     if _modules.is_empty():
         for domaine in DOMAINES:
             var chemin := "res://reglages/%s.gd" % domaine
+            if not ResourceLoader.exists(chemin):
+                chemin = "res://%s/reglages.gd" % domaine
             if ResourceLoader.exists(chemin):
                 _modules.append(load(chemin))
     return _modules

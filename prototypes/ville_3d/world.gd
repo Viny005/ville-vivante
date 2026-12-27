@@ -17,6 +17,9 @@ const Rendu = preload("res://rendu.gd")
 var rendu: Node3D
 const Ambiance = preload("res://ambiances/ambiance_zones.gd")
 var ambiance: Node3D
+const Commerce = preload("res://interieurs/commerce.gd")
+## Commerce où l'on entre. Absent de la ville simple et des autres quartiers.
+var commerce: Node3D
 var weather_model = Weather.new()
 var weather_state: Dictionary = {}
 var rain_visual: MultiMeshInstance3D
@@ -128,6 +131,11 @@ func _ready() -> void:
         body.position = Vector3(6.5,.12,0) if i == 0 else Vector3(-6.5,.12,(-9 if i==1 else 28))
         characters.append(body)
     characters[0].active = true
+    if city.commerce_largeur>0.0:
+        commerce = Commerce.new()
+        add_child(commerce)
+        commerce.installer(conditions,city.commerce_place,city.commerce_largeur)
+        rain_visual.abris.append(commerce.volume())
     camera = Camera3D.new()
     camera.fov = 70
     camera.near = .08
@@ -162,6 +170,8 @@ func apply_visuals() -> void:
     pedestrians.habiller(visuals.people)
     residents.habiller(visuals.people)
     patrol.habiller(visuals.people)
+    if commerce!=null:
+        commerce.habiller(visuals.people)
     traffic.configurer(visuals)
 
 ## Au-delà de la distance choisie, revenir aux silhouettes simples. La marge
@@ -314,8 +324,11 @@ func greet_nearby() -> String:
 func action_use() -> void:
     if mission.stage == "incoming" and phone_open:
         mission.accept(player_index)
-    else:
-        mission.interact(player_index,actor().global_position)
+    elif not mission.interact(player_index,actor().global_position) and commerce!=null and not phone_open:
+        var action: Dictionary = commerce.interagir(actor().global_position)
+        if action.fait:
+            social_reply = action.texte
+            social_time = 4.0
     update_hud()
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -381,6 +394,8 @@ func _physics_process(delta: float) -> void:
     for item in standings:
         item.tick(game_minute(),"akwa")
     residents.tick(delta,game_minute(),actor())
+    if commerce!=null:
+        commerce.tick(delta,game_minute(),actor(),characters)
     var clock := game_minute()%1440
     var dark: bool = (clock>=1140 or clock<360) and not city.lit_at(actor().global_position)
     patrol.tick(delta,game_minute(),actor(),standing,weather_state.get("rain",0.0),dark)
@@ -634,6 +649,8 @@ func configure_residents() -> void:
 func apply_modules() -> void:
     var m: Dictionary = configuration.data.modules
     conditions.regler(m.secteurs)
+    if commerce!=null:
+        commerce.regler(m.get(Commerce.Reglages.CLE,Commerce.Reglages.defaults()))
     pedestrians.regler(m.passants)
     inventaire.regler(m.objets)
     relations.regler(m.relations)
