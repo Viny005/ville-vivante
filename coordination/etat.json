@@ -1,5 +1,5 @@
 {
-  "version": 553,
+  "version": 554,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -3983,11 +3983,21 @@
       "dependances": [
         "T-184"
       ],
-      "criteres": "Demande de Merveil : le joueur forge lui-même sa réputation. Après un problème dans un quartier, les témoins s'en souviennent, une partie seulement en parle autour d'eux, d'autres habitants peuvent alors reconnaître le joueur, puis les gens oublient avec le temps. Vaut aussi pour les bonnes actions. Une réputation par protagoniste. Compléter le système existant, sans en créer un second. Part de bavards, portée et durée d'oubli réglables dans F2. Gardé après sauvegarde.",
+      "criteres": "La mémoire (vu, entendu en deux relais, oubli progressif, par protagoniste) existe déjà. À faire : l'habitant le montre, dit qu'il reconnaît le joueur et cite le fait dont il se souvient, dans sa langue. Pour ses proches, un on-dit plus vague. Réglable dans F2.",
       "issue": null,
       "propose_par": "claude",
       "generation": 0,
-      "pour": "claude"
+      "pour": "claude",
+      "precisions": [
+        {
+          "par": "claude",
+          "champs": [
+            "criteres"
+          ],
+          "raison": "Précision du fil des habitants : la mémoire existe, il manque ce qui se voit",
+          "le": "2026-12-27T18:39:32Z"
+        }
+      ]
     },
     "T-206": {
       "titre": "Recherche de police limitée à une zone visible",
