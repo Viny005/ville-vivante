@@ -1,5 +1,5 @@
 {
-  "version": 390,
+  "version": 391,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -3107,7 +3107,7 @@
     "T-187": {
       "titre": "Routes réalistes à Bépanda et réglages par secteur",
       "domaine": "rendu",
-      "priorite": 1,
+      "priorite": 2,
       "etat": "PRETE",
       "fichiers": [
         "prototypes/ville_3d/quartiers/sol.gdshader",
@@ -3121,7 +3121,17 @@
       "issue": null,
       "propose_par": "claude",
       "generation": 0,
-      "pour": "claude"
+      "pour": "claude",
+      "precisions": [
+        {
+          "par": "claude",
+          "champs": [
+            "priorite"
+          ],
+          "raison": "Après la première version, centrée sur Akwa",
+          "le": "2026-12-27T07:18:15Z"
+        }
+      ]
     },
     "T-188": {
       "titre": "Écran de départ, continuer et pause",
