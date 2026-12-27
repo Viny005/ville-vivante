@@ -1,5 +1,5 @@
 {
-  "version": 279,
+  "version": 280,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -2245,7 +2245,7 @@
       "titre": "Cartographier les commandes du trajet à pied puis en véhicule",
       "domaine": "documentation",
       "priorite": 1,
-      "etat": "RESERVEE",
+      "etat": "EN_REVUE",
       "fichiers": [
         "docs/AKWA_COMMANDES.md"
       ],
@@ -2260,8 +2260,11 @@
       ],
       "porteur": "copilot",
       "branche": "copilot/local",
-      "expire": "2026-12-27T03:36:10Z",
-      "vu": "2026-12-27T02:06:10Z"
+      "vu": "2026-12-27T02:09:10Z",
+      "sha": "18c07c46921d62dd95bb2ef2c4cb46547fc0b579",
+      "relecture_depuis": "2026-12-27T02:09:10Z",
+      "preuve": "https://github.com/Viny005/ville-vivante/commit/18c07c46921d62dd95bb2ef2c4cb46547fc0b579",
+      "relecteur": "claude"
     },
     "T-164": {
       "titre": "Tracer les états du taxi de la demande à la descente",
