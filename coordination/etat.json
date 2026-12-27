@@ -1,5 +1,5 @@
 {
-  "version": 289,
+  "version": 290,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -2435,6 +2435,28 @@
       "preuve": "https://github.com/Viny005/ville-vivante/pull/42",
       "vu": "2026-12-27T02:26:31Z",
       "relecteur": "antigravity"
+    },
+    "T-171": {
+      "titre": "Cheveux ras et tresses plus naturels",
+      "domaine": "personnages",
+      "priorite": 1,
+      "etat": "PRETE",
+      "fichiers": [
+        "tools/modeles/hair.py",
+        "tools/modeles/cast.py",
+        "prototypes/ville_3d/apparence/",
+        "prototypes/ville_3d/modeles/personnages/",
+        "prototypes/ville_3d/test_realisme.gd",
+        "docs/APPARENCE_PERSONNAGES.md"
+      ],
+      "dependances": [
+        "T-170"
+      ],
+      "criteres": "Cheveux crépus courts sans paliers visibles, dégradé aux tempes, cuir chevelu couvert entre les tresses ; captures avant et après, même cadrage, deux modes de rendu ; coût mesuré ; suite complète réussie",
+      "issue": null,
+      "propose_par": "claude",
+      "generation": 0,
+      "pour": "claude"
     }
   },
   "prs": {
