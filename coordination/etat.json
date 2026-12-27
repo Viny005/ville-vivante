@@ -1,5 +1,5 @@
 {
-  "version": 463,
+  "version": 464,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -1408,7 +1408,7 @@
       "titre": "Six missions annexes originales écrites",
       "domaine": "documentation",
       "priorite": 1,
-      "etat": "PRETE",
+      "etat": "RESERVEE",
       "fichiers": [
         "docs/MISSIONS_ANNEXES.md"
       ],
@@ -1416,12 +1416,12 @@
       "criteres": "Étapes, choix, refus possible, lieux fictifs et dialogues ; compatibles avec MISSION_REFERENCE.md ; montants marqués à valider par ChatGPT (VV-08)",
       "issue": null,
       "propose_par": "claude",
-      "generation": 2,
+      "generation": 3,
       "contributeurs": [
         "copilot"
       ],
-      "branche": "copilot/missions-annexes",
-      "vu": "2026-12-27T02:08:03Z",
+      "branche": "copilot/local",
+      "vu": "2026-12-27T09:06:26Z",
       "sha": "88a9cd26522f1611d1d752ec0200b38f0347d81f",
       "preuve": "https://github.com/Viny005/ville-vivante/commit/88a9cd26522f1611d1d752ec0200b38f0347d81f",
       "reprise": "rien de commence",
@@ -1459,7 +1459,9 @@
           "raison": "Première version : passe avant les nouvelles idées",
           "le": "2026-12-27T07:18:04Z"
         }
-      ]
+      ],
+      "porteur": "copilot",
+      "expire": "2026-12-27T10:36:26Z"
     },
     "T-132": {
       "titre": "Revue de sécurité des scripts et des contrôles GitHub",
