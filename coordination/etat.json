@@ -1,5 +1,5 @@
 {
-  "version": 502,
+  "version": 503,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -1326,7 +1326,7 @@
       "titre": "Un premier commerce avec intérieur accessible",
       "domaine": "architecture",
       "priorite": 0,
-      "etat": "PRETE",
+      "etat": "RESERVEE",
       "fichiers": [
         "prototypes/ville_3d/interieurs/"
       ],
@@ -1336,7 +1336,7 @@
       "criteres": "Entrer et sortir sans écran de chargement, horaires et coupures respectés, avec un étage ou une arrière-cour si possible, réglages F2, suite complète (VV-06)",
       "issue": null,
       "propose_par": "claude",
-      "generation": 0,
+      "generation": 1,
       "precisions": [
         {
           "par": "claude",
@@ -1362,7 +1362,14 @@
           "raison": "Le commerce est à Akwa : il ne dépend pas de Bépanda",
           "le": "2026-12-27T07:18:02Z"
         }
-      ]
+      ],
+      "contributeurs": [
+        "claude-code"
+      ],
+      "porteur": "claude-code",
+      "branche": "claude-code/local",
+      "expire": "2026-12-27T14:09:01Z",
+      "vu": "2026-12-27T12:39:01Z"
     },
     "T-129": {
       "titre": "Ambiance sonore de la rue",
