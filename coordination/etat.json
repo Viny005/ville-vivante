@@ -1,5 +1,5 @@
 {
-  "version": 656,
+  "version": 657,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -1390,7 +1390,7 @@
       "dependances": [
         "T-152"
       ],
-      "criteres": "Entrer et sortir sans écran de chargement, horaires et coupures respectés, avec un étage ou une arrière-cour si possible, réglages F2, suite complète (VV-06)",
+      "criteres": "Entrer et sortir sans écran de chargement, horaires et coupures respectés, réglages F2, suite complète (VV-06). Emplacement : une devanture déjà dessinée, pas le passage entre CHEZ LOUISE et PIÈCES ET SERVICES, pris par le maquis (PR 63). Arrière-cour facultative. Aucun achat : l'argent revient à T-ECO et T-189. Branchement dans world.gd, monde_interface.gd, registre.gd et verifier-ville.sh inclus.",
       "issue": null,
       "propose_par": "claude",
       "generation": 5,
@@ -1426,6 +1426,14 @@
           ],
           "raison": "Antigravity à sa limite jusqu'au 1er janvier ; Claude (cloud) peut lancer Godot, le PC ne le peut pas",
           "le": "2026-12-27T22:07:51Z"
+        },
+        {
+          "par": "claude",
+          "champs": [
+            "criteres"
+          ],
+          "raison": "Le passage prévu (x=-9,6 ; z=19) est occupé par le maquis de la PR 63",
+          "le": "2026-12-27T22:17:13Z"
         }
       ],
       "contributeurs": [
