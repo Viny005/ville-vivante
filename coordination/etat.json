@@ -1,5 +1,5 @@
 {
-  "version": 637,
+  "version": 638,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -4311,7 +4311,7 @@
         "prototypes/ville_3d/reglages/zones_sonores.gd"
       ],
       "dependances": [
-        "T-152"
+        "T-195"
       ],
       "criteres": "Demande de Merveil : pas le même son partout. Chaque zone a son ambiance (marché, bureaux, habitations, grand axe, maquis le soir), avec passage progressif de l'une à l'autre, selon l'heure et la pluie. Prévu pour d'autres quartiers et d'autres villes. Zones et volumes réglables dans F2. Sons sous licence libre, provenance inscrite. Commencer par les zones d'Akwa.",
       "issue": null,
@@ -4343,6 +4343,14 @@
           ],
           "raison": "Dossier séparé de sons/, tenu par la PR 51 ; dépendance remise après la réservation",
           "le": "2026-12-27T21:45:18Z"
+        },
+        {
+          "par": "claude",
+          "champs": [
+            "dependances"
+          ],
+          "raison": "Fusion après la PR 51",
+          "le": "2026-12-27T21:45:24Z"
         }
       ],
       "contributeurs": [
