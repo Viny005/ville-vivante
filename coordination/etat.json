@@ -1,5 +1,5 @@
 {
-  "version": 400,
+  "version": 401,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -68,7 +68,7 @@
           "refuses": 1
         },
         "personnages": {
-          "valides": 1,
+          "valides": 2,
           "refuses": 1
         }
       },
@@ -131,7 +131,7 @@
         "coordination": 3,
         "personnages": 2
       },
-      "vu": "2026-12-27T07:04:02Z",
+      "vu": "2026-12-27T07:20:18Z",
       "preuve": "https://github.com/Viny005/ville-vivante/issues/10#issuecomment-8114442625",
       "responsable": "Viny005",
       "resultats": {
@@ -2897,7 +2897,7 @@
       "titre": "Finitions de peau et de tissu",
       "domaine": "personnages",
       "priorite": 2,
-      "etat": "EN_REVUE",
+      "etat": "VALIDEE",
       "fichiers": [
         "prototypes/ville_3d/apparence/",
         "prototypes/ville_3d/test_realisme.gd",
@@ -2951,7 +2951,13 @@
       "relecture_depuis": "2026-12-27T05:35:28Z",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/47",
       "vu": "2026-12-27T05:35:28Z",
-      "relecteur": "chatgpt"
+      "relecteur": "chatgpt",
+      "revue": {
+        "par": "chatgpt",
+        "sha": "21529480522dc12bdd1c74b0ce2f6430058f03d2",
+        "accepte": true,
+        "lien": "https://github.com/Viny005/ville-vivante/pull/47#issuecomment-8114590007"
+      }
     },
     "T-178": {
       "titre": "Expressions selon la situation",
