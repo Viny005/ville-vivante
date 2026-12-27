@@ -4,7 +4,8 @@ extends SceneTree
 ## Vues : minute, œil, point regardé.
 const V=[[600,Vector3(6.6,1.65,40),Vector3(8.0,1.2,30)],[600,Vector3(5.9,1.65,8.5),Vector3(8.2,1.1,-2)],[600,Vector3(-5.8,1.65,20),Vector3(-8.2,1.1,10)],
 	[600,Vector3(2.0,2.4,34),Vector3(6.5,1.2,4)],[1130,Vector3(-6.3,1.65,14.5),Vector3(-8.2,1.0,8)],[600,Vector3(6.6,1.65,-1.5),Vector3(7.6,.8,-9)],
-	[600,Vector3(-6.6,1.65,1.5),Vector3(-7.0,.9,-8)],[600,Vector3(7.0,1.6,12.6),Vector3(5.4,1.0,7.2)]]
+	[600,Vector3(-6.6,1.65,1.5),Vector3(-7.0,.9,-8)],[600,Vector3(7.0,1.6,12.6),Vector3(5.4,1.0,7.2)],
+	[600,Vector3(-6.0,1.65,15.8),Vector3(-8.6,1.0,20.5)],[600,Vector3(6.2,1.65,14.6),Vector3(8.8,1.2,8.4)],[1130,Vector3(-6.2,1.65,13.4),Vector3(-8.4,.9,9.6)]]
 func arg(n,d):
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--"+n+"="): return a.get_slice("=",1)
@@ -21,6 +22,7 @@ func go():
 		w.configuration.data.weather.mode="clear"; w.clock_anchor_minute=v[0]; w.clock_anchor_elapsed=w.time_elapsed; w.lighting_minute=-1
 		w.actor().position=Vector3(v[1].x,.12,v[1].z)
 		w.update_daylight()
+		w.rendu.marche._horaires(true)
 		for i in 5: await process_frame
 		w.set_physics_process(false); w.actor().visible=false
 		cam.position=v[1]; cam.look_at(v[2]); cam.current=true

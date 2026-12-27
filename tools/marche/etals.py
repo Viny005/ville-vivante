@@ -246,7 +246,7 @@ class Etal:
                 for v in range(7):
                     t = v / 6; rr = r * t * (1 - .076 * creux * t)
                     G[u, v] = (math.cos(a) * rr, h - .36 * t ** 1.7 - .035 * creux * t, math.sin(a) * rr)
-            c = lin(couleurs[i % len(couleurs)]) * self.r.uniform(.92, 1.06)
+            c = lin(couleurs[i % len(couleurs)]); c = (c * .82 + c.mean() * .12 + .03) * self.r.uniform(.92, 1.06)     # passée au soleil
             self.surface(G, "toile", M, c, .85)
             V = np.stack([G[:, -1], G[:, -1] * [.995, 1, .995] - [0, .06, 0], G[:, -1] * [1.0, 1, 1.0] - [0, .12, 0]], 1)
             V[1::2, 2, 1] += .03
@@ -418,7 +418,7 @@ def arachides():
                 b = 0 if i in (0, 12) else e.r.uniform(-.008, .008)
                 G[i, j] = (math.cos(a) * q * .215, h + .03 + .10 * (1 - q ** 1.6) + b * (j > 0), math.sin(a) * q * .215)
         G[-1] = G[0]
-        e.surface(G, "arachide", pose(x, 0, z), "#ffffff", .9)
+        e.surface(G, "cosses", pose(x, 0, z), "#ffffff", .9)
         for i in range(70):
             q = math.sqrt(e.r.random()); a = e.r.uniform(0, 6.28)
             M = pose(x + math.cos(a) * q * .21, h + .037 + .10 * (1 - q ** 1.6), z + math.sin(a) * q * .21, rx=e.r.uniform(50, 130), ry=e.r.uniform(0, 360))
@@ -429,7 +429,7 @@ def arachides():
         e.bloc(.04, .29, .22, "bois", pose(x, .145, -.22))
     for i in range(11):
         M = pose(-.52 + i * .108, .318, -.22 + .05 * (i % 2))
-        e.tour([(0, 0), (.033, .003), (.034, .13), (.030, .155), (.013, .20), (.013, .215)], "arachide", M, "#ffffff", .18, 10, True)
+        e.tour([(0, 0), (.033, .003), (.034, .13), (.030, .155), (.013, .20), (.013, .215)], "cosses", M, "#ffffff", .18, 10, True)
         e.tour([(.0155, .205), (.0155, .235), (0, .236)], "uni", M, ["#b3322c", "#2c5a9c", "#d9a62e"][i % 3], .5, 8)
     e.ecrire("arachides")
 

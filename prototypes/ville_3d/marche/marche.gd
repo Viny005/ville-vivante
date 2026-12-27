@@ -7,6 +7,8 @@ const Personnage = preload("res://personnage_realiste.gd")
 const Conditions = preload("res://city_conditions.gd")
 const MODELES := "res://marche/modeles/%s.glb"
 const LOINTAINS := "res://marche/vendeurs/%s_%s.res"
+const PAGNES := "res://marche/pagnes/pagne_%d.webp"
+const NOMBRE_PAGNES := 8
 const SOL := .055
 const X_PLACE := {"facade":8.56,"chaussee":5.2}
 const X_MUR := 9.41
@@ -19,16 +21,16 @@ const PLUIE := .35
 ## blocs : [centre, taille] ; vendeur : [place, angle, geste, modèles possibles].
 const GENRES := {
 	"charrette_fruits":{"blocs":[[Vector3(-.03,.5,0),Vector3(1.6,1.0,.92)]],"vendeur":[Vector3(1.32,0,-.05),165.0,"Repos",["passant_joel","passant_armand"]]},
-	"table_fruits":{"blocs":[[Vector3(0,.45,0),Vector3(1.56,.9,.72)]],"vendeur":[Vector3(-1.12,0,.0),190.0,"Repos",["passante_sandrine","passante_estelle"]]},
+	"table_fruits":{"blocs":[[Vector3(0,.45,0),Vector3(1.56,.9,.72)]],"vendeur":[Vector3(-1.12,0,.0),190.0,"Repos",["passante_nadine","passante_claudine"]]},
 	"telephonie":{"blocs":[[Vector3(0,.6,0),Vector3(1.18,1.2,.62)]],"vendeur":[Vector3(.95,0,.12),180.0,"Assis",["rodrigue_bendskineur"]]},
 	"kiosque_monisawa":{"blocs":[[Vector3(0,1.2,0),Vector3(1.16,2.4,.98)]],"vendeur":[Vector3(.1,.12,-.16),180.0,"Repos",["passante_estelle","passante_sandrine"]]},
 	"bache_vivres":{"au_sol":true,"blocs":[[Vector3(0,.15,0),Vector3(2.1,.3,1.05)]],"vendeur":[Vector3(1.36,0,-.10),190.0,"Assis",["ngo_vendeuse","passante_nadine"]]},
 	"paniers_tomates":{"blocs":[[Vector3(.04,.2,.02),Vector3(1.55,.4,.8)]],"vendeur":[Vector3(1.12,0,-.10),190.0,"Assis",["passante_claudine","ngo_vendeuse"]]},
-	"arachides":{"blocs":[[Vector3(0,.25,.03),Vector3(1.5,.5,.75)]],"vendeur":[Vector3(1.05,0,-.05),190.0,"Assis",["passante_nadine"]]},
-	"friperie":{"blocs":[[Vector3(-.2,.8,.02),Vector3(1.6,1.6,.95)]],"vendeur":[Vector3(1.32,0,-.15),180.0,"Repos",["passante_estelle","passante_claudine"]]},
+	"arachides":{"blocs":[[Vector3(0,.25,.03),Vector3(1.5,.5,.75)]],"vendeur":[Vector3(1.05,0,-.05),190.0,"Assis",["ngo_vendeuse","passante_nadine"]]},
+	"friperie":{"blocs":[[Vector3(-.2,.8,.02),Vector3(1.6,1.6,.95)]],"vendeur":[Vector3(1.32,0,-.15),180.0,"Repos",["passante_claudine","passante_nadine"]]},
 	"livres_occasion":{"au_sol":true,"blocs":[[Vector3(.03,.1,0),Vector3(1.9,.2,.98)]],"vendeur":[Vector3(1.32,0,-.10),190.0,"Assis",["passant_armand"]]},
 	"beignets":{"blocs":[[Vector3(-.02,.35,.05),Vector3(2.15,.7,.75)]],"vendeur":[Vector3(-.28,0,-.32),180.0,"Repos",["ngo_vendeuse"]]},
-	"braise_plantain":{"blocs":[[Vector3(.12,.33,.05),Vector3(2.1,.66,.65)]],"vendeur":[Vector3(.05,0,-.52),180.0,"Repos",["passante_sandrine"]]}}
+	"braise_plantain":{"blocs":[[Vector3(.12,.33,.05),Vector3(2.1,.66,.65)]],"vendeur":[Vector3(.05,0,-.52),180.0,"Repos",["ngo_vendeuse"]]}}
 
 var monde: Node3D
 var etals: Array[Dictionary] = []     ## {"id","noeud","murs","vendeur","ouvert",...}
@@ -36,6 +38,8 @@ var lampes_allumees := 0
 var _reglages: Dictionary = {}
 var _matiere: ShaderMaterial
 var _minute := 0
+var _robes := 0
+var _tissus: Dictionary = {}
 var _attente := 0.0
 
 func installer(world: Node3D) -> void:
@@ -69,10 +73,15 @@ func _construire() -> void:
 		remove_child(enfant)
 		enfant.queue_free()
 	etals.clear()
+	_robes = 0
+	var vus := {}
 	if not _reglages.marche_actif:
 		return
 	for i: int in _reglages.marche_etals.size():
-		_poser(_reglages.marche_etals[i],i)
+		# Chaque genre alterne ses modèles, puis chaque robe change de pagne.
+		var genre: String = _reglages.marche_etals[i].genre
+		_poser(_reglages.marche_etals[i],vus.get(genre,0))
+		vus[genre] = vus.get(genre,0)+1
 	for p: Dictionary in _reglages.marche_panneaux:
 		_afficher(p)
 	_horaires(true)
@@ -106,6 +115,7 @@ func _poser(e: Dictionary, rang: int) -> void:
 	vendeur.position = v[0]
 	vendeur.rotation_degrees.y = v[1]
 	noeud.add_child(vendeur)
+	var pagne := -1
 	var modele: String = v[3][rang%v[3].size()]
 	if _reglages.marche_vendeurs:
 		var corps := CollisionShape3D.new()
@@ -118,6 +128,10 @@ func _poser(e: Dictionary, rang: int) -> void:
 		loin.name = "Loin"
 		loin.mesh = load(LOINTAINS % [modele,v[2]])
 		vendeur.add_child(loin)
+		if loin.mesh.get_surface_count()>1:
+			pagne = _robes*3%NOMBRE_PAGNES
+			_robes += 1
+			loin.set_surface_override_material(1,_tissu(loin.mesh.surface_get_material(1),pagne))
 	var lampe := OmniLight3D.new()
 	lampe.position = Vector3(0,1.75,.15)
 	lampe.light_color = Color("#ffe9c8")
@@ -125,8 +139,27 @@ func _poser(e: Dictionary, rang: int) -> void:
 	lampe.omni_range = 4.5
 	lampe.visible = false
 	noeud.add_child(lampe)
-	etals.append({"id":e.id,"genre":e.genre,"modele":modele,"geste":StringName(v[2]),"ouverture":e.ouverture,"fermeture":e.fermeture,
+	etals.append({"id":e.id,"genre":e.genre,"modele":modele,"pagne":pagne,"geste":StringName(v[2]),"ouverture":e.ouverture,"fermeture":e.fermeture,
 		"noeud":noeud,"murs":murs,"vendeur":vendeur,"lampe":lampe,"ouvert":true,"personne":null})
+
+func _tissu(source: BaseMaterial3D, pagne: int) -> BaseMaterial3D:
+	var cle := [source.resource_name,pagne]
+	if not _tissus.has(cle):
+		var matiere: BaseMaterial3D = source.duplicate()
+		matiere.albedo_texture = load(PAGNES % pagne)
+		_tissus[cle] = matiere
+	return _tissus[cle]
+
+## Robe dans un pagne, foulard assorti une fois sur deux, autre pagne sinon.
+func _habiller(personne: Node3D, pagne: int) -> void:
+	for maille: MeshInstance3D in personne.find_children("*","MeshInstance3D",true,false):
+		var matiere := maille.get_active_material(0) as BaseMaterial3D
+		if matiere==null:
+			continue
+		if matiere.resource_name.ends_with("_kaba"):
+			maille.set_surface_override_material(0,_tissu(matiere,pagne))
+		elif matiere.resource_name.ends_with("_foulard"):
+			maille.set_surface_override_material(0,_tissu(matiere,pagne if pagne%2==0 else (pagne+3)%NOMBRE_PAGNES))
 
 func _afficher(p: Dictionary) -> void:
 	var cote := 1.0 if p.cote=="droite" else -1.0
@@ -190,6 +223,8 @@ func _process(delta: float) -> void:
 			e.vendeur.add_child(personne)
 			if personne.installer(e.modele):
 				personne.jouer(e.geste,0.0)
+				if e.pagne>=0:
+					_habiller(personne,e.pagne)
 				e.personne = personne
 			else:
 				personne.free()

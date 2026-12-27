@@ -1,9 +1,9 @@
 extends SceneTree
-## Fabrique les figures lointaines des vendeurs : pose figée, une seule pièce,
-## couleur prise dans les textures. À relancer si un personnage change :
+## Fabrique les figures lointaines des vendeurs : pose figée, couleur prise
+## dans les textures. Robe et foulard forment une seconde surface, pour changer de pagne. À relancer si un personnage change :
 ## xvfb-run -a godot --path prototypes/ville_3d --script res://marche/assembler_vendeurs.gd
 const Personnage = preload("res://personnage_realiste.gd")
-const TRIANGLES_MIN := 2500
+const TRIANGLES_MIN := [2200,1100]
 
 func _initialize() -> void:
 	fabriquer.call_deferred()
@@ -29,12 +29,29 @@ func _figer(modele: String, geste: String, sortie: String) -> void:
 	personne.lecteur.pause()
 	for _i in 3:
 		await process_frame
+	var final := ImporterMesh.new()
+	for tissu in 2:
+		_ajouter_surface(final,personne,modele,tissu)
+	final.generate_lods(60.0,60.0,[])
+	var fini := final.get_mesh()
+	ResourceSaver.save(fini,sortie,ResourceSaver.FLAG_COMPRESS)
+	var total := 0
+	for i in fini.get_surface_count():
+		total += fini.surface_get_array_index_len(i)/3
+	print("%s : %d triangles, %d surface(s), hauteur %.2f" % [sortie,total,fini.get_surface_count(),fini.get_aabb().end.y])
+	personne.free()
+
+func _ajouter_surface(final: ImporterMesh, personne: Node3D, modele: String, tissu: int) -> void:
 	var points := PackedVector3Array()
 	var normales := PackedVector3Array()
 	var couleurs := PackedColorArray()
+	var reperes := PackedVector2Array()
 	var indices := PackedInt32Array()
 	for maille: MeshInstance3D in personne.find_children("*","MeshInstance3D",true,false):
 		if not maille.is_visible_in_tree() or maille.name.contains("teeth") or maille.name.contains("tongue") or maille.name.contains("lashes"):
+			continue
+		var nom := maille.get_active_material(0).resource_name
+		if int(nom.ends_with("_kaba") or nom.ends_with("_foulard"))!=tissu:
 			continue
 		var pose: Mesh = maille.bake_mesh_from_current_skeleton_pose() if maille.skin!=null else maille.mesh
 		var place := personne.global_transform.affine_inverse()*maille.global_transform
@@ -56,12 +73,15 @@ func _figer(modele: String, geste: String, sortie: String) -> void:
 					var lu := image.get_pixel(int(fposmod(uv.x,1.0)*(image.get_width()-1)),int(fposmod(uv.y,1.0)*(image.get_height()-1)))
 					c = Color(c.r*lu.r,c.g*lu.g,c.b*lu.b)
 				couleurs.append(Color(c.r,c.g,c.b,1))
+				reperes.append(d[Mesh.ARRAY_TEX_UV][i] if d[Mesh.ARRAY_TEX_UV]!=null else Vector2.ZERO)
 			if d[Mesh.ARRAY_INDEX]!=null:
 				for i: int in d[Mesh.ARRAY_INDEX]:
 					indices.append(debut+i)
 			else:
 				for i in range(debut,points.size()):
 					indices.append(i)
+	if points.is_empty():
+		return
 	var donnees := []
 	donnees.resize(Mesh.ARRAY_MAX)
 	donnees[Mesh.ARRAY_VERTEX] = points
@@ -74,7 +94,7 @@ func _figer(modele: String, geste: String, sortie: String) -> void:
 	var choisi := indices
 	for l in brut.get_surface_lod_count(0):
 		var niveau := brut.get_surface_lod_indices(0,l)
-		if niveau.size()/3<TRIANGLES_MIN:
+		if niveau.size()/3<TRIANGLES_MIN[tissu]:
 			break
 		choisi = niveau
 	# Ne garder que les sommets utilisés par le niveau choisi.
@@ -84,6 +104,7 @@ func _figer(modele: String, geste: String, sortie: String) -> void:
 	var p2 := PackedVector3Array()
 	var n2 := PackedVector3Array()
 	var c2 := PackedColorArray()
+	var u2 := PackedVector2Array()
 	var i2 := PackedInt32Array()
 	for i in choisi:
 		if not rang.has(i):
@@ -91,18 +112,18 @@ func _figer(modele: String, geste: String, sortie: String) -> void:
 			p2.append(points[i])
 			n2.append(normales[i])
 			c2.append(couleurs[i])
+			u2.append(reperes[i])
 		i2.append(rang[i])
 	fin[Mesh.ARRAY_VERTEX] = p2
 	fin[Mesh.ARRAY_NORMAL] = n2
-	fin[Mesh.ARRAY_COLOR] = c2
 	fin[Mesh.ARRAY_INDEX] = i2
 	var matiere := StandardMaterial3D.new()
-	matiere.vertex_color_use_as_albedo = true
-	matiere.vertex_color_is_srgb = true
-	matiere.roughness = .8
-	var utile := ImporterMesh.new()
-	utile.add_surface(Mesh.PRIMITIVE_TRIANGLES,fin,[],{},matiere)
-	utile.generate_lods(60.0,60.0,[])
-	ResourceSaver.save(utile.get_mesh(),sortie,ResourceSaver.FLAG_COMPRESS)
-	print("%s : %d triangles, hauteur %.2f" % [sortie,i2.size()/3,utile.get_mesh().get_aabb().end.y])
-	personne.free()
+	matiere.roughness = .85
+	matiere.resource_name = modele+("_tissu" if tissu==1 else "_figure")
+	if tissu==1:
+		fin[Mesh.ARRAY_TEX_UV] = u2
+	else:
+		fin[Mesh.ARRAY_COLOR] = c2
+		matiere.vertex_color_use_as_albedo = true
+		matiere.vertex_color_is_srgb = true
+	final.add_surface(Mesh.PRIMITIVE_TRIANGLES,fin,[],{},matiere)

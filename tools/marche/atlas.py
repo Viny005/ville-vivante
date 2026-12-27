@@ -17,7 +17,7 @@ NOMS = ["uni", "bois", "toile_fleurs", "bache", "vannerie", "plantain_mur", "pla
         "mangue", "avocat", "tomate", "safou", "arachide", "mais", "manioc", "wax_a",
         "wax_b", "wax_c", "wax_d", "braise", "beignet", "journal", "carton", "toile",
         "rouille", "jute", "ananas", "coques", "piment", "jean", "livres", "papaye",
-        "oignon", "tissu_raye", "tissu_carreaux", "metal", "feuille", "savon"]
+        "oignon", "tissu_raye", "tissu_carreaux", "metal", "feuille", "savon", "cosses"]
 alea = np.random.default_rng(194)
 
 
@@ -60,15 +60,16 @@ def taches(couleur, teinte, seuil, douceur=.08, **k):
     return melange(couleur, teinte, t)
 
 
-def wax(genre):
+def wax(genre, fond=None):
+    """Motif de pagne raccordable : nombre pair de rangées décalées."""
     fonds = {"a": "#16305e", "b": "#c4561a", "c": "#155a46", "d": "#7a1f3d"}
     vifs = {"a": ["#e8b52d", "#f1ead6", "#c7402b"], "b": ["#26160f", "#f2c84b", "#f3ead2"],
             "c": ["#f0d254", "#e9e2cc", "#d3672a"], "d": ["#f0b63a", "#efe5d0", "#2a6f8f"]}[genre]
 
     def trace(d, n):
-        k = {"a": 3, "b": 4, "c": 3, "d": 5}[genre]; p = n / k
-        for i in range(-1, k + 1):
-            for j in range(-1, k + 1):
+        k = {"a": 4, "b": 4, "c": 4, "d": 6}[genre]; p = n / k
+        for i in range(-2, k + 2):
+            for j in range(-2, k + 2):
                 x, y = (i + .5 + (.5 if j % 2 else 0)) * p, (j + .5) * p
                 if genre == "a":
                     for r, c in ((.46, 0), (.38, 1), (.30, 2), (.17, 1), (.08, 0)):
@@ -88,7 +89,7 @@ def wax(genre):
                     for s in range(3):
                         d.arc([x - p * (.45 - s * .12), y - p * (.45 - s * .12), x + p * (.45 - s * .12), y + p * (.45 - s * .12)],
                               0, 180, fill=vifs[s], width=int(p * .07))
-    return dessin(fonds[genre], trace)
+    return dessin(fond or fonds[genre], trace)
 
 
 def matieres():
@@ -133,6 +134,19 @@ def matieres():
     m["tomate"] = (np.where((Y < .10)[..., None], hexa("#4d7a33"), tom), g * .1)
     m["safou"] = (melange("#2b1a35", "#6a4468", np.clip(f * 1.3 - .5, 0, 1)), f * .1)
     m["arachide"] = (melange("#8f6a42", "#d3b283", np.clip(.5 + .5 * np.sin(X * 60) * np.sin(Y * 90) * .8 + (f - .5) * .5, 0, 1)), .5 + .5 * np.sin(X * 60) * np.sin(Y * 90))
+
+    def cosses(d, n):
+        r2 = np.random.default_rng(31)
+        for _ in range(2600):
+            x, y, a = r2.uniform(0, n), r2.uniform(0, n), r2.uniform(0, 3.14)
+            t = ["#c9a877", "#b8935f", "#d9bd90", "#a88353", "#cfae7d"][r2.integers(5)]
+            for s in (-1, 1):       # deux bosses par cosse, avec une ombre
+                cx, cy = x + s * math.cos(a) * n * .011, y + s * math.sin(a) * n * .011
+                d.ellipse([cx - n * .011, cy - n * .009, cx + n * .013, cy + n * .014], fill="#6b4c2c")
+            for s in (-1, 1):
+                cx, cy = x + s * math.cos(a) * n * .011, y + s * math.sin(a) * n * .011
+                d.ellipse([cx - n * .010, cy - n * .010, cx + n * .010, cy + n * .010], fill=t)
+    c = dessin("#5a3f25", cosses); m["cosses"] = (c, c.mean(2))
     grains = np.clip(np.sin((X * 14 % 1) * np.pi) * np.sin((Y * 26 % 1) * np.pi) * 1.5, 0, 1)
     m["mais"] = (melange("#9c6a14", "#efc548", grains), grains)
     ec = bruit(octaves=6, base=4, etire=(1, 5))
@@ -335,6 +349,11 @@ def main():
         rects[nom] = [(2048 + r[0] + 2) / L, (r[1] + 2) / 2048, (r[2] - 4) / L, (r[3] - 4) / 2048]
     for nom, a, q in (("couleur", coul, 90), ("normale", norm, 90)):
         Image.fromarray((np.clip(a, 0, 1) * 255 + .5).astype(np.uint8)).save(SORTIE / f"atlas_{nom}.webp", quality=q, method=5)
+    # Pagnes des vendeuses : mêmes motifs, plusieurs fonds, raccordables.
+    (SORTIE / "pagnes").mkdir(exist_ok=True)
+    for i, (g, fond) in enumerate([("a", None), ("b", None), ("c", None), ("d", None), ("a", "#7c2a20"), ("b", "#1d5f66"), ("d", "#23407a"), ("c", "#8a4b12")]):
+        im = Image.fromarray((np.clip(wax(g, fond), 0, 1) * 255).astype(np.uint8))
+        im.save(SORTIE / f"pagnes/pagne_{i}.webp", quality=92, method=5)
     (Path(__file__).parent / "atlas.json").write_text(json.dumps(rects, indent=1) + "\n")
 
 

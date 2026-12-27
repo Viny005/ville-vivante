@@ -1,56 +1,78 @@
 # Marché de rue d'Akwa (T-194)
 
-**État : point de reprise du 27 décembre 2026. Aucun étal n'est encore construit, le jeu n'a pas changé.**
+La rue d'Akwa a maintenant des étals, des vendeuses, des vendeurs et des enseignes peintes.
+**Tous les commerces, noms et emplacements sont fictifs.** Le relevé des vrais types de lieux (T-198) manque encore : les emplacements se changent dans F2.
 
-## Fait
+![Le marché dans le jeu](visuels/marche-akwa.jpg)
 
-- Photos de Douala observées sur Wikimedia Commons, sans rien copier dans le dépôt.
-- Mesure de la rue et des modèles, choix d'implantation ci-dessous.
-- `prototypes/ville_3d/marche/capturer.gd` : captures du moteur, et comptage des appels de dessin.
-- Trois vues « avant », qualité moyenne, sur `0629782`. Rendu logiciel : elles durent environ 7 minutes, les images par seconde ne sont pas mesurables.
+*Captures du prototype Godot, qualité moyenne, rendu logiciel.*
 
-| Vue | Appels de dessin | Primitives |
-| --- | ---: | ---: |
-| 0 | 5 207 | 2 767 390 |
-| 1 | 4 017 | 2 152 475 |
-| 2 | 5 125 | 2 667 979 |
+## Ce qu'on voit
 
-Ces chiffres varient avec les passants présents.
-
-## Ce que montrent les photos
-
-Noms des fichiers sur Wikimedia Commons, date indiquée par la page. Licence et auteur de chaque photo restent à relever avant de les citer comme sources définitives.
-
-| Fichier | Date | Vu |
+| Étal | Horaires par défaut | Emplacement |
 | --- | --- | --- |
-| `Commercante_ambulant1.jpg` | 2017-10-27 | Charrette à roues de vélo, plateau incliné, toile cirée à fleurs, fruits verts, tabouret en bois |
-| `Commercantes_ambulant.jpg` | 2017-11-02 | Arachides sur plateaux posés sur des seaux, arachides en bouteilles, foulards et pagnes |
-| `Femme_qui_grille_du_plantain_et_prunes.jpg` | 2017-10-22 | Grille, plantains, prunes (safous), papier, panier |
-| `Bayam_Sellam_woman_selling_green_banana_and_ripe_plantain.jpg` | 2017-10-22 | Tas de plantains verts et mûrs, manioc, au sol |
-| `Bayam_sellam.jpg` | 2016-09-19 | Tomates en paniers tressés, carottes, sol mouillé |
-| `Commercante_beignets.jpg` | 2017-09-06 | Marmite d'huile sur feu de bois, seaux |
-| `Gérant_de_kiosque_Mobile_Money.jpg` | 2017-03-31 | Kiosque métallique grillagé, auvents relevés |
-| `Commercant_ambulant2.jpg` | 2017-10-05 | Pile de couvertures et d'oreillers portée sur la tête |
-| `Commerce_des_denrées_alimentaires_à_même_le_sol_-_Cameroun.jpg` | 2021-03-06 | Bâche rayée bleu, blanc et rouge, maïs, tubercules ; ville non précisée |
-| `Rue_du_marché_Mboppi_à_Douala.jpg` | 2020-04-15 | Très nombreux parasols multicolores au bord de la chaussée |
-| `DansMes100Pas_dans_la_ville_de_Douala._01.jpg` et `_08.jpg` | 2024-02-16 | Boulevard, quelques parasols groupés devant les boutiques |
+| Charrettes de fruits, tables de fruits | 7 h à 19 h | bord de la chaussée |
+| Kiosques MoniSawa (service fictif du téléphone du jeu) | 7 h 30 à 20 h 30 | bord de la chaussée |
+| Accessoires de téléphone | 8 h 30 à 20 h | bord de la chaussée |
+| Vivres sur bâche, paniers de tomates | 6 h 30 à 18 h 30 | façades |
+| Arachides | 8 h à 20 h | les deux |
+| Friperie et pagnes | 8 h 30 à 18 h 30 | façades |
+| Livres d'occasion | 8 h 30 à 18 h | façades |
+| Beignets et haricots | 5 h 30 à 12 h | façades |
+| Plantains et prunes braisés | 15 h à 22 h 30 | façades |
 
-Les marques visibles sur ces photos ne doivent pas être reprises.
+- Les horaires sont des choix de jeu, pas un relevé.
+- Un étal s'installe ou s'en va seulement à plus de 24 m du joueur.
+- Un kiosque fermé reste en place. Sous une forte pluie, ce qui est posé par terre est remballé.
+- Le soir, une lampe éclaire chaque étal ouvert.
+- De près, la personne est animée et regarde le joueur. Au-delà de 11 m, une figure immobile d'une seule pièce la remplace.
+- Aucun prix ni achat : l'économie appartient au module de ChatGPT. Point de branchement : `etals` dans `marche/marche.gd` (identifiant, marchandise, ouvert ou non).
 
-## Choix d'implantation
+## Réglages F2
 
-- Façades à x = ±9,55 m. Passants entre 6,2 et 7,1 m, habitants immobiles à 7,55 m.
-- Étals contre la façade au-delà de 7,95 m, ou petits étals au bord de la chaussée entre 4,65 et 5,6 m. Passage d'au moins 1,5 m.
-- À éviter : lampadaires (4,97 m), poteaux (5,05 m), arbres (8,5 m), bancs (8,3 m), poubelles (8,6 m), et les lieux de mission en z = -30, 12 et -18.
-- Emplacements dans une liste facile à changer, car le relevé T-198 manque. Tous les commerces sont fictifs.
+Page « Affichage et marché de rue » : marché, vendeurs et lampes à activer ; étals et enseignes à ajouter, déplacer ou supprimer (marchandise, côté, façade ou chaussée, position, horaires). L'atelier refuse une place déjà prise par un arbre, un banc ou un poteau, et deux étals à moins de 2,5 m l'un de l'autre.
 
-## Reste à faire
+Le texte des enseignes peintes fait partie de l'image : il se change dans `tools/marche/atlas.py`, pas dans F2.
 
-1. Modèles originaux sous Blender (`bpy`), une seule matière par étal : charrette de fruits, parasol, arachides, plantains et prunes braisés, bâche de vivres, tomates, kiosque de transfert d'argent et de crédit, friperie et pagnes, beignets.
-2. Enseignes peintes originales, dans une seule image.
-3. Vendeurs avec les personnages existants, animés de près et allégés au loin (voir la PR 46).
-4. `marche/marche.gd`, collisions simples, heures d'ouverture. Branchement minimal dans `rendu.gd`.
-5. Réglages dans `reglages/marche.gd`, inclus dans la page `affichage.gd`. Ne pas toucher à `world.gd`, `registre.gd`, `secteurs.gd`, `city.gd` ni `routes/`.
-6. `test_marche.gd`, sa ligne dans `scripts/verifier-ville.sh`, registre des ressources, captures après, suite complète, PR.
+## Fichiers
 
-**Prochaine étape : le point 1, en commençant par la charrette de fruits et le parasol.**
+- `prototypes/ville_3d/marche/marche.gd` : pose, horaires, vendeurs. Branché par `rendu.gd`.
+- `prototypes/ville_3d/reglages/marche.gd` : réglages, inclus par `reglages/affichage.gd`.
+- `tools/marche/atlas.py`, puis `tools/marche/etals.py` (`pip install bpy`) : matières, enseignes et modèles, créés par calcul. Aucune photo, aucune marque. Polices Ojuju et Mynerve (OFL), déjà dans le jeu.
+- `marche/assembler_vendeurs.gd` : figures lointaines. **À relancer si un personnage change de tenue (T-193).**
+- `marche/capturer.gd` : captures et appels de dessin. `test_marche.gd` : contrôles.
+
+## Implantation
+
+- Façades à x = ±9,55 m, étals de façade centrés à 8,56 m, étals de chaussée à 5,2 m.
+- Le test vérifie une bande libre d'au moins 1,5 m sur toute la longueur des deux trottoirs, les trajets des passants et les lieux de mission.
+
+## Coût
+
+@@COUT@@
+
+## Limites
+
+- Images par seconde non mesurées sur une vraie carte graphique.
+- Les passants ne s'arrêtent pas encore pour acheter, et les vendeurs ne parlent pas.
+- Les vendeurs reprennent les personnages existants ; leurs tenues viendront de T-193.
+- Rien n'a été relu par un habitant de Douala.
+- La PR 52 change le trottoir : à recontrôler en image après la fusion des deux.
+
+## Photos observées
+
+Wikimedia Commons, licence CC BY-SA 4.0 indiquée sur chaque page. Observation seulement : aucune image copiée, les marques visibles ne sont pas reprises. La ville n'est pas précisée pour toutes les photos.
+
+| Fichier | Date | Auteur | Vu |
+| --- | --- | --- | --- |
+| `Commercante_ambulant1.jpg` | 2017-10-27 | Raoulgenius | Charrette à roues de vélo, plateau incliné, toile cirée à fleurs, fruits verts, tabouret en bois |
+| `Commercantes_ambulant.jpg` | 2017-11-02 | Raoulgenius | Arachides sur plateaux posés sur des seaux, arachides en bouteilles, foulards et pagnes |
+| `Femme_qui_grille_du_plantain_et_prunes.jpg` | 2017-10-22 | Minette Lontsie | Grille, plantains, prunes (safous), papier, panier |
+| `Bayam_Sellam_woman_selling_green_banana_and_ripe_plantain.jpg` | 2017-10-22 | Minette Lontsie | Tas de plantains verts et mûrs, manioc, au sol |
+| `Bayam_sellam.jpg` | 2016-09-19 | Joseph Lea Ngoula | Tomates en paniers tressés, carottes, sol mouillé |
+| `Commercante_beignets.jpg` | 2017-09-06 | Nkvictor | Marmite d'huile sur feu de bois, seaux |
+| `Gérant_de_kiosque_Mobile_Money.jpg` | 2017-03-31 | Minette Lontsie | Kiosque métallique grillagé, auvents relevés |
+| `Commercant_ambulant2.jpg` | 2017-10-05 | Photokadaffi | Pile de couvertures et d'oreillers portée sur la tête |
+| `Commerce_des_denrées_alimentaires_à_même_le_sol_-_Cameroun.jpg` | 2021-03-06 | Cyrille WOUPO | Bâche rayée bleu, blanc et rouge, maïs, tubercules ; ville non précisée |
+| `Rue_du_marché_Mboppi_à_Douala.jpg` | 2020-04-15 | Johnkekam | Très nombreux parasols multicolores au bord de la chaussée |
+| `DansMes100Pas_dans_la_ville_de_Douala._01.jpg` et `_08.jpg` | 2024-02-16 | ArnoBOUJIKA | Boulevard, quelques parasols groupés devant les boutiques |
