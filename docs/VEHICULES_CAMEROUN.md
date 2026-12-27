@@ -6,15 +6,16 @@ Règle de Merveil (27 décembre 2026) : s'inspirer des vrais véhicules sans les
 
 ![Taxi, avant](visuels/vehicules-cameroun/taxi-akwa-avant.jpg)
 ![Taxi, arrière](visuels/vehicules-cameroun/taxi-akwa-arriere.jpg)
+![Taxi, hayon ouvert](visuels/vehicules-cameroun/taxi-akwa-hayon.jpg)
 
 Captures réelles de Godot 4.8, mode Compatibility, exposition réduite à 0,45, caméra placée pour la photo.
 
 - Voiture à hayon incliné des années 1990, forme vue sur plusieurs photos de taxis au Cameroun : pare-chocs noirs, étoiles blanches, pastille ronde numérotée, jantes en tôle, baguettes fines, petite enseigne.
 - Plaques orange à caractères noirs pour tous les véhicules (`FOND_PLAQUE` et `plaque_caracteres.png`). Texte « VV » toujours fictif.
-- 212 600 triangles de près, contre environ 250 000 selon `PERSONNAGES_ET_VEHICULES.md` ; 57 004 en version éloignée, en une pièce.
+- 181 058 triangles de près au lieu de 253 184 (28 % de moins), en 121 pièces au lieu de 117 ; 57 276 en version éloignée, en une pièce.
 - Mêmes noms de pièces : dégâts, vitres, portes, feux et conducteur gardés.
 
-Contrôles lancés : `test_traffic`, `test_incidents`, `test_vehicules_loin` (167 contrôles), `test_realisme`, sans échec. **Suite complète non lancée, fluidité non mesurée.**
+Contrôles : tous ceux de `scripts/verifier-ville.sh`, lancés un par un, sans échec. **Fluidité non mesurée**, faute de carte graphique.
 
 ## Refaire le modèle
 
@@ -41,9 +42,9 @@ Dans l'affaire Ferrari contre Take-Two (GTA 4), la justice française n'a pas re
 
 ## Reste à faire
 
-1. Taxi : bords un peu irréguliers au-dessus des roues et au bas du hayon ; carrosserie trop propre au soleil ; ouverture du hayon à regarder ; alléger encore.
-2. Attendre la fusion de la PR 48 (squash), intégrer `developpement/regles-missions` par un merge, lancer la suite complète, ouvrir la PR.
+1. Taxi : la rouille et les éraflures se voient peu en plein soleil.
+2. Attendre la fusion de la PR 48 (squash), intégrer `developpement/regles-missions` par un merge, relancer la suite, ouvrir la PR.
 3. Lots suivants : petite voiture, berline, monospace, motos 125, minibus, 4x4, voitures de luxe plus rares.
-4. Demande de Merveil : vitesse, bruit de moteur, stabilité, forme et solidité propres à chaque modèle, réglables dans F2. `gabarits.gd` et `reglages/vehicules.gd` ne sont pas réservés à cette tâche : à voir avec le fil des agents. Moteurs : fil des sons.
+4. Demande de Merveil : vitesse, bruit de moteur, stabilité, forme et solidité propres à chaque modèle, réglables dans F2. Réglages à mettre dans `reglages/modeles_vehicules.gd`, car `reglages/vehicules.gd` est tenu par la PR 9. Moteurs : fil des sons.
 
-**Prochaine étape** : corriger le point 1, puis dessiner la petite voiture en ajoutant une variante à `voiture.py`.
+**Prochaine étape** : dessiner la petite voiture en ajoutant une variante à `voiture.py`.

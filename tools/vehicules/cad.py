@@ -34,13 +34,15 @@ def densify(r, st):
     for i in range(len(r)):
         a, b = r[i], r[(i+1) % len(r)]; n = max(1, int(np.ceil(np.linalg.norm(b-a)/st))); o += [a+(b-a)*k/n for k in range(n)]
     return np.array(o)
-def tri(poly, st, bst):
+def tri(poly, st, bst, sup=None):
+    """sup : points ajoutés là où la forme change vite (passages de roue)"""
     V = []; E = []
     for r in [poly.exterior]+list(poly.interiors):
         p = densify(r, bst); k = len(V); V += p.tolist(); E += [(k+i, k+(i+1) % len(p)) for i in range(len(p))]
     nb = len(V); x0, y0, x1, y1 = poly.bounds; inn = poly.buffer(-min(st, bst)*.55)
     gx, gy = np.meshgrid(np.arange(x0+st*.5, x1, st), np.arange(y0+st*.5, y1, st)); pts = np.stack([gx.ravel(), gy.ravel()], 1)
     if not inn.is_empty: V += pts[shapely.contains_xy(inn, pts[:, 0], pts[:, 1])].tolist()
+    if sup is not None and not inn.is_empty: V += sup[shapely.contains_xy(inn, sup[:, 0], sup[:, 1])].tolist()
     v, e, f, *_ = delaunay_2d_cdt([Vector(p) for p in V], E, [], 0, 1e-7)
     v = np.array([tuple(q) for q in v]); f = np.array([t for t in f if len(t) == 3]); c = v[f].mean(1); f = f[shapely.contains_xy(poly, c[:, 0], c[:, 1])]
     a = v[f]; ar = (a[:, 1, 0]-a[:, 0, 0])*(a[:, 2, 1]-a[:, 0, 1])-(a[:, 1, 1]-a[:, 0, 1])*(a[:, 2, 0]-a[:, 0, 0]); f[ar < 0] = f[ar < 0][:, ::-1]
@@ -62,11 +64,11 @@ def merge(name, parts, m=None):
     V = []; F = []; N = []; U = []; k = 0
     for v, f, n, u in parts: V.append(v); F += [[int(i)+k for i in t] for t in f]; N.append(n); U.append(u if u is not None else np.zeros((len(v), 2))); k += len(v)
     return obj(name, np.concatenate(V), F, m, np.concatenate(N), np.concatenate(U))
-def panel(body, poly, kind, st=.05, bst=.02, off=0., lip=.014, uvf=None, flip=False, mirror=1, bulge=None):
+def panel(body, poly, kind, st=.05, bst=.02, off=0., lip=.014, uvf=None, flip=False, mirror=1, bulge=None, sup=None):
     """panneau : (V,F,N,uv) avec retour de tôle vers l'intérieur"""
     out = []
     for pg in (poly.geoms if isinstance(poly, MultiPolygon) else [poly]):
-        v, f, bd = tri(pg, st, bst); P = body.ray(kind, v[:, 0], v[:, 1]); N = body.grad(P); P = P+N*off
+        v, f, bd = tri(pg, st, bst, sup); P = body.ray(kind, v[:, 0], v[:, 1]); N = body.grad(P); P = P+N*off
         if bulge: P = P+N*bulge(v)[:, None]
         g = P[f]; w = np.cross(g[:, 1]-g[:, 0], g[:, 2]-g[:, 0]); s = np.sum(w*N[f].mean(1), 1).sum()
         if s < 0: f = f[:, ::-1]; bd = [(b, a) for a, b in bd]
@@ -138,7 +140,8 @@ def tube(path, r, n=12, closed=False, sm=True):
     return fix(V, F, N, np.zeros((len(V), 2)))
 def rbox(c, size, r=.02, seg=3, rot=None, taper=None, puff=0):
     """boîte arrondie (superellipsoïde échantillonnée)"""
-    n = 2*seg+(7 if puff else 2); V = []; F = []; N = []
+    # deux facettes suffisent aux petits arrondis
+    seg = min(seg, 2); n = 2*seg+(5 if puff else 2); V = []; F = []; N = []
     h = np.array(size)/2; r = min(r, h.min()*.98); k = 0
     for ax in range(3):
         for sg in (-1, 1):

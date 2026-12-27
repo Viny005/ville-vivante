@@ -40,7 +40,7 @@ def hayon(x, s, z):
     ax = np.abs(x)
     # flanc presque droit, arête vive à mi-hauteur, passages de roue soulignés
     prof = -.050*np.clip((.42-z)/.24, 0, 1.5)**1.6-.030*np.clip((z-.755)/.22, 0, 1.6)**1.5-.010*np.clip((.755-z)/.35, 0, 1)
-    fl = .011*np.exp(-((np.hypot(np.abs(s)-1.32, z-.31)-.385)/.022)**2)*(z > .2)
+    fl = .012*np.exp(-(np.clip(np.hypot(np.abs(s)-1.32, z-.31)-.368, 0, 1)/.036)**2)*(z > .2)
     g1 = ax-(w_s(s)+prof+fl)
     g2 = z-(ztop(s)-.034*(ax/.8)**2.6-.008*np.exp(-((ax-.50)/.035)**2)*(s > 1.0))
     bum = .042/(1+np.exp((z-.565)/.006))-.04*np.clip((.34-z)/.16, 0, 1)**1.5
@@ -107,11 +107,12 @@ if HAYON:
 fq = np.array([[.30, 0]]); 
 qw = Polygon([(-.90, 1.0), (-.99, 1.0), (-1.06, 1.02), (-.90, 1.22)])
 HF = cur((0, 2.030), (.25, 2.024), (.45, 2.003), (.56, 1.975), (.6455, 1.93)); LR = cur((0, 2.028), (.30, 2.022), (.50, 2.006), (.60, 1.985), (.66, 1.95)); xe = ls(.645, 0, 26)
+if HAYON: LR = cur((0, 1.988), (.30, 1.983), (.50, 1.970), (.60, 1.955), (.66, 1.93))
 hood = Polygon(sym(np.vstack([[[.0, .955]], np.stack([ls(.05, .70, 8), .955-.055*ls(.05, 1, 8)**2], 1), np.stack([xh(ls(.93, 1.93, 20)), ls(.93, 1.93, 20)], 1), np.stack([xe, HF(xe)], 1)]))).buffer(0)
 cowl = Polygon(np.vstack([front_curve+[0, .006], [[.72, .80], [.715, .90]], np.stack([ls(.70, -.70, 15), .949-.055*ls(-1, 1, 15)**2], 1), [[-.715, .90], [-.72, .80]]])).buffer(0)
 lid = Polygon(sym(np.vstack([[[0, -1.50]], [[.3, -1.495], [.60, -1.475]], np.stack([xt(ls(-1.48, -1.945, 12)), ls(-1.48, -1.945, 12)], 1), np.stack([xe, -LR(xe)], 1)]))).buffer(0)
 if HAYON:
-    sl_ = ls(SG0-.012, -1.945, 12); lid = Polygon(sym(np.vstack([[[0, SG0-.056]], np.stack([ls(.1, .60, 8), SG0-.056+.05*(ls(.1, .625, 8)/.625)**2], 1), np.stack([xt(sl_), sl_], 1), np.stack([xe, -LR(xe)], 1)]))).buffer(0)
+    sl_ = ls(SG0-.012, -1.925, 12); lid = Polygon(sym(np.vstack([[[0, SG0-.056]], np.stack([ls(.1, .60, 8), SG0-.056+.05*(ls(.1, .625, 8)/.625)**2], 1), np.stack([xt(sl_), sl_], 1), np.stack([xe, -LR(xe)], 1)]))).buffer(0)
 deck = Polygon(np.vstack([backc[::-1]+[0, -.006], [[.70, -1.33], [.665, -1.44], [.60, -1.468], [.3, -1.488], [0, -1.493], [-.3, -1.488], [-.60, -1.468], [-.665, -1.44], [-.70, -1.33]]])).buffer(0)
 roof = Polygon(np.vstack([np.stack([ls(-XR+.004, XR-.004, 21), .425+.035*(1-ls(-1, 1, 21)**2)], 1), np.stack([ls(XR-.004, -XR+.004, 21), (SG1+.006 if HAYON else -.905)-(.02 if HAYON else .03)*(1-ls(-1, 1, 21)**2)], 1)]))
 # avant (θ,z)
@@ -157,7 +158,14 @@ def tex_paint(fn, base):
     for w in (1.32, -1.32):
         q = np.exp(-((s-w+.25*np.sign(w))/.33)**2)*np.clip((.75-z)/.55, 0, 1)*(v > .66); d = np.clip(d+q*.40*(1+.3*n2), 0, .85)
     a = a*(1-d[..., None])+np.array([.36, .22, .12])*d[..., None]   # latérite de Douala
+    if HAYON:   # retouches de peinture d'un autre jaune, comme sur les vrais taxis
+        m = Image.new('L', (S, S)); q = ImageDraw.Draw(m)
+        for X, Y, W, H in ((.60, .10, .10, .07), (.24, .17, .13, .05), (.72, .47, .09, .10), (.30, .44, .07, .06), (.06, .87, .10, .06), (.87, .80, .08, .08)): q.rounded_rectangle([X*S, Y*S, (X+W)*S, (Y+H)*S], 40, fill=255)
+        k = np.asarray(m.filter(ImageFilter.GaussianBlur(14))).astype(np.float32)[..., None]/255; a = a*(1-k)+a*np.array([.93, .95, 1.6])*k
     im = Image.fromarray((np.clip(a, 0, 1)*255).astype(np.uint8)); dr = ImageDraw.Draw(im)
+    if HAYON:
+        for k in range(46):   # éraflures jusqu'à l'apprêt
+            X, Y = r.random()*S, (r.random()*.33 if r.random() < .75 else .72+r.random()*.28)*S; L = 12+r.exponential(38); t = r.normal(0, .12); dr.line([(X, Y), (X+L*math.cos(t), Y+L*math.sin(t))], fill=[(196, 188, 170), (120, 100, 78), (84, 58, 42)][int(r.integers(3))], width=int(r.integers(2, 5)))
     for k in range(70):
         X, Y = r.random(2)*S; L = r.exponential(45); t = r.normal(0, .16); c = tuple(int(q) for q in (np.array(base)*(.72 if r.random() < .6 else 1.12)).clip(0, 255)); dr.line([(X, Y), (X+L*math.cos(t), Y+L*math.sin(t))], fill=c, width=1)
     for k in range(26):
@@ -196,7 +204,11 @@ uvS = lambda v: np.stack([(v[:, 0]+2.2)/4.4, .66+v[:, 1]/1.5*.34], 1); uvT = lam
 uvF = lambda v: np.stack([.25+v[:, 0]/1.3*.24, np.clip((v[:, 1]-.2)/.85, 0, 1)*.28], 1); uvR = lambda v: np.stack([.75+v[:, 0]/1.3*.24, np.clip((v[:, 1]-.2)/.85, 0, 1)*.28], 1)
 UV = dict(side=uvS, top=uvT, front=uvF, rear=uvR)
 parech = mat('parechoc_noir', '#1d1e20', .68) if HAYON else paint   # pare-chocs en plastique teinté dans la masse
-def P(poly, kind, **k): k.setdefault('uvf', UV[kind]); return panel(b, poly, kind, **k)
+ANNEAUX = np.array([[s0+(.368+e)*math.cos(a), .31+(.368+e)*math.sin(a)] for s0 in (1.32, -1.32) for e in (.014, .032, .055, .085) for a in ls(-.3, np.pi+.3, 48)])
+def P(poly, kind, **k):
+    k.setdefault('uvf', UV[kind])
+    if HAYON and kind == 'side' and k.get('st', .05) <= .05: k.setdefault('sup', ANNEAUX)
+    return panel(b, poly, kind, **k)
 O = {}
 def add(name, parts, m, pivot=None): O[name] = merge(name, parts, m); O[name]['pv'] = pivot or (0, 0, 0); return O[name]
 both = lambda poly, kind, **k: [P(poly, kind, mirror=q, **k) for q in (1, -1)]
@@ -275,6 +287,10 @@ add('bas_de_caisse', extra, black)
 def pave(c, d, R_):
     V = np.array([[x, y, z] for x in (-.5, .5) for y in (-.5, .5) for z in (-.5, .5)])*d; F_ = [[1, 3, 7, 5], [0, 1, 3, 2], [4, 5, 7, 6], [0, 1, 5, 4], [2, 3, 7, 6]]; n_ = [(0, 0, 1), (-1, 0, 0), (1, 0, 0), (0, -1, 0), (0, 1, 0)]
     W = np.vstack([V[f] for f in F_]); N = np.repeat(np.array(n_, float), 4, 0); return fix(W@R_.T+c, [[4*i, 4*i+1, 4*i+2, 4*i+3] for i in range(5)], N@R_.T, np.zeros((20, 2)))
+def merge_parts(L):
+    k = 0; F_ = []
+    for p in L: F_ += [[int(i)+k for i in f] for f in p[1]]; k += len(p[0])
+    return np.vstack([p[0] for p in L]), F_, np.vstack([p[2] for p in L]), np.vstack([p[3] for p in L])
 def wheel(q, truck=False):
     Rr, w = .312, .185; h = w/2; pr = [(.205, -h*.80), (.222, -h*.98), (.262, -h*1.06), (.292, -h*.98), (.306, -h*.80)]
     for x in (-.62, -.22, .22, .62): pr += [(Rr, (x-.10)*h), (Rr-.007, (x-.085)*h), (Rr-.007, (x+.085)*h), (Rr, (x+.10)*h)]
@@ -289,10 +305,11 @@ def wheel(q, truck=False):
     for i in range(9):
         a = i/9*2*np.pi; c, s = math.cos(a), math.sin(a); pol = rnd(Polygon([(.085, -.012), (.168, -.036), (.168, .036), (.085, .012)]), .008); holes.append(Polygon([(x*c-y*s, x*s+y*c) for x, y in pol.exterior.coords]))
     if HAYON: holes = [Point(.143*math.cos(a), .143*math.sin(a)).buffer(.0165, 5) for a in ls(0, 2*np.pi, 11)[:-1]]
-    cap = cap.difference(unary_union(holes)); v, f, bd = tri(cap, .02, .010); r = np.hypot(*v.T); f_ = lambda r: h*.80+.012*np.cos(np.clip(r/.2, 0, 1)*np.pi*.5)+.010*np.exp(-((r-.05)/.016)**2)-.016*np.clip((r-.17)/.03, 0, 1)**2
+    cap = cap.difference(unary_union(holes)); v, f, bd = tri(cap, .02, .010); r = np.hypot(*v.T); f_ = lambda r: h*.80+.012*np.cos(np.clip(r/.2, 0, 1)*np.pi*.5)+(0 if HAYON else .010)*np.exp(-((r-.05)/.016)**2)-.016*np.clip((r-.17)/.03, 0, 1)**2
     x = f_(r); dr_ = (f_(r+1e-4)-f_(r-1e-4))/2e-4; N = np.stack([np.ones_like(r), -dr_*v[:, 0]/np.maximum(r, 1e-6), -dr_*v[:, 1]/np.maximum(r, 1e-6)], 1); N /= np.linalg.norm(N, axis=1, keepdims=True)
     V = np.stack([x, v[:, 0], v[:, 1]], 1); k = len(V); V2 = V-[.012, 0, 0]; F_ = [list(t_) for t_ in f]+[[b_, a_, k+a_, k+b_] for a_, b_ in bd]
     capm = fix(np.vstack([V, V2]), F_[:len(f)], np.vstack([N, N]), np.zeros((2*k, 2))); capm = (capm[0], capm[1]+F_[len(f):], capm[2], capm[3])
+    if HAYON: capm = merge_parts([capm, lathe([(.062, h*.80+.006), (.060, h*.80+.020), (.052, h*.80+.027), (.030, h*.80+.030), (.001, h*.80+.031)], 28)])
     disc = [lathe([(.125, -.035), (.125, -.022), (.03, -.022)], 40), lathe([(.03, -.035), (.125, -.035)], 40)]
     S = lambda L: L if q > 0 else [mir(p) for p in L]
     return S(t), S(ri), S([capm]), S(disc)
