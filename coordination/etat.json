@@ -1,5 +1,5 @@
 {
-  "version": 653,
+  "version": 654,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -4305,7 +4305,7 @@
       "titre": "Maquis et grillades ouverts le soir",
       "domaine": "architecture",
       "priorite": 1,
-      "etat": "RESERVEE",
+      "etat": "EN_REVUE",
       "fichiers": [
         "prototypes/ville_3d/maquis/",
         "prototypes/ville_3d/test_maquis.gd",
@@ -4342,8 +4342,11 @@
       ],
       "porteur": "claude",
       "branche": "claude/maquis-du-soir",
-      "expire": "2026-12-27T23:14:56Z",
-      "vu": "2026-12-27T21:44:56Z"
+      "vu": "2026-12-27T22:16:44Z",
+      "sha": "74a094c00ee6d25748b92136e63f6974f1b451c5",
+      "relecture_depuis": "2026-12-27T22:16:44Z",
+      "preuve": "https://github.com/Viny005/ville-vivante/pull/63",
+      "relecteur": "chatgpt"
     },
     "T-209": {
       "titre": "Vraies saisons de Douala activées par défaut",
