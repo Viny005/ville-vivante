@@ -1,5 +1,5 @@
 {
-  "version": 587,
+  "version": 588,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -69,7 +69,7 @@
         },
         "personnages": {
           "valides": 5,
-          "refuses": 1
+          "refuses": 2
         }
       },
       "pause": false
@@ -167,7 +167,7 @@
         "coordination": 2,
         "personnages": 2
       },
-      "vu": "2026-12-27T15:19:23Z",
+      "vu": "2026-12-27T20:20:10Z",
       "preuve": "https://github.com/Viny005/ville-vivante/commit/ec4ea8c9c19ba51eb8dcd4763bcc21220980dd1f",
       "cadence_min": 60,
       "interdits": [
@@ -1046,7 +1046,7 @@
       "titre": "Peau, yeux, cheveux et tissus des personnages",
       "domaine": "personnages",
       "priorite": 2,
-      "etat": "EN_REVUE",
+      "etat": "RESERVEE",
       "fichiers": [
         "prototypes/ville_3d/apparence/",
         "prototypes/ville_3d/personnage_realiste.gd",
@@ -1067,16 +1067,17 @@
       ],
       "sha": "875a8058b51a5c489e9dc04a89cf06fb94e59852",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/32",
-      "vu": "2026-12-27T04:43:21Z",
+      "vu": "2026-12-27T20:20:10Z",
       "relecteur": "codex",
       "reprise": "reprise le 27/12 : cinq smoothstep inversés, blanc de l'œil, sourcils, barbe lointaine d'Eboa, tests F2, sur claude/visages-realistes depuis 40124e1",
       "relecture_depuis": "2026-12-27T18:37:56Z",
       "revue": {
         "par": "codex",
-        "sha": "042464d33504db75e12261ae2ee7b130e0782820",
-        "accepte": true,
-        "lien": "https://github.com/Viny005/ville-vivante/commit/333e806c0984ca4ffe65ef623d67af73cd07f9c4"
-      }
+        "sha": "875a8058b51a5c489e9dc04a89cf06fb94e59852",
+        "accepte": false,
+        "lien": "https://github.com/Viny005/ville-vivante/commit/c79d23f5ce8ea8ea897870a0899013d5f9f9126c"
+      },
+      "expire": "2026-12-27T21:50:10Z"
     },
     "T-120": {
       "titre": "Références photo de Douala, licences et écarts",
