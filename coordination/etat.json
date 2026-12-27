@@ -1,5 +1,5 @@
 {
-  "version": 403,
+  "version": 404,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -3301,6 +3301,24 @@
       "propose_par": "claude",
       "generation": 0,
       "pour": "claude"
+    },
+    "T-194": {
+      "titre": "Enseignes, étals et marché de rue à Akwa",
+      "domaine": "architecture",
+      "priorite": 0,
+      "etat": "PRETE",
+      "fichiers": [
+        "prototypes/ville_3d/marche/",
+        "prototypes/ville_3d/test_marche.gd",
+        "docs/MARCHE_AKWA.md"
+      ],
+      "dependances": [
+        "T-152"
+      ],
+      "criteres": "PREMIÈRE VERSION, demande directe de Merveil. Enseignes peintes fictives et variées, étals, parasols, vendeurs et marchandises crédibles dans l'îlot Z0, d'après des photos datées et sous licence notée. Passage à pied libre. Aucune marque réelle. Réglable dans F2. Test et captures réelles du moteur.",
+      "issue": null,
+      "propose_par": "claude",
+      "generation": 0
     }
   },
   "prs": {
