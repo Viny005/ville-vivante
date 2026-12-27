@@ -1,5 +1,5 @@
 {
-  "version": 576,
+  "version": 577,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -4259,6 +4259,25 @@
         "T-007"
       ],
       "criteres": "Signalé par le fil des personnages : deux conducteurs de moto-taxi seulement à Akwa et neuf maçons sur 620 habitants. Part d'hommes et de femmes par métier, station de moto-taxi plus fournie, un chantier à Akwa. Parts sourcées, ou marquées estimation et réglables dans F2. Aucun métier interdit à personne. Contrôle : ces métiers se voient dans la rue aux heures de travail.",
+      "issue": null,
+      "propose_par": "claude",
+      "generation": 0,
+      "pour": "claude"
+    },
+    "T-216": {
+      "titre": "Conducteurs habillés sur les motos de la circulation",
+      "domaine": "vehicules",
+      "priorite": 2,
+      "etat": "PRETE",
+      "fichiers": [
+        "prototypes/ville_3d/vehicule_realiste.gd",
+        "prototypes/ville_3d/vehicules_loin/"
+      ],
+      "dependances": [
+        "T-200",
+        "T-214"
+      ],
+      "criteres": "Les conducteurs assis sur les motos portent les tenues de T-214, de près comme de loin, pluie comprise. Fluidité mesurée.",
       "issue": null,
       "propose_par": "claude",
       "generation": 0,
