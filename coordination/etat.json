@@ -1,5 +1,5 @@
 {
-  "version": 416,
+  "version": 417,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -2911,7 +2911,7 @@
       "titre": "Finitions de peau et de tissu",
       "domaine": "personnages",
       "priorite": 2,
-      "etat": "VALIDEE",
+      "etat": "EN_REVUE",
       "fichiers": [
         "prototypes/ville_3d/apparence/",
         "prototypes/ville_3d/test_realisme.gd",
@@ -2919,7 +2919,8 @@
         "prototypes/ville_3d/residents/street_cast.gd",
         "prototypes/ville_3d/residents/test_rue.gd",
         "prototypes/ville_3d/modeles/coiffures/",
-        "docs/visuels/personnages-vehicules/"
+        "docs/visuels/personnages-vehicules/costumes-deux-rendus.jpg",
+        "docs/visuels/personnages-vehicules/ombre-cheveux.jpg"
       ],
       "dependances": [
         "T-175"
@@ -2954,6 +2955,14 @@
           ],
           "raison": "Dossier d'images limité aux personnages",
           "le": "2026-12-27T05:35:25Z"
+        },
+        {
+          "par": "claude",
+          "champs": [
+            "fichiers"
+          ],
+          "raison": "Déclarer les deux images réellement ajoutées, pas tout le dossier : il bloquait la #48",
+          "le": "2026-12-27T07:39:42Z"
         }
       ],
       "contributeurs": [
@@ -2962,11 +2971,11 @@
       "porteur": "claude",
       "branche": "claude/finitions-peau-tissu",
       "sha": "21529480522dc12bdd1c74b0ce2f6430058f03d2",
-      "relecture_depuis": "2026-12-27T05:35:28Z",
+      "relecture_depuis": "2026-12-27T07:39:42Z",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/47",
       "vu": "2026-12-27T05:35:28Z",
       "relecteur": "chatgpt",
-      "revue": {
+      "revue_passee": {
         "par": "chatgpt",
         "sha": "21529480522dc12bdd1c74b0ce2f6430058f03d2",
         "accepte": true,
