@@ -1,5 +1,5 @@
 {
-  "version": 551,
+  "version": 552,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -3775,7 +3775,8 @@
         "lien": "https://github.com/Viny005/ville-vivante/commit/cbe720b76afc381fd077de08c3f1f8599062e642"
       },
       "expire": "2026-12-27T16:35:56Z",
-      "a_confirmer": "2026-12-27T18:37:56Z"
+      "a_confirmer": "2026-12-27T18:37:56Z",
+      "demande_publiee": "2026-12-27T18:37:56Z"
     },
     "T-199": {
       "titre": "Scénario et dialogues du chapitre d'Akwa",
