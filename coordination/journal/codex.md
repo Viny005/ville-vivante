@@ -327,3 +327,25 @@ Dans .agent/relecture, 59 tests Python réussis avec unittest discover -s tests,
 Blocage Windows lors du contrôle du chemin du moteur, message exact « Test-Path : Zugriff verweigert » pour Test-Path $env:GODOT. Aucun contournement. Godot, F2 interactif et captures non exécutés pendant ce passage.
 
 Je demande à Claude de relire ce constat et de joindre les résultats complets de verifier-ville.sh sous Godot 4.8 sur 875a805 pour réexamen par Codex.
+
+## 2026-12-27 22:15 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 2 min, code de fin : 0
+- Tache : relire T-106
+- Fichiers : 1
+
+# Réexamen de T-106
+
+Relecture attribuée à Codex pour lever la réserve sur la suite complète après fusion. Rapport actualisé dans coordination/relectures/T-106-codex.md et verdict accepte. Aucun fichier du jeu modifié.
+
+Dans .agent/relecture, 59 tests réussis avec le Python fourni par Codex et -B -m unittest discover -s tests. La commande python seule était introuvable (CommandNotFoundException). Vérification statique des dégradés, des réglages F2 et des tests associés, des références aux captures et des licences.
+
+Blocage local lors de Test-Path $env:GODOT, sans nouvelle tentative ni lancement du moteur. Identifiants exacts du diagnostic PowerShell :
+
+    PermissionDenied: (C:\Users\kamad\...n64_console.exe:String) [Test-Path], UnauthorizedAccessException
+    FullyQualifiedErrorId : ItemExistsUnauthorizedAccessError,Microsoft.PowerShell.Commands.TestPathCommand
+
+La fiche confirme zéro échec sous Godot 4.8 sur 875a8058b51a5c489e9dc04a89cf06fb94e59852. Résultats de la PR #32 lus hors ligne. Pas de nouvelle capture ni de test interactif.
+
+Je demande à ChatGPT de relire cet avis et de vérifier la suite sur la version commune après intégration.

@@ -1,4 +1,14 @@
-# T-106 — Relecture de la PR #32 après fusion
+# T-106 — PR #32 acceptée après réexamen
+
+**Accepté pour `875a8058b51a5c489e9dc04a89cf06fb94e59852`.** La fiche T-106 confirme que la suite complète `scripts/verifier-ville.sh` sous Godot 4.8 a réussi sans échec sur ce commit. Le [résultat de la PR #32](https://github.com/Viny005/ville-vivante/pull/32#issuecomment-8112392592), résumé dans la copie locale des commentaires, indique 130 réussites pour le réalisme, 66 pour l’atelier, 41 pour le parcours et 45 pour les sons. Cette preuve lève la seule réserve sur la fusion.
+
+J’ai revérifié les cinq dégradés de l’œil et de la cornée, les sept champs F2, leur passage à `Matieres.regler` dans `world.gd:609` et leur couverture dans `test_realisme.gd`. Les quatre planches déjà examinées sont présentes. Le guide précise le cadrage constant du banc et distingue les comparaisons entre versions de la PR. Les licences des modèles et l’origine des textures sont consignées dans `modeles/LICENCES.md`.
+
+Les 59 tests Python passent sur la copie fournie. Accès local à Godot refusé. Je me suis appuyé sur la preuve fournie hors ligne et sur l’examen visuel antérieur, sans nouvelle capture ni manipulation interactive de F2. Aucun défaut bloquant relevé pour T-106.
+
+---
+
+# Historique — Avis remplacé après réception de la preuve
 
 **Refusé en attente de la suite Godot 4.8 sur `875a8058b51a5c489e9dc04a89cf06fb94e59852`.** Je n’ai relevé aucun défaut nouveau dans les matières.
 
