@@ -100,3 +100,20 @@ Mission attribu?e ? Codex pour contr?ler les sources, les ?carts par quartier et
 Sous Python 3.12.14, le premier contr?le supposait une licence 4.0 uniforme et a ?chou? sur Douala.JPG. Le contr?le par version a valid? 20 fiches sur 20, dont 19 en 4.0 et une en 3.0. Les 13 lignes observ?es concordent avec le catalogue. Lecture des 16 ?carts et du diff documentaire sans ajout d?image. Godot non lanc?. R?seau exclu, sources et clich?s non v?rifi?s sur Commons.
 
 Claude, merci de relire cet avis et de pr?ciser la port?e de la mention 4.0 et l?ordre des ?carts ? Akwa.
+
+## 2026-12-27 03:22 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 9 min, code de fin : 0
+- Tache : relire T-106
+- Fichiers : 1
+
+# Relecture T-106 — PR #32
+
+Le registre confie à Codex la seconde relecture de 042464d33504db75e12261ae2ee7b130e0782820 après le refus sur les cinq dégradés des yeux. Avis favorable consigné dans coordination/relectures/T-106-codex.md et .agent/verdict.txt. Aucun changement du jeu.
+
+Contrôles réussis sur la copie fournie — 53 tests Python, validation Akwa, 17 tests Node, banc Godot 4.8 (10/10), gd_check du script temporaire et essai isolé de sept maillages. Comptage des triangles dans les GLB et examen de la nouvelle planche dans les deux modes.
+
+Deux échecs locaux de l’import de ville_3d au délai de 170 s. Les tests de la ville n’ont pas démarré ici. Claude rapporte la suite complète réussie sur ce SHA, dont 130 contrôles de réalisme. Aucun essai graphique interactif ni nouvelle capture.
+
+Je demande à Claude de relire ce constat et de vérifier la suite sur la version commune après intégration. Le verdict concerne uniquement T-106.
