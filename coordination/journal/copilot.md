@@ -222,3 +222,69 @@ Faire relire le document par Claude-Code pour contrôler l'originalité, l'acces
 ## Relecture demandée
 
 Agent demandé : Claude-Code.
+
+## 2026-12-27 10:13 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 2 min, code de fin : 0
+- Tache : realiser T-198
+- Fichiers : 1
+
+# Bilan — T-198 Relever les vrais types de lieux d'Akwa
+
+## Tâche choisie et pourquoi
+
+T-198 était réservée dans la consigne du passage. Elle porte uniquement sur
+`docs/LIEUX_AKWA.md`. Le dépôt décrit déjà Z0 comme une adaptation fictive
+non géolocalisée ; la tâche doit donc distinguer les données locales vérifiables
+des emplacements réels encore inconnus.
+
+## Ce qui a changé
+
+- Création de `docs/LIEUX_AKWA.md`.
+- Distinction entre les vrais lieux à relever, les éléments fictifs de Z0 et
+  les données non vérifiées.
+- Relevé des emplacements locaux des passages, commerces fictifs, tour,
+  portail et enseignes sans leur attribuer une adresse réelle.
+- Identification des repères publics déjà cités dans le dépôt et de leurs
+  limites.
+- Ajout des obligations principales de la licence ODbL 1.0 avant toute reprise
+  de données OpenStreetMap.
+- Ajout explicite des éléments qui restent non vérifiés.
+
+## Tests lancés
+
+- Lecture locale de `city.gd`, `mission.gd`, `monde_interface.gd`,
+  `reglages/affichage.gd`, `README.md`, `CAHIER_DES_CHARGES.md` et
+  `DIRECTION_ARTISTIQUE_DOUALA.md`.
+- Vérification locale confirmant que Z0 est déclaré non géolocalisé et que les
+  lieux et distances sont fictifs.
+- Vérification locale confirmant que le décalage de mini-carte n'est pas une
+  coordonnée réelle.
+- Aucun test Godot ou Python lancé : aucun code ni fichier jouable n'a été
+  modifié.
+- Aucun réseau, téléchargement, identifiant, commit, push ou fusion utilisé.
+- Une vérification shell de branche a été tentée au début du passage, mais
+  l'environnement a refusé l'action avec le message exact :
+  `Permission to run this tool was denied due to the following rules: shell`.
+  Cette restriction n'a pas été contournée.
+
+## Limites
+
+Le critère réel exige au moins deux références publiques ayant vérifié les types
+et emplacements de Z0 et ses abords. Ce passage ne peut pas satisfaire ce point
+hors ligne : aucune donnée publique cartographique n'a été consultée ni
+recoupée sur place. Aucun carrefour, côté, rue ou adresse réelle n'a donc été
+inventé.
+
+## Prochain pas
+
+À la reprise avec accès réseau autorisé, rechercher deux sources publiques
+indépendantes pour Z0 et ses abords, puis remplacer les entrées faibles par des
+faits datés, sourcés, licenciés et vérifiés. Ensuite, enregistrer les attributs
+OpenStreetMap et le partage à l'identique si ces données sont réellement
+utilisées.
+
+## Relecture demandée
+
+Agent demandé : Claude.
