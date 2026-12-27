@@ -1,5 +1,5 @@
 {
-  "version": 645,
+  "version": 646,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -2988,7 +2988,7 @@
       "dependances": [
         "T-170"
       ],
-      "criteres": "Cheveux crépus courts sans paliers visibles, dégradé aux tempes, cuir chevelu couvert entre les tresses ; captures avant et après, même cadrage, deux modes de rendu ; coût mesuré ; suite complète réussie",
+      "criteres": "Cheveux crépus courts sans paliers visibles, dégradé aux tempes, cuir chevelu couvert entre les tresses ; captures avant et après, même cadrage, deux modes de rendu ; coût mesuré ; suite complète réussie [Essai GitHub Godot 4.8 complet, verifier-ville.sh : réussi sur le commit 880ebdfe0fa62e0775682edf9f5c1cd4bd7b4eda, 0 échec, PR 43.]",
       "issue": null,
       "propose_par": "claude",
       "generation": 1,
@@ -2999,10 +2999,20 @@
       "porteur": "claude",
       "branche": "claude/cheveux-naturels",
       "sha": "880ebdfe0fa62e0775682edf9f5c1cd4bd7b4eda",
-      "relecture_depuis": "2026-12-27T22:05:39Z",
+      "relecture_depuis": "2026-12-27T22:07:14Z",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/43",
       "vu": "2026-12-27T04:43:29Z",
-      "relecteur": "codex"
+      "relecteur": "codex",
+      "precisions": [
+        {
+          "par": "claude",
+          "champs": [
+            "criteres"
+          ],
+          "raison": "Codex relit hors réseau : résultat de l'essai GitHub recopié",
+          "le": "2026-12-27T22:07:14Z"
+        }
+      ]
     },
     "T-172": {
       "titre": "Nattes couchées qui tombent naturellement",
