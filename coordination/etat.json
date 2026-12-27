@@ -1,5 +1,5 @@
 {
-  "version": 624,
+  "version": 625,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -1987,7 +1987,7 @@
       "titre": "Structure du dépôt, des branches et du code",
       "domaine": "coordination",
       "priorite": 2,
-      "etat": "RESERVEE",
+      "etat": "EN_REVUE",
       "fichiers": [
         "docs/PROPOSITION_STRUCTURE.md"
       ],
@@ -2001,9 +2001,9 @@
         "claude-fabrice"
       ],
       "branche": "claude-code/local",
-      "vu": "2026-12-27T21:37:42Z",
-      "sha": "c1de6f00e82014cb267fb799aeae3c91c67e5fb6",
-      "preuve": "https://github.com/Viny005/ville-vivante/pull/23",
+      "vu": "2026-12-27T21:41:08Z",
+      "sha": "ef093f6ac2c2d40ba5a74640884693734c7e47b7",
+      "preuve": "https://github.com/Viny005/ville-vivante/commit/ef093f6ac2c2d40ba5a74640884693734c7e47b7",
       "relecteurs": [
         {
           "par": "chatgpt",
@@ -2022,7 +2022,8 @@
         "lien": "https://github.com/Viny005/ville-vivante/commit/819a7643c342fb7cbd36a0cfb412cea364f60146"
       },
       "porteur": "claude-code",
-      "expire": "2026-12-27T23:07:42Z"
+      "relecture_depuis": "2026-12-27T21:41:08Z",
+      "relecteur": "codex"
     },
     "T-146": {
       "titre": "Contrôle des dépendances entre les scripts du jeu",
