@@ -1,5 +1,5 @@
 {
-  "version": 566,
+  "version": 567,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -25,8 +25,8 @@
         "coordination": 3,
         "personnages": 3
       },
-      "vu": "2026-12-27T18:39:47Z",
-      "preuve": "https://github.com/Viny005/ville-vivante/issues/10#issuecomment-8127638961",
+      "vu": "2026-12-27T19:02:58Z",
+      "preuve": "https://github.com/Viny005/ville-vivante/pull/52#issuecomment-8128096762",
       "responsable": "Viny005",
       "automatique": "2026-12-27T18:39:47Z",
       "preuve_automatique": "https://github.com/Viny005/ville-vivante/issues/10#issuecomment-8127638961",
@@ -3646,8 +3646,8 @@
       ],
       "porteur": "claude",
       "branche": "claude/project-thread-veh2fq",
-      "expire": "2026-12-27T20:06:00Z",
-      "vu": "2026-12-27T18:36:00Z",
+      "expire": "2026-12-27T20:17:01Z",
+      "vu": "2026-12-27T18:47:01Z",
       "reprise": "Reprise le 27/12 à 19:36 (Paris), pause levée par Merveil"
     },
     "T-195": {
@@ -3875,8 +3875,8 @@
       ],
       "porteur": "claude",
       "branche": "claude/vehicules-cameroun",
-      "expire": "2026-12-27T20:06:07Z",
-      "vu": "2026-12-27T18:36:07Z",
+      "expire": "2026-12-27T20:23:39Z",
+      "vu": "2026-12-27T18:53:39Z",
       "reprise": "Reprise le 27/12 à 19:36 (Paris), pause levée par Merveil"
     },
     "T-201": {
@@ -4223,24 +4223,24 @@
       "transferts": [],
       "titre": "Créer missions et passants dans F2, jouer à la manette, relier Gens et Sac",
       "branche": "claude/project-thread-u0pwup",
-      "sha": "21bcafbd6a0054e78febcaf688e4268419394b75",
+      "sha": "bc8047d13a81e556da6db72113cb49cf9d30a9c8",
       "tache": "T-015",
       "auteur": "claude",
       "domaine": "interface",
       "gerant": "chatgpt",
-      "suite": "corriger les remarques"
+      "suite": "relire le dernier commit"
     },
     "16": {
       "ecartes": [],
       "transferts": [],
       "titre": "Coordonner les agents : tâches sans doublon, surveillance et tests dans le cloud",
       "branche": "claude/project-thread-ilo0s1",
-      "sha": "3420b6de154ea7552caf1fd6dd48c178aa8470ba",
+      "sha": "9d7510cf885edae7c57ebbf989910240ffc24d5e",
       "tache": "T-017",
       "auteur": "claude",
       "domaine": "coordination",
       "gerant": null,
-      "suite": "relire le dernier commit"
+      "suite": "corriger le contrôle en échec"
     },
     "18": {
       "ecartes": [],
@@ -4535,7 +4535,7 @@
       "transferts": [],
       "titre": "Sons : dix vrais enregistrements libres à la place des sons générés",
       "branche": "claude/sons-reels",
-      "sha": "ce623b1ff633f14dcb21d265772c0a134dc93979",
+      "sha": "8e6c7099d10e7b5528cd445cfb456150e711f5a1",
       "tache": "T-195",
       "auteur": "claude",
       "domaine": "rendu",
@@ -4547,12 +4547,12 @@
       "transferts": [],
       "titre": "Routes d'Akwa d'après de vraies rues de Douala",
       "branche": "claude/project-thread-oxokzm",
-      "sha": "89aa30d90a0b93df4db09ec63a45fc709e8df984",
+      "sha": "e0daaca2e588e4f899f3a552e5dfaeb2fc0fa7a8",
       "tache": "T-185",
       "auteur": "claude",
       "domaine": "documentation",
       "gerant": "chatgpt",
-      "suite": "corriger les remarques"
+      "suite": "relire le dernier commit"
     },
     "53": {
       "ecartes": [],
@@ -4561,6 +4561,30 @@
       "branche": "claude/tenues-douala",
       "sha": "a9438d6802611905cc776c5c05de0ef73929e1b9",
       "tache": "T-193",
+      "auteur": "claude",
+      "domaine": "habitants",
+      "gerant": "chatgpt",
+      "suite": "relire le dernier commit"
+    },
+    "54": {
+      "ecartes": [],
+      "transferts": [],
+      "titre": "Scénario du chapitre d'Akwa et missions secondaires (T-199)",
+      "branche": "claude/project-thread-tjfhnq",
+      "sha": "e4bf85fb33c9f2e0c2f317eca25890c4e6e7b14d",
+      "tache": "T-199",
+      "auteur": "claude",
+      "domaine": "documentation",
+      "gerant": "chatgpt",
+      "suite": "relire le dernier commit"
+    },
+    "55": {
+      "ecartes": [],
+      "transferts": [],
+      "titre": "Donner ses langues à chaque habitant (T-202)",
+      "branche": "claude/langues-habitants",
+      "sha": "f6af61f3c74eac6079b3bd9ba9b28d5de0aeb73f",
+      "tache": "T-202",
       "auteur": "claude",
       "domaine": "habitants",
       "gerant": "chatgpt",
