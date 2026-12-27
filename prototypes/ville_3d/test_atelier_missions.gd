@@ -2,6 +2,7 @@ extends SceneTree
 ## Missions et passants créés dans F2, manette, gens et sac, dans la vraie scène.
 const Schema = preload("res://reglages/schema.gd")
 const Config = preload("res://game_config.gd")
+const Akwa = preload("res://chapitre/akwa.gd")
 const VV = preload("res://interface/style.gd")
 var passed := 0
 var failed := 0
@@ -72,6 +73,8 @@ func run() -> void:
     world = load("res://main.tscn").instantiate()
     root.add_child(world)
     await frames(10)
+    # Le chapitre d'Akwa a son propre test : ici, les missions de l'atelier seules.
+    await edit(func(d): d.modules = Akwa.sans(d.modules))
     await livree()
     await passants()
     await creee()
@@ -271,7 +274,7 @@ func refus() -> void:
         var refuse: bool = not c.apply(x) and c.data==avant
         check(refuse and (faux[2].is_empty() or c.last_error_path==faux[2]),"refusé : "+faux[0]+" ("+c.last_error+")")
     var ancien: Dictionary = avant.duplicate(true)
-    for cle in ["missions","objets","relations","manette"]:
+    for cle in ["chapitre","missions","objets","relations","manette"]:
         ancien.modules.erase(cle)
     for p in ancien.modules.passants.personnes:
         for k in ["modele","trottoir","cote","debut","fin"]:
@@ -279,7 +282,7 @@ func refus() -> void:
     for q in ancien.modules.passants.conversations:
         for k in ["a","b","trottoir","z"]:
             q.erase(k)
-    check(c.apply(ancien) and c.data.modules.passants.personnes[0].debut==-42.0 and c.data.modules.missions.missions.size()==1,"un profil d'avant est repris, avec les nouveautés par défaut")
+    check(c.apply(ancien) and c.data.modules.passants.personnes[0].debut==-42.0 and c.data.modules.missions.missions.size()==1+Akwa.missions().size(),"un profil d'avant est repris, avec les nouveautés par défaut")
 
 func sac() -> void:
     while world.player_index!=0:

@@ -178,6 +178,7 @@ func _jouer_manette(delta: float) -> void:
 
 ## Fait sonner l'appel suivant quand le protagoniste est libre.
 func actualiser_missions() -> void:
+    chapitre.suivre(missions,mission,conditions,game_minute())
     var perdu: bool = mission.stage=="incoming" and not missions.ouverte(mission,player_index,game_minute())
     if (phone_open or _annonce_reste>0.0) and not perdu:
         return
@@ -256,6 +257,11 @@ func action_use() -> void:
             if corps!=null:
                 pedestrians.begin_callout(corps,actor().global_position,4.0)
         mission.replique = {}
+        if "parcours" in mission and mission.parcours.size()!=pas:
+            var attente: int = chapitre.attente(mission,mission.parcours[-1])
+            if attente>0:
+                _passer_le_temps(attente)
+                _annoncer("%d minutes plus tard" % attente,"Les costumes sont finis.",true)
         # Une mission créée montre ses réponses ; « Je suis devant » laisse ouvrir le téléphone.
         if mission.stage=="choice" and "parcours" in mission:
             phone_open = true
@@ -273,6 +279,9 @@ func _compter_mission() -> void:
     if mission.stage!="completed" or _finies.has(mission):
         return
     _finies[mission] = true
+    var fin: Array = chapitre.annonce(mission)
+    if not fin.is_empty():
+        _annoncer(fin[0],fin[1],true)
     if mission.reward>0:
         argent.emit(mission.owner,mission.reward,mission.textes.titre)
     var aides := {}
@@ -308,12 +317,16 @@ func _demande(action: String, valeur: Variant) -> void:
     depenses[player_index] += int(offre.cout_fcfa)
     if int(offre.cout_fcfa)>0:
         argent.emit(player_index,-int(offre.cout_fcfa),DEMARCHES[valeur])
-    clock_anchor_minute += int(offre.duree_min)
-    lighting_minute = -1
-    update_daylight()
+    _passer_le_temps(int(offre.duree_min))
     _annoncer("C'est réglé" if int(offre.niveau_final)==0 else "Tu as fait un pas","%s. %s" % [DEMARCHES[valeur],"Tu peux repartir." if int(offre.niveau_final)==0 else "Reste calme pour la suite."],true)
     _fermer_menu()
     update_hud()
+
+func _passer_le_temps(minutes: int) -> void:
+    if minutes>0:
+        clock_anchor_minute += minutes
+        lighting_minute = -1
+        update_daylight()
 
 func _fermer_menu() -> void:
     ui.fermer()

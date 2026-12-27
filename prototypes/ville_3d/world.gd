@@ -4,6 +4,8 @@ extends Node3D
 const Person = preload("res://player.gd")
 const Errand = preload("res://mission.gd")
 const Missions = preload("res://missions.gd")
+const Chapitre = preload("res://chapitre/suite.gd")
+var chapitre = Chapitre.new()
 const Inventaire = preload("res://inventaire.gd")
 const Relations = preload("res://relations.gd")
 const FootTraffic = preload("res://pedestrians.gd")
@@ -636,7 +638,8 @@ func apply_modules() -> void:
     pedestrians.regler(m.passants)
     inventaire.regler(m.objets)
     relations.regler(m.relations)
-    missions.regler(m.mission,m.missions)
+    chapitre.regler(m.chapitre)
+    missions.regler(m.mission,chapitre.proposer(m.missions))
     if not missions.liste.has(mission):
         mission = missions.liste[0]
     traffic.regler(m.vehicules,everyone())
