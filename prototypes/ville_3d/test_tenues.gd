@@ -2,6 +2,7 @@ extends SceneTree
 ## Tenues : qui porte quoi, stabilité, voisins différents, réglages F2 et modèles habillés.
 ## godot --headless --fixed-fps 60 --path prototypes/ville_3d --script test_tenues.gd
 const GardeRobe = preload("res://apparence/garde_robe.gd")
+const Accessoires = preload("res://apparence/accessoires.gd")
 const Matieres = preload("res://apparence/matieres.gd")
 const Visuels = preload("res://reglages_visuels.gd")
 const Realiste = preload("res://personnage_realiste.gd")
@@ -25,6 +26,7 @@ func check(vrai: bool, quoi: String) -> void:
 func run() -> void:
     _regles()
     _modeles()
+    _accessoires()
     await _rue()
     print("Tenues : %d contrôles, %d échec(s)" % [controles,echecs])
     quit(1 if echecs>0 else 0)
@@ -66,6 +68,57 @@ func _modeles() -> void:
                     check(maille.get_surface_override_material(0) is ShaderMaterial,"%s : tissu détaillé sur %s" % [modele,maille.name])
         check(p.allegee,modele+" : figure éloignée")
         p.free()
+
+func _accessoires() -> void:
+    var tenues := GardeRobe.defaults()
+    for metier in ["macon","docker","mototaxi"]:
+        for corps in ["f","h"]:
+            for id in 2:
+                var modele := GardeRobe.choisir(_qui(corps,30,metier,id),tenues)
+                var pieces: Array = ["blouson"] if metier=="mototaxi" else ["gilet","casque","bottes"]
+                check(pieces.all(func(p): return Accessoires.existe(modele,p)),"%s : pièces taillées pour %s" % [metier,modele])
+    var macon := _qui("h",30,"macon",4)
+    check(Accessoires.choisir(macon,false,false)==["gilet","casque","bottes"],"chantier équipé en semaine")
+    check(Accessoires.choisir(macon,true,false).is_empty(),"pas de casque le dimanche")
+    check(range(40).all(func(i): return not "impermeable" in Accessoires.choisir(_qui("h",30,"macon",i),false,false)),"pas d'imperméable au sec")
+    var couverts := range(100).filter(func(i): return "impermeable" in Accessoires.choisir(_qui("h",30,"taxi",i),false,true)).size()
+    check(couverts>50 and couverts<90,"sous la pluie, beaucoup d'imperméables mais pas tous : %d" % couverts)
+    check(Accessoires.choisir(_qui("f",12,"eleve",3),false,true).is_empty(),"aucune pièce d'adulte sur un mineur")
+    for fichier in DirAccess.get_files_at("res://apparence/accessoires"):
+        var maille: ArrayMesh = load("res://apparence/accessoires/"+fichier)
+        var attaches: Skin = maille.get_meta("attaches")
+        check(attaches!=null and attaches.get_bind_count()>0 and maille.get_aabb().size.y<2.2,"pièce attachée au squelette : "+fichier)
+    var p: Node3D = Realiste.new()
+    root.add_child(p)
+    p.installer("passante_nadine")
+    p.varier(3)
+    var sac: MeshInstance3D = p.squelette.find_children("*_sac","MeshInstance3D",true,false)[0]
+    p.equiper(["gilet","casque","bottes"])
+    check(p.accessoires==["gilet","casque","bottes"] and sac.layers==0,"équipée, sac posé")
+    p.equiper(["impermeable"])
+    check(p.squelette.get_children().filter(func(n): return n.has_meta("accessoire")).size()==1,"l'imperméable remplace le reste")
+    p.equiper([])
+    check(p.accessoires.is_empty() and sac.layers==1,"tenue d'origine retrouvée")
+    p.free()
+
+## L'averse commence puis s'arrête : on met l'imperméable, puis on l'enlève.
+func _averse(rue: Node) -> void:
+    var portent := func() -> int: return rue.cast.values().filter(func(a): return "impermeable" in a.body.realiste.accessoires).size()
+    var passer := func(pluie: float) -> void:
+        rue.sim.set_rain(pluie)
+        for id in rue.cast:
+            rue._show_props(id,true)
+    passer.call(0.0)
+    check(portent.call()==0,"rue sèche, aucun imperméable")
+    passer.call(.9)
+    var mouilles: int = portent.call()
+    check(mouilles>0,"averse : %d imperméables" % mouilles)
+    for id in rue.cast:
+        check(not (rue._umbrella_open(id) and "impermeable" in rue.cast[id].body.realiste.accessoires),"parapluie ou imperméable, pas les deux")
+    passer.call(.1)
+    check(portent.call()==mouilles,"on le garde tant qu'il bruine")
+    passer.call(0.0)
+    check(portent.call()==0,"la pluie finie, on l'enlève")
 
 func _rue() -> void:
     var world: Node = load(ProjectSettings.get_setting("application/run/main_scene")).instantiate()
@@ -109,4 +162,5 @@ func _rue() -> void:
         print("  jour %d : %s" % [jour,compte])
     check(vues.size()>=9,"au moins neuf tenues vues dans la semaine (%d)" % vues.size())
     check(plus<=4,"jamais plus de quatre fois la même tenue (%d)" % plus)
+    _averse(rue)
     world.free()

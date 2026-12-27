@@ -8,6 +8,7 @@ const Pricing = preload("res://residents/pricing.gd")
 const Simulation = preload("res://residents/resident_sim.gd")
 const Props = preload("res://residents/street_props.gd")
 const Matieres = preload("res://apparence/matieres.gd")
+const Accessoires = preload("res://apparence/accessoires.gd")
 const GardeRobe = preload("res://apparence/garde_robe.gd")
 const EDGE := 79.0
 const WALK_X := 6.35            # bande libre du trottoir
@@ -213,6 +214,13 @@ static func modele_pour(r: Dictionary, dimanche: bool = false) -> String:
 
 func _tenue(id: int) -> String:
     return modele_pour(sim.resident(id), Simulation.day_kind(floori(_minute/float(Simulation.DAY))) == "dimanche")
+
+## L'imperméable se met sous l'averse et se garde jusqu'à ce qu'il ne pleuve presque plus.
+func _pieces(id: int, parapluie: bool) -> Array[String]:
+    var actor: Dictionary = cast[id]
+    var seuil: float = .03 if actor.get("mouille", false) else .20
+    actor.mouille = sim.rain > seuil and not parapluie
+    return Accessoires.choisir(sim.resident(id), Simulation.day_kind(floori(_minute/float(Simulation.DAY))) == "dimanche", actor.mouille)
 
 ## Quelqu'un porte déjà cette tenue dans la rue.
 func _meme_tenue(id: int) -> bool:
@@ -466,6 +474,8 @@ func _show_props(id: int, still: bool) -> void:
             var up := (top-hand).normalized()
             actor.parapluie.global_transform = Transform3D(Basis(Quaternion(Vector3.UP, up)), top-up*Props.CANOPY)
             Props.fit_shaft(actor.parapluie, top.distance_to(hand))
+    if body.realiste != null:
+        body.realiste.equiper(_pieces(id, open))
     # Le téléphone n'apparaît qu'avec le geste, donc jamais avec le parapluie.
     var calling: bool = body.geste_continu == GESTES.telephone and not open
     body.phone.visible = calling
