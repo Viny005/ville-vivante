@@ -1,5 +1,5 @@
 {
-  "version": 428,
+  "version": 429,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -3376,7 +3376,7 @@
       "titre": "Enseignes, étals et marché de rue à Akwa",
       "domaine": "architecture",
       "priorite": 0,
-      "etat": "PRETE",
+      "etat": "RESERVEE",
       "fichiers": [
         "prototypes/ville_3d/marche/",
         "prototypes/ville_3d/test_marche.gd",
@@ -3388,7 +3388,7 @@
       "criteres": "PREMIÈRE VERSION, demande directe de Merveil. Enseignes peintes originales et variées, étals, parasols, vendeurs et marchandises crédibles dans l'îlot Z0, d'après des photos datées et sous licence notée. Types de commerces placés selon le relevé T-198, lieux fictifs indiqués comme tels. Passage à pied libre. Aucune marque réelle. Réglable dans F2. Test et captures réelles du moteur.",
       "issue": null,
       "propose_par": "claude",
-      "generation": 0,
+      "generation": 1,
       "precisions": [
         {
           "par": "claude",
@@ -3398,7 +3398,14 @@
           "raison": "Exigence de Merveil transmise par ChatGPT, commentaire 8115173096",
           "le": "2026-12-27T07:48:55Z"
         }
-      ]
+      ],
+      "contributeurs": [
+        "claude"
+      ],
+      "porteur": "claude",
+      "branche": "claude/project-thread-veh2fq",
+      "expire": "2026-12-27T09:30:27Z",
+      "vu": "2026-12-27T08:00:27Z"
     },
     "T-195": {
       "titre": "Remplacer les sons générés par de vrais enregistrements libres",
