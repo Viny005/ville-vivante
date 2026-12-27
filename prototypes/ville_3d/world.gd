@@ -165,7 +165,7 @@ func update_detail() -> void:
 
 const PORTEE_REGARD := 3.6
 
-## Chaque personne proche regarde la plus proche des autres : le protagoniste
+## Chaque personne regarde son interlocuteur, sinon la plus proche des autres : le protagoniste
 ## croise ainsi le regard des passants. Aucune décision sociale n'en dépend.
 func croiser_regards() -> void:
     var presents: Array = []
@@ -180,6 +180,8 @@ func croiser_regards() -> void:
             if autre!=body and ecart<portee:
                 portee = ecart
                 proche = autre
+        if is_instance_valid(body.interlocuteur) and body.interlocuteur in presents and body.global_position.distance_to(body.interlocuteur.global_position)<PORTEE_REGARD:
+            proche = body.interlocuteur
         body.realiste.regarder(proche.realiste.hauteur_yeux() if proche!=null else null)
 
 func setup_inputs() -> void:

@@ -12,6 +12,7 @@ var stature := 1.0   ## enfants plus jeunes que leur modèle
 var graine := 0   ## distingue deux habitants qui partagent un modèle
 ## Geste continu à l'arrêt (« Conversation » pour un groupe), puis geste bref.
 var geste_continu := &"Repos"
+var interlocuteur: Node3D   ## personne avec qui celle-ci parle, sinon null
 var _geste_bref := &""
 var porte_charge := false   ## bassine sur la tête, modèle détaillé seulement
 var _geste_reste := 0.0
@@ -462,5 +463,6 @@ func drive(input: Vector2, camera_yaw: float, running: bool, delta: float, phone
     if realiste!=null and realiste.visible:
         realiste.rotation.y = figure.rotation.y
         realiste.porter(porte_charge)
+        realiste.partenaire = interlocuteur.realiste if is_instance_valid(interlocuteur) else null
         realiste.suivre(pace,_geste_bref if _geste_reste>0.0 else geste_continu,
             not condition.can_run(),condition.state()==Condition.State.NEEDS_HELP,using_phone)

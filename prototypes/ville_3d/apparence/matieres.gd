@@ -77,7 +77,9 @@ static func _pour(origine: BaseMaterial3D) -> ShaderMaterial:
     elif nom.ends_with("_cheveux") and not "_afro" in nom or nom.ends_with("_sourcils"):
         m.shader = CHEVEUX
         m.set_shader_parameter("etirement",0.0 if nom.ends_with("_sourcils") else .45)
-        m.set_shader_parameter("decoupe",.26 if nom.ends_with("_sourcils") else .38)
+        # Forward+ adoucit le bord des poils et les amincit, Compatibility le coupe net.
+        var fin := .30 if RenderingServer.get_current_rendering_method()=="forward_plus" else .42
+        m.set_shader_parameter("decoupe",fin if nom.ends_with("_sourcils") else .38)
     else:
         var genre := _tissu(nom)
         if genre.is_empty():

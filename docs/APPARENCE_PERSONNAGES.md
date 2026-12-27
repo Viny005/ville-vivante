@@ -16,6 +16,11 @@ Vraie rue du jeu en mode Compatibility, passants placés pour la photo, expositi
 L'ombre de la paupière suit la tête quand elle penche. Le reflet du ciel, lui, reste orienté vers le ciel. Lumière du
 banc volontairement forte sur cette image. « Avant » y désigne la première version de cette même pull request.
 
+![Yeux dans les deux modes de rendu](visuels/personnages-vehicules/yeux-deux-modes.jpg)
+
+Même banc, version précédente de cette pull request puis version actuelle. En mode Compatibility, l'iris était noir et le blanc
+trop clair : ce mode calcule sur les couleurs affichées, Forward+ sur la lumière réelle. `oeil.gdshader` tient compte des deux.
+
 | Élément | Avant | Maintenant |
 |---|---|---|
 | Sourcils, chignon | Formes noires pleines : la transparence des poils était perdue à la fabrication | Poils découpés, peau légèrement ombrée dessous |
@@ -28,7 +33,7 @@ banc volontairement forte sur cette image. « Avant » y désigne la première v
   matière inconnue garde son aspect d'origine.
 - Chaque matière est créée une seule fois et partagée par tous les personnages identiques.
 - Au-delà de 8 m (réglable dans F2), dents, langue et cils ne sont plus dessinés, et une barbe allégée (dix fois moins de
-  poils, plus larges) remplace la barbe complète.
+  poils, plus larges ; quatre fois moins pour une barbe grise, qui sinon disparaîtrait) remplace la barbe complète.
 - Les pores et les fils s'effacent dès qu'ils sont plus fins qu'un pixel, pour éviter le moirage.
 - Fabrication : `tools/modeles/grains.py` (textures), `poils.py` (barbes), `char.py` et `cast.py` (modèles).
 

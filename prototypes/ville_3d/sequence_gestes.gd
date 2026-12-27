@@ -40,6 +40,8 @@ func preparer() -> void:
         personne.geste_continu = &"Repos"
         personne.active = true
         personne.montrer_detail(true)
+    arrivante.interlocuteur = attend
+    attend.interlocuteur = arrivante
     arrivante.position = LIEU+Vector3(0,0,8.2)
     attend.position = LIEU
     attend.direction = PI*.62

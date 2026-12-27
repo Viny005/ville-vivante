@@ -37,9 +37,11 @@ var _demande: StringName
 ## taille, la carnation et les couleurs. 0 : le modèle tel quel.
 var graine := 0
 var stature := 1.0
-## Uniforme scolaire : mêmes couleurs pour tous.
-const UNIFORMES := ["junior_ecolier","mireille_ecoliere","lyceen_boris","lyceenne_aicha"]
+## Uniforme scolaire ou de patrouille : mêmes couleurs pour tous.
+const UNIFORMES := ["junior_ecolier","mireille_ecoliere","lyceen_boris","lyceenne_aicha","patrouille_femme","patrouille_homme"]
 var _nom := ""
+var partenaire: Node3D   ## autre personnage détaillé avec qui celui-ci converse
+var _geste := &""   ## geste demandé par le jeu, avant le tour de parole
 var _ecoute := 0.0   ## retombe vite dès que la conversation s'arrête
 const TOUR := 5.5   ## durée d'un tour de parole, en secondes
 var _lit := false   ## téléphone en main : le regard y descend
@@ -96,6 +98,7 @@ func varier(nouvelle: int) -> void:
     if _nom in UNIFORMES:
         reglages[&"virage"] = 0.0
         reglages[&"passe"] = 0.0
+        reglages[&"clarte"] = 1.0
     for maille: MeshInstance3D in squelette.find_children("*","MeshInstance3D",true,false):
         for nom: StringName in reglages:
             maille.set_instance_shader_parameter(nom,reglages[nom])
@@ -133,6 +136,7 @@ func suivre(vitesse: float, geste: StringName, blesse: bool, secours: bool, au_t
     bras_telephone.cible = 1.0 if au_telephone else 0.0
     telephone.visible = au_telephone
     _lit = au_telephone and not secours
+    _geste = geste if vitesse<.08 and not secours else &""
     if secours:
         jouer(&"Besoin_de_secours",.4)
         exprimer(&"douleur",.7)
@@ -169,14 +173,15 @@ func regarder(point: Variant) -> void:
     # Une charge sur la tête garde la nuque droite.
     regard.cible = null if _charge else telephone.global_position if _lit else point
 
-## Deux personnes face à face se répondent sans se coordonner : elles lisent la
-## même horloge, décalée selon l'endroit, et leur position départage les rôles.
-func a_la_parole() -> bool:
-    if regard.cible==null or _lit:
+## Deux interlocuteurs se répondent sans se coordonner : ils lisent la même
+## horloge et leur numéro départage les rôles, quelle que soit la personne
+## regardée. Sans interlocuteur en conversation, la personne garde la parole.
+func a_la_parole(instant := float(Engine.get_physics_frames())/Engine.physics_ticks_per_second) -> bool:
+    if _lit or not is_instance_valid(partenaire) or partenaire._geste!=&"Conversation" or partenaire._lit:
         return true
-    var ici := global_position.x+global_position.z*1.7
-    var la: float = regard.cible.x+regard.cible.z*1.7
-    var tour := floori(float(Engine.get_physics_frames())/Engine.physics_ticks_per_second/TOUR+(ici+la)*.13)
+    var ici := get_instance_id()
+    var la := partenaire.get_instance_id()
+    var tour := floori(instant/TOUR+float((ici^la)%97)*.13)
     return posmod(tour,2)==(0 if ici<la else 1)
 
 ## Bassine de marchandises portée sur la tête.

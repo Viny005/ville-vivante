@@ -113,6 +113,13 @@ func _mate(id: int) -> int:
             return other
     return -1
 
+## Avec qui cette personne parle : l'ami croisé en chemin, sinon le partenaire du lieu.
+func _interlocuteur(id: int) -> Node3D:
+    var autre: int = _mate(id) if cast[id].reste == 0.0 else cast[id].ami if cast[id].reaction == "discuter" else -1
+    if not cast.has(autre) or _flat(cast[autre].body.position, cast[id].body.position) >= 2.2:
+        return null
+    return cast[autre].body
+
 ## Un lieu garde toujours le même emplacement sur l'axe d'essai. À remplacer
 ## par les vrais points d'ancrage de la carte (Marker3D nommés par lieu).
 func anchor(place: String, id: int) -> Vector3:
@@ -182,7 +189,7 @@ func _embody(id: int, already_there: bool, player_position := Vector3.INF) -> vo
         body.stature = clampf(lerpf(.80, 1.0, (float(r.age)-6.0)/5.0), .80, 1.0)
     if detaille:
         body.habiller(modele_pour(r))
-    cast[id] = {"body":body, "but":goal, "lieu":_present[id].lieu, "sens":-signf(start.z) if start.z != 0.0 else 1.0, "part":false, "reaction":"", "reste":0.0, "vers":Vector3.INF, "repos":0.0, "bloque":0.0, "abri":Vector3.INF, "parapluie":null, "etal":null}
+    cast[id] = {"body":body, "but":goal, "lieu":_present[id].lieu, "sens":-signf(start.z) if start.z != 0.0 else 1.0, "part":false, "reaction":"", "reste":0.0, "vers":Vector3.INF, "repos":0.0, "bloque":0.0, "abri":Vector3.INF, "parapluie":null, "etal":null, "ami":-1}
 
 ## Un modèle d'adulte ne représente jamais un mineur : écoliers jusqu'à 13 ans,
 ## lycéens ensuite.
@@ -262,6 +269,7 @@ func greet(at: Vector3) -> String:
 
 func _react(id: int, pose: String, seconds: float, toward: Vector3 = Vector3.INF) -> void:
     cast[id].reaction = pose
+    cast[id].ami = -1
     cast[id].reste = seconds
     cast[id].vers = toward
 
@@ -374,6 +382,7 @@ func _drive(id: int, delta: float, player_position: Vector3) -> void:
             actor.sens = -actor.sens   # le joueur regarde : faire demi-tour
     var step := _step(body.position, goal)
     body.geste_continu = GESTES.get(pose, &"") if step == Vector2.ZERO else &""
+    body.interlocuteur = _interlocuteur(id) if step == Vector2.ZERO else null
     # Un passant bloqué longe l'obstacle par la bande libre au lieu de pousser.
     if step != Vector2.ZERO and body.velocity.length() < .15:
         actor.bloque += delta
@@ -475,6 +484,8 @@ func _talk(delta: float) -> void:
                 if Simulation.Population.roll(a, b, _minute, 81) < float(sim.life.amis_saluent):
                     _react(a, "discuter", float(sim.life.amis_duree), cast[b].body.global_position)
                     _react(b, "discuter", float(sim.life.amis_duree), cast[a].body.global_position)
+                    cast[a].ami = b
+                    cast[b].ami = a
                     _speak(a, b, "salut")
 
 ## Le joueur n'entend que les échanges proches, un à la fois.
