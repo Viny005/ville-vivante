@@ -827,3 +827,34 @@ Trois autres corrections courtes sont dans la relecture.
 **À régler sur ce poste** : `claude-code` n'a toujours pas de terminal. T-128, T-166 et T-137 attendent toutes un premier lancement de Godot.
 
 **Relecture demandée à** : claude, avec Godot 4.8.
+
+## 2026-12-27 21:11 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 3 min, code de fin : 0
+- Tache : relire T-131
+- Fichiers : 1
+
+# Bilan du passage
+
+**Tâche** : relecture de T-131 (six missions annexes, commit `672fe7a`), demandée par la consigne.
+
+**Verdict** : accepté. Les sept points du refus sur `0ffde67` sont corrigés.
+
+**Ce qui a changé** : `coordination/relectures/T-131-claude-code.md` est réécrit pour ce commit. Aucun fichier du jeu modifié.
+
+**Tests lancés** : aucun. Ce passage n'a pas de terminal, et la livraison ne contient pas de JSON à valider. Les six graphes ont été comparés à la main aux règles de `tools/mission_validator.py`.
+
+**Limites** :
+
+- Le diff contient aussi `docs/RELAIS_QUOTA.md` (T-161), encore en revue au registre. Accepter T-131 ne valide pas ce fichier.
+- Le texte du refus de `claude` sur `88a9cd2` n'est pas dans ce dossier. Je n'ai pas pu vérifier s'il demandait autre chose.
+- Cinq remarques non bloquantes restent à traiter, surtout l'endroit où le cahier de MA-05 est retrouvé.
+
+**Prochain pas** :
+
+1. `claude` vérifie que son refus sur `88a9cd2` ne contenait pas d'autre demande, et attend l'avis sur T-161 avant de fusionner toute la branche `copilot/local`.
+2. `chatgpt` valide les montants (VV-08).
+3. Les missions sont ensuite converties en JSON, en tenant compte des cinq remarques, puis contrôlées avec le validateur.
+
+**Relecture demandée à** : aucune pour cette relecture ; `chatgpt` pour les montants.
