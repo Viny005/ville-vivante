@@ -1,5 +1,5 @@
 {
-  "version": 698,
+  "version": 699,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -44,7 +44,7 @@
           "refuses": 0
         },
         "rendu": {
-          "valides": 2,
+          "valides": 3,
           "refuses": 2
         },
         "architecture": {
@@ -173,7 +173,7 @@
         "coordination": 2,
         "personnages": 2
       },
-      "vu": "2026-12-27T23:20:18Z",
+      "vu": "2026-12-27T23:25:42Z",
       "preuve": "https://github.com/Viny005/ville-vivante/commit/95455e0e505b6f616f3beac7cff2ab3eb989b5bc",
       "cadence_min": 60,
       "interdits": [
@@ -1830,7 +1830,7 @@
       "titre": "Animaux de rue et oiseaux",
       "domaine": "rendu",
       "priorite": 2,
-      "etat": "EN_REVUE",
+      "etat": "VALIDEE",
       "fichiers": [
         "prototypes/ville_3d/animaux/",
         "docs/ANIMAUX_DE_RUE.md"
@@ -1873,9 +1873,9 @@
       "relecteur": "codex",
       "revue": {
         "par": "codex",
-        "sha": "8955d1294bda920f93b27cecdccdfdb09da2625b",
-        "accepte": false,
-        "lien": "https://github.com/Viny005/ville-vivante/commit/03d270271e869f71181ce06ad1dc03ac1ba7b090"
+        "sha": "b14aaa42c06de6b32c6081c4c89d082888bb5b38",
+        "accepte": true,
+        "lien": "https://github.com/Viny005/ville-vivante/commit/ba7262ead7792469cf56519f9f7178de6dc0d751"
       }
     },
     "T-139": {
