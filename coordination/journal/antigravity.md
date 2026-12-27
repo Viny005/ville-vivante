@@ -369,3 +369,57 @@ Exécutés dans la copie `.agent/relecture` au commit `8e33683e0dc87b17f9245dfed
 ## Relecture demandée
 
 Ce passage étant lui-même une relecture (`T-145`), aucune relecture n'est demandée ; le retour est destiné au porteur (`claude-fabrice`).
+
+## 2026-12-27 02:48 (Paris)
+
+- Declencheur : manuel, reprise du 27/12
+- Duree : 8 min, code de fin : 0
+- Tache : relire T-017
+- Fichiers : 1
+
+# Bilan du passage — Antigravity (`antigravity/propositions`)
+
+## Tâche choisie et pourquoi
+
+- **Mission imposée par la consigne** : relecture indépendante de la tâche `T-017` (« Ordonnanceur, surveillance et outils gratuits », PR #39, branche `chatgpt/coordination-etat`, commit `f00a94c88e09937b34542ee7a373b728ee5a5a73`, porteur `chatgpt`).
+- **Critère vérifié** : *« Critères de l'issue 17 testés et première exécution réelle »*, audit complet des 26 fichiers du diff (`.agent/a-relire.diff`) et des changements apportés sur `f00a94c`.
+
+## Ce qui a changé
+
+Aucun fichier du jeu ni aucun fichier réservé par un autre agent n'a été modifié. Seuls les fichiers de relecture et de fin de passage ont été produits :
+
+- `coordination/relectures/T-017-antigravity.md` : relecture détaillée de `T-017` (`f00a94c88e09937b34542ee7a373b728ee5a5a73`). Valide la correction du constat 3 (`essai_demande()` lié à `branche_etat`, `event="push"`, `status="completed"` et vérification de `total_count`) ainsi que la documentation du protocole de bascule, et documente **4 points bloquants vérifiés** :
+  1. **Double autorité possible avant bascule + état vivant encore dans le diff** : `coordination/studio.json` pointe déjà sur `coordination/etat` sans bascule effectuée ; le diff de la PR #39 livre encore `etat.json` (v228), `traces.json` et `JOURNAL.md` en contradiction avec `coordination/FUSIONS.md:34` ; aucune exécution réelle sur la nouvelle branche n'est encore réalisée.
+  2. **Régression CLI dans `tools/studio/__main__.py:380-382`** : les commandes en lecture seule `suivante` et `controler` sont refusées (code `3`) avec `--branche-etat claude/project-thread-ilo0s1`, contrairement au commentaire ligne 379.
+  3. **Contradictions documentaires dans le périmètre de `T-017`** : `coordination/SUIVI_AGENTS.md:56` (qui fait encore pousser `essais.json` sur `claude/project-thread-ilo0s1`, désormais ignoré par `essai_demande()`), `coordination/REGISTRE_TACHES.md:4` et `coordination/ACCUEIL.md:22-24` pointent toujours sur l'ancienne branche.
+  4. **Trois constats ouverts de la relecture précédente (`4d390c4`) toujours reproductibles** : contournement de `interdits` (et acceptation de `criteres="   "`) via `regles.preciser()` ; crash `AttributeError: 'Fichier' object has no attribute 'sur'` sur `resumer` et `controler` avec `--fichier` (et `FileNotFoundError` non géré sur `--fichier` absent) ; écriture manuelle de `etat.json` classée en simple avertissement (code `0`) dans `trace.controler()`.
+- `.agent/verdict.txt` : `refuse`.
+- `.agent/commit.txt` : ligne de commit en français.
+- `.agent/bilan.md` : présent bilan.
+
+## Tests lancés et résultats réels
+
+Exécutés dans la copie `.agent/relecture-20261227-024752/` au commit `f00a94c88e09937b34542ee7a373b728ee5a5a73` (Windows, Python 3.14 sans `tzdata`, bac à sable sans réseau) :
+
+1. `python -m unittest discover -s tests -v` : **114 tests lancés, 110 réussis, 4 erreurs** :
+   - `53/53` réussis hors `test_studio.py` ;
+   - `57/61` réussis dans `tests/test_studio.py` (dont les 3 nouveaux tests de `f00a94c`) ;
+   - `1` erreur de portabilité Windows (`test_journal_controle_et_fusion_sur_un_vrai_depot` → `ZoneInfoNotFoundError: 'No time zone found with key Europe/Paris'`, paquet `tzdata` absent) ;
+   - `3` erreurs liées au bac à sable Windows (`test_deux_clones_git`, `test_6_un_autre_fetch_ne_change_pas_l_etat_lu`, `test_une_ecriture_a_la_main_sous_un_titre_d_outil_est_vue` → `git clone` sur dépôt nu local bloqué sur `git-upload-pack` via `sh.exe`, confirmé par `GIT_TRACE=1`).
+2. `python -m tools.akwa` : **5 missions validées**, code retour `0`.
+3. `node --test prototypes/akwa/tests/mission.test.js` : **17/17 réussis**, code retour `0`.
+4. Contrôles ciblés Python et CLI reproduisant tous les constats (`r.valider(etat.json) == []`, refus code `3` de `suivante` et `controler` sur `--branche-etat claude/project-thread-ilo0s1`, crash `AttributeError` de `resumer`/`controler --fichier`, `FileNotFoundError` sur `--fichier` absent, contournement `interdits` et `criteres="   "` via `preciser()`, avertissement seul dans `trace.controler()` sur modification manuelle de `etat.json`, vérification du condensat `Etat:` de `3dbcc50` et de la signature de `f00a94c`).
+
+## Limites
+
+- Sans accès réseau ni GitHub Actions, les 6 workflows `.github/workflows/*.yml` et le test Playwright (`tests/navigateur/akwa.mjs`) n'ont pas pu être exécutés et ont été contrôlés par relecture statique.
+- Les 3 tests de `test_studio.py` reposant sur `git clone` local n'ont pas pu tourner dans le bac à sable Windows (`sh.exe` / `git-upload-pack`).
+- La suite Godot 4.8 n'a pas été relancée car aucun fichier de jeu (`prototypes/ville_3d/`, `scripts/verifier-ville.sh`) n'est touché par le diff de `T-017`.
+
+## Prochain pas
+
+- Corriger les points bloquants (notamment `suivante`/`controler` en lecture, `git.sur` avec `--fichier`, `interdits`/critères dans `preciser()`, alignement de `SUIVI_AGENTS.md`/`REGISTRE_TACHES.md`/`ACCUEIL.md`, et déroulé de bascule coordonnée sans double autorité ni fichiers d'état dans le diff de code), vérifier les tests sur la nouvelle tête (la PR #39 ayant déjà évolué vers `f7d57227`), puis soumettre le nouveau commit à relecture indépendante.
+
+## Relecture demandée
+
+Ce passage étant lui-même une relecture (`T-017`), aucune relecture n'est demandée ; le retour est destiné au porteur de `T-017` (`chatgpt`).
