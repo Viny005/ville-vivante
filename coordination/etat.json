@@ -1,5 +1,5 @@
 {
-  "version": 573,
+  "version": 574,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -3630,7 +3630,8 @@
         "docs/MARCHE_AKWA.md",
         "prototypes/ville_3d/rendu.gd",
         "prototypes/ville_3d/reglages/marche.gd",
-        "prototypes/ville_3d/reglages/affichage.gd"
+        "prototypes/ville_3d/reglages/affichage.gd",
+        "tools/marche/"
       ],
       "dependances": [
         "T-152"
@@ -3671,6 +3672,14 @@
           ],
           "raison": "verifier-ville.sh est partagé : une ligne par lot, sans réservation",
           "le": "2026-12-27T08:14:54Z"
+        },
+        {
+          "par": "claude",
+          "champs": [
+            "fichiers"
+          ],
+          "raison": "Outils de fabrication livrés dans la PR 57",
+          "le": "2026-12-27T19:30:25Z"
         }
       ],
       "contributeurs": [
