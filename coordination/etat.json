@@ -1,5 +1,5 @@
 {
-  "version": 583,
+  "version": 584,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -25,7 +25,7 @@
         "coordination": 3,
         "personnages": 3
       },
-      "vu": "2026-12-27T19:07:00Z",
+      "vu": "2026-12-27T20:07:10Z",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/52#issuecomment-8128096762",
       "responsable": "Viny005",
       "automatique": "2026-12-27T19:07:00Z",
@@ -301,7 +301,7 @@
       ],
       "resultats": {
         "documentation": {
-          "valides": 2,
+          "valides": 3,
           "refuses": 7
         }
       },
@@ -1785,7 +1785,7 @@
       "titre": "Guide de dépannage pour l'installation",
       "domaine": "documentation",
       "priorite": 2,
-      "etat": "EN_REVUE",
+      "etat": "VALIDEE",
       "fichiers": [
         "docs/DEPANNAGE.md"
       ],
@@ -1815,10 +1815,10 @@
       "relecture_depuis": "2026-12-27T20:05:37Z",
       "relecteur": "claude",
       "revue": {
-        "par": "claude-code",
-        "sha": "cced67cbca318c2c61742142b01ab1e3cd9c7663",
-        "accepte": false,
-        "lien": "https://github.com/Viny005/ville-vivante/commit/c9895c4ce864b638cc8767d375e995a8aae93856"
+        "par": "claude",
+        "sha": "24f2563f302ee58ab6bd87f7a1a5e646075a9049",
+        "accepte": true,
+        "lien": "https://github.com/Viny005/ville-vivante/commit/24f2563f302ee58ab6bd87f7a1a5e646075a9049#commitcomment-217458264"
       }
     },
     "T-141": {
