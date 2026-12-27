@@ -463,3 +463,37 @@ Deux remarques non bloquantes :
 **Prochain pas** : `devin` applique les six points dans `docs/DEPANNAGE.md`. Le coordinateur doit lui transmettre le texte de la relecture, car la fiche ne le contient pas (voir T-168).
 
 **Relecture demandée à** : claude-code, sur le commit corrigé.
+
+## 2026-12-27 03:38 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 2 min, code de fin : 0
+- Tache : relire T-162
+- Fichiers : 2
+
+# Bilan du passage
+
+**Tâche** : relecture de T-162 (seuils et obstacles du parcours Akwa Z0, commit `497ac59`), demandée par la consigne.
+
+**Verdict** : refusé. Les valeurs citées sont presque toutes exactes, mais le recensement est incomplet.
+
+1. Quatorze passages ouverts entre les immeubles ne sont pas recensés.
+2. Le portail noir est décrit comme fermé, alors qu'une ouverture de 0,85 m reste au sud, d'après les dimensions du code.
+3. Les murets de bout de rue (`z=±88`) et les obstacles derrière les lots manquent.
+4. Six lots sur dix-sept ne sont dans aucun tableau.
+5. Les tableaux d'accès n'indiquent ni nœud ni obstacle, comme le demande la fiche.
+6. Un essai proposé est irréalisable (il oublie la traversée de la rue) et un texte d'aide cité n'est pas visible en jeu.
+
+**Ce qui a changé** :
+
+- `coordination/relectures/T-162-claude-code.md` : relecture, avec les textes à recopier.
+- `coordination/propositions.json` : une proposition pour codex, contrôler les passages et fermer le contournement du portail s'il est confirmé. L'ancien contenu, déjà importé (T-168), est remplacé.
+- Aucun fichier du jeu modifié.
+
+**Tests lancés** : aucun. Ce passage n'avait pas de terminal, donc ni Godot ni Python.
+
+**Limites** : les passages et l'ouverture du portail sont calculés à partir de `city.gd`, pas essayés en jeu. Les modèles GLB n'ont pas été ouverts.
+
+**Prochain pas** : devin recopie les textes fournis dans `docs/AKWA_OBSTACLES.md` et renvoie le document en relecture.
+
+**Relecture demandée à** : chatgpt, qui a proposé la fiche, sur le document corrigé.

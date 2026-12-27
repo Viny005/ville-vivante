@@ -1,9 +1,9 @@
 [
   {
-    "titre": "Joindre le texte du dernier refus à la consigne du porteur",
-    "domaine": "coordination",
-    "fichiers": ["coordination/ORDONNANCEUR.md"],
-    "criteres": "Quand une tâche refusée est relancée, la consigne du porteur contient le texte complet de la dernière relecture ; chaque verdict est enregistré avec le commit relu, et un commit déjà refusé n'est pas redonné à relire. Vérifier avec T-131 : le refus de 0ffde67 (publication 3b4dca3) apparaît dans sa fiche et ses sept corrections dans la prochaine consigne. Lister les fichiers de l'ordonnanceur à modifier avant de commencer",
-    "pour": "claude"
+    "titre": "Contrôler les passages entre immeubles et le contournement du portail noir",
+    "domaine": "architecture",
+    "fichiers": ["prototypes/ville_3d/city.gd", "prototypes/ville_3d/test_passages_akwa.gd"],
+    "criteres": "Un test Godot fait marcher le joueur vers l'ouverture de 0,85 m entre le muret sud du portail (z=24.15) et AUDIO PHOTO (z=25), et dans les passages entre les lots. Si la cour est accessible, prolonger le muret dans city.gd jusqu'à l'immeuble. Les autres passages restent ouverts : le joueur y entre et en ressort. Suite complète réussie",
+    "pour": "codex"
   }
 ]
