@@ -1,5 +1,5 @@
 {
-  "version": 312,
+  "version": 313,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -2533,6 +2533,26 @@
       "preuve": "PR 43 : test_realisme 157/0, suite complete, captures avant et apres dans les deux modes",
       "vu": "2026-12-27T02:49:17Z",
       "relecteur": "codex"
+    },
+    "T-172": {
+      "titre": "Nattes couchées qui tombent naturellement",
+      "domaine": "personnages",
+      "priorite": 1,
+      "etat": "PRETE",
+      "fichiers": [
+        "tools/modeles/hair.py",
+        "prototypes/ville_3d/modeles/personnages/",
+        "prototypes/ville_3d/test_realisme.gd",
+        "docs/APPARENCE_PERSONNAGES.md"
+      ],
+      "dependances": [
+        "T-171"
+      ],
+      "criteres": "Nattes sans arche dressée au sommet, visage dégagé ; seuls les maillages des nattes changent ; captures avant et après ; suite complète réussie",
+      "issue": null,
+      "propose_par": "claude",
+      "generation": 0,
+      "pour": "claude"
     }
   },
   "prs": {
