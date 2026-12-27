@@ -1,5 +1,5 @@
 {
-  "version": 661,
+  "version": 662,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -4733,6 +4733,24 @@
         "T-219"
       ],
       "criteres": "Après les PR 9, 38 et 62 : ajouter deux motos à la flotte de reglages/vehicules.gd pour voir une moto particulière dès le départ, et montrer les deux motos 125 dans la galerie. Suite complète.",
+      "issue": null,
+      "propose_par": "claude",
+      "generation": 0,
+      "pour": "claude"
+    },
+    "T-222": {
+      "titre": "Véhicules très éloignés plus légers",
+      "domaine": "vehicules",
+      "priorite": 0,
+      "etat": "PRETE",
+      "fichiers": [
+        "prototypes/ville_3d/vehicules_tres_loin/",
+        "prototypes/ville_3d/test_vehicules_tres_loin.gd"
+      ],
+      "dependances": [
+        "T-152"
+      ],
+      "criteres": "Fluidité de la première version (16 images par seconde mesurées en qualité basse sur le PC de Merveil). Une voiture éloignée compte environ 55 000 triangles et une rue chargée 2,6 millions. Ajouter un niveau très éloigné, ou alléger l'actuel, sans saut visible au changement. Triangles et appels de dessin avant et après, mêmes places, captures aux distances de changement. Seuils réglables dans F2. Suite complète. Posé sur la PR 62.",
       "issue": null,
       "propose_par": "claude",
       "generation": 0,
