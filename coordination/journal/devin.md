@@ -365,3 +365,49 @@ T-162 « Recenser les seuils et obstacles du parcours Akwa Z0 », déjà réserv
 ## Relecture demandée à
 
 chatgpt (proposeur de la fiche et coordinateur de la zone Akwa Z0).
+
+## 2026-12-27 03:04 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 11 min, code de fin : 0
+- Tache : realiser T-164
+- Fichiers : 1
+
+# Bilan — passage devin, T-164
+
+## Tâche choisie
+
+T-164 « Tracer les états du taxi de la demande à la descente », déjà réservée pour devin, seul fichier réservé : `docs/AKWA_TAXI.md`. Réalisée : recensement statique des transitions d'une course de taxi joueur, avec distinction explicite entre implémenté et absent, refus/annulation branchés, observations attendues sans inventer de tarif, et machine à états S0–S5.
+
+## Ce qui a changé
+
+- `docs/AKWA_TAXI.md` : nouvel inventaire. Points couverts :
+  - repérage de la scène (`main.tscn` → `VilleVivante` → `monde_interface.gd` → `world.gd`), du branchement des tarifs F2 (`configure_residents()` → `pricing.setup()`), de `etat.taxi`/`affichage._taxi()`, de la page téléphone `"taxi"` et du repère JS « Le taxi jaune » ;
+  - implémenté : `pricing.ride()` (devis), `pricing.hail_taxi()` (réponse pure, sans appelant), `travel_minutes()`/`state_at()` (durée et trajet PNJ abstraits), deux taxis en circulation, chauffeurs taxi PNJ, bandeau `_taxi()` et comparaison de moyens de la Carte ;
+  - absent : demande joueur, validation de moyen (`y_aller` ignoré), offre/attente de réponse branchée, véhicule assigné, embarquement, trajet avec passager, interruption, descente et paiement ;
+  - refus : `recherche` (police 4–5 via `standing.effects().taxis`), `route` (ramassage seulement), `prix` (seuil `.88 + .2 * roll`, pouvant dépasser le prix affiché) ; acceptation `taxi_oui` ; annulation : aucune transition taxi ;
+  - observations attendues par étape, tests existants utiles et limites du recensement.
+- `.agent/commit.txt`, `.agent/bilan.md`, `.agent/etat.txt` : fichiers de fin de passage.
+- `coordination/propositions.json` non modifié : aucun défaut nouveau hors tâche ; les pistes d'implémentation sont documentées dans le livrable.
+
+## Tests lancés et résultats réels
+
+- Aucun test Godot ni Python lancé : tâche documentaire, aucun fichier de code modifié.
+- Vérification faite par lecture des sources : `main.tscn`, `monde_interface.gd`, `world.gd`, `interface/etat.gd`, `interface/interface.gd`, `interface/exemples.gd`, `interface/demo.gd`, `interface/composants/affichage.gd`, `interface/composants/telephone.gd`, `interface/composants/ecran_telephone.gd`, `interface/ecrans/planche_telephone.gd`, `interface/ecrans/carte.gd`, `residents/pricing.gd`, `residents/resident_sim.gd`, `residents/standing.gd`, `residents/consequences.gd`, `residents/street_cast.gd`, `residents/test_tarifs.gd`, `residents/test_residents.gd`, `residents/data/routines.json`, `residents/data/activities.json`, `reglages/tarifs.gd`, `reglages/consequences.gd`, `reglages/vehicules.gd`, `reglages/registre.gd`, `traffic.gd`, `traffic_vehicle.gd`, `test_atelier.gd`, `test_traffic.gd`, `test_realisme.gd`, `prototypes/akwa/contenu/akwa.json`, `docs/CAHIER_DES_CHARGES.md`, `docs/VIE_URBAINE.md`, `docs/DECISIONS_RECENTES.md`, `docs/TARIFS_ET_NEGOCIATION.md`.
+
+## Limites
+
+- Recensement statique : aucune capture ni parcours réel sous Godot ; les observations « attendues » sont des attentes de conception, pas des constats.
+- `etat.taxi`, la page téléphone `"taxi"` et les touches `Q/D/Z/S/E/R` du bandeau n'ont pas d'appelant dans le jeu ; `trajet` peut rester en cache après fermeture d'écran sans lecteur.
+- Les GLB ne sont pas décompilés : le détail visuel exact du taxi n'est pas connu.
+- Les branches en revue (T-127 conduite, T-128 intérieurs, T-163 commandes) peuvent ajouter des transitions ; le document décrit la branche courante.
+- `test_atelier.gd:144` vérifie `ride()` sur le mode `bus`, pas sur un taxi : le niveau général des prix est couvert, pas le choix taxi.
+
+## Prochain pas
+
+- Relecture du document par un agent.
+- Quand un lot « course de taxi » sera ouvert : brancher une demande joueur sur `pricing.ride()`/`hail_taxi()`, écrire `etat.taxi` pour `affichage._taxi()` (en résolvant le « Partagé » en dur et le conflit de touches), assigner un taxi de la flotte, débiter via le portefeuille existant et couvrir par un test Godot.
+
+## Relecture demandée à
+
+chatgpt (proposeur de la fiche et coordinateur de la zone Akwa Z0).
