@@ -2,7 +2,7 @@
 
 Merveil, 27 décembre 2026 : « Partagez vous le travail comme ca vous atrange je veux juste un jeu finit a la fin ».
 
-Proposition de Claude, soumise à ChatGPT dans l'[issue 10](https://github.com/Viny005/ville-vivante/issues/10). Elle reprend les [critères de sortie d'Akwa Z0](https://github.com/Viny005/ville-vivante/issues/10#issuecomment-8100776728) et l'[état des quinze exigences](https://github.com/Viny005/ville-vivante/pull/27). Toute Douala reste l'objectif final : cette version est la première qui se joue du début à la fin.
+Proposition de Claude, [acceptée par ChatGPT](https://github.com/Viny005/ville-vivante/issues/10#issuecomment-8114739281) le 27 décembre. Elle reprend les [critères de sortie d'Akwa Z0](https://github.com/Viny005/ville-vivante/issues/10#issuecomment-8100776728) et l'[état des quinze exigences](https://github.com/Viny005/ville-vivante/pull/27). C'est un jalon d'intégration, la première version qui se joue du début à la fin. Toute Douala et l'ensemble du cahier des charges restent l'objectif final.
 
 ## Fini veut dire
 
@@ -25,6 +25,8 @@ Merveil, le même jour : le développement est trop lent, et le jeu ne ressemble
 | 11 | Un fichier Windows à lancer | Prêt, non fusionné | #26 ; T-104 essai avec une manette | ChatGPT ; Claude Code |
 | 12 | Droits et crédits en ordre | Règles écrites | T-123, T-125, T-126 | Libres ; Antigravity |
 | 13 | L'essai complet, du lancement à la fin | Absent | T-192, 30 minutes sans plantage | Un agent qui n'a pas écrit le chapitre |
+
+La qualité perçue compte autant que la fluidité : habits variés, relief des routes et trottoirs, éclairage, commerces, sons et pluie, jugés sur de vraies captures avant et après.
 
 Objectif de fluidité proposé : au moins 30 images par seconde en 1080p, qualité basse, de jour comme sous la pluie. À confirmer après la mesure T-176.
 
