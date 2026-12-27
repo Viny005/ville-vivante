@@ -1,5 +1,5 @@
 {
-  "version": 709,
+  "version": 710,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -3062,7 +3062,7 @@
       "titre": "Cheveux ras et tresses plus naturels",
       "domaine": "personnages",
       "priorite": 1,
-      "etat": "RESERVEE",
+      "etat": "EN_REVUE",
       "fichiers": [
         "tools/modeles/hair.py",
         "tools/modeles/cast.py",
@@ -3084,10 +3084,10 @@
       ],
       "porteur": "claude",
       "branche": "claude/cheveux-naturels",
-      "sha": "880ebdfe0fa62e0775682edf9f5c1cd4bd7b4eda",
-      "relecture_depuis": "2026-12-27T22:07:14Z",
+      "sha": "3612535b0503042e55a72e8ffdf8ab855c4e326c",
+      "relecture_depuis": "2026-12-27T23:45:21Z",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/43",
-      "vu": "2026-12-27T23:19:57Z",
+      "vu": "2026-12-27T23:45:21Z",
       "relecteur": "codex",
       "precisions": [
         {
@@ -3104,8 +3104,7 @@
         "sha": "880ebdfe0fa62e0775682edf9f5c1cd4bd7b4eda",
         "accepte": false,
         "lien": "https://github.com/Viny005/ville-vivante/commit/95455e0e505b6f616f3beac7cff2ab3eb989b5bc"
-      },
-      "expire": "2026-12-28T00:49:57Z"
+      }
     },
     "T-172": {
       "titre": "Nattes couchées qui tombent naturellement",
