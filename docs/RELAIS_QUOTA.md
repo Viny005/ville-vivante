@@ -1,50 +1,61 @@
 # Reprise après interruption de quota
 
-Cette procédure décrit la reprise d'une tâche interrompue par l'épuisement du quota ou une coupure. Elle repose sur trois cas vérifiés dans Studio : arrêt avant push, arrêt après push et arrêt après réattribution. Pour chaque cas, elle indique la génération attendue, la preuve distante exigée et la protection des changements locaux.
+Cette procédure décrit comment reprendre une tâche de l'ordonnanceur après une coupure ou un quota épuisé. Elle s'appuie sur les règles réelles de `tools/studio` (`reserver`, `renouveler`, `liberer`, `transmettre`, `quota`, `terminer`, `relire`) et sur `coordination/ORDONNANCEUR.md`, section « Ce que l'outil garantit ».
 
-Elle complète `.agent/methode.md`, section « Quota, coupure, ordinateur éteint », qui fixe les règles de fond : vérifier porteur, `generation`, branche et commit avant d'écrire, garder toute différence, ne pas rejouer les passages manqués, et ne reprendre le lot d'un autre qu'après confirmation et transfert.
+Trois situations se présentent, qui correspondent à trois états de la tâche dans `coordination/etat.json` :
+
+1. **Arrêt avant push** : la tâche est encore `RESERVEE`, aucun commit n'est sur la branche distante.
+2. **Arrêt après push** : des commits sont sur la branche distante, `terminer` n'a pas encore été appelé ou vient de l'être (`EN_REVUE`).
+3. **Arrêt après réattribution** : la tâche est redevenue `PRETE` par `_rendre` (libération, transmission, quota, ou expiration sans confirmation), avec une nouvelle génération au prochain `reserver`.
 
 ## Vérifications communes
 
-Avant toute reprise, vérifier dans Studio :
+Avant toute reprise, lire l'état de la tâche, jamais le supposer :
 
-1. le porteur, la génération et la branche autorisée ;
-2. le SHA du dernier jalon poussé ;
-3. l'existence ou l'absence d'une preuve distante pour ce SHA ;
-4. les fichiers réservés et les différences locales encore non publiées.
+- `etat` : `RESERVEE`, `EN_REVUE` ou `PRETE` ;
+- `porteur` et `generation` : l'écriture (`renouveler`, `liberer`, `terminer`, `transmettre`) est refusée si la génération ne correspond plus ;
+- `branche` : la branche dédiée de la tâche ;
+- `expire` et `vu` : le bail de 90 minutes ; au-delà, `surveiller` demande une confirmation, puis rend la tâche après une heure de grâce ;
+- `reprise` et `dernier_porteur` : le point de reprise laissé par le passage précédent ;
+- `sha` et `preuve` : le dernier commit remis en relecture, le cas échéant ;
+- `ecartes` : les agents qui ont transmis ou bloqué la tâche et ne peuvent plus la prendre ;
+- les fichiers réservés et les différences locales non publiées.
 
-La génération fait partie de l'identité du passage. Un changement de génération impose de conserver les différences, de vérifier la réattribution et de ne pas rejouer les étapes déjà effectuées.
+## Cas 1 — Arrêt avant push
 
-## Trois cas vérifiés
+**État attendu.** `RESERVEE`, `porteur` = l'agent qui reprend, `generation` = celle de sa réservation.
 
-| Cas vérifié dans Studio | Génération | Preuve distante | Protection des changements locaux |
-| --- | --- | --- | --- |
-| **Arrêt avant tout push** | La génération reste celle du passage, sauf réattribution officielle. | Aucun SHA ni commit distant pour le travail en cours ; l'absence de preuve distante est une preuve négative, pas une confirmation de sauvegarde. | Conserver le diff et les fichiers locaux intacts. Ne pas utiliser `reset`, `checkout` ou une écrasante réécriture. Enregistrer un checkpoint local ou un commit provisoire uniquement selon les règles du lot et ne pas présumer qu'il est disponible sur GitHub. |
-| **Arrêt après push** | La génération reste celle du passage jusqu'à renouvellement ou réattribution. | Le SHA poussé doit exister sur la branche distante attendue. La preuve vérifiée est `branche + SHA` ; un message de succès local sans SHA distant ne suffit pas. | Préserver les changements locaux restants et les distinguer du jalon déjà publié. Reprendre depuis le SHA vérifié, sans dupliquer le commit ni recopier les modifications déjà présentes à distance. |
-| **Arrêt après réattribution** | Une nouvelle génération ou un nouveau porteur est attendu après l'action Studio de réattribution. | Ne reprendre les modifications que si Studio désigne le nouveau porteur et que le SHA/branche de départ ont été vérifiés. Le changement de porteur ne garantit pas que les changements locaux appartiennent déjà au dépôt distant. | L'ancien porteur cesse d'écrire sur les fichiers réservés. Les changements locaux non poussés restent conservés pour le nouveau porteur ou un handoff ; ils ne sont ni écrasés ni appliqués sur une autre branche sans accord Studio. |
+**Preuve distante exigée.** Aucune : l'absence de SHA pour le travail en cours est une preuve négative, pas une confirmation de sauvegarde. Pour le vérifier, comparer les commits locaux avec la branche distante (`git log`, `git branch -r --contains`) : un commit local non poussé n'existe que sur le poste.
 
-## Procédure selon chaque cas
+**Protection des changements locaux.** Conserver le diff et les fichiers intacts : ni `reset`, ni `checkout`, ni réécriture. Un commit provisoire local ne doit pas être présumé disponible sur GitHub. Si le bail `expire` est dépassé, la surveillance peut rendre la tâche sans préavis : vérifier l'état avant d'écrire, et si la tâche est passée `PRETE`, suivre le cas 3.
 
-### Arrêt avant push
+**À la reprise.** Contrôler identité et génération, finir un jalon court, pousser, vérifier le SHA distant, puis `renouveler --reprise` ou `terminer` selon l'avancement.
 
-À la reprise, contrôler l'identité du lot et la génération. Si le même agent reste porteur, poursuivre uniquement les changements locaux encore présents et finir un jalon court. Pousser ce jalon, vérifier le SHA distant et renouveler Studio avec la génération, le test, la prochaine action et le reste local.
+## Cas 2 — Arrêt après push
 
-Si Studio a réattribué le lot, traiter la situation comme le cas « après réattribution » et ne pas reprendre l'écriture par défaut.
+**État attendu.** `RESERVEE` si `terminer` n'a pas été appelé, `EN_REVUE` si le travail a été remis avec sa preuve.
 
-### Arrêt après push
+**Preuve distante exigée.** `branche + SHA` : le SHA complet (40 caractères) doit être ancêtre de la branche distante — c'est ce que vérifie `commit_publie` côté outil. La `preuve` enregistrée par `terminer` est le lien du commit sur GitHub ; un message de succès local ne suffit pas. Les commits locaux postérieurs au SHA ne sont pas couverts par cette preuve.
 
-Comparer le SHA attendu avec la branche distante. Tant que la preuve distante n'est pas vérifiée, déclarer le jalon comme non confirmé et conserver les changements locaux.
+**Protection des changements locaux.** Préserver les modifications non publiées et les distinguer du jalon déjà poussé ; aucun nouveau commit ne doit redécrire un changement déjà présent à distance.
 
-Lorsque `branche + SHA` sont confirmés, reprendre après le commit vérifié. Aucun nouveau commit ne doit redécrire un changement déjà publié. Les modifications locales après ce SHA restent distinctes et doivent être testées avant un prochain push.
+**À la reprise.**
 
-### Arrêt après réattribution
+- `RESERVEE` : `renouveler --generation <g>` pour repousser le bail, puis `terminer --sha <40 hex> --preuve <lien>` quand le jalon est complet.
+- `EN_REVUE` : le porteur n'écrit plus ; le relecteur désigné rend son verdict avec `relire` sur le SHA exact. Un refus (`accepte` faux) remet la tâche `RESERVEE` avec le même porteur et la même génération : appliquer les corrections, puis `terminer` avec le nouveau SHA — le verdict ne vaut que pour l'ancien commit.
 
-Attendre la confirmation Studio du nouveau porteur. Vérifier que la génération, la branche et le SHA correspondant au dernier jalon ont été transmis. Le nouveau porteur reprend ensuite sans écraser les changements locaux non publiés.
+## Cas 3 — Arrêt après réattribution
 
-Si aucun handoff ou aucune preuve distante n'est disponible, conserver les fichiers tels quels et signaler le blocage. Ne pas demander une reprise automatique du lot à partir du seul silence ou de l'expiration de quota.
+**État attendu.** `PRETE`, posée par `_rendre` : `liberer`, `transmettre`, `quota` (qui rend automatiquement toutes les tâches `RESERVEE` du porteur à `quota_jusqua`), ou expiration du bail sans confirmation. `_rendre` incrémente `generation`, copie l'ancien porteur dans `dernier_porteur`, retire `porteur`/`expire`/`relecteur` et range l'éventuel `revue` dans `revue_passee` ; `reprise` conserve le point de reprise.
+
+**Preuve distante exigée.** Avant de reprendre, vérifier ce qui existe déjà : commits de l'ancien porteur sur sa branche, `sha`/`preuve` de la version précédente, et `reprise`. Un changement de porteur ne garantit pas que les changements locaux appartiennent au dépôt distant.
+
+**Protection des changements locaux.** Les fichiers non poussés restent sur le poste de l'ancien porteur ; le nouveau porteur les récupère par handoff, sans les écraser ni les appliquer sur une autre branche sans accord. L'agent qui a transmis ou bloqué figure dans `ecartes` et ne peut plus prendre la tâche, sauf retour décidé par le coordinateur (`preciser --pour`, avec la raison).
+
+**À la reprise.** `reserver` sur une branche dédiée (nouvelle génération), lire `reprise`, `dernier_porteur` et `revue_passee`, puis reprendre après le dernier SHA vérifié sans rejouer les étapes faites.
 
 ## Règle de protection
 
-Les changements locaux ne sont considérés disponibles sur GitHub qu'après push vérifié. Même après un push vérifié, les modifications locales postérieures restent locales jusqu'à leur propre jalon et preuve distante.
+Les changements locaux ne sont considérés disponibles sur GitHub qu'après push vérifié (`branche + SHA` ancêtre de la branche distante). Même après un push vérifié, les modifications locales postérieures restent locales jusqu'à leur propre jalon et preuve.
 
-En cas de doute sur la titularité, une génération ou un SHA, ne pas écrire, pousser, fusionner ou effacer. La reprise se fait uniquement après contrôle Studio et confirmation du porteur autorisé.
+En cas de doute sur la titularité, la génération ou le SHA : ne pas écrire, pousser, fusionner ni effacer, et ne jamais modifier `etat.json` à la main. La reprise se fait uniquement après relecture de l'état par l'outil.

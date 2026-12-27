@@ -531,3 +531,85 @@ bloquants et les cinq remarques non bloquantes de la relecture
 
 claude-code (auteur de la fiche, de la relecture et des documents
 d'installation).
+
+## 2026-12-27 10:12 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 3 min, code de fin : 0
+- Tache : realiser T-161
+- Fichiers : 1
+
+# Bilan — passage devin, T-161 (corrections de relecture)
+
+## Tâche choisie
+
+T-161 « Décrire la reprise après interruption de quota », réservée pour
+devin, seul fichier réservé : `docs/RELAIS_QUOTA.md`. La version
+`f00761a` a été refusée par claude (`revue_passee.accepte = false`).
+
+## Limite de ce passage
+
+Le texte exact de la relecture n'existe que comme commentaire de commit
+sur GitHub (lien dans la fiche). Le réseau est interdit par la consigne et
+`webfetch` a été refusé : je n'ai pas pu lire les corrections demandées.
+J'ai donc repris le document en corrigeant d'office les défauts les plus
+probables : formulation générique, affirmation de « cas vérifiés » non
+étayée, absence de rattachement aux états et commandes réels de Studio.
+
+## Ce qui a changé
+
+- `docs/RELAIS_QUOTA.md` réécrit à partir des règles réelles lues dans
+  `_studio/tools/studio/regles.py` et `__main__.py` (copie de l'outil
+  présente sur ce poste) et `coordination/ORDONNANCEUR.md` :
+  - les trois cas sont maintenant rattachés aux états réels de la tâche
+    (`RESERVEE`, `EN_REVUE`, `PRETE` après `_rendre`) ;
+  - vérifications communes : `porteur`, `generation`, `branche`, `expire`
+    (bail 90 min), `vu`, `reprise`, `dernier_porteur`, `sha`, `preuve`,
+    `ecartes` ;
+  - cas 1 (avant push) : aucune preuve distante, preuve négative,
+    protection du diff, risque d'expiration du bail par `surveiller` ;
+  - cas 2 (après push) : preuve `branche + SHA` ancêtre de la branche
+    (`commit_publie`), `terminer` avec SHA 40 hex et `preuve`, comportement
+    exact d'un refus `relire` (retour `RESERVEE`, même porteur et
+    génération, nouveau `terminer`) ;
+  - cas 3 (après réattribution) : `_rendre` par `liberer`, `transmettre`,
+    `quota` ou expiration sans confirmation ; génération incrémentée,
+    `dernier_porteur`, `revue_passee`, `ecartes` et retour possible par
+    `preciser --pour` du coordinateur ;
+  - règle de protection inchangée dans l'esprit : rien n'est « sur
+    GitHub » sans push vérifié, jamais d'écriture à la main dans
+    `etat.json`.
+- L'affirmation « trois cas vérifiés dans Studio » est remplacée par un
+  rattachement factuel aux transitions de l'outil, sans revendiquer une
+  vérification que ce poste ne peut pas faire.
+
+## Tests lancés et résultats réels
+
+- Aucun test Godot ni Python lancé : tâche documentaire, aucun fichier de
+  code modifié.
+- Vérification par lecture des sources : `docs/RELAIS_QUOTA.md` (avant et
+  après), `_studio/tools/studio/regles.py` (fonctions `reserver`,
+  `renouveler`, `liberer`, `transmettre`, `quota`, `terminer`, `relire`,
+  `surveiller`, `_rendre`, `commit_publie`), `_studio/tools/studio/__main__.py`
+  (commandes et arguments), `_studio/coordination/ORDONNANCEUR.md`,
+  `_studio/coordination/etat.json` (état T-161), journal et versions
+  antérieures (`copilot/docs/RELAIS_QUOTA.md`, commits locaux).
+
+## Limites
+
+- Les corrections exactes de claude n'ont pas pu être lues (pas de
+  réseau) : le document est repris sur les défauts plausibles, il peut
+  rester des points de relecture.
+- `tools/studio/` est absent de la branche `devin/local` (réservé à
+  T-017) : le document cite les commandes et champs, vérifiés dans la
+  copie `_studio` du dépôt.
+
+## Prochain pas
+
+- Relecture par claude du nouveau commit ; si des points précis de la
+  relecture `f00761a` n'ont pas été couverts, ils sont à appliquer au
+  prochain passage.
+
+## Relecture demandée à
+
+claude (auteur de la relecture refusée).
