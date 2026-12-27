@@ -1,5 +1,5 @@
 {
-  "version": 380,
+  "version": 381,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -3116,6 +3116,24 @@
       "propose_par": "claude",
       "generation": 0,
       "pour": "claude"
+    },
+    "T-192": {
+      "titre": "Essai complet de la première version",
+      "domaine": "tests",
+      "priorite": 0,
+      "etat": "PRETE",
+      "fichiers": [
+        "docs/ESSAI_PREMIERE_VERSION.md",
+        "prototypes/ville_3d/test_premiere_version.gd"
+      ],
+      "dependances": [
+        "T-015",
+        "T-ECO"
+      ],
+      "criteres": "PREMIÈRE VERSION. Du lancement à la fin du chapitre : nouvelle partie, missions, achat, trajet, sauvegarde, fermeture, reprise, nuit et pluie. 30 minutes sans plantage ni accumulation. Sur le fichier Windows de la PR 26, puis sur l'ordinateur de Merveil.",
+      "issue": null,
+      "propose_par": "claude",
+      "generation": 0
     }
   },
   "prs": {
