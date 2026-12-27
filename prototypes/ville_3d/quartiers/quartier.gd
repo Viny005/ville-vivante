@@ -42,6 +42,7 @@ var _cote := 0
 var _canaux := 6
 var _demi := 0.0
 var _occupation: Dictionary = {}
+var _vitres: Dictionary = {}
 var _ampoules: StandardMaterial3D
 var _herbes: ShaderMaterial
 var _murets: Array[Vector3] = []
@@ -203,13 +204,39 @@ func _matieres() -> Dictionary:
         matiere.metallic = c[2]
         m[nom] = matiere
     for nom in ["vitre_a","vitre_b","vitre_c"]:
-        m[nom] = architecture._vitre(nom,"cour")
-    m["interieur"] = architecture._vitre("interieur","cour")
+        m[nom] = _vitrage(nom)
+    m["interieur"] = _vitrage("interieur")
     _ampoules = m.verre_lampe
     _ampoules.emission = Color("#ffd9a0")
     _ampoules.emission_enabled = true
     _ampoules.emission_energy_multiplier = 0.0
     return m
+
+## Vitres simples : le verre détaillé d'Akwa attend des modèles tournés vers +Z,
+## alors qu'ici les murs de toutes les directions partagent un même maillage.
+func _vitrage(nom: String) -> StandardMaterial3D:
+    var dedans := nom=="interieur"
+    if not _vitres.has(nom):
+        var matiere := StandardMaterial3D.new()
+        matiere.albedo_color = Color("#4a4035") if dedans else Color("#17242a")
+        matiere.roughness = .9 if dedans else .07
+        matiere.metallic_specular = .3 if dedans else .8
+        matiere.emission = Color("#ffc584") if nom!="vitre_c" else Color("#dfe8ff")
+        matiere.emission_enabled = true
+        matiere.emission_energy_multiplier = 0.0
+        _vitres[nom] = matiere
+    return _vitres[nom]
+
+func _eclairer_vitres(nuit: bool, etat: Dictionary, minute: int) -> void:
+    var t := minute%1440
+    var allumees := {
+        "vitre_a":nuit and t>=1080 and t<1380,
+        "vitre_b":nuit and (t>=1110 or t<60 or t>=315),
+        "vitre_c":nuit and t>=1080 and t<1290,
+        "interieur":bool(etat.get("open",false)) or (nuit and t>=1080 and t<1290)}
+    for nom: String in _vitres:
+        var force := .55 if nom!="interieur" else (.34 if nuit else .08)
+        _vitres[nom].emission_energy_multiplier = force if allumees[nom] and bool(etat.get("power",false)) else 0.0
 
 # --- Bâti --------------------------------------------------------------------
 
@@ -859,10 +886,12 @@ func _herbe(g: RandomNumberGenerator, densite: float) -> void:
 # --- Contrat de city.gd ------------------------------------------------------
 
 func update_street_lighting(nuit: bool, conditions, minute: int) -> void:
-    var courant: bool = conditions.conditions("cour",minute).get("power",false)
+    var etat: Dictionary = conditions.conditions("cour",minute)
+    var courant: bool = etat.get("power",false)
     for lampe in street_lights:
         lampe.visible = nuit and courant
     _ampoules.emission_energy_multiplier = 3.0 if nuit and courant else 0.0
+    _eclairer_vitres(nuit,etat,minute)
     architecture.eclairer(nuit,conditions,minute)
 
 func lit_at(ici: Vector3) -> bool:
