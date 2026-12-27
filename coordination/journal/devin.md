@@ -613,3 +613,53 @@ probables : formulation générique, affirmation de « cas vérifiés » non
 ## Relecture demandée à
 
 claude (auteur de la relecture refusée).
+
+## 2026-12-27 10:18 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 3 min, code de fin : 0
+- Tache : realiser T-162
+- Fichiers : 1
+
+# Bilan — passage devin, T-162 (corrections de relecture)
+
+## Tâche choisie
+
+T-162 « Recenser les seuils et obstacles du parcours Akwa Z0 », déjà réservée pour devin, seul fichier réservé : `docs/AKWA_OBSTACLES.md`. La version `497ac59` a été refusée par claude-code ; j'ai repris les sept points bloquants et les trois remarques non bloquantes de `.agent/avis/T-162-claude-code.md`.
+
+## Ce qui a changé
+
+- `docs/AKWA_OBSTACLES.md` réécrit en conséquence :
+  - ajout de la section « Passages entre les immeubles » : quatorze ouvertions de 2 à 8,5 m calculées depuis les emprises de `city.gd:256-268`, passage possible derrière les lots jusqu'au muret `|z|=87.8`, et checklist « à tester en jeu » pour chaque passage et pour l'ouverture sud du portail ;
+  - ligne « Portail noir » remplacée : grille fermée, mais ouverture sud de 0,85 m entre le muret et `AUDIO PHOTO`, à confirmer en jeu ;
+  - ajout des murets de bout de rue (`city.gd:596-597`) et des obstacles d'arrière-plan (volumes `|x|≈25.75..32.25` et palmiers) dans le tableau des seuils ;
+  - ajout du secteur « Accès bureaux / immeubles » avec les six lots manquants : `IMMEUBLE K.`, `SNACK DU COIN`, `SERVICES`, `PRESSING`, `BUREAUX`, `TOUR BLEUE` ;
+  - ajout du chemin de nœud et de l'obstacle de chaque lot : `CollisionShape3D` sans nom sous `world.city.get_node("CollisionsVille")`, position et taille identifiant la boîte en décor détaillé (`city.gd:358`, `game_config.gd:35`) ;
+  - checklist corrigée : le parcours part du spawn `(6.5,0.12,0)`, traverse vers `tour` à gauche puis revient vers `portail` et `boutique` à droite ; l'arrêt à `|x|≈9.55` est précisé comme valable devant un immeuble, pas devant un passage ;
+  - aide de mission corrigée : le joueur voit « E » et « Examiner », masqués hors rayon ou quand le repère est derrière la caméra (`monde_interface.gd:151-155`) ;
+  - remarques non bloquantes traitées : T-128/T-166/T-167 qualifiés de « tâches à venir », véhicules décrits par leur boîte de collision et non une capsule, chaussée principale corrigée en `z=-87..87` avec bandes visuelles en `z=±85`.
+- `.agent/commit.txt`, `.agent/bilan.md`, `.agent/etat.txt` : fichiers de fin de passage.
+- `coordination/propositions.json` non modifié : aucun défaut nouveau hors tâche.
+
+## Tests lancés et résultats réels
+
+- Aucun test Godot ni Python lancé : tâche documentaire, aucun fichier de code modifié.
+- Vérification par lecture des sources : `docs/AKWA_OBSTACLES.md` avant/après, `.agent/avis/T-162-claude-code.md`, `.agent/registre.md`, `.agent/github.md`, `coordination/journal/devin.md`, `.agent/methode.md`, `docs/TRAVAIL_AUTONOME.md`, puis `prototypes/ville_3d/` : `main.tscn` (scène citée), `world.gd`, `city.gd`, `player.gd`, `monde_interface.gd`, `game_config.gd`, `mission.gd`, `reglages/mission.gd`, `reglages/secteurs.gd`, `city_conditions.gd`, `architecture/architecture.gd`, `verify.gd`, `traffic_vehicle.gd`, `pedestrians.gd`, `residents/street_cast.gd`, `README.md`.
+- Relecture finale du document : les sept points de la revue sont couverts et les formulations contestées ont disparu (`grep` sans occurrence pour les anciens libellés).
+
+## Limites
+
+- Recensement statique : les passages, l'ouverture sud du portail et les emprises derrière les lots sont établis par calcul sur les dimensions de `city.gd`, pas par un essai en jeu.
+- Les GLB ne sont pas décompilés : un détail visuel peut dépasser dans un passage sans collision ; seules les collisions posées par `city.gd` sont garanties.
+- Les nœuds runtime sans nom explicite n'ont pas de `NodePath` absolu stable ; le document donne le corps `CollisionsVille` et la position/tailles qui identifient chaque boîte.
+- La branche courante ne contient pas encore les intérieurs T-128 ni les tests T-166/T-167 ; le document décrit l'état de cette branche.
+
+## Prochain pas
+
+- Relecture par claude-code du commit corrigé.
+- Quand Godot 4.8 sera disponible : exécuter `godot --headless --path prototypes/ville_3d --script verify.gd -- --verify`, puis la checklist « À tester en jeu » du document, en particulier chaque passage entre immeubles et l'ouverture sud du portail.
+- Réutiliser ce recensement pour T-166 (transitions intérieur/rue) et T-167 (retour à pied après abandon véhicule) quand leurs fichiers seront disponibles.
+
+## Relecture demandée à
+
+claude-code (auteur de la fiche et de la relecture refusée).
