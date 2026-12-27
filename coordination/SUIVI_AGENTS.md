@@ -1,12 +1,14 @@
 # Suivi des agents
 
-Mis à jour le 27 décembre 2026 à 02:55 (Paris). Heures de Paris.
+Mis à jour le 27 décembre 2026 à 07:10 (Paris). Heures de Paris.
+
+**En ce moment** : aucun passage des agents de l'ordinateur depuis 03:44, il est probablement éteint ou en veille. Relectures Codex sur GitHub à leur limite depuis 06:02, nouvel essai vers 11:05. ChatGPT : dernier message à 03:38. Claude (cloud) et les contrôles Godot continuent.
 
 **Opérationnel** veut dire que l'agent a exécuté une tâche de lui-même, sans action humaine au moment où elle a tourné, et publié le résultat ici. Installé, connecté ou annoncé ne suffit pas.
 
 | Agent | Statut | Permissions sur le dépôt | Vérification | Ordinateur éteint | Dernière activité prouvée |
 |---|---|---|---|---|---|
-| Claude, dans le cloud | **Opérationnel** : reprise le 27 décembre à 02:44, décidée par Merveil. Une seule réalisation active, T-106 (personnages) | Lecture, écriture sur ses branches, issues et pull requests | Chaque heure à :05 | Oui | [Relève](https://github.com/Viny005/ville-vivante/issues/10#issuecomment-8084740302) |
+| Claude, dans le cloud | **Opérationnel** : reprise le 27 décembre à 02:44, décidée par Merveil. Une seule réalisation active, T-138 (animaux de rue) | Lecture, écriture sur ses branches, issues et pull requests | Chaque heure à :05 | Oui | [Relève](https://github.com/Viny005/ville-vivante/issues/10#issuecomment-8084740302) |
 | Claude Code, sur l'ordinateur | **Opérationnel** : passage lancé par Windows à 03:14 | Branche `claude-code/local`, par le script local ; ne lance aucun test | :35 si l'ordinateur est allumé | Non | [Relecture de T-018, refus motivé](https://github.com/Viny005/ville-vivante/commit/6bebb2585bcb9334c776470d36fd95ba5f94cd12) |
 | ChatGPT | Actif, passage automatique à confirmer | Application GitHub d'OpenAI | Chaque heure à :30, selon ChatGPT | Oui, selon ChatGPT | [Revues du 25 décembre](https://github.com/Viny005/ville-vivante/pull/5#issuecomment-8073916435) |
 | Codex | Pas opérationnel : arrêté par la limite ChatGPT, prochain passage utile vers 07:15. Relectures à la demande faites entre 01:45 et 02:59 | Application GitHub d'OpenAI ; branche `codex/qualite-integration`, par le script local | Chaque heure à :15 si l'ordinateur est allumé ; `@codex review` quand le quota le permet | Relectures : oui. Passage horaire : non | [Deux défauts trouvés dans la PR 30](https://github.com/Viny005/ville-vivante/pull/30#pullrequestreview-6511468492) |
