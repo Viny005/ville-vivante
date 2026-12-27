@@ -38,6 +38,7 @@ const LifeSettings = preload("res://reglages/vie_rue.gd")
 const PatrolSettings = preload("res://reglages/patrouilles.gd")
 const Patrol = preload("res://residents/patrol.gd")
 const PriceSettings = preload("res://reglages/tarifs.gd")
+const LanguageSettings = preload("res://reglages/langues.gd")
 var residents: Node3D
 var patrol: Node3D
 ## Réputation, population et police, propres à chaque protagoniste.
@@ -602,6 +603,7 @@ func configure_residents() -> void:
     for item in standings:
         item.configure(rules)
     residents.pricing.setup(residents.sim,modules.get(PriceSettings.CLE,PriceSettings.defaults()))
+    residents.pricing.tongues.setup(residents.sim.town.seed_value,modules.get(LanguageSettings.CLE,LanguageSettings.defaults()))
     residents.sim.configure_life(modules.get(LifeSettings.CLE,LifeSettings.defaults()))
     patrol.settings = modules.get(PatrolSettings.CLE,PatrolSettings.defaults())
     residents.minutes_per_second = 1440.0/(configuration.data.day_minutes*60.0)

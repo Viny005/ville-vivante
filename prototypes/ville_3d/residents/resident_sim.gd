@@ -401,6 +401,11 @@ func news(id: int, day: int) -> Dictionary:
 
 ## Ce qu'un habitant raconte de sa vie à quelqu'un qu'il apprécie, ou "".
 func confidence(id: int, minute: int) -> String:
+    var told := confidence_line(id, minute)
+    return "" if told.is_empty() else str(told.texte).format(told.valeurs)
+
+## La même, avant mise en mots : {"cle", "texte", "valeurs"}, ou vide.
+func confidence_line(id: int, minute: int) -> Dictionary:
     var item := news(id, floori(float(minute)/DAY))
     var plan := meeting(id)
     var values := {}
@@ -411,14 +416,14 @@ func confidence(id: int, minute: int) -> String:
         # Une heure dite, pas une minute : on arrondit à la demi-heure.
         var clock := roundi(int(plan.de)/30.0)*30
         values = {"prenom":resident(plan.avec).prenom, "lieu":PLACE_NAMES.get(str(plan.lieu).get_slice("/", 1), "dehors"),
-            "heure":"%d h%s" % [floori(clock/60.0)%24, "" if clock%60 == 0 else " 30"]}
+            "lieu_cle":"lieu_"+str(plan.lieu).get_slice("/", 1), "heure":"%d h%s" % [floori(clock/60.0)%24, "" if clock%60 == 0 else " 30"]}
     elif not item.is_empty():
         kind = item.type
         values = {"prenom":resident(item.avec).prenom}
     for line in life.confidences:
         if line.id == kind:
-            return str(line.texte).format(values)
-    return ""
+            return {"cle":kind, "texte":str(line.texte), "valeurs":values}
+    return {}
 
 ## Parler souvent rapproche : un souvenir léger, une fois par jour et par personne.
 func befriend(id: int, kind: String, day: int, who: int = 0) -> void:
@@ -576,11 +581,15 @@ func approach(id: int, minute: int, who: int = 0) -> Dictionary:
     elif state.activite == "attendre_client":
         tone = "attendre"
     var lines: Array = town.social.aborder[tone]
-    var line: String = lines[int(Population.roll(town.seed_value, id, int(float(minute)/10.0), 8)*lines.size())]
+    var pick := int(Population.roll(town.seed_value, id, int(float(minute)/10.0), 8)*lines.size())
+    var line: String = lines[pick]
+    var spoken := {"cle":"aborder/%s_%d" % [tone, pick], "texte":line, "valeurs":{}}
     if tone == "ami" and not r.mineur:
-        var secret := confidence(id, minute)
-        line = secret if not secret.is_empty() else line
-    return {"issue":outcome, "ton":tone, "replique":line, "prenom":r.prenom}
+        var secret := confidence_line(id, minute)
+        if not secret.is_empty():
+            line = str(secret.texte).format(secret.valeurs)
+            spoken = {"cle":"recits/"+secret.cle, "texte":secret.texte, "valeurs":secret.valeurs}
+    return {"issue":outcome, "ton":tone, "replique":line, "prenom":r.prenom, "parole":spoken}
 
 # --- Réactions aux incidents ---------------------------------------------
 
@@ -609,9 +618,10 @@ func incident(kind: String, minute: int, witnesses: Array, by_player: bool, vict
             remember(id, kind, float(info.memoire)*closeness, day, "vu", 0, who)
         var sheet: Dictionary = town.social.reactions[reaction]
         var lines: Array = sheet.repliques
+        var pick := int(Population.roll(town.seed_value, id, minute, 9)*lines.size())
         result.append({"id":id, "reaction":reaction, "animation":sheet.animation,
             "delai_s":float(sheet.delai_s)+.35*float(rank),
-            "replique":lines[int(Population.roll(town.seed_value, id, minute, 9)*lines.size())],
+            "replique":lines[pick], "cle":"reactions/%s_%d" % [reaction, pick],
             "alerte":reaction == "appeler" and int(info.gravite) > 0})
     return result
 
