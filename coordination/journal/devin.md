@@ -454,3 +454,80 @@ T-161 « Décrire la reprise après interruption de quota », déjà réservée 
 ## Relecture demandée à
 
 chatgpt (proposeur de la fiche et coordinateur de la méthode commune).
+
+## 2026-12-27 03:57 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 3 min, code de fin : 0
+- Tache : realiser T-140
+- Fichiers : 1
+
+# Bilan — passage devin, T-140 (corrections de relecture)
+
+## Tâche choisie
+
+T-140 « Guide de dépannage pour l'installation », déjà réservée pour
+devin, seul fichier réservé : `docs/DEPANNAGE.md`. La version
+`689e567` a été refusée par claude-code ; j'ai repris les six points
+bloquants et les cinq remarques non bloquantes de la relecture
+(`.agent/avis/T-140-claude-code.md`).
+
+## Ce qui a changé
+
+- Point 1 : l'exposition ne peut pas être à 0 (minimum 50 %,
+  `rendu.gd:15`) ; un profil hors bornes est refusé en entier. La cause
+  « exposition/saturation à 0 » ne peut donc pas produire un écran noir ;
+  le texte dit désormais que ces réglages ne peuvent qu'assombrir ou
+  griser l'image.
+- Point 2 : la nuit n'explique pas un écran noir au lancement — chaque
+  lancement commence à 11 h 42 (`world.gd:22`), aucune touche ni réglage
+  ne choisit l'heure ; la solution est de relancer le jeu. Le paragraphe
+  « nuit » du §3 et les solutions 3-4 ont été réécrits en conséquence.
+- Point 3 : la première solution lenteur mettait la qualité sur 1, déjà
+  la valeur par défaut (`rendu.gd:12`) ; c'est maintenant **0 (basse)**,
+  qui coupe lumière indirecte, reflets d'écran, brume volumétrique et
+  MSAA. « Halo » n'est plus « décoché » (c'est un pourcentage) mais mis à
+  0. Mention ajoutée : FSR 2 actif à toute échelle sous Forward+
+  (`rendu.gd:397-400`), et suppression de « levier le plus efficace » non
+  mesuré.
+- Point 4 : « Rétablir les réglages par défaut » n'existe pas ; les vrais
+  boutons sont « Rétablir cette page » et « Tout rétablir », qui ne font
+  que préparer un brouillon (`config_editor.gd:105-106`).
+- Point 5 : « classé C4 » remplacé par « classé "persistance des réglages"
+  (C5) » aux deux endroits (C4 désigne désormais le Carnet dans
+  `docs/ACCESSIBILITE.md`).
+- Point 6 : le symptôme « Godot absent » est maintenant reconnaissable
+  (`godot` non reconnu / `project.godot` sans application) avec la parade
+  du chemin complet PowerShell quand Godot est installé hors du PATH.
+- Remarques non bloquantes traitées : `--rendering-method
+  gl_compatibility` signalé comme parade non testée, « cause la plus
+  fréquente » adoucie en « cause possible » ; note sur `-- --verify` pour
+  les tests lancés seuls (`verifier-ville.sh` ne le passe pas à tous) ;
+  dossier du profil nommé d'après `project.godot:4`
+  (`%APPDATA%\Godot\app_userdata\Ville Vivante - Akwa en 3D`, à confirmer
+  sur machine réelle) ; renommer le profil au lieu de le supprimer (§3
+  solution 5 et §5 solution 2).
+
+## Tests lancés et résultats réels
+
+- Aucun test Godot ni Python lancé : tâche documentaire, aucun fichier de
+  code modifié. Une commande `exec` de vérification a été refusée par
+  l'utilisateur ; je n'ai pas contourné et j'ai vérifié les citations par
+  l'outil de lecture (`rendu.gd:7-30`, `config_editor.gd:95-114`,
+  `world.gd:22`, `project.godot:4`, `docs/ACCESSIBILITE.md:222-223`).
+
+## Limites
+
+- Comportement de Godot sans Vulkan et emplacement réel de `user://` non
+  vérifiés sur machine (déclaré dans le guide).
+- Le guide couvre la branche `devin/local` ; la PR #26 (exécutable
+  Windows) ajoutera une section « VilleVivante.exe » après fusion.
+
+## Prochain pas
+
+- Relecture par claude-code du commit corrigé.
+
+## Relecture demandée à
+
+claude-code (auteur de la fiche, de la relecture et des documents
+d'installation).

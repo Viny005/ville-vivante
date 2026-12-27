@@ -37,12 +37,21 @@ godot --path prototypes/ville_3d
 - Pour la vérification complète (Python + Node.js + Godot) :
   `GODOT=chemin/vers/godot bash scripts/verifier-ville.sh`
   (`scripts/verifier-ville.sh`). Le script exige aussi Python et Node.js.
+  Lancé tel quel, il ne passe pas `--verify` à tous les tests Godot ; pour
+  un test lancé seul, ajouter l'option :
+  `godot --headless --path prototypes/ville_3d --script <test> -- --verify`.
 - `docs/MODE_EMPLOI.md` décrit le paquet `depot-complet.zip` pour relancer
   les contrôles sans Git.
 
 ## 2. Godot n'est pas installé
 
-**Symptôme** : impossible de lancer le jeu 3D.
+**Symptôme** : le terminal répond que `godot` n'est pas reconnu ou est
+introuvable, ou Windows ne sait pas avec quoi ouvrir `project.godot`.
+
+Si Godot est déjà téléchargé, il n'est sans doute pas dans le PATH : donner
+son chemin complet. Dans PowerShell :
+
+`& "C:\chemin\vers\Godot.exe" --path prototypes/ville_3d`
 
 Causes vérifiées :
 
@@ -82,27 +91,30 @@ Causes vérifiées :
   refuser de créer la fenêtre ou produire un écran noir. La couche de
   rendu dégrade déjà ses effets hors Forward+
   (`rendu.gd:90-91,348`), mais le moteur lui-même reste Forward+.
-- **Nuit dans le jeu** : l'horloge avance à raison d'une journée virtuelle
-  par heure réelle (`docs/MODE_EMPLOI.md` §2). En pleine nuit, la scène
-  est sombre ; les lampadaires ne couvrent que leur secteur
-  (`docs/CONFIGURATION_ET_EVENEMENTS.md`). Ce n'est pas un plantage.
-- **Réglages graphiques** : un profil F2 peut contenir une exposition ou
-  une saturation à 0 (`rendu.gd` `CHAMPS`, bornes dans `rendu.gd:11-25`) ;
-  « Rendu réaliste » décoché rend l'ancien aspect clair
-  (`rendu.gd:28`, `docs/RENDU_REALISTE.md`).
+- **Nuit dans le jeu** : chaque lancement commence à 11 h 42
+  (`world.gd:22`). La nuit n'explique donc pas un écran noir au lancement.
+  Avec la durée par défaut, une journée par heure réelle, elle tombe après
+  environ un quart d'heure de jeu. Une coupure de courant éteint aussi les
+  lampadaires de son secteur (`docs/CONFIGURATION_ET_EVENEMENTS.md`).
+- **Réglages graphiques** : ils peuvent assombrir ou ternir l'image, pas la
+  rendre noire. L'exposition descend au plus à 50 % (`rendu.gd:15`) et une
+  saturation à 0 donne une image en gris (`rendu.gd:17`). Un profil hors de
+  ces limites est refusé en entier (voir §5).
 
 Solutions :
 
 1. Relancer sans `--headless` : `godot --path prototypes/ville_3d`.
-2. Forcer le rendu de compatibilité en ligne de commande :
+2. Forcer le rendu de compatibilité en ligne de commande (parade standard
+   de Godot, non testée ici) :
    `godot --rendering-method gl_compatibility --path prototypes/ville_3d`.
-   Si l'écran reste noir, mettre à jour les pilotes graphiques : c'est la
-   cause la plus fréquente hors du projet.
-3. Si l'écran est sombre mais le jeu répond (ZQSD, F2), attendre ou avancer
-   l'heure : l'horloge du HUD indique le moment de la journée.
-4. F2 → page « Graphismes » : remettre « Exposition » à 100 % et
-   « Rendu réaliste » coché, puis « Enregistrer ».
-5. Si le problème persiste, supprimer le profil
+   Si l'écran reste noir, mettre à jour les pilotes graphiques : une cause
+   possible, non mesurée dans ce dépôt.
+3. Si l'image s'est assombrie en cours de partie, lire l'heure affichée. La
+   nuit, attendre le matin ou relancer le jeu, qui repart à 11 h 42 (la
+   partie en cours n'est pas sauvegardée). Aucun réglage ne choisit l'heure.
+4. Si l'image est seulement trop sombre ou grise : F2 → « Graphismes » →
+   « Rétablir cette page », puis « Enregistrer ».
+5. Si le problème persiste, renommer le profil
    `user://ville_vivante_config.json` (voir §5) pour revenir aux réglages
    par défaut, puis relancer.
 
@@ -122,25 +134,28 @@ Causes vérifiées :
   de 40 m par défaut (`reglages_visuels.gd:13`, `distance:40.0`) ; la
   qualité « élevée » et « ultra » augmentent le coût sans gain garanti sur
   une machine modeste.
-- Le réglage « Résolution interne » utilise FSR 2 sous 100 %
-  (`rendu.gd:399-405`) : le réduire/alléger est le levier le plus
-  efficace.
+- Le réglage « Résolution interne » passe par FSR 2 sous Forward+
+  (`rendu.gd:397-400`), à toute échelle, pas seulement sous 100 % ; il
+  n'y a donc pas de levier mesuré pour le rendre plus fluide, et les FPS
+  réels ne sont pas connus (voir plus haut).
 - « Bâtiments détaillés » (`architecture.detailed`, `game_config.gd:35`)
   ne s'applique qu'au prochain lancement
   (`docs/CONFIGURATION_ET_EVENEMENTS.md`, tableau de l'atelier).
 
 Solutions, dans l'atelier F2 :
 
-1. Page « Graphismes » : « Qualité graphique » sur **1 (moyenne)** — le
-   point de départ recommandé par `docs/MODE_EMPLOI.md` §7 — puis baisser
-   « Résolution interne (%) » (ex. 60-70) si besoin ; « Images par seconde
-   maximales » peut plafonner le rendu.
+1. Page « Graphismes » : mettre « Qualité graphique » sur **0 (basse)**.
+   La valeur par défaut est déjà 1 (moyenne). Le niveau 0 coupe la lumière
+   indirecte, les reflets d'écran et la brume volumétrique, et réduit les
+   ombres (`rendu.gd:356-406`). Baisser ensuite « Résolution interne (%) »,
+   de 77 par défaut à 60 par exemple (minimum 50).
 2. Page « Modèles détaillés » : réduire « Distance » d'affichage des
    modèles détaillés (0 à 150 m) ; décocher conducteurs si inutile.
 3. Page « Rue et enseignes » : décocher « Bâtiments détaillés », puis
    **relancer le jeu** pour que ça prenne effet.
-4. Page « Graphismes » : décocher « Reflets » et « Halo » si la machine
-   peine encore.
+4. Pour rester en qualité 1 : page « Graphismes », décocher « Reflets de
+   la rue dans l'eau et les vitres » et mettre « Halo autour des lumières
+   (%) » à 0. En qualité 0, les reflets d'écran sont déjà coupés.
 5. Consulter `docs/RENDU_REALISTE.md` pour comprendre ce que chaque
    réglage change ; les valeurs sont enregistrées d'un lancement à l'autre
    (voir §5).
@@ -154,12 +169,15 @@ Causes vérifiées :
 
 - **L'atelier n'enregistre que sur « Enregistrer ».** « Échap » ou
   « Fermer sans appliquer » ferme sans rien écrire
-  (`docs/CONFIGURATION_ET_EVENEMENTS.md`). « Rétablir les réglages par
-  défaut » prépare seulement un brouillon : il faut encore enregistrer.
+  (`docs/CONFIGURATION_ET_EVENEMENTS.md`). « Rétablir cette page » et
+  « Tout rétablir » préparent seulement un brouillon : il faut encore
+  enregistrer (`config_editor.gd:105-106`).
 - **Le profil est un fichier local** : `user://ville_vivante_config.json`
   (`game_config.gd:13`), relu au démarrage (`world.gd:74-76`). Sous
-  Windows, `user://` désigne le dossier de données utilisateur de Godot
-  (`%APPDATA%\Godot\app_userdata\<nom du projet>`). Si ce dossier est
+  Windows, `user://` désigne le dossier de données utilisateur de Godot ;
+  d'après `project.godot:4`, ce serait
+  `%APPDATA%\Godot\app_userdata\Ville Vivante - Akwa en 3D` (à confirmer sur
+  une vraie machine). Si ce dossier est
   supprimé, vidé ou sur un autre compte, les réglages repartent à zéro.
 - **Un profil invalide est ignoré** : version inconnue, valeur hors
   limites, fichier > 256 000 octets ou JSON illisible → les défauts sont
@@ -172,28 +190,32 @@ Causes vérifiées :
 - **Les tests peuvent écraser le profil** : les contrôles lancés sans
   `-- --verify` peuvent écrire dans le vrai profil joueur
   (`docs/MODE_EMPLOI.md` §5 ; `world.gd:74,586`). Toujours lancer les
-  tests avec `--verify`, comme `scripts/verifier-ville.sh`.
+  tests avec `--verify` : `verifier-ville.sh` ne le passe pas à tous les
+  tests, donc pour un test lancé seul ajouter `-- --verify` (voir §1).
 - **L'écran « Réglages » n'est pas persisté du tout** : taille du texte,
   contraste, sous-titres, clavier AZERTY/QWERTY et autres choix vivent
   dans `interface/etat.gd` et ne sont écrits nulle part — ils sont perdus
-  à chaque lancement, défaut connu et classé C4 dans
-  `docs/ACCESSIBILITE.md` (§6, tableau des corrections). Ce n'est donc pas
+  à chaque lancement, défaut connu et classé « persistance des réglages »
+  (C5) dans `docs/ACCESSIBILITE.md` (§6, tableau des corrections). Ce
+  n'est donc pas
   une panne : la persistance de ces réglages n'existe pas encore.
 
 Solutions :
 
 1. Dans l'atelier F2 : modifier, puis cliquer **« Enregistrer »** avant de
    fermer. Vérifier le message d'erreur éventuel dans l'atelier.
-2. Si le profil est corrompu : fermer le jeu, supprimer
-   `ville_vivante_config.json` dans le dossier `user://`, relancer — le
-   jeu repart des valeurs par défaut et réécrit le fichier au prochain
-   enregistrement.
+2. Si le profil est corrompu : fermer le jeu, **renommer**
+   `ville_vivante_config.json` (par exemple en
+   `ville_vivante_config.json.ancien`) dans le dossier `user://`, relancer —
+   le jeu repart des valeurs par défaut et réécrit le fichier au prochain
+   enregistrement ; le renommer plutôt que le supprimer permet de le
+   remettre.
 3. Ne pas supprimer le dossier utilisateur entier : il contient aussi les
    autres données locales du projet.
 4. Pour les réglages de l'écran « Réglages » (texte, contraste,
    sous-titres) : ils seront hélas reperdus à chaque partie tant que la
-   correction C4 n'est pas implémentée — c'est une limite connue, pas un
-   bug à contourner.
+   correction « persistance des réglages » (C5) n'est pas implémentée —
+   c'est une limite connue, pas un bug à contourner.
 
 ## 6. Quand rien de ceci ne suffit
 
