@@ -1,5 +1,5 @@
 {
-  "version": 291,
+  "version": 292,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -425,7 +425,7 @@
       "titre": "Pluie, patrouilles, loisirs, relations",
       "domaine": "habitants",
       "priorite": 0,
-      "etat": "PRETE",
+      "etat": "RESERVEE",
       "fichiers": [
         "prototypes/ville_3d/residents/patrol.gd",
         "prototypes/ville_3d/residents/street_props.gd",
@@ -433,12 +433,12 @@
       ],
       "criteres": "Défaut du contrôle fixe corrigé et relu",
       "dependances": [],
-      "generation": 7,
+      "generation": 8,
       "issue": "https://github.com/Viny005/ville-vivante/pull/7",
       "sha": "094194f21dc10851ad755666a4854069663ea3c2",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/7",
-      "branche": "codex/qualite-integration",
-      "vu": "2026-12-27T02:00:52Z",
+      "branche": "claude/project-thread-xcyu3v",
+      "vu": "2026-12-27T02:28:55Z",
       "reprise": "rien de commence",
       "dernier_porteur": "codex",
       "revue_passee": {
@@ -474,7 +474,9 @@
           "raison": "Merveil, 27/12 à 03:26 : corriger la 7. Codex l'a rendue sans avoir commencé",
           "le": "2026-12-27T02:28:52Z"
         }
-      ]
+      ],
+      "porteur": "claude",
+      "expire": "2026-12-27T03:58:55Z"
     },
     "T-014": {
       "titre": "Prix et dialogues vérifiés",
