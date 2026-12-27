@@ -1,0 +1,126 @@
+name: Jeu pour Windows
+
+# Fabrique VilleVivante.exe, puis l'ouvre sur une machine Windows de GitHub.
+# Aucun secret, aucune publication : le jeu est un fichier attaché à l'exécution.
+on:
+  push:
+    branches: [developpement/regles-missions]
+    paths:
+      - 'prototypes/ville_3d/**'
+      - 'scripts/*export.gd'
+      - 'scripts/construire-windows.sh'
+      - 'docs/JOUER_SOUS_WINDOWS.md'
+      - '.github/workflows/construire-windows.yml'
+  pull_request:
+    branches: ['developpement/**']
+    paths:
+      - 'prototypes/ville_3d/export_presets.cfg'
+      - 'scripts/*export.gd'
+      - 'scripts/construire-windows.sh'
+      - 'docs/JOUER_SOUS_WINDOWS.md'
+      - '.github/workflows/construire-windows.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: windows-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  GODOT_DEPOT: https://github.com/godotengine/godot/releases/download/4.8-stable
+  GODOT_SHA512: 3b56f9fe8f0ea24c9af9ed820d6f7897664aef4aa0fba5fa8cfc2ed6022782bba1a7a1ca69b940e680b0e942b3e154c651db1609c9eb9c96f31f2fad8352193b
+  MODELES_SHA512: 1a9f118018565249d83751c9278940b08c1c00bf5c02951a55741a122cefed497fe7178832ec3818b3887f7adab03b0e4f07b0526080325292d2a08679f7e307
+
+jobs:
+  fabriquer:
+    name: Fabriquer
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    outputs:
+      nom: ${{ steps.nom.outputs.nom }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - name: Installer Godot 4.8 et ses modèles d'export officiels
+        run: |
+          cd "$RUNNER_TEMP"
+          curl -fsSL --retry 3 -o godot.zip "$GODOT_DEPOT/Godot_v4.8-stable_linux.x86_64.zip"
+          curl -fsSL --retry 3 -o modeles.tpz "$GODOT_DEPOT/Godot_v4.8-stable_export_templates.tpz"
+          echo "$GODOT_SHA512  godot.zip" | sha512sum --check
+          echo "$MODELES_SHA512  modeles.tpz" | sha512sum --check
+          unzip -q godot.zip
+          dossier="$HOME/.local/share/godot/export_templates/4.8.stable"
+          mkdir -p "$dossier"
+          unzip -qoj modeles.tpz templates/version.txt templates/windows_release_x86_64.exe -d "$dossier"
+          rm modeles.tpz godot.zip
+      - id: nom
+        run: echo "nom=VilleVivante-Windows-$(git log -1 --format=%cs)-$(git rev-parse --short=10 HEAD)" >> "$GITHUB_OUTPUT"
+      - name: Fabriquer et contrôler le contenu
+        run: GODOT="$RUNNER_TEMP/Godot_v4.8-stable_linux.x86_64" bash scripts/construire-windows.sh sortie-windows
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        id: envoi
+        with:
+          name: ${{ steps.nom.outputs.nom }}
+          path: sortie-windows/
+          if-no-files-found: error
+          retention-days: ${{ github.event_name == 'pull_request' && 7 || 90 }}
+      - name: Lien de téléchargement
+        env:
+          LIEN: ${{ steps.envoi.outputs.artifact-url }}
+          NOM: ${{ steps.nom.outputs.nom }}
+        run: |
+          {
+            echo "### [Télécharger $NOM]($LIEN)"
+            echo "Il faut être connecté à GitHub. Tout extraire, puis lancer VilleVivante.exe. Mode d'emploi : LISEZMOI.txt."
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  essayer:
+    name: Ouvrir sous Windows
+    needs: fabriquer
+    runs-on: windows-2025
+    timeout-minutes: 25
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: ${{ needs.fabriquer.outputs.nom }}
+          path: jeu
+      - name: Démarrer sans affichage
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory essai | Out-Null
+          $p = Start-Process "$PWD\jeu\VilleVivante.exe" -PassThru -ArgumentList '--headless','--log-file',"$PWD\essai\sans-affichage.log",'--quit-after','300'
+          if (-not $p.WaitForExit(300000)) { $p.Kill(); throw 'Le jeu ne rend pas la main.' }
+          Get-Content essai\sans-affichage.log
+          if ($p.ExitCode -ne 0) { throw "Code de sortie $($p.ExitCode)" }
+          if (Select-String -Path essai\sans-affichage.log -Pattern '(^|\s)(SCRIPT ERROR|ERROR):') { throw 'Erreur dans le journal' }
+      # Ces machines n'ont ni carte graphique ni Vulkan : Direct3D 12 y dessine avec le processeur (WARP).
+      - name: Démarrer avec affichage et photographier la rue
+        shell: pwsh
+        run: |
+          $p = Start-Process "$PWD\jeu\VilleVivante.exe" -PassThru -ArgumentList '--rendering-driver','d3d12','--audio-driver','Dummy','--resolution','960x540','--log-file',"$PWD\essai\affichage.log",'--write-movie',"$PWD\essai\image.png",'--fixed-fps','10','--quit-after','4'
+          $fini = $p.WaitForExit(900000)
+          if (-not $fini) { $p.Kill() }
+          Get-Content essai\affichage.log
+          if (-not $fini) { throw 'Le rendu ne se termine pas.' }
+          if ($p.ExitCode -ne 0) { throw "Code de sortie $($p.ExitCode)" }
+          if (Select-String -Path essai\affichage.log -Pattern '(^|\s)(SCRIPT ERROR|ERROR):') { throw 'Erreur dans le journal' }
+          $images = @(Get-ChildItem essai\image*.png | Sort-Object Name)
+          if (-not $images) { throw 'Aucune image' }
+          $images | Select-Object -SkipLast 1 | Remove-Item
+          Add-Type -AssemblyName System.Drawing
+          $b = [System.Drawing.Bitmap]::new($images[-1].FullName)
+          $couleurs = @{}
+          for ($x = 0; $x -lt $b.Width; $x += 8) { for ($y = 0; $y -lt $b.Height; $y += 8) { $couleurs[$b.GetPixel($x, $y).ToArgb()] = 1 } }
+          $b.Dispose()
+          "Couleurs distinctes relevées : $($couleurs.Count)"
+          if ($couleurs.Count -lt 200) { throw 'Image vide ou presque unie' }
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: essai-sous-windows
+          path: essai/
+          retention-days: 14
