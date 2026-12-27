@@ -1,5 +1,5 @@
 {
-  "version": 627,
+  "version": 628,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -4467,6 +4467,26 @@
         "T-015"
       ],
       "criteres": "Signalé par CodeRabbit sur la PR 57 : une ancienne version du jeu qui enregistre le profil F2 efface les réglages qu'elle ne connaît pas. Les conserver tels quels à l'enregistrement, pour tous les domaines, dans la limite de taille, sans les appliquer. Un contrôle.",
+      "issue": null,
+      "propose_par": "claude",
+      "generation": 0,
+      "pour": "claude"
+    },
+    "T-219": {
+      "titre": "Motos 125 fidèles à celles de Douala",
+      "domaine": "vehicules",
+      "priorite": 1,
+      "etat": "PRETE",
+      "fichiers": [
+        "prototypes/ville_3d/modeles/motos/",
+        "prototypes/ville_3d/test_motos.gd",
+        "docs/MOTOS_DOUALA.md",
+        "tools/motos/"
+      ],
+      "dependances": [
+        "T-152"
+      ],
+      "criteres": "Demande de Merveil : véhicules nombreux, inspirés des vrais, sans copie, logo ni marque. Deux motos 125 de conception propre, dont une de moto-taxi avec ses équipements observés dans des sources. Version de près et de loin. Lot posé sur la PR 59 ; branchement dans gabarits.gd et vehicule_realiste.gd seulement après la relecture de T-200.",
       "issue": null,
       "propose_par": "claude",
       "generation": 0,
