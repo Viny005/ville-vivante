@@ -1,5 +1,5 @@
 {
-  "version": 333,
+  "version": 334,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -2652,10 +2652,10 @@
       ],
       "porteur": "claude",
       "branche": "claude/allegement-personnages",
-      "sha": "c18e2badc2709d725811a8e3a7c3f41814bdd241",
-      "relecture_depuis": "2026-12-27T03:33:28Z",
-      "preuve": "suite complete, test_realisme 165/0, rue 4394 puis 2875 appels",
-      "vu": "2026-12-27T03:33:28Z",
+      "sha": "17bb2e33e5454baa6afeec6fe3e8f32c6fe57bbf",
+      "relecture_depuis": "2026-12-27T04:43:38Z",
+      "preuve": "https://github.com/Viny005/ville-vivante/pull/46",
+      "vu": "2026-12-27T04:43:38Z",
       "relecteur": "antigravity"
     },
     "T-176": {
