@@ -1,5 +1,5 @@
 {
-  "version": 401,
+  "version": 402,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -696,9 +696,9 @@
       "criteres": "Tests Godot et Python réussis, branchement à la rue décrit",
       "dependances": [],
       "generation": 2,
-      "vu": "2026-12-27T07:06:29Z",
+      "vu": "2026-12-27T07:20:21Z",
       "branche": "chatgpt/economie",
-      "reprise": "6529b6c584ed57de2635cef85f8dee609e8451d6 : save_protected Python facultatif, 7 tests miroir + 19 existants + 2 PR41 OK. Reste intégration Godot, gestion du mode dégradé et restauration explicite. Ne pas fusionner la branche complète sans réconciliation.",
+      "reprise": "Jalon f00958a : 717 contrôles réussis selon ChatGPT. Suite : interface du mode dégradé, raccord à la scène",
       "dernier_porteur": "chatgpt",
       "pour": "chatgpt",
       "precisions": [
@@ -715,7 +715,7 @@
         "chatgpt"
       ],
       "porteur": "chatgpt",
-      "expire": "2026-12-27T08:36:29Z"
+      "expire": "2026-12-27T08:50:21Z"
     },
     "T-017": {
       "titre": "Ordonnanceur, surveillance et outils gratuits",
