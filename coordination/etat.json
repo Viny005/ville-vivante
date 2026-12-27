@@ -1,5 +1,5 @@
 {
-  "version": 657,
+  "version": 658,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -57,7 +57,7 @@
         },
         "interface": {
           "valides": 0,
-          "refuses": 2
+          "refuses": 3
         },
         "tests": {
           "valides": 1,
@@ -167,7 +167,7 @@
         "coordination": 2,
         "personnages": 2
       },
-      "vu": "2026-12-27T21:29:17Z",
+      "vu": "2026-12-27T22:19:56Z",
       "preuve": "https://github.com/Viny005/ville-vivante/commit/7325fa2047fc623d42615fd1ed982d8ab707a25d",
       "cadence_min": 60,
       "interdits": [
@@ -542,7 +542,7 @@
       "titre": "Missions dans F2, manette, écrans Gens et Sac",
       "domaine": "interface",
       "priorite": 1,
-      "etat": "EN_REVUE",
+      "etat": "RESERVEE",
       "fichiers": [
         "prototypes/ville_3d/interface/",
         "prototypes/ville_3d/mission*",
@@ -563,7 +563,7 @@
       "sha": "bc8047d13a81e556da6db72113cb49cf9d30a9c8",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/15",
       "branche": "claude/project-thread-u0pwup",
-      "vu": "2026-12-27T18:55:32Z",
+      "vu": "2026-12-27T22:19:56Z",
       "reprise": "Corrections demandées par antigravity sur 21bcafb",
       "dernier_porteur": "claude",
       "revue_passee": {
@@ -613,7 +613,14 @@
       ],
       "porteur": "claude",
       "relecture_depuis": "2026-12-27T22:07:07Z",
-      "relecteur": "codex"
+      "relecteur": "codex",
+      "revue": {
+        "par": "codex",
+        "sha": "bc8047d13a81e556da6db72113cb49cf9d30a9c8",
+        "accepte": false,
+        "lien": "https://github.com/Viny005/ville-vivante/commit/db6d258da22b6f7c13be1c874d4fe18615e0a015"
+      },
+      "expire": "2026-12-27T23:49:56Z"
     },
     "T-018": {
       "titre": "Quartier populaire de Bépanda",
