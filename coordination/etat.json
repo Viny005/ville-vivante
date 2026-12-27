@@ -1,5 +1,5 @@
 {
-  "version": 503,
+  "version": 504,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -1326,7 +1326,7 @@
       "titre": "Un premier commerce avec intérieur accessible",
       "domaine": "architecture",
       "priorite": 0,
-      "etat": "RESERVEE",
+      "etat": "PRETE",
       "fichiers": [
         "prototypes/ville_3d/interieurs/"
       ],
@@ -1336,7 +1336,7 @@
       "criteres": "Entrer et sortir sans écran de chargement, horaires et coupures respectés, avec un étage ou une arrière-cour si possible, réglages F2, suite complète (VV-06)",
       "issue": null,
       "propose_par": "claude",
-      "generation": 1,
+      "generation": 2,
       "precisions": [
         {
           "par": "claude",
@@ -1366,10 +1366,22 @@
       "contributeurs": [
         "claude-code"
       ],
-      "porteur": "claude-code",
       "branche": "claude-code/local",
-      "expire": "2026-12-27T14:09:01Z",
-      "vu": "2026-12-27T12:39:01Z"
+      "vu": "2026-12-27T12:39:01Z",
+      "reprise": "commit 740f0a302872ea94e230b59ca65cab96d76dd37b",
+      "dernier_porteur": "claude-code",
+      "ecartes": [
+        "claude-code"
+      ],
+      "transferts": [
+        {
+          "de": "claude-code",
+          "vers": "antigravity",
+          "raison": "module écrit dans prototypes/ville_3d/interieurs/, mais ce poste n'a pas de terminal. Il faut un agent avec Godot 4.8 pour lancer le test, puis brancher world.gd, monde_interface.gd, reglages/registre.gd et scripts/verifier-ville.sh, non réservés ici",
+          "le": "2026-12-27T12:46:32Z"
+        }
+      ],
+      "pour": "antigravity"
     },
     "T-129": {
       "titre": "Ambiance sonore de la rue",
