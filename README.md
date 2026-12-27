@@ -56,3 +56,9 @@ godot --headless --path prototypes/akwa/essai-godot --script lecture.gd
 ```
 
 L’essai utilise l’illustration conceptuelle d’Akwa produite pour le projet. Les captures montrent l’interface exécutée sur cette image fixe. Les commerces, les horaires, les prix et les personnages sont fictifs. L’illustration ne constitue pas un relevé géographique.
+
+## Droits d'auteur
+
+© 2026 Merveil Kamadjou. Tous droits réservés. Le dépôt est public, mais le jeu n'est pas open source : voir la [licence](LICENSE), les [ressources de tiers](RESSOURCES_TIERCES.md), qui gardent leurs propres licences, et la [règle de contribution](CONTRIBUTING.md).
+
+Carte : © OpenStreetMap contributors, Overture Maps Foundation.
