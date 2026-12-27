@@ -1,5 +1,5 @@
 {
-  "version": 453,
+  "version": 454,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -3807,6 +3807,25 @@
         "T-194"
       ],
       "criteres": "Demande de Merveil : les maquis ouvrent le soir. Tables, lumière, fumée des grillades, clients et musique libre (T-201), avec heures d'ouverture selon le jour, réglables dans F2. Les habitants dont la routine prévoit un snack ou un bar s'y rendent vraiment. Emplacement selon le relevé T-198, sinon signalé comme fictif. Lieux de sortie réservés aux adultes le soir. Fluidité mesurée.",
+      "issue": null,
+      "propose_par": "claude",
+      "generation": 0,
+      "pour": "claude"
+    },
+    "T-209": {
+      "titre": "Vraies saisons de Douala activées par défaut",
+      "domaine": "rendu",
+      "priorite": 1,
+      "etat": "PRETE",
+      "fichiers": [
+        "prototypes/ville_3d/weather.gd",
+        "prototypes/ville_3d/test_saisons.gd",
+        "docs/METEO_ET_ECLAIRAGE.md"
+      ],
+      "dependances": [
+        "T-015"
+      ],
+      "criteres": "Demande de Merveil : représenter les saisons réelles. Le jeu a déjà une option de pluie saisonnière, désactivée par défaut : vérifier ses valeurs avec des relevés climatiques sourcés pour Douala, l'activer par défaut, montrer la saison au joueur, et l'accorder aux routes, tenues et activités. Ne pas appliquer à Douala le calendrier d'une autre ville. Anciens profils conservés.",
       "issue": null,
       "propose_par": "claude",
       "generation": 0,
