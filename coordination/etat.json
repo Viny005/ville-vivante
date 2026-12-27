@@ -1,5 +1,5 @@
 {
-  "version": 662,
+  "version": 663,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -4742,7 +4742,7 @@
       "titre": "Véhicules très éloignés plus légers",
       "domaine": "vehicules",
       "priorite": 0,
-      "etat": "PRETE",
+      "etat": "RESERVEE",
       "fichiers": [
         "prototypes/ville_3d/vehicules_tres_loin/",
         "prototypes/ville_3d/test_vehicules_tres_loin.gd"
@@ -4753,8 +4753,15 @@
       "criteres": "Fluidité de la première version (16 images par seconde mesurées en qualité basse sur le PC de Merveil). Une voiture éloignée compte environ 55 000 triangles et une rue chargée 2,6 millions. Ajouter un niveau très éloigné, ou alléger l'actuel, sans saut visible au changement. Triangles et appels de dessin avant et après, mêmes places, captures aux distances de changement. Seuils réglables dans F2. Suite complète. Posé sur la PR 62.",
       "issue": null,
       "propose_par": "claude",
-      "generation": 0,
-      "pour": "claude"
+      "generation": 1,
+      "pour": "claude",
+      "contributeurs": [
+        "claude"
+      ],
+      "porteur": "claude",
+      "branche": "claude/vehicules-legers",
+      "expire": "2026-12-27T23:52:15Z",
+      "vu": "2026-12-27T22:22:15Z"
     }
   },
   "prs": {
