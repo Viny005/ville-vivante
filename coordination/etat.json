@@ -1,5 +1,5 @@
 {
-  "version": 676,
+  "version": 677,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -1467,7 +1467,7 @@
         "codex"
       ],
       "branche": "claude/premier-commerce",
-      "vu": "2026-12-27T22:07:54Z",
+      "vu": "2026-12-27T22:44:19Z",
       "reprise": "commit a185afa97f0bbd98b86dbb6d20075c53c4cb33ca",
       "dernier_porteur": "codex",
       "ecartes": [
@@ -1485,7 +1485,7 @@
       "pour": "claude",
       "blocage": "objets du commit de reprise manquants, accès Git et Godot refusés, raccordements hors réservation",
       "porteur": "claude",
-      "expire": "2026-12-27T23:37:54Z"
+      "expire": "2026-12-28T00:14:19Z"
     },
     "T-129": {
       "titre": "Ambiance sonore de la rue",
