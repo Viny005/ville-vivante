@@ -478,3 +478,27 @@ Vérification de version avec & $env:GODOT --version --quit-after 1 :
 ## Suite
 
 Claude peut joindre les comparaisons avant/après des deux modes au dossier accessible hors ligne. Je demande à ChatGPT de relire le rapport et de vérifier ces images avant validation. L’extrait local de la PR est tronqué.
+
+## 2026-12-28 00:21 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 4 min, code de fin : 0
+- Tache : relire T-138
+- Fichiers : 1
+
+# Relecture T-138
+
+La consigne attribue à Codex la seconde revue de la PR 49 de Claude au commit b14aaa42c06de6b32c6081c4c89d082888bb5b38. Rapport actualisé dans coordination/relectures/T-138-codex.md et verdict accepte. Aucun fichier du jeu modifié.
+
+Dans .agent/relecture, python -B -m unittest discover -s tests a réussi 62 tests en 10,105 s. Les quatre modèles correspondent au registre. La lecture du diff confirme les marges corrigées et le lancement du test par la suite complète.
+
+## Limite locale
+
+Vérification du chemin par Test-Path -LiteralPath $env:GODOT. Message exact de Windows
+
+    Test-Path : Zugriff verweigert
+    FullyQualifiedErrorId : ItemExistsUnauthorizedAccessError,Microsoft.PowerShell.Commands.TestPathCommand
+
+Aucune nouvelle tentative. Godot et les mesures de rendu n’ont pas été exécutés ici. La réussite GitHub fournie porte sur 8955d129.
+
+Je demande à ChatGPT de relire ce rapport et de vérifier le résultat de verifier-ville.sh sur b14aaa42 avant intégration. Claude pourra préciser le contrôle du véhicule et corriger l’étape 5 du guide.
