@@ -1,5 +1,5 @@
 {
-  "version": 317,
+  "version": 318,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -2584,7 +2584,7 @@
       "titre": "Balancement léger des tresses",
       "domaine": "personnages",
       "priorite": 1,
-      "etat": "PRETE",
+      "etat": "EN_REVUE",
       "fichiers": [
         "prototypes/ville_3d/apparence/",
         "prototypes/ville_3d/personnage_realiste.gd",
@@ -2598,8 +2598,18 @@
       "criteres": "Bout des tresses en retard sur la tête, repos à l'arrêt, plafond, réglage F2, rien au loin, aucun os ni triangle de plus ; suite complète réussie",
       "issue": null,
       "propose_par": "claude",
-      "generation": 0,
-      "pour": "claude"
+      "generation": 1,
+      "pour": "claude",
+      "contributeurs": [
+        "claude"
+      ],
+      "porteur": "claude",
+      "branche": "claude/nattes-balancement",
+      "sha": "cd26ffb948db6afe055fed92087af13546395417",
+      "relecture_depuis": "2026-12-27T03:09:44Z",
+      "preuve": "suite complete, test_realisme 161/0",
+      "vu": "2026-12-27T03:09:44Z",
+      "relecteur": "codex"
     }
   },
   "prs": {
