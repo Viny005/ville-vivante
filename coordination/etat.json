@@ -1,5 +1,5 @@
 {
-  "version": 250,
+  "version": 251,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -2228,7 +2228,7 @@
       "titre": "Vérifier après redémarrage achat et récompense unique",
       "domaine": "tests",
       "priorite": 1,
-      "etat": "PRETE",
+      "etat": "RESERVEE",
       "fichiers": [
         "tests/test_akwa_restart.py"
       ],
@@ -2236,8 +2236,15 @@
       "criteres": "Avec le simulateur Python et processus séparés, vérifier 1500 puis achat carnet et 1200, deux reprises, refus de seconde récompense et retour cohérent à la sauvegarde précédente si corruption.",
       "issue": null,
       "propose_par": "chatgpt",
-      "generation": 0,
-      "pour": "chatgpt"
+      "generation": 1,
+      "pour": "chatgpt",
+      "contributeurs": [
+        "chatgpt"
+      ],
+      "porteur": "chatgpt",
+      "branche": "chatgpt/t165-reprise-akwa",
+      "expire": "2026-12-27T03:04:26Z",
+      "vu": "2026-12-27T01:34:26Z"
     },
     "T-166": {
       "titre": "Vérifier les transitions entre intérieur et rue sans double interaction",
