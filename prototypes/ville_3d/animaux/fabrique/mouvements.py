@@ -39,6 +39,40 @@ def patte(repos, hanche, incline, pied, canon):
     return borne(h - incline), borne(m - h), borne(canon - m), borne(-canon)
 
 
+def _hauteur(j, chaine, angles, racine, bout):
+    """Hauteur du bout du museau, chaîne d'os du bassin vers la tête."""
+    p = np.array([bout[0], bout[2]])
+    for o in reversed(chaine):
+        c = np.array([j[o][0], j[o][2]])
+        p = c + _tourne(angles.get(o, (0, 0, 0))[0], p - c)
+    return p[1] + racine[2]
+
+
+def pencher(j, chaine, angles, racine, bout, hauteur, tete, partage=0.0):
+    """Baisse le cou jusqu'à poser le museau à la hauteur voulue ; tete : inclinaison finale de la tête.
+
+    partage : part du mouvement prise aussi par l'os entre cou et tête.
+    """
+    def essai(q):
+        a = dict(angles)
+        reste = tete
+        for o in chaine[:-1]:
+            v = list(a.get(o, (0, 0, 0)))
+            if o == "cou":
+                v[0] = q
+            elif o == "gorge":
+                v[0] = q * partage
+            a[o] = tuple(v)
+            reste -= v[0]
+        v = a.get(chaine[-1], (0, 0, 0))
+        a[chaine[-1]] = (reste, v[1], v[2])
+        return a
+    qs = np.linspace(-2.3, .2, 120)
+    hs = np.array([_hauteur(j, chaine, essai(q), racine, bout) for q in qs])
+    bons = np.nonzero(hs[::-1] <= hauteur)[0]      # la flexion la plus faible qui suffit
+    return essai(qs[::-1][bons[0]] if len(bons) else qs[np.argmin(hs)])
+
+
 class Geste:
     def __init__(self, os, duree, vitesse=0.0, boucle=True, images=IMAGES):
         self.d = dict(duree=duree, vitesse=vitesse, boucle=boucle, images={}, racine=[])
@@ -162,10 +196,13 @@ def quadrupede(nom, j, os):
         r = np.sin(deux * (6 if chien else 8) * t)
         lent = np.sin(deux * t)
         c = -1.30 if chien else -1.36
-        a = dict(rein=(-.07, 0, 0), poitrail=(-.20, 0, 0), cou=(c + .03 * lent, .18 * lent, 0), tete=((.62 if chien else .52) + .03 * r, .15 * np.sin(deux * t + .5), 0), machoire=(0 if chien else .10 * max(0, r) - .02, 0, 0))
+        a = dict(rein=(-.10, 0, 0), poitrail=(-.27 if chien else -.32, 0, 0), cou=(c + .03 * lent, .18 * lent, 0), tete=((.62 if chien else .52) + .03 * r, .15 * np.sin(deux * t + .5), 0), machoire=(0 if chien else .10 * max(0, r) - .02, 0, 0))
         for k, o in enumerate(("queue1", "queue2", "queue3")):
             a[o] = (0, .12 * np.sin(deux * 2 * t - k * .7), 0)
-        return a, np.array([0, 0, -.012]), 0.0, pose(.03)
+        racine = np.array([0, 0, -.012])
+        bout, sol = ((.513, 0, .598), .012 + .010 * max(0, lent)) if chien else ((.440, 0, .512), .050 + .012 * max(0, r))
+        a = pencher(j, ["bassin", "rein", "poitrail", "cou", "tete"], a, racine, bout, sol, (-.62 if chien else -.30) + .04 * r)
+        return a, racine, 0.0, pose(-.01)
     g["renifle" if chien else "broute"] = tenue(4.0, bas)
 
     # Couché, avant-bras à plat, cuisses repliées ; la tête descend pour dormir.
@@ -243,8 +280,14 @@ def poule(j, os):
     def picore(t):
         p = max(0, np.sin(deux * 3 * t)) ** 2 if t < .84 else 0
         h = min(1, t / .1, (1 - t) / .1)
-        i = -.42 * h - .13 * p * h
-        return dict(corps=(i, 0, 0), cou=((-1.15 - .22 * p) * h, 0, 0), gorge=(-.32 * h - .15 * p * h, .1 * np.sin(deux * t), 0), tete=((.55 + .1 * p) * h, 0, 0), queue=(.10 * h, 0, 0)), np.array([0, 0, -.012 * h]), i
+        i = -.68 * h - .08 * p * h
+        a = dict(corps=(i, 0, 0), gorge=(0, .1 * np.sin(deux * t), 0), queue=(.10 * h, 0, 0))
+        racine = np.array([0, 0, -.012 * h])
+        bas = pencher(j, ["corps", "cou", "gorge", "tete"], a, racine, (.156, 0, .338), .040 - .037 * p, -.95, .60)
+        for o in ("cou", "gorge", "tete"):
+            v = bas[o]
+            a[o] = (v[0] * h, v[1], v[2])
+        return a, racine, i
     g["arret"] = tenue(5.0, debout)
     g["picore"] = tenue(3.0, picore, 72)
 

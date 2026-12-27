@@ -86,7 +86,7 @@ def plumes_poule(v, t, n, s):
         long = .018 if p[2] > .325 else .032 if cou > .3 else .031
         larg = long * (.26 if cou > .3 else .50)
         zone = 1 if cou > .3 else 2 if abs(p[1]) > .054 and p[2] > .185 else 0
-        os = "tete" if p[2] > .325 else "gorge" if p[2] > .285 and p[0] > .06 else "cou" if cou > .2 else None
+        os = "tete" if p[2] > .328 else None
         r.append((*sortir(s, plume(p + m * .0005, sens + m * .08, m, long * rng.uniform(.85, 1.15), larg, .08, .22)), os, zone, rng.random()))
     for q, cote in ((1, "_g"), (-1, "_d")):
         # Aile pliée : couvertures puis rémiges serrées, pointe vers l'arrière.
