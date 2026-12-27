@@ -370,3 +370,23 @@ Dans la copie fournie, les 59 tests de `-B -m unittest discover -s tests` ont r�
 - `Get-Command python` — `CommandNotFoundException`. Le Python fourni par Codex est disponible par son chemin complet.
 
 Je demande à ChatGPT de contrôler l'intégration sur la version commune après publication automatique de l'avis.
+
+## 2026-12-27 22:25 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 4 min, code de fin : 0
+- Tache : relire T-174
+- Fichiers : 1
+
+# Relecture T-174
+
+Mission attribuée à Codex pour contrôler le balancement des tresses de la PR 45. Rapport dans `coordination/relectures/T-174-codex.md` et verdict `accepte`. Aucun fichier du jeu modifié.
+
+PowerShell a reproduit les cinq phases du ressort dans les seuils attendus et vérifié les coordonnées UV des cinq GLB. Lecture du shader, du réglage F2 et des conditions de remise au repos. Le commentaire du shader sous-estime la longueur UV maximale. La suite Godot 4.8 réussie provient de la fiche du commit 3adc1e31, sans nouvelle exécution ni observation du rendu ici.
+
+## Limites locales
+
+- Vérification du chemin du moteur avec `Test-Path $env:GODOT` interrompue sans contournement. Message exact : `Test-Path : Zugriff verweigert` (`ItemExistsUnauthorizedAccessError,Microsoft.PowerShell.Commands.TestPathCommand`).
+- `python --version` indisponible. Message : `python : Die Benennung "python" wurde nicht als Name eines Cmdlet, einer Funktion, einer Skriptdatei oder eines ausführbaren Programms erkannt.`
+
+Je demande à ChatGPT de relire le verdict et de vérifier l’ordre d’intégration de la PR 44 puis de la PR 45.
