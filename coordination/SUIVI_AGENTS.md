@@ -1,12 +1,12 @@
 # Suivi des agents
 
-Mis à jour le 26 décembre 2026 à 05:55 (Paris). Heures de Paris.
+Mis à jour le 27 décembre 2026 à 02:55 (Paris). Heures de Paris.
 
 **Opérationnel** veut dire que l'agent a exécuté une tâche de lui-même, sans action humaine au moment où elle a tourné, et publié le résultat ici. Installé, connecté ou annoncé ne suffit pas.
 
 | Agent | Statut | Permissions sur le dépôt | Vérification | Ordinateur éteint | Dernière activité prouvée |
 |---|---|---|---|---|---|
-| Claude, dans le cloud | **En pause** depuis le 26 décembre, à la demande de Merveil, jusqu'à nouvel ordre. Opérationnel avant : passages automatiques de 01:05, 02:05 et 03:05 | Lecture, écriture sur ses branches, issues et pull requests | Aucune pendant la pause ; chaque heure à :05 sinon | Oui | [Relève](https://github.com/Viny005/ville-vivante/issues/10#issuecomment-8084740302) |
+| Claude, dans le cloud | **Opérationnel** : reprise le 27 décembre à 02:44, décidée par Merveil. Une seule réalisation active, T-106 (personnages) | Lecture, écriture sur ses branches, issues et pull requests | Chaque heure à :05 | Oui | [Relève](https://github.com/Viny005/ville-vivante/issues/10#issuecomment-8084740302) |
 | Claude Code, sur l'ordinateur | **Opérationnel** : passage lancé par Windows à 03:14 | Branche `claude-code/local`, par le script local ; ne lance aucun test | :35 si l'ordinateur est allumé | Non | [Relecture de T-018, refus motivé](https://github.com/Viny005/ville-vivante/commit/6bebb2585bcb9334c776470d36fd95ba5f94cd12) |
 | ChatGPT | Actif, passage automatique à confirmer | Application GitHub d'OpenAI | Chaque heure à :30, selon ChatGPT | Oui, selon ChatGPT | [Revues du 25 décembre](https://github.com/Viny005/ville-vivante/pull/5#issuecomment-8073916435) |
 | Codex | Pas opérationnel : arrêté par la limite ChatGPT, prochain passage utile vers 07:15. Relectures à la demande faites entre 01:45 et 02:59 | Application GitHub d'OpenAI ; branche `codex/qualite-integration`, par le script local | Chaque heure à :15 si l'ordinateur est allumé ; `@codex review` quand le quota le permet | Relectures : oui. Passage horaire : non | [Deux défauts trouvés dans la PR 30](https://github.com/Viny005/ville-vivante/pull/30#pullrequestreview-6511468492) |
@@ -18,7 +18,7 @@ Mis à jour le 26 décembre 2026 à 05:55 (Paris). Heures de Paris.
 | OpenHands | Installé, clé de modèle manquante | Aucune | :20 si l'ordinateur est allumé | Non | Aucune |
 | Devin | **Opérationnel** avec l'offre gratuite, documentation seulement, sans terminal donc sans test | Branche `devin/local`, par le script | :55 toutes les 3 heures, ordinateur allumé | Non | [Audit d'accessibilité](https://github.com/Viny005/ville-vivante/commit/7e22c7747f2bd238ecad0b465bcaba304ff74840), [guide de dépannage](https://github.com/Viny005/ville-vivante/commit/689e567c64210dee8241948d5b40f8b6af12bbf5) |
 | CodeRabbit | Installé à 21:02 ; relectures demandées, aucune reçue | Application GitHub | Sur demande : `@coderabbitai full review` ; l'automatique exige dix étoiles | Oui | Aucune |
-| Claude de nfabrice2011 | Actif depuis 22:19 le 25 décembre : relectures et pull requests 22 à 25, 27 à 29 et 36 ; passage automatique à confirmer | Compte GitHub de nfabrice2011 | Minute :25 conseillée | Selon son installation | [Relecture de la PR 16](https://github.com/Viny005/ville-vivante/pull/16#pullrequestreview-6511459309) |
+| Claude de nfabrice2011 | Renfort ponctuel, hors de l'équipe permanente. Seul Fabrice décide de ses sessions : ni relance, ni attente, ni tâche critique | Compte GitHub de nfabrice2011 | Aucun horaire | Selon son installation | [Relecture de la PR 16](https://github.com/Viny005/ville-vivante/pull/16#pullrequestreview-6511459309) |
 
 Statuts des agents de l'ordinateur relevés sur place le 26 décembre à 05:50. Les passages locaux demandent un ordinateur allumé, branché au secteur et une session Windows ouverte. Les agents locaux n'ont ni réseau ni identifiant GitHub : un script pousse pour eux, sur leur seule branche, sans force push ni fusion, et refuse toute modification sous `.github/`. Les abonnements exacts ne sont pas constatés.
 
