@@ -1,5 +1,5 @@
 {
-  "version": 337,
+  "version": 338,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -535,7 +535,7 @@
       "titre": "Missions dans F2, manette, écrans Gens et Sac",
       "domaine": "interface",
       "priorite": 1,
-      "etat": "PRETE",
+      "etat": "EN_REVUE",
       "fichiers": [
         "prototypes/ville_3d/interface/",
         "prototypes/ville_3d/mission*",
@@ -550,12 +550,12 @@
         "T-005",
         "T-007"
       ],
-      "generation": 1,
+      "generation": 2,
       "issue": "https://github.com/Viny005/ville-vivante/pull/15",
-      "sha": "39270c0d1844b7213d005a999d7efa930c54be74",
+      "sha": "21bcafbd6a0054e78febcaf688e4268419394b75",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/15",
       "branche": "claude/project-thread-u0pwup",
-      "vu": "2026-12-26T06:10:47Z",
+      "vu": "2026-12-27T05:01:35Z",
       "reprise": "Base publiée 39270c0d1844b7213d005a999d7efa930c54be74 ; https://github.com/Viny005/ville-vivante/pull/15 ; vérifier HEAD avant reprise.",
       "dernier_porteur": "claude",
       "revue_passee": {
@@ -583,7 +583,13 @@
           "raison": "Merveil, 27/12 à 03:26 : corriger la 7 puis traiter la 15. Codex ne l'a pas commencée",
           "le": "2026-12-27T04:44:15Z"
         }
-      ]
+      ],
+      "contributeurs": [
+        "claude"
+      ],
+      "porteur": "claude",
+      "relecture_depuis": "2026-12-27T05:01:35Z",
+      "relecteur": "chatgpt"
     },
     "T-018": {
       "titre": "Quartier populaire de Bépanda",
