@@ -1,5 +1,8 @@
 shader_type spatial;
-render_mode sss_mode_skin, diffuse_burley;
+render_mode diffuse_burley;
+#if CURRENT_RENDERER == RENDERER_FORWARD_PLUS
+render_mode sss_mode_skin;
+#endif
 // Peau : pores à l'échelle réelle, pellicule de sébum par zones, lumière diffusée.
 // Le grain disparaît de lui-même au loin, par les mipmaps de la texture.
 uniform sampler2D couleur : source_color, filter_linear_mipmap_anisotropic;
@@ -34,5 +37,7 @@ void fragment() {
     // Seconde couche, plus nette et faible : le sébum.
     CLEARCOAT = .05 * brillance * (1.0 - creux);
     CLEARCOAT_ROUGHNESS = .58;
+#if CURRENT_RENDERER == RENDERER_FORWARD_PLUS
     SSS_STRENGTH = .09;
+#endif
 }

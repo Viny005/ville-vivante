@@ -12,7 +12,7 @@ void fragment() {
     vec3 r = reflect(-v, n);
     float f = .025 + .975 * pow(1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0), 5.0);
     // Reflet de fenêtre ou de ciel, coupé par la paupière du haut.
-    float ciel = smoothstep(.10, .55, r.y) * smoothstep(.98, .62, r.y);
+    float ciel = smoothstep(.10, .55, r.y) * (1.0 - smoothstep(.62, .98, r.y));
     EMISSION = vec3(.80, .90, 1.0) * ciel * f * 4.0 * eclat;
     ROUGHNESS = .13;
     SPECULAR = .5 * eclat;

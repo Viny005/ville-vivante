@@ -194,6 +194,33 @@ func test_monde() -> void:
     apparence.grain_peau = 1.5
     Matieres.regler(apparence,world.get_tree())
     check(is_equal_approx(vues[Matieres.PEAU].get_shader_parameter("grain"),1.5),"grain de peau réglable")
+    # Chaque matière reçoit ses images et chaque réglage arrive par le vrai chemin de F2.
+    var images := {Matieres.PEAU:["couleur","relief","orm","pores"],Matieres.OEIL:["couleur"],Matieres.CHEVEUX:["couleur"],Matieres.TISSU:["couleur","relief","trame"]}
+    for shader: Shader in images:
+        check(images[shader].all(func(i): return vues[shader].get_shader_parameter(i) is Texture2D),"%s : toutes les images transmises" % shader.resource_path.get_file())
+    var cornee: ShaderMaterial = vues[Matieres.OEIL].next_pass
+    check(cornee!=null and cornee.shader==Matieres.CORNEE and cornee.get_shader_parameter("couleur") is Texture2D,"cornée posée sur l'œil")
+    var f2 := func(voulu: Dictionary) -> void:
+        var profil: Dictionary = world.configuration.data.duplicate(true)
+        profil.visuals.people = true
+        profil.modules.apparence.merge(voulu,true)
+        world.apply_configuration(profil)
+    var lus := func() -> Array:
+        return [vues[Matieres.PEAU].get_shader_parameter("grain"),vues[Matieres.PEAU].get_shader_parameter("brillance"),vues[Matieres.OEIL].get_shader_parameter("eclat"),
+            cornee.get_shader_parameter("eclat"),vues[Matieres.CHEVEUX].get_shader_parameter("eclat"),vues[Matieres.TISSU].get_shader_parameter("grain")]
+    f2.call({"grain_peau":.3,"brillance_peau":.4,"eclat_yeux":.5,"eclat_cheveux":.6,"grain_tissu":.7,"distance_details":17.0})
+    var attendus := [.3,.4,.5,.5,.6,.7]
+    check(range(6).all(func(i): return is_equal_approx(lus.call()[i],attendus[i])),"les cinq dosages de F2 arrivent aux matières, cornée comprise")
+    for piece in ["_teeth_base","_tongue01","_eyelashes"]:
+        var mailles: Array = maya.realiste.find_children("*"+piece+"*","MeshInstance3D",true,false)
+        check(not mailles.is_empty() and mailles.all(func(m): return is_equal_approx(m.visibility_range_end,17.0)),"%s : invisible au-delà de la distance choisie dans F2" % piece)
+    f2.call({"actif":false})
+    check(portees.call(maya.realiste).is_empty(),"matières détaillées coupées depuis F2")
+    f2.call(Matieres.Reglages.defaults())
+    check(portees.call(maya.realiste).size()==vues.size(),"matières détaillées remises depuis F2")
+    var afro := StandardMaterial3D.new()
+    afro.resource_name = "essai_afro_cheveux"
+    check(Matieres._pour(afro)==null,"les coques des cheveux crépus gardent leur matière d'origine")
     apparence.actif = false
     Matieres.regler(apparence,world.get_tree())
     check(portees.call(maya.realiste).is_empty(),"matières d'origine rendues quand l'option est coupée")
