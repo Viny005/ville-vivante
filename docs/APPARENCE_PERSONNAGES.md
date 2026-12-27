@@ -54,7 +54,8 @@ Quatre modèles ajoutés : `mireille_ecoliere`, `lyceen_boris`, `lyceenne_aicha`
 
 ## Gestes et expressions en continu
 
-`a_la_parole()` donne la parole à tour de rôle. La personne qui parle fait des gestes et des phrases ; l'autre écoute,
+`a_la_parole()` donne la parole à tour de rôle entre deux interlocuteurs connus du jeu (`interlocuteur` dans `player.gd`),
+même si un troisième habitant est plus proche. La personne qui parle fait des gestes et des phrases ; l'autre écoute,
 sourit et hoche la tête. Téléphone en main, le regard descend vers l'écran.
 
 ![Images de la séquence](visuels/personnages-vehicules/sequence-gestes.jpg)
@@ -77,8 +78,19 @@ Vingt personnages dont seize barbus, un soleil avec ombres, mode Compatibility, 
 | 14 m | 588 appels, 490 000 triangles | 428 appels, 266 000 triangles |
 | 30 m | 588 appels, 415 000 triangles | 428 appels, 228 000 triangles |
 
+Les quatre modèles ajoutés dans la vraie rue, 14 habitants, sans affichage (relecture de claude-fabrice sur `664a7ce`) :
+
+| Heure | Maillages | Triangles | Mémoire |
+|---|---|---|---|
+| 7 h 30 | 122 puis 149 | 620 738 puis 749 822 | 1 185 puis 1 309 Mo |
+| 17 h | 134 puis 152 | 734 976 puis 834 426 | 1 232 puis 1 360 Mo |
+
+Chaque modèle arrête le jeu 0,6 à 0,75 s à son premier affichage, comme les modèles déjà présents. À traiter avec l'allègement.
+
 ## Limites
 
+- Uniformes scolaires provisoires : les filles portent la chemise et le pantalon du modèle garçon. Coupe et couleurs à faire
+  valider par des habitants de Douala.
 - Les visages restent en dessous d'un scan : la forme vient de MakeHuman et l'éclairage du banc est simple.
 - Les cheveux crépus courts gardent des coques, avec un bord irrégulier aux tempes.
 - Une barbe complète ajoute jusqu'à 33 000 triangles et 5 Mo par modèle. Images par seconde non mesurées.
