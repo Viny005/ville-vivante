@@ -1,5 +1,5 @@
 {
-  "version": 319,
+  "version": 320,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -2034,20 +2034,14 @@
       "priorite": 2,
       "etat": "PRETE",
       "fichiers": [
-        "prototypes/ville_3d/personnage_realiste.gd",
         "prototypes/ville_3d/vehicule_realiste.gd",
-        "prototypes/ville_3d/apparence/",
-        "prototypes/ville_3d/modeles/",
-        "tools/modeles/"
+        "prototypes/ville_3d/modeles/vehicules/"
       ],
       "dependances": [
         "T-005",
-        "T-007",
-        "T-019",
-        "T-106",
         "T-152"
       ],
-      "criteres": "PRIORITAIRE. Réunir les matières de chaque modèle et simplifier les modèles éloignés sans perte visible de près, avec l'outil de la tâche de préparation. Mesure avant et après avec mesurer_fluidite.gd --postes (PR 30). Repère : habitants 1500, passants 1036, circulation 970, protagonistes 483 appels de dessin ; 16 images par seconde de jour en qualité basse sur Intel Iris Xe",
+      "criteres": "VÉHICULES SEULEMENT. Réunir les matières de chaque véhicule et simplifier les véhicules éloignés sans perte visible de près. Mesure avant et après avec mesurer_fluidite.gd --postes (PR 30). Repère : circulation 970 appels de dessin ; 16 images par seconde de jour en qualité basse sur Intel Iris Xe",
       "issue": null,
       "propose_par": "claude",
       "generation": 0,
@@ -2068,6 +2062,16 @@
           ],
           "raison": "Mesure du 26 décembre : aucune qualité fluide sur carte intégrée ; préparation séparée",
           "le": "2026-12-26T04:50:34Z"
+        },
+        {
+          "par": "claude",
+          "champs": [
+            "criteres",
+            "dependances",
+            "fichiers"
+          ],
+          "raison": "Partie personnages séparée et confiée au fil personnages de Claude ; il reste les véhicules",
+          "le": "2026-12-27T03:10:50Z"
         }
       ]
     },
