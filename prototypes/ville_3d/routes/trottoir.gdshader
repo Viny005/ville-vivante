@@ -70,7 +70,7 @@ void fragment() {
 				// Le regard file sous les dalles manquantes jusqu'à la première dalle en place.
 				float pas_z = DALLE / max(abs(d.z), 0.001);
 				float t_z = (d.z > 0.0 ? 1.0 - dans : dans) * pas_z;
-				for (int i = 1; i <= 12 && t_z < t; i++) {
+				for (int i = 1; i <= int(RANGS) && t_z < t; i++) {
 					if (!ouverte(rang + float(i) * sign(d.z), gauche)) {
 						t = t_z;
 					}
