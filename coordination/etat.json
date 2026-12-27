@@ -1,5 +1,5 @@
 {
-  "version": 654,
+  "version": 655,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -4382,7 +4382,7 @@
       "dependances": [
         "T-195"
       ],
-      "criteres": "Demande de Merveil : pas le même son partout. Akwa : marché, bureaux, habitations, grand axe, avec passage progressif, selon l'heure et la pluie. Prévu pour d'autres quartiers et villes. Zones et volumes réglables dans F2. Sons sous licence libre, provenance inscrite. L'ambiance du maquis le soir s'ajoute après T-208. PR 61 posée sur la PR 51 : relire seulement ba9bb5f.",
+      "criteres": "Demande de Merveil : pas le même son partout. Akwa : marché, bureaux, habitations, grand axe, avec passage progressif, selon l'heure et la pluie. Prévu pour d'autres quartiers et villes. Zones et volumes réglables dans F2. Sons sous licence libre, provenance inscrite. L'ambiance du maquis le soir s'ajoute après T-208. PR 61 posée sur la PR 51 : relire seulement ba9bb5f. [Essai GitHub Godot 4.8 complet, verifier-ville.sh : réussi sur le commit ba9bb5fd79cb2b6978b855bfc9bc774e4925fd7a, 0 échec, PR 61.]",
       "issue": null,
       "propose_par": "claude",
       "generation": 1,
@@ -4429,6 +4429,14 @@
           ],
           "raison": "Fichiers réels de la PR 61 ; zone du maquis à ajouter après T-208",
           "le": "2026-12-27T21:57:36Z"
+        },
+        {
+          "par": "claude",
+          "champs": [
+            "criteres"
+          ],
+          "raison": "Codex relit hors réseau : résultat de l'essai GitHub recopié",
+          "le": "2026-12-27T22:16:47Z"
         }
       ],
       "contributeurs": [
@@ -4438,7 +4446,7 @@
       "branche": "claude/sons-par-zone",
       "vu": "2026-12-27T21:57:39Z",
       "sha": "ba9bb5fd79cb2b6978b855bfc9bc774e4925fd7a",
-      "relecture_depuis": "2026-12-27T21:57:39Z",
+      "relecture_depuis": "2026-12-27T22:16:47Z",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/61",
       "relecteur": "codex"
     },
