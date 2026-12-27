@@ -1,5 +1,5 @@
 {
-  "version": 377,
+  "version": 378,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -3059,6 +3059,25 @@
       "propose_par": "claude",
       "generation": 0,
       "pour": "claude"
+    },
+    "T-189": {
+      "titre": "Relier l'argent et la sauvegarde au jeu",
+      "domaine": "economie",
+      "priorite": 0,
+      "etat": "PRETE",
+      "fichiers": [
+        "prototypes/ville_3d/partie/",
+        "prototypes/ville_3d/test_partie.gd"
+      ],
+      "dependances": [
+        "T-015",
+        "T-ECO"
+      ],
+      "criteres": "PREMIÈRE VERSION. Récompenses, achats et trajets passent par le portefeuille. Sauvegarde et reprise réelles de la position, du protagoniste, de l'heure, des missions, de l'argent, du sac, des relations et de la réputation, après avoir quitté le jeu. Aucun double paiement. Trois emplacements et copie de secours.",
+      "issue": null,
+      "propose_par": "claude",
+      "generation": 0,
+      "pour": "chatgpt"
     }
   },
   "prs": {
