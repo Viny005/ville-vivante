@@ -1,5 +1,5 @@
 {
-  "version": 710,
+  "version": 711,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -3110,7 +3110,7 @@
       "titre": "Nattes couchées qui tombent naturellement",
       "domaine": "personnages",
       "priorite": 1,
-      "etat": "RESERVEE",
+      "etat": "EN_REVUE",
       "fichiers": [
         "tools/modeles/hair.py",
         "prototypes/ville_3d/modeles/personnages/",
@@ -3130,10 +3130,10 @@
       ],
       "porteur": "claude",
       "branche": "claude/nattes-souples",
-      "sha": "b1f6da387ec2498bf08fb9cc84293c08197a2ac7",
-      "relecture_depuis": "2026-12-27T22:07:17Z",
+      "sha": "53fddbf55ae4ca5f32b276932c9358c17bdda425",
+      "relecture_depuis": "2026-12-27T23:45:23Z",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/44",
-      "vu": "2026-12-27T23:30:27Z",
+      "vu": "2026-12-27T23:45:23Z",
       "relecteur": "codex",
       "precisions": [
         {
@@ -3150,8 +3150,7 @@
         "sha": "b1f6da387ec2498bf08fb9cc84293c08197a2ac7",
         "accepte": false,
         "lien": "https://github.com/Viny005/ville-vivante/commit/05dd2c287547504c04db6a59b54cdb186fadd8e5"
-      },
-      "expire": "2026-12-28T01:00:27Z"
+      }
     },
     "T-173": {
       "titre": "Contrôler les passages entre immeubles et le contournement du portail noir",
