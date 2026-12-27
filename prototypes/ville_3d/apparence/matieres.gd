@@ -7,6 +7,7 @@ const OEIL = preload("res://apparence/oeil.gdshader")
 const CORNEE = preload("res://apparence/cornee.gdshader")
 const TISSU = preload("res://apparence/tissu.gdshader")
 const CHEVEUX = preload("res://apparence/cheveux.gdshader")
+const NATTES = preload("res://apparence/nattes.gdshader")
 const PORES = preload("res://apparence/pores.png")
 const TOILE = preload("res://apparence/toile.png")
 const SERGE = preload("res://apparence/serge.png")
@@ -121,6 +122,9 @@ static func _pour(origine: BaseMaterial3D) -> ShaderMaterial:
         cornee.shader = CORNEE
         cornee.set_shader_parameter("couleur",origine.albedo_texture)
         m.next_pass = cornee
+    elif nom.ends_with("_nattes"):
+        m.shader = NATTES
+        m.set_shader_parameter("relief",origine.normal_texture)
     elif nom.ends_with("_cheveux") and not "_afro" in nom or nom.ends_with("_sourcils"):
         m.shader = CHEVEUX
         m.set_shader_parameter("etirement",0.0 if nom.ends_with("_sourcils") else .45)
@@ -160,5 +164,5 @@ static func _doser(m: ShaderMaterial) -> void:
         OEIL:
             m.set_shader_parameter("eclat",valeurs.eclat_yeux)
             (m.next_pass as ShaderMaterial).set_shader_parameter("eclat",valeurs.eclat_yeux)
-        CHEVEUX, BOUCLES_MATIERE: m.set_shader_parameter("eclat",valeurs.eclat_cheveux)
+        CHEVEUX, BOUCLES_MATIERE, NATTES: m.set_shader_parameter("eclat",valeurs.eclat_cheveux)
         TISSU: m.set_shader_parameter("grain",valeurs.grain_tissu)

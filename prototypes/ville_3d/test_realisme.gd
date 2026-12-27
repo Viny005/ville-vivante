@@ -377,6 +377,30 @@ func test_monde() -> void:
             dressees.append(modele)
         essai.free()
     check(dressees.is_empty(),"nattes couchées sur le crâne "+str(dressees))
+    # Balancement : retard à la marche, retour au repos, arrêt depuis F2, rien au loin.
+    var tressee: Node3D = Personnage.new()
+    root.add_child(tressee)
+    tressee.installer("maya")
+    tressee.process_mode = Node.PROCESS_MODE_DISABLED
+    var place := (root.get_viewport().get_camera_3d().global_position if root.get_viewport().get_camera_3d()!=null else Vector3.ZERO)
+    var avancer := func(vitesse: float, secondes: float) -> Vector3:
+        for i in roundi(secondes*60.0):
+            tressee.position += Vector3(0,0,-vitesse/60.0)
+            tressee.balancer(1.0/60.0)
+        return tressee._nattes[0].get_instance_shader_parameter(&"balancement") if tressee._nattes[0].get_instance_shader_parameter(&"balancement")!=null else Vector3.ZERO
+    tressee.position = place
+    var arret: Vector3 = avancer.call(0.0,1.0)
+    var marche: Vector3 = avancer.call(1.4,2.0)
+    var pointe: Vector3 = avancer.call(5.6,.5)
+    var freinage: Vector3 = avancer.call(0.0,.22)
+    var repos: Vector3 = avancer.call(0.0,4.0)
+    check(arret.length()<.002 and marche.z>.01 and pointe.z>marche.z and pointe.length()<=Personnage.ECART_MAX+.001 and freinage.z>=-.0121 and freinage.z<0.0 and repos.length()<.003,"tresses en retard sur la marche, puis au repos")
+    f2.call({"balancement":0.0})
+    check(avancer.call(1.4,1.0)==Vector3.ZERO,"tresses immobiles depuis F2")
+    f2.call(Matieres.Reglages.defaults())
+    tressee.position = place+Vector3(60,0,0)
+    check(avancer.call(1.4,1.0)==Vector3.ZERO,"tresses au repos loin de la caméra")
+    tressee.free()
     f2.call({"eclat_cheveux":.6})
     check(is_equal_approx(Matieres._boucles.get_shader_parameter("eclat"),.6),"le reflet des cheveux de F2 atteint les boucles")
     f2.call(Matieres.Reglages.defaults())

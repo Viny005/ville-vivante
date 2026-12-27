@@ -57,6 +57,8 @@ Vraies captures Godot 4.8 sur un banc d'essai, même cadre et même lumière.
   de la distance F2 « détails », les coques d'origine prennent le relais.
 - Sous les nattes de 5 modèles, 4 000 touffes couchées tirent les cheveux vers le départ de chaque natte. Les raies restent visibles.
 - Les nattes partent couchées, suivent le crâne vers l'arrière et les côtés, puis pendent ; le visage reste dégagé (`hair.py`, `braids()`).
+- Leur bout suit la tête avec un léger retard, 5 cm au plus. Un ressort par personne proche, aucun os ni triangle de plus.
+  F2 : « Balancement des tresses », 0 pour les figer. Au-delà de deux fois la distance des détails, elles ne bougent pas.
 - Coût par tête : un appel d'affichage. Cheveux ras : 13 000 triangles, à la place des 18 090 des coques. Nattes : 8 000 de plus,
   seulement de près. La fluidité n'est pas mesurée sur une vraie carte graphique.
 - Tout est calculé, sans photo : `tools/modeles/coiffure.py` place les touffes et dessine `boucles.png`, puis
@@ -118,7 +120,7 @@ Chaque modèle arrête le jeu 0,6 à 0,75 s à son premier affichage, comme les 
 - Uniformes scolaires provisoires : les filles portent la chemise et le pantalon du modèle garçon. Coupe et couleurs à faire
   valider par des habitants de Douala.
 - Les visages restent en dessous d'un scan : la forme vient de MakeHuman et l'éclairage du banc est simple.
-- Les nattes suivent la tête mais ne se balancent pas encore.
+- Les nattes ne se heurtent pas entre elles ; au freinage, un simple plafond les empêche d'entrer dans le dos.
 - Les agents de patrouille, coiffés d'un calot, gardent les coques.
 - Une barbe complète ajoute jusqu'à 33 000 triangles et 5 Mo par modèle. Images par seconde non mesurées.
 - La lumière diffusée sous la peau n'existe qu'en Forward+. En mode Compatibility, le reste s'affiche.
