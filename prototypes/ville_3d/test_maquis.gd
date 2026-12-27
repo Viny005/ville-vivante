@@ -123,6 +123,14 @@ func tester() -> void:
 	var animes: Array = (maquis.places+maquis.personnel).filter(func(p): return p.personne!=null)
 	check(animes.size()>0 and animes.size()<=Maquis.ANIMES_MAX,"%d personnes animées au plus près" % animes.size())
 	check(animes.all(func(p): return not p.loin.visible and (p.personne.tabouret==null or not p.personne.tabouret.visible)),"ni double, ni tabouret dans la chaise")
+	var en_robe: Array = animes.filter(func(p): return p.pagne>=0)
+	check(en_robe.size()>0,"des clientes en pagne sont animées")
+	for p in en_robe:
+		var pagne: Texture2D = load(Maquis.Marche.PAGNES % p.pagne)
+		for maille: MeshInstance3D in p.personne.find_children("*","MeshInstance3D",true,false):
+			if Maquis.Marche.en_pagne(maille.mesh.surface_get_material(0)):
+				var matiere := maille.get_active_material(0) as BaseMaterial3D
+				check(matiere!=null and matiere.albedo_texture==pagne and p.loin.get_surface_override_material(1).albedo_texture==pagne,"même pagne de près et de loin : "+maille.name)
 	joueur.position = Vector3(6.5,.12,-60)
 
 	# Pluie et coupure de courant.

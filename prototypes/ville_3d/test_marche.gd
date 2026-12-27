@@ -178,10 +178,11 @@ func tester() -> void:
 	var tissus := 0
 	for maille: MeshInstance3D in vivres.personne.find_children("*","MeshInstance3D",true,false):
 		var matiere := maille.get_active_material(0) as BaseMaterial3D
-		if matiere!=null and (matiere.resource_name.ends_with("_kaba") or matiere.resource_name.ends_with("_foulard")):
+		if Marche.en_pagne(maille.mesh.surface_get_material(0)):
 			tissus += 1
-			check(matiere.albedo_texture==attendu,"même pagne de près : "+maille.name)
+			check(matiere!=null and matiere.albedo_texture==attendu,"même pagne de près : "+maille.name)
 	check(vivres.pagne%2==1 and tissus>=2 and vivres.vendeur.get_node("Loin").get_surface_override_material(1).albedo_texture==attendu,"robe et foulard contrôlés sur un pagne impair")
+	check(vivres.personne.find_child("Figure_eloignee",true,false)==null,"pas de figure éloignée dans une autre tenue")
 	monde.actor().position = Vector3(6.5,.12,-70)
 	marche._process(1.0)
 

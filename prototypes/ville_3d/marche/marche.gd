@@ -156,14 +156,34 @@ func _tissu(source: BaseMaterial3D, pagne: int) -> BaseMaterial3D:
 		_tissus[cle] = matiere
 	return _tissus[cle]
 
-## Robe et foulard dans le même pagne, comme sur la figure simple.
+## Pièces taillées dans le pagne de la personne. Celui du notable reste le sien.
+static func en_pagne(matiere: Material) -> bool:
+	if matiere==null:
+		return false
+	var nom := matiere.resource_name
+	return nom.ends_with("_kaba") or nom.ends_with("_tunic") or nom.ends_with("_foulard") or (nom.ends_with("_pagne") and not nom.begins_with("eboa_notable"))
+
+## Robe et foulard dans le même pagne, comme sur la figure simple. On part de la matière
+## du modèle : celle qui est affichée peut être un shader d'apparence, que F2 repose à volonté.
 func _habiller(personne: Node3D, pagne: int) -> void:
+	_garder_de_pres(personne)
 	for maille: MeshInstance3D in personne.find_children("*","MeshInstance3D",true,false):
-		var matiere := maille.get_active_material(0) as BaseMaterial3D
-		if matiere==null:
-			continue
-		if matiere.resource_name.ends_with("_kaba") or matiere.resource_name.ends_with("_tunic") or matiere.resource_name.ends_with("_foulard"):
-			maille.set_surface_override_material(0,_tissu(matiere,pagne))
+		var matiere := maille.mesh.surface_get_material(0) as BaseMaterial3D
+		if en_pagne(matiere):
+			maille.material_override = _tissu(matiere,pagne)
+
+## La figure éloignée du personnage porte sa tenue d'origine : ici, « Loin » la remplace.
+func _garder_de_pres(personne: Node3D) -> void:
+	var figure := personne.find_child("Figure_eloignee",true,false) as MeshInstance3D
+	if figure==null:
+		return
+	var fin := figure.visibility_range_begin
+	figure.free()
+	personne.set("allegee",false)
+	for maille: MeshInstance3D in personne.find_children("*","MeshInstance3D",true,false):
+		if maille.visibility_range_end==fin:
+			maille.visibility_range_end = 0.0
+			maille.visibility_range_end_margin = 0.0
 
 func _afficher(p: Dictionary) -> void:
 	var cote := 1.0 if p.cote=="droite" else -1.0

@@ -39,8 +39,25 @@ Le texte des enseignes peintes fait partie de l'image : il se change dans `tools
 - `prototypes/ville_3d/marche/marche.gd` : pose, horaires, vendeurs. Branché par `rendu.gd`.
 - `prototypes/ville_3d/reglages/marche.gd` : réglages, inclus par `reglages/affichage.gd`.
 - `tools/marche/atlas.py`, puis `tools/marche/etals.py` (`pip install bpy`) : matières, enseignes et modèles, créés par calcul. Aucune photo, aucune marque. Polices Ojuju et Mynerve (OFL), déjà dans le jeu.
-- `marche/assembler_vendeurs.gd` : figures lointaines. **À relancer si un personnage change de tenue (T-193).**
+- `marche/assembler_vendeurs.gd` : figures lointaines. **À relancer si un personnage change de tenue (T-193)**, voir « Refaire les figures lointaines ».
 - `marche/capturer.gd` : captures et appels de dessin. `test_marche.gd` : contrôles.
+
+## Refaire les figures lointaines
+
+À lancer une fois après la fusion de la PR 53, puis après tout changement de tenue ou de personnage. Depuis la racine du dépôt, avec Godot 4.8 :
+
+```bash
+godot --headless --path prototypes/ville_3d --import
+xvfb-run -a godot --path prototypes/ville_3d --script res://marche/assembler_vendeurs.gd
+xvfb-run -a godot --path prototypes/ville_3d --script res://maquis/assembler_clients.gd
+godot --headless --path prototypes/ville_3d --script test_marche.gd -- --verify
+godot --headless --path prototypes/ville_3d --script test_maquis.gd -- --verify
+git add prototypes/ville_3d/marche/vendeurs prototypes/ville_3d/maquis/clients
+```
+
+Chaque script affiche une ligne par figure : 12 vendeurs, puis 11 clients. Sur un PC avec écran, retirer `xvfb-run -a`. D'ici là, une personne peut changer de tenue quand on s'approche. Essai fait le 28 décembre 2026 sur la réunion de toutes les PR (`claude/version-essai`, `f863be9`), figures non versées ici.
+
+De près, la robe, le pagne noué et le foulard prennent le tissu de la figure lointaine, que le personnage porte une matière simple ou un shader d'apparence. Le pagne du notable reste le sien.
 
 ## Implantation
 

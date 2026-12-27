@@ -43,7 +43,7 @@ Modèles originaux, créés par `tools/maquis/modeles.py`. Police Ojuju, licence
 
 1. `pip install bpy numpy`, puis `python3 tools/maquis/modeles.py [nom]`.
 2. Import Godot.
-3. Si un personnage change : `xvfb-run -a godot --path prototypes/ville_3d --script res://maquis/assembler_clients.gd`.
+3. Si un personnage ou une tenue change : commandes dans `docs/MARCHE_AKWA.md`, « Refaire les figures lointaines ».
 4. Captures : `maquis/capturer.gd`, contrôles : `test_maquis.gd`.
 
 ## Coût
