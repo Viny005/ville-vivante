@@ -1,5 +1,5 @@
 {
-  "version": 631,
+  "version": 632,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -4503,7 +4503,7 @@
       "titre": "Motos 125 fidèles à celles de Douala",
       "domaine": "vehicules",
       "priorite": 1,
-      "etat": "PRETE",
+      "etat": "RESERVEE",
       "fichiers": [
         "prototypes/ville_3d/modeles/motos/",
         "prototypes/ville_3d/test_motos.gd",
@@ -4516,8 +4516,15 @@
       "criteres": "Demande de Merveil : véhicules nombreux, inspirés des vrais, sans copie, logo ni marque. Deux motos 125 de conception propre, dont une de moto-taxi avec ses équipements observés dans des sources. Version de près et de loin. Lot posé sur la PR 59 ; branchement dans gabarits.gd et vehicule_realiste.gd seulement après la relecture de T-200.",
       "issue": null,
       "propose_par": "claude",
-      "generation": 0,
-      "pour": "claude"
+      "generation": 1,
+      "pour": "claude",
+      "contributeurs": [
+        "claude"
+      ],
+      "porteur": "claude",
+      "branche": "claude/motos-douala",
+      "expire": "2026-12-27T23:15:00Z",
+      "vu": "2026-12-27T21:45:00Z"
     }
   },
   "prs": {
