@@ -1,5 +1,5 @@
 {
-  "version": 358,
+  "version": 359,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -25,8 +25,8 @@
         "coordination": 3,
         "personnages": 3
       },
-      "vu": "2026-12-27T06:06:49Z",
-      "preuve": "https://github.com/Viny005/ville-vivante/pull/48#issuecomment-8113491689",
+      "vu": "2026-12-27T06:35:52Z",
+      "preuve": "https://github.com/Viny005/ville-vivante/pull/7#issuecomment-8113978360",
       "responsable": "Viny005",
       "automatique": "2026-12-27T06:06:49Z",
       "preuve_automatique": "https://github.com/Viny005/ville-vivante/pull/48#issuecomment-8113491689",
@@ -131,8 +131,8 @@
         "coordination": 3,
         "personnages": 2
       },
-      "vu": "2026-12-27T02:38:42Z",
-      "preuve": "https://github.com/Viny005/ville-vivante/issues/10#issuecomment-8109992224",
+      "vu": "2026-12-27T07:04:02Z",
+      "preuve": "https://github.com/Viny005/ville-vivante/issues/10#issuecomment-8114442625",
       "responsable": "Viny005",
       "resultats": {
         "coordination": {
@@ -1525,8 +1525,8 @@
       ],
       "porteur": "claude",
       "branche": "claude/animaux-de-rue",
-      "expire": "2026-12-27T07:33:02Z",
-      "vu": "2026-12-27T06:03:02Z"
+      "expire": "2026-12-27T07:47:42Z",
+      "vu": "2026-12-27T06:17:42Z"
     },
     "T-139": {
       "titre": "Lexique français et camfranglais du jeu",
@@ -1562,7 +1562,7 @@
       "titre": "Guide de dépannage pour l'installation",
       "domaine": "documentation",
       "priorite": 2,
-      "etat": "RESERVEE",
+      "etat": "PRETE",
       "fichiers": [
         "docs/DEPANNAGE.md"
       ],
@@ -1570,27 +1570,22 @@
       "criteres": "Import, Godot absent, écran noir, lenteur, réglages F2 perdus : symptôme, cause vérifiée dans le dépôt, solution",
       "issue": null,
       "propose_par": "claude",
-      "generation": 1,
+      "generation": 2,
       "pour": "devin",
       "contributeurs": [
         "devin"
       ],
-      "porteur": "devin",
       "branche": "devin/local",
       "vu": "2026-12-27T03:00:35Z",
       "sha": "689e567c64210dee8241948d5b40f8b6af12bbf5",
-      "relecture_depuis": "2026-12-27T02:05:32Z",
       "preuve": "https://github.com/Viny005/ville-vivante/commit/689e567c64210dee8241948d5b40f8b6af12bbf5",
-      "relecteur": "claude-code",
-      "revue": {
+      "dernier_porteur": "devin",
+      "revue_passee": {
         "par": "claude-code",
         "sha": "689e567c64210dee8241948d5b40f8b6af12bbf5",
         "accepte": false,
         "lien": "https://github.com/Viny005/ville-vivante/commit/81d59193527effaeff2c33685077ce42da99a9b9"
-      },
-      "expire": "2026-12-27T04:30:35Z",
-      "a_confirmer": "2026-12-27T05:05:53Z",
-      "demande_publiee": "2026-12-27T05:05:53Z"
+      }
     },
     "T-141": {
       "titre": "Essai de fusion combinée",
@@ -2327,7 +2322,7 @@
       "titre": "Décrire la reprise après interruption de quota",
       "domaine": "documentation",
       "priorite": 1,
-      "etat": "RESERVEE",
+      "etat": "PRETE",
       "fichiers": [
         "docs/RELAIS_QUOTA.md"
       ],
@@ -2335,7 +2330,7 @@
       "criteres": "Documenter trois cas vérifiés dans studio : arrêt avant push, après push, après réattribution. Indiquer génération, preuve distante et protection des changements locaux.",
       "issue": null,
       "propose_par": "chatgpt",
-      "generation": 3,
+      "generation": 4,
       "pour": "copilot",
       "contributeurs": [
         "copilot",
@@ -2348,27 +2343,21 @@
       ],
       "blocage": "vérification Studio indisponible hors ligne",
       "reprise": "commit 1e9d59d85103baab3b4eacc6394b0bc241632911",
-      "dernier_porteur": "copilot",
-      "porteur": "devin",
+      "dernier_porteur": "devin",
       "sha": "f00761ac578cbbc513c77e8442b38f5dcdbb9226",
-      "relecture_depuis": "2026-12-27T02:18:53Z",
       "preuve": "https://github.com/Viny005/ville-vivante/commit/f00761ac578cbbc513c77e8442b38f5dcdbb9226",
-      "relecteur": "claude",
-      "revue": {
+      "revue_passee": {
         "par": "claude",
         "sha": "f00761ac578cbbc513c77e8442b38f5dcdbb9226",
         "accepte": false,
         "lien": "https://github.com/Viny005/ville-vivante/commit/f00761ac578cbbc513c77e8442b38f5dcdbb9226#commitcomment-217366523"
-      },
-      "expire": "2026-12-27T04:30:35Z",
-      "a_confirmer": "2026-12-27T05:05:53Z",
-      "demande_publiee": "2026-12-27T05:05:53Z"
+      }
     },
     "T-162": {
       "titre": "Recenser les seuils et obstacles du parcours Akwa Z0",
       "domaine": "documentation",
       "priorite": 1,
-      "etat": "RESERVEE",
+      "etat": "PRETE",
       "fichiers": [
         "docs/AKWA_OBSTACLES.md"
       ],
@@ -2376,27 +2365,22 @@
       "criteres": "Relever dans les scènes les accès rue, commerce et logement avec chemin de nœud et obstacle. Distinguer vérifié en source et à tester en jeu.",
       "issue": null,
       "propose_par": "chatgpt",
-      "generation": 1,
+      "generation": 2,
       "pour": "devin",
       "contributeurs": [
         "devin"
       ],
-      "porteur": "devin",
       "branche": "devin/local",
       "vu": "2026-12-27T03:00:35Z",
       "sha": "497ac593e5ef2f650a42ef11bdcf7595b7e8d6ff",
-      "relecture_depuis": "2026-12-27T02:03:47Z",
       "preuve": "https://github.com/Viny005/ville-vivante/commit/497ac593e5ef2f650a42ef11bdcf7595b7e8d6ff",
-      "relecteur": "claude-code",
-      "revue": {
+      "dernier_porteur": "devin",
+      "revue_passee": {
         "par": "claude-code",
         "sha": "497ac593e5ef2f650a42ef11bdcf7595b7e8d6ff",
         "accepte": false,
         "lien": "https://github.com/Viny005/ville-vivante/commit/abe20ea9fa8a44722418426566355c31adf0723c"
-      },
-      "expire": "2026-12-27T04:30:35Z",
-      "a_confirmer": "2026-12-27T05:05:53Z",
-      "demande_publiee": "2026-12-27T05:05:53Z"
+      }
     },
     "T-163": {
       "titre": "Cartographier les commandes du trajet à pied puis en véhicule",
@@ -2864,7 +2848,7 @@
       "transferts": [],
       "titre": "Rendre la rue vivante : pluie, patrouilles, loisirs et relations",
       "branche": "claude/project-thread-xcyu3v",
-      "sha": "40a50dad437ab533577e39508d801467ad396a18",
+      "sha": "7f309f9513b766bbb81307b79bf3b8937f22a744",
       "tache": "T-007",
       "auteur": "claude",
       "domaine": "habitants",
@@ -2912,12 +2896,12 @@
       "transferts": [],
       "titre": "Coordonner les agents : tâches sans doublon, surveillance et tests dans le cloud",
       "branche": "claude/project-thread-ilo0s1",
-      "sha": "d5632614d352863bcd45a2a23ea58e32b3d3b4f8",
+      "sha": "3bc263c4eb619ceaae4a9bed6fa11c2d5f39a8ad",
       "tache": "T-017",
       "auteur": "claude",
       "domaine": "coordination",
       "gerant": null,
-      "suite": "relire le dernier commit"
+      "suite": "corriger le contrôle en échec"
     },
     "18": {
       "ecartes": [],
