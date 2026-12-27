@@ -248,8 +248,41 @@ func poser(modele: String, position_monde: Vector3, angle: float, teinte := Colo
 	_habiller(instance,teinte,zone,modele)
 	return instance
 
-## Immeuble de rue ajusté à la largeur d'un lot. cote : 1 à droite, -1 à gauche.
-func lot(modele: String, cote: float, front: float, z: float, largeur: float, teinte: Color, zone: String, rang: int) -> Node3D:
+## Vide un volume d'un seul immeuble pour y construire un vrai intérieur : retire les
+## triangles entièrement compris dans « boite », sauf ceux des matières gardées.
+## Les autres copies du même modèle ne changent pas.
+func percer(immeuble: Node3D, boite: AABB, gardees: Array) -> int:
+	var retires := 0
+	for noeud: MeshInstance3D in immeuble.find_children("*","MeshInstance3D",true,false):
+		var vers := noeud.global_transform.affine_inverse()*immeuble.global_transform
+		var volume := vers*boite
+		var ouvert := ImporterMesh.new()
+		var matieres: Array[Material] = []
+		for i: int in noeud.mesh.get_surface_count():
+			var donnees: Array = noeud.mesh.surface_get_arrays(i)
+			var source: Material = noeud.mesh.surface_get_material(i)
+			if source==null or not source.resource_name in gardees:
+				var points: PackedVector3Array = donnees[Mesh.ARRAY_VERTEX]
+				var restants := PackedInt32Array()
+				var indices: PackedInt32Array = donnees[Mesh.ARRAY_INDEX]
+				for t: int in range(0,indices.size(),3):
+					if volume.has_point(points[indices[t]]) and volume.has_point(points[indices[t+1]]) and volume.has_point(points[indices[t+2]]):
+						retires += 1
+					else:
+						restants.append_array(indices.slice(t,t+3))
+				donnees[Mesh.ARRAY_INDEX] = restants
+			if donnees[Mesh.ARRAY_INDEX].is_empty():
+				continue
+			ouvert.add_surface(Mesh.PRIMITIVE_TRIANGLES,donnees,[],{},source)
+			matieres.append(noeud.get_surface_override_material(i))
+		ouvert.generate_lods(25.0,60.0,[])
+		noeud.mesh = ouvert.get_mesh()
+		for i: int in matieres.size():
+			noeud.set_surface_override_material(i,matieres[i])
+	return retires
+
+## Immeuble de rue ajusté à la largeur d'un lot. travee : place de l'enseigne. cote : 1 à droite, -1 à gauche.
+func lot(modele: String, cote: float, front: float, z: float, largeur: float, teinte: Color, zone: String, rang: int, travee := -1) -> Node3D:
 	var facteur: float = largeur/LARGEURS[modele]
 	var origine := Vector3(cote*front,0,z-cote*largeur*.5)
 	var immeuble := poser(modele,origine,-cote*PI*.5,teinte,zone,Vector3(facteur,1,1))
@@ -258,7 +291,7 @@ func lot(modele: String, cote: float, front: float, z: float, largeur: float, te
 	var reperes := immeuble.find_children("enseigne_*","Node3D",true,false)
 	reperes.sort_custom(func(a: Node, b: Node) -> bool: return str(a.name)<str(b.name))
 	if not reperes.is_empty() and rang>=0:
-		var choisi: Node3D = reperes[int(reperes.size()/2.0)]
+		var choisi: Node3D = reperes[travee if travee>=0 and travee<reperes.size() else int(reperes.size()/2.0)]
 		var panneau := Label3D.new()
 		panneau.font_size = 72
 		panneau.modulate = Color("#f4ecd8")

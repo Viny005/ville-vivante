@@ -6,6 +6,8 @@ const RADIUS := 12.0
 const HEIGHT := 11.0
 var drops: Array[Vector3] = []
 var ages: Array[float] = []
+## Volumes couverts, dans le monde : la pluie se voit dehors mais n'y tombe pas.
+var abris: Array[AABB] = []
 var elapsed := 0.0
 var accumulated := 0.0
 var current_count := 0
@@ -56,6 +58,9 @@ func update_rain(delta: float, center: Vector3, intensity: float, wind: float, m
         var phase := elapsed*ages[i]
         var point := Vector3(fposmod(start.x+RADIUS+phase*wind*1.8,RADIUS*2)-RADIUS,
             fposmod(start.y-phase*(7.8+intensity*3.0),HEIGHT),start.z)
+        for abri in abris:
+            if abri.has_point(global_position+point):
+                point.y = -60.0
         # Le renderer headless ne restitue pas toujours les matrices du GPU ;
         # garder le tampon CPU effectivement envoyé au MultiMesh.
         last_transforms[i] = Transform3D(lean.scaled_local(Vector3(1,.75+ages[i]*.32,1)),point)
