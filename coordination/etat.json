@@ -1,5 +1,5 @@
 {
-  "version": 614,
+  "version": 615,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -68,7 +68,7 @@
           "refuses": 1
         },
         "personnages": {
-          "valides": 5,
+          "valides": 6,
           "refuses": 2
         }
       },
@@ -167,7 +167,7 @@
         "coordination": 2,
         "personnages": 2
       },
-      "vu": "2026-12-27T20:20:52Z",
+      "vu": "2026-12-27T21:18:34Z",
       "preuve": "https://github.com/Viny005/ville-vivante/commit/c79d23f5ce8ea8ea897870a0899013d5f9f9126c",
       "cadence_min": 60,
       "interdits": [
@@ -1048,7 +1048,7 @@
       "titre": "Peau, yeux, cheveux et tissus des personnages",
       "domaine": "personnages",
       "priorite": 2,
-      "etat": "EN_REVUE",
+      "etat": "VALIDEE",
       "fichiers": [
         "prototypes/ville_3d/apparence/",
         "prototypes/ville_3d/personnage_realiste.gd",
@@ -1088,7 +1088,13 @@
           "raison": "Résultat rendu visible hors ligne pour le relecteur",
           "le": "2026-12-27T21:07:36Z"
         }
-      ]
+      ],
+      "revue": {
+        "par": "codex",
+        "sha": "875a8058b51a5c489e9dc04a89cf06fb94e59852",
+        "accepte": true,
+        "lien": "https://github.com/Viny005/ville-vivante/commit/393a8f779498815e1269aebb0b67b32433195d29"
+      }
     },
     "T-120": {
       "titre": "Références photo de Douala, licences et écarts",
