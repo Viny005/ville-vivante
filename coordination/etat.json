@@ -1,5 +1,5 @@
 {
-  "version": 490,
+  "version": 491,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -3602,7 +3602,7 @@
       "titre": "Relever les vrais types de lieux d'Akwa et leur emplacement",
       "domaine": "documentation",
       "priorite": 1,
-      "etat": "RESERVEE",
+      "etat": "EN_REVUE",
       "fichiers": [
         "docs/LIEUX_AKWA.md"
       ],
@@ -3616,7 +3616,7 @@
         "devin"
       ],
       "branche": "devin/local",
-      "vu": "2026-12-27T11:55:30Z",
+      "vu": "2026-12-27T12:03:17Z",
       "reprise": "rien de commence",
       "ecartes": [
         "copilot"
@@ -3624,7 +3624,10 @@
       "blocage": "aucune source publique indépendante de Z0 accessible hors réseau",
       "dernier_porteur": "copilot",
       "porteur": "devin",
-      "expire": "2026-12-27T13:25:30Z"
+      "sha": "b8b4b42c43f7145b8dda4bcb19d0e5f838b29cf9",
+      "relecture_depuis": "2026-12-27T12:03:17Z",
+      "preuve": "https://github.com/Viny005/ville-vivante/commit/b8b4b42c43f7145b8dda4bcb19d0e5f838b29cf9",
+      "relecteur": "claude-code"
     },
     "T-199": {
       "titre": "Scénario et dialogues du chapitre d'Akwa",
