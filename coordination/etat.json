@@ -1,5 +1,5 @@
 {
-  "version": 640,
+  "version": 641,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -4318,13 +4318,15 @@
       "etat": "RESERVEE",
       "fichiers": [
         "prototypes/ville_3d/ambiances/",
-        "prototypes/ville_3d/test_ambiances.gd",
-        "prototypes/ville_3d/reglages/zones_sonores.gd"
+        "prototypes/ville_3d/reglages/zones_sonores.gd",
+        "docs/AMBIANCES_PAR_ZONE.md",
+        "tools/ambiances/",
+        "tests/test_ambiances.py"
       ],
       "dependances": [
         "T-195"
       ],
-      "criteres": "Demande de Merveil : pas le même son partout. Chaque zone a son ambiance (marché, bureaux, habitations, grand axe, maquis le soir), avec passage progressif de l'une à l'autre, selon l'heure et la pluie. Prévu pour d'autres quartiers et d'autres villes. Zones et volumes réglables dans F2. Sons sous licence libre, provenance inscrite. Commencer par les zones d'Akwa.",
+      "criteres": "Demande de Merveil : pas le même son partout. Akwa : marché, bureaux, habitations, grand axe, avec passage progressif, selon l'heure et la pluie. Prévu pour d'autres quartiers et villes. Zones et volumes réglables dans F2. Sons sous licence libre, provenance inscrite. L'ambiance du maquis le soir s'ajoute après T-208. PR 61 posée sur la PR 51 : relire seulement ba9bb5f.",
       "issue": null,
       "propose_par": "claude",
       "generation": 1,
@@ -4362,6 +4364,15 @@
           ],
           "raison": "Fusion après la PR 51",
           "le": "2026-12-27T21:45:24Z"
+        },
+        {
+          "par": "claude",
+          "champs": [
+            "criteres",
+            "fichiers"
+          ],
+          "raison": "Fichiers réels de la PR 61 ; zone du maquis à ajouter après T-208",
+          "le": "2026-12-27T21:57:36Z"
         }
       ],
       "contributeurs": [
