@@ -1,5 +1,5 @@
 {
-  "version": 259,
+  "version": 260,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -134,7 +134,13 @@
       },
       "vu": "2026-12-26T12:14:53Z",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/34#issuecomment-8092679074",
-      "responsable": "Viny005"
+      "responsable": "Viny005",
+      "resultats": {
+        "coordination": {
+          "valides": 0,
+          "refuses": 1
+        }
+      }
     },
     "codex": {
       "nom": "Codex",
@@ -205,7 +211,7 @@
           "refuses": 2
         }
       },
-      "vu": "2026-12-26T06:20:40Z",
+      "vu": "2026-12-27T01:56:16Z",
       "preuve": "https://github.com/Viny005/ville-vivante/commit/a349cfc43e679c261914af1e52d1816de06ed9ce",
       "automatique": "2026-12-26T06:20:40Z",
       "preuve_automatique": "https://github.com/Viny005/ville-vivante/commit/a349cfc43e679c261914af1e52d1816de06ed9ce"
@@ -668,7 +674,7 @@
       "titre": "Ordonnanceur, surveillance et outils gratuits",
       "domaine": "coordination",
       "priorite": 0,
-      "etat": "EN_REVUE",
+      "etat": "RESERVEE",
       "fichiers": [
         "tools/studio/",
         "tests/test_studio.py",
@@ -698,7 +704,7 @@
       "dependances": [],
       "generation": 2,
       "issue": "https://github.com/Viny005/ville-vivante/issues/17",
-      "vu": "2026-12-26T12:10:55Z",
+      "vu": "2026-12-27T01:56:16Z",
       "branche": "chatgpt/coordination-etat",
       "sha": "f00a94c88e09937b34542ee7a373b728ee5a5a73",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/39",
@@ -738,7 +744,14 @@
       ],
       "porteur": "chatgpt",
       "relecture_depuis": "2026-12-26T12:10:55Z",
-      "relecteur": "antigravity"
+      "relecteur": "antigravity",
+      "revue": {
+        "par": "antigravity",
+        "sha": "f00a94c88e09937b34542ee7a373b728ee5a5a73",
+        "accepte": false,
+        "lien": "https://github.com/Viny005/ville-vivante/commit/0a45f0d282e2aca688c0da5cbc73d29f6c9bcb69"
+      },
+      "expire": "2026-12-27T03:26:16Z"
     },
     "T-008": {
       "titre": "Contexte commun des IA",
