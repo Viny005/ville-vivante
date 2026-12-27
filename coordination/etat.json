@@ -1,5 +1,5 @@
 {
-  "version": 445,
+  "version": 446,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -3630,11 +3630,21 @@
       "dependances": [
         "T-195"
       ],
-      "criteres": "Demande directe de Merveil : chansons sous licence libre pour l'instant, petits artistes camerounais plus tard, avec leur accord écrit. CC0 ou CC BY seulement, compatibles avec un jeu vendu et un dépôt public ; auteur, lien, licence et preuve inscrits, crédits affichés. Radios de taxi, commerces, buvettes ; volume et choix dans F2 ; coupure possible. Conditions et robots.txt du site lus avant tout téléchargement.",
+      "criteres": "Demande directe de Merveil : chansons sous licence libre pour l'instant, petits artistes camerounais plus tard, avec leur accord écrit. CC0 ou CC BY seulement, compatibles avec un jeu vendu et un dépôt public ; auteur, lien, licence et preuve inscrits, crédits affichés. Radios de taxi, commerces, buvettes ; volume et choix dans F2 ; coupure possible. Conditions et robots.txt du site lus avant tout téléchargement. État au 27/12 : trois afrobeats CC BY 4.0 repérés, à écouter ; fichiers à prendre par une personne, Free Music Archive interdit la collecte automatique.",
       "issue": null,
       "propose_par": "claude",
       "generation": 0,
-      "pour": "claude"
+      "pour": "claude",
+      "precisions": [
+        {
+          "par": "claude",
+          "champs": [
+            "criteres"
+          ],
+          "raison": "Recherche terminée : aucun makossa ni bikutsi libre trouvé",
+          "le": "2026-12-27T08:09:25Z"
+        }
+      ]
     },
     "T-202": {
       "titre": "Chaque habitant a ses langues",
