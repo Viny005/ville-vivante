@@ -63,9 +63,9 @@ void fragment() {
     ROUGHNESS = mix(mix(ROUGHNESS, .34, film * .75), .12, perles);
     ROUGHNESS = mix(ROUGHNESS, .95, voile);
     vec3 dehors = (INV_VIEW_MATRIX * vec4(NORMAL, 0.0)).xyz;
-    // Au-delà de dix mètres, la figure allégée prend le relais sans ce détail.
-    float proche = 1.0 - smoothstep(6.0, 10.0, length(VERTEX));
-    vec3 clair = base * carnation * vec3(1.0, .95, .88) * (.62 - .38 * dehors.y) * (1.0 - .6 * sous) * proche * renvoi;
+    // Au loin, la figure allégée prend le relais sans ce détail.
+    float proche = 1.0 - smoothstep(8.0, 12.0, length(VERTEX));
+    vec3 clair = mix(base, vec3(dot(base, vec3(.3, .6, .1))), .18) * carnation * (.62 - .38 * dehors.y) * (1.0 - .6 * sous) * proche * renvoi;
     EMISSION = vers_sortie(clair, OUTPUT_IS_SRGB);
     SPECULAR = .42 * (1.0 - creux * .30) * (1.0 - .45 * voile);
     // Seconde couche, plus nette et faible : le sébum.

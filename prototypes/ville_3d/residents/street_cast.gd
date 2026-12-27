@@ -476,6 +476,14 @@ func _show_props(id: int, still: bool) -> void:
         actor.etal = Props.stall(id)
         body.add_child(actor.etal)
         actor.etal.position.x = -signf(body.position.x)*.62
+    # Fût devant le mécanicien, du côté de la chaussée comme les étals.
+    var repairing: bool = still and body.geste_continu == &"Reparer"
+    if repairing and actor.get("etabli") == null:
+        actor.etabli = Props.workbench()
+        body.add_child(actor.etabli)
+        actor.etabli.position.x = -signf(body.position.x)*.56
+    if actor.get("etabli") != null:
+        actor.etabli.visible = repairing
     if actor.etal != null:
         actor.etal.visible = selling
         actor.etal.get_node("Bache").visible = state.get("activite", "") == "couvrir_marchandise"
