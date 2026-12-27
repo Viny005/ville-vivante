@@ -1,5 +1,5 @@
 {
-  "version": 455,
+  "version": 456,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -3396,8 +3396,7 @@
         "docs/MARCHE_AKWA.md",
         "prototypes/ville_3d/rendu.gd",
         "prototypes/ville_3d/reglages/marche.gd",
-        "prototypes/ville_3d/reglages/affichage.gd",
-        "scripts/verifier-ville.sh"
+        "prototypes/ville_3d/reglages/affichage.gd"
       ],
       "dependances": [
         "T-152"
@@ -3430,6 +3429,14 @@
           ],
           "raison": "Réglages F2 du marché dans la page affichage, libre",
           "le": "2026-12-27T08:00:43Z"
+        },
+        {
+          "par": "claude",
+          "champs": [
+            "fichiers"
+          ],
+          "raison": "verifier-ville.sh est partagé : une ligne par lot, sans réservation",
+          "le": "2026-12-27T08:14:54Z"
         }
       ],
       "contributeurs": [
