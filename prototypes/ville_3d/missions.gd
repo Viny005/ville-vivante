@@ -59,7 +59,7 @@ func ouverte(m, qui: int, minute: int) -> bool:
     if m==liste[0]:
         return true
     var f: Dictionary = m.fiche
-    if not f.active or not f.qui in ["tous",str(qui)] or not int(minute/1440.0)%7 in f.jours:
+    if not f.active or not m.pour(qui) or not int(minute/1440.0)%7 in f.jours:
         return false
     var t := minute%1440
     if f.debut!=f.fin and not (t>=f.debut and t<f.fin if f.debut<f.fin else t>=f.debut or t<f.fin):
@@ -68,6 +68,8 @@ func ouverte(m, qui: int, minute: int) -> bool:
     return f.apres.is_empty() or (avant!=null and avant.stage=="completed")
 
 ## Mission montrée par le téléphone. Une mission en cours n'est jamais remplacée.
+## Un appel reporté dont le délai est passé sonne à nouveau. Un appel qui n'est
+## pas ou plus pour ce protagoniste quitte son téléphone.
 func choisir(actuelle, qui: int, minute: int):
     if liste.has(actuelle) and actuelle.owner==qui and actuelle.stage!="completed":
         return actuelle
@@ -80,11 +82,13 @@ func choisir(actuelle, qui: int, minute: int):
         elif not m.reportee:
             _rappel.erase(m.identifiant)
     var sonne := func(m): return ouverte(m,qui,minute) and minute>=int(_rappel.get(m.identifiant,0))
-    if liste.has(actuelle) and sonne.call(actuelle):
-        return actuelle
-    for m in liste:
+    for m in ([actuelle] if liste.has(actuelle) else [])+liste:
         if sonne.call(m):
+            m.rappeler()
+            _rappel.erase(m.identifiant)
             return m
+    if not liste.has(actuelle) or (actuelle.stage=="incoming" and not ouverte(actuelle,qui,minute)):
+        return liste[0]
     return actuelle
 
 ## Ce que le protagoniste a dans son carnet : en cours, à rappeler, terminées.
