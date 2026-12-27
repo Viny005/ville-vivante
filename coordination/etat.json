@@ -1,5 +1,5 @@
 {
-  "version": 420,
+  "version": 421,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -3454,6 +3454,26 @@
       "relecture_depuis": "2026-12-27T07:40:39Z",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/50",
       "relecteur": "codex"
+    },
+    "T-197": {
+      "titre": "Conversations libres qui peuvent s'apaiser ou dégénérer",
+      "domaine": "habitants",
+      "priorite": 1,
+      "etat": "PRETE",
+      "fichiers": [
+        "prototypes/ville_3d/residents/conversations_libres.gd",
+        "prototypes/ville_3d/residents/data/conversations_libres.json",
+        "prototypes/ville_3d/residents/test_conversations_libres.gd"
+      ],
+      "dependances": [
+        "T-184",
+        "T-196"
+      ],
+      "criteres": "Exigence de Merveil transmise par ChatGPT. Bavardage, taquinerie, service, provocation, conflit, sans mission. Réponse selon personnalité, historique, contexte et témoins : ignorer, partir, avertir, demander de l'aide, se défendre, signaler. Excuses et apaisement toujours possibles. Aucune police pour une conversation banale. Utilise la réputation et les conséquences 0 à 5 existantes, sans second système. Répétitions bornées, état cohérent après sauvegarde.",
+      "issue": null,
+      "propose_par": "claude",
+      "generation": 0,
+      "pour": "claude"
     }
   },
   "prs": {
