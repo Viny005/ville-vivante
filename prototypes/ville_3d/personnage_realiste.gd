@@ -6,6 +6,7 @@ const DOSSIER := "res://modeles/personnages/%s.glb"
 const Telephone = preload("res://geste_telephone.gd")
 const Regard = preload("res://regard.gd")
 const Matieres = preload("res://apparence/matieres.gd")
+const Gestuelle = preload("res://apparence/gestuelle.gd")
 const EXPRESSIONS: Array[StringName] = [&"sourire",&"surprise",&"colere",&"tristesse",&"douleur",&"peur",
     &"parle_A",&"parle_O",&"parle_E",&"parle_M"]
 ## Vitesse nominale (m/s) de chaque allure. La cadence suit la vitesse réelle,
@@ -25,7 +26,7 @@ var bassine: Node3D
 var _charge := false
 var _avant_rire := randf_range(6.0,16.0)
 var _rit := 0.0
-const PARLE: Array[StringName] = [&"Conversation",&"Negociation",&"Appel_telephone"]
+const PARLE: Array[StringName] = [&"Conversation",&"Conversation_hanche",&"Negociation",&"Appel_telephone",&"Etal_appeler"]
 const VITESSE_CHARGE := 1.05
 var _visages: Array[MeshInstance3D] = []
 var _clin := 2.0
@@ -33,6 +34,15 @@ var _expression: StringName
 var _force := 0.0
 var _syllabe := 0.0
 var _demande: StringName
+## Geste montré pour l'activité demandée. Chacun a ses habitudes, son rythme et sa
+## propre horloge : deux voisins ne font pas le même mouvement au même moment.
+var _choix: Dictionary = {}   ## activité -> {nom, fin}
+var _gouts: Dictionary = {}
+var _hasard := RandomNumberGenerator.new()
+var _vivacite := 1.0
+var _bras_pris := false
+var balai: Node3D
+var eventail: Node3D
 ## Personne représentée : deux habitants qui partagent un modèle diffèrent par la
 ## taille, la carnation et les couleurs. 0 : le modèle tel quel.
 var graine := 0
@@ -76,6 +86,10 @@ func installer(modele: String) -> bool:
     _nom = modele
     lecteur = racine.find_children("*","AnimationPlayer",true,false)[0]
     squelette = racine.find_children("*","Skeleton3D",true,false)[0]
+    var gestes := Gestuelle.bibliotheque(modele,lecteur.get_animation_library(&""))
+    lecteur.remove_animation_library(&"")
+    lecteur.add_animation_library(&"",gestes)
+    _prendre_habitudes(get_instance_id())
     var diffusion := RenderingServer.get_current_rendering_method()=="forward_plus"
     for maille: MeshInstance3D in racine.find_children("*","MeshInstance3D",true,false):
         if maille.find_blend_shape_by_name(&"clignement")>=0:
@@ -102,15 +116,15 @@ func installer(modele: String) -> bool:
     regard = Regard.new()
     squelette.add_child(regard)
     _creer_telephone()
-    # Décaler les cycles pour que deux passants ne marchent pas au même pas.
     jouer(&"Repos",0.0)
-    lecteur.seek(randf()*lecteur.current_animation_length,true)
     _clin = randf_range(.5,5.0)
     return true
 
 ## Sans matière ni maillage de plus : le coût d'affichage ne change pas.
 func varier(nouvelle: int) -> void:
     graine = nouvelle
+    if graine>0:
+        _prendre_habitudes(graine)
     var part: float = Matieres.valeurs.variete if graine>0 else 0.0
     var alea := RandomNumberGenerator.new()
     alea.seed = hash(graine)
@@ -198,17 +212,59 @@ func _creer_telephone() -> void:
     telephone.position = Vector3(0,.122,.028)
     telephone.visible = false
 
+func _prendre_habitudes(numero: int) -> void:
+    _gouts = Gestuelle.habitudes(numero)
+    _hasard.seed = hash(numero)+get_instance_id()
+    _vivacite = 1.0+sin(float(numero)*12.9)*.13
+    _choix.clear()
+
 func jouer(nom: StringName, fondu: float = .25, cadence: float = 1.0) -> void:
-    if _demande!=nom:
-        _demande = nom
-        if nom==&"Assis" and tabouret==null:
+    var instant := _instant()
+    var pris: bool = _charge or bras_telephone.melange>.01
+    if pris!=_bras_pris:
+        _bras_pris = pris
+        _choix.clear()
+    var famille := Gestuelle.FAMILLES.has(nom)
+    # Reprendre après un tour de parole la posture qu'on avait : on n'en change pas sans cesse.
+    var perime: bool = famille and (not _choix.has(nom) or instant>=_choix[nom].fin)
+    if _demande!=nom or perime:
+        if _demande!=nom and nom==&"Assis" and tabouret==null:
             _creer_tabouret()
         if tabouret!=null:
             tabouret.visible = nom==&"Assis"
-        lecteur.play(nom,fondu)
-        if lecteur.get_animation(nom).loop_mode==Animation.LOOP_NONE:
-            lecteur.queue(&"Repos")
-    lecteur.speed_scale = cadence
+        _demande = nom
+        var geste := nom
+        if famille:
+            if perime:
+                _choisir(nom,instant)
+            geste = _choix[nom].nom
+            fondu = maxf(fondu,.45)
+        if lecteur.current_animation!=geste:
+            lecteur.play(geste,fondu)
+            if lecteur.get_animation(geste).loop_mode==Animation.LOOP_NONE:
+                lecteur.queue(&"Repos")
+            else:
+                # Décaler les cycles : deux passants ne marchent pas au même pas.
+                lecteur.seek(_hasard.randf()*lecteur.current_animation_length)
+        _outiller(geste)
+    lecteur.speed_scale = cadence*(_vivacite if famille else 1.0)
+
+func _instant() -> float:
+    return float(Engine.get_physics_frames())/Engine.physics_ticks_per_second
+
+func _choisir(famille: StringName, instant: float) -> void:
+    var avant: StringName = _choix[famille].nom if _choix.has(famille) else &""
+    var nom: StringName = Gestuelle.LIBRE
+    if _bras_pris:
+        nom = famille if lecteur.has_animation(famille) and famille!=&"Repos" and not _charge else Gestuelle.LIBRE
+    else:
+        nom = Gestuelle.tirer(famille,_gouts,avant,_hasard)
+    if not lecteur.has_animation(nom):
+        nom = Gestuelle.LIBRE
+    var duree: float = Matieres.valeurs.duree_gestes*_hasard.randf_range(.6,1.4)
+    if lecteur.get_animation(nom).loop_mode==Animation.LOOP_NONE:
+        duree = lecteur.get_animation(nom).length/_vivacite-.4
+    _choix[famille] = {"nom":nom,"fin":instant+duree}
 
 ## Appelé après chaque déplacement par player.gd.
 func suivre(vitesse: float, geste: StringName, blesse: bool, secours: bool, au_telephone: bool) -> void:
@@ -224,12 +280,12 @@ func suivre(vitesse: float, geste: StringName, blesse: bool, secours: bool, au_t
         jouer(&"Rire",.3)
     elif vitesse<.08:
         # Chacun son tour : celui qui écoute laisse retomber ses mains.
-        if geste==&"Conversation" and not a_la_parole():
+        if geste in Gestuelle.PALABRES and not a_la_parole():
             geste = &"Repos"
             _ecoute = 1.0
             jouer(geste,.7)
         else:
-            jouer(geste if lecteur.has_animation(geste) else &"Repos",.35)
+            jouer(geste if lecteur.has_animation(geste) or Gestuelle.FAMILLES.has(geste) else &"Repos",.35)
     elif blesse:
         jouer(&"Marche_blesse",.3,vitesse/VITESSE_BLESSE)
     elif _charge and vitesse<1.8:
@@ -255,8 +311,8 @@ func regarder(point: Variant) -> void:
 ## Deux interlocuteurs se répondent sans se coordonner : ils lisent la même
 ## horloge et leur numéro départage les rôles, quelle que soit la personne
 ## regardée. Sans interlocuteur en conversation, la personne garde la parole.
-func a_la_parole(instant := float(Engine.get_physics_frames())/Engine.physics_ticks_per_second) -> bool:
-    if _lit or not is_instance_valid(partenaire) or partenaire._geste!=&"Conversation" or partenaire._lit:
+func a_la_parole(instant := _instant()) -> bool:
+    if _lit or not is_instance_valid(partenaire) or not partenaire._geste in Gestuelle.PALABRES or partenaire._lit:
         return true
     var ici := get_instance_id()
     var la := partenaire.get_instance_id()
@@ -339,6 +395,70 @@ func _creer_tabouret() -> void:
         var pied := _ajouter(tabouret,_cylindre(.017,.024,.42),Vector3(cos(angle)*.142,.205,sin(angle)*.142),plastique)
         pied.basis = Basis(Vector3(sin(angle),0,-cos(angle)),-.07)
 
+## Balai court en nervures de palmier et éventail de carton, dans le poing droit.
+## Ils prolongent la main du côté du pouce.
+func _outiller(geste: StringName) -> void:
+    if geste==&"Balayer" and balai==null:
+        balai = _tenir()
+        var nervures := _matiere(Color("#a98a52"),.95)
+        var brins := MeshInstance3D.new()
+        brins.mesh = _nervures()
+        var paille := _matiere(Color("#a98a52"),.95)
+        paille.cull_mode = BaseMaterial3D.CULL_DISABLED
+        brins.material_override = paille
+        balai.add_child(brins)
+        _ajouter(balai,_cylindre(.022,.020,.05),Vector3(0,.205,0),_matiere(Color("#7a2f2a"),.9))   # lien de tissu
+    if geste==&"Eventer" and eventail==null:
+        eventail = _tenir()
+        _ajouter(eventail,_boite(Vector3(.27,.20,.004)),Vector3(0,.135,0),_matiere(Color("#b08a5c"),.95))
+    if balai!=null:
+        balai.visible = geste==&"Balayer"
+    if eventail!=null:
+        eventail.visible = geste==&"Eventer"
+
+## Botte de nervures serrées au poing, qui s'ouvre vers le sol.
+static var _botte: ArrayMesh
+static func _nervures() -> ArrayMesh:
+    if _botte==null:
+        var dessin := SurfaceTool.new()
+        dessin.begin(Mesh.PRIMITIVE_TRIANGLES)
+        for i in 70:
+            var angle := i*2.4
+            var rayon := sqrt((i+.5)/70.0)
+            var sens := Vector3(cos(angle),0,sin(angle)*.5)*rayon
+            var cote := Vector3(-sin(angle),0,cos(angle))*.0032
+            var bout := .57+.05*sin(i*7.3)
+            var bas := sens*.020+Vector3(0,-.05,0)
+            var lien := sens*.018+Vector3(0,.21,0)
+            var pointe := sens*.115+Vector3(0,bout,0)
+            for paire: Array in [[bas,lien],[lien,pointe]]:
+                for point: Vector3 in [paire[0]-cote,paire[1]-cote,paire[1]+cote,paire[0]-cote,paire[1]+cote,paire[0]+cote]:
+                    dessin.set_normal((sens+Vector3(0,.2,0)).normalized())
+                    dessin.add_vertex(point)
+        _botte = dessin.commit()
+    return _botte
+
+func _boite(taille: Vector3) -> BoxMesh:
+    var forme := BoxMesh.new()
+    forme.size = taille
+    return forme
+
+func _tenir() -> Node3D:
+    var main := squelette.get_bone_global_rest(squelette.find_bone("hand_r"))
+    var index := squelette.get_bone_global_rest(squelette.find_bone("index_01_r")).origin
+    var petit := squelette.get_bone_global_rest(squelette.find_bone("pinky_01_r")).origin
+    var paume := (index+petit)*.5
+    var haut := main.basis.inverse()*(index-petit).normalized()
+    var doigts := main.basis.inverse()*(paume-main.origin).normalized()
+    var cote := haut.cross(doigts).normalized()
+    var outil := Node3D.new()
+    outil.transform = Transform3D(Basis(cote.cross(haut),haut,cote).orthonormalized(),main.affine_inverse()*paume+Vector3(0,0,.028))
+    var attache := BoneAttachment3D.new()
+    attache.bone_name = "hand_r"
+    squelette.add_child(attache)
+    attache.add_child(outil)
+    return outil
+
 ## Sommet du crâne au-dessus de l'origine du personnage, dans la pose actuelle.
 func hauteur_tete() -> float:
     return squelette.get_bone_global_pose(squelette.find_bone("head")).origin.y+.20
@@ -353,6 +473,7 @@ func exprimer(nom: StringName, force: float = 1.0) -> void:
 func _process(delta: float) -> void:
     if _visages.is_empty() or not is_visible_in_tree():
         return
+    Matieres.eclairer(get_world_3d(),_instant())
     if not _nattes.is_empty():
         balancer(delta)
     _clin -= delta

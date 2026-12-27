@@ -308,7 +308,7 @@ func friends_in_street() -> void:
                 for id in pair:
                     cast._drive(id, 1.0/60.0, player.global_position)
                 await physics_frame
-            turns.append(pair.map(func(id): return cast.cast[id].body.realiste.lecteur.current_animation == &"Conversation"))
+            turns.append(pair.map(func(id): return cast.cast[id].body.realiste._demande == &"Conversation"))
         check(turns[0] != turns[1] and turns.all(func(t): return t[0] != t[1]), "un seul des deux amis parle, à tour de rôle : %s" % scene[0])
 
 ## L'invite, la touche G et la personne qui répond doivent toujours s'accorder.

@@ -21,6 +21,9 @@ uniform float repetition_gouttes = 29.0;
 instance uniform float moiteur : hint_range(0, 1) = 0.0;
 // Blanc là où les cheveux sont serrés : la peau y est à l'ombre et ne reflète rien.
 uniform sampler2D ombre_cheveux : hint_default_black, filter_linear_mipmap;
+// Jour renvoyé par le sol et les façades claires : sans lui, un visage à l'ombre se
+// perd dans le noir. Vient surtout d'en bas ; nul la nuit. Réglé par matieres.gd.
+uniform float renvoi : hint_range(0, 2) = 0.0;
 
 void fragment() {
     vec3 base = vers_lumiere(texture(couleur, UV).rgb, OUTPUT_IS_SRGB);
@@ -59,6 +62,11 @@ void fragment() {
     ROUGHNESS = clamp(rugosite * 1.04 + (large.w - .5) * .22 * grain - .06 * (brillance - 1.0), .28, .9);
     ROUGHNESS = mix(mix(ROUGHNESS, .34, film * .75), .12, perles);
     ROUGHNESS = mix(ROUGHNESS, .95, voile);
+    vec3 dehors = (INV_VIEW_MATRIX * vec4(NORMAL, 0.0)).xyz;
+    // Au-delà de dix mètres, la figure allégée prend le relais sans ce détail.
+    float proche = 1.0 - smoothstep(6.0, 10.0, length(VERTEX));
+    vec3 clair = base * carnation * vec3(1.0, .95, .88) * (.62 - .38 * dehors.y) * (1.0 - .6 * sous) * proche * renvoi;
+    EMISSION = vers_sortie(clair, OUTPUT_IS_SRGB);
     SPECULAR = .42 * (1.0 - creux * .30) * (1.0 - .45 * voile);
     // Seconde couche, plus nette et faible : le sébum.
     CLEARCOAT = mix(.05 * brillance * (1.0 - creux), .55, max(film * .6, perles)) * (1.0 - voile);

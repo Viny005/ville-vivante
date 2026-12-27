@@ -37,6 +37,9 @@ const SANS_OMBRE: Array[String] = ["_teeth_base","_tongue01","_eyelashes","_eyeb
 const GROUPE := &"personnages_detailles"
 static var valeurs: Dictionary = Reglages.defaults()
 ## Matière d'origine -> matière détaillée, partagée par tous les personnages.
+const FORCE_RENVOI := .30
+static var _jour := 0.0
+static var _lu := -1.0
 static var _faites: Dictionary = {}
 static var _boucles: ShaderMaterial
 static var _figures: Dictionary = {}
@@ -206,11 +209,26 @@ static func _tissu(nom: String) -> Array:
             return TISSUS[fin]
     return []
 
+## Suit la lumière du jour, d'après l'ambiance réglée par world.gd : .20 la nuit, .66 à
+## midi, moins sous les nuages. Une lecture par demi-seconde suffit pour toute la rue.
+static func eclairer(monde: World3D, instant: float) -> void:
+    if absf(instant-_lu)<.5 or monde==null or monde.environment==null:
+        return
+    _lu = instant
+    var jour := smoothstep(.22,.60,monde.environment.ambient_light_energy)
+    if absf(jour-_jour)<.01:
+        return
+    _jour = jour
+    for matiere: ShaderMaterial in _faites.values():
+        if matiere.shader==PEAU:
+            _doser(matiere)
+
 static func _doser(m: ShaderMaterial) -> void:
     match m.shader:
         PEAU:
             m.set_shader_parameter("grain",valeurs.grain_peau)
             m.set_shader_parameter("brillance",valeurs.brillance_peau)
+            m.set_shader_parameter("renvoi",_jour*FORCE_RENVOI*valeurs.visages_ombre)
         OEIL:
             m.set_shader_parameter("eclat",valeurs.eclat_yeux)
             (m.next_pass as ShaderMaterial).set_shader_parameter("eclat",valeurs.eclat_yeux)

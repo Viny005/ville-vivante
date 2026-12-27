@@ -39,6 +39,12 @@ const POSES := {
 ## Même pose, avec une animation du modèle détaillé. Les autres restent au repos.
 const GESTES := {"telephone":&"Telephone_main_droite", "discuter":&"Conversation",
     "assis":&"Assis", "vendre":&"Negociation"}
+## Gestes propres à une activité, tant que rien ne l'interrompt (apparence/gestuelle.gd).
+const METIERS := {"vendre":&"Vendre", "vendre_nourriture":&"Vendre", "braiser":&"Braiser",
+    "ranger_etal":&"Ranger", "couvrir_marchandise":&"Ranger", "ouvrir_boutique":&"Attendre",
+    "balayer_cour":&"Balayer", "menage":&"Balayer", "reparer":&"Reparer", "garder":&"Garder",
+    "tenir_boutique":&"Attendre", "attendre_client":&"Attendre", "attendre_eclaircie":&"Attendre",
+    "abriter":&"Attendre", "patienter_coupure":&"Attendre"}
 
 var detaille := false
 var sim: Simulation
@@ -409,7 +415,10 @@ func _drive(id: int, delta: float, player_position: Vector3) -> void:
         elif pose == "discuter":
             pose = "attendre"
     # Avant drive(), qui transmet le geste au modèle détaillé.
-    body.geste_continu = GESTES.get(pose, &"") if step == Vector2.ZERO else &""
+    var geste: StringName = GESTES.get(pose, &"")
+    if actor.reste == 0.0 and _present.has(id) and pose == _present[id].pose:
+        geste = METIERS.get(_present[id].activite, geste)
+    body.geste_continu = geste if step == Vector2.ZERO else &""
     body.drive(step*pace, 0.0, false, delta, false)
     if step == Vector2.ZERO:
         if mate >= 0:
