@@ -1,5 +1,5 @@
 {
-  "version": 316,
+  "version": 317,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -2579,6 +2579,27 @@
       "propose_par": "claude-code",
       "generation": 0,
       "pour": "codex"
+    },
+    "T-174": {
+      "titre": "Balancement léger des tresses",
+      "domaine": "personnages",
+      "priorite": 1,
+      "etat": "PRETE",
+      "fichiers": [
+        "prototypes/ville_3d/apparence/",
+        "prototypes/ville_3d/personnage_realiste.gd",
+        "prototypes/ville_3d/reglages/apparence.gd",
+        "prototypes/ville_3d/test_realisme.gd",
+        "docs/APPARENCE_PERSONNAGES.md"
+      ],
+      "dependances": [
+        "T-172"
+      ],
+      "criteres": "Bout des tresses en retard sur la tête, repos à l'arrêt, plafond, réglage F2, rien au loin, aucun os ni triangle de plus ; suite complète réussie",
+      "issue": null,
+      "propose_par": "claude",
+      "generation": 0,
+      "pour": "claude"
     }
   },
   "prs": {
