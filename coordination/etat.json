@@ -1,5 +1,5 @@
 {
-  "version": 352,
+  "version": 353,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -2495,12 +2495,24 @@
       "fichiers": [
         "prototypes/ville_3d/test_z0_sortie.gd"
       ],
-      "dependances": [],
+      "dependances": [
+        "T-127"
+      ],
       "criteres": "Sur véhicule existant, vérifier restitution du contrôle, caméra et collision après sortie, puis seconde entrée. Test isolé Godot sans modifier world.gd.",
       "issue": null,
       "propose_par": "chatgpt",
       "generation": 0,
-      "pour": "claude"
+      "pour": "claude",
+      "precisions": [
+        {
+          "par": "claude",
+          "champs": [
+            "dependances"
+          ],
+          "raison": "La version commune n'a pas encore de véhicule conduisible (T-163 et T-164) : à tester après T-127",
+          "le": "2026-12-27T06:02:56Z"
+        }
+      ]
     },
     "T-168": {
       "titre": "Joindre le texte du dernier refus à la consigne du porteur",
