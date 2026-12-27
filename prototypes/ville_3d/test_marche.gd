@@ -30,6 +30,19 @@ func regler_heure(monde: Node3D, minute: int) -> void:
 	monde.lighting_minute = -1
 	monde.update_daylight()
 
+## La bâche est la seule surface horizontale à moins de 2 cm du sol.
+func bache_vers_le_haut(modele: String) -> bool:
+	var scene: Node = load(Marche.MODELES % modele).instantiate()
+	var tableaux: Array = scene.find_children("*","MeshInstance3D",true,false)[0].mesh.surface_get_arrays(0)
+	scene.free()
+	var haut := 0
+	var bas := 0
+	for i in tableaux[Mesh.ARRAY_VERTEX].size():
+		if tableaux[Mesh.ARRAY_VERTEX][i].y<.02:
+			haut += int(tableaux[Mesh.ARRAY_NORMAL][i].y>.9)
+			bas += int(tableaux[Mesh.ARRAY_NORMAL][i].y<-.9)
+	return haut>=150 and haut>bas
+
 ## Un joueur debout tient-il ici ? Seules les collisions du marché comptent.
 func libre(marche: Node3D, point: Vector3) -> bool:
 	for corps: StaticBody3D in marche.find_children("*","StaticBody3D",true,false):
@@ -47,13 +60,25 @@ func tester() -> void:
 		check(Marche.GENRES.has(genre) and ResourceLoader.exists(Marche.MODELES % genre),"modèle de l'étal "+genre)
 		for modele in Marche.GENRES[genre].vendeur[3]:
 			check(ResourceLoader.exists(Marche.LOINTAINS % [modele,Marche.GENRES[genre].vendeur[2]]) and Marche.Personnage.disponible(modele),"figure de "+modele)
+	for genre in Marche.GENRES:
+		# L'emprise de F2 doit suivre les collisions réelles : blocs et vendeur.
+		var g: Dictionary = Marche.GENRES[genre]
+		var bornes := [g.vendeur[0].x-.24,g.vendeur[0].x+.24]
+		for bloc: Array in g.blocs:
+			bornes = [minf(bornes[0],bloc[0].x-bloc[1].x*.5),maxf(bornes[1],bloc[0].x+bloc[1].x*.5)]
+		var e: Array = Reglages.EMPRISES[genre]
+		check(absf(e[0]-bornes[0])<.01 and absf(e[1]-bornes[1])<.01,"emprise de %s : %s" % [genre,bornes])
+	for modele in ["bache_vivres","livres_occasion"]:
+		check(bache_vers_le_haut(modele),"bâche de %s tournée vers le haut" % modele)
 	var foyer: Node3D = Foyer.creer()
 	var fut: MeshInstance3D = foyer.find_children("*","MeshInstance3D",true,false)[0]
 	var taille := (foyer.transform*fut.transform*fut.get_aabb()).size
 	check(taille.z>.8 and taille.z<1.1 and taille.x<.6 and taille.y<.8,"le foyer tient à la place de la table : %s" % taille)
 	check(fut.material_override is ShaderMaterial and fut.material_override.get_shader_parameter("couleur")!=null,"le foyer a la matière des étals")
 	foyer.free()
-	for faux: Array in [["place d'un arbre",func(p): p.marche_etals[4].z = -2.0],["deux étals superposés",func(p): p.marche_etals[1].z = p.marche_etals[0].z+1.0],
+	for faux: Array in [["place d'un arbre",func(p): p.marche_etals[4].z = -2.0],
+			["vendeurs l'un dans l'autre",func(p): p.marche_etals[0].z = 16.6; p.marche_etals[3].z = 14.0],
+			["place d'un kiosque fermé",func(p): p.marche_etals[2].z = p.marche_etals[0].z; p.marche_etals[2].ouverture = 1140],["deux étals superposés",func(p): p.marche_etals[1].z = p.marche_etals[0].z+1.0],
 			["départ avant installation",func(p): p.marche_etals[0].fermeture = 60],["interdiction sur chevalet",func(p): p.marche_panneaux[5].pose = "chevalet"]]:
 		var p := Affichage.defaults()
 		faux[1].call(p)
@@ -114,6 +139,26 @@ func tester() -> void:
 	check(not etal(marche,"vivres_1").ouvert and etal(marche,"fruits_1").ouvert,"forte pluie : les bâches sont remballées")
 	regler_heure(monde,603)
 
+	# Place partagée : le second attend le départ du premier.
+	var partage: Dictionary = monde.configuration.data.duplicate(true)
+	var liste: Array = partage.modules.affichage.marche_etals
+	liste[0].z = 16.6
+	liste[0].fermeture = 610
+	liste[3].z = 16.6
+	liste[3].ouverture = 610
+	check(Affichage.coherence(partage.modules.affichage).is_empty(),"place partagée à des heures différentes acceptée")
+	var avant: Dictionary = monde.configuration.data.duplicate(true)
+	monde.apply_configuration(partage)
+	regler_heure(monde,605)
+	monde.actor().position = Vector3(6.5,.12,-8)
+	regler_heure(monde,611)
+	check(etal(marche,"fruits_1").ouvert and not etal(marche,"fruits_2").ouvert,"jamais deux étals sur la même place")
+	monde.actor().position = Vector3(6.5,.12,-70)
+	regler_heure(monde,612)
+	check(not etal(marche,"fruits_1").ouvert and etal(marche,"fruits_2").ouvert,"la relève se fait loin du joueur")
+	monde.apply_configuration(avant)
+	regler_heure(monde,603)
+
 	# Personnages animés de près, figure simple de loin.
 	marche._process(1.0)
 	check(marche.etals.all(func(e): return e.personne==null),"figures simples au loin")
@@ -124,6 +169,21 @@ func tester() -> void:
 	monde.actor().position = Vector3(6.5,.12,-70)
 	marche._process(1.0)
 	check(e.personne==null and e.vendeur.get_node("Loin").visible,"retour à la figure simple")
+
+	# Robe et foulard : même pagne de près et de loin, pagnes impairs compris.
+	var vivres := etal(marche,"vivres_1")
+	monde.actor().position = vivres.vendeur.global_position+Vector3(-1.5,0,0)
+	marche._process(1.0)
+	var attendu: Texture2D = load(Marche.PAGNES % vivres.pagne)
+	var tissus := 0
+	for maille: MeshInstance3D in vivres.personne.find_children("*","MeshInstance3D",true,false):
+		var matiere := maille.get_active_material(0) as BaseMaterial3D
+		if matiere!=null and (matiere.resource_name.ends_with("_kaba") or matiere.resource_name.ends_with("_foulard")):
+			tissus += 1
+			check(matiere.albedo_texture==attendu,"même pagne de près : "+maille.name)
+	check(vivres.pagne%2==1 and tissus>=2 and vivres.vendeur.get_node("Loin").get_surface_override_material(1).albedo_texture==attendu,"robe et foulard contrôlés sur un pagne impair")
+	monde.actor().position = Vector3(6.5,.12,-70)
+	marche._process(1.0)
 
 	# F2 : effet immédiat, sans redémarrer.
 	var d: Dictionary = monde.configuration.data.duplicate(true)

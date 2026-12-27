@@ -10,8 +10,14 @@ const PANNEAUX := {"coiffure":"Coiffure Mireille","cordonnerie":"Cordonnerie du 
 const COTES := {"droite":"Droite","gauche":"Gauche"}
 const PLACES := {"facade":"Contre les façades","chaussee":"Au bord de la chaussée"}
 const POSES := {"chevalet":"Chevalet au sol","mural":"Fixée au mur"}
-## Largeur occupée le long de la rue, vendeur compris (mètres).
-const LARGEUR := 2.5
+## Début et fin de chaque étal, vendeur compris, dans le repère du modèle (mètres).
+const EMPRISES := {"charrette_fruits":[-.83,1.56],"table_fruits":[-1.36,.78],"telephonie":[-.59,1.19],"kiosque_monisawa":[-.58,.58],
+	"bache_vivres":[-1.05,1.6],"paniers_tomates":[-.735,1.36],"arachides":[-.75,1.29],"friperie":[-1.0,1.56],"livres_occasion":[-.92,1.56],
+	"beignets":[-1.095,1.055],"braise_plantain":[-.93,1.17]}
+## Vide à garder entre deux étals.
+const ECART := .3
+## Ces étals restent en place, fermés, en dehors des horaires.
+const FIXES := ["kiosque_monisawa"]
 ## Mobilier déjà présent : [position le long de la rue, demi-largeur].
 const OBSTACLES := {"chaussee":[[-75.0,.3],[-53.0,.3],[-33.0,.2],[-25.0,.3],[3.5,.3],[29.0,.3],[48.0,.2],[56.0,.3],[78.0,.3]],
 	"facade":[[-69.0,.6],[-62.0,.9],[-59.5,.3],[-39.0,.6],[-2.0,.6],[26.0,.6],[36.0,.3],[53.0,.9],[68.0,.6]]}
@@ -67,6 +73,20 @@ static func champs() -> Array:
 			{"id":"cote","titre":"Côté de la rue","type":"choix","choix":COTES},
 			{"id":"z","titre":"Position le long de la rue (m)","type":"nombre","min":-80,"max":80,"pas":.1,"entier":false,"defaut":-20.0}]}]
 
+## Tronçon de rue occupé par un étal, d'après son sens de pose.
+static func emprise(e: Dictionary) -> Array:
+	var sens := 1.0 if (e.cote=="droite")==(e.place=="facade") else -1.0
+	var a: float = e.z+sens*EMPRISES[e.genre][0]
+	var b: float = e.z+sens*EMPRISES[e.genre][1]
+	return [minf(a,b),maxf(a,b)]
+
+static func se_touchent(a: Dictionary, b: Dictionary) -> bool:
+	if a.cote!=b.cote or a.place!=b.place:
+		return false
+	var u := emprise(a)
+	var v := emprise(b)
+	return u[0]<v[1]+ECART and v[0]<u[1]+ECART
+
 static func coherence(v: Dictionary) -> String:
 	var etals: Array = v.marche_etals
 	for i in etals.size():
@@ -74,12 +94,13 @@ static func coherence(v: Dictionary) -> String:
 		if e.ouverture>=e.fermeture:
 			return "%s : le départ doit suivre l'installation." % e.nom
 		for o: Array in OBSTACLES[e.place]:
-			if absf(e.z-o[0])<LARGEUR*.5+o[1]:
+			if emprise(e)[0]<o[0]+o[1] and o[0]-o[1]<emprise(e)[1]:
 				return "%s : place déjà prise par un arbre, un banc ou un poteau. Décale l'étal de quelques mètres." % e.nom
 		for j in i:
 			var a: Dictionary = etals[j]
-			if a.cote==e.cote and a.place==e.place and absf(a.z-e.z)<LARGEUR and a.ouverture<e.fermeture and e.ouverture<a.fermeture:
-				return "%s et %s se gênent : laisse au moins 2,5 m entre deux étals." % [a.nom,e.nom]
+			var ensemble: bool = a.ouverture<e.fermeture and e.ouverture<a.fermeture
+			if se_touchent(a,e) and (ensemble or a.genre in FIXES or e.genre in FIXES):
+				return "%s et %s se gênent : éloigne l'un des deux étals." % [a.nom,e.nom]
 	for p in v.marche_panneaux:
 		if p.modele=="defense" and p.pose=="chevalet":
 			return "L'enseigne « Défense d'uriner » se fixe au mur."

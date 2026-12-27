@@ -271,7 +271,7 @@ class Etal:
             for j in range(11):
                 x, z = (i / 14 - .5) * sx, (j / 10 - .5) * sz
                 G[i, j] = (x + .012 * math.sin(z * 9 + b[0]), .012 + .007 * math.sin(x * 11 + b[1]) * math.sin(z * 13 + b[2]), z + .015 * math.sin(x * 7 + b[3]))
-        self.surface(G, mat, M, teinte, .7)
+        self.surface(G, mat, M, teinte, .7, (0, -5, 0))
 
     # --- Sortie ---
 
@@ -384,7 +384,7 @@ def _demi_fut(e):
     for i in range(9):
         for j in range(6):
             B[i, j] = (-.40 + i * .1, .545 + .02 * e.r.random(), -.19 + j * .076)
-    e.surface(B, "braise", None, "#ffffff", 1.0)
+    e.surface(B, "braise", None, "#ffffff", 1.0, (0, -5, 0))
     for i in range(46):
         e.boule(.024, "braise", pose(e.r.uniform(-.38, .38), .57, e.r.uniform(-.17, .17), rx=e.r.uniform(0, 180), ry=e.r.uniform(0, 180)), .8, e.teinter(.3), 1.0, 5, 3)
     for z in np.linspace(-.24, .24, 13):

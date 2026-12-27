@@ -139,7 +139,7 @@ func _poser(e: Dictionary, rang: int) -> void:
 	lampe.omni_range = 4.5
 	lampe.visible = false
 	noeud.add_child(lampe)
-	etals.append({"id":e.id,"genre":e.genre,"modele":modele,"pagne":pagne,"geste":StringName(v[2]),"ouverture":e.ouverture,"fermeture":e.fermeture,
+	etals.append({"id":e.id,"genre":e.genre,"cote":e.cote,"place":e.place,"z":e.z,"modele":modele,"pagne":pagne,"geste":StringName(v[2]),"ouverture":e.ouverture,"fermeture":e.fermeture,
 		"noeud":noeud,"murs":murs,"vendeur":vendeur,"lampe":lampe,"ouvert":true,"personne":null})
 
 func _tissu(source: BaseMaterial3D, pagne: int) -> BaseMaterial3D:
@@ -154,16 +154,14 @@ func _tissu(source: BaseMaterial3D, pagne: int) -> BaseMaterial3D:
 		_tissus[cle] = matiere
 	return _tissus[cle]
 
-## Robe dans un pagne, foulard assorti une fois sur deux, autre pagne sinon.
+## Robe et foulard dans le même pagne, comme sur la figure simple.
 func _habiller(personne: Node3D, pagne: int) -> void:
 	for maille: MeshInstance3D in personne.find_children("*","MeshInstance3D",true,false):
 		var matiere := maille.get_active_material(0) as BaseMaterial3D
 		if matiere==null:
 			continue
-		if matiere.resource_name.ends_with("_kaba") or matiere.resource_name.ends_with("_tunic"):
+		if matiere.resource_name.ends_with("_kaba") or matiere.resource_name.ends_with("_tunic") or matiere.resource_name.ends_with("_foulard"):
 			maille.set_surface_override_material(0,_tissu(matiere,pagne))
-		elif matiere.resource_name.ends_with("_foulard"):
-			maille.set_surface_override_material(0,_tissu(matiere,pagne if pagne%2==0 else (pagne+3)%NOMBRE_PAGNES))
 
 func _afficher(p: Dictionary) -> void:
 	var cote := 1.0 if p.cote=="droite" else -1.0
@@ -195,12 +193,18 @@ func _horaires(tout_de_suite: bool) -> void:
 	var t := _minute%1440
 	var nuit := t>=1080 or t<390
 	lampes_allumees = 0
+	# Les départs d'abord : une place partagée se libère avant d'être reprise.
 	for e in etals:
-		var voulu := doit_ouvrir(e)
-		if voulu!=e.ouvert and (tout_de_suite or _distance(e)>DISCRETION):
-			_ouvrir(e,voulu)
+		if e.ouvert and not doit_ouvrir(e) and (tout_de_suite or _distance(e)>DISCRETION):
+			_ouvrir(e,false)
+	for e in etals:
+		if not e.ouvert and doit_ouvrir(e) and (tout_de_suite or _distance(e)>DISCRETION) and _place_libre(e):
+			_ouvrir(e,true)
 		e.lampe.visible = e.ouvert and nuit and _reglages.marche_lampes
 		lampes_allumees += int(e.lampe.visible)
+
+func _place_libre(e: Dictionary) -> bool:
+	return not etals.any(func(a): return a.ouvert and a.id!=e.id and Reglages.se_touchent(a,e))
 
 func _ouvrir(e: Dictionary, oui: bool) -> void:
 	e.ouvert = oui

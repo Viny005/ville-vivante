@@ -12,6 +12,10 @@ func arg(n,d):
 	return d
 func _initialize(): go.call_deferred()
 func go():
+	var dossier: String=arg("out","/tmp/cap")
+	if DirAccess.make_dir_recursive_absolute(dossier)!=OK:
+		printerr("Dossier impossible à créer : ",dossier); quit(1); return
+	var ratees:=0
 	var w=load("res://main.tscn").instantiate(); root.add_child(w); await process_frame
 	var g=load("res://rendu.gd").defaults(); g.qualite=int(arg("q","1")); w.rendu.regler(g)
 	w.config_editor.hide(); 
@@ -29,7 +33,9 @@ func go():
 		for i in int(arg("n","14")): await process_frame
 		await RenderingServer.frame_post_draw
 		print("vue ",s," appels ",Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME)," prim ",Performance.get_monitor(Performance.RENDER_TOTAL_PRIMITIVES_IN_FRAME))
-		root.get_texture().get_image().save_png(arg("out","/tmp/cap")+"/v"+s+arg("suf","")+".png")
+		var fichier: String=dossier+"/v"+s+arg("suf","")+".png"
+		if root.get_texture().get_image().save_png(fichier)!=OK:
+			printerr("Image non enregistrée : ",fichier); ratees+=1
 		if "--cout" in OS.get_cmdline_user_args():
 			# Même image, rue figée, sans le marché : l'écart est son coût.
 			w.rendu.marche.visible=false
@@ -38,4 +44,4 @@ func go():
 			print("  sans marché : appels ",Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME)," prim ",Performance.get_monitor(Performance.RENDER_TOTAL_PRIMITIVES_IN_FRAME))
 			w.rendu.marche.visible=true
 		w.set_physics_process(true); w.actor().visible=true
-	quit()
+	quit(1 if ratees>0 else 0)

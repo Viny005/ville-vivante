@@ -30,7 +30,7 @@ La rue d'Akwa a maintenant des étals, des vendeuses, des vendeurs et des enseig
 
 ## Réglages F2
 
-Page « Affichage et marché de rue » : marché, vendeurs et lampes à activer ; étals et enseignes à ajouter, déplacer ou supprimer (marchandise, côté, façade ou chaussée, position, horaires). L'atelier refuse une place déjà prise par un arbre, un banc ou un poteau, et deux étals à moins de 2,5 m l'un de l'autre.
+Page « Affichage et marché de rue » : marché, vendeurs et lampes à activer ; étals et enseignes à ajouter, déplacer ou supprimer (marchandise, côté, façade ou chaussée, position, horaires). L'atelier refuse une place déjà prise par un arbre, un banc ou un poteau, et deux étals qui se touchent, vendeur compris. Deux étals peuvent partager une place à des heures différentes, sauf avec un kiosque, qui reste en place une fois fermé.
 
 Le texte des enseignes peintes fait partie de l'image : il se change dans `tools/marche/atlas.py`, pas dans F2.
 
