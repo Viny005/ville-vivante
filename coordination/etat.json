@@ -1,5 +1,5 @@
 {
-  "version": 700,
+  "version": 701,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -4957,6 +4957,25 @@
       "branche": "claude/version-essai",
       "expire": "2026-12-28T00:40:08Z",
       "vu": "2026-12-27T23:10:08Z"
+    },
+    "T-225": {
+      "titre": "Refaire les figures éloignées des vendeurs et des clients",
+      "domaine": "habitants",
+      "priorite": 1,
+      "etat": "PRETE",
+      "fichiers": [
+        "prototypes/ville_3d/marche/vendeurs/"
+      ],
+      "dependances": [
+        "T-193",
+        "T-194",
+        "T-208"
+      ],
+      "criteres": "Après la fusion des PR 53, 57 et 63 : relancer marche/assembler_vendeurs.gd et maquis/assembler_clients.gd pour que les tenues vues de loin soient celles vues de près. Suite complète, capture à la distance de changement.",
+      "issue": null,
+      "propose_par": "claude",
+      "generation": 0,
+      "pour": "claude"
     }
   },
   "prs": {
