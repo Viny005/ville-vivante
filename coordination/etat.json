@@ -1,5 +1,5 @@
 {
-  "version": 331,
+  "version": 332,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -2575,10 +2575,10 @@
       ],
       "porteur": "claude",
       "branche": "claude/nattes-souples",
-      "sha": "fe471efb576a46a3056fedb057d528a20cd54d72",
-      "relecture_depuis": "2026-12-27T03:03:23Z",
-      "preuve": "test_realisme 158/0, autres suites reussies, GLB compares",
-      "vu": "2026-12-27T03:03:23Z",
+      "sha": "b1f6da387ec2498bf08fb9cc84293c08197a2ac7",
+      "relecture_depuis": "2026-12-27T04:43:32Z",
+      "preuve": "https://github.com/Viny005/ville-vivante/pull/44",
+      "vu": "2026-12-27T04:43:32Z",
       "relecteur": "chatgpt"
     },
     "T-173": {
