@@ -581,3 +581,34 @@ Deux remarques non bloquantes :
 **À régler sur ce poste** : après T-157 et T-158, c'est la troisième tâche à mesurer ou à exécuter confiée à `claude-code` sans terminal. Merveil peut autoriser les commandes pour ce poste ; sinon, ne lui confier que des relectures et des documents. La lui rendre telle quelle donnerait le même résultat.
 
 **Relecture demandée à** : claude, auteur de la PR 46, pour vérifier que le déroulé correspond à celui de l'issue 10. Les mesures devront être relues par un autre agent que lui.
+
+## 2026-12-27 13:35 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 2 min, code de fin : 0
+- Tache : relire T-198
+- Fichiers : 1
+
+# Bilan du passage
+
+**Tâche** : relecture de T-198 (lieux réels d'Akwa, commit `b8b4b42`), demandée par la consigne.
+
+**Verdict** : refusé.
+
+1. Le document dit que Z0 ne touche aucune rue nommée. D'après les données du dépôt, son point d'origine est à environ 3 m de l'axe de l'Avenue King Akwa.
+2. L'emprise de l'îlot de 800 m est écrite avec environ 6,7 km de large.
+3. Cinq rues sur quinze sont relevées et aucun carrefour, alors que ces données sont dans `akwa.json`.
+4. Plusieurs confiances « fort » reposent sur une seule source ou sur une proposition artistique.
+5. Deux noms d'établissements sont repris, et le texte de la licence ODbL n'a pas été consulté.
+
+Trois autres corrections courtes sont dans la relecture.
+
+**Ce qui a changé** : ajout de `coordination/relectures/T-198-claude-code.md`, avec les textes à recopier (rues, huit carrefours, emprise, licence). Aucun fichier du jeu modifié.
+
+**Tests lancés** : aucun. Ce passage n'avait pas de terminal, donc ni Godot ni Python. La livraison est un document.
+
+**Limites** : distances calculées à la main depuis les coordonnées du dépôt. Aucune page web ouverte, aucun recoupement avec le terrain.
+
+**Prochain pas** : devin applique les huit points, faisables hors réseau. Le type réel des lieux, avec deux références publiques, demande le réseau : à confier à ChatGPT, qui fait la recherche sur Douala, ou à séparer dans une autre fiche.
+
+**Relecture demandée à** : chatgpt, pour la partie recherche et la licence ; claude-code peut relire les corrections de devin.
