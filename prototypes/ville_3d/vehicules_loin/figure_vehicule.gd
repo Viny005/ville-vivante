@@ -4,6 +4,8 @@ extends MeshInstance3D
 ## Créée par vehicule_realiste.gd, placée à côté de lui : elle reste affichée quand il est caché.
 const DOSSIER := "res://vehicules_loin/figures/"
 const CHEMIN := DOSSIER+"%s.res"
+const CHEMIN_MOTOS := "res://modeles/motos/%s.res"
+const Gabarits = preload("res://gabarits.gd")
 const CARROSSERIE = preload("res://vehicules_loin/carrosserie.gdshader")
 const VITRAGE = preload("res://vehicules_loin/vitrage.gdshader")
 const OCCUPANT = preload("res://vehicules_loin/occupant.gdshader")
@@ -21,13 +23,16 @@ var _corps: ShaderMaterial
 var _verre: ShaderMaterial
 var _feux := Vector2(-1,-1)
 
+static func chemin(nom: String) -> String:
+    return (CHEMIN_MOTOS if nom in Gabarits.MOTOS else CHEMIN) % nom
+
 static func disponible(nom: String) -> bool:
-    return ResourceLoader.exists(CHEMIN % nom)
+    return ResourceLoader.exists(chemin(nom))
 
 func installer(nom: String, realiste: Node3D) -> void:
     modele = realiste
     name = "figure"
-    mesh = load(CHEMIN % nom)
+    mesh = load(chemin(nom))
     for s in mesh.get_surface_count():
         var copie: ShaderMaterial = mesh.surface_get_material(s).duplicate()
         set_surface_override_material(s,copie)
@@ -120,6 +125,7 @@ func _suivre() -> void:
 func retirer() -> void:
     for corps in occupants:
         corps.queue_free()
+    mesh = null   # sinon le rendu sans écran signale une matière déjà libérée
     queue_free()
 
 func degats(niveaux: Dictionary, formes: Dictionary, seuil_vitre: float) -> void:

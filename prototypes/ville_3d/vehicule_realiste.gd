@@ -3,6 +3,7 @@ extends Node3D
 ## Avant : +Z, comme traffic_vehicle.gd. Les niveaux de dégâts 0..1 viennent de
 ## vehicle_damage.gd ; ce script ne fait que les montrer.
 const DOSSIER := "res://modeles/vehicules/%s.glb"
+const DOSSIER_MOTOS := "res://modeles/motos/%s.glb"
 const VITRE_BRISEE = preload("res://modeles/vehicules/vitre_brisee.png")
 const CARACTERES = preload("res://modeles/vehicules/plaque_caracteres.png")
 const Personnage = preload("res://personnage_realiste.gd")
@@ -55,8 +56,11 @@ var _angle := 0.0
 var _braquage := 0.0
 var _nuit := false
 
+static func chemin(modele: String) -> String:
+    return (DOSSIER_MOTOS if modele in Gabarits.MOTOS else DOSSIER) % modele
+
 static func disponible(modele: String) -> bool:
-    return not modele.is_empty() and ResourceLoader.exists(DOSSIER % modele)
+    return not modele.is_empty() and ResourceLoader.exists(chemin(modele))
 
 ## Dans la rue : place la version d'une seule pièce à côté de ce modèle, déjà installé.
 func alleger(modele: String) -> void:
@@ -73,7 +77,7 @@ func est_ouvert() -> bool:
     return not _ouverts.is_empty()
 
 func installer(modele: String, peinture: Color, plaque: String) -> bool:
-    var scene := load(DOSSIER % modele) as PackedScene
+    var scene := load(chemin(modele)) as PackedScene
     if scene==null:
         return false
     genre = Gabarits.genre_du_modele(modele)

@@ -14,7 +14,9 @@ static func defaults() -> Dictionary:
         _m("taxi","Taxi"),_m("berline","Berline"),
         _m("citadine","Petite voiture de ville",92,95,105,90,80),
         _m("monospace","Monospace familial",97,85,95,85,115),
-        _m("tout_terrain","4x4"),_m("camion","Camion"),_m("moto_taxi","Moto-taxi"),_m("velo","Vélo")]}
+        _m("tout_terrain","4x4"),_m("camion","Camion"),
+        _m("moto_taxi_125","Moto-taxi"),_m("moto_route_125","Moto particulière",110,115,110,105,95),_m("velo","Vélo")],
+        "motos_particulieres":25}
 
 static func _pour_cent(id: String, titre: String, aide: String, mini := 25, maxi := 200) -> Dictionary:
     return {"id":id,"titre":titre+" (%)","type":"nombre","min":mini,"max":maxi,"pas":1,"defaut":100,"aide":aide}
@@ -26,11 +28,14 @@ static func schema() -> Array:
         _pour_cent("reprise","Accélération","Part de l'accélération du véhicule"),
         _pour_cent("freinage","Freinage","Part du freinage du véhicule",50),
         _pour_cent("tenue","Stabilité","Plus bas : ralentit davantage sous la pluie et s'écarte plus lentement",50),
-        _pour_cent("solidite","Solidité","Multiplie la solidité du véhicule ; 200 : deux fois moins de dégâts",25,400)]}]
+        _pour_cent("solidite","Solidité","Multiplie la solidité du véhicule ; 200 : deux fois moins de dégâts",25,400)]},
+        {"id":"motos_particulieres","titre":"Motos particulières (%)","type":"nombre","min":0,"max":100,"pas":1,"defaut":25,
+            "aide":"Part des motos de la flotte sans client ni parasol ; 25 : une moto sur quatre"}]
 
 ## Facteurs par modèle (1.0 = 100 %).
 static func facteurs(donnees: Dictionary) -> Dictionary:
     var res := {}
-    for l: Dictionary in donnees.modeles:
+    # D'abord les valeurs d'origine : un réglage enregistré avant l'arrivée d'un modèle reste utilisable.
+    for l: Dictionary in defaults().modeles+donnees.modeles:
         res[l.id] = {"vitesse":l.vitesse/100.0,"reprise":l.reprise/100.0,"freinage":l.freinage/100.0,"tenue":l.tenue/100.0,"solidite":l.solidite/100.0}
     return res

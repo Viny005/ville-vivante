@@ -87,5 +87,5 @@ Dans l'affaire Ferrari contre Take-Two (GTA 4), la justice française n'a pas re
 
 1. Taxi : la rouille et les éraflures se voient peu en plein soleil.
 2. Fusionner la PR après la 48.
-3. Mettre la petite voiture et le monospace dans la flotte de départ après la PR 9. Lots suivants : berline, motos 125, minibus, 4x4, voitures de luxe plus rares.
+3. Mettre la petite voiture et le monospace dans la flotte de départ après la PR 9. Motos 125 : `MOTOS_DOUALA.md`. Lots suivants : berline, minibus, 4x4, voitures de luxe plus rares.
 4. Bruit de moteur propre à chaque modèle, avec le fil des sons (PR 51).

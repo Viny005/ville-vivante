@@ -13,6 +13,8 @@ const Reglages = preload("res://reglages/vehicules.gd")
 var reglages: Dictionary = Reglages.defaults()
 const Caracteres = preload("res://reglages/modeles_vehicules.gd")
 var caracteres: Dictionary = Caracteres.facteurs(Caracteres.defaults())
+var motos_particulieres: float = Caracteres.defaults().motos_particulieres/100.0
+var _visuels := {}   ## derniers réglages d'affichage, pour changer de moto en route
 var vehicles: Array[CharacterBody3D] = []
 ## Un conducteur différent par véhicule, dans l'ordre des identifiants.
 const CONDUCTEURS := ["barthelemy_taximan","tchoumi_affaires","passante_sandrine","passant_armand","barthelemy_taximan","passant_joel"]
@@ -39,7 +41,7 @@ func setup() -> void:
         var body := Vehicle.new()
         var genre: String = v.get("modele",Gabarits.DEFAUT)
         body.configure(v.plaque,Color(v.couleur),v.taxi,-direction*(2.15+float(Gabarits.de(genre).bord)),direction,genre)
-        body.solidite = _solidite(v)
+        body.solidite = _solidite(vehicles.size())
         add_child(body)
         # Jusqu'à trois véhicules par sens : positions d'origine. Au-delà, on resserre.
         var ecart := 49.0*3.0/maxf(3.0,par_sens[v.sens])
@@ -49,29 +51,44 @@ func setup() -> void:
 
 ## Modèles détaillés. Plaque, peinture et genre viennent de la flotte réglée.
 func configurer(visuels: Dictionary) -> void:
+    _visuels = visuels
     for i in vehicles.size():
         var fiche: Dictionary = reglages.flotte[i]
         # Un deux-roues sans personne dessus tomberait : il garde toujours son conducteur.
         var genre: String = vehicles[i].genre
         var conducteur := _conducteur(i,genre) if visuels.drivers or Gabarits.deux_roues(genre) else ""
         vehicles[i].passagers = visuels.drivers
-        vehicles[i].habiller(Gabarits.modele(genre,fiche.taxi),Color(fiche.couleur),fiche.plaque,conducteur,visuels.vehicles)
+        vehicles[i].habiller(modele(i),Color(fiche.couleur),fiche.plaque,conducteur,visuels.vehicles)
         if vehicles[i].realiste!=null:
             vehicles[i].realiste.seuil_vitre = visuels.glass_threshold
             vehicles[i].refresh_damage()
 
-## Caractère du modèle de cette fiche : facteurs de vitesse, reprise, freinage, tenue et solidité.
-func caractere(fiche: Dictionary) -> Dictionary:
-    return caracteres[Gabarits.modele(fiche.get("modele",Gabarits.DEFAUT),fiche.taxi)]
+## Modèle affiché pour ce rang de la flotte. Les motos se partagent entre motos-taxis et particulières.
+func modele(rang: int) -> String:
+    var fiche: Dictionary = reglages.flotte[rang]
+    var genre: String = fiche.get("modele",Gabarits.DEFAUT)
+    if genre!="moto_taxi":
+        return Gabarits.modele(genre,fiche.taxi)
+    var avant: int = reglages.flotte.slice(0,rang).filter(func(f): return f.get("modele",Gabarits.DEFAUT)==genre).size()
+    return Gabarits.modele_moto(avant,motos_particulieres)
 
-func _solidite(fiche: Dictionary) -> float:
-    return fiche.solidite/100.0*caractere(fiche).solidite
+## Caractère du modèle affiché : facteurs de vitesse, reprise, freinage, tenue et solidité.
+func caractere(rang: int) -> Dictionary:
+    return caracteres[modele(rang)]
+
+func _solidite(rang: int) -> float:
+    return reglages.flotte[rang].solidite/100.0*caractere(rang).solidite
 
 ## Réglages F2 des modèles. Les véhicules gardent leur position et leurs dégâts.
 func regler_modeles(donnees: Dictionary) -> void:
     caracteres = Caracteres.facteurs(donnees)
+    var part: float = donnees.motos_particulieres/100.0
+    if part!=motos_particulieres:
+        motos_particulieres = part
+        if not _visuels.is_empty():
+            configurer(_visuels)
     for i in vehicles.size():
-        vehicles[i].solidite = _solidite(reglages.flotte[i])
+        vehicles[i].solidite = _solidite(i)
 
 func _conducteur(rang: int, genre: String) -> String:
     if not CONDUCTEURS_PAR_GENRE.has(genre):
@@ -96,7 +113,7 @@ func regler(donnees: Dictionary, personnes: Array = []) -> void:
     reglages = donnees.duplicate(true)
     if not refaire:
         for i in vehicles.size():
-            vehicles[i].solidite = _solidite(reglages.flotte[i])
+            vehicles[i].solidite = _solidite(i)
         return
     setup()
     for car in vehicles:
@@ -179,7 +196,7 @@ func tick(delta: float, player: Vector3, people: Array, conditions, minute: int)
             continue
         var local: Dictionary = conditions.conditions(conditions.sector(car.position),minute)
         var fiche: Dictionary = reglages.flotte[i]
-        var propre := caractere(fiche)
+        var propre := caractere(i)
         var freinage: float = fiche.freinage*propre.freinage
         # Un modèle peu stable perd plus de vitesse sur chaussée mouillée.
         var meteo := clampf(1.0-(1.0-float(local.get("weather_speed",1.0)))/float(propre.tenue),.2,1.0)

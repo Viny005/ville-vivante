@@ -1,5 +1,5 @@
 extends SceneTree
-## Vraies captures des motos dans la rue du jeu, à la place d'une moto-taxi, pour la photo seulement.
+## Vraies captures des motos dans la rue du jeu, posées à la place d'un taxi, pour la photo seulement.
 ## xvfb-run -a godot --fixed-fps 60 --audio-driver Dummy --rendering-driver opengl3 --rendering-method gl_compatibility --resolution 1600x900 --path prototypes/ville_3d --script <ce fichier> -- <préfixe> <moto> <couleur> [occupee]
 func _initialize() -> void:
     call_deferred("run")
@@ -7,11 +7,6 @@ func _initialize() -> void:
 func run() -> void:
     var args := OS.get_cmdline_user_args()
     RenderingServer.render_loop_enabled = false   # à retirer si le jeu utilise des particules GPU
-    # Gardés en mémoire : sans référence, Godot relirait la moto d'origine.
-    var pres: PackedScene = load("res://modeles/motos/%s.glb" % args[1])
-    var loin: Mesh = load("res://modeles/motos/%s.res" % args[1])
-    pres.take_over_path("res://modeles/vehicules/moto_taxi.glb")
-    loin.take_over_path("res://vehicules_loin/figures/moto_taxi.res")
     var world = load("res://main.tscn").instantiate()
     root.add_child(world)
     for i in 40:
@@ -26,7 +21,7 @@ func run() -> void:
     world.traffic.add_child(moto)
     moto.global_position = taxi.global_position
     taxi.visible = false
-    moto.habiller("moto_taxi",Color(args[2]),"VV 0219","rodrigue_bendskineur" if occupee else "",true)
+    moto.habiller(args[1],Color(args[2]),"VV 0219","rodrigue_bendskineur" if occupee else "",true)
     moto.process_mode = Node.PROCESS_MODE_ALWAYS   # les occupants prennent leur pose malgré la pause
     moto.animate(.02,false)
     for i in 40:

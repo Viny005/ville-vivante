@@ -1,9 +1,12 @@
 extends SceneTree
-## Motos 125 de modeles/motos. En attendant leur branchement, chacune prend la place du modèle
-## « moto_taxi » le temps du contrôle : conducteur, client, feux, plaque et version éloignée sont ceux du jeu.
+## Motos 125 de modeles/motos : pièces, taille, conducteur, client, feux, plaque, version éloignée,
+## puis leur partage dans la circulation.
 const Vehicule = preload("res://traffic_vehicle.gd")
 const Gabarits = preload("res://gabarits.gd")
-const MOTOS := ["moto_taxi_125","moto_route_125"]
+const Circulation = preload("res://traffic.gd")
+const Caracteres = preload("res://reglages/modeles_vehicules.gd")
+const Visuels = preload("res://reglages_visuels.gd")
+const MOTOS := Gabarits.MOTOS
 const PIECES := ["direction","guidon","poignees","roue_avant","roue_arriere","roue_avant_jante","phare_verre","selle",
     "reservoir","moteur","echappement","reposepieds","bequille","plaque","feu_arriere"]
 const MATIERES := ["peinture_moto","plaque_moto","reflecteur","feu_rouge","clignotant","pneu"]
@@ -30,9 +33,8 @@ func tout() -> void:
         var pres: PackedScene = load("res://modeles/motos/%s.glb" % nom)
         var loin: Mesh = load("res://modeles/motos/%s.res" % nom)
         modele(nom,pres,loin)
-        pres.take_over_path("res://modeles/vehicules/moto_taxi.glb")
-        loin.take_over_path("res://vehicules_loin/figures/moto_taxi.res")
         await en_jeu(nom,pres,loin,oeil)
+    await circulation()
     print("BILAN MOTOS %d réussis / %d échecs" % [reussis,echecs])
     quit(1 if echecs else 0)
 
@@ -70,17 +72,18 @@ func modele(nom: String, pres: PackedScene, loin: Mesh) -> void:
         var r := boite(racine.find_child(roue,true,false))
         check(absf(r.size.y*.5-float(gabarit.rayon))<.02 and absf(r.get_center().y-r.size.y*.5)<.02,"%s de la bonne taille : %s" % [roue,nom])
     check(total<90000,"pas plus de 90 000 triangles de près : "+nom)
-    check(loin.get_surface_count()<=2 and triangles(loin)<total*.45,"une pièce, moins de la moitié des triangles de loin : "+nom)
+    check(loin.get_surface_count()<=2 and triangles(loin)<20000,"une pièce, moins de 20 000 triangles de loin : "+nom)
     racine.free()
 
 func en_jeu(nom: String, pres: PackedScene, loin: Mesh, oeil: Camera3D) -> void:
     var v := Vehicule.new()
     v.configure("VV 0219",Color("#375d68"),false,0.0,1.0,"moto_taxi")
     root.add_child(v)
-    v.habiller("moto_taxi",Color("#375d68"),"VV 0219","rodrigue_bendskineur",true)
+    v.habiller(nom,Color("#375d68"),"VV 0219","rodrigue_bendskineur",true)
     var realiste: Node3D = v.realiste
     check(realiste!=null and realiste.racine.scene_file_path==pres.resource_path and realiste.figure.mesh==loin,"c'est bien ce modèle qui est monté : "+nom)
-    check(realiste.conducteur!=null and realiste.passager!=null,"conducteur et client : "+nom)
+    check(realiste.genre=="moto_taxi" and realiste.conducteur!=null,"une moto, avec son conducteur : "+nom)
+    check((realiste.passager!=null)==(nom==Gabarits.MOTO_TAXI),"un client sur la moto-taxi seulement : "+nom)
     for i in 40:
         v.animate(.05,false)
         await process_frame
@@ -118,6 +121,40 @@ func en_jeu(nom: String, pres: PackedScene, loin: Mesh, oeil: Camera3D) -> void:
     # Ce contrôle garde le maillage en mémoire : le détacher d'abord évite un message du rendu sans écran.
     realiste.figure.mesh = null
     v.free()
+    await process_frame
+
+## Dans la rue : la moto-taxi reste la plus fréquente, et F2 règle le partage.
+func circulation() -> void:
+    var rue := Circulation.new()
+    root.add_child(rue)
+    var donnees: Dictionary = Circulation.Reglages.defaults()
+    var modele_moto: Dictionary = donnees.flotte.filter(func(f): return f.get("modele")=="moto_taxi")[0]
+    donnees.flotte = []
+    for i in 8:
+        var fiche := modele_moto.duplicate()
+        fiche.merge({"id":"moto_%d" % i,"plaque":"VV 80%d" % i,"sens":"nord" if i%2==0 else "sud"},true)
+        donnees.flotte.append(fiche)
+    rue.regler(donnees)
+    rue.configurer(Visuels.defaults())
+    var particulieres := func() -> int: return rue.vehicles.filter(func(v): return v.aspect.modele==Gabarits.MOTO_PARTICULIERE).size()
+    check(rue.vehicles.size()==8 and particulieres.call()==2,"deux motos particulières sur huit d'origine")
+    check(rue.vehicles.all(func(v): return v.realiste.racine.scene_file_path=="res://modeles/motos/%s.glb" % v.aspect.modele),"les nouvelles motos roulent dans la rue")
+    check(rue.vehicles.all(func(v): return (v.realiste.passager!=null)==(v.aspect.modele==Gabarits.MOTO_TAXI and v.direction>0)),"aucun client sur une moto particulière")
+    var reglage: Dictionary = Caracteres.defaults()
+    var place: Vector3 = rue.vehicles[0].position
+    for couple in [[100,8],[50,4],[0,0]]:
+        reglage.motos_particulieres = couple[0]
+        rue.regler_modeles(reglage)
+        check(particulieres.call()==couple[1],"part réglée dans F2 : %d %%" % couple[0])
+    check(rue.vehicles[0].position==place,"changer de moto ne déplace personne")
+    check(rue.caractere(3)==rue.caracteres[Gabarits.MOTO_TAXI],"chaque moto suit le caractère du modèle affiché")
+    var ancien: Dictionary = Caracteres.facteurs({"modeles":[]})
+    check(MOTOS.all(func(m): return ancien.has(m)),"un réglage enregistré avant les motos reste utilisable")
+    # Maillages gardés par ce script : les détacher évite un message du rendu sans écran.
+    await process_frame
+    for v in rue.vehicles:
+        v.realiste.figure.mesh = null
+    rue.free()
     await process_frame
 
 func os_monde(qui: Node3D, nom: String) -> Vector3:
