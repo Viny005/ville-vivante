@@ -1,5 +1,5 @@
 {
-  "version": 274,
+  "version": 275,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -2238,7 +2238,7 @@
       "titre": "Cartographier les commandes du trajet à pied puis en véhicule",
       "domaine": "documentation",
       "priorite": 1,
-      "etat": "PRETE",
+      "etat": "RESERVEE",
       "fichiers": [
         "docs/AKWA_COMMANDES.md"
       ],
@@ -2246,8 +2246,15 @@
       "criteres": "Comparer clavier et manette aux actions InputMap et scripts. Signaler commandes absentes ou ambiguës avec références de code, sans modifier les guides.",
       "issue": null,
       "propose_par": "chatgpt",
-      "generation": 0,
-      "pour": "copilot"
+      "generation": 1,
+      "pour": "copilot",
+      "contributeurs": [
+        "copilot"
+      ],
+      "porteur": "copilot",
+      "branche": "copilot/local",
+      "expire": "2026-12-27T03:36:10Z",
+      "vu": "2026-12-27T02:06:10Z"
     },
     "T-164": {
       "titre": "Tracer les états du taxi de la demande à la descente",
