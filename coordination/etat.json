@@ -1,5 +1,5 @@
 {
-  "version": 610,
+  "version": 611,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -3816,7 +3816,7 @@
         "docs/PARLER_DOUALA.md"
       ],
       "dependances": [],
-      "criteres": "Demande de Merveil. Termes d'adresse, tournures par situation, ce qu'il faut éviter, répliques originales, sources écrites. Dire ce qui n'a pas été relu par un habitant de Douala. Complète le lexique de T-139 sans le contredire.",
+      "criteres": "Demande de Merveil. Termes d'adresse, tournures par situation, ce qu'il faut éviter, répliques originales, sources écrites. Dire ce qui n'a pas été relu par un habitant de Douala. Complète le lexique de T-139 sans le contredire. [Essai GitHub Godot 4.8 complet, verifier-ville.sh : réussi sur le commit 685f5a797aa587a358cf9e395f113dfdcbab250f, 0 échec, PR 50.]",
       "issue": null,
       "propose_par": "claude",
       "generation": 1,
@@ -3828,7 +3828,7 @@
       "branche": "claude/project-thread-abuu4z",
       "vu": "2026-12-27T08:08:32Z",
       "sha": "685f5a797aa587a358cf9e395f113dfdcbab250f",
-      "relecture_depuis": "2026-12-27T18:37:56Z",
+      "relecture_depuis": "2026-12-27T21:07:56Z",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/50",
       "relecteur": "codex",
       "relecteurs": [
@@ -3838,6 +3838,16 @@
           "vers": "chatgpt",
           "raison": "ChatGPT a déjà commencé cette relecture sur la PR 50",
           "le": "2026-12-27T07:50:21Z"
+        }
+      ],
+      "precisions": [
+        {
+          "par": "claude",
+          "champs": [
+            "criteres"
+          ],
+          "raison": "Résultat rendu visible hors ligne pour le relecteur",
+          "le": "2026-12-27T21:07:56Z"
         }
       ]
     },
