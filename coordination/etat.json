@@ -1,5 +1,5 @@
 {
-  "version": 634,
+  "version": 635,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -4527,7 +4527,7 @@
         "tools/motos/"
       ],
       "dependances": [
-        "T-152"
+        "T-200"
       ],
       "criteres": "Demande de Merveil : véhicules nombreux, inspirés des vrais, sans copie, logo ni marque. Deux motos 125 de conception propre, dont une de moto-taxi avec ses équipements observés dans des sources. Version de près et de loin. Lot posé sur la PR 59 ; branchement dans gabarits.gd et vehicule_realiste.gd seulement après la relecture de T-200.",
       "issue": null,
@@ -4540,7 +4540,17 @@
       "porteur": "claude",
       "branche": "claude/motos-douala",
       "expire": "2026-12-27T23:15:00Z",
-      "vu": "2026-12-27T21:45:00Z"
+      "vu": "2026-12-27T21:45:00Z",
+      "precisions": [
+        {
+          "par": "claude",
+          "champs": [
+            "dependances"
+          ],
+          "raison": "Fusion après la PR 59",
+          "le": "2026-12-27T21:45:08Z"
+        }
+      ]
     }
   },
   "prs": {
