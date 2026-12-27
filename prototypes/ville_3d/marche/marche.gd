@@ -9,9 +9,12 @@ const MODELES := "res://marche/modeles/%s.glb"
 const LOINTAINS := "res://marche/vendeurs/%s_%s.res"
 const PAGNES := "res://marche/pagnes/pagne_%d.webp"
 const NOMBRE_PAGNES := 8
+const CORSAGE := 3.0
 const SOL := .055
 const X_PLACE := {"facade":8.56,"chaussee":5.2}
 const X_MUR := 9.41
+## Mur de clôture du portail, à droite, en retrait des façades : début, fin, x.
+const CLOTURE := [8.6,24.2,9.82]
 ## Un étal n'apparaît ni ne disparaît sous les yeux du joueur.
 const DISCRETION := 24.0
 ## Au-delà, figure immobile d'une seule pièce.
@@ -45,10 +48,7 @@ var _attente := 0.0
 func installer(world: Node3D) -> void:
 	monde = world
 	name = "Marche"
-	_matiere = ShaderMaterial.new()
-	_matiere.shader = load("res://marche/etal.gdshader")
-	_matiere.set_shader_parameter("couleur",load("res://marche/atlas_couleur.webp"))
-	_matiere.set_shader_parameter("normale",load("res://marche/atlas_normale.webp"))
+	_matiere = load("res://marche/etal.tres")
 
 ## Appelé à chaque minute de jeu, et aussitôt après un changement dans F2.
 func actualiser(minute: int) -> void:
@@ -147,6 +147,10 @@ func _tissu(source: BaseMaterial3D, pagne: int) -> BaseMaterial3D:
 	if not _tissus.has(cle):
 		var matiere: BaseMaterial3D = source.duplicate()
 		matiere.albedo_texture = load(PAGNES % pagne)
+		if source.resource_name.ends_with("_tunic"):
+			# Le corsage a ses propres coordonnées, dépliées une seule fois.
+			matiere.uv1_scale = Vector3.ONE*CORSAGE
+			matiere.normal_enabled = false
 		_tissus[cle] = matiere
 	return _tissus[cle]
 
@@ -156,7 +160,7 @@ func _habiller(personne: Node3D, pagne: int) -> void:
 		var matiere := maille.get_active_material(0) as BaseMaterial3D
 		if matiere==null:
 			continue
-		if matiere.resource_name.ends_with("_kaba"):
+		if matiere.resource_name.ends_with("_kaba") or matiere.resource_name.ends_with("_tunic"):
 			maille.set_surface_override_material(0,_tissu(matiere,pagne))
 		elif matiere.resource_name.ends_with("_foulard"):
 			maille.set_surface_override_material(0,_tissu(matiere,pagne if pagne%2==0 else (pagne+3)%NOMBRE_PAGNES))
@@ -165,7 +169,8 @@ func _afficher(p: Dictionary) -> void:
 	var cote := 1.0 if p.cote=="droite" else -1.0
 	var maille := _maille(p.pose+"_"+p.modele)
 	if p.pose=="mural":
-		maille.transform = Transform3D(Basis(Vector3.UP,-cote*PI*.5),Vector3(cote*X_MUR,1.55,p.z))
+		var x: float = CLOTURE[2] if cote>0.0 and p.z>CLOTURE[0] and p.z<CLOTURE[1] else X_MUR
+		maille.transform = Transform3D(Basis(Vector3.UP,-cote*PI*.5),Vector3(cote*x,1.55,p.z))
 	else:
 		# Chevalet tourné vers les passants des deux sens, près de la façade.
 		maille.transform = Transform3D(Basis(Vector3.UP,-cote*.22),Vector3(cote*8.7,SOL,p.z))

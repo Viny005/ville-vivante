@@ -30,5 +30,12 @@ func go():
 		await RenderingServer.frame_post_draw
 		print("vue ",s," appels ",Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME)," prim ",Performance.get_monitor(Performance.RENDER_TOTAL_PRIMITIVES_IN_FRAME))
 		root.get_texture().get_image().save_png(arg("out","/tmp/cap")+"/v"+s+arg("suf","")+".png")
+		if "--cout" in OS.get_cmdline_user_args():
+			# Même image, rue figée, sans le marché : l'écart est son coût.
+			w.rendu.marche.visible=false
+			for i in 3: await process_frame
+			await RenderingServer.frame_post_draw
+			print("  sans marché : appels ",Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME)," prim ",Performance.get_monitor(Performance.RENDER_TOTAL_PRIMITIVES_IN_FRAME))
+			w.rendu.marche.visible=true
 		w.set_physics_process(true); w.actor().visible=true
 	quit()

@@ -51,7 +51,8 @@ func _ajouter_surface(final: ImporterMesh, personne: Node3D, modele: String, tis
 		if not maille.is_visible_in_tree() or maille.name.contains("teeth") or maille.name.contains("tongue") or maille.name.contains("lashes"):
 			continue
 		var nom := maille.get_active_material(0).resource_name
-		if int(nom.ends_with("_kaba") or nom.ends_with("_foulard"))!=tissu:
+		var corsage := nom.ends_with("_tunic")
+		if int(corsage or nom.ends_with("_kaba") or nom.ends_with("_foulard"))!=tissu:
 			continue
 		var pose: Mesh = maille.bake_mesh_from_current_skeleton_pose() if maille.skin!=null else maille.mesh
 		var place := personne.global_transform.affine_inverse()*maille.global_transform
@@ -73,7 +74,7 @@ func _ajouter_surface(final: ImporterMesh, personne: Node3D, modele: String, tis
 					var lu := image.get_pixel(int(fposmod(uv.x,1.0)*(image.get_width()-1)),int(fposmod(uv.y,1.0)*(image.get_height()-1)))
 					c = Color(c.r*lu.r,c.g*lu.g,c.b*lu.b)
 				couleurs.append(Color(c.r,c.g,c.b,1))
-				reperes.append(d[Mesh.ARRAY_TEX_UV][i] if d[Mesh.ARRAY_TEX_UV]!=null else Vector2.ZERO)
+				reperes.append(d[Mesh.ARRAY_TEX_UV][i]*(load("res://marche/marche.gd").CORSAGE if corsage else 1.0) if d[Mesh.ARRAY_TEX_UV]!=null else Vector2.ZERO)
 			if d[Mesh.ARRAY_INDEX]!=null:
 				for i: int in d[Mesh.ARRAY_INDEX]:
 					indices.append(debut+i)

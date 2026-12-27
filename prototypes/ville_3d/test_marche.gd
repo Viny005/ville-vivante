@@ -4,6 +4,7 @@ extends SceneTree
 const Reglages = preload("res://reglages/marche.gd")
 const Affichage = preload("res://reglages/affichage.gd")
 const Marche = preload("res://marche/marche.gd")
+const Foyer = preload("res://marche/foyer.gd")
 const PASSAGE := 1.5
 var faits := 0
 var fautes := 0
@@ -46,6 +47,12 @@ func tester() -> void:
 		check(Marche.GENRES.has(genre) and ResourceLoader.exists(Marche.MODELES % genre),"modèle de l'étal "+genre)
 		for modele in Marche.GENRES[genre].vendeur[3]:
 			check(ResourceLoader.exists(Marche.LOINTAINS % [modele,Marche.GENRES[genre].vendeur[2]]) and Marche.Personnage.disponible(modele),"figure de "+modele)
+	var foyer: Node3D = Foyer.creer()
+	var fut: MeshInstance3D = foyer.find_children("*","MeshInstance3D",true,false)[0]
+	var taille := (foyer.transform*fut.transform*fut.get_aabb()).size
+	check(taille.z>.8 and taille.z<1.1 and taille.x<.6 and taille.y<.8,"le foyer tient à la place de la table : %s" % taille)
+	check(fut.material_override is ShaderMaterial and fut.material_override.get_shader_parameter("couleur")!=null,"le foyer a la matière des étals")
+	foyer.free()
 	for faux: Array in [["place d'un arbre",func(p): p.marche_etals[4].z = -2.0],["deux étals superposés",func(p): p.marche_etals[1].z = p.marche_etals[0].z+1.0],
 			["départ avant installation",func(p): p.marche_etals[0].fermeture = 60],["interdiction sur chevalet",func(p): p.marche_panneaux[5].pose = "chevalet"]]:
 		var p := Affichage.defaults()

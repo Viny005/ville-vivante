@@ -46,7 +46,7 @@ static func defaults() -> Dictionary:
 		{"id":"p_cordonnerie","modele":"cordonnerie","pose":"chevalet","cote":"gauche","z":1.8},
 		{"id":"p_photocopie","modele":"photocopie","pose":"chevalet","cote":"droite","z":-15.8},
 		{"id":"p_poisson","modele":"poisson","pose":"chevalet","cote":"gauche","z":13.2},
-		{"id":"p_defense","modele":"defense","pose":"mural","cote":"gauche","z":22.6}]}
+		{"id":"p_defense","modele":"defense","pose":"mural","cote":"droite","z":20.9}]}
 
 static func champs() -> Array:
 	return [

@@ -371,9 +371,9 @@ def table_fruits():
     e.ecrire("table_fruits")
 
 
-def braise():
-    """Plantains et prunes (safous) braisés sur un demi-fût."""
-    e = Etal(3); t = np.linspace(np.pi, 2 * np.pi, 13)
+def _demi_fut(e):
+    """Demi-fût rouillé, braises, grille, plantains et prunes (safous) en cuisson."""
+    t = np.linspace(np.pi, 2 * np.pi, 13)
     G = np.stack([np.stack([np.full(13, x), .62 + np.sin(t) * .23, np.cos(t) * .23], 1) for x in np.linspace(-.42, .42, 5)])
     e.surface(G, "rouille", None, "#ffffff", .8); e.surface(G * [1, 1, .95] + [0, .008, 0], "rouille", None, "#6a6461", .95)
     for x in (-.42, .42):
@@ -395,6 +395,17 @@ def braise():
         e.banane("plantain_mur", pose(-.36 + i * .085, .668, .10 + .015 * (i % 2), ry=90 + e.r.uniform(-9, 9), rx=90), .22, .022, .5)
     for i in range(16):
         e.fruit("safou", pose(-.36 + (i % 8) * .09, .667, -.08 - .075 * (i // 8)))
+
+
+def foyer_braise():
+    """Le demi-fût seul, pour une personne de la rue (residents/street_props.gd)."""
+    e = Etal(3); _demi_fut(e)
+    e.ecrire("foyer_braise")
+
+
+def braise():
+    """Plantains et prunes braisés sur un demi-fût, avec table et réserve."""
+    e = Etal(3); _demi_fut(e)
     e.table(.62, .60, .42, pose(.86, 0, 0)); e.bloc(.5, .004, .34, "journal", pose(.86, .604, .0, ry=6))
     for i in range(4):
         e.banane("plantain_mur", pose(.72 + i * .055, .628, .02, ry=88, rx=90), .22, .021, .5)
@@ -643,7 +654,7 @@ def panneaux():
 if __name__ == "__main__":
     import sys
     SORTIE.mkdir(parents=True, exist_ok=True)
-    tout = [charrette, table_fruits, braise, arachides, bache_vivres, tomates, kiosque, friperie, telephonie, beignets, livres, panneaux]
+    tout = [charrette, table_fruits, braise, foyer_braise, arachides, bache_vivres, tomates, kiosque, friperie, telephonie, beignets, livres, panneaux]
     for f in tout:
         if len(sys.argv) < 2 or f.__name__ in sys.argv[1:]:
             f()

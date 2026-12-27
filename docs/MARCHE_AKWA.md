@@ -47,9 +47,27 @@ Le texte des enseignes peintes fait partie de l'image : il se change dans `tools
 - Façades à x = ±9,55 m, étals de façade centrés à 8,56 m, étals de chaussée à 5,2 m.
 - Le test vérifie une bande libre d'au moins 1,5 m sur toute la longueur des deux trottoirs, les trajets des passants et les lieux de mission.
 
+## Foyer pour la personne qui braise dans la rue
+
+`marche/foyer.gd` donne le demi-fût seul : `Foyer.creer()`, 94 cm le long de Z, 69 cm de haut, sans collision.
+À brancher après la fusion de la PR 56, qui modifie ces fichiers :
+
+1. Dans `residents/street_props.gd` : `const Foyer = preload("res://marche/foyer.gd")` et `static func brazier() -> Node3D: return Foyer.creer()`.
+2. Dans `residents/street_cast.gd`, retirer `"braiser"` de `SELLING`, puis traiter `actor.foyer` comme `actor.etabli` : créé au premier besoin, à `-signf(body.position.x)*.62`, visible quand la personne est immobile, que `sim.life.etals` est vrai et que l'activité vaut `"braiser"`.
+
+Ne pas remplacer `stall()` : l'étal d'un habitant est gardé d'une activité à l'autre, et la même personne peut vendre puis braiser.
+
 ## Coût
 
-@@COUT@@
+Même image, rue figée, avec puis sans le marché (qualité moyenne, `capturer.gd -- --cout`) :
+
+| Vue | Appels de dessin | Triangles |
+| --- | --- | --- |
+| Tronçon principal (7) | 4 703 contre 4 434 | 2,70 millions contre 2,27 |
+| Vue 1 | 4 125 contre 4 026 | 2,23 millions contre 1,97 |
+| Près du portail (8) | 1 822 contre 1 655 | 1,05 million contre 0,88 |
+
+Tous les étals partagent une seule matière et un seul atlas.
 
 ## Limites
 
