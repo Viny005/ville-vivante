@@ -1,5 +1,5 @@
 {
-  "version": 295,
+  "version": 296,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -68,7 +68,7 @@
           "refuses": 1
         },
         "personnages": {
-          "valides": 0,
+          "valides": 1,
           "refuses": 1
         }
       },
@@ -167,7 +167,7 @@
         "coordination": 2,
         "personnages": 2
       },
-      "vu": "2026-12-26T19:28:48Z",
+      "vu": "2026-12-27T02:31:39Z",
       "preuve": "https://github.com/Viny005/ville-vivante/commit/2c78c6f43137ab5e3d8145a18346ccfd35ef8cb0",
       "cadence_min": 60,
       "interdits": [
@@ -963,7 +963,7 @@
       "titre": "Peau, yeux, cheveux et tissus des personnages",
       "domaine": "personnages",
       "priorite": 2,
-      "etat": "EN_REVUE",
+      "etat": "VALIDEE",
       "fichiers": [
         "prototypes/ville_3d/apparence/",
         "prototypes/ville_3d/personnage_realiste.gd",
@@ -990,9 +990,9 @@
       "relecture_depuis": "2026-12-27T02:01:02Z",
       "revue": {
         "par": "codex",
-        "sha": "40124e16b49dbedd9fc7d08bbdbe628e661f694d",
-        "accepte": false,
-        "lien": "https://github.com/Viny005/ville-vivante/commit/f967ab4a4e9d3f677463c36a6b6ff936ceb416b8"
+        "sha": "042464d33504db75e12261ae2ee7b130e0782820",
+        "accepte": true,
+        "lien": "https://github.com/Viny005/ville-vivante/commit/333e806c0984ca4ffe65ef623d67af73cd07f9c4"
       }
     },
     "T-120": {
