@@ -1,5 +1,5 @@
 {
-  "version": 261,
+  "version": 262,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -2204,7 +2204,7 @@
       "titre": "Recenser les seuils et obstacles du parcours Akwa Z0",
       "domaine": "documentation",
       "priorite": 1,
-      "etat": "PRETE",
+      "etat": "RESERVEE",
       "fichiers": [
         "docs/AKWA_OBSTACLES.md"
       ],
@@ -2212,8 +2212,15 @@
       "criteres": "Relever dans les scènes les accès rue, commerce et logement avec chemin de nœud et obstacle. Distinguer vérifié en source et à tester en jeu.",
       "issue": null,
       "propose_par": "chatgpt",
-      "generation": 0,
-      "pour": "devin"
+      "generation": 1,
+      "pour": "devin",
+      "contributeurs": [
+        "devin"
+      ],
+      "porteur": "devin",
+      "branche": "devin/local",
+      "expire": "2026-12-27T03:28:37Z",
+      "vu": "2026-12-27T01:58:37Z"
     },
     "T-163": {
       "titre": "Cartographier les commandes du trajet à pied puis en véhicule",
