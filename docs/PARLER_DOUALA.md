@@ -2,7 +2,7 @@
 
 Version 1, 27 décembre 2026. Pour les personnes et les IA qui écrivent ou enregistrent les dialogues de Ville Vivante.
 
-> **Aucune des 36 répliques n'a été relue par un habitant de Douala.** Ne pas les présenter comme validées.
+> **Ni les 36 répliques ni le tableau par langue n'ont été relus par un habitant de Douala.** Ne pas les présenter comme validées.
 
 **Ce que ce guide vaut.** Il repose sur des sources écrites : études de linguistes, lexiques, presse, blogs. Aucune vidéo n'a encore été regardée. Les études décrivent surtout des étudiants de Douala et de Yaoundé. Aucune réplique n'a été relue par un habitant de Douala. Le rythme, l'accent et le débit restent à étudier à l'oreille.
 
@@ -28,6 +28,50 @@ Ce sont des tendances, pas des règles de code. Le registre dépend de la relati
 5. **« Pardon » veut souvent dire « s'il te plaît ».** Il sert à demander, à insister ou à interpeller, pas seulement à s'excuser [2].
 6. **La familiarité dépend de l'âge et du lien.** Le même mot peut être tendre entre amis et blessant envers un inconnu.
 7. **Pas d'accent écrit.** Ne pas déformer l'orthographe pour imiter une prononciation.
+
+## Chaque habitant a ses langues
+
+**Décision de Merveil, 27 décembre 2026 :** certains ne connaissent que le français, d'autres que l'anglais, le camfranglais (franglais) ou le pidgin, et d'autres parlent plusieurs langues à la fois. Les dialogues, l'histoire et les habitants s'y tiennent.
+
+### Ce que disent les sources
+
+- Le français domine à Douala et dans les huit régions francophones. L'anglais officiel domine dans le Nord-Ouest et le Sud-Ouest [21].
+- Le pidgin est courant dans le Littoral et très présent dans le commerce à Douala. Environ la moitié des Camerounais pourraient s'en servir, mais environ 5 % l'ont comme première langue [21].
+- Le camfranglais est surtout employé par les jeunes, entre amis et connaissances [1][21].
+- Aucun chiffre propre à Douala n'a été trouvé pour chaque langue. Les parts d'habitants seront donc des estimations réglables, présentées comme telles.
+
+### Profils de départ (Jeu)
+
+| Profil | Comprend et parle | Exemple |
+|---|---|---|
+| Français seul | français | une retraitée qui ne suit pas le camfranglais de son petit-fils |
+| Anglais seul | anglais | une comptable arrivée récemment, qui cherche ses mots en français |
+| Pidgin d'abord | pidgin, un peu de français ou d'anglais | un vendeur qui compte et marchande en pidgin |
+| Camfranglais d'abord | camfranglais, français compris | un jeune qui garde le même parler avec tout le monde |
+| Plusieurs langues | deux langues ou plus, au choix | une revendeuse qui passe du français au pidgin selon le client |
+
+Le profil est une donnée de la fiche du personnage. Ne pas le déduire de son prénom, de son quartier, de son métier ou de son origine supposée. Une langue locale, comme le duala, s'ajoute au profil de la même façon.
+
+### Comment une conversation choisit sa langue (Jeu)
+
+1. Prendre une langue que les deux personnes parlent, d'abord celle où elles sont le plus à l'aise.
+2. Entre deux possibilités, la relation et le lieu décident : camfranglais entre amis, français au guichet, pidgin ou français à l'étal.
+3. Une personne qui parle plusieurs langues peut en changer en cours de phrase avec quelqu'un qui les comprend aussi.
+4. Sans langue commune, la scène continue : gestes, chiffres montrés sur le téléphone, ou un voisin qui traduit. Ne jamais bloquer une mission pour cette raison.
+5. Ne pas comprendre une langue n'est pas une moquerie contre la personne.
+6. Les sous-titres peuvent traduire le pidgin, l'anglais et le camfranglais. Le joueur choisit de les afficher ou non.
+
+### Une même scène selon le profil
+
+Une cliente trouve le prix trop haut. Phrases écrites pour le jeu, non relues.
+
+| Langue | Réplique |
+|---|---|
+| Français | « La mère, c'est trop. Enlevez un peu. » |
+| Anglais | "Mama, that is too much. Please reduce it small." |
+| Pidgin | "Mama, e over dear. You want kill me?" (tournures [9]) |
+| Camfranglais | « La mater, je wanda sur le prix-là. Mon nkap est petit. » |
+| Plusieurs | « La mère, pardon, *e over dear*. Enlève un peu. » |
 
 ## Qui dit quoi à qui
 
@@ -216,6 +260,8 @@ Propositions pour les responsables des habitants et des tarifs. Rien n'a été m
 2. **Donner un registre à chaque réplique** : neutre, familier, complice, respectueux, tension. Le choix dépend de la relation, du lieu, de la personnalité et de l'intention, sans seuil d'âge.
 3. **Garder le statut existant** « attesté » ou « écrit pour le jeu », et ajouter « relu à Douala » quand ce sera fait.
 4. **Ajouter ces listes à F2**, comme les autres textes.
+5. **Ajouter à chaque habitant la liste de ses langues, avec son aisance dans chacune**, et la langue à chaque réplique. La part de chaque profil se règle dans F2, avec le statut « estimation ».
+6. **Relier le réglage « Langue des dialogues »**, qui n'est lu par aucune réplique selon le lexique de la PR 22. Il pourrait régler les sous-titres sans changer la langue des personnages.
 
 Pour les sons : aucune voix tirée d'une vidéo n'entre dans le jeu sans licence ou accord écrit. Ce guide sert de texte et de direction de jeu à des voix enregistrées avec accord.
 
@@ -224,7 +270,7 @@ Pour les sons : aucune voix tirée d'une vidéo n'entre dans le jeu sans licence
 - Sur des vidéos publiques : débit, intonation, emploi réel de « hein », « là », « non », « même » et « wèé » en fin de phrase. Une thèse étudie « là », « par exemple », « ékyé » et « wèé » [19], mais son texte n'a pas pu être lu.
 - Argot de 2025 et 2026 à Douala : une seule source récente trouvée [18].
 - Manière de héler un taxi à Douala même : klaxon, prix annoncé ou demandé.
-- Relecture des 36 répliques par une personne de Douala.
+- Relecture des 36 répliques et du tableau par langue par des personnes de Douala, dont une qui parle pidgin.
 
 ## Sources
 
@@ -250,3 +296,4 @@ Consultées le 27 décembre 2026, parfois à travers une copie en cache et un r�
 18. [Vitrine du Cameroun, cinq expressions, 03/2026](https://vitrineducameroun.com/2026/03/29/les-origines-de-5-expressions-et-mots-camfranglais-a-connaitre-en-2026/)
 19. [Thèse sur quatre marqueurs du français camerounais, AfricArXiv](https://africarxiv.ubuntunet.net/items/36f378bb-eda6-41e8-8565-968a96853a0a)
 20. [Kießling, « Grammatical Hybridity in Camfranglais? », Cambridge University Press, 2021](https://doi.org/10.1017/9781316759769.008), p. 115 à 140, résumé seul lu
+21. [CEFAN, Université Laval, « République du Cameroun »](https://axl.cefan.ulaval.ca/afrique/cameroun.htm), chiffres nationaux, estimations variables selon les passages
