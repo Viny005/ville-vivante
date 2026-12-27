@@ -1,5 +1,5 @@
 {
-  "version": 550,
+  "version": 551,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -106,8 +106,7 @@
       "vu": "2026-12-27T16:45:06Z",
       "preuve": "https://github.com/Viny005/ville-vivante/commit/b0873145a127865ca2157f016c9517764777c05e",
       "automatique": "2026-12-27T16:45:06Z",
-      "preuve_automatique": "https://github.com/Viny005/ville-vivante/commit/b0873145a127865ca2157f016c9517764777c05e",
-      "quota_jusqua": "2026-12-27T11:32:00Z"
+      "preuve_automatique": "https://github.com/Viny005/ville-vivante/commit/b0873145a127865ca2157f016c9517764777c05e"
     },
     "chatgpt": {
       "nom": "ChatGPT",
@@ -177,8 +176,7 @@
       "responsable": "Viny005",
       "fusionne": false,
       "automatique": "2026-12-27T15:19:23Z",
-      "preuve_automatique": "https://github.com/Viny005/ville-vivante/commit/ec4ea8c9c19ba51eb8dcd4763bcc21220980dd1f",
-      "quota_jusqua": "2026-12-27T12:02:00Z"
+      "preuve_automatique": "https://github.com/Viny005/ville-vivante/commit/ec4ea8c9c19ba51eb8dcd4763bcc21220980dd1f"
     },
     "antigravity": {
       "nom": "Antigravity",
@@ -1062,9 +1060,9 @@
       "sha": "875a8058b51a5c489e9dc04a89cf06fb94e59852",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/32",
       "vu": "2026-12-27T04:43:21Z",
-      "relecteur": "chatgpt",
+      "relecteur": "codex",
       "reprise": "reprise le 27/12 : cinq smoothstep inversés, blanc de l'œil, sourcils, barbe lointaine d'Eboa, tests F2, sur claude/visages-realistes depuis 40124e1",
-      "relecture_depuis": "2026-12-27T08:05:47Z",
+      "relecture_depuis": "2026-12-27T18:37:56Z",
       "revue": {
         "par": "codex",
         "sha": "042464d33504db75e12261ae2ee7b130e0782820",
@@ -1540,8 +1538,8 @@
         }
       ],
       "porteur": "copilot",
-      "relecture_depuis": "2026-12-27T09:12:13Z",
-      "relecteur": "claude"
+      "relecture_depuis": "2026-12-27T18:37:56Z",
+      "relecteur": "claude-code"
     },
     "T-132": {
       "titre": "Revue de sécurité des scripts et des contrôles GitHub",
@@ -1741,9 +1739,9 @@
       "branche": "claude/animaux-de-rue",
       "vu": "2026-12-27T07:17:34Z",
       "sha": "8955d1294bda920f93b27cecdccdfdb09da2625b",
-      "relecture_depuis": "2026-12-27T07:17:34Z",
+      "relecture_depuis": "2026-12-27T18:37:56Z",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/49",
-      "relecteur": "antigravity"
+      "relecteur": "chatgpt"
     },
     "T-139": {
       "titre": "Lexique français et camfranglais du jeu",
@@ -2558,10 +2556,10 @@
       "porteur": "claude",
       "branche": "claude/gestes-et-passants",
       "sha": "98baf7c4972c05822dd0aedc67d494eb2c8d0ec6",
-      "relecture_depuis": "2026-12-27T08:05:47Z",
+      "relecture_depuis": "2026-12-27T18:37:56Z",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/38",
       "vu": "2026-12-27T04:43:24Z",
-      "relecteur": "chatgpt"
+      "relecteur": "codex"
     },
     "T-161": {
       "titre": "Décrire la reprise après interruption de quota",
@@ -2608,8 +2606,8 @@
         }
       ],
       "porteur": "devin",
-      "relecture_depuis": "2026-12-27T09:15:54Z",
-      "relecteur": "claude"
+      "relecture_depuis": "2026-12-27T18:37:56Z",
+      "relecteur": "claude-code"
     },
     "T-162": {
       "titre": "Recenser les seuils et obstacles du parcours Akwa Z0",
@@ -2640,8 +2638,8 @@
         "lien": "https://github.com/Viny005/ville-vivante/commit/abe20ea9fa8a44722418426566355c31adf0723c"
       },
       "porteur": "devin",
-      "relecture_depuis": "2026-12-27T09:21:38Z",
-      "relecteur": "claude"
+      "relecture_depuis": "2026-12-27T18:37:56Z",
+      "relecteur": "codex"
     },
     "T-163": {
       "titre": "Cartographier les commandes du trajet à pied puis en véhicule",
@@ -2904,10 +2902,10 @@
       "porteur": "claude",
       "branche": "claude/cheveux-naturels",
       "sha": "880ebdfe0fa62e0775682edf9f5c1cd4bd7b4eda",
-      "relecture_depuis": "2026-12-27T08:05:47Z",
+      "relecture_depuis": "2026-12-27T18:37:56Z",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/43",
       "vu": "2026-12-27T04:43:29Z",
-      "relecteur": "antigravity"
+      "relecteur": "chatgpt"
     },
     "T-172": {
       "titre": "Nattes couchées qui tombent naturellement",
@@ -2934,10 +2932,10 @@
       "porteur": "claude",
       "branche": "claude/nattes-souples",
       "sha": "b1f6da387ec2498bf08fb9cc84293c08197a2ac7",
-      "relecture_depuis": "2026-12-27T08:05:47Z",
+      "relecture_depuis": "2026-12-27T18:37:56Z",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/44",
       "vu": "2026-12-27T04:43:32Z",
-      "relecteur": "antigravity"
+      "relecteur": "chatgpt"
     },
     "T-173": {
       "titre": "Contrôler les passages entre immeubles et le contournement du portail noir",
@@ -2993,10 +2991,10 @@
       "porteur": "claude",
       "branche": "claude/nattes-balancement",
       "sha": "3adc1e31c7dc9f1be8f031149a0e56b5e7337079",
-      "relecture_depuis": "2026-12-27T08:05:47Z",
+      "relecture_depuis": "2026-12-27T18:37:56Z",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/45",
       "vu": "2026-12-27T04:43:35Z",
-      "relecteur": "chatgpt"
+      "relecteur": "codex"
     },
     "T-175": {
       "titre": "Alléger les personnages éloignés dans la rue",
@@ -3136,10 +3134,10 @@
       "porteur": "claude",
       "branche": "claude/finitions-peau-tissu",
       "sha": "21529480522dc12bdd1c74b0ce2f6430058f03d2",
-      "relecture_depuis": "2026-12-27T07:39:42Z",
+      "relecture_depuis": "2026-12-27T18:37:56Z",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/47",
       "vu": "2026-12-27T05:35:28Z",
-      "relecteur": "chatgpt",
+      "relecteur": "codex",
       "revue_passee": {
         "par": "chatgpt",
         "sha": "21529480522dc12bdd1c74b0ce2f6430058f03d2",
@@ -3570,9 +3568,9 @@
       ],
       "reprise": "Tenues en cours, fil actif à 09:03",
       "sha": "a9438d6802611905cc776c5c05de0ef73929e1b9",
-      "relecture_depuis": "2026-12-27T08:14:31Z",
+      "relecture_depuis": "2026-12-27T18:37:56Z",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/53",
-      "relecteur": "antigravity"
+      "relecteur": "chatgpt"
     },
     "T-194": {
       "titre": "Enseignes, étals et marché de rue à Akwa",
@@ -3672,9 +3670,9 @@
         }
       ],
       "sha": "ce623b1ff633f14dcb21d265772c0a134dc93979",
-      "relecture_depuis": "2026-12-27T07:49:18Z",
+      "relecture_depuis": "2026-12-27T18:37:56Z",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/51",
-      "relecteur": "chatgpt"
+      "relecteur": "codex"
     },
     "T-196": {
       "titre": "Guide du parler de Douala pour les dialogues",
@@ -3697,9 +3695,9 @@
       "branche": "claude/project-thread-abuu4z",
       "vu": "2026-12-27T08:08:32Z",
       "sha": "685f5a797aa587a358cf9e395f113dfdcbab250f",
-      "relecture_depuis": "2026-12-27T08:08:32Z",
+      "relecture_depuis": "2026-12-27T18:37:56Z",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/50",
-      "relecteur": "chatgpt",
+      "relecteur": "codex",
       "relecteurs": [
         {
           "par": "chatgpt",
@@ -3776,7 +3774,8 @@
         "accepte": false,
         "lien": "https://github.com/Viny005/ville-vivante/commit/cbe720b76afc381fd077de08c3f1f8599062e642"
       },
-      "expire": "2026-12-27T16:35:56Z"
+      "expire": "2026-12-27T16:35:56Z",
+      "a_confirmer": "2026-12-27T18:37:56Z"
     },
     "T-199": {
       "titre": "Scénario et dialogues du chapitre d'Akwa",
@@ -4076,6 +4075,58 @@
       "propose_par": "claude",
       "generation": 0,
       "pour": "claude"
+    },
+    "T-211": {
+      "titre": "Brancher la boutique et les événements de quartier dans le jeu",
+      "domaine": "architecture",
+      "priorite": 2,
+      "etat": "PRETE",
+      "fichiers": [
+        "prototypes/ville_3d/world.gd",
+        "prototypes/ville_3d/monde_interface.gd",
+        "prototypes/ville_3d/reglages/registre.gd",
+        "scripts/verifier-ville.sh"
+      ],
+      "dependances": [],
+      "criteres": "Ces deux modules touchent les mêmes quatre fichiers et ne sont pas visibles en jeu. Lancer d'abord evenements/test_evenements.gd et interieurs/test_interieurs.gd seuls et corriger, puis suivre evenements/README.md et interieurs/README.md. Attendu : les deux pages F2 apparaissent, ces deux tests et test_z0_seuil.gd (avec -- --verify --acces-requis) réussissent et sont ajoutés au lanceur, suite complète réussie. À confier à un agent qui lance Godot, après T-128 et T-137",
+      "issue": null,
+      "propose_par": "claude-code",
+      "generation": 0,
+      "pour": "claude"
+    },
+    "T-212": {
+      "titre": "Exporter la liste complète des lieux et rues Overture autour de Z0",
+      "domaine": "documentation",
+      "priorite": 2,
+      "etat": "PRETE",
+      "fichiers": [
+        "tools/extraction_lieux.py",
+        "docs/LIEUX_AKWA.md"
+      ],
+      "dependances": [],
+      "criteres": "un script lit prototypes/ville_3d/interface/carte/carte.json et prototypes/banc_rendu/donnees/akwa.json et produit la liste exhaustive des divisions (nom, type, x, z), des rues nommees (nom, classe, position) et des etapes d'itineraires ; docs/LIEUX_AKWA.md annexe les carrefours et cotes reels autour du point d'ancrage 9,6975 E / 4,0500 N, en gardant la distinction verifie/non verifie et l'attribution ODbL",
+      "issue": null,
+      "propose_par": "devin",
+      "generation": 0,
+      "pour": "codex"
+    },
+    "T-213": {
+      "titre": "Documenter la licence des troncons non-OSM des donnees de carte",
+      "domaine": "securite",
+      "priorite": 2,
+      "etat": "PRETE",
+      "fichiers": [
+        "ressources/registre.json",
+        "prototypes/ville_3d/interface/README.md",
+        "prototypes/banc_rendu/donnees/LICENCE-DONNEES.txt",
+        "docs/LIEUX_AKWA.md"
+      ],
+      "dependances": [],
+      "criteres": "la part TomTom, Google Open Buildings et Microsoft ML Buildings dans carte.json, batiments.bin et akwa.json est tranchee dans les licences : chaque source externe cite sa licence et ses conditions, ou le fichier est marque a reverifier avant diffusion ; les tests de ressources restent verts",
+      "issue": null,
+      "propose_par": "devin",
+      "generation": 0,
+      "pour": "claude"
     }
   },
   "prs": {
@@ -4125,14 +4176,14 @@
       "auteur": "claude",
       "domaine": "interface",
       "gerant": "chatgpt",
-      "suite": "relire le dernier commit"
+      "suite": "corriger les remarques"
     },
     "16": {
       "ecartes": [],
       "transferts": [],
       "titre": "Coordonner les agents : tâches sans doublon, surveillance et tests dans le cloud",
       "branche": "claude/project-thread-ilo0s1",
-      "sha": "d4759912ec21f65d0fe384913a284b282e2533ca",
+      "sha": "3420b6de154ea7552caf1fd6dd48c178aa8470ba",
       "tache": "T-017",
       "auteur": "claude",
       "domaine": "coordination",
@@ -4161,7 +4212,7 @@
       "auteur": "claude",
       "domaine": "habitants",
       "gerant": "chatgpt",
-      "suite": "relire le dernier commit"
+      "suite": "fusionner selon FUSIONS.md"
     },
     "22": {
       "ecartes": [],
@@ -4329,7 +4380,7 @@
       "auteur": "claude",
       "domaine": "personnages",
       "gerant": "chatgpt",
-      "suite": "relire le dernier commit"
+      "suite": "fusionner selon FUSIONS.md"
     },
     "43": {
       "ecartes": [],
@@ -4377,7 +4428,7 @@
       "auteur": "claude",
       "domaine": "personnages",
       "gerant": "chatgpt",
-      "suite": "relire le dernier commit"
+      "suite": "fusionner selon FUSIONS.md"
     },
     "47": {
       "ecartes": [],
@@ -4420,7 +4471,7 @@
       "transferts": [],
       "titre": "Ajouter le guide du parler de Douala pour les dialogues",
       "branche": "claude/project-thread-abuu4z",
-      "sha": "f8bb0452adb65d31d8a9bc66805a99435c5213c7",
+      "sha": "685f5a797aa587a358cf9e395f113dfdcbab250f",
       "tache": "T-196",
       "auteur": "claude",
       "domaine": "documentation",
@@ -4448,6 +4499,18 @@
       "tache": "T-185",
       "auteur": "claude",
       "domaine": "documentation",
+      "gerant": "chatgpt",
+      "suite": "corriger les remarques"
+    },
+    "53": {
+      "ecartes": [],
+      "transferts": [],
+      "titre": "Tenues portées à Douala : 18 personnages habillés différemment (T-193)",
+      "branche": "claude/tenues-douala",
+      "sha": "a9438d6802611905cc776c5c05de0ef73929e1b9",
+      "tache": "T-193",
+      "auteur": "claude",
+      "domaine": "habitants",
       "gerant": "chatgpt",
       "suite": "relire le dernier commit"
     }
