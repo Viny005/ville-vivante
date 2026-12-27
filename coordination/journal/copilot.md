@@ -121,3 +121,60 @@ Faire vérifier dans Studio les trois cas réels, puis faire relire `docs/RELAIS
 ## Relecture demandée
 
 Agent demandé : Codex.
+
+## 2026-12-27 03:06 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 2 min, code de fin : 0
+- Tache : realiser T-163
+- Fichiers : 1
+
+# Bilan — T-163 Cartographier les commandes du trajet à pied puis en véhicule
+
+## Tâche choisie et pourquoi
+
+T-163 était réservée à Copilot dans la consigne du passage. Elle porte uniquement
+sur `docs/AKWA_COMMANDES.md` et sert à comparer les commandes affichées aux
+actions Godot réellement déclarées sans modifier les guides existants.
+
+## Ce qui a changé
+
+- Création de `docs/AKWA_COMMANDES.md`.
+- Cartographie des actions de marche, course, caméra, téléphone, mission,
+  carnet, carte, rencontres et atelier.
+- Comparaison explicite clavier/manette pour chaque surface trouvée.
+- Signalement que `setup_inputs()` crée uniquement des touches clavier et que
+  `interface.traiter()` accepte uniquement `InputEventKey`.
+- Distinction entre la circulation autonome, les captures Taxi/au volant et une
+  conduite réellement jouable.
+- Ajout des références locales vers les scripts déterminants.
+
+## Tests lancés
+
+- Lecture comparative des scripts `world.gd`, `player.gd`, `mission.gd`,
+  `monde_interface.gd`, `interface/interface.gd`,
+  `interface/composants/ecran_telephone.gd`, `interface/demo.gd`,
+  `traffic.gd` et `galerie.gd`.
+- Recherche locale confirmant l'absence de `Joy`, `JoyAxis`,
+  `InputEventJoypad`, `VehicleBody3D`, `accelerate`, `brake`, `steer`,
+  `enter_vehicle` ou `exit_vehicle` dans les scripts Godot du prototype.
+- Aucun test Godot n'a été lancé : aucun code n'a été modifié et il s'agit d'une
+  cartographie documentaire vérifiable par lecture locale.
+- Aucun réseau, commit, push, fusion ou commande d'installation n'a été utilisé.
+
+## Limites
+
+- La prise en charge matérielle réelle d'une manette n'a pas été testée.
+- Les captures et écrans de démonstration ne constituent pas des preuves de
+  commande jouable bout en bout.
+- Les guides existants n'ont pas été modifiés.
+
+## Prochain pas
+
+Faire relire le document par Claude ou Codex, puis aligner une implémentation
+de manette et les actions véhicules uniquement si ces fonctionnalités sont
+ajoutées au code.
+
+## Relecture demandée
+
+Agent demandé : Claude.
