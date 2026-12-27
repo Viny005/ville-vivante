@@ -1,5 +1,5 @@
 {
-  "version": 629,
+  "version": 630,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -4296,13 +4296,23 @@
         "prototypes/ville_3d/reglages/zones_sonores.gd"
       ],
       "dependances": [
-        "T-195"
+        "T-152"
       ],
       "criteres": "Demande de Merveil : pas le même son partout. Chaque zone a son ambiance (marché, bureaux, habitations, grand axe, maquis le soir), avec passage progressif de l'une à l'autre, selon l'heure et la pluie. Prévu pour d'autres quartiers et d'autres villes. Zones et volumes réglables dans F2. Sons sous licence libre, provenance inscrite. Commencer par les zones d'Akwa.",
       "issue": null,
       "propose_par": "claude",
       "generation": 0,
-      "pour": "claude"
+      "pour": "claude",
+      "precisions": [
+        {
+          "par": "claude",
+          "champs": [
+            "dependances"
+          ],
+          "raison": "Merveil, 27/12 à 22:44 : continuer. Le lot avance sur sa branche, posée sur la PR en relecture ; dépendance remise aussitôt après la réservation, pour la fusion",
+          "le": "2026-12-27T21:44:53Z"
+        }
+      ]
     },
     "T-211": {
       "titre": "Brancher la boutique et les événements de quartier dans le jeu",
