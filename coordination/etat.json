@@ -1,5 +1,5 @@
 {
-  "version": 606,
+  "version": 607,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -3037,7 +3037,7 @@
       "dependances": [
         "T-172"
       ],
-      "criteres": "Bout des tresses en retard sur la tête, repos à l'arrêt, plafond, réglage F2, rien au loin, aucun os ni triangle de plus ; suite complète réussie",
+      "criteres": "Bout des tresses en retard sur la tête, repos à l'arrêt, plafond, réglage F2, rien au loin, aucun os ni triangle de plus ; suite complète réussie [Essai GitHub Godot 4.8 complet, verifier-ville.sh : réussi sur le commit 3adc1e31c7dc9f1be8f031149a0e56b5e7337079, 0 échec, PR 45.]",
       "issue": null,
       "propose_par": "claude",
       "generation": 1,
@@ -3048,10 +3048,20 @@
       "porteur": "claude",
       "branche": "claude/nattes-balancement",
       "sha": "3adc1e31c7dc9f1be8f031149a0e56b5e7337079",
-      "relecture_depuis": "2026-12-27T18:37:56Z",
+      "relecture_depuis": "2026-12-27T21:07:43Z",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/45",
       "vu": "2026-12-27T04:43:35Z",
-      "relecteur": "codex"
+      "relecteur": "codex",
+      "precisions": [
+        {
+          "par": "claude",
+          "champs": [
+            "criteres"
+          ],
+          "raison": "Résultat rendu visible hors ligne pour le relecteur",
+          "le": "2026-12-27T21:07:43Z"
+        }
+      ]
     },
     "T-175": {
       "titre": "Alléger les personnages éloignés dans la rue",
