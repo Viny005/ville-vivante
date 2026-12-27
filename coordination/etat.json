@@ -1,5 +1,5 @@
 {
-  "version": 359,
+  "version": 360,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -688,15 +688,15 @@
       "titre": "Économie, transactions, sauvegardes",
       "domaine": "economie",
       "priorite": 0,
-      "etat": "PRETE",
+      "etat": "RESERVEE",
       "fichiers": [
         "prototypes/economie_prive/",
         "tools/save_store.py"
       ],
       "criteres": "Tests Godot et Python réussis, branchement à la rue décrit",
       "dependances": [],
-      "generation": 1,
-      "vu": "2026-12-27T02:03:14Z",
+      "generation": 2,
+      "vu": "2026-12-27T07:06:29Z",
       "branche": "chatgpt/economie",
       "reprise": "6529b6c584ed57de2635cef85f8dee609e8451d6 : save_protected Python facultatif, 7 tests miroir + 19 existants + 2 PR41 OK. Reste intégration Godot, gestion du mode dégradé et restauration explicite. Ne pas fusionner la branche complète sans réconciliation.",
       "dernier_porteur": "chatgpt",
@@ -710,7 +710,12 @@
           "raison": "Merveil : ChatGPT développe seul économie, transactions et sauvegardes",
           "le": "2026-12-27T05:07:02Z"
         }
-      ]
+      ],
+      "contributeurs": [
+        "chatgpt"
+      ],
+      "porteur": "chatgpt",
+      "expire": "2026-12-27T08:36:29Z"
     },
     "T-017": {
       "titre": "Ordonnanceur, surveillance et outils gratuits",
