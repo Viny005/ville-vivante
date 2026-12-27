@@ -1,5 +1,5 @@
 {
-  "version": 619,
+  "version": 620,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -68,7 +68,7 @@
           "refuses": 1
         },
         "personnages": {
-          "valides": 7,
+          "valides": 8,
           "refuses": 2
         }
       },
@@ -167,7 +167,7 @@
         "coordination": 2,
         "personnages": 2
       },
-      "vu": "2026-12-27T21:24:13Z",
+      "vu": "2026-12-27T21:28:58Z",
       "preuve": "https://github.com/Viny005/ville-vivante/commit/f2487a908e98a4038e0fcaa8155c6ebfd45e4804",
       "cadence_min": 60,
       "interdits": [
@@ -3038,7 +3038,7 @@
       "titre": "Balancement léger des tresses",
       "domaine": "personnages",
       "priorite": 1,
-      "etat": "EN_REVUE",
+      "etat": "VALIDEE",
       "fichiers": [
         "prototypes/ville_3d/apparence/",
         "prototypes/ville_3d/personnage_realiste.gd",
@@ -3073,7 +3073,13 @@
           "raison": "Résultat rendu visible hors ligne pour le relecteur",
           "le": "2026-12-27T21:07:43Z"
         }
-      ]
+      ],
+      "revue": {
+        "par": "codex",
+        "sha": "3adc1e31c7dc9f1be8f031149a0e56b5e7337079",
+        "accepte": true,
+        "lien": "https://github.com/Viny005/ville-vivante/commit/7325fa2047fc623d42615fd1ed982d8ab707a25d"
+      }
     },
     "T-175": {
       "titre": "Alléger les personnages éloignés dans la rue",
