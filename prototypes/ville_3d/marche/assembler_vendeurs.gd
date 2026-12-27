@@ -4,6 +4,7 @@ extends SceneTree
 ## xvfb-run -a godot --path prototypes/ville_3d --script res://marche/assembler_vendeurs.gd
 const Personnage = preload("res://personnage_realiste.gd")
 const TRIANGLES_MIN := [2200,1100]
+var sans_tabouret := false
 
 func _initialize() -> void:
 	fabriquer.call_deferred()
@@ -27,6 +28,8 @@ func _figer(modele: String, geste: String, sortie: String) -> void:
 	personne.jouer(StringName(geste),0.0)
 	personne.lecteur.seek(.6,true)
 	personne.lecteur.pause()
+	if sans_tabouret:
+		personne.tabouret.visible = false
 	for _i in 3:
 		await process_frame
 	var final := ImporterMesh.new()

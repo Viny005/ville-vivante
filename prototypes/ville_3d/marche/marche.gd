@@ -147,6 +147,8 @@ func _tissu(source: BaseMaterial3D, pagne: int) -> BaseMaterial3D:
 	if not _tissus.has(cle):
 		var matiere: BaseMaterial3D = source.duplicate()
 		matiere.albedo_texture = load(PAGNES % pagne)
+		# Jupe et foulard sont de simples nappes : visibles des deux côtés.
+		matiere.cull_mode = BaseMaterial3D.CULL_DISABLED
 		if source.resource_name.ends_with("_tunic"):
 			# Le corsage a ses propres coordonnées, dépliées une seule fois.
 			matiere.uv1_scale = Vector3.ONE*CORSAGE
