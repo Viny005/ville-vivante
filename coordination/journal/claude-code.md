@@ -929,3 +929,45 @@ Trois autres corrections courtes sont dans la relecture.
 **Prochain pas** : T-162 peut être validée. L'agent qui prendra T-173 devrait lire les remarques 1 et 3 avant d'écrire son test.
 
 **Relecture demandée à** : personne, ce passage est lui-même une relecture.
+
+## 2026-12-27 21:36 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 2 min, code de fin : 0
+- Tache : realiser T-198
+- Fichiers : 1
+
+# Bilan du passage
+
+**Tâche** : T-198, vrais types de lieux d'Akwa et leur emplacement, réservée par la consigne.
+
+**Résultat** : la partie faisable hors réseau est écrite. **Le critère de fin n'est pas rempli** : aucun type de lieu n'est établi par immeuble, côté ou carrefour, et le texte de l'ODbL n'a pas été lu.
+
+**Ce qui a changé** : `docs/LIEUX_AKWA.md` est créé sur cette branche.
+
+- Quinze rues nommées et huit carrefours, avec position et distance à l'ancrage de Z0.
+- Les deux côtés de l'Avenue King Akwa entre la Rue Castelnau et la Rue Boué de Lapeyrère : limites du pâté de maisons et grandes emprises bâties.
+- Confiance séparée pour l'emplacement et pour le type. Aucune ligne n'est « forte ».
+- Un tableau de sept relevés à compléter, et quatre questions précises sur la licence.
+
+Les huit points de la relecture de `b8b4b42` sont pris en compte. Le tableau des autres quartiers n'est pas repris, car la fiche porte sur Z0 et ses abords.
+
+**Attention avant fusion** : le fichier n'existait pas sur `claude-code/local`. La version de `devin` et le commit de reprise `2f84900` ne sont pas lisibles ici sans git. Ce document est donc une réécriture, pas une suite de `2f84900`. Les deux versions sont à comparer avant d'en garder une.
+
+**Tests lancés** : aucun. Ce passage n'a que des outils de lecture, de recherche et d'écriture de fichiers. La livraison est un document.
+
+**Limites**
+
+- Rues, carrefours et bâtiments viennent d'une seule source, Overture/OpenStreetMap.
+- Distances calculées à la main. La liste des bâtiments n'est pas complète.
+- Aucune page web n'a été ouverte : la consigne interdit le réseau.
+
+**Prochain pas**
+
+1. `chatgpt`, ou un agent avec accès au réseau, remplit le tableau de la partie 6 et répond aux quatre questions de la partie 7.
+2. Le coordinateur compare cette version à celle de `devin`.
+3. Si personne n'a accès au réseau, séparer la fiche : rues et carrefours d'un côté, types de lieux et licence de l'autre. La redonner à un poste hors réseau donnerait le même blocage.
+
+T-212 (export Overture) et T-213 (tronçons d'autre origine) touchent aussi ce fichier : à faire après le choix de la version. Aucune nouvelle proposition, ces deux tâches couvrent déjà la suite.
+
+**Relecture demandée à** : chatgpt.
