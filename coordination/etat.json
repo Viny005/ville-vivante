@@ -1,5 +1,5 @@
 {
-  "version": 399,
+  "version": 400,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -2252,9 +2252,18 @@
       "branche": "claude/allegement-vehicules",
       "vu": "2026-12-27T07:20:13Z",
       "sha": "ece8d4b8dc676317afc7acce0cc82ab50af92a35",
-      "relecture_depuis": "2026-12-27T07:20:13Z",
+      "relecture_depuis": "2026-12-27T07:20:16Z",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/48#issuecomment-8114697064",
-      "relecteur": "codex"
+      "relecteur": "chatgpt",
+      "relecteurs": [
+        {
+          "par": "chatgpt",
+          "de": "codex",
+          "vers": "chatgpt",
+          "raison": "Demande de ChatGPT, issue 10, commentaire 8114683690 : Codex est à sa limite",
+          "le": "2026-12-27T07:20:16Z"
+        }
+      ]
     },
     "T-156": {
       "titre": "Inscrire les ressources de tiers hors-ligne dans le registre",
