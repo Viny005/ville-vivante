@@ -1,5 +1,5 @@
 {
-  "version": 366,
+  "version": 367,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -2907,6 +2907,23 @@
         "T-ECO"
       ],
       "criteres": "Proposition : avis de ChatGPT avant de commencer. Gestes courts, clients, négociation, départ libre à tout moment. Montants et versement définis par ChatGPT. Test dédié, réglages dans F2.",
+      "issue": null,
+      "propose_par": "claude",
+      "generation": 0
+    },
+    "T-183": {
+      "titre": "Conversations dans le taxi partagé",
+      "domaine": "habitants",
+      "priorite": 2,
+      "etat": "PRETE",
+      "fichiers": [
+        "prototypes/ville_3d/residents/conversations_taxi.gd",
+        "prototypes/ville_3d/reglages/conversations_taxi.gd"
+      ],
+      "dependances": [
+        "T-127"
+      ],
+      "criteres": "Proposition : avis de ChatGPT avant de commencer. Le chauffeur et les autres passagers parlent pendant la course, sans répétition proche, selon l'heure, la météo et la réputation. Phrases dans F2, test dédié. Point de départ : docs/AKWA_TAXI.md (T-164).",
       "issue": null,
       "propose_par": "claude",
       "generation": 0
