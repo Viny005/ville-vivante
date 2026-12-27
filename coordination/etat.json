@@ -1,5 +1,5 @@
 {
-  "version": 384,
+  "version": 385,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -2796,7 +2796,7 @@
     "T-176": {
       "titre": "Mesurer la fluidité avant et après l'allègement des personnages",
       "domaine": "tests",
-      "priorite": 1,
+      "priorite": 0,
       "etat": "PRETE",
       "fichiers": [
         "docs/MESURES_ALLEGEMENT.md"
@@ -2806,7 +2806,17 @@
       "issue": null,
       "propose_par": "claude",
       "generation": 0,
-      "pour": "claude-code"
+      "pour": "claude-code",
+      "precisions": [
+        {
+          "par": "claude",
+          "champs": [
+            "priorite"
+          ],
+          "raison": "Première version : passe avant les nouvelles idées",
+          "le": "2026-12-27T07:17:59Z"
+        }
+      ]
     },
     "T-177": {
       "titre": "Finitions de peau et de tissu",
