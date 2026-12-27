@@ -7,7 +7,7 @@ const TITRE := "Peau, yeux et tissus"
 
 static func defaults() -> Dictionary:
     return {"actif":true,"grain_peau":1.0,"brillance_peau":1.0,"eclat_yeux":1.0,"eclat_cheveux":1.0,"grain_tissu":1.0,"distance_details":8.0,"variete":1.0,"moiteur":1.0,"balancement":1.0,"distance_figure":10.0,"visages_ombre":1.0,"gestes_varies":1.0,"duree_gestes":9.0,
-        "tenues_voisines":true,"part_dimanche":.6,"tenues":GardeRobe.defaults()}
+        "tenues_voisines":true,"habits_travail":true,"habits_pluie":true,"part_dimanche":.6,"tenues":GardeRobe.defaults()}
 
 static func schema() -> Array:
     return [{"id":"actif","titre":"Matières détaillées","type":"bool","aide":"À couper sur une machine modeste"},
@@ -22,6 +22,8 @@ static func schema() -> Array:
         {"id":"gestes_varies","titre":"Variété des gestes et des attentes (0 : toujours les mêmes)","type":"nombre","min":0.0,"max":1.0,"pas":.1,"entier":false},
         {"id":"duree_gestes","titre":"Durée moyenne d'un geste (secondes)","type":"nombre","min":3.0,"max":40.0,"pas":1.0,"entier":false},
         {"id":"tenues_voisines","titre":"Éviter deux tenues pareilles dans la rue","type":"bool"},
+        {"id":"habits_travail","titre":"Gilets, casques et bottes de chantier, blousons de moto-taxi","type":"bool"},
+        {"id":"habits_pluie","titre":"Imperméables quand il pleut","type":"bool"},
         {"id":"part_dimanche","titre":"Part des adultes en tenue du dimanche","type":"nombre","min":0.0,"max":1.0,"pas":.1,"entier":false,"aide":"S'applique aux personnes qui arrivent dans la rue"},
         {"id":"tenues","titre":"Tenues par métier","type":"liste","nom":"nom","ajout":false,"min_lignes":0,"max_lignes":40,"champs":[
             {"id":"nom","titre":"Métier","type":"texte","max":40,"defaut":"Métier"},

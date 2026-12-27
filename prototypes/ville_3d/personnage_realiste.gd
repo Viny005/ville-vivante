@@ -6,6 +6,7 @@ const DOSSIER := "res://modeles/personnages/%s.glb"
 const Telephone = preload("res://geste_telephone.gd")
 const Regard = preload("res://regard.gd")
 const Matieres = preload("res://apparence/matieres.gd")
+const Accessoires = preload("res://apparence/accessoires.gd")
 const Gestuelle = preload("res://apparence/gestuelle.gd")
 const EXPRESSIONS: Array[StringName] = [&"sourire",&"surprise",&"colere",&"tristesse",&"douleur",&"peur",
     &"parle_A",&"parle_O",&"parle_E",&"parle_M"]
@@ -139,6 +140,15 @@ func varier(nouvelle: int) -> void:
     for maille: MeshInstance3D in squelette.find_children("*","MeshInstance3D",true,false):
         for nom: StringName in reglages:
             maille.set_instance_shader_parameter(nom,reglages[nom])
+
+## Pièces portées par-dessus la tenue ; ne refait rien si la demande n'a pas changé.
+var accessoires: Array[String] = []
+var _demandees: Array = []
+func equiper(pieces: Array) -> void:
+    if pieces==_demandees:
+        return
+    _demandees = pieces.duplicate()
+    accessoires = Accessoires.equiper(self,_nom,pieces,graine)
 
 ## chaleur et pluie de 0 à 1. Courir fait transpirer en une demi-minute ; la peau
 ## met environ deux minutes à sécher, trois après une averse.

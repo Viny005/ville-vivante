@@ -6,12 +6,12 @@ const CHAMPS := ["femme_1","femme_2","homme_1","homme_2"]
 const METIERS := {
     "vendeuse_beignets":["Vente de beignets","ngo_vendeuse","passante_claudine","passant_joel","rodrigue_bendskineur"],
     "bayam_sellam":["Bayam-sellam","ngo_vendeuse","passante_estelle","rodrigue_bendskineur","barthelemy_taximan"],
-    "mototaxi":["Moto-taxi","passante_nadine","passante_estelle","rodrigue_bendskineur","passant_joel"],
+    "mototaxi":["Moto-taxi","passante_nadine","passante_nadine","rodrigue_bendskineur","passant_joel"],
     "taxi":["Taxi","passante_nadine","passante_sandrine","barthelemy_taximan","passant_joel"],
     "callbox":["Call-box","passante_nadine","passante_estelle","passant_joel","rodrigue_bendskineur"],
     "coiffeuse":["Coiffure","passante_estelle","passante_nadine","passant_joel","barthelemy_taximan"],
     "mecanicien":["Mécanique","passante_nadine","passante_nadine","passant_armand","passant_armand"],
-    "docker":["Port","passante_nadine","passante_estelle","passant_armand","passant_joel"],
+    "docker":["Port","passante_nadine","passante_nadine","barthelemy_taximan","rodrigue_bendskineur"],
     "cadre":["Bureau","passante_sandrine","passante_sandrine","tchoumi_affaires","tchoumi_affaires"],
     "fonctionnaire":["Administration","passante_sandrine","passante_estelle","tchoumi_affaires","barthelemy_taximan"],
     "enseignant":["Enseignement","passante_sandrine","passante_estelle","barthelemy_taximan","tchoumi_affaires"],
@@ -22,7 +22,7 @@ const METIERS := {
     "serveuse":["Service au bar","passante_estelle","passante_nadine","passant_joel","rodrigue_bendskineur"],
     "poisson_braise":["Poisson braisé","ngo_vendeuse","passante_estelle","passant_joel","rodrigue_bendskineur"],
     "pecheur":["Pêche","ngo_vendeuse","passante_estelle","passant_joel","rodrigue_bendskineur"],
-    "macon":["Chantier","passante_nadine","passante_estelle","passant_armand","passant_joel"],
+    "macon":["Chantier","passante_nadine","passante_nadine","passant_armand","rodrigue_bendskineur"],
     "etudiant":["Études","passante_nadine","passante_estelle","passant_joel","rodrigue_bendskineur"],
     "parent_foyer":["Foyer","ngo_vendeuse","passante_estelle","barthelemy_taximan","rodrigue_bendskineur"]}
 ## Visages trop jeunes pour quarante-cinq ans et plus, et tenue proche pour cet âge.
