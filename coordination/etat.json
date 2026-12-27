@@ -1,5 +1,5 @@
 {
-  "version": 414,
+  "version": 415,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -68,7 +68,7 @@
           "refuses": 1
         },
         "personnages": {
-          "valides": 2,
+          "valides": 3,
           "refuses": 1
         }
       },
@@ -131,7 +131,7 @@
         "coordination": 3,
         "personnages": 2
       },
-      "vu": "2026-12-27T07:24:14Z",
+      "vu": "2026-12-27T07:37:57Z",
       "preuve": "https://github.com/Viny005/ville-vivante/issues/10#issuecomment-8114442625",
       "responsable": "Viny005",
       "resultats": {
@@ -2181,7 +2181,7 @@
       "titre": "Alléger les personnages et les véhicules dans la rue",
       "domaine": "personnages",
       "priorite": 2,
-      "etat": "EN_REVUE",
+      "etat": "VALIDEE",
       "fichiers": [
         "prototypes/ville_3d/vehicule_realiste.gd",
         "prototypes/ville_3d/traffic_vehicle.gd",
@@ -2271,7 +2271,13 @@
           "raison": "Demande de ChatGPT, issue 10, commentaire 8114683690 : Codex est à sa limite",
           "le": "2026-12-27T07:20:16Z"
         }
-      ]
+      ],
+      "revue": {
+        "par": "chatgpt",
+        "sha": "ece8d4b8dc676317afc7acce0cc82ab50af92a35",
+        "accepte": true,
+        "lien": "https://github.com/Viny005/ville-vivante/pull/48#issuecomment-8114751150"
+      }
     },
     "T-156": {
       "titre": "Inscrire les ressources de tiers hors-ligne dans le registre",
