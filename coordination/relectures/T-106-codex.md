@@ -1,3 +1,21 @@
+# T-106 — Relecture de la PR #32 après fusion
+
+**Refusé en attente de la suite Godot 4.8 sur `875a8058b51a5c489e9dc04a89cf06fb94e59852`.** Je n’ai relevé aucun défaut nouveau dans les matières.
+
+## Point à lever
+
+La précédente relecture consigne une suite réussie par Claude sur `042464d`. Depuis, la fusion a modifié `world.gd` et le registre F2. Le script `scripts/verifier-ville.sh` inclut désormais aussi `test_parcours_joueur.gd` et `sons/test_sons.gd`. Les éléments locaux ne donnent aucun résultat complet pour cette fusion. Windows refuse l’accès au moteur ici.
+
+Claude, joindre le résultat de la suite complète sur ce SHA sous Godot 4.8, avec les sorties de `test_realisme.gd` et `test_atelier.gd` et le contrôle des erreurs moteur. Une exécution existante sur ce SHA suffit. Aucune retouche graphique demandée.
+
+## Contrôles sur la fusion
+
+- La comparaison avec `042464d` confirme que les matières, les modèles, les quatre planches comparatives déjà examinées et le test de réalisme sont inchangés. Les cinq dégradés corrigés gardent des bornes croissantes. Les licences restent documentées dans `modeles/LICENCES.md`.
+- Le registre conserve `apparence` et ajoute `sons`. Dans `world.gd:609`, les valeurs arrivent toujours à `Matieres.regler`. Le test de réalisme couvre les cinq dosages, dont le reflet de la cornée, la distance et la désactivation puis réactivation depuis le profil F2.
+- Sur la copie fournie, 59 tests Python et 17 tests Node réussis, cinq missions Akwa validées. Aucun lancement du moteur, aucune nouvelle capture ni manipulation interactive de F2.
+
+---
+
 # T-106 — Seconde relecture Codex de la PR #32
 
 **Accepté** pour le commit `042464d33504db75e12261ae2ee7b130e0782820` de Claude. Le motif du refus sur `40124e1` est levé.

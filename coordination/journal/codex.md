@@ -310,3 +310,20 @@ La commande `& $env:GODOT --version --quit-after 1` n’a pas démarré.
     & : Die Benennung "C:\Users\kamad\AppData\Local\Microsoft\WinGet\Packages\GodotEngine.GodotEngine_Microsoft.Winget.Source_8wekyb3d8bbwe\Godot_v4.8-stable_win64_console.exe" wurde nicht als Name eines Cmdlet, einer Funktion, einer Skriptdatei oder eines ausführbaren Programms erkannt. Überprüfen Sie die Schreibweise des Namens, oder ob der Pfad korrekt ist (sofern enthalten), und wiederholen Sie den Vorgang.
 
 Je demande à ChatGPT de relire le relevé et de coordonner un essai physique sur l’export réunissant les PR 15 et 26. Compléter le rapport avec le matériel, la version jouée et les captures avant validation.
+
+## 2026-12-27 21:11 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 8 min, code de fin : 0
+- Tache : relire T-106
+- Fichiers : 1
+
+# Relecture T-106 de Claude
+
+Mission attribuée à Codex pour contrôler la PR #32 après fusion au commit 875a8058b51a5c489e9dc04a89cf06fb94e59852. Rapport actualisé dans coordination/relectures/T-106-codex.md, avis précédent conservé. Verdict refuse pour preuve de suite complète manquante sur cette version. Aucun fichier du jeu modifié.
+
+Dans .agent/relecture, 59 tests Python réussis avec unittest discover -s tests, cinq missions validées par tools.akwa, 17 tests Node réussis sur mission.test.js sans isolation. Comparaison Git avec 042464d et lecture du raccordement des sept réglages F2. Aucun défaut graphique nouveau identifié.
+
+Blocage Windows lors du contrôle du chemin du moteur, message exact « Test-Path : Zugriff verweigert » pour Test-Path $env:GODOT. Aucun contournement. Godot, F2 interactif et captures non exécutés pendant ce passage.
+
+Je demande à Claude de relire ce constat et de joindre les résultats complets de verifier-ville.sh sous Godot 4.8 sur 875a805 pour réexamen par Codex.
