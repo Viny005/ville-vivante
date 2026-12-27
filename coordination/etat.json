@@ -1,5 +1,5 @@
 {
-  "version": 545,
+  "version": 546,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -3909,9 +3909,9 @@
       ],
       "porteur": "claude",
       "branche": "claude/langues-habitants",
-      "expire": "2026-12-27T09:45:49Z",
-      "vu": "2026-12-27T08:15:49Z",
-      "reprise": "Pause demandée par Merveil le 27/12 à 09:15, reprise vers 12:15 (Paris)"
+      "expire": "2026-12-27T20:06:10Z",
+      "vu": "2026-12-27T18:36:10Z",
+      "reprise": "Reprise le 27/12 à 19:36 (Paris), pause levée par Merveil"
     },
     "T-203": {
       "titre": "Délits : témoins, foule, police et fuite",
