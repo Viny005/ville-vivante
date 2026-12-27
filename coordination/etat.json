@@ -1,5 +1,5 @@
 {
-  "version": 461,
+  "version": 462,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -3634,8 +3634,9 @@
       ],
       "porteur": "claude",
       "branche": "claude/vehicules-cameroun",
-      "expire": "2026-12-27T09:34:04Z",
-      "vu": "2026-12-27T08:04:04Z"
+      "expire": "2026-12-27T09:45:46Z",
+      "vu": "2026-12-27T08:15:46Z",
+      "reprise": "Pause demandée par Merveil le 27/12 à 09:15, reprise vers 12:15 (Paris)"
     },
     "T-201": {
       "titre": "Musique libre dans le jeu : makossa, bikutsi, afrobeat",
