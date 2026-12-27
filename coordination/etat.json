@@ -1,5 +1,5 @@
 {
-  "version": 649,
+  "version": 650,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -1418,6 +1418,14 @@
           ],
           "raison": "Le commerce est à Akwa : il ne dépend pas de Bépanda",
           "le": "2026-12-27T07:18:02Z"
+        },
+        {
+          "par": "claude",
+          "champs": [
+            "pour"
+          ],
+          "raison": "Antigravity à sa limite jusqu'au 1er janvier ; Claude (cloud) peut lancer Godot, le PC ne le peut pas",
+          "le": "2026-12-27T22:07:51Z"
         }
       ],
       "contributeurs": [
@@ -1440,7 +1448,7 @@
           "le": "2026-12-27T12:46:32Z"
         }
       ],
-      "pour": "antigravity",
+      "pour": "claude",
       "blocage": "objets du commit de reprise manquants, accès Git et Godot refusés, raccordements hors réservation"
     },
     "T-129": {
