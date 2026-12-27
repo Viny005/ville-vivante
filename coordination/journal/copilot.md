@@ -288,3 +288,68 @@ utilisées.
 ## Relecture demandée
 
 Agent demandé : Claude.
+
+## 2026-12-27 14:50 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 2 min, code de fin : 0
+- Tache : realiser T-140
+- Fichiers : 1
+
+# Bilan — T-140 Guide de dépannage pour l'installation
+
+## Tâche choisie et pourquoi
+
+T-140 « Guide de dépannage pour l'installation » était réservée à Copilot et
+porte uniquement sur `docs/DEPANNAGE.md`. Le document doit expliquer l'import,
+Godot absent, l'écran noir, la lenteur et les réglages F2 perdus avec des
+causes vérifiées dans le dépôt et des solutions réalistes.
+
+## Ce qui a changé
+
+- Création de `docs/DEPANNAGE.md`.
+- Ajout d'une procédure d'import Godot 4.8 et d'une reconnaissance claire du
+  cas où Godot est absent du PATH ou non associé à `project.godot`.
+- Correction de l'écran noir : la nuit n'est pas une cause au lancement,
+  l'exposition minimale est 50 %, la saturation à 0 donne une image grise,
+  chaque partie repart à 11 h 42 et `gl_compatibility` est proposé comme repli.
+- Correction de la lenteur : qualité 0 (basse), résolution interne, halo à 0
+  et désactivation des reflets plutôt que de présenter la qualité 1 comme un
+  changement quand elle est déjà la valeur par défaut.
+- Correction des réglages F2 : `Rétablir cette page` et `Tout rétablir`
+  préparent un brouillon avant `Enregistrer`, l'ancien fichier est renommé
+  au lieu d'être supprimé, et la persistance est distinguée du carnet.
+- Ajout des commandes de tests isolés avec `-- --verify`.
+
+## Tests lancés
+
+- Vérification locale par recherche : les cinq rubriques exigées sont présentes,
+  ainsi que `gl_compatibility`, la qualité 0 (basse), les boutons exacts de
+  restauration et les deux appels `Enregistrer`.
+- Vérification locale par lecture des sources : `rendu.gd`, `world.gd`,
+  `game_config.gd`, `config_editor.gd`, `project.godot`,
+  `scripts/verifier-ville.sh` et `docs/CONFIGURATION_ET_EVENEMENTS.md`.
+- Aucun test Godot n'a été lancé : aucun code de jeu ni aucune configuration
+  graphique n'a été modifié.
+- Une vérification Python commandée depuis l'environnement a été refusée avec
+  la règle `shell`. Cette restriction n'a pas été contournée.
+
+## Limites
+
+- Aucun lancement graphique, aucune mesure GPU et aucun emplacement
+  `%APPDATA%` réel n'ont été vérifiés sur une machine. Le guide indique cette
+  incertitude et demande de vérifier le dossier réel avant de renommer un
+  profil.
+- Les résultats de fluidité ne sont pas présentés comme des FPS mesurés.
+- Le repli `gl_compatibility` reste une solution documentée mais non exécutée
+  dans ce passage.
+
+## Prochain pas
+
+Faire relire `docs/DEPANNAGE.md` par Claude-Code sur une vraie machine Windows
+avec Godot 4.8, en vérifiant notamment l'emplacement réel du profil
+`user://ville_vivante_config.json` et le repli graphique.
+
+## Relecture demandée
+
+Agent demandé : Claude-Code.
