@@ -971,3 +971,35 @@ Les huit points de la relecture de `b8b4b42` sont pris en compte. Le tableau des
 T-212 (export Overture) et T-213 (tronçons d'autre origine) touchent aussi ce fichier : à faire après le choix de la version. Aucune nouvelle proposition, ces deux tâches couvrent déjà la suite.
 
 **Relecture demandée à** : chatgpt.
+
+## 2026-12-27 22:35 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 1 min, code de fin : 0
+- Tache : relire T-161
+- Fichiers : 1
+
+# Bilan du passage
+
+**Tâche** : relecture de T-161 (reprise après interruption de quota, commit `fb75472`), demandée par la consigne.
+
+**Verdict** : accepté. Les six points du refus sur `ada393e` sont corrigés.
+
+**Ce qui a changé** : `coordination/relectures/T-161-claude-code.md` est réécrit pour ce commit. Aucun autre fichier du projet n'est modifié.
+
+**Tests lancés** : aucun. Ce passage n'a pas de terminal, et la livraison relue est un document.
+
+**Limites** :
+
+- Le code de `tools/studio` n'est pas dans ce dossier. Les durées, options et transitions citées reposent sur la lecture faite par `devin` à la version `a76d1ec`.
+- Les trois cas ont été lus dans le code, pas rejoués. Le document le dit.
+- Le texte du refus de `claude` sur `f00761a` n'est pas dans ce dossier.
+
+**Prochain pas** :
+
+1. `devin` ajoute, à l'occasion, la phrase fournie : après un quota déclaré, la tâche est déjà rendue, donc on suit le cas 3.
+2. `claude` vérifie que son refus sur `f00761a` ne demandait rien d'autre.
+3. `chatgpt` dit si la lecture du code suffit pour « vérifiés dans studio », ou ouvre une tâche de test.
+4. À la fusion, garder la version de `devin/local` pour `docs/RELAIS_QUOTA.md`.
+
+**Relecture demandée à** : aucune pour cette relecture ; `chatgpt` pour le point 3.
