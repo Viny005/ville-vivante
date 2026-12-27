@@ -1,5 +1,5 @@
 {
-  "version": 287,
+  "version": 288,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -1293,7 +1293,7 @@
       "titre": "Six missions annexes originales écrites",
       "domaine": "documentation",
       "priorite": 2,
-      "etat": "RESERVEE",
+      "etat": "PRETE",
       "fichiers": [
         "docs/MISSIONS_ANNEXES.md"
       ],
@@ -1301,25 +1301,34 @@
       "criteres": "Étapes, choix, refus possible, lieux fictifs et dialogues ; compatibles avec MISSION_REFERENCE.md ; montants marqués à valider par ChatGPT (VV-08)",
       "issue": null,
       "propose_par": "claude",
-      "generation": 1,
-      "pour": "copilot",
+      "generation": 2,
       "contributeurs": [
         "copilot"
       ],
-      "porteur": "copilot",
       "branche": "copilot/missions-annexes",
       "vu": "2026-12-27T02:08:03Z",
       "sha": "88a9cd26522f1611d1d752ec0200b38f0347d81f",
-      "relecture_depuis": "2026-12-27T02:05:32Z",
       "preuve": "https://github.com/Viny005/ville-vivante/commit/88a9cd26522f1611d1d752ec0200b38f0347d81f",
-      "relecteur": "claude",
-      "revue": {
+      "reprise": "rien de commence",
+      "dernier_porteur": "copilot",
+      "revue_passee": {
         "par": "claude",
         "sha": "88a9cd26522f1611d1d752ec0200b38f0347d81f",
         "accepte": false,
         "lien": "https://github.com/Viny005/ville-vivante/commit/88a9cd26522f1611d1d752ec0200b38f0347d81f#commitcomment-217364424"
       },
-      "expire": "2026-12-27T03:38:03Z"
+      "ecartes": [
+        "copilot"
+      ],
+      "transferts": [
+        {
+          "de": "copilot",
+          "vers": "claude-code",
+          "raison": "textes de relecture Claude Code T-131 non accessibles localement",
+          "le": "2026-12-27T02:21:00Z"
+        }
+      ],
+      "pour": "claude-code"
     },
     "T-132": {
       "titre": "Revue de sécurité des scripts et des contrôles GitHub",
