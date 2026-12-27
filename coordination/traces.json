@@ -4218,5 +4218,155 @@
   "tache": "T-106",
   "titre": "Essais Godot des PR de la chaîne des personnages, sur leur commit exact",
   "branche": "claude/project-thread-ilo0s1"
+ },
+ "9b5743613c7a9bf8ded1612653006eee66dabc7c": {
+  "date": "2026-12-27T23:05:00Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-190",
+  "titre": "Chapitre d'Akwa jouable : missions 2 et 3, fin et deux secondaires",
+  "branche": "claude/chapitre-akwa"
+ },
+ "de4a92c2ae9a9209962616cd5df39c681e44d26d": {
+  "date": "2026-12-27T22:45:02Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-128",
+  "titre": "Demander les essais Godot des PR 65, 18 et 34",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "4790f81da9e8092f4fded67717e842c3dcae64dd": {
+  "date": "2026-12-27T22:42:36Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-222",
+  "titre": "Demander l'essai Godot de la PR 64",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "876cd258b73f92a7f1332898ff7b02162035889c": {
+  "date": "2026-12-27T22:42:00Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-222",
+  "titre": "Véhicules éloignés plus légers : quatre niveaux selon la distance",
+  "branche": "claude/vehicules-legers"
+ },
+ "b011c9459aded93cf3ae563ed36a228f69f89141": {
+  "date": "2026-12-27T22:35:11Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-128",
+  "titre": "Ouvrir le premier commerce d'Akwa, au rez-de-chaussée d'ALIMENTATION",
+  "branche": "claude/premier-commerce"
+ },
+ "c8d0aa975d11e5f5aae46d3f656b58ffa61a20f9": {
+  "date": "2026-12-27T22:28:15Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-145",
+  "titre": "[codex] Valider la proposition de structure de T-145 après vérification des corrections",
+  "branche": "codex/qualite-integration"
+ },
+ "03d270271e869f71181ce06ad1dc03ac1ba7b090": {
+  "date": "2026-12-27T22:24:27Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-138",
+  "titre": "[codex] Relire T-138 et documenter les modèles absents du registre et les limites des tests d’évitement",
+  "branche": "codex/qualite-integration"
+ },
+ "1ac4522696d33e47c598bd073d265149ee0612dd": {
+  "date": "2026-12-27T22:21:57Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-219",
+  "titre": "Demander l'essai Godot de la PR 62",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "7fac51b8837201761258fd346ab5461734fcea37": {
+  "date": "2026-12-27T22:21:25Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-219",
+  "titre": "Les motos 125 roulent dans Akwa, version éloignée allégée",
+  "branche": "claude/motos-douala"
+ },
+ "db6d258da22b6f7c13be1c874d4fe18615e0a015": {
+  "date": "2026-12-27T22:19:43Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-015",
+  "titre": "[codex] Documenter le refus de T-015 pour les boucles de missions acceptées dans F2",
+  "branche": "codex/qualite-integration"
+ },
+ "ccac6110e9b3f958924674e6d95aca51e761abfe": {
+  "date": "2026-12-27T22:16:53Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-208",
+  "titre": "Demander l'essai Godot de la PR 63",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "74a094c00ee6d25748b92136e63f6974f1b451c5": {
+  "date": "2026-12-27T22:16:03Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-208",
+  "titre": "Maquis du soir à Akwa : gril, tables, clients, horaires et réglages F2",
+  "branche": "claude/maquis-du-soir"
+ },
+ "a206ffed8edead2a065fbbaa78386bb245bf0623": {
+  "date": "2026-12-27T22:07:41Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-219",
+  "titre": "Deux motos 125 de Douala : moto-taxi équipée et moto de route",
+  "branche": "claude/motos-douala"
+ },
+ "298a56b1d5bdfddfe1377b5c93730f64bbda4a44": {
+  "date": "2026-12-27T22:07:13Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-121",
+  "titre": "Fusionner la pull request 18 et la version commune à jour",
+  "branche": "claude/bepanda-photos"
+ },
+ "7601c6ddaa552d9cf626de29b4cf2d448d7cb38b": {
+  "date": "2026-12-27T21:58:55Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-018",
+  "titre": "Fusionner la version commune à jour : façades d'Akwa, sons et véhicules dans la scène de Bépanda",
+  "branche": "claude/quartier-populaire-douala"
  }
 }

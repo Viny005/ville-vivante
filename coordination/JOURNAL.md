@@ -6,10 +6,30 @@ Qui a fait quoi, mis à jour chaque heure par la surveillance. Ne pas modifier �
 - **IA** : déclarée dans le commit. « déduit » : retrouvée d'après l'auteur ou le titre, pour les anciens envois.
 - Les écritures automatiques de l'ordonnanceur ne figurent pas ici : elles restent dans l'historique de `etat.json`.
 
+## 28/12/2026
+
+| Heure | Personne | IA | Tâche | Ce qui a été fait | Branche |
+|---|---|---|---|---|---|
+| 00:05 | Viny005 ✓ | Claude (cloud) | T-190 | [Chapitre d'Akwa jouable : missions 2 et 3, fin et deux secondaires](https://github.com/Viny005/ville-vivante/commit/9b5743613c7a9bf8ded1612653006eee66dabc7c) | claude/chapitre-akwa |
+
 ## 27/12/2026
 
 | Heure | Personne | IA | Tâche | Ce qui a été fait | Branche |
 |---|---|---|---|---|---|
+| 23:45 | Viny005 ✓ | Claude (cloud) | T-128 | [Demander les essais Godot des PR 65, 18 et 34](https://github.com/Viny005/ville-vivante/commit/de4a92c2ae9a9209962616cd5df39c681e44d26d) | claude/project-thread-ilo0s1 |
+| 23:42 | Viny005 ✓ | Claude (cloud) | T-222 | [Demander l'essai Godot de la PR 64](https://github.com/Viny005/ville-vivante/commit/4790f81da9e8092f4fded67717e842c3dcae64dd) | claude/project-thread-ilo0s1 |
+| 23:42 | Viny005 ✓ | Claude (cloud) | T-222 | [Véhicules éloignés plus légers : quatre niveaux selon la distance](https://github.com/Viny005/ville-vivante/commit/876cd258b73f92a7f1332898ff7b02162035889c) | claude/vehicules-legers |
+| 23:35 | Viny005 ✓ | Claude (cloud) | T-128 | [Ouvrir le premier commerce d'Akwa, au rez-de-chaussée d'ALIMENTATION](https://github.com/Viny005/ville-vivante/commit/b011c9459aded93cf3ae563ed36a228f69f89141) | claude/premier-commerce |
+| 23:28 | Viny005 ✓ | Codex | T-145 | [\[codex\] Valider la proposition de structure de T-145 après vérification des corrections](https://github.com/Viny005/ville-vivante/commit/c8d0aa975d11e5f5aae46d3f656b58ffa61a20f9) | codex/qualite-integration |
+| 23:24 | Viny005 ✓ | Codex | T-138 | [\[codex\] Relire T-138 et documenter les modèles absents du registre et les limites des tests d’évitement](https://github.com/Viny005/ville-vivante/commit/03d270271e869f71181ce06ad1dc03ac1ba7b090) | codex/qualite-integration |
+| 23:21 | Viny005 ✓ | Claude (cloud) | T-219 | [Demander l'essai Godot de la PR 62](https://github.com/Viny005/ville-vivante/commit/1ac4522696d33e47c598bd073d265149ee0612dd) | claude/project-thread-ilo0s1 |
+| 23:21 | Viny005 ✓ | Claude (cloud) | T-219 | [Les motos 125 roulent dans Akwa, version éloignée allégée](https://github.com/Viny005/ville-vivante/commit/7fac51b8837201761258fd346ab5461734fcea37) | claude/motos-douala |
+| 23:19 | Viny005 ✓ | Codex | T-015 | [\[codex\] Documenter le refus de T-015 pour les boucles de missions acceptées dans F2](https://github.com/Viny005/ville-vivante/commit/db6d258da22b6f7c13be1c874d4fe18615e0a015) | codex/qualite-integration |
+| 23:16 | Viny005 ✓ | Claude (cloud) | T-208 | [Demander l'essai Godot de la PR 63](https://github.com/Viny005/ville-vivante/commit/ccac6110e9b3f958924674e6d95aca51e761abfe) | claude/project-thread-ilo0s1 |
+| 23:16 | Viny005 ✓ | Claude (cloud) | T-208 | [Maquis du soir à Akwa : gril, tables, clients, horaires et réglages F2](https://github.com/Viny005/ville-vivante/commit/74a094c00ee6d25748b92136e63f6974f1b451c5) | claude/maquis-du-soir |
+| 23:07 | Viny005 | Claude (cloud) | T-219 | [Deux motos 125 de Douala : moto-taxi équipée et moto de route](https://github.com/Viny005/ville-vivante/commit/a206ffed8edead2a065fbbaa78386bb245bf0623) | claude/motos-douala |
+| 23:07 | Viny005 ✓ | Claude (cloud) | T-121 | [Fusionner la pull request 18 et la version commune à jour](https://github.com/Viny005/ville-vivante/commit/298a56b1d5bdfddfe1377b5c93730f64bbda4a44) | claude/bepanda-photos |
+| 22:58 | Viny005 ✓ | Claude (cloud) | T-018 | [Fusionner la version commune à jour : façades d'Akwa, sons et véhicules dans la scène de Bépanda](https://github.com/Viny005/ville-vivante/commit/7601c6ddaa552d9cf626de29b4cf2d448d7cb38b) | claude/quartier-populaire-douala |
 | 22:57 | Viny005 ✓ | Claude (cloud) | T-210 | [Demander l'essai Godot de la PR 61](https://github.com/Viny005/ville-vivante/commit/804bab4524e2ecf7614cee5a3dbd82b8c435d8b3) | claude/project-thread-ilo0s1 |
 | 22:57 | Viny005 ✓ | Claude (cloud) | T-210 | [Sons : une ambiance différente dans chaque zone d'Akwa](https://github.com/Viny005/ville-vivante/commit/ba9bb5fd79cb2b6978b855bfc9bc774e4925fd7a) | claude/sons-par-zone |
 | 22:47 | Viny005 ✓ | Claude Code (ordinateur) | T-136 | [\[claude-code\] T-136 : écrire le mode photo (caméra libre bornée, interface masquée, image locale, clavier et manette, page F2) et son test, jamais exécutés et pas encore branchés dans le jeu](https://github.com/Viny005/ville-vivante/commit/5a4486350b4e99763a8eff35cee346dec3c17d0f) | claude-code/local |
