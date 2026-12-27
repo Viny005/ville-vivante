@@ -103,6 +103,7 @@ func update_hud() -> void:
     _situation(donnees,minute,ici)
     _mission(donnees,p)
     _rencontre(donnees,p)
+    _commerce(donnees,p)
     if ui.ecran!=null:
         _carnet(donnees,minute)
         donnees["trajet"] = _trajet(minute)
@@ -177,6 +178,14 @@ func _rencontre(donnees: Dictionary, p: Vector3) -> void:
         proche = residents.nearest(p,2.2)
     if proche!=null and social_time<=0.0 and not camera.is_position_behind(proche.global_position):
         donnees.actions.append({"touche":"G","verbe":"Saluer "+str(proche.identity),"ecran":_ecran(proche.global_position+Vector3(.3,1.7,0))})
+
+## La mission garde la touche E quand son repère est à portée.
+func _commerce(donnees: Dictionary, p: Vector3) -> void:
+    if commerce==null or phone_open or donnees.actions.any(func(a: Dictionary) -> bool: return a.touche=="E"):
+        return
+    var aide: Dictionary = commerce.indication(p)
+    if not aide.is_empty() and not camera.is_position_behind(aide.point):
+        donnees.actions.append({"touche":"E","verbe":aide.verbe,"ecran":_ecran(aide.point)})
 
 func _carnet(donnees: Dictionary, minute: int) -> void:
     var carnet := {"missions":[],"suivie":{},"comptes":[],"dettes":[],"njangi":{}}

@@ -8,6 +8,14 @@ var _rng := RandomNumberGenerator.new()
 var _solids: StaticBody3D
 var _built := false
 var _lot_count := 0
+## Commerce où l'on entre : enseigne d'origine, travée ouverte et taille du local (m).
+const COMMERCE := "ALIMENTATION"
+const COMMERCE_TRAVEE := 1
+const COMMERCE_PROFONDEUR := 6.4
+const COMMERCE_HAUTEUR := 2.75
+var commerce_place := Transform3D.IDENTITY
+## 0 tant qu'aucun local n'est ouvert (ville simple, autre quartier).
+var commerce_largeur := 0.0
 var street_lights: Array[OmniLight3D] = []
 var wet_materials: Dictionary = {}
 var puddles: Array[MeshInstance3D] = []
@@ -354,8 +362,29 @@ func _detailed_building(s: float, z: float, width: float, wall: Color, sign_text
 	var pick: int = _lot_count
 	_lot_count += 1
 	var zone := "bureaux" if z < -28.0 else "cour" if z > 27.0 else "commerces"
-	architecture.lot(family[pick % family.size()], s, 9.55, z, width, paints[(pick * 3) % paints.size()] if pick % 4 != 3 else wall, zone, rank)
+	var ouvert := sign_text == COMMERCE
+	var immeuble: Node3D = architecture.lot(family[pick % family.size()], s, 9.55, z, width, paints[(pick * 3) % paints.size()] if pick % 4 != 3 else wall, zone, rank, COMMERCE_TRAVEE if ouvert else -1)
+	if ouvert and immeuble != null:
+		_ouvrir_commerce(immeuble, s, z, width, width / Architecture.LARGEURS[family[pick % family.size()]])
+		return
 	_solid(Vector3(s * 14.6, 8.0, z), Vector3(10.1, 16.0, width))
+
+
+# Rez-de-chaussée où l'on entre : la travée est vidée et la collision de
+# l'immeuble laisse la place du local, que interieurs/commerce.gd aménage.
+func _ouvrir_commerce(immeuble: Node3D, s: float, z: float, width: float, facteur: float) -> void:
+	var milieu := (COMMERCE_TRAVEE + 0.5) * 3.4
+	commerce_largeur = 3.06 * facteur
+	commerce_place = Transform3D(Basis(Vector3.UP, -s * PI * 0.5), immeuble.transform * Vector3(milieu, 0, 0))
+	architecture.percer(immeuble, AABB(Vector3(milieu - 1.54, -0.01, -2.3), Vector3(3.08, 2.77, 2.2)), ["rideau"])
+	var centre := commerce_place.origin.z
+	var profond := COMMERCE_PROFONDEUR
+	var gauche := centre - commerce_largeur * 0.5 - (z - width * 0.5)
+	var droite := z + width * 0.5 - (centre + commerce_largeur * 0.5)
+	_solid(Vector3(s * 14.6, 8.0 + COMMERCE_HAUTEUR * 0.5, z), Vector3(10.1, 16.0 - COMMERCE_HAUTEUR, width))
+	_solid(Vector3(s * 14.6, COMMERCE_HAUTEUR * 0.5, z - width * 0.5 + gauche * 0.5), Vector3(10.1, COMMERCE_HAUTEUR, gauche))
+	_solid(Vector3(s * 14.6, COMMERCE_HAUTEUR * 0.5, z + width * 0.5 - droite * 0.5), Vector3(10.1, COMMERCE_HAUTEUR, droite))
+	_solid(Vector3(s * (9.55 + (profond + 10.1) * 0.5), COMMERCE_HAUTEUR * 0.5, centre), Vector3(10.1 - profond, COMMERCE_HAUTEUR, commerce_largeur))
 
 
 func _window(s: float, front: float, y: float, z: float, width: float, height: float, variant: int) -> void:
