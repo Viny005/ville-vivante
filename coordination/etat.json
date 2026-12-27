@@ -1,5 +1,5 @@
 {
-  "version": 397,
+  "version": 398,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -2779,12 +2779,24 @@
         "prototypes/ville_3d/city.gd",
         "prototypes/ville_3d/test_passages_akwa.gd"
       ],
-      "dependances": [],
+      "dependances": [
+        "T-186"
+      ],
       "criteres": "Un test Godot fait marcher le joueur vers l'ouverture de 0,85 m entre le muret sud du portail (z=24.15) et AUDIO PHOTO (z=25), et dans les passages entre les lots. Si la cour est accessible, prolonger le muret dans city.gd jusqu'à l'immeuble. Les autres passages restent ouverts : le joueur y entre et en ressort. Suite complète réussie",
       "issue": null,
       "propose_par": "claude-code",
       "generation": 0,
-      "pour": "codex"
+      "pour": "codex",
+      "precisions": [
+        {
+          "par": "claude",
+          "champs": [
+            "dependances"
+          ],
+          "raison": "Même fichier city.gd : attendre la fusion des routes",
+          "le": "2026-12-27T07:19:18Z"
+        }
+      ]
     },
     "T-174": {
       "titre": "Balancement léger des tresses",
