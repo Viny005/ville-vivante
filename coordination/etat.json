@@ -1,5 +1,5 @@
 {
-  "version": 678,
+  "version": 679,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -632,7 +632,7 @@
       "titre": "Quartier populaire de Bépanda",
       "domaine": "architecture",
       "priorite": 1,
-      "etat": "VALIDEE",
+      "etat": "EN_REVUE",
       "fichiers": [
         "prototypes/ville_3d/quartiers/",
         "prototypes/ville_3d/architecture/",
@@ -645,7 +645,7 @@
       ],
       "generation": 6,
       "issue": "https://github.com/Viny005/ville-vivante/pull/18",
-      "sha": "8555fadb7de191ccabd696316fc0bdc59797e2ba",
+      "sha": "7601c6ddaa552d9cf626de29b4cf2d448d7cb38b",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/18",
       "branche": "claude/quartier-populaire-douala",
       "precisions": [
@@ -658,7 +658,7 @@
           "le": "2026-12-26T00:46:22Z"
         }
       ],
-      "vu": "2026-12-26T11:15:53Z",
+      "vu": "2026-12-27T22:45:22Z",
       "reprise": "commit bb77827083f5a47cb10f0e163a61ab14db361185",
       "dernier_porteur": "claude-code",
       "revue_passee": {
@@ -687,7 +687,7 @@
       ],
       "pour": "antigravity",
       "porteur": "claude",
-      "relecture_depuis": "2026-12-26T11:15:53Z",
+      "relecture_depuis": "2026-12-27T22:45:22Z",
       "relecteur": "chatgpt",
       "revue": {
         "par": "chatgpt",
