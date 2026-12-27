@@ -1,5 +1,5 @@
 {
-  "version": 660,
+  "version": 661,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -4720,6 +4720,23 @@
       "propose_par": "claude-code",
       "generation": 0,
       "pour": "codex"
+    },
+    "T-221": {
+      "titre": "Deux motos de plus dans la flotte de départ",
+      "domaine": "vehicules",
+      "priorite": 2,
+      "etat": "PRETE",
+      "fichiers": [
+        "prototypes/ville_3d/reglages/vehicules.gd"
+      ],
+      "dependances": [
+        "T-219"
+      ],
+      "criteres": "Après les PR 9, 38 et 62 : ajouter deux motos à la flotte de reglages/vehicules.gd pour voir une moto particulière dès le départ, et montrer les deux motos 125 dans la galerie. Suite complète.",
+      "issue": null,
+      "propose_par": "claude",
+      "generation": 0,
+      "pour": "claude"
     }
   },
   "prs": {
