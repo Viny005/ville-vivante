@@ -3718,5 +3718,165 @@
   "tache": "aucune",
   "titre": "Première version : histoire principale, missions secondaires et musique libre",
   "branche": "claude/project-thread-ilo0s1"
+ },
+ "9d7510cf885edae7c57ebbf989910240ffc24d5e": {
+  "date": "2026-12-27T19:02:55Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-186",
+  "titre": "Essai Godot de la PR 52 sur e0daaca",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "e0daaca2e588e4f899f3a552e5dfaeb2fc0fa7a8": {
+  "date": "2026-12-27T19:02:30Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-186",
+  "titre": "Routes : regard suivi jusqu'à la première dalle en place, sans limite de 12",
+  "branche": "claude/project-thread-oxokzm"
+ },
+ "1245e4c981461d48536aa3067ff989e8e79d1017": {
+  "date": "2026-12-27T18:59:13Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-186",
+  "titre": "Essai Godot de la PR 52 (routes corrigées)",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "c6db8006df258ea2e11bae3654d96fb6157379e7": {
+  "date": "2026-12-27T18:58:26Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-186",
+  "titre": "Routes : mêmes dalles ouvertes pour le jeu et le shader, comparaison de nuit",
+  "branche": "claude/project-thread-oxokzm"
+ },
+ "013c9448393b2ddec16f8b5e9880baa264378da6": {
+  "date": "2026-12-27T18:58:26Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-185",
+  "titre": "Relevé des routes : sept rubriques par secteur, chaque constat sourcé",
+  "branche": "claude/project-thread-oxokzm"
+ },
+ "30a1d2d87f209b2594ff1839895e563cafe3eec3": {
+  "date": "2026-12-27T18:55:59Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-179",
+  "titre": "Personnages : gestes du quotidien variés et décalés, visages lisibles à l'ombre (jalon)",
+  "branche": "claude/marche-naturelle"
+ },
+ "042ee9a35071a6be076296140e16f3a3d5b2d9ac": {
+  "date": "2026-12-27T18:55:35Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-015",
+  "titre": "Essai Godot de la PR 15 (missions, trois défauts corrigés)",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "593161bd3d395ed27a54e5c1599ddd09cb09a06c": {
+  "date": "2026-12-27T18:55:17Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-195",
+  "titre": "Essai Godot de la PR 51 (vrais sons, moteur de la citadine)",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "8e6c7099d10e7b5528cd445cfb456150e711f5a1": {
+  "date": "2026-12-27T18:54:47Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-195",
+  "titre": "Sons : moteur de la petite voiture, aucun nouveau véhicule muet",
+  "branche": "claude/sons-reels"
+ },
+ "bc8047d13a81e556da6db72113cb49cf9d30a9c8": {
+  "date": "2026-12-27T18:54:41Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-015",
+  "titre": "Corriger les trois défauts relevés en relecture de la PR 15",
+  "branche": "claude/project-thread-u0pwup"
+ },
+ "1d1aaa1c1644a1e5482576a72e3d6f8ce6c1101e": {
+  "date": "2026-12-27T18:53:39Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-200",
+  "titre": "Petite voiture de ville : modèle, gabarit et version éloignée",
+  "branche": "claude/vehicules-cameroun"
+ },
+ "58ca5fd8c71884b3cafef1730971686aa6a2f86a": {
+  "date": "2026-12-27T18:49:20Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-202",
+  "titre": "Essai Godot de la PR 55 (langues des habitants)",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "d12408d483a685ec60cbcaebc99afea82ee5ddc3": {
+  "date": "2026-12-27T18:47:01Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-194",
+  "titre": "Marché d'Akwa : étals, vendeurs, enseignes et réglages F2",
+  "branche": "claude/project-thread-veh2fq"
+ },
+ "0725e73a7134c5f9017c78933c7b9e396677392f": {
+  "date": "2026-12-27T18:45:45Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-200",
+  "titre": "Taxi : bords lissés, hayon ajusté, 28 % de triangles en moins",
+  "branche": "claude/vehicules-cameroun"
+ },
+ "e4bf85fb33c9f2e0c2f317eca25890c4e6e7b14d": {
+  "date": "2026-12-27T18:40:30Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-199",
+  "titre": "Compléter le chapitre d'Akwa : langues, missions secondaires, gains et essai",
+  "branche": "claude/project-thread-tjfhnq"
+ },
+ "f6af61f3c74eac6079b3bd9ba9b28d5de0aeb73f": {
+  "date": "2026-12-27T18:36:18Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-202",
+  "titre": "Contrôler les langues de la rue dans la suite officielle",
+  "branche": "claude/langues-habitants"
  }
 }
