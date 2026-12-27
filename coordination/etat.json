@@ -1,5 +1,5 @@
 {
-  "version": 324,
+  "version": 325,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -687,7 +687,8 @@
       "porteur": "chatgpt",
       "branche": "chatgpt/economie",
       "reprise": "6529b6c584ed57de2635cef85f8dee609e8451d6 : save_protected Python facultatif, 7 tests miroir + 19 existants + 2 PR41 OK. Reste intégration Godot, gestion du mode dégradé et restauration explicite. Ne pas fusionner la branche complète sans réconciliation.",
-      "a_confirmer": "2026-12-27T04:05:36Z"
+      "a_confirmer": "2026-12-27T04:05:36Z",
+      "demande_publiee": "2026-12-27T04:05:36Z"
     },
     "T-017": {
       "titre": "Ordonnanceur, surveillance et outils gratuits",
@@ -771,7 +772,8 @@
         "lien": "https://github.com/Viny005/ville-vivante/commit/0a45f0d282e2aca688c0da5cbc73d29f6c9bcb69"
       },
       "expire": "2026-12-27T03:26:16Z",
-      "a_confirmer": "2026-12-27T04:05:36Z"
+      "a_confirmer": "2026-12-27T04:05:36Z",
+      "demande_publiee": "2026-12-27T04:05:36Z"
     },
     "T-008": {
       "titre": "Contexte commun des IA",
