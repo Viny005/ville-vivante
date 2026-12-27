@@ -1,5 +1,5 @@
 {
-  "version": 523,
+  "version": 524,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -934,7 +934,7 @@
       "titre": "Essai du jeu sous Windows avec une vraie manette",
       "domaine": "tests",
       "priorite": 1,
-      "etat": "RESERVEE",
+      "etat": "PRETE",
       "fichiers": [
         "docs/ESSAI_WINDOWS.md"
       ],
@@ -942,7 +942,7 @@
       "dependances": [
         "T-102"
       ],
-      "generation": 1,
+      "generation": 2,
       "issue": "https://github.com/Viny005/ville-vivante/pull/15",
       "propose_par": "claude",
       "precisions": [
@@ -958,10 +958,14 @@
       "contributeurs": [
         "claude-code"
       ],
-      "porteur": "claude-code",
       "branche": "claude-code/local",
-      "expire": "2026-12-27T16:08:15Z",
-      "vu": "2026-12-27T14:38:15Z"
+      "vu": "2026-12-27T14:38:15Z",
+      "ecartes": [
+        "claude-code"
+      ],
+      "blocage": "essai réel impossible ici, il faut une personne avec une manette et une version du jeu réunissant les PR 15 et 26 ; ce poste n'a pas de terminal",
+      "reprise": "commit e059331ce3a7c92f01a29104a77a89976dce4f9a",
+      "dernier_porteur": "claude-code"
     },
     "T-105": {
       "titre": "Guide du joueur",
