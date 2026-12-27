@@ -20,7 +20,9 @@ const JERSEY = preload("res://apparence/jersey.png")
 const TISSUS := {
     "casualsuit01":[JERSEY,62.0,.40,.92], "casualsuit03":[TOILE,70.0,.22,.86], "casualsuit04":[JERSEY,62.0,.40,.92],
     "casualsuit06":[JERSEY,62.0,.40,.92], "suit":[SERGE,80.0,.30,.82], "tunic":[TOILE,64.0,.14,.70],
-    "kaba":[TOILE,16.0,.14,.70], "foulard":[TOILE,12.0,.14,.70], "calotte":[SERGE,14.0,.30,.90], "fedora01":[TOILE,26.0,.30,.9]}
+    "kaba":[TOILE,16.0,.14,.70], "foulard":[TOILE,12.0,.14,.70], "pagne":[TOILE,12.0,.14,.70],
+    "elegantsuit01":[TOILE,70.0,.22,.84], "worksuit01":[SERGE,70.0,.26,.90], "jupe":[SERGE,16.0,.24,.88], "tablier":[TOILE,14.0,.22,.86],
+    "_sac":[TOILE,9.0,.12,.72], "casquette":[SERGE,12.0,.26,.88], "calotte":[SERGE,14.0,.30,.90], "fedora01":[TOILE,26.0,.30,.9]}
 ## Pièces invisibles de loin : bouche, cils et barbe complète. Au-delà de la
 ## distance réglée, une barbe allégée prend le relais.
 const DE_PRES: Array[String] = ["_teeth_base","_tongue01","_eyelashes","_barbe"]
