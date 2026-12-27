@@ -44,6 +44,20 @@ Même façon de photographier ; la voiture est posée dans la rue pour l'image.
 
 À ajouter dans `VEHICULES` après la fusion de la PR 38 : `"monospace":"Monospace familial",`
 
+## Fait : le caractère de chaque modèle
+
+Page F2 « Caractère des modèles » (`reglages/modeles_vehicules.gd`) : vitesse, accélération, freinage, stabilité et solidité de chaque modèle, en pourcentage de la fiche du véhicule. Un changement agit sur les véhicules qui roulent, sans les replacer.
+
+| Modèle | Vitesse | Accélération | Freinage | Stabilité | Solidité |
+|---|---|---|---|---|---|
+| Petite voiture de ville | 92 | 95 | 105 | 90 | 80 |
+| Monospace familial | 97 | 85 | 95 | 85 | 115 |
+| Tous les autres | 100 | 100 | 100 | 100 | 100 |
+
+- Les autres modèles gardent exactement leur comportement d'avant ; le 4x4, le camion, la moto-taxi et le vélo diffèrent déjà par leur fiche. Ces écarts sont des choix de jeu, pas des mesures.
+- Stabilité : un modèle peu stable ralentit davantage sous la pluie et s'écarte plus lentement d'un obstacle. La carrosserie ne penche pas encore dans les écarts.
+- Une ligne dans `world.gd` transmet la page à `traffic.gd`. Contrôles dans `test_traffic.gd` et `test_atelier.gd`.
+
 ## Refaire un modèle
 
 Depuis `tools/vehicules` (`pip install bpy scipy shapely pillow`, dossiers `/tmp/work/tex` et `/tmp/work/glb` créés) :
@@ -72,8 +86,6 @@ Dans l'affaire Ferrari contre Take-Two (GTA 4), la justice française n'a pas re
 ## Reste à faire
 
 1. Taxi : la rouille et les éraflures se voient peu en plein soleil.
-2. Attendre la fusion de la PR 48 (squash), intégrer `developpement/regles-missions` par un merge, relancer la suite, ouvrir la PR.
+2. Fusionner la PR après la 48.
 3. Mettre la petite voiture et le monospace dans la flotte de départ après la PR 9. Lots suivants : berline, motos 125, minibus, 4x4, voitures de luxe plus rares.
-4. Demande de Merveil : vitesse, bruit de moteur, stabilité, forme et solidité propres à chaque modèle, réglables dans F2. Réglages à mettre dans `reglages/modeles_vehicules.gd`, car `reglages/vehicules.gd` est tenu par la PR 9. Moteurs : fil des sons.
-
-**Prochaine étape** : les caractéristiques propres à chaque genre (point 4).
+4. Bruit de moteur propre à chaque modèle, avec le fil des sons (PR 51).

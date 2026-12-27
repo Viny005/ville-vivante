@@ -573,6 +573,7 @@ func apply_modules() -> void:
     conditions.regler(m.secteurs)
     pedestrians.regler(m.passants)
     mission.regler(m.mission)
+    traffic.regler_modeles(m.modeles_vehicules)
     traffic.regler(m.vehicules,characters+pedestrians.people+residents.people)
     for body in characters:
         body.marche = m.joueur.marche
