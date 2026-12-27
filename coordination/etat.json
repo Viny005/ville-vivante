@@ -1,5 +1,5 @@
 {
-  "version": 579,
+  "version": 580,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -3867,7 +3867,7 @@
       "titre": "Véhicules fidèles à ceux qui roulent à Douala",
       "domaine": "vehicules",
       "priorite": 1,
-      "etat": "RESERVEE",
+      "etat": "EN_REVUE",
       "fichiers": [
         "prototypes/ville_3d/modeles/vehicules/",
         "prototypes/ville_3d/vehicule_realiste.gd",
@@ -3919,9 +3919,12 @@
       ],
       "porteur": "claude",
       "branche": "claude/vehicules-cameroun",
-      "expire": "2026-12-27T21:01:43Z",
-      "vu": "2026-12-27T19:31:43Z",
-      "reprise": "cc4d9dd : taxi, citadine, monospace. Reste : caractéristiques par genre, suite complète, PR"
+      "vu": "2026-12-27T19:44:55Z",
+      "reprise": "cc4d9dd : taxi, citadine, monospace. Reste : caractéristiques par genre, suite complète, PR",
+      "sha": "bfedfbf1f0b80a9df59ed1e089862ed3ca4a5943",
+      "relecture_depuis": "2026-12-27T19:44:55Z",
+      "preuve": "https://github.com/Viny005/ville-vivante/pull/59",
+      "relecteur": "chatgpt"
     },
     "T-201": {
       "titre": "Musique libre dans le jeu : makossa, bikutsi, afrobeat",
