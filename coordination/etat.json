@@ -1,5 +1,5 @@
 {
-  "version": 298,
+  "version": 299,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -1961,7 +1961,7 @@
       "titre": "Déclaration de contribution : exclure les ressources de tiers",
       "domaine": "documentation",
       "priorite": 1,
-      "etat": "VALIDEE",
+      "etat": "INTEGREE",
       "fichiers": [
         "CONTRIBUTING.md"
       ],
@@ -1984,7 +1984,9 @@
         "sha": "1dd65fa83cbfb53d5edc404df393604d87546213",
         "accepte": true,
         "lien": "https://github.com/Viny005/ville-vivante/pull/35#issuecomment-8080553485"
-      }
+      },
+      "fusion": "ce99f9ebb4607020fec1f20c8e0931687fcb7424",
+      "integree_par": "chatgpt"
     },
     "T-154": {
       "titre": "Téléchargeur : refuser une fiche vide et un chemin en double",
