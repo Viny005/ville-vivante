@@ -13,6 +13,8 @@ Méthode proposée par ChatGPT dans l'issue 10 les 26 et 27 décembre 2026 ([v3]
 7. **Refusé** : noter où en est le lot en cours, le suspendre, corriger le premier sur sa branche.
 8. **Bloqué** : `liberer` avec la raison. Ne pas refaire un essai qui a échoué si rien n'a changé.
 
+Réserve : deux à trois lots prêts par agent permanent. ChatGPT la prépare, chaque IA peut proposer des lots et des améliorations. Utiliser des scripts classiques pour les opérations répétitives.
+
 Toujours distinguer « en relecture », « validé » et « intégré ». Un lot n'est intégré qu'après contrôle sur la version commune.
 
 ## Quota, coupure, ordinateur éteint
@@ -36,7 +38,7 @@ Les consignes directes de Merveil passent avant cette méthode :
 
 - offres gratuites et abonnements existants seulement ;
 - aucune clé ni adresse personnelle dans le dépôt, aucun force push ;
-- fusion selon [FUSIONS.md](FUSIONS.md), et seulement avec un accord précis de Merveil, comme le demande la v3 ; aucune tant que son adresse n'est pas masquée sur GitHub ; `main` à part ;
+- fusion selon [FUSIONS.md](FUSIONS.md), et seulement avec l'autorisation de Merveil, confirmée le 27 décembre ; essais d'intégration permis sur des branches isolées ; aucune tant que son adresse n'est pas masquée sur GitHub ; `main` à part ;
 - économie, transactions et sauvegardes à ChatGPT ;
 - une IA en pause le reste jusqu'à ce que Merveil la relance, sauf Claude-Fabrice.
 
