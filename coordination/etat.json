@@ -1,5 +1,5 @@
 {
-  "version": 255,
+  "version": 256,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -952,9 +952,9 @@
       ],
       "sha": "40124e16b49dbedd9fc7d08bbdbe628e661f694d",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/32",
-      "vu": "2026-12-27T01:46:25Z",
+      "vu": "2026-12-27T01:46:26Z",
       "relecteur": "codex",
-      "reprise": "Reprise du 27/12 par le fil des personnages, depuis 40124e1 : corriger les cinq smoothstep de oeil.gdshader et cornee.gdshader (coordination/relectures/T-106-codex.md sur codex/qualite-integration, commit f967ab4), comparer avant et après, suite Godot 4.8",
+      "reprise": "reprise le 27/12 : cinq smoothstep inversés, blanc de l'œil, sourcils, barbe lointaine d'Eboa, tests F2, sur claude/visages-realistes depuis 40124e1",
       "relecture_depuis": "2026-12-26T12:10:55Z",
       "revue": {
         "par": "codex",
@@ -962,7 +962,7 @@
         "accepte": false,
         "lien": "https://github.com/Viny005/ville-vivante/commit/f967ab4a4e9d3f677463c36a6b6ff936ceb416b8"
       },
-      "expire": "2026-12-27T03:16:25Z"
+      "expire": "2026-12-27T03:16:26Z"
     },
     "T-120": {
       "titre": "Références photo de Douala, licences et écarts",
