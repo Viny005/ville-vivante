@@ -1,5 +1,5 @@
 {
-  "version": 632,
+  "version": 633,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -4248,7 +4248,7 @@
         "prototypes/ville_3d/reglages/maquis.gd"
       ],
       "dependances": [
-        "T-152"
+        "T-194"
       ],
       "criteres": "Demande de Merveil : les maquis ouvrent le soir. Tables, lumière, fumée des grillades, clients et musique libre (T-201), avec heures d'ouverture selon le jour, réglables dans F2. Les habitants dont la routine prévoit un snack ou un bar s'y rendent vraiment. Emplacement selon le relevé T-198, sinon signalé comme fictif. Lieux de sortie réservés aux adultes le soir. Fluidité mesurée.",
       "issue": null,
@@ -4263,6 +4263,14 @@
           ],
           "raison": "Merveil, 27/12 à 22:44 : continuer. Le lot avance sur sa branche, posée sur la PR en relecture ; dépendance remise aussitôt après la réservation, pour la fusion",
           "le": "2026-12-27T21:44:51Z"
+        },
+        {
+          "par": "claude",
+          "champs": [
+            "dependances"
+          ],
+          "raison": "Fusion après la PR 57",
+          "le": "2026-12-27T21:45:02Z"
         }
       ],
       "contributeurs": [
