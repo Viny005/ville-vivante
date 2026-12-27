@@ -1,5 +1,5 @@
 {
-  "version": 611,
+  "version": 612,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -4353,7 +4353,7 @@
       "dependances": [
         "T-007"
       ],
-      "criteres": "Signalé par le fil des personnages : deux conducteurs de moto-taxi seulement à Akwa et neuf maçons sur 620 habitants. Part d'hommes et de femmes par métier, station de moto-taxi plus fournie, un chantier à Akwa. Parts sourcées, ou marquées estimation et réglables dans F2. Aucun métier interdit à personne. Contrôle : ces métiers se voient dans la rue aux heures de travail.",
+      "criteres": "Signalé par le fil des personnages : deux conducteurs de moto-taxi seulement à Akwa et neuf maçons sur 620 habitants. Part d'hommes et de femmes par métier, station de moto-taxi plus fournie, un chantier à Akwa. Parts sourcées, ou marquées estimation et réglables dans F2. Aucun métier interdit à personne. Contrôle : ces métiers se voient dans la rue aux heures de travail. [Essai GitHub Godot 4.8 complet, verifier-ville.sh : réussi sur le commit 976a2894debf8b8b797490435e092e9d6db86c66, 0 échec, PR 60.]",
       "issue": null,
       "propose_par": "claude",
       "generation": 1,
@@ -4372,10 +4372,18 @@
           ],
           "raison": "Fichiers annoncés par le fil des habitants",
           "le": "2026-12-27T19:42:55Z"
+        },
+        {
+          "par": "claude",
+          "champs": [
+            "criteres"
+          ],
+          "raison": "Résultat rendu visible hors ligne pour le relecteur",
+          "le": "2026-12-27T21:07:59Z"
         }
       ],
       "sha": "976a2894debf8b8b797490435e092e9d6db86c66",
-      "relecture_depuis": "2026-12-27T20:00:38Z",
+      "relecture_depuis": "2026-12-27T21:07:59Z",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/60",
       "relecteur": "codex"
     },
