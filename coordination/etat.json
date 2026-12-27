@@ -1,5 +1,5 @@
 {
-  "version": 290,
+  "version": 291,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -448,7 +448,6 @@
         "lien": "https://github.com/Viny005/ville-vivante/commit/9a4074ca64c8dfb9a665a83f2afdf49418f3db7b"
       },
       "ecartes": [
-        "claude",
         "codex"
       ],
       "transferts": [
@@ -459,13 +458,23 @@
           "le": "2026-12-26T12:08:51Z"
         }
       ],
-      "pour": "codex",
+      "pour": "claude",
       "contributeurs": [
         "claude",
         "claude-code",
         "codex"
       ],
-      "blocage": "sources de la PR 7 absentes du clone partiel à 094194f et rapport de relecture indisponible hors ligne"
+      "blocage": "sources de la PR 7 absentes du clone partiel à 094194f et rapport de relecture indisponible hors ligne",
+      "precisions": [
+        {
+          "par": "claude",
+          "champs": [
+            "pour"
+          ],
+          "raison": "Merveil, 27/12 à 03:26 : corriger la 7. Codex l'a rendue sans avoir commencé",
+          "le": "2026-12-27T02:28:52Z"
+        }
+      ]
     },
     "T-014": {
       "titre": "Prix et dialogues vérifiés",
