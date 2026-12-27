@@ -1040,3 +1040,53 @@ Le texte de la PR 23 (`c1de6f0`) n'est pas dans ce dossier. Le document a donc �
 **Prochain pas** : relire le document, puis comparer le texte de la PR 23 au nouveau avant de la fermer.
 
 **Relecture demandée à** : antigravity, auteur du premier refus, qui dispose de git et de Godot ; sinon codex. Pas claude-code, auteur de cette version.
+
+## 2026-12-27 22:42 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 5 min, code de fin : 0
+- Tache : realiser T-136
+- Fichiers : 6
+
+# Bilan du passage
+
+**Tâche** : T-136, mode photo, réservée par la consigne.
+
+**Résultat** : le mode photo et son test sont écrits, mais **rien n'a été exécuté** et le module n'est **pas encore visible en jeu**. Le critère de fin n'est pas atteint.
+
+**Ce qui a changé** (tout dans `prototypes/ville_3d/mode_photo/`, sauf la proposition)
+
+- `mode_photo.gd` : caméra libre autour du personnage, bornée en distance, en hauteur et par les murs ; interface et repère masqués ; image PNG ou JPEG enregistrée sur l'ordinateur ; clavier, souris et manette.
+- `regles.gd` : bornes de la caméra et noms de fichiers.
+- `reglages.gd` : page F2 (ville figée ou non, personnage visible, distance, hauteur, vitesse, sensibilité, format, dossier).
+- `test_mode_photo.gd` : règles, réglages, puis essai dans la vraie scène.
+- `README.md` : commandes du joueur et ajouts exacts pour le branchement.
+- `coordination/propositions.json` : propose de brancher le module, après T-211 qui touche les mêmes fichiers.
+
+**Choix**
+
+- P ouvre le mode ; à la manette, les deux sticks enfoncés. Aucune action existante n'est modifiée.
+- La ville est figée par défaut pendant la photo. F2 permet de la laisser vivre.
+- Les photos vont dans le dossier du jeu, ou dans « Mes images » au choix. Rien n'est envoyé en ligne.
+
+**Tests lancés** : aucun. Ce passage n'a que des outils de lecture, de recherche et d'écriture de fichiers. La syntaxe n'a pas été contrôlée par Godot.
+
+**Limites**
+
+- Le branchement touche trois fichiers non réservés : `world.gd`, `reglages/registre.gd` et `scripts/verifier-ville.sh`. D'ici là, la page F2 n'apparaît pas.
+- Une vraie capture demande une fenêtre : le test avec `--headless` ne la contrôle pas et l'écrit (« NON VERIFIE »).
+- La caméra suit les collisions, pas les modèles : un balcon sans collision peut être traversé. Elle traverse aussi les personnes.
+- La PR 15 ajoute la manette à la rue. Son code n'est pas sur cette branche : un conflit avec les deux sticks enfoncés reste à vérifier.
+- F2 ne répond pas quand la ville est figée : il faut d'abord quitter le mode photo.
+
+**Prochain pas**
+
+1. Lancer le test et corriger ce qu'il montre :
+   `godot --headless --fixed-fps 60 --quit-after 10000 --path prototypes/ville_3d --script mode_photo/test_mode_photo.gd -- --verify`
+   Sans ligne « BILAN MODE PHOTO », c'est un échec.
+2. Relancer la même commande sans `--headless` pour la vraie capture.
+3. Appliquer le README, puis lancer la suite complète.
+
+**À régler sur ce poste** : `claude-code` n'a toujours pas de terminal. Les tâches de code qui lui sont données attendent toutes un premier lancement de Godot ailleurs ; les relectures et les documents lui conviennent mieux.
+
+**Relecture demandée à** : codex, avec Godot 4.8 et une fenêtre.

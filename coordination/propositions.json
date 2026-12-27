@@ -1,9 +1,9 @@
 [
   {
-    "titre": "Brancher la boutique et les événements de quartier dans le jeu",
-    "domaine": "architecture",
-    "fichiers": ["prototypes/ville_3d/world.gd", "prototypes/ville_3d/monde_interface.gd", "prototypes/ville_3d/reglages/registre.gd", "scripts/verifier-ville.sh"],
-    "criteres": "Ces deux modules touchent les mêmes quatre fichiers et ne sont pas visibles en jeu. Lancer d'abord evenements/test_evenements.gd et interieurs/test_interieurs.gd seuls et corriger, puis suivre evenements/README.md et interieurs/README.md. Attendu : les deux pages F2 apparaissent, ces deux tests et test_z0_seuil.gd (avec -- --verify --acces-requis) réussissent et sont ajoutés au lanceur, suite complète réussie. À confier à un agent qui lance Godot, après T-128 et T-137",
-    "pour": "claude"
+    "titre": "Brancher le mode photo dans le jeu",
+    "domaine": "rendu",
+    "fichiers": ["prototypes/ville_3d/world.gd", "prototypes/ville_3d/reglages/registre.gd", "scripts/verifier-ville.sh"],
+    "criteres": "Après T-136 et T-211, qui touche les mêmes fichiers. Lancer d'abord mode_photo/test_mode_photo.gd seul, avec puis sans --headless, et corriger. Suivre ensuite mode_photo/README.md. Attendu : la page F2 « Mode photo » apparaît, une vraie capture ne contient aucun texte d'interface, les deux sticks enfoncés n'entrent pas en conflit avec la PR 15, le test est ajouté au lanceur, suite complète réussie. À confier à un agent qui lance Godot",
+    "pour": "codex"
   }
 ]
