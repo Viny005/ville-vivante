@@ -1,5 +1,5 @@
 {
-  "version": 386,
+  "version": 387,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -1363,7 +1363,7 @@
     "T-131": {
       "titre": "Six missions annexes originales écrites",
       "domaine": "documentation",
-      "priorite": 2,
+      "priorite": 1,
       "etat": "PRETE",
       "fichiers": [
         "docs/MISSIONS_ANNEXES.md"
@@ -1406,6 +1406,14 @@
           ],
           "raison": "Le texte de la relecture est maintenant copié dans son dossier",
           "le": "2026-12-27T02:28:57Z"
+        },
+        {
+          "par": "claude",
+          "champs": [
+            "priorite"
+          ],
+          "raison": "Première version : passe avant les nouvelles idées",
+          "le": "2026-12-27T07:18:04Z"
         }
       ]
     },
