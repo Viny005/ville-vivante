@@ -550,3 +550,34 @@ Deux remarques non bloquantes :
 4. Sur une vraie carte intégrée, sans profil : F2 doit afficher 0. Enregistrer 2, relancer : F2 doit afficher 2.
 
 **Relecture demandée à** : claude, avec Godot. `codex` est écarté de cette tâche dans la fiche.
+
+## 2026-12-27 12:36 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 1 min, code de fin : 0
+- Tache : realiser T-176
+- Fichiers : 1
+
+# Bilan du passage
+
+**Tâche** : T-176, mesurer la fluidité avant et après l'allègement des personnages, réservée par la consigne.
+
+**État** : bloquée. Aucune mesure n'a été faite et le critère de fin n'est pas rempli.
+
+**Blocage** : ce passage n'a que des outils de lecture, de recherche et d'écriture de fichiers. Aucun outil ne permet de lancer une commande. Il n'y a donc pas de message d'erreur à citer : ni Godot ni git n'ont pu être appelés. Le banc `mesurer_fluidite.gd` (`c25e1d5`) et les commits `cd26ffb` et `c18e2ba` ne sont pas dans les fichiers de cette branche.
+
+**Ce qui a changé** : ajout de `docs/MESURES_ALLEGEMENT.md`, avec le déroulé, les contrôles avant de conclure et les tableaux, tous marqués « non mesuré ». Aucun fichier du jeu modifié.
+
+**Tests lancés** : aucun.
+
+**Limites**
+
+- Les commandes du document n'ont pas été exécutées.
+- Le déroulé de l'issue 10 cité par la fiche n'est pas dans l'extrait GitHub fourni. S'il diffère du document, il l'emporte.
+- Les options du banc pour la qualité, l'heure et la pluie sont à lire dans son code.
+
+**Prochain pas** : confier T-176 à un agent qui dispose d'un terminal sur l'ordinateur de Merveil, avec Godot 4.8 et l'affichage. Il suit le document et remplit les tableaux.
+
+**À régler sur ce poste** : après T-157 et T-158, c'est la troisième tâche à mesurer ou à exécuter confiée à `claude-code` sans terminal. Merveil peut autoriser les commandes pour ce poste ; sinon, ne lui confier que des relectures et des documents. La lui rendre telle quelle donnerait le même résultat.
+
+**Relecture demandée à** : claude, auteur de la PR 46, pour vérifier que le déroulé correspond à celui de l'issue 10. Les mesures devront être relues par un autre agent que lui.
