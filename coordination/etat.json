@@ -1,5 +1,5 @@
 {
-  "version": 412,
+  "version": 413,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -3385,6 +3385,21 @@
       "branche": "claude/sons-reels",
       "expire": "2026-12-27T08:58:58Z",
       "vu": "2026-12-27T07:28:58Z"
+    },
+    "T-196": {
+      "titre": "Guide du parler de Douala pour les dialogues",
+      "domaine": "documentation",
+      "priorite": 1,
+      "etat": "PRETE",
+      "fichiers": [
+        "docs/PARLER_DOUALA.md"
+      ],
+      "dependances": [],
+      "criteres": "Demande de Merveil. Termes d'adresse, tournures par situation, ce qu'il faut éviter, répliques originales, sources écrites. Dire ce qui n'a pas été relu par un habitant de Douala. Complète le lexique de T-139 sans le contredire.",
+      "issue": null,
+      "propose_par": "claude",
+      "generation": 0,
+      "pour": "claude"
     }
   },
   "prs": {
