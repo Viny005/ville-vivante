@@ -1,5 +1,5 @@
 {
-  "version": 702,
+  "version": 703,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -735,9 +735,9 @@
       "criteres": "Tests Godot et Python réussis, branchement à la rue décrit",
       "dependances": [],
       "generation": 6,
-      "vu": "2026-12-27T23:29:07Z",
+      "vu": "2026-12-27T23:30:25Z",
       "branche": "chatgpt/economie",
-      "reprise": "rien de commence",
+      "reprise": "f00958a03b263660ac2ab61357e1d577f30c36f1 sur chatgpt/economie, demande de ChatGPT, issue 10, commentaire 8132929891",
       "dernier_porteur": "claude-code",
       "precisions": [
         {
@@ -766,7 +766,7 @@
       ],
       "pour": "chatgpt",
       "porteur": "chatgpt",
-      "expire": "2026-12-28T00:59:07Z"
+      "expire": "2026-12-28T01:00:25Z"
     },
     "T-017": {
       "titre": "Ordonnanceur, surveillance et outils gratuits",
