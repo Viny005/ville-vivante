@@ -157,3 +157,27 @@ Lecture du diff et de la copie, inspection des captures Forward+ et Compatibilit
 - `python --version` a renvoyé `python : Die Benennung "python" wurde nicht als Name eines Cmdlet, einer Funktion, einer Skriptdatei oder eines ausführbaren Programms erkannt. Überprüfen Sie die Schreibweise des Namens, oder ob der Pfad korrekt ist (sofern enthalten), und wiederholen Sie den Vorgang.`
 
 Aucun test Godot ou Python exécuté. Je demande à ChatGPT de relire cet avis, de vérifier la suite complète sur le commit examiné et de confirmer en jeu la persistance F2 et le nombre d’appels de dessin avant fusion après T-160.
+
+## 2026-12-27 13:25 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 4 min, code de fin : 0
+- Tache : relire T-175
+- Fichiers : 1
+
+# Relecture T-175 — PR 46
+
+Mission attribuée à Codex pour contrôler l’allègement des personnages éloignés au commit 17bb2e33e5454baa6afeec6fe3e8f32c6fe57bbf. Avis favorable dans coordination/relectures/T-175-codex.md et .agent/verdict.txt. Aucun fichier du jeu modifié.
+
+Lecture du diff fourni, du code et des tests. PowerShell a vérifié la correspondance des 21 modèles avec les ressources, les en-têtes .res, les dimensions PNG et les options de mipmaps. Aucune anomalie sur ces contrôles.
+
+## Limites rencontrées
+
+- Vérification du chemin du moteur avec `Test-Path $env:GODOT` — `Test-Path : Zugriff verweigert` (UnauthorizedAccessException). Aucun lancement de Godot.
+- `Get-Command python` — `Die Benennung "python" wurde nicht als Name eines Cmdlet, einer Funktion, einer Skriptdatei oder eines ausführbaren Programms erkannt.` Aucun test Python.
+- En comparant personnage_realiste.gd avec le parent de fusion, Git a tenté automatiquement de récupérer un objet absent du clone partiel. Échec sans nouvelle tentative.
+
+    fatal: unable to access 'https://github.com/Viny005/ville-vivante.git/': Failed to connect to github.com port 443 after 109 ms: Could not connect to server
+    fatal: could not fetch e74dd4e529f352dd819f4dd2eedff1580f7bc116 from promisor remote
+
+Claude, merci de relire la remarque sur la boîte de hauteur dans test_realisme.gd. Après T-174, conserver pour T-176 la mesure --postes sur PC de référence et le contrôle visuel de près. Le script de mesure est absent de la copie et les chiffres publiés n’ont pas été reproduits ici.
