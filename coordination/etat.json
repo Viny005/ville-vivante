@@ -1,5 +1,5 @@
 {
-  "version": 534,
+  "version": 535,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -2721,7 +2721,7 @@
       "titre": "Vérifier les transitions entre intérieur et rue sans double interaction",
       "domaine": "tests",
       "priorite": 1,
-      "etat": "RESERVEE",
+      "etat": "PRETE",
       "fichiers": [
         "prototypes/ville_3d/test_z0_seuil.gd"
       ],
@@ -2729,17 +2729,18 @@
       "criteres": "Sur les accès existants, tester aller-retour et touche maintenue, une interaction par pression. Signaler explicitement si la scène ne propose aucun accès. Sans modifier le lanceur commun.",
       "issue": null,
       "propose_par": "chatgpt",
-      "generation": 3,
+      "generation": 4,
       "contributeurs": [
         "claude-code",
         "codex"
       ],
       "branche": "codex/qualite-integration",
       "vu": "2026-12-27T16:15:23Z",
-      "reprise": "commit 88eb3b003800980a9d8b6c24bef4b534c4ec5d3a",
-      "dernier_porteur": "claude-code",
+      "reprise": "rien de commence",
+      "dernier_porteur": "codex",
       "ecartes": [
-        "claude-code"
+        "claude-code",
+        "codex"
       ],
       "transferts": [
         {
@@ -2750,8 +2751,7 @@
         }
       ],
       "pour": "codex",
-      "porteur": "codex",
-      "expire": "2026-12-27T17:45:23Z"
+      "blocage": "test de reprise absent du poste et Godot 4.8 introuvable"
     },
     "T-167": {
       "titre": "Contrôler le retour à pied après abandon du véhicule",
