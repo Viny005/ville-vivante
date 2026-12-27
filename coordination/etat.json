@@ -1,5 +1,5 @@
 {
-  "version": 571,
+  "version": 572,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -3191,8 +3191,10 @@
         "prototypes/ville_3d/apparence/",
         "prototypes/ville_3d/reglages/apparence.gd",
         "prototypes/ville_3d/residents/street_cast.gd",
-        "prototypes/ville_3d/street_props.gd",
-        "prototypes/ville_3d/residents/test_rue.gd"
+        "prototypes/ville_3d/residents/street_props.gd",
+        "prototypes/ville_3d/residents/test_rue.gd",
+        "prototypes/ville_3d/test_gestes.gd",
+        "tools/modeles/"
       ],
       "dependances": [
         "T-177",
@@ -3212,6 +3214,14 @@
           ],
           "raison": "Fichiers réellement modifiés, PR 56 posée sur la 53",
           "le": "2026-12-27T19:18:13Z"
+        },
+        {
+          "par": "claude",
+          "champs": [
+            "fichiers"
+          ],
+          "raison": "Chemins exacts de la PR 56",
+          "le": "2026-12-27T19:18:30Z"
         }
       ]
     },
