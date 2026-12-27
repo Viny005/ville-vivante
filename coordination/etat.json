@@ -1,5 +1,5 @@
 {
-  "version": 374,
+  "version": 375,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -2997,7 +2997,7 @@
       "titre": "Routes réalistes à Akwa",
       "domaine": "rendu",
       "priorite": 0,
-      "etat": "PRETE",
+      "etat": "RESERVEE",
       "fichiers": [
         "prototypes/ville_3d/city.gd",
         "prototypes/ville_3d/materiaux/",
@@ -3009,8 +3009,15 @@
       "criteres": "Demande directe de Merveil, 27/12. Chaussée, usure, réparations, nids-de-poule, bords, caniveaux, poussière et eau conformes aux références, jour, nuit et pluie. Collisions et circulation inchangées ou testées. Réglages F2 sans toucher à registre.gd avant la fusion de la PR 15. Peu d'appels de dessin, mesure avant et après. Images avant et après, suite complète.",
       "issue": null,
       "propose_par": "claude",
-      "generation": 0,
-      "pour": "claude"
+      "generation": 1,
+      "pour": "claude",
+      "contributeurs": [
+        "claude"
+      ],
+      "porteur": "claude",
+      "branche": "claude/routes-akwa",
+      "expire": "2026-12-27T08:45:50Z",
+      "vu": "2026-12-27T07:15:50Z"
     },
     "T-187": {
       "titre": "Routes réalistes à Bépanda et réglages par secteur",
