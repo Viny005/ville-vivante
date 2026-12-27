@@ -1,5 +1,5 @@
 {
-  "version": 554,
+  "version": 555,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -555,7 +555,8 @@
       "criteres": "Conflits avec T-005 et T-007 résolus, tests réussis",
       "dependances": [
         "T-005",
-        "T-007"
+        "T-007",
+        "T-175"
       ],
       "generation": 2,
       "issue": "https://github.com/Viny005/ville-vivante/pull/15",
@@ -589,6 +590,14 @@
           ],
           "raison": "Merveil, 27/12 à 03:26 : corriger la 7 puis traiter la 15. Codex ne l'a pas commencée",
           "le": "2026-12-27T04:44:15Z"
+        },
+        {
+          "par": "claude",
+          "champs": [
+            "dependances"
+          ],
+          "raison": "La PR 15 repose sur la 46 (17bb2e3) : fusion après elle, demandé par antigravity",
+          "le": "2026-12-27T18:39:43Z"
         }
       ],
       "contributeurs": [
