@@ -1,5 +1,5 @@
 {
-  "version": 336,
+  "version": 337,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -2689,16 +2689,29 @@
       "fichiers": [
         "prototypes/ville_3d/apparence/",
         "prototypes/ville_3d/test_realisme.gd",
-        "docs/APPARENCE_PERSONNAGES.md"
+        "docs/APPARENCE_PERSONNAGES.md",
+        "prototypes/ville_3d/residents/street_cast.gd",
+        "prototypes/ville_3d/residents/test_rue.gd"
       ],
       "dependances": [
         "T-175"
       ],
-      "criteres": "Plus de reflet clair à la lisière du front sous les cheveux. Costumes de même couleur en Forward+ et en Compatibility. Aucun modèle régénéré, aucun appel de dessin en plus. Images avant et après dans les deux rendus. À commencer après la publication de T-015.",
+      "criteres": "D'abord : deux habitants visibles qui commencent une rencontre se retrouvent au nouvel emplacement (_spot dans street_cast.gd), avec un contrôle dans test_rue.gd. Ensuite : plus de reflet clair à la lisière du front ; costumes de même couleur en Forward+ et en Compatibility. Aucun modèle régénéré, aucun appel de dessin en plus. Images avant et après. À commencer après la publication de T-015.",
       "issue": null,
       "propose_par": "claude",
       "generation": 0,
-      "pour": "claude"
+      "pour": "claude",
+      "precisions": [
+        {
+          "par": "claude",
+          "champs": [
+            "criteres",
+            "fichiers"
+          ],
+          "raison": "Remarque de Codex sur la PR 46, défaut mineur venu de la 7 : corrigé en premier",
+          "le": "2026-12-27T04:47:02Z"
+        }
+      ]
     }
   },
   "prs": {
