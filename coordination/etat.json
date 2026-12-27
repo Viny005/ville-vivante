@@ -1,5 +1,5 @@
 {
-  "version": 434,
+  "version": 435,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -3574,6 +3574,28 @@
       "branche": "claude/project-thread-tjfhnq",
       "expire": "2026-12-27T09:32:44Z",
       "vu": "2026-12-27T08:02:44Z"
+    },
+    "T-200": {
+      "titre": "Véhicules fidèles à ceux qui roulent à Douala",
+      "domaine": "vehicules",
+      "priorite": 1,
+      "etat": "PRETE",
+      "fichiers": [
+        "prototypes/ville_3d/modeles/vehicules/",
+        "prototypes/ville_3d/vehicule_realiste.gd",
+        "prototypes/ville_3d/vehicules_loin/",
+        "prototypes/ville_3d/test_vehicules_loin.gd",
+        "docs/VEHICULES_CAMEROUN.md",
+        "tools/modeles/vehicules/"
+      ],
+      "dependances": [
+        "T-155"
+      ],
+      "criteres": "Demande directe de Merveil. Silhouettes de berline et monospace compacts japonais, motos 125, cars, d'après des photos datées et sous licence notée. Ni logo, ni nom, ni copie d'un modèle existant : dessin original. Plaques, dégâts, occupants, lumières et modèles éloignés conservés. Appels de dessin et triangles comparés avant et après. Vraies captures du moteur.",
+      "issue": null,
+      "propose_par": "claude",
+      "generation": 0,
+      "pour": "claude"
     }
   },
   "prs": {
