@@ -1,5 +1,5 @@
 {
-  "version": 404,
+  "version": 405,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -3285,7 +3285,7 @@
       "titre": "Tenues portées à Douala, différentes d'une personne à l'autre",
       "domaine": "habitants",
       "priorite": 0,
-      "etat": "PRETE",
+      "etat": "RESERVEE",
       "fichiers": [
         "prototypes/ville_3d/apparence/",
         "prototypes/ville_3d/modeles/vetements/",
@@ -3299,8 +3299,15 @@
       "criteres": "PREMIÈRE VERSION, demande directe de Merveil. Tenues réellement portées à Douala selon l'âge, le métier, le jour et l'occasion, avec sources. Dans une même vue de rue, pas deux passants proches avec la même tenue. Aucune marque réelle, aucun cliché. Réglable dans F2. Exemples montrés à Merveil. Fluidité non dégradée.",
       "issue": null,
       "propose_par": "claude",
-      "generation": 0,
-      "pour": "claude"
+      "generation": 1,
+      "pour": "claude",
+      "contributeurs": [
+        "claude"
+      ],
+      "porteur": "claude",
+      "branche": "claude/tenues-douala",
+      "expire": "2026-12-27T08:51:46Z",
+      "vu": "2026-12-27T07:21:46Z"
     },
     "T-194": {
       "titre": "Enseignes, étals et marché de rue à Akwa",
