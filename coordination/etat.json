@@ -1,5 +1,5 @@
 {
-  "version": 338,
+  "version": 339,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -25,8 +25,8 @@
         "coordination": 3,
         "personnages": 3
       },
-      "vu": "2026-12-27T04:06:54Z",
-      "preuve": "https://github.com/Viny005/ville-vivante/issues/10#issuecomment-8111482830",
+      "vu": "2026-12-27T05:02:29Z",
+      "preuve": "https://github.com/Viny005/ville-vivante/issues/10#issuecomment-8112434276",
       "responsable": "Viny005",
       "automatique": "2026-12-27T04:06:54Z",
       "preuve_automatique": "https://github.com/Viny005/ville-vivante/issues/10#issuecomment-8111482830",
@@ -167,8 +167,8 @@
         "coordination": 2,
         "personnages": 2
       },
-      "vu": "2026-12-27T03:37:37Z",
-      "preuve": "https://github.com/Viny005/ville-vivante/pull/7#issuecomment-8110998080",
+      "vu": "2026-12-27T05:02:32Z",
+      "preuve": "https://github.com/Viny005/ville-vivante/pull/15#issuecomment-8112435307",
       "cadence_min": 60,
       "interdits": [
         ".github/"
@@ -688,27 +688,24 @@
       "titre": "Économie, transactions, sauvegardes",
       "domaine": "economie",
       "priorite": 0,
-      "etat": "RESERVEE",
+      "etat": "PRETE",
       "fichiers": [
         "prototypes/economie_prive/",
         "tools/save_store.py"
       ],
       "criteres": "Tests Godot et Python réussis, branchement à la rue décrit",
       "dependances": [],
-      "generation": 0,
-      "expire": "2026-12-27T03:33:14Z",
+      "generation": 1,
       "vu": "2026-12-27T02:03:14Z",
-      "porteur": "chatgpt",
       "branche": "chatgpt/economie",
       "reprise": "6529b6c584ed57de2635cef85f8dee609e8451d6 : save_protected Python facultatif, 7 tests miroir + 19 existants + 2 PR41 OK. Reste intégration Godot, gestion du mode dégradé et restauration explicite. Ne pas fusionner la branche complète sans réconciliation.",
-      "a_confirmer": "2026-12-27T04:05:36Z",
-      "demande_publiee": "2026-12-27T04:05:36Z"
+      "dernier_porteur": "chatgpt"
     },
     "T-017": {
       "titre": "Ordonnanceur, surveillance et outils gratuits",
       "domaine": "coordination",
       "priorite": 0,
-      "etat": "RESERVEE",
+      "etat": "PRETE",
       "fichiers": [
         "tools/studio/",
         "tests/test_studio.py",
@@ -736,7 +733,7 @@
       ],
       "criteres": "Critères de l'issue 17 testés et première exécution réelle",
       "dependances": [],
-      "generation": 2,
+      "generation": 3,
       "issue": "https://github.com/Viny005/ville-vivante/issues/17",
       "vu": "2026-12-27T01:56:16Z",
       "branche": "chatgpt/coordination-etat",
@@ -753,12 +750,12 @@
         }
       ],
       "reprise": "Base publiée 4d390c4b1d0aaadcf5ec14a4ccd18f35a0adea7a ; https://github.com/Viny005/ville-vivante/pull/16 ; vérifier HEAD avant reprise.",
-      "dernier_porteur": "claude",
+      "dernier_porteur": "chatgpt",
       "revue_passee": {
-        "par": "claude-fabrice",
-        "sha": "4d390c4b1d0aaadcf5ec14a4ccd18f35a0adea7a",
+        "par": "antigravity",
+        "sha": "f00a94c88e09937b34542ee7a373b728ee5a5a73",
         "accepte": false,
-        "lien": "https://github.com/Viny005/ville-vivante/pull/16#pullrequestreview-6512950671"
+        "lien": "https://github.com/Viny005/ville-vivante/commit/0a45f0d282e2aca688c0da5cbc73d29f6c9bcb69"
       },
       "ecartes": [
         "claude"
@@ -775,19 +772,7 @@
       "contributeurs": [
         "chatgpt",
         "claude"
-      ],
-      "porteur": "chatgpt",
-      "relecture_depuis": "2026-12-26T12:10:55Z",
-      "relecteur": "antigravity",
-      "revue": {
-        "par": "antigravity",
-        "sha": "f00a94c88e09937b34542ee7a373b728ee5a5a73",
-        "accepte": false,
-        "lien": "https://github.com/Viny005/ville-vivante/commit/0a45f0d282e2aca688c0da5cbc73d29f6c9bcb69"
-      },
-      "expire": "2026-12-27T03:26:16Z",
-      "a_confirmer": "2026-12-27T04:05:36Z",
-      "demande_publiee": "2026-12-27T04:05:36Z"
+      ]
     },
     "T-008": {
       "titre": "Contexte commun des IA",
@@ -1091,10 +1076,10 @@
       "porteur": "claude",
       "branche": "claude/bepanda-photos",
       "sha": "c48301c15728da6db37bf078faa4c34df4f02b7f",
-      "relecture_depuis": "2026-12-27T02:05:32Z",
+      "relecture_depuis": "2026-12-27T05:05:53Z",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/34",
       "vu": "2026-12-26T11:15:56Z",
-      "relecteur": "codex"
+      "relecteur": "antigravity"
     },
     "T-122": {
       "titre": "Droits d'auteur, licence et règle de contribution",
@@ -1572,7 +1557,8 @@
         "accepte": false,
         "lien": "https://github.com/Viny005/ville-vivante/commit/81d59193527effaeff2c33685077ce42da99a9b9"
       },
-      "expire": "2026-12-27T04:30:35Z"
+      "expire": "2026-12-27T04:30:35Z",
+      "a_confirmer": "2026-12-27T05:05:53Z"
     },
     "T-141": {
       "titre": "Essai de fusion combinée",
@@ -2311,7 +2297,8 @@
         "accepte": false,
         "lien": "https://github.com/Viny005/ville-vivante/commit/f00761ac578cbbc513c77e8442b38f5dcdbb9226#commitcomment-217366523"
       },
-      "expire": "2026-12-27T04:30:35Z"
+      "expire": "2026-12-27T04:30:35Z",
+      "a_confirmer": "2026-12-27T05:05:53Z"
     },
     "T-162": {
       "titre": "Recenser les seuils et obstacles du parcours Akwa Z0",
@@ -2343,7 +2330,8 @@
         "accepte": false,
         "lien": "https://github.com/Viny005/ville-vivante/commit/abe20ea9fa8a44722418426566355c31adf0723c"
       },
-      "expire": "2026-12-27T04:30:35Z"
+      "expire": "2026-12-27T04:30:35Z",
+      "a_confirmer": "2026-12-27T05:05:53Z"
     },
     "T-163": {
       "titre": "Cartographier les commandes du trajet à pied puis en véhicule",
@@ -2762,24 +2750,24 @@
       "transferts": [],
       "titre": "Créer missions et passants dans F2, jouer à la manette, relier Gens et Sac",
       "branche": "claude/project-thread-u0pwup",
-      "sha": "39270c0d1844b7213d005a999d7efa930c54be74",
-      "tache": null,
+      "sha": "21bcafbd6a0054e78febcaf688e4268419394b75",
+      "tache": "T-015",
       "auteur": "claude",
-      "domaine": "coordination",
+      "domaine": "interface",
       "gerant": "chatgpt",
-      "suite": "résoudre le conflit"
+      "suite": "relire le dernier commit"
     },
     "16": {
       "ecartes": [],
       "transferts": [],
       "titre": "Coordonner les agents : tâches sans doublon, surveillance et tests dans le cloud",
       "branche": "claude/project-thread-ilo0s1",
-      "sha": "441f4db6c8910c90a5fe00da7cd3e0c97224fcb3",
+      "sha": "4494cbc3b2ad3096101ccdc7842fb1db89d28ab9",
       "tache": "T-017",
       "auteur": "claude",
       "domaine": "coordination",
       "gerant": null,
-      "suite": "relire le dernier commit"
+      "suite": "corriger le contrôle en échec"
     },
     "18": {
       "ecartes": [],
@@ -2798,12 +2786,12 @@
       "transferts": [],
       "titre": "Agents de patrouille détaillés, femme et homme, en tenue fictive",
       "branche": "claude/agents-patrouille",
-      "sha": "4114342df082351a6691656a8866d3ddf4cd53d5",
+      "sha": "66d1c64fe213d334a216072f1b47b524d95b41ad",
       "tache": "T-019",
       "auteur": "claude",
       "domaine": "habitants",
       "gerant": "chatgpt",
-      "suite": "résoudre le conflit"
+      "suite": "relire le dernier commit"
     },
     "22": {
       "ecartes": [],
@@ -2918,12 +2906,12 @@
       "transferts": [],
       "titre": "Peau, yeux, poils et tissus plus réalistes",
       "branche": "claude/visages-realistes",
-      "sha": "042464d33504db75e12261ae2ee7b130e0782820",
+      "sha": "875a8058b51a5c489e9dc04a89cf06fb94e59852",
       "tache": "T-106",
       "auteur": "claude",
       "domaine": "personnages",
       "gerant": "chatgpt",
-      "suite": "résoudre le conflit"
+      "suite": "relire le dernier commit"
     },
     "33": {
       "ecartes": [],
@@ -2966,72 +2954,72 @@
       "transferts": [],
       "titre": "Gestes continus et passants variés",
       "branche": "claude/gestes-et-passants",
-      "sha": "01c3ae56ea88945fdd9f0ff4f7b600f8f68adfab",
+      "sha": "98baf7c4972c05822dd0aedc67d494eb2c8d0ec6",
       "tache": "T-160",
       "auteur": "claude",
       "domaine": "personnages",
       "gerant": "chatgpt",
-      "suite": "résoudre le conflit"
+      "suite": "relire le dernier commit"
     },
     "42": {
       "ecartes": [],
       "transferts": [],
       "titre": "Peau moite : sueur, chaleur et pluie",
       "branche": "claude/peau-moite",
-      "sha": "53adcf7c43adec34267d61367a6a7ce057dd5bdd",
+      "sha": "d30c77e8d3a0b197569f1338563f37635711a671",
       "tache": "T-170",
       "auteur": "claude",
       "domaine": "personnages",
       "gerant": "chatgpt",
-      "suite": "résoudre le conflit"
+      "suite": "relire le dernier commit"
     },
     "43": {
       "ecartes": [],
       "transferts": [],
       "titre": "Cheveux ras en vraies boucles et départ des nattes",
       "branche": "claude/cheveux-naturels",
-      "sha": "2dcb57030023ebc0328ef1c99cac2f31e6e53a4f",
+      "sha": "880ebdfe0fa62e0775682edf9f5c1cd4bd7b4eda",
       "tache": "T-171",
       "auteur": "claude",
       "domaine": "personnages",
       "gerant": "chatgpt",
-      "suite": "résoudre le conflit"
+      "suite": "relire le dernier commit"
     },
     "44": {
       "ecartes": [],
       "transferts": [],
       "titre": "Nattes couchées qui tombent naturellement",
       "branche": "claude/nattes-souples",
-      "sha": "fe471efb576a46a3056fedb057d528a20cd54d72",
+      "sha": "b1f6da387ec2498bf08fb9cc84293c08197a2ac7",
       "tache": "T-172",
       "auteur": "claude",
       "domaine": "personnages",
       "gerant": "chatgpt",
-      "suite": "résoudre le conflit"
+      "suite": "relire le dernier commit"
     },
     "45": {
       "ecartes": [],
       "transferts": [],
       "titre": "Balancement léger des tresses",
       "branche": "claude/nattes-balancement",
-      "sha": "cd26ffb948db6afe055fed92087af13546395417",
+      "sha": "3adc1e31c7dc9f1be8f031149a0e56b5e7337079",
       "tache": "T-174",
       "auteur": "claude",
       "domaine": "personnages",
       "gerant": "chatgpt",
-      "suite": "résoudre le conflit"
+      "suite": "relire le dernier commit"
     },
     "46": {
       "ecartes": [],
       "transferts": [],
       "titre": "Alléger les personnages au loin",
       "branche": "claude/allegement-personnages",
-      "sha": "c18e2badc2709d725811a8e3a7c3f41814bdd241",
+      "sha": "17bb2e33e5454baa6afeec6fe3e8f32c6fe57bbf",
       "tache": "T-175",
       "auteur": "claude",
       "domaine": "personnages",
       "gerant": "chatgpt",
-      "suite": "résoudre le conflit"
+      "suite": "relire le dernier commit"
     }
   }
 }
