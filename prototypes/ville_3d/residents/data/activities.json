@@ -58,6 +58,7 @@
     "repetition_chorale": {"nom": "répète avec la chorale", "animation": "stand_sing_clap", "pose": "attendre", "dehors": false, "dispo": 0},
     "trajet": {"nom": "est en chemin", "animation": "walk_brisk", "pose": "aucune", "dehors": true, "dispo": 1, "pluie": "trajet_pluie"},
     "trajet_pluie": {"nom": "se presse sous la pluie", "animation": "walk_cover_head", "pose": "proteger", "dehors": true, "dispo": 0},
+    "trajet_parapluie": {"nom": "marche sous un parapluie", "animation": "walk_umbrella", "pose": "parapluie", "dehors": true, "dispo": 1},
     "couvrir_marchandise": {"nom": "protège sa marchandise", "animation": "cover_goods_tarp", "pose": "travail", "dehors": true, "dispo": 1},
     "attendre_eclaircie": {"nom": "attend que la pluie passe", "animation": "shelter_idle", "pose": "attendre", "dehors": true, "dispo": 2},
     "abriter": {"nom": "s'abrite", "animation": "shelter_idle", "pose": "attendre", "dehors": true, "dispo": 2},

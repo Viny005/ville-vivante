@@ -309,7 +309,7 @@ func _champ(parent: Control, c: Dictionary, valeur: Variant, portee: Array) -> C
 func _champs(parent: Control, champs: Array, valeurs: Dictionary, portee: Array = []) -> Callable:
     var lire := {}
     for c in champs:
-        lire[c.id] = _champ(parent,c,valeurs[c.id],portee+[lire])
+        lire[c.id] = _champ(parent,c,valeurs.get(c.id,c.get("defaut")),portee+[lire])
     return func():
         var res := {}
         for id in lire:
@@ -679,7 +679,7 @@ func _populate_visuals() -> void:
     visual_fields["people"] = _flag(form,"Personnages détaillés",visuals.people)
     visual_fields["vehicles"] = _flag(form,"Véhicules détaillés",visuals.vehicles)
     visual_fields["drivers"] = _flag(form,"Conducteurs visibles",visuals.drivers)
-    visual_fields["distance"] = _number(form,"Distance d'affichage des modèles détaillés (m)",visuals.distance,0,150)
+    visual_fields["distance"] = _number(form,"Distance d'affichage des véhicules détaillés (m)",visuals.distance,0,150)
     visual_fields["glass_threshold"] = _number(form,"Dégâts avant bris des vitres (%)",visuals.glass_threshold*100.0,10,100)
     visual_fields["protagonists"] = []
     for i in visuals.protagonists.size():

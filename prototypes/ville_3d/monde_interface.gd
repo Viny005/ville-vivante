@@ -201,8 +201,9 @@ func read_actions() -> void:
         return
     var salue := Input.is_action_just_pressed("greet")
     var voisin := _voisin() if salue else ""
-    pedestrians.last_social_outcome = "none"
-    residents.last_social_outcome = "none"
+    if salue:
+        pedestrians.last_social_outcome = "none"
+        residents.last_social_outcome = "none"
     super()
     if salue and not voisin.is_empty():
         var issue: String = pedestrians.last_social_outcome if voisin.begins_with("p:") else residents.last_social_outcome
@@ -215,12 +216,12 @@ func _jour() -> int:
 
 ## Clé de la personne à qui l'on parlerait maintenant.
 func _voisin() -> String:
-    var p := actor().global_position
-    var corps = pedestrians.nearest(p,2.2)
-    if corps!=null:
+    var corps := person_nearby()
+    if corps==null or patrol.people.has(corps):
+        return ""   # un agent en patrouille ne devient pas une connaissance
+    if pedestrians.people.has(corps):
         return "p:"+str(pedestrians.par_id.find_key(corps))
-    corps = residents.nearest(p,2.2)
-    return "" if corps==null else "h:%d" % residents.resident_of(corps)
+    return "h:%d" % residents.resident_of(corps)
 
 func _corps(cle: String) -> Node3D:
     if cle.begins_with("p:"):
@@ -242,7 +243,8 @@ func action_use() -> void:
             if corps!=null:
                 pedestrians.begin_callout(corps,actor().global_position,4.0)
         mission.replique = {}
-        if mission.stage=="choice":
+        # Une mission créée montre ses réponses ; « Je suis devant » laisse ouvrir le téléphone.
+        if mission.stage=="choice" and "parcours" in mission:
             phone_open = true
     elif not phone_open:
         var id: String = inventaire.ramasser(player_index,actor().global_position)
@@ -436,9 +438,7 @@ func _rencontre(donnees: Dictionary, p: Vector3) -> void:
         donnees.sous_titre = {"qui":parole.get_slice(" : ",0),"texte":parole.substr(parole.find(" : ")+3)}
     elif not parole.is_empty():
         donnees.sous_titre = {"qui":"","texte":parole}
-    var proche = pedestrians.nearest(p,2.2)
-    if proche==null:
-        proche = residents.nearest(p,2.2)
+    var proche := person_nearby()
     if proche!=null and proche!=_interlocuteur() and social_time<=0.0 and not camera.is_position_behind(proche.global_position):
         donnees.actions.append({"touche":"G","verbe":"Saluer "+str(proche.identity),"ecran":_ecran(proche.global_position+Vector3(.3,1.7,0))})
 

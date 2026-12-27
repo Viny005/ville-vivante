@@ -75,7 +75,7 @@ L'atelier F2 construit maintenant ses pages à partir de fichiers de données, `
 
 | Page | Ce que l'on crée | Limite |
 |---|---|---|
-| Passants et conversations | personnes (nom, apparence, trottoir, trajet, réponse) et conversations à deux | 24 personnes, 8 conversations |
+| Passants et conversations | personnes (nom, apparence, bassine, trottoir, trajet, réponse) et conversations à deux (attitude, lieu, phrases) | 24 personnes, 8 conversations |
 | Missions créées | appel, conditions, étapes, réponses, objets reçus ou remis, récompense | 24 missions, 10 étapes, 3 réponses par étape |
 | Sac et objets | objets portés ou posés dans la rue, poids, limites du sac | 40 objets, 11 par sac |
 | Relations avec les gens | ce qui rapproche, seuils, oubli | |

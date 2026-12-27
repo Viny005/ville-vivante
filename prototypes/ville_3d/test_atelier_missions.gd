@@ -155,7 +155,13 @@ func passants() -> void:
     await edit(func(d):
         d.modules.passants.personnes[-1].debut = -8.0
         d.modules.passants.conversations[0].a = "ligne_11")
-    check(rose.geste_continu==&"Conversation" and p.conversations[0].a==rose and rose.position.x>0,"elle prend part à une conversation")
+    var marcel = p.par_id.marcel
+    check(rose.geste_continu==&"Negociation" and p.conversations[0].a==rose and rose.position.x>0,"elle prend part à une conversation, dans l'attitude réglée")
+    check(rose.interlocuteur==marcel and marcel.interlocuteur==rose and p.par_id.sylvie.interlocuteur==null,"chacun regarde la personne à qui il parle")
+    await edit(func(d):
+        d.modules.passants.conversations[0].pose = "assis"
+        d.modules.passants.personnes[-1].bassine = true)
+    check(rose.geste_continu==&"Assis" and marcel.geste_continu==&"Assis" and rose.porte_charge,"attitude et bassine changent sans recréer la personne")
     check(p.walker_states.any(func(e): return e.id=="sylvie") and p.par_id.sylvie.geste_continu==&"Repos","la personne remplacée reprend sa marche")
     await frames(30)
 
@@ -292,6 +298,11 @@ func gens() -> void:
         if world.relations.connus[0].has("p:claudine"):
             break
     check(world.relations.lien(0,"p:claudine",world._jour())==1,"saluer fait connaissance")
+    world.patrol._enter(world.actor().position)
+    var agent: CharacterBody3D = world.patrol.people[0]
+    agent.global_position = world.actor().global_position+Vector3(0,0,.3)
+    check(world.person_nearby()==agent and world._voisin().is_empty(),"un agent en patrouille se salue sans devenir une connaissance")
+    world.patrol._leave(world.patrol.agents[0])
     world.relations.noter(0,"p:claudine","salut",world._jour())
     check(world.relations.connus[0]["p:claudine"].faits.size()==1,"un seul salut compte par jour")
     var id: int = world.residents.cast.keys()[0]

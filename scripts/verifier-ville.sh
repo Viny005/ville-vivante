@@ -22,6 +22,7 @@ python -m tools.akwa
 node --test prototypes/akwa/tests/mission.test.js
 run_godot --headless --editor --path prototypes/ville_3d --import --quit
 run_godot --headless --path prototypes/ville_3d --script verify.gd -- --verify
+run_godot --headless --fixed-fps 60 --path prototypes/ville_3d --script test_parcours_joueur.gd -- --verify
 run_godot --headless --path prototypes/ville_3d --script test_pedestrians.gd
 run_godot --headless --path prototypes/ville_3d --script test_city_conditions.gd
 run_godot --headless --path prototypes/ville_3d --script test_traffic.gd
@@ -29,6 +30,7 @@ run_godot --headless --path prototypes/ville_3d --script test_incidents.gd
 run_godot --headless --path prototypes/ville_3d --script test_encounters.gd -- --verify
 run_godot --headless --path prototypes/ville_3d --script test_config.gd -- --verify
 run_godot --headless --path prototypes/ville_3d --script test_weather.gd -- --verify
+run_godot --headless --path prototypes/ville_3d --script sons/test_sons.gd -- --verify
 run_godot --headless --path prototypes/ville_3d --script test_rendu.gd -- --verify
 run_godot --headless --editor --path prototypes/banc_rendu --import --quit
 run_godot --headless --path prototypes/banc_rendu --script test_banc.gd
@@ -36,6 +38,7 @@ run_godot --headless --path prototypes/ville_3d --script test_architecture.gd --
 run_godot --headless --path prototypes/ville_3d --script test_realisme.gd -- --verify
 run_godot --headless --path prototypes/ville_3d --script residents/test_residents.gd -- --verify
 run_godot --headless --path prototypes/ville_3d --script residents/test_tarifs.gd
+run_godot --headless --path prototypes/ville_3d --script residents/test_rue.gd -- --verify
 run_godot --headless --path prototypes/ville_3d --script test_atelier.gd -- --verify
 run_godot --headless --path prototypes/ville_3d --script test_atelier_missions.gd -- --verify
 run_godot --headless --path prototypes/ville_3d --script interface/test_interface.gd
