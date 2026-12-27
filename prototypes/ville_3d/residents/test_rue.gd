@@ -239,12 +239,19 @@ func friends_in_street() -> void:
     check(cast.cast[pair[0]].reaction == "discuter" and cast.cast[pair[1]].reste > 0.0, "deux proches s'arrêtent en se croisant")
     var first: String = cast.last_line
     cast.last_line = ""
+    var reply: Dictionary = cast._answer.duplicate()
     cast._talk(4.0)
     check(cast.sim.resident(pair[1]).prenom in first and cast.last_line.begins_with(cast.sim.resident(pair[1]).prenom), "l'échange s'entend : « %s » puis « %s »" % [first, cast.last_line])
     cast.cast[pair[0]].reste = 0.0
     cast.cast[pair[1]].reste = 0.0
     cast._talk(.02)
     check(cast.cast[pair[0]].reste == 0.0, "ils ne recommencent pas aussitôt")
+    cast.last_line = ""
+    cast._answer = reply.merged({"reste":0.0}, true)
+    cast._listener = b.global_position+Vector3(0, 0, cast.HEARING+1.0)
+    cast._talk(.02)
+    check(cast.last_line == "" and cast._answer.is_empty(), "la réponse ne s'entend plus si le joueur s'est éloigné")
+    cast._listener = player.global_position
     # Ensemble à une table : côte à côte et face à face.
     for i in 2:
         var state: Dictionary = cast._present[pair[i]]

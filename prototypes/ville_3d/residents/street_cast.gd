@@ -463,7 +463,8 @@ func _talk(delta: float) -> void:
     if not _answer.is_empty():
         _answer.reste -= delta
         if _answer.reste <= 0.0:
-            if cast.has(_answer.id):
+            # Le joueur a pu s'éloigner depuis la première phrase.
+            if cast.has(_answer.id) and _flat(cast[_answer.id].body.global_position, _listener) <= HEARING:
                 _say(_answer.id, _answer.texte)
             _answer = {}
     for key in _pairs.keys():
