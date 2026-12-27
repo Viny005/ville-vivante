@@ -36,6 +36,7 @@ run_godot --headless --path prototypes/ville_3d --script sons/test_sons.gd -- --
 run_godot --headless --path prototypes/ville_3d --script ambiances/test_ambiances.gd -- --verify
 run_godot --headless --path prototypes/ville_3d --script test_rendu.gd -- --verify
 run_godot --headless --path prototypes/ville_3d --script test_routes.gd -- --verify
+run_godot --headless --path prototypes/ville_3d --script test_marche.gd -- --verify
 run_godot --headless --editor --path prototypes/banc_rendu --import --quit
 run_godot --headless --path prototypes/banc_rendu --script test_banc.gd
 run_godot --headless --path prototypes/ville_3d --script test_architecture.gd -- --verify
