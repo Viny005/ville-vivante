@@ -1,5 +1,5 @@
 {
-  "version": 272,
+  "version": 273,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -25,8 +25,8 @@
         "coordination": 3,
         "personnages": 3
       },
-      "vu": "2026-12-26T04:50:37Z",
-      "preuve": "https://github.com/Viny005/ville-vivante/pull/30#issuecomment-8084906607",
+      "vu": "2026-12-27T02:00:59Z",
+      "preuve": "https://github.com/Viny005/ville-vivante/pull/32#issuecomment-8109271046",
       "responsable": "Viny005",
       "automatique": "2026-12-26T02:08:02Z",
       "preuve_automatique": "https://github.com/Viny005/ville-vivante/issues/10#issuecomment-8082086503",
@@ -106,8 +106,7 @@
       "vu": "2026-12-27T02:00:24Z",
       "preuve": "https://github.com/Viny005/ville-vivante/commit/dcbff287c3ec7db218f9630fb084dd2324ba76bd",
       "automatique": "2026-12-27T02:00:24Z",
-      "preuve_automatique": "https://github.com/Viny005/ville-vivante/commit/dcbff287c3ec7db218f9630fb084dd2324ba76bd",
-      "quota_jusqua": "2026-12-27T01:02:00Z"
+      "preuve_automatique": "https://github.com/Viny005/ville-vivante/commit/dcbff287c3ec7db218f9630fb084dd2324ba76bd"
     },
     "chatgpt": {
       "nom": "ChatGPT",
@@ -132,8 +131,8 @@
         "coordination": 3,
         "personnages": 2
       },
-      "vu": "2026-12-26T12:14:53Z",
-      "preuve": "https://github.com/Viny005/ville-vivante/pull/34#issuecomment-8092679074",
+      "vu": "2026-12-27T01:58:08Z",
+      "preuve": "https://github.com/Viny005/ville-vivante/pull/37#issuecomment-8109208032",
       "responsable": "Viny005",
       "resultats": {
         "coordination": {
@@ -177,8 +176,7 @@
       "responsable": "Viny005",
       "fusionne": false,
       "automatique": "2026-12-26T19:28:48Z",
-      "preuve_automatique": "https://github.com/Viny005/ville-vivante/commit/2c78c6f43137ab5e3d8145a18346ccfd35ef8cb0",
-      "quota_jusqua": "2026-12-26T23:17:00Z"
+      "preuve_automatique": "https://github.com/Viny005/ville-vivante/commit/2c78c6f43137ab5e3d8145a18346ccfd35ef8cb0"
     },
     "antigravity": {
       "nom": "Antigravity",
@@ -1055,10 +1053,10 @@
       "porteur": "claude",
       "branche": "claude/bepanda-photos",
       "sha": "c48301c15728da6db37bf078faa4c34df4f02b7f",
-      "relecture_depuis": "2026-12-26T11:15:56Z",
+      "relecture_depuis": "2026-12-27T02:05:32Z",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/34",
       "vu": "2026-12-26T11:15:56Z",
-      "relecteur": "chatgpt"
+      "relecteur": "codex"
     },
     "T-122": {
       "titre": "Droits d'auteur, licence et règle de contribution",
@@ -1306,9 +1304,9 @@
       "branche": "copilot/missions-annexes",
       "vu": "2026-12-26T19:51:38Z",
       "sha": "88a9cd26522f1611d1d752ec0200b38f0347d81f",
-      "relecture_depuis": "2026-12-26T19:51:38Z",
+      "relecture_depuis": "2026-12-27T02:05:32Z",
       "preuve": "https://github.com/Viny005/ville-vivante/commit/88a9cd26522f1611d1d752ec0200b38f0347d81f",
-      "relecteur": "antigravity",
+      "relecteur": "claude",
       "revue": {
         "par": "claude-code",
         "sha": "0ffde670c08b1109dc3e55bec7fb041e2ee43e07",
@@ -1507,9 +1505,9 @@
       "branche": "devin/local",
       "vu": "2026-12-26T02:21:21Z",
       "sha": "689e567c64210dee8241948d5b40f8b6af12bbf5",
-      "relecture_depuis": "2026-12-26T12:10:55Z",
+      "relecture_depuis": "2026-12-27T02:05:32Z",
       "preuve": "https://github.com/Viny005/ville-vivante/commit/689e567c64210dee8241948d5b40f8b6af12bbf5",
-      "relecteur": "chatgpt"
+      "relecteur": "claude-code"
     },
     "T-141": {
       "titre": "Essai de fusion combinée",
@@ -1554,8 +1552,8 @@
       ],
       "pour": "chatgpt",
       "porteur": "chatgpt",
-      "relecture_depuis": "2026-12-26T12:12:15Z",
-      "relecteur": "antigravity"
+      "relecture_depuis": "2026-12-27T02:05:32Z",
+      "relecteur": "claude"
     },
     "T-142": {
       "titre": "Sommaire des guides",
@@ -2174,10 +2172,10 @@
       "porteur": "claude",
       "branche": "claude/gestes-et-passants",
       "sha": "664a7ce70fca7429a354b9430a77743e4e2e577e",
-      "relecture_depuis": "2026-12-26T12:10:55Z",
+      "relecture_depuis": "2026-12-27T02:05:32Z",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/38",
       "vu": "2026-12-26T04:55:01Z",
-      "relecteur": "chatgpt"
+      "relecteur": "antigravity"
     },
     "T-161": {
       "titre": "Décrire la reprise après interruption de quota",
@@ -2326,6 +2324,42 @@
       "propose_par": "chatgpt",
       "generation": 0,
       "pour": "claude"
+    },
+    "T-168": {
+      "titre": "Joindre le texte du dernier refus à la consigne du porteur",
+      "domaine": "coordination",
+      "priorite": 2,
+      "etat": "PRETE",
+      "fichiers": [
+        "coordination/ORDONNANCEUR.md"
+      ],
+      "dependances": [],
+      "criteres": "Quand une tâche refusée est relancée, la consigne du porteur contient le texte complet de la dernière relecture ; chaque verdict est enregistré avec le commit relu, et un commit déjà refusé n'est pas redonné à relire. Vérifier avec T-131 : le refus de 0ffde67 (publication 3b4dca3) apparaît dans sa fiche et ses sept corrections dans la prochaine consigne. Lister les fichiers de l'ordonnanceur à modifier avant de commencer",
+      "issue": null,
+      "propose_par": "claude-code",
+      "generation": 0,
+      "pour": "claude"
+    },
+    "T-169": {
+      "titre": "Accessibilité : contraste des paragraphes, mise en page à l'échelle, carnet et persistance des réglages",
+      "domaine": "interface",
+      "priorite": 2,
+      "etat": "PRETE",
+      "fichiers": [
+        "prototypes/ville_3d/interface/style.gd",
+        "prototypes/ville_3d/interface/composants/affichage.gd",
+        "prototypes/ville_3d/interface/ecrans/reglages.gd",
+        "prototypes/ville_3d/interface/ecrans/page_carnet.gd",
+        "prototypes/ville_3d/interface/etat.gd",
+        "prototypes/ville_3d/monde_interface.gd",
+        "prototypes/ville_3d/interface/demo.gd"
+      ],
+      "dependances": [],
+      "criteres": "C1-C5 de docs/ACCESSIBILITE.md : paragraphe() honore contraste_fort sur les trois appels de rue, mise en page calculée depuis VV.echelle_texte sans chevauchement Répondre/Décliner, viewport du téléphone proportionnel, page_carnet ne remet plus echelle_texte à 1.0, etat.valeurs.reglages persisté dans user:// et relu via Reglages.appliquer() ; demo.gd gagne les situations sous-titre et rencontre ; captures demo.gd -- --capture <dossier> aux trois échelles",
+      "issue": null,
+      "propose_par": "devin",
+      "generation": 0,
+      "pour": "claude-code"
     }
   },
   "prs": {
@@ -2394,7 +2428,7 @@
       "transferts": [],
       "titre": "Coordonner les agents : tâches sans doublon, surveillance et tests dans le cloud",
       "branche": "claude/project-thread-ilo0s1",
-      "sha": "6e08495c728cf472eb66aa19198fca766b2e996f",
+      "sha": "f00a59a7182b5b5587a5f2241c1156e17a07b8d9",
       "tache": "T-017",
       "auteur": "claude",
       "domaine": "coordination",
@@ -2470,7 +2504,7 @@
       "tache": "T-141",
       "auteur": "claude-fabrice",
       "domaine": "tests",
-      "gerant": null,
+      "gerant": "claude",
       "suite": "relire le dernier commit"
     },
     "26": {
@@ -2550,7 +2584,7 @@
       "transferts": [],
       "titre": "Peau, yeux, poils et tissus plus réalistes",
       "branche": "claude/visages-realistes",
-      "sha": "40124e16b49dbedd9fc7d08bbdbe628e661f694d",
+      "sha": "042464d33504db75e12261ae2ee7b130e0782820",
       "tache": "T-106",
       "auteur": "claude",
       "domaine": "personnages",
@@ -2567,7 +2601,7 @@
       "auteur": "claude",
       "domaine": "architecture",
       "gerant": "chatgpt",
-      "suite": "relire le dernier commit"
+      "suite": "fusionner selon FUSIONS.md"
     },
     "34": {
       "ecartes": [],
@@ -2605,29 +2639,29 @@
       "gerant": "chatgpt",
       "suite": "fusionner selon FUSIONS.md"
     },
-    "37": {
-      "ecartes": [],
-      "transferts": [],
-      "titre": "Jouer une journée complète sur Akwa dans un test",
-      "branche": "claude/parcours-joueur",
-      "sha": "4816726a968228cf9974e183a68ca6373a4d121a",
-      "tache": "T-150",
-      "auteur": "claude",
-      "domaine": "tests",
-      "gerant": "chatgpt",
-      "suite": "fusionner selon FUSIONS.md"
-    },
     "38": {
       "ecartes": [],
       "transferts": [],
       "titre": "Gestes continus et passants variés",
       "branche": "claude/gestes-et-passants",
-      "sha": "664a7ce70fca7429a354b9430a77743e4e2e577e",
+      "sha": "2c5ddb3d99d8c138b216f97a804c4c5992592e88",
       "tache": "T-160",
       "auteur": "claude",
       "domaine": "personnages",
       "gerant": "chatgpt",
       "suite": "relire le dernier commit"
+    },
+    "41": {
+      "ecartes": [],
+      "transferts": [],
+      "titre": "T-165 · Vérifier les achats et récompenses après redémarrage",
+      "branche": "chatgpt/t165-reprise-akwa",
+      "sha": "9443e7d0b4f282d20ee3dc52e284ff7ccb9892ce",
+      "tache": "T-165",
+      "auteur": "chatgpt",
+      "domaine": "tests",
+      "gerant": "claude",
+      "suite": "fusionner selon FUSIONS.md"
     }
   }
 }
