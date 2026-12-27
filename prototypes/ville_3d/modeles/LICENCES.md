@@ -9,7 +9,8 @@
 | Plis et grain des vêtements | Calculés par `tools/modeles/plis.py` | Projet Ville Vivante |
 | 30 animations | Calculées par `tools/modeles/anims.py`, sans capture de mouvement | Projet Ville Vivante |
 | Bassine, tabouret, corde, triangle, rayures, fumée | Générés dans le jeu par `personnage_realiste.gd`, `vehicule_realiste.gd`, `rayures.gdshader` | Projet Ville Vivante |
-| Taxi, berline, 4x4, camion, vélo, moto-taxi, vitre brisée, plaques | Générés par `tools/modeles/taxi.py`, `camion.py`, `moto.py`, `cad.py` | Projet Ville Vivante |
+| Taxi | Généré par `tools/vehicules/voiture.py` | Projet Ville Vivante |
+| Berline, 4x4, camion, vélo, moto-taxi, vitre brisée, plaques | Générés par `tools/modeles/taxi.py`, `camion.py`, `moto.py`, `cad.py` | Projet Ville Vivante |
 
 Aucune marque ni modèle réel de véhicule n'est reproduit. Les plaques « VV », le numéro de portière et les
 personnages sont fictifs. Les animations CMU livrées dans `ara3d-data` ne sont pas utilisées.

@@ -10,7 +10,7 @@ const Gabarits = preload("res://gabarits.gd")
 const Figure = preload("res://vehicules_loin/figure_vehicule.gd")
 const RAYURES = preload("res://rayures.gdshader")
 const ALPHABET := "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ"
-const FOND_PLAQUE := Color8(236,234,224)
+const FOND_PLAQUE := Color8(222,96,44)   ## orange, comme les plaques vues à Douala
 ## vehicle_damage.gd appelle « right » le côté x positif, qui est la gauche du
 ## conducteur : les suffixes _g et _d des pièces suivent le conducteur.
 const FORMES := {&"front":&"degat_avant",&"rear":&"degat_arriere",&"left":&"degat_droite",&"right":&"degat_gauche"}
