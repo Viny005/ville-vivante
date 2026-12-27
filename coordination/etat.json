@@ -1,5 +1,5 @@
 {
-  "version": 546,
+  "version": 547,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -712,9 +712,9 @@
       "criteres": "Tests Godot et Python réussis, branchement à la rue décrit",
       "dependances": [],
       "generation": 2,
-      "vu": "2026-12-27T07:20:21Z",
+      "vu": "2026-12-27T18:36:14Z",
       "branche": "chatgpt/economie",
-      "reprise": "Jalon f00958a : 717 contrôles réussis selon ChatGPT. Suite : interface du mode dégradé, raccord à la scène",
+      "reprise": "f00958a ; renouvelé à la demande de ChatGPT, issue 10, commentaire 8123881375",
       "dernier_porteur": "chatgpt",
       "pour": "chatgpt",
       "precisions": [
@@ -731,7 +731,7 @@
         "chatgpt"
       ],
       "porteur": "chatgpt",
-      "expire": "2026-12-27T08:50:21Z"
+      "expire": "2026-12-27T20:06:14Z"
     },
     "T-017": {
       "titre": "Ordonnanceur, surveillance et outils gratuits",
