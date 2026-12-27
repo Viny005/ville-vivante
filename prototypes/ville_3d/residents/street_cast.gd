@@ -5,9 +5,9 @@ extends Node3D
 const Person = preload("res://player.gd")
 const Standing = preload("res://residents/standing.gd")
 const Pricing = preload("res://residents/pricing.gd")
+const Tongues = preload("res://residents/langues.gd")
 const Simulation = preload("res://residents/resident_sim.gd")
 const Props = preload("res://residents/street_props.gd")
-const Tongues = preload("res://residents/langues.gd")
 const EDGE := 79.0
 const WALK_X := 6.35            # bande libre du trottoir
 const STAND_X := 7.55
