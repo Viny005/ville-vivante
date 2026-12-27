@@ -1,0 +1,159 @@
+extends SceneTree
+## godot --headless --path prototypes/ville_3d --script residents/test_langues.gd
+## Profils de langues, choix d'une langue commune, répliques et prix traduits.
+const Sim = preload("res://residents/resident_sim.gd")
+const Pricing = preload("res://residents/pricing.gd")
+const Tongues = preload("res://residents/langues.gd")
+const Settings = preload("res://reglages/langues.gd")
+const Prices = preload("res://reglages/tarifs.gd")
+const Life = preload("res://reglages/vie_rue.gd")
+const Schema = preload("res://reglages/schema.gd")
+const OTHERS := ["anglais", "pidgin", "camfranglais"]
+var passed := 0
+var failed := 0
+var tongues := Tongues.new()
+
+func _initialize() -> void:
+    settings()
+    profiles()
+    shared()
+    lines()
+    haggling()
+    print("BILAN LANGUES ", passed, " réussis / ", failed, " échecs")
+    quit(1 if failed > 0 else 0)
+
+func check(condition: bool, message: String) -> void:
+    if condition:
+        passed += 1
+        print("OK • ", message)
+    else:
+        failed += 1
+        push_error(message)
+
+func person(french: String, english: String, camfranglais: String, pidgin: String) -> Dictionary:
+    return {"francais":french, "anglais":english, "camfranglais":camfranglais, "pidgin":pidgin}
+
+func settings() -> void:
+    var values := Settings.defaults()
+    var schema := Settings.schema()
+    check(Schema.valider(schema, values).is_empty() and Settings.coherence(values).is_empty() and schema.all(func(field): return values.has(field.id)) and schema.size() == values.size(),
+        "tous les réglages sont décrits et acceptés %s" % Schema.valider(schema, values))
+    check(Schema.normaliser(schema, values, values).recursive_equal(values, 8), "normaliser ne change rien aux valeurs livrées")
+    var total := 0.0
+    for item in values.profils:
+        total += item.part
+    check(is_equal_approx(total, 1.0), "les parts livrées font 100 %")
+    var bad := values.duplicate(true)
+    bad.profils[0].francais = "un_peu"
+    check(not Settings.coherence(bad).is_empty(), "un profil sans langue bien parlée est refusé")
+    bad = values.duplicate(true)
+    for item in bad.profils:
+        item.part = 0.0
+    check(not Settings.coherence(bad).is_empty(), "des parts toutes nulles sont refusées")
+
+func profiles() -> void:
+    var values := Settings.defaults()
+    var count := 6000
+    var seen := {}
+    tongues.setup(2712, values)
+    for id in count:
+        var name: String = tongues.profile(id).id
+        seen[name] = int(seen.get(name, 0))+1
+    check(values.profils.all(func(item): return absf(float(seen.get(item.id, 0))/count-item.part) < .02), "sur 6 000 habitants, chaque profil suit sa part %s" % [seen])
+    var again := Tongues.new()
+    again.setup(2712, values)
+    check(range(300).all(func(id): return again.profile(id).id == tongues.profile(id).id), "même graine, mêmes langues")
+    again.setup(99, values)
+    check(range(300).any(func(id): return again.profile(id).id != tongues.profile(id).id), "une autre ville a d'autres profils")
+    for item in values.profils:
+        item.part = 1.0 if item.id == "pidgin" else 0.0
+    again.setup(2712, values)
+    check(range(300).all(func(id): return again.profile(id).id == "pidgin"), "une part réglée à zéro fait disparaître le profil")
+
+func shared() -> void:
+    var french := person("bien", "non", "non", "non")
+    var english := person("non", "bien", "non", "non")
+    var pidgin := person("un_peu", "non", "non", "bien")
+    var many := person("bien", "bien", "bien", "bien")
+    check(Tongues.common(many, french) == "francais" and Tongues.common(many, english) == "anglais", "qui parle plusieurs langues prend celle de l'autre")
+    check(Tongues.common(french, english).is_empty(), "sans langue commune, aucune n'est choisie")
+    check(Tongues.common(many, many, "amis") == "camfranglais" and Tongues.common(many, many, "etal") == "pidgin" and Tongues.common(many, many) == "francais", "à aisance égale, la situation décide")
+    check(Tongues.common(pidgin, person("bien", "un_peu", "bien", "un_peu")) == "pidgin", "à égalité, celle de la personne qui parle")
+    check(Tongues.own(pidgin) == "pidgin", "un cri sort dans la langue la mieux parlée")
+    check(tongues.reply_language("camfranglais", many, many, 0.0) == "francais" and tongues.reply_language("camfranglais", many, many, .9) == "camfranglais" \
+        and tongues.reply_language("francais", french, many, 0.0) == "francais", "on ne change de langue que si les deux la parlent bien")
+
+## Chaque réplique du jeu existe dans chaque langue, avec les mêmes accolades.
+func lines() -> void:
+    var values := Settings.defaults()
+    var sim := Sim.new()
+    sim.setup(60)
+    var french := {}
+    for tone in sim.town.social.aborder:
+        for i in sim.town.social.aborder[tone].size():
+            french["aborder/%s_%d" % [tone, i]] = sim.town.social.aborder[tone][i]
+    for reaction in sim.town.social.reactions:
+        for i in sim.town.social.reactions[reaction].repliques.size():
+            if not sim.town.social.reactions[reaction].repliques[i].is_empty():
+                french["reactions/%s_%d" % [reaction, i]] = sim.town.social.reactions[reaction].repliques[i]
+    var prices := Prices.defaults()
+    # Les taxis qui passent sont décrits, pas entendus : ils restent en français.
+    for item in prices.repliques+prices.adresses:
+        if not item.id.begins_with("taxi_"):
+            french["vente/"+item.id] = item.texte
+    for item in prices.articles:
+        french["articles/"+item.id] = item.nom
+    var life := Life.defaults()
+    for item in life.confidences:
+        french["recits/"+item.id] = item.texte
+    for place in Sim.PLACE_NAMES:
+        french["recits/lieu_"+place] = Sim.PLACE_NAMES[place]
+    for item in life.paroles:
+        french["paroles/"+item.id+"_1"] = item.ligne_1
+        french["paroles/"+item.id+"_2"] = item.ligne_2
+    var missing := []
+    var braces := []
+    var pattern := RegEx.create_from_string("\\{\\w+\\}")
+    for key in french:
+        for language in OTHERS:
+            var text := tongues.translated(key, "", language)
+            if text.is_empty():
+                if language != "camfranglais":
+                    missing.append(key+" "+language)
+                continue
+            for found in pattern.search_all(french[key]):
+                if not found.get_string() in text:
+                    braces.append(key+" "+language)
+    var known := -1   # les excuses, écrites dans street_cast.gd, ne comptent pas
+    for list in Tongues.LISTS:
+        known += values[list].size()
+    check(missing.is_empty(), "%d répliques traduites en anglais et en pidgin %s" % [french.size(), missing])
+    check(braces.is_empty(), "les traductions gardent les prix, prénoms et lieux %s" % [braces])
+    check(known == french.size(), "aucune traduction ne vise une réplique absente (%d, %d)" % [known, french.size()])
+    check(tongues.say("aborder/neutre_0", "Bonjour. Ça va un peu ?", "pidgin") == "Good day. You dey fine? (Bonjour. Ça va un peu ?)", "le pidgin est suivi de sa traduction")
+    check(tongues.say("inconnu/x", "Une phrase.", "pidgin") == "Une phrase.", "une réplique sans traduction reste en français, sans doublon")
+    values.traduction = "aucune"
+    tongues.setup(1, values)
+    check(not "(" in tongues.say("aborder/neutre_0", "Bonjour. Ça va un peu ?", "pidgin"), "la traduction se coupe dans F2")
+    tongues.setup(2712, Settings.defaults())
+
+func haggling() -> void:
+    var sim := Sim.new()
+    sim.setup(60)
+    var pricing := Pricing.new()
+    pricing.setup(sim)
+    var clean := true
+    for language in ["francais"]+OTHERS+[""]:
+        for item in pricing.settings.articles:
+            var talk := pricing.open_haggle(item.id, 3, "akwa", 600, {"langue":language})
+            for amount in [int(talk.plancher*.7), int(talk.plancher*.9), int(talk.plancher*.95), int(talk.plancher)]:
+                clean = clean and not talk.replique.is_empty() and not "{" in talk.replique
+                pricing.offer(talk, amount)
+            clean = clean and not talk.replique.is_empty() and not "{" in talk.replique
+    check(clean, "chaque article se marchande dans chaque langue, et par gestes")
+    var base := pricing.open_haggle("tomate", 3, "akwa", 600)
+    var other := pricing.open_haggle("tomate", 3, "akwa", 600, {"langue":"anglais"})
+    check(base.prix == other.prix and base.plancher == other.plancher and pricing.money(base.prix) in other.replique, "la langue ne change jamais le prix")
+    check("tomatoes" in other.replique and "tomates" in other.replique and "tomates" in base.replique, "l'article est nommé dans la langue parlée : %s" % other.replique)
+    var gestures := pricing.open_haggle("tomate", 3, "akwa", 600, {"langue":""})
+    check(pricing.money(gestures.prix) in gestures.replique and pricing.offer(gestures, gestures.prix).etat == "accepte", "sans langue commune, l'achat reste possible : %s" % gestures.replique)
