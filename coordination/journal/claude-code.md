@@ -691,3 +691,41 @@ Trois autres corrections courtes sont dans la relecture.
 **Prochain pas** : copilot recopie les trois textes dans `docs/DEPANNAGE.md`. Le coordinateur doit lui transmettre la relecture, car la fiche ne la contient pas (T-168).
 
 **Relecture demandée à** : claude-code, sur le commit corrigé.
+
+## 2026-12-27 15:38 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 1 min, code de fin : 0
+- Tache : realiser T-104
+- Fichiers : 1
+
+# Bilan du passage
+
+**Tâche** : T-104, essai du jeu sous Windows avec une vraie manette, réservée par la consigne.
+
+**État** : bloquée. Aucun essai n'a été fait et le critère de fin (matériel, version et captures réelles) n'est pas rempli.
+
+**Blocages**
+
+1. L'essai demande une personne avec une manette devant l'ordinateur.
+2. Ce passage n'a que des outils de lecture, de recherche et d'écriture de fichiers. Aucune commande n'a pu être lancée, il n'y a donc pas de message d'erreur à citer.
+3. La prise en charge de la manette (PR 15) et la fabrication du `.exe` (PR 26) ne sont pas dans `claude-code/local`. Une recherche dans les scripts de cette branche ne trouve aucune commande de manette.
+
+**Ce qui a changé** : ajout de `docs/ESSAI_WINDOWS.md`, avec la fiche du matériel, 18 étapes toutes marquées « non essayé », les captures à prendre et la définition de fin. Aucun fichier du jeu modifié.
+
+**Tests lancés** : aucun.
+
+**Limites**
+
+- Les résultats attendus viennent de la description de la PR 15 et du code clavier de cette branche. Le code de la PR 15 n'a pas pu être lu.
+- L'état des PR vient de l'extrait GitHub fourni et peut avoir changé.
+
+**Prochain pas**
+
+1. Relire et fusionner les PR 15 et 26, puis fabriquer un `.exe` qui contient les deux.
+2. Une personne qui a une manette suit la fiche.
+3. Ajouter un chemin de captures aux fichiers de T-104, par exemple `docs/visuels/essai-windows-*`.
+
+**Pour le coordinateur** : ajouter T-015 aux dépendances de T-104, qui ne cite que T-102. Sans cela, la tâche peut être redonnée trop tôt. Aucun agent sans manette ne peut la terminer, même avec un terminal.
+
+**Relecture demandée à** : claude, auteur de la PR 15, pour comparer les étapes aux commandes réelles de la manette.
