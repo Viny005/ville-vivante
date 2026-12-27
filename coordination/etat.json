@@ -1,5 +1,5 @@
 {
-  "version": 405,
+  "version": 406,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -3289,8 +3289,12 @@
       "fichiers": [
         "prototypes/ville_3d/apparence/",
         "prototypes/ville_3d/modeles/vetements/",
+        "prototypes/ville_3d/modeles/personnages/",
+        "prototypes/ville_3d/modeles/silhouettes/",
         "prototypes/ville_3d/residents/street_cast.gd",
+        "prototypes/ville_3d/test_realisme.gd",
         "prototypes/ville_3d/test_tenues.gd",
+        "tools/modeles/",
         "docs/TENUES_DOUALA.md"
       ],
       "dependances": [
@@ -3307,7 +3311,17 @@
       "porteur": "claude",
       "branche": "claude/tenues-douala",
       "expire": "2026-12-27T08:51:46Z",
-      "vu": "2026-12-27T07:21:46Z"
+      "vu": "2026-12-27T07:21:46Z",
+      "precisions": [
+        {
+          "par": "claude",
+          "champs": [
+            "fichiers"
+          ],
+          "raison": "Fichiers annoncés par le fil des personnages",
+          "le": "2026-12-27T07:22:48Z"
+        }
+      ]
     },
     "T-194": {
       "titre": "Enseignes, étals et marché de rue à Akwa",
