@@ -1,5 +1,5 @@
 {
-  "version": 655,
+  "version": 656,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -4308,8 +4308,11 @@
       "etat": "EN_REVUE",
       "fichiers": [
         "prototypes/ville_3d/maquis/",
+        "prototypes/ville_3d/reglages/maquis.gd",
         "prototypes/ville_3d/test_maquis.gd",
-        "prototypes/ville_3d/reglages/maquis.gd"
+        "docs/MAQUIS_DU_SOIR.md",
+        "docs/visuels/maquis-du-soir.jpg",
+        "tools/maquis/"
       ],
       "dependances": [
         "T-194"
@@ -4335,6 +4338,14 @@
           ],
           "raison": "Fusion après la PR 57",
           "le": "2026-12-27T21:45:02Z"
+        },
+        {
+          "par": "claude",
+          "champs": [
+            "fichiers"
+          ],
+          "raison": "Fichiers réels de la PR 63",
+          "le": "2026-12-27T22:16:50Z"
         }
       ],
       "contributeurs": [
