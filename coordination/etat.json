@@ -1,5 +1,5 @@
 {
-  "version": 321,
+  "version": 322,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -2035,7 +2035,8 @@
       "etat": "PRETE",
       "fichiers": [
         "prototypes/ville_3d/vehicule_realiste.gd",
-        "prototypes/ville_3d/modeles/vehicules/"
+        "prototypes/ville_3d/modeles/vehicules/",
+        "prototypes/ville_3d/traffic_vehicle.gd"
       ],
       "dependances": [
         "T-005",
@@ -2072,6 +2073,14 @@
           ],
           "raison": "Partie personnages séparée et confiée au fil personnages de Claude ; il reste les véhicules",
           "le": "2026-12-27T03:10:50Z"
+        },
+        {
+          "par": "claude",
+          "champs": [
+            "fichiers"
+          ],
+          "raison": "Mesure du fil personnages (PR 46) : la version simple des véhicules lointains a trop de pièces",
+          "le": "2026-12-27T03:34:30Z"
         }
       ]
     },
