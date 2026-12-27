@@ -334,3 +334,38 @@ Les médianes et maxima dépendent de la machine, du disque et de la charge.
 Aucun seuil universel de performance n'est imposé. Ce cas ne simule qu'un
 habitant et un commerce, sans rendu, avec un seul écrivain. Pour de longs
 journaux, ne pas utiliser ce chemin synchrone dans la boucle de rendu.
+
+### Miroir de la dernière génération dans Godot (T-ECO, génération 2)
+
+`WorldSave.save_protected(slot, payload, validator)` conserve le primaire et,
+si possible, une copie `.mirror` exactement identique. La copie `.bak`
+reste la génération précédente. Une sauvegarde ordinaire invalide tout
+miroir périmé avant d'engager le nouveau primaire.
+
+- `false` : le nouveau primaire n'a pas été engagé.
+- `true`, `last_degraded == false` : réussite (avec miroir pour une
+  écriture protégée).
+- `true`, `last_degraded == true` : primaire engagé, miroir indisponible.
+  Afficher le message de `last_error`, **ne pas répéter l'achat**.
+  Contrairement au contrat Python `save_protected`, le booléen Godot indique
+  toujours l'engagement du primaire, et non le succès du miroir.
+
+Au chargement, l'ordre de préférence est primaire, miroir, puis secours.
+`last_recovery_source` indique la source (`primary`, `mirror`, `backup`).
+`last_recovered` impose une restauration explicite avec le même validateur
+métier avant de reprendre les achats. Aucun fichier n'est modifié en lecture.
+Un primaire valide n'est jamais remplacé par la restauration.
+
+`bundle.purchase_saved(..., account, true)` active cette protection pour
+l'achat. La mémoire adopte la transaction même si le miroir échoue. Le statut
+du service est à consulter immédiatement ; les opérations suivantes le
+réinitialisent. Un rejeu identique ne réécrit pas le disque et ne garantit
+pas la réparation d'un miroir manquant. Le prix, le stock et le portefeuille
+restent cohérents. Le mode ordinaire reste le défaut pour les anciens appels.
+
+Tests locaux Godot 4.8 headless : 22 suites, 717 contrôles réussis, zéro échec,
+dont 35 nouveaux sur les reprises, l'écriture interrompue, la dégradation,
+les trois emplacements et l'achat idempotent. Aucun test de rendu ou raccord
+à la scène principale n'a été exécuté ; le prototype demeure autonome.
+Le service reste mono-écrivain ; le miroir ne remplace ni une sauvegarde
+externe ni une mesure de latence sur la machine du joueur.

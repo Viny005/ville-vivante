@@ -234,7 +234,9 @@ func recover_slot(store: Store,slot: int,population: Array,resident_config: Dict
 ## Achat durable sur un emplacement économique initialisé, à écrivain unique.
 ## Le dernier état enregistré doit correspondre à la session courante.
 ## Après succès, résoudre à nouveau les références des modules depuis l'agrégat.
-func purchase_saved(store: Store, save_slot: int, slot: Variant, shop_id: Variant, event_id: Variant, article: Variant, qty: Variant, quote: Variant, account: Variant = "cash") -> bool:
+## protect_latest=true ajoute un miroir ; si store.last_degraded, le paiement
+## est néanmoins engagé : afficher un avertissement sans relancer l'achat.
+func purchase_saved(store: Store, save_slot: int, slot: Variant, shop_id: Variant, event_id: Variant, article: Variant, qty: Variant, quote: Variant, account: Variant = "cash", protect_latest: bool = false) -> bool:
     if store == null:
         return _fail("Service de sauvegarde absent.")
     var before := snapshot()
@@ -266,7 +268,8 @@ func purchase_saved(store: Store, save_slot: int, slot: Variant, shop_id: Varian
         if payload.economic_bundle == before:
             return true
         return payload.economic_bundle == after and verify_new.call(payload)
-    if not store.save(save_slot,{"economic_bundle":after},validate_write):
+    var committed := store.save_protected(save_slot,{"economic_bundle":after},validate_write) if protect_latest else store.save(save_slot,{"economic_bundle":after},validate_write)
+    if not committed:
         return _fail(store.last_error)
     player = staged.player
     residents = staged.residents

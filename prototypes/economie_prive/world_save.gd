@@ -3,6 +3,7 @@ extends RefCounted
 ## Trois slots fixes, JSON pur versionné et vérifié par empreinte SHA-256.
 ## Une écriture est un remplacement local (temporaire dans le même dossier).
 ## La dernière version valide du primaire est conservée dans .bak.
+## Une écriture protégée conserve aussi la génération courante dans .mirror.
 ## Service mono-écrivain ; l'empreinte détecte les corruptions, pas la triche.
 const DEFAULT_DIRECTORY := "user://ville_vivante_saves"
 const TEST_PREFIX := "user://vv_world_save_test_"
@@ -18,6 +19,10 @@ const MAX_KEY := 160
 var directory: String
 var last_error := ""
 var last_recovered := false
+## Source du dernier chargement/rétablissement : primary, mirror, backup ou vide.
+var last_recovery_source := ""
+## Vrai si le primaire a été validé et écrit, mais pas son miroir. Ne pas rejouer.
+var last_degraded := false
 
 ## Injecter un dossier de test dédié sans toucher au profil joueur.
 ## Ni ce chemin ni les chemins de slots ne proviennent d'une sauvegarde.
@@ -42,9 +47,14 @@ func _slot_name(slot: int, backup: bool) -> String:
 func _path(slot: int, backup: bool = false) -> String:
     return directory.path_join(_slot_name(slot, backup))
 
+func _mirror_path(slot: int) -> String:
+    return directory.path_join("slot-%d.mirror" % slot)
+
 func _prepare(slot: Variant, create: bool) -> bool:
     last_error = ""
     last_recovered = false
+    last_recovery_source = ""
+    last_degraded = false
     if not (slot is int) or slot not in [1,2,3]:
         last_error = "Slot invalide (1, 2 ou 3)."
         return false
@@ -64,8 +74,8 @@ func _prepare(slot: Variant, create: bool) -> bool:
         if root==null:
             last_error = "Dossier de sauvegarde inaccessible."
             return false
-        for backup in [false,true]:
-            if root.is_link(_slot_name(slot,backup)):
+        for name in [_slot_name(slot,false),_slot_name(slot,true),_mirror_path(slot).get_file()]:
+            if root.is_link(name):
                 last_error = "Lien symbolique refusé pour un slot."
                 return false
     return true
@@ -211,6 +221,15 @@ func _atomic_write(path: String, raw: PackedByteArray) -> bool:
 ## il doit encore être lisible/valide; sinon appeler recover_slot explicitement.
 ## Le validator facultatif doit retourner true pour un état cohérent en jeu.
 func save(slot: Variant, payload: Variant, validator: Callable = Callable()) -> bool:
+    return _save(slot,payload,validator,false)
+
+## Même contrat booléen que save : true signifie que le primaire est engagé,
+## même si l'écriture supplémentaire échoue. Lire last_degraded immédiatement.
+## Un nouvel achat NE doit PAS être déclenché dans ce cas.
+func save_protected(slot: Variant,payload: Variant,validator: Callable = Callable()) -> bool:
+    return _save(slot,payload,validator,true)
+
+func _save(slot: Variant,payload: Variant,validator: Callable,protect_latest: bool) -> bool:
     # Refus des données invalides avant toute création de dossier/fichier.
     if not _prepare(slot,false):
         return false
@@ -222,6 +241,7 @@ func save(slot: Variant, payload: Variant, validator: Callable = Callable()) -> 
         return false
     var primary := _path(slot)
     var backup := _path(slot,true)
+    var mirror := _mirror_path(slot)
     if FileAccess.file_exists(primary):
         var previous := _read_raw(primary)
         if _decode(previous,validator).is_empty():
@@ -230,12 +250,20 @@ func save(slot: Variant, payload: Variant, validator: Callable = Callable()) -> 
         if not _atomic_write(backup,previous):
             last_error = "Impossible de conserver la copie précédente."
             return false
-    elif FileAccess.file_exists(backup):
+    elif FileAccess.file_exists(backup) or FileAccess.file_exists(mirror):
         last_error = "Copie de secours présente sans primaire; restauration explicite nécessaire."
+        return false
+    # Invalider un miroir ancien AVANT de publier le nouveau primaire.
+    # Si la suppression échoue, l'ancien primaire reste la référence.
+    if FileAccess.file_exists(mirror) and DirAccess.remove_absolute(mirror)!=OK:
+        last_error = "Impossible d'invalider le miroir précédent."
         return false
     if not _atomic_write(primary,raw):
         last_error = "Échec de l'écriture; sauvegarde précédente conservée."
         return false
+    if protect_latest and not _atomic_write(mirror,raw):
+        last_degraded = true
+        last_error = "Primaire enregistré, miroir indisponible : ne pas répéter la transaction."
     return true
 
 ## Retourne un Dictionary non vide ou {}. Consulte last_recovered et
@@ -246,16 +274,19 @@ func load_slot(slot: Variant, validator: Callable = Callable()) -> Dictionary:
         return {}
     var payload := _decode(_read_raw(_path(slot)),validator)
     if not payload.is_empty():
+        last_recovery_source = "primary"
         return payload
-    payload = _decode(_read_raw(_path(slot,true)),validator)
-    if not payload.is_empty():
-        last_recovered = true
-        return payload
+    for candidate in [[_mirror_path(slot),"mirror"],[_path(slot,true),"backup"]]:
+        payload = _decode(_read_raw(candidate[0]),validator)
+        if not payload.is_empty():
+            last_recovered = true
+            last_recovery_source = candidate[1]
+            return payload
     last_error = "Aucune sauvegarde valide dans ce slot."
     return {}
 
-## Restauration explicite de la copie .bak vers le primaire corrompu/absent.
-## Ne remplace jamais un primaire valide et ne modifie pas le secours.
+## Restauration explicite du miroir récent, sinon .bak, vers le primaire.
+## Ne remplace jamais un primaire valide et ne modifie aucune copie.
 func recover_slot(slot: Variant, validator: Callable = Callable()) -> bool:
     if not _prepare(slot,false):
         return false
@@ -263,12 +294,15 @@ func recover_slot(slot: Variant, validator: Callable = Callable()) -> bool:
     if not _decode(_read_raw(primary),validator).is_empty():
         last_error = "La sauvegarde primaire est déjà valide."
         return false
-    var previous := _read_raw(_path(slot,true))
-    if _decode(previous,validator).is_empty():
-        last_error = "Aucune copie de secours valide."
-        return false
-    if not _atomic_write(primary,previous):
-        last_error = "Échec de la restauration de secours."
-        return false
-    last_recovered = true
-    return true
+    for candidate in [[_mirror_path(slot),"mirror"],[_path(slot,true),"backup"]]:
+        var previous := _read_raw(candidate[0])
+        if _decode(previous,validator).is_empty():
+            continue
+        if not _atomic_write(primary,previous):
+            last_error = "Échec de la restauration de secours."
+            return false
+        last_recovered = true
+        last_recovery_source = candidate[1]
+        return true
+    last_error = "Aucune copie de secours valide."
+    return false
