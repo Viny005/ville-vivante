@@ -6,6 +6,7 @@ extends RefCounted
 const Population = preload("res://residents/population.gd")
 const Settings = preload("res://reglages/consequences.gd")
 const Life = preload("res://reglages/vie_rue.gd")
+const Schema = preload("res://reglages/schema.gd")
 const DAY := 1440
 const VERSION := 2
 const RAIN_SLACK := .12       # la pluie doit baisser d'autant avant qu'on ressorte
@@ -659,7 +660,7 @@ func snapshot() -> Dictionary:
     var known := {}
     for id in _memories:
         known[str(id)] = _memories[id].duplicate(true)
-    return {"version":VERSION, "graine":town.seed_value, "nombre":size(), "jour":_day, "liens":changed, "souvenirs":known, "nouvelles":_news_out()}
+    return {"version":VERSION, "graine":town.seed_value, "nombre":size(), "jour":_day, "liens":changed, "souvenirs":known, "nouvelles":_news_out(), "metiers":town.jobs.duplicate(true)}
 
 func _news_out() -> Dictionary:
     var result := {}
@@ -676,7 +677,12 @@ func restore(data: Dictionary) -> bool:
         return false
     if not data.get("liens") is Dictionary or not data.get("souvenirs") is Dictionary:
         return false
+    # Une partie garde ses habitants, même si F2 a changé depuis.
+    var jobs = data.get("metiers", [])
+    if not jobs is Array or (not jobs.is_empty() and not Schema.valider(Population.Jobs.schema(), {"metiers":jobs}).is_empty()):
+        return false
     var copy = get_script().new()
+    copy.town.jobs = jobs.duplicate(true)
     if not copy.setup(int(data.nombre), int(data.graine)):
         return false
     for key in data.liens:
