@@ -1,5 +1,5 @@
 {
-  "version": 326,
+  "version": 327,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -948,9 +948,9 @@
       "propose_par": "claude",
       "generation": 2,
       "branche": "claude/agents-patrouille",
-      "sha": "4114342df082351a6691656a8866d3ddf4cd53d5",
+      "sha": "66d1c64fe213d334a216072f1b47b524d95b41ad",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/19",
-      "vu": "2026-12-27T02:06:32Z",
+      "vu": "2026-12-27T04:43:18Z",
       "reprise": "Depuis 1266acd (PR 19) : au retour à l'équipe mixte dans F2, remettre les deux modèles dans la ronde existante, patrol.gd ligne 152, et ajouter les deux transitions à teams() ; détail dans coordination/relectures/T-019-codex.md, commit 59e72a6. Attend T-007",
       "dernier_porteur": "claude",
       "revue_passee": {
@@ -963,7 +963,7 @@
         "claude"
       ],
       "porteur": "claude",
-      "relecture_depuis": "2026-12-27T02:06:32Z",
+      "relecture_depuis": "2026-12-27T04:43:18Z",
       "relecteur": "chatgpt"
     },
     "T-106": {
