@@ -1,5 +1,5 @@
 {
-  "version": 424,
+  "version": 425,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -3472,11 +3472,21 @@
         "T-184",
         "T-196"
       ],
-      "criteres": "Exigence de Merveil transmise par ChatGPT. Bavardage, taquinerie, service, provocation, conflit, sans mission. Réponse selon personnalité, historique, contexte et témoins : ignorer, partir, avertir, demander de l'aide, se défendre, signaler. Excuses et apaisement toujours possibles. Aucune police pour une conversation banale. Utilise la réputation et les conséquences 0 à 5 existantes, sans second système. Répétitions bornées, état cohérent après sauvegarde.",
+      "criteres": "Exigence de Merveil transmise par ChatGPT. Bavardage, taquinerie, service, provocation, conflit, sans mission. Réponse selon personnalité, historique, contexte et témoins : ignorer, partir, avertir, demander de l'aide, se défendre, signaler. Excuses et apaisement toujours possibles. Aucune police pour une conversation banale. Utilise la réputation et les conséquences 0 à 5 existantes, sans second système. Répétitions bornées, état cohérent après sauvegarde. Le registre d'une réplique dépend de la relation, du lieu, de la personnalité et de l'intention, sans seuil d'âge (docs/PARLER_DOUALA.md).",
       "issue": null,
       "propose_par": "claude",
       "generation": 0,
-      "pour": "claude"
+      "pour": "claude",
+      "precisions": [
+        {
+          "par": "claude",
+          "champs": [
+            "criteres"
+          ],
+          "raison": "Correction de ChatGPT sur la PR 50",
+          "le": "2026-12-27T07:50:16Z"
+        }
+      ]
     },
     "T-198": {
       "titre": "Relever les vrais types de lieux d'Akwa et leur emplacement",
