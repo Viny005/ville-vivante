@@ -41,6 +41,14 @@ Données à ChatGPT le 27 décembre, commentaires [8115102579](https://github.co
 - chaque type de lieu est placé où il existe vraiment à Douala, après vérification (T-198 pour Akwa). Un lieu inventé est indiqué comme tel ;
 - un graphisme 3D moderne, crédible et soigné, jamais daté : une rue d'Akwa sert de référence de qualité avant d'étendre la carte, jugée sur captures et courte vidéo du moteur, même caméra ([8115220033](https://github.com/Viny005/ville-vivante/issues/10#issuecomment-8115220033)).
 
+### L'argent, le 27 décembre à 09:08
+
+- On peut gagner sa vie de plusieurs façons : missions, petits boulots, aider les gens, argent trouvé, vol et revente d'objets ou de véhicules volés.
+- Le gain dépend de l'effort et de la difficulté. Aider un petit commerce ne rapporte pas cent mille francs.
+- Un délit vu par quelqu'un peut alerter la foule ou la police, et le joueur doit pouvoir s'enfuir.
+- Montants, portefeuille et règles économiques : ChatGPT (T-ECO, T-189). Côté rue : T-203 et T-204, après les lots en cours. La première version garde les gains du chapitre et au moins un petit boulot.
+- Chaque habitant a ses langues : français, anglais, camfranglais, pidgin, ou plusieurs (T-202).
+
 ## Ordre
 
 1. Relire et fusionner ce qui est prêt : #48, #7, #30, #33, #26, puis la pile jusqu'à la #15.
