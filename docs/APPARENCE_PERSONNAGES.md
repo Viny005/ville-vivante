@@ -70,6 +70,10 @@ entre les nattes. Restent visibles : un reflet clair de la peau à la lisière d
   `apparence/assembler_coiffures.gd` range le résultat dans `modeles/coiffures/` (3,6 Mo).
 - F2 : « Reflets des cheveux » et la distance des détails s'appliquent aussi aux boucles.
 
+![Nattes avant et après, dans les deux modes de rendu](visuels/personnages-vehicules/nattes-avant-apres.jpg)
+
+Même banc, Maya et Estelle, avant (`880ebdf`) et après (`b1f6da3`) : les nattes ne montent plus en arc, elles suivent le crâne.
+
 ## Des habitants différents
 
 Un même modèle sert à plusieurs habitants. Chacun reçoit une graine tirée de son numéro, donc toujours la même apparence :
