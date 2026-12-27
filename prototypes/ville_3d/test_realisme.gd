@@ -365,6 +365,38 @@ func test_monde() -> void:
             if not bien:
                 sans.append(modele)
         essai.free()
+    # Chaque chevelure a son ombre : pleine au sommet du crâne, nulle au bout des doigts.
+    var mal_ombres := []
+    for fichier in DirAccess.get_files_at("res://modeles/coiffures"):
+        var nom_coiffe := fichier.trim_suffix(".remap").get_basename()
+        if nom_coiffe.ends_with("_ombre"):
+            continue
+        var porteur: Node3D = Personnage.new()
+        root.add_child(porteur)
+        porteur.installer(nom_coiffe)
+        var corps_nu: MeshInstance3D = porteur.find_children(nom_coiffe+"_corps","MeshInstance3D",true,false)[0]
+        var voile: Texture2D = (corps_nu.get_surface_override_material(0) as ShaderMaterial).get_shader_parameter("ombre_cheveux")
+        var juste := voile!=null
+        if juste:
+            var points: Array = corps_nu.mesh.surface_get_arrays(0)
+            var sommets: PackedVector3Array = points[Mesh.ARRAY_VERTEX]
+            var plan: PackedVector2Array = points[Mesh.ARRAY_TEX_UV]
+            var dessin := voile.get_image()
+            var haut := 0
+            var bout := 0
+            for i in sommets.size():
+                if sommets[i].y>sommets[haut].y:
+                    haut = i
+                if absf(sommets[i].x)>absf(sommets[bout].x):
+                    bout = i
+            var ton := func(i: int) -> float: return dessin.get_pixelv(Vector2i((plan[i]*Vector2(dessin.get_size())).clamp(Vector2.ZERO,Vector2(dessin.get_size()-Vector2i.ONE)))).r
+            juste = ton.call(haut)>.4 and ton.call(bout)==0.0
+        if not juste:
+            mal_ombres.append(nom_coiffe)
+        porteur.free()
+    check(mal_ombres.is_empty(),"les cheveux ombrent la peau du crâne et rien d'autre "+str(mal_ombres))
+    # Compatibility reçoit des couleurs déjà converties pour l'écran : sans conversion, costumes et peaux y changent de teinte.
+    check([Matieres.PEAU,Matieres.TISSU,Matieres.FIGURE,Matieres.OEIL].all(func(s): return "couleurs.gdshaderinc" in s.code and s.code.count("OUTPUT_IS_SRGB")>=2),"peau, tissu, yeux et figure éloignée : mêmes couleurs dans les deux rendus")
     check(sans.is_empty(),"cheveux crépus et nattes : boucles posées sur le crâne, relais au loin et retour depuis F2 "+str(sans))
     # Les nattes suivent le crâne puis pendent : aucune arche dressée au sommet.
     var dressees := []

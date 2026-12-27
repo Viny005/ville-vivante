@@ -161,6 +161,9 @@ static func _pour(origine: BaseMaterial3D) -> ShaderMaterial:
         m.set_shader_parameter("orm",origine.roughness_texture)
         m.set_shader_parameter("pores",PORES)
         m.set_shader_parameter("gouttes",GOUTTES)
+        var ombre := COIFFURES % (nom.trim_suffix("_peau")+"_ombre")
+        if ResourceLoader.exists(ombre):
+            m.set_shader_parameter("ombre_cheveux",load(ombre))
     elif nom.ends_with("_yeux"):
         m.shader = OEIL
         var cornee := ShaderMaterial.new()

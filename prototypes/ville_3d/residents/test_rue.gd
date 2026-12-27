@@ -280,6 +280,13 @@ func friends_in_street() -> void:
     for i in 2:
         var state: Dictionary = cast._present[pair[i]]
         state.merge({"activite":"boire_un_verre", "pose":"assis", "lieu":"akwa/bar/0", "avec":[pair[1-i]]}, true)
+    # Les deux changent de lieu à la même image, depuis l'autre bout de la rue.
+    var bar: Vector3 = cast.anchor("akwa/bar/0", pair[0])
+    for id in pair:
+        cast.cast[id].but = bar+Vector3(0, 0, 60.0)
+    for id in pair:
+        cast._drive(id, 1.0/60.0, player.global_position)
+    check(pair.all(func(id): return cast._flat(cast.cast[id].but, bar) < 8.0), "deux amis qui partent ensemble se retrouvent au nouveau lieu")
     cast.cast[pair[0]].but = cast._spot("akwa/bar/0", pair[0])
     cast.cast[pair[0]].lieu = "akwa/bar/0"
     cast.cast[pair[1]].but = cast._spot("akwa/bar/0", pair[1])

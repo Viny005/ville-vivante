@@ -19,7 +19,13 @@ banc volontairement forte sur cette image. « Avant » y désigne la première v
 ![Yeux dans les deux modes de rendu](visuels/personnages-vehicules/yeux-deux-modes.jpg)
 
 Même banc, version précédente de cette pull request puis version actuelle. En mode Compatibility, l'iris était noir et le blanc
-trop clair : ce mode calcule sur les couleurs affichées, Forward+ sur la lumière réelle. `oeil.gdshader` tient compte des deux.
+trop clair : ce mode calcule sur les couleurs affichées, Forward+ sur la lumière réelle. `couleurs.gdshaderinc` convertit pour
+les yeux, la peau, les tissus et les figures éloignées.
+
+![Costumes dans les deux rendus](visuels/personnages-vehicules/costumes-deux-rendus.jpg)
+
+Vraies captures Godot 4.8 sur un banc d'essai. Sur les tailleurs et les pantalons, l'écart de couleur entre les deux rendus
+passe de 23 à 4 au plus, sur 255.
 
 | Élément | Avant | Maintenant |
 |---|---|---|
@@ -63,7 +69,14 @@ Vraies captures Godot 4.8 sur un banc d'essai, même cadre et même lumière.
   seulement de près. La fluidité n'est pas mesurée sur une vraie carte graphique.
 - Tout est calculé, sans photo : `tools/modeles/coiffure.py` place les touffes et dessine `boucles.png`, puis
   `apparence/assembler_coiffures.gd` range le résultat dans `modeles/coiffures/` (3,6 Mo).
+- Les cheveux ombrent la peau : une petite image par modèle (`modeles/coiffures/*_ombre.res`, 256 × 256) dit où les racines sont
+  serrées. La peau y est plus sombre et ne brille plus, ce qui supprime le point blanc à la lisière du front vu de profil. Aucun
+  appel de dessin de plus. À refaire avec `apparence/assembler_ombres.gd` si les boucles changent.
 - F2 : « Reflets des cheveux » et la distance des détails s'appliquent aussi aux boucles.
+
+![Lisière du front, avant et après](visuels/personnages-vehicules/ombre-cheveux.jpg)
+
+Vraies captures Godot 4.8 sur un banc d'essai, soleil de face, volontairement fort.
 
 ## Des habitants différents
 

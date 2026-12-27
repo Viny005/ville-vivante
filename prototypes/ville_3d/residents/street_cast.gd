@@ -132,7 +132,8 @@ func anchor(place: String, id: int) -> Vector3:
 ## Emplacement personnel : on ne se tient pas dans quelqu'un d'autre.
 func _spot(place: String, id: int) -> Vector3:
     var mate := _mate(id)
-    var base: Vector3 = anchor(place, id) if mate < 0 else cast[mate].but+Vector3(0, 0, 1.05)
+    # Un partenaire encore à son lieu précédent n'indique pas où se retrouver.
+    var base: Vector3 = anchor(place, id) if mate < 0 or cast[mate].lieu != place else cast[mate].but+Vector3(0, 0, 1.05)
     return _free_place(base, id)
 
 ## Sous l'auvent le plus proche, en évitant poteaux, bancs et arbres.
