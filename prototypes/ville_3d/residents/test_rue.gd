@@ -97,6 +97,12 @@ func relations() -> void:
     check(other.restore(data) and other._news.is_empty(), "un instantané plus ancien reste lisible")
     data["nouvelles"] = {"3":{"type":"couple", "avec":99999, "jour":2}}
     check(not other.restore(data), "nouvelle invalide refusée")
+    var refused := true
+    for day in [1000, -1, 2.5, INF, NAN]:
+        data["nouvelles"] = {"3":{"type":"couple", "avec":4, "jour":day}}
+        refused = refused and not other.restore(data)
+    data["nouvelles"] = {"3":{"type":"couple", "avec":4, "jour":float(data.jour)}}
+    check(refused and other.restore(data), "nouvelle datée du futur, négative ou incomplète refusée")
     var adult: int = range(600).filter(func(id): return not sim.resident(id).mineur)[0]
     var child: int = range(600).filter(func(id): return sim.resident(id).mineur)[0]
     for day in range(30, 38):
@@ -384,6 +390,40 @@ func patrols() -> void:
     check(zero > 0, "même reconnu à chaque ronde, on revient de 5 à 0 (%.1f jours de jeu)" % (zero/float(DAY)))
     me.police.escalate(4, minute, "menace_armee")
     check(patrol.wanted(me, minute+30) == 1, "au niveau 4, un contrôle fixe reste au carrefour")
+    # En vue du contrôle fixe : hors ronde puis pendant un répit, le calme avance.
+    player.position = Vector3(6.35, .12, 10)
+    await patrol_for(2.0, minute)
+    me.police.level = 5
+    var held := []
+    for case in [[minute+30, 0], [minute+5, minute+60], [minute+5, 0]]:
+        agent = bring_agent(6.0)
+        agent.vu = 1.0
+        me.police.last_change = minute
+        patrol._respite[me.who] = case[1]
+        patrol._minute = case[0]-1
+        patrol.tick(1.0/60.0, case[0], player, me, 0.0, false)
+        held.append(me.police.last_change > minute)
+        await physics_frame
+    patrol._respite.clear()
+    check(held == [false, false, true], "seule une ronde, hors répit, suspend le retour au calme %s" % [held])
+    # Pire cas : un agent garde le joueur en vue à chaque minute, jour très lent.
+    me.police.escalate(5, minute, "menace_armee")
+    me.police.level = 5
+    me.police.last_change = minute
+    var free := -1
+    for m in range(minute, minute+30*DAY):
+        agent = bring_agent(6.0)
+        agent.vu = 1.0
+        patrol._minute = m-1
+        patrol.tick(1.0/60.0, m, player, me, 0.0, false)
+        me.police.tick(m)
+        if me.police.level == 0:
+            free = m-minute
+            break
+        if m%200 == 0:
+            await physics_frame
+    check(free > 0, "gardé en vue sans arrêt, on revient quand même de 5 à 0 (%.1f jours de jeu)" % (free/float(DAY)))
+    player.position = Vector3(0, .12, 0)
     me.police.level = 0
     for _i in 60*60:
         patrol.tick(1.0/30.0, minute+30, player, me, 0.0, false)

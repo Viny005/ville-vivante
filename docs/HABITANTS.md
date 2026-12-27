@@ -89,12 +89,12 @@ Depuis le niveau 5, le seul fait d'éviter tout incident ramène à 0 en environ
 | Pas de recherche, ou niveau 1 | Aucun agent dans la rue |
 | Niveau 2 ou plus | Ronde de 18 min de jeu toutes les 40 min |
 | Niveau 4 ou 5 | En plus, un contrôle fixe près du carrefour |
-| Reconnu, vu 3 s dans l'angle de vue | Le retour au calme est suspendu, jamais remis à zéro ; à partir du niveau 2, l'agent approche |
+| Reconnu, vu 3 s dans l'angle de vue | Pendant une ronde et hors répit, le retour au calme est suspendu, jamais remis à zéro ; à partir du niveau 2, l'agent approche |
 | Contrôle accepté, niveau 2 au plus | Descend d'un niveau |
 | Contrôle accepté, niveau 3 ou plus | L'agent invite à se présenter au poste, puis laisse 60 min de répit |
 | S'éloigner de plus de 8 m pendant un contrôle | Signalé comme « Fuite devant un contrôle », courte poursuite |
 
-La nuit hors des lampadaires, la pluie, un mur ou le dos de l'agent empêchent d'être reconnu. Reconnu à chaque ronde, le joueur revient tout de même de 5 à 0. Aucun agent ne blesse le joueur. Ces règles sont fictives.
+La nuit hors des lampadaires, la pluie, un mur ou le dos de l'agent empêchent d'être reconnu. Reconnu à chaque ronde, ou resté en vue du contrôle fixe, le joueur revient tout de même de 5 à 0. Aucun agent ne blesse le joueur. Ces règles sont fictives.
 
 **Loisirs et relations.** Deux amis réunis se font face et parlent à tour de rôle. Deux proches qui se croisent s'arrêtent parfois. Le joueur entend l'échange à moins de 7 m. Couples, ruptures, amitiés et disputes deviennent des nouvelles (`sim.news(id, jour)`), qu'un habitant ami du joueur raconte (`sim.confidence(id, minute)`), avec ses rendez-vous du jour. Parler à quelqu'un laisse un léger bon souvenir, une fois par jour. Partager son loisir en laisse un plus fort. G salue toujours la personne la plus proche, passant, habitant ou agent, à moins de 2,2 m : celle que l'écran nomme.
 

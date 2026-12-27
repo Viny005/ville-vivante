@@ -24,13 +24,16 @@ var _minute := -1
 var _respite := {}                   # protagoniste -> minute de fin du répit
 var _spawn_wait := 0.0
 
+func in_round(minute: int) -> bool:
+    return posmod(minute, int(settings.ronde_intervalle)) < int(settings.ronde_duree)
+
 ## Agents attendus dans la rue à cette minute, contrôle fixe compris.
 func wanted(standing: Standing, minute: int) -> int:
     var effects := standing.effects(district)
     var count := mini(int(settings.visibles), int(effects.patrouilles))
     if count == 0:
         return 0
-    if posmod(minute, int(settings.ronde_intervalle)) < int(settings.ronde_duree):
+    if in_round(minute):
         return count
     return 1 if effects.controles else 0
 
@@ -85,7 +88,9 @@ func tick(delta: float, minute: int, player: CharacterBody3D, standing: Standing
     var known := false
     for i in range(agents.size()-1, -1, -1):
         known = _drive(agents[i], delta, player, standing, rain, dark, i >= count) or known
-    if known and elapsed > 0:
+    # Seule une ronde suspend le retour au calme, hors répit. Sinon le contrôle
+    # fixe, toujours présent, pourrait garder un joueur recherché sans fin.
+    if known and elapsed > 0 and in_round(minute) and minute >= int(_respite.get(standing.who, 0)):
         standing.police.hold(elapsed, minute)
 
 ## Tant que le contrôle fixe est demandé, un agent et un seul le tient. Il est

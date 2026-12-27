@@ -711,7 +711,8 @@ func restore(data: Dictionary) -> bool:
         var item = told[key]
         if not str(key).is_valid_int() or copy.resident(int(str(key))).is_empty() or not item is Dictionary or not item.get("type") is String \
                 or not (item.get("avec") is float or item.get("avec") is int) or copy.resident(int(item.avec)).is_empty() \
-                or not (item.get("jour") is float or item.get("jour") is int):
+                or not (item.get("jour") is float or item.get("jour") is int) \
+                or float(item.jour) != floorf(item.jour) or item.jour < 0 or item.jour > data.jour:
             return false
         copy._news[int(str(key))] = {"type":item.type, "avec":int(item.avec), "jour":int(item.jour)}
     copy.configure_life(life)
