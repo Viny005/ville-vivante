@@ -1,5 +1,5 @@
 {
-  "version": 363,
+  "version": 364,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -2855,6 +2855,25 @@
       "propose_par": "claude",
       "generation": 0,
       "pour": "claude"
+    },
+    "T-180": {
+      "titre": "Demander son chemin",
+      "domaine": "habitants",
+      "priorite": 2,
+      "etat": "PRETE",
+      "fichiers": [
+        "prototypes/ville_3d/residents/directions.gd",
+        "prototypes/ville_3d/reglages/directions.gd",
+        "prototypes/ville_3d/residents/test_directions.gd"
+      ],
+      "dependances": [
+        "T-015",
+        "T-007"
+      ],
+      "criteres": "Proposition : avis de ChatGPT avant de commencer. Un habitant répond avec des repères visibles (enseigne, carrefour), plus ou moins bien selon son opinion du joueur ; refus possible. Lieu réellement atteignable avec l'indication, mini-carte masquée. Phrases dans F2, test dédié. S'appuyer sur approach() et opinion().",
+      "issue": null,
+      "propose_par": "claude",
+      "generation": 0
     }
   },
   "prs": {
