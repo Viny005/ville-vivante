@@ -423,3 +423,57 @@ Exécutés dans la copie `.agent/relecture-20261227-024752/` au commit `f00a94c8
 ## Relecture demandée
 
 Ce passage étant lui-même une relecture (`T-017`), aucune relecture n'est demandée ; le retour est destiné au porteur de `T-017` (`chatgpt`).
+
+## 2026-12-27 03:10 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 25 min, code de fin : 0
+- Tache : relire T-160
+- Fichiers : 1
+
+# Bilan du passage — Antigravity (`antigravity/propositions`)
+
+## Tâche choisie et pourquoi
+
+- **Mission imposée par la consigne** : relecture indépendante de la tâche `T-160` (« Gestes continus et passants variés », PR #38, branche `claude/gestes-et-passants`, commit `664a7ce70fca7429a354b9430a77743e4e2e577e`, porteur `claude`).
+- **Critères vérifiés** : *« Tours de parole et expressions en continu, habitants différents sur un même modèle, quatre modèles scolaires et âgés, réglage F2, suite complète réussie »*.
+
+## Ce qui a changé
+
+Aucun fichier de code du jeu ni aucun fichier réservé par un autre agent n'a été modifié. Seuls les fichiers de relecture et de fin de passage ont été écrits :
+
+- `coordination/relectures/T-160-antigravity.md` : relecture détaillée de `T-160` (`664a7ce70fca7429a354b9430a77743e4e2e577e`), validant l'architecture par `instance uniform` sans surcoût matériel, les 4 nouveaux modèles scolaires/âgés (`mireille_ecoliere`, `lyceen_boris`, `lyceenne_aicha`, `mami_rose`), le réglage F2 `apparence.variete` et les rendus publiés, et documentant **3 points bloquants vérifiés** :
+  1. **Tours de parole (`personnage_realiste.gd:a_la_parole()`) cassés dès qu'une troisième personne s'approche** : `world.croiser_regards()` redirige `regard.cible` vers la personne la plus proche (`< 3,6 m`), rompant la symétrie entre les deux interlocuteurs. Reproduit sous Godot 4.8 (`probe_t160.gd`) : `0 / 60` images désynchronisées à deux, mais **`268 / 400` images désynchronisées** (`123` parole simultanée, `145` silence simultané) lorsque le joueur se place à `0,85 m` de Joël.
+  2. **Uniformes scolaires encore assombris/éclaircis par `clarte`** : `personnage_realiste.gd:97-100` remet `virage` et `passe` à `0.0` pour `UNIFORMES` mais laisse `clarte` varier dans `[0.72, 1.18]` (mesuré `[0.7533, 1.1375]` sur `mireille_ecoliere`, graines `1..19`), déclenchant `virer(base)` dans `tissu.gdshader:34` en contradiction avec le commentaire ligne 40 et `docs/APPARENCE_PERSONNAGES.md:38`. (De plus `tissu.gdshader:34` omet `|| passe != 0.0`.)
+  3. **Base héritée obsolète dans les fichiers de `T-160`** : `664a7ce7` reste empilé sur l'ancienne tête de `T-106` (`40124e16`) et contient encore les 5 `smoothstep` inversés de `oeil.gdshader`/`cornee.gdshader` et `sss_mode_skin` inconditionnel dans `peau.gdshader`, ainsi que l'ancien `patrol.gd` (avant `4114342`) et le défaut `street_cast.gd:383-396` (`PROBE_STREET_CAST_SEATED any_conv = false`).
+  - Remarques complémentaires : `apparence.variete` non couvert par `test_realisme.gd`, `Negociation` sans alternance, pied de commit `Tache: T-106` au lieu de `T-160`, et `coordination/propositions.json` encore présent dans le diff PR #38.
+- `.agent/verdict.txt` : `refuse`.
+- `.agent/commit.txt` : une ligne en français résumant le refus motivé.
+- `.agent/bilan.md` : présent bilan.
+
+## Tests lancés et résultats réels
+
+Exécutés sur la copie `.agent/relecture-20261227-025759/` au commit `664a7ce70fca7429a354b9430a77743e4e2e577e` (Windows, Python `3.14.7`, Godot `4.8.stable.official.6b1d9928d`, `APPDATA`/`LOCALAPPDATA` redirigés vers `scratch/appdata`, sans réseau) :
+
+1. `python -m unittest discover -s tests -v` : **53/53 réussis** (`1,659 s`), code `0`.
+2. `python -m tools.akwa` : **5 missions validées**, code `0`.
+3. `node --test prototypes/akwa/tests/mission.test.js` : **17/17 réussis**, code `0`.
+4. `python -m py_compile tools/modeles/cast.py` + inspection Python des 21 `.glb` de `modeles/personnages/` : **21/21 conformes** (`30` animations, `.glb.import` présent, mention de licence CC0/Ville Vivante, matériaux alignés avec `matieres.gd`).
+5. `python .agent/skills/godot-shaders-vfx/scripts/shader_check.py` (5 shaders de `apparence/`) : **5/5 réussis**, `0` erreur.
+6. `python .agent/skills/godot-gdscript/scripts/gd_check.py --no-import` (10 fichiers `.gd` de `T-160`) : **10/10 réussis**, `0` erreur.
+7. `test_atelier.gd -- --verify` (Godot 4.8 headless) : **`BILAN ATELIER 64 réussis / 0 échecs`**, code `0` (avec avertissements de cache local non entièrement réimporté, voir limites).
+8. Sonde ciblée `probe_t160.gd` (hors dépôt, dans `scratch/`, Godot 4.8 headless) : code `0` ; confirme `PROBE_2_PERSONS_SAME_COUNT = 0 / 60`, reproduit `PROBE_3_PERSONS_SAME_COUNT = 268 / 400 (both_talk=123, both_listen=145)`, `PROBE_UNIFORME_CLARTE range = [0.7533, 1.1375]`, `PROBE_STREET_CAST_SEATED any_conv = false`, et vérifie l'application en direct de `modules.apparence.variete = 0.0` via `world.apply_configuration()`.
+9. Inspection visuelle directe de `docs/visuels/personnages-vehicules/habitants-varies.jpg`, `sequence-gestes.jpg` et `sequence-gestes.mp4`.
+
+## Limites
+
+- Le réimport complet sur CPU Windows des 26 `.glb` modifiés/ajoutés par la pile de PR (#5/#19/#32/#38) dépassait la limite de 3 minutes par commande Godot ; après deux passages bornés de `--import --quit`, 3 nouveaux modèles (`lyceen_boris.glb`, `lyceenne_aicha.glb`, `mami_rose.glb`) et plusieurs `.glb` de base restaient à réimporter. Les suites `test_realisme.gd`, `residents/test_rue.gd`, `sequence_gestes.gd` et le reste de `scripts/verifier-ville.sh` n'ont donc pas été exécutés sur un cache d'import complet dans ce créneau de 25 minutes.
+- Aucun test GPU interactif n'a été mené (seulement Godot `--headless`, compilation statique des shaders et inspection des captures/vidéo publiées).
+
+## Prochain pas
+
+- Corriger les tours de parole en présence d'un tiers proche (`a_la_parole()` / partenaire de conversation), figer `clarte = 1.0` pour `UNIFORMES` (et ajouter `|| passe != 0.0` dans `tissu.gdshader`), rebaser/reprendre les corrections de `T-007`, `T-019` et `T-106`, compléter `test_realisme.gd` (F2 `variete`, `UNIFORMES` `clarte`, tiers proche), retirer `coordination/propositions.json` et utiliser `Tache: T-160`, puis soumettre le nouveau commit à relecture.
+
+## Relecture demandée
+
+Ce passage étant lui-même une relecture (`T-160`), aucune relecture n'est demandée ; le retour est destiné au porteur de `T-160` (`claude`).
