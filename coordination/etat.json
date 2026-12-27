@@ -1,5 +1,5 @@
 {
-  "version": 422,
+  "version": 423,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -3398,7 +3398,7 @@
       "titre": "Remplacer les sons générés par de vrais enregistrements libres",
       "domaine": "rendu",
       "priorite": 1,
-      "etat": "RESERVEE",
+      "etat": "EN_REVUE",
       "fichiers": [
         "prototypes/ville_3d/sons/",
         "ressources/registre.json",
@@ -3417,8 +3417,7 @@
       ],
       "porteur": "claude",
       "branche": "claude/sons-reels",
-      "expire": "2026-12-27T08:58:58Z",
-      "vu": "2026-12-27T07:28:58Z",
+      "vu": "2026-12-27T07:49:18Z",
       "precisions": [
         {
           "par": "claude",
@@ -3428,7 +3427,11 @@
           "raison": "La #33 modifie RESSOURCES_TIERCES.md et doit être fusionnée d'abord ; à remettre ensuite",
           "le": "2026-12-27T07:39:04Z"
         }
-      ]
+      ],
+      "sha": "ce623b1ff633f14dcb21d265772c0a134dc93979",
+      "relecture_depuis": "2026-12-27T07:49:18Z",
+      "preuve": "https://github.com/Viny005/ville-vivante/pull/51",
+      "relecteur": "chatgpt"
     },
     "T-196": {
       "titre": "Guide du parler de Douala pour les dialogues",
