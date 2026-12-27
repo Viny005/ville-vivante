@@ -135,6 +135,18 @@ func fichiers() -> void:
     check(places.all(func(n): return canaux(n)==1),"les sons placés dans l'espace sont en mono")
     check(noms.all(func(n): return ResourceLoader.exists(Ambiance.DOSSIER+n+".ogg") and load(Ambiance.DOSSIER+n+".ogg").get_length()>.2),"chaque son demandé existe et se lit")
 
+## Vrai si, sur 40 klaxons, au moins un part de ce véhicule, écouté à 70 m.
+func klaxonne(v: Node3D, portee: int) -> bool:
+    son.reglages.portee = portee
+    son._hasard.seed = 5
+    var entendu := false
+    for _i in 40:
+        taire()
+        son._klaxon(v.global_position+Vector3(70,0,0))
+        entendu = entendu or son._breves[0].global_position.distance_to(v.global_position)<2.0
+    taire()
+    return entendu
+
 ## Nombre de canaux, lu dans l'en-tête Vorbis du fichier.
 func canaux(nom: String) -> int:
     var octets := FileAccess.get_file_as_bytes(Ambiance.DOSSIER+nom+".ogg")
@@ -153,6 +165,9 @@ func frequences() -> void:
     var motos := compter("moto_passage",20,plein)
     var tonnerre := compter("tonnerre",20,orage)
     check(absi(klaxons-100)<=30 and absi(motos-80)<=27 and absi(tonnerre-60)<=23,"fréquences par minute respectées : %d klaxons, %d motos, %d coups de tonnerre en 20 minutes" % [klaxons,motos,tonnerre])
+    var de_nuit := compter("klaxon",20,{"affluence":.8,"minute":0})
+    var calme := compter("klaxon",20,{"affluence":.2})
+    check(de_nuit<klaxons*.75 and calme<klaxons*.5 and de_nuit>0 and calme>0,"klaxons moins nombreux la nuit (%d) et en temps calme (%d)" % [de_nuit,calme])
     check(compter("chien",5,{})==0,"pas de chien en plein jour")
     son.reglages.nuit_debut = 600
     son.reglages.nuit_fin = 900
@@ -208,6 +223,9 @@ func vehicules() -> void:
     son.reglages.portee = 90
     son._moteurs()
     check(moteur.max_distance==90.0,"F2 : distance d'écoute des véhicules")
+    # Un véhicule arrêté à 70 m klaxonne si la portée est de 90 m, jamais si elle est de 30 m.
+    v.speed = 0.0
+    check(klaxonne(v,90) and not klaxonne(v,30),"F2 : la distance choisit aussi le véhicule qui klaxonne")
     v.speed = vitesse
     v.attendre(true)
     son._moteurs()

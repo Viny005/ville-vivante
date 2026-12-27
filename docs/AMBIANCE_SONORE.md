@@ -20,19 +20,39 @@ La rue s'entend selon le lieu, l'heure, la météo et les gens présents. Tout e
 
 ## Provenance
 
-Les 33 sons sont **originaux et calculés** par `tools/sons/generer.py`. Aucun enregistrement, aucune musique, aucune voix réelle : les murmures sont des syllabes tirées au hasard, sans mots. Empreintes : `ressources/registre.json`.
+Dix sons viennent de **vrais enregistrements libres**, les autres restent calculés en attendant mieux. Aucun n'a été enregistré à Douala : aucune prise de rue camerounaise sous licence libre n'a été trouvée.
+
+Les voix sont celles de lieux publics d'Afrique. Plusieurs passages sont superposés pour qu'aucune conversation ne reste compréhensible ; musique et voix d'enfants ont été écartées à l'aide d'un détecteur automatique, pas encore à l'oreille.
+
+### Crédits, à reprendre dans l'écran de crédits du jeu
+
+- `marche` : « AMBTraf Ambience market hawker traffic near road BY SKY SOUND LIBRARY » par SFXAFRIK, https://freesound.org/people/SFXAFRIK/sounds/582962/, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), modifié
+- `marche`, `foule` : « Market in Africa, in the small village of Diafarabé (Mali) » par felix.blume, https://freesound.org/people/felix.blume/sounds/173153/, CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/), modifié
+- `ville` : « African Town : BAMAKO » par felix.blume, https://freesound.org/people/felix.blume/sounds/176385/, CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/), modifié
+- `ville` : « traffic heavy dense close city big street center throaty mopeds horns Casablanca, Morocco MS » par kyles, https://freesound.org/people/kyles/sounds/451118/, CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/), modifié
+- `moteur_moto` : « Jerry Honda 125 Kickstart & ride off » par 3bagbrew, https://freesound.org/people/3bagbrew/sounds/574322/, CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/), modifié
+- `moto_passage` : « Passing motorcycle » par JanIsAGuy, https://freesound.org/people/JanIsAGuy/sounds/432804/, CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/), modifié
+- `klaxon_1` : « car horn » par keweldog, https://freesound.org/people/keweldog/sounds/182474/, CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/), modifié
+- `coq` : « Rooster Crow 3 » par BenjaminNelan, https://freesound.org/people/BenjaminNelan/sounds/435506/, CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/), modifié
+- `chien` : « Dogs barking far with echo in a small village at night » par felix.blume, https://freesound.org/people/felix.blume/sounds/705299/, CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/), modifié
+- `insectes` : « Night in Haiti: crickets, dogs, some sounds of the city far away » par felix.blume, https://freesound.org/people/felix.blume/sounds/395939/, CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/), modifié
+- `pluie_forte` : « Rain on Corrugated Iron » par Benboncan, https://freesound.org/people/Benboncan/sounds/132823/, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), modifié
+
+Fichiers récupérés sur les pages indiquées, en qualité d'écoute publique ; les originaux demandent un compte Freesound. Un fichier original du même numéro, en MP3, améliore le résultat sans rien changer d'autre.
 
 ```sh
 pip install numpy scipy        # et ffmpeg
-python tools/sons/generer.py            # tout refaire
-python tools/sons/generer.py klaxon     # une partie
+python tools/sons/monter.py DOSSIER_DES_SOURCES    # vrais enregistrements
+python tools/sons/generer.py                       # sons encore calculés
 ```
+
+Les deux outils tiennent à jour `ressources/registre.json`, avec l'empreinte de chaque fichier.
 
 ## Remplacer un son par un vrai enregistrement
 
-Déposer un fichier Ogg Vorbis du même nom dans `sons/fichiers/`, puis inscrire sa fiche au registre (auteur, licence, empreinte) ; `tests/test_sons.py` le vérifie. Un son placé dans l'espace doit être en mono. Une boucle doit se raccorder sans claquement. Ne pas enregistrer de conversation reconnaissable ni de musique diffusée dans la rue.
+Ajouter la source et le montage dans `tools/sons/monter.py`, puis le crédit ci-dessus ; `tests/test_sons.py` le vérifie. Licences admises : CC0 ou CC BY, jamais NC, ND ni SA. Un son placé dans l'espace doit être en mono. Une boucle doit se raccorder sans claquement. Ne pas enregistrer de conversation reconnaissable ni de musique diffusée dans la rue.
 
-À remplacer en premier, car ce sont les plus difficiles à imiter : `marche`, `foule`, `coq`, `chien`.
+Encore calculés : `groupe`, `pluie_fine`, `tonnerre`, `grenouilles`, `oiseaux`, `klaxon_2`, `klaxon_3`, `moteur_voiture`, `moteur_camion`, pas. Une minute de rue ou de marché enregistrée à Douala, avec l'accord des personnes audibles, serait la meilleure amélioration.
 
 ## Pour les autres modules
 
@@ -43,11 +63,11 @@ Déposer un fichier Ogg Vorbis du même nom dans `sons/fichiers/`, puis inscrire
 
 ## Contrôles
 
-`sons/test_sons.gd` : 45 contrôles, lancés par `scripts/verifier-ville.sh`. Les autres tests tournent sans son.
+`sons/test_sons.gd` : 47 contrôles, lancés par `scripts/verifier-ville.sh`. Les autres tests tournent sans son.
 
 ## Limites
 
 - Équilibre réglé par mesure des fréquences et des niveaux, **pas à l'oreille**. Les volumes de départ sont à ajuster en jouant.
-- Les sons imitent des types de bruits ; ils n'ont pas été relevés à Douala.
+- Aucun son n'a été relevé à Douala ; les voix parlent d'autres langues que celles de la ville, rendues indistinctes.
 - Les murs n'étouffent pas les sons. Les habitants n'ont ni voix propre ni bruit de pas.
 - Coût sur une vraie machine non mesuré.
