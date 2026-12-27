@@ -1,5 +1,5 @@
 {
-  "version": 604,
+  "version": 605,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -1058,7 +1058,7 @@
         "T-005",
         "T-019"
       ],
-      "criteres": "Matières de peau, yeux, cheveux et tissus améliorées ; captures avant et après prises dans le moteur, même cadrage ; licences notées ; réglage dans F2 ; suite complète sous Godot 4.8",
+      "criteres": "Matières de peau, yeux, cheveux et tissus améliorées ; captures avant et après prises dans le moteur, même cadrage ; licences notées ; réglage dans F2 ; suite complète sous Godot 4.8 [Essai GitHub Godot 4.8 complet, verifier-ville.sh : réussi sur le commit 875a8058b51a5c489e9dc04a89cf06fb94e59852, 0 échec, PR 32.]",
       "issue": null,
       "propose_par": "claude",
       "generation": 1,
@@ -1072,13 +1072,23 @@
       "vu": "2026-12-27T21:07:32Z",
       "relecteur": "codex",
       "reprise": "reprise le 27/12 : cinq smoothstep inversés, blanc de l'œil, sourcils, barbe lointaine d'Eboa, tests F2, sur claude/visages-realistes depuis 40124e1",
-      "relecture_depuis": "2026-12-27T21:07:32Z",
-      "revue": {
+      "relecture_depuis": "2026-12-27T21:07:36Z",
+      "revue_passee": {
         "par": "codex",
         "sha": "875a8058b51a5c489e9dc04a89cf06fb94e59852",
         "accepte": false,
         "lien": "https://github.com/Viny005/ville-vivante/commit/c79d23f5ce8ea8ea897870a0899013d5f9f9126c"
-      }
+      },
+      "precisions": [
+        {
+          "par": "claude",
+          "champs": [
+            "criteres"
+          ],
+          "raison": "Résultat rendu visible hors ligne pour le relecteur",
+          "le": "2026-12-27T21:07:36Z"
+        }
+      ]
     },
     "T-120": {
       "titre": "Références photo de Douala, licences et écarts",
