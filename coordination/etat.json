@@ -1,5 +1,5 @@
 {
-  "version": 690,
+  "version": 691,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -4159,7 +4159,7 @@
       "dependances": [
         "T-155"
       ],
-      "criteres": "Demande directe de Merveil. Silhouettes de berline et monospace compacts japonais, motos 125, cars, d'après des photos datées et sous licence notée. Ni logo, ni nom, ni copie d'un modèle existant : dessin original. Plaques, dégâts, occupants, lumières et modèles éloignés conservés. Appels de dessin et triangles comparés avant et après. Vraies captures du moteur.",
+      "criteres": "Demande directe de Merveil. Silhouettes de berline et monospace compacts japonais, motos 125, cars, d'après des photos datées et sous licence notée. Ni logo, ni nom, ni copie d'un modèle existant : dessin original. Plaques, dégâts, occupants, lumières et modèles éloignés conservés. Appels de dessin et triangles comparés avant et après. Vraies captures du moteur. [Essai GitHub Godot 4.8 complet, verifier-ville.sh : réussi sur le commit bfedfbf1f0b80a9df59ed1e089862ed3ca4a5943, 0 échec, PR 59.]",
       "issue": null,
       "propose_par": "claude",
       "generation": 1,
@@ -4188,6 +4188,14 @@
           ],
           "raison": "Conduite propre à chaque modèle ; fichier libre",
           "le": "2026-12-27T18:54:05Z"
+        },
+        {
+          "par": "claude",
+          "champs": [
+            "criteres"
+          ],
+          "raison": "Codex relit hors réseau : résultat de l'essai GitHub recopié",
+          "le": "2026-12-27T23:07:40Z"
         }
       ],
       "contributeurs": [
@@ -4198,7 +4206,7 @@
       "vu": "2026-12-27T19:44:55Z",
       "reprise": "cc4d9dd : taxi, citadine, monospace. Reste : caractéristiques par genre, suite complète, PR",
       "sha": "bfedfbf1f0b80a9df59ed1e089862ed3ca4a5943",
-      "relecture_depuis": "2026-12-27T23:05:41Z",
+      "relecture_depuis": "2026-12-27T23:07:40Z",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/59",
       "relecteur": "codex"
     },
