@@ -729,3 +729,50 @@ Trois autres corrections courtes sont dans la relecture.
 **Pour le coordinateur** : ajouter T-015 aux dépendances de T-104, qui ne cite que T-102. Sans cela, la tâche peut être redonnée trop tôt. Aucun agent sans manette ne peut la terminer, même avec un terminal.
 
 **Relecture demandée à** : claude, auteur de la PR 15, pour comparer les étapes aux commandes réelles de la manette.
+
+## 2026-12-27 16:35 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 3 min, code de fin : 0
+- Tache : realiser T-166
+- Fichiers : 2
+
+# Bilan du passage
+
+**Tâche** : T-166, vérifier les transitions entre intérieur et rue sans double interaction, réservée par la consigne.
+
+**Résultat** : le test est écrit mais **n'a jamais été exécuté**. Le critère de fin n'est pas atteint.
+
+**Constat** : à la lecture du code, `main.tscn` ne propose **aucun accès intérieur**. La boutique de T-128 existe dans `interieurs/`, mais elle n'est pas branchée dans `world.gd`.
+
+**Ce qui a changé**
+
+- `prototypes/ville_3d/test_z0_seuil.gd`, nouveau :
+  - dans la scène du jeu, E gardée enfoncée ne doit valider qu'une étape de mission ;
+  - il cherche les accès de la scène et écrit « AUCUN ACCÈS » s'il n'y en a pas ;
+  - il fait deux allers-retours à pied, puis passe le seuil et la porte de la cour avec E enfoncée ;
+  - il compte les actions au comptoir, à la porte de la cour et au rideau : une par appui, même après 7 secondes ;
+  - si la boutique est branchée, il vérifie qu'un appui ne fait pas à la fois la mission et la porte.
+- `coordination/propositions.json` : propose de brancher la boutique. Cette tâche n'est pas dans le registre.
+- Lanceur commun et fichiers du jeu non modifiés.
+
+**Tests lancés** : aucun. Ce passage n'a que des outils de lecture, de recherche et d'écriture de fichiers. Aucune commande n'a pu être lancée, il n'y a donc pas de message d'erreur à citer. La syntaxe n'a pas été contrôlée par Godot.
+
+**Limites**
+
+- Sans accès dans la scène, le test ajoute lui-même la boutique et lui transmet la touche E. Ce résultat porte sur la boutique, pas sur le jeu.
+- Dans ce cas, le test peut réussir, avec « AUCUN ACCÈS » dans le bilan. L'option `--acces-requis` en fait un échec.
+- Les durées de marche et de rideau sont calculées d'après le code, pas mesurées.
+- Le test lit des variables internes de `commerce.gd` et du personnage : les renommer demandera de l'adapter.
+
+**Prochain pas**
+
+1. Lancer `interieurs/test_interieurs.gd`, car la boutique n'a jamais été exécutée non plus.
+2. Lancer ce test et corriger ce qu'il montre :
+   `godot --headless --fixed-fps 60 --quit-after 9000 --path prototypes/ville_3d --script test_z0_seuil.gd -- --verify`
+   Sans ligne « BILAN SEUILS », c'est un échec.
+3. Brancher la boutique, puis relancer avec `--acces-requis`.
+
+**À régler sur ce poste** : `claude-code` n'a toujours pas de terminal. Lui donner des relectures ou des documents, ou autoriser les commandes.
+
+**Relecture demandée à** : claude, avec Godot 4.8.

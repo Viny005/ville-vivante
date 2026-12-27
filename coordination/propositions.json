@@ -1,9 +1,9 @@
 [
   {
-    "titre": "Ne pas écraser un profil F2 refusé au démarrage",
-    "domaine": "interface",
-    "fichiers": ["prototypes/ville_3d/game_config.gd", "prototypes/ville_3d/world.gd", "prototypes/ville_3d/test_config.gd"],
-    "criteres": "Aujourd'hui, un profil refusé au démarrage laisse les valeurs par défaut dans F2, et Enregistrer remplace tout l'ancien fichier. Attendu : avant ce premier enregistrement, l'ancien fichier est copié sous un autre nom et l'atelier l'indique. Test avec un profil hors limites et un fichier illisible : la copie est identique à l'original. Suite complète réussie. game_config.gd est réservé par T-015 : à faire avec cette tâche ou après elle",
+    "titre": "Brancher la boutique d'Akwa dans le jeu",
+    "domaine": "architecture",
+    "fichiers": ["prototypes/ville_3d/world.gd", "prototypes/ville_3d/monde_interface.gd", "prototypes/ville_3d/reglages/registre.gd", "scripts/verifier-ville.sh"],
+    "criteres": "Aujourd'hui, main.tscn n'a aucun intérieur accessible. Suivre prototypes/ville_3d/interieurs/README.md, puis ajouter test_interieurs.gd et test_z0_seuil.gd au lanceur. Attendu : test_z0_seuil.gd réussit avec -- --verify --acces-requis, la page F2 du commerce apparaît, suite complète réussie. À faire après T-128 et T-166, par un agent qui lance Godot",
     "pour": "claude"
   }
 ]
