@@ -44,6 +44,7 @@ func setup_hud() -> void:
     add_child(objets_rue)
     missions.relier({"sac":inventaire,"localiser":func(id): return pedestrians.par_id[id].global_position if pedestrians.par_id.has(id) else Vector3.INF,
         "nommer":func(id): return pedestrians.par_id[id].identity if pedestrians.par_id.has(id) else ""})
+    relations.existe = _existe
     ui.etat.definir({"onglets":Interface.ORDRE.duplicate(),"commandes":["demarche","suivre","poser","rejoindre","atelier"]})
 
 func setup_inputs() -> void:
@@ -146,7 +147,7 @@ func apply_modules() -> void:
     super()
     for i in 3:   # une personne supprimée dans l'atelier n'est plus une connaissance
         for cle in relations.connus[i].keys():
-            if cle.begins_with("p:") and not pedestrians.par_id.has(cle.substr(2)):
+            if not _existe(cle):
                 relations.oublier(cle)
     objets_rue.actualiser(inventaire)
     _relier_manette(configuration.data.modules.manette)
@@ -177,10 +178,12 @@ func _jouer_manette(delta: float) -> void:
 
 ## Fait sonner l'appel suivant quand le protagoniste est libre.
 func actualiser_missions() -> void:
-    if phone_open or _annonce_reste>0.0:
+    var perdu: bool = mission.stage=="incoming" and not missions.ouverte(mission,player_index,game_minute())
+    if (phone_open or _annonce_reste>0.0) and not perdu:
         return
+    var manque: bool = mission.reportee
     var suivante = missions.choisir(mission,player_index,game_minute())
-    if suivante!=mission:
+    if suivante!=mission or (manque and not mission.reportee):
         mission = suivante
         if mission.stage=="incoming":
             _annoncer("Appel de "+str(mission.textes.contact),"%s pour décrocher" % Interface.VV.nom_touche("Tab"),true)
@@ -223,6 +226,13 @@ func _voisin() -> String:
         return "p:"+str(pedestrians.par_id.find_key(corps))
     return "h:%d" % residents.resident_of(corps)
 
+## Cette clé désigne-t-elle encore quelqu'un de la rue ou de la ville ?
+func _existe(cle: String) -> bool:
+    if cle.begins_with("p:"):
+        return pedestrians.par_id.has(cle.substr(2))
+    var id := cle.substr(2)
+    return cle.begins_with("h:") and id.is_valid_int() and not residents.sim.resident(int(id)).is_empty()
+
 func _corps(cle: String) -> Node3D:
     if cle.begins_with("p:"):
         return pedestrians.par_id.get(cle.substr(2))
@@ -231,6 +241,9 @@ func _corps(cle: String) -> Node3D:
 
 ## Examiner d'abord ce que demande la mission, sinon ramasser.
 func action_use() -> void:
+    if phone_open and mission.stage=="incoming" and not missions.ouverte(mission,player_index,game_minute()):
+        actualiser_missions()   # l'appel d'un autre, ou hors des heures prévues
+        return
     var avant: String = mission.stage
     var pas: int = mission.parcours.size() if "parcours" in mission else 0
     super()
@@ -536,7 +549,7 @@ func _gens(donnees: Dictionary, minute: int, ici: Vector2) -> void:
     var jour := _jour()
     var gens := [{"nom":"Toi","x":ici.x,"z":ici.y}]
     var cles := [""]
-    for cle in relations.proches(player_index,jour).slice(0,int(relations.regles.affiches)):
+    for cle in relations.proches(player_index,jour).filter(_existe).slice(0,int(relations.regles.affiches)):
         var corps := _corps(cle)
         var g := {"id":cle,"lien":relations.lien(player_index,cle,jour),"present":corps!=null,"memoire":relations.souvenirs(player_index,cle,jour)}
         if corps!=null:

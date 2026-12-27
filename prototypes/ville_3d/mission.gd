@@ -50,6 +50,12 @@ func later() -> bool:
     reportee = true
     return true
 
+## Le contact rappelle : l'appel reporté redevient un appel qui sonne.
+func rappeler() -> void:
+    if stage=="incoming" and reportee:
+        reportee = false
+        note = textes.appel
+
 func target_position() -> Vector3:
     if not lieux.has(stage):
         return Vector3.INF

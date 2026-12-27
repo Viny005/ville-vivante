@@ -101,8 +101,22 @@ func livree() -> void:
     await press("phone")
     await press("later")
     check(m.reportee and not world.phone_open,"appel reporté")
-    world.game_minute()
     check(world.missions.choisir(m,0,world.game_minute())==m and world.missions.du_carnet(0,world.game_minute()).has(m),"un appel reporté reste à rappeler dans le carnet")
+    # Personne d'autre n'appelle : le même contact doit pourtant rappeler, une seule fois.
+    var report: int = world.game_minute()
+    world._annonce = {}
+    for attente in [170,185]:
+        world.clock_anchor_minute += report+attente-world.game_minute()
+        world._annonce_reste = 0.0
+        world.actualiser_missions()
+        check(world.mission==m and m.reportee==(attente<180) and world._annonce.is_empty()==(attente<180),"%d minutes après le report : %s" % [attente,"silence" if attente<180 else "l'appel sonne à nouveau"])
+    check(m.note==m.textes.appel and world._annonce.get("titre","")=="Appel de Nadine","le rappel affiche de nouveau l'appel")
+    world._annonce = {}
+    world._annonce_reste = 0.0
+    world.actualiser_missions()
+    check(world._annonce.is_empty(),"le rappel ne s'annonce qu'une fois")
+    await press("phone")
+    await press("later")
     key(KEY_B)
     var choix: int = world.ui.etat.lire("carnet").missions.find_custom(func(x): return x.id=="objet_egare")
     world.ui.ecran.page.choix = choix
@@ -204,6 +218,29 @@ func creee() -> void:
     world._annonce_reste = 0.0
     world.actualiser_missions()
     check(world.mission==neuve,"l'appel arrive au bon protagoniste")
+    # Changer de personnage téléphone ouvert ne permet pas de prendre l'appel d'un autre.
+    world._annonce_reste = 0.0
+    await press("phone")
+    while world.player_index!=0:
+        await press("switch_person")
+    check(world.phone_open and world.mission==neuve and not neuve.accept(0),"la mission refuse un protagoniste non prévu")
+    await press("interact")
+    check(neuve.stage=="incoming" and neuve.owner==-1 and world.mission!=neuve,"l'appel d'un autre ne se décroche pas et quitte le téléphone")
+    while world.player_index!=1:
+        await press("switch_person")
+    await press("phone")
+    world._annonce_reste = 0.0
+    world.actualiser_missions()
+    check(world.mission==neuve,"l'appel attend toujours la bonne personne")
+    # Hors des heures prévues, l'appel ne se décroche plus.
+    world.phone_open = true
+    world.clock_anchor_minute += 700
+    await press("interact")
+    check(neuve.stage=="incoming" and world.mission!=neuve,"hors des heures prévues, l'appel ne se décroche pas")
+    world.clock_anchor_minute -= 700
+    world.phone_open = false
+    world._annonce_reste = 0.0
+    world.actualiser_missions()
     neuve.accept(1)
     await aller(world.pedestrians.par_id.ligne_11.global_position+Vector3(-1,0,0))
     world.update_hud()
@@ -305,6 +342,17 @@ func gens() -> void:
     world.patrol._leave(world.patrol.agents[0])
     world.relations.noter(0,"p:claudine","salut",world._jour())
     check(world.relations.connus[0]["p:claudine"].faits.size()==1,"un seul salut compte par jour")
+    # Sauvegarde plus ancienne que l'atelier : des gens cités n'existent plus.
+    var ancienne: Dictionary = world.relations.snapshot()
+    for cle in ["p:supprime","h:999999","h:-1","h:abc","x:1",""]:
+        ancienne.connus[0][cle] = {"points":50.0,"jour":world._jour(),"faits":[]}
+    check(world.relations.restore(JSON.parse_string(JSON.stringify(ancienne))) and world.relations.connus[0].keys()==["p:claudine"],"une sauvegarde ignore les personnes qui n'existent plus")
+    world.relations.connus[0]["p:supprime"] = ancienne.connus[0]["p:supprime"]
+    world.ouvrir_menu("Gens")
+    await frames(3)
+    check(world.ui.etat.lire("gens").size()==2,"l'écran Gens s'ouvre malgré une connaissance disparue")
+    key(KEY_ESCAPE)
+    await frames(4)
     var id: int = world.residents.cast.keys()[0]
     var jour: int = world._jour()
     world.relations.noter(0,"h:%d" % id,"discussion",jour)

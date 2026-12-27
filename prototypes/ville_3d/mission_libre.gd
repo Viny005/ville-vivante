@@ -55,8 +55,12 @@ func _commencer(id: String) -> void:
     stage = id
     note = lieux[id].texte
 
+## Cette mission s'adresse-t-elle à ce protagoniste ?
+func pour(character: int) -> bool:
+    return fiche.qui in ["tous",str(character)]
+
 func accept(character: int) -> bool:
-    if stage!="incoming" or fiche.etapes.is_empty():
+    if stage!="incoming" or fiche.etapes.is_empty() or not pour(character):
         return false
     owner = character
     reportee = false

@@ -7,6 +7,7 @@ const FAITS := {"salut":"Vous vous êtes salués","discussion":"Vous avez parlé
 const FAITS_MAX := 6
 const CONNUS_MAX := 200
 var regles: Dictionary = Reglages.defaults()
+var existe := Callable()     ## (clé) -> bool ; relié par le monde, sinon toute clé bien formée est admise
 var connus := [{},{},{}]     ## clé -> {points, jour, faits:[{type, jour, detail}]}
 
 func regler(d: Dictionary) -> void:
@@ -58,6 +59,7 @@ func oublier(cle: String) -> void:
 func snapshot() -> Dictionary:
     return {"connus":connus.duplicate(true)}
 
+## Un état illisible est refusé ; une personne qui n'existe plus est ignorée.
 func restore(d: Dictionary) -> bool:
     if not d.get("connus") is Array or d.connus.size()!=3:
         return false
@@ -75,6 +77,8 @@ func restore(d: Dictionary) -> bool:
                 if not f is Dictionary or not FAITS.has(f.get("type")) or not nombre.call(f.get("jour")) or not f.get("detail") is String:
                     return false
                 faits.append({"type":f.type,"jour":int(f.jour),"detail":f.detail})
+            if not (cle.begins_with("p:") or cle.begins_with("h:")) or (existe.is_valid() and not existe.call(cle)):
+                continue
             neuf[i][cle] = {"points":float(c.points),"jour":int(c.jour),"faits":faits}
     connus = neuf
     return true
