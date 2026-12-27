@@ -1,5 +1,5 @@
 {
-  "version": 479,
+  "version": 480,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -1683,7 +1683,7 @@
       "titre": "Guide de dépannage pour l'installation",
       "domaine": "documentation",
       "priorite": 2,
-      "etat": "RESERVEE",
+      "etat": "PRETE",
       "fichiers": [
         "docs/DEPANNAGE.md"
       ],
@@ -1691,7 +1691,7 @@
       "criteres": "Import, Godot absent, écran noir, lenteur, réglages F2 perdus : symptôme, cause vérifiée dans le dépôt, solution",
       "issue": null,
       "propose_par": "claude",
-      "generation": 3,
+      "generation": 4,
       "pour": "devin",
       "contributeurs": [
         "devin"
@@ -1707,8 +1707,7 @@
         "accepte": false,
         "lien": "https://github.com/Viny005/ville-vivante/commit/81d59193527effaeff2c33685077ce42da99a9b9"
       },
-      "porteur": "devin",
-      "expire": "2026-12-27T10:52:34Z"
+      "reprise": "Passage sans modification"
     },
     "T-141": {
       "titre": "Essai de fusion combinée",
