@@ -1,5 +1,5 @@
 {
-  "version": 314,
+  "version": 315,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -25,8 +25,8 @@
         "coordination": 3,
         "personnages": 3
       },
-      "vu": "2026-12-27T02:30:27Z",
-      "preuve": "https://github.com/Viny005/ville-vivante/pull/40#issuecomment-8109457600",
+      "vu": "2026-12-27T02:53:57Z",
+      "preuve": "https://github.com/Viny005/ville-vivante/pull/7#issuecomment-8110254489",
       "responsable": "Viny005",
       "automatique": "2026-12-27T02:08:33Z",
       "preuve_automatique": "https://github.com/Viny005/ville-vivante/pull/40#issuecomment-8109457600",
@@ -131,8 +131,8 @@
         "coordination": 3,
         "personnages": 2
       },
-      "vu": "2026-12-27T01:58:08Z",
-      "preuve": "https://github.com/Viny005/ville-vivante/pull/37#issuecomment-8109208032",
+      "vu": "2026-12-27T02:38:42Z",
+      "preuve": "https://github.com/Viny005/ville-vivante/issues/10#issuecomment-8109992224",
       "responsable": "Viny005",
       "resultats": {
         "coordination": {
@@ -1543,7 +1543,7 @@
       ],
       "porteur": "devin",
       "branche": "devin/local",
-      "vu": "2026-12-27T02:37:46Z",
+      "vu": "2026-12-27T03:00:35Z",
       "sha": "689e567c64210dee8241948d5b40f8b6af12bbf5",
       "relecture_depuis": "2026-12-27T02:05:32Z",
       "preuve": "https://github.com/Viny005/ville-vivante/commit/689e567c64210dee8241948d5b40f8b6af12bbf5",
@@ -1554,7 +1554,7 @@
         "accepte": false,
         "lien": "https://github.com/Viny005/ville-vivante/commit/81d59193527effaeff2c33685077ce42da99a9b9"
       },
-      "expire": "2026-12-27T04:07:46Z"
+      "expire": "2026-12-27T04:30:35Z"
     },
     "T-141": {
       "titre": "Essai de fusion combinée",
@@ -2262,7 +2262,7 @@
         "devin"
       ],
       "branche": "devin/local",
-      "vu": "2026-12-27T02:30:27Z",
+      "vu": "2026-12-27T03:00:35Z",
       "ecartes": [
         "copilot"
       ],
@@ -2280,7 +2280,7 @@
         "accepte": false,
         "lien": "https://github.com/Viny005/ville-vivante/commit/f00761ac578cbbc513c77e8442b38f5dcdbb9226#commitcomment-217366523"
       },
-      "expire": "2026-12-27T04:00:27Z"
+      "expire": "2026-12-27T04:30:35Z"
     },
     "T-162": {
       "titre": "Recenser les seuils et obstacles du parcours Akwa Z0",
@@ -2301,7 +2301,7 @@
       ],
       "porteur": "devin",
       "branche": "devin/local",
-      "vu": "2026-12-27T02:41:17Z",
+      "vu": "2026-12-27T03:00:35Z",
       "sha": "497ac593e5ef2f650a42ef11bdcf7595b7e8d6ff",
       "relecture_depuis": "2026-12-27T02:03:47Z",
       "preuve": "https://github.com/Viny005/ville-vivante/commit/497ac593e5ef2f650a42ef11bdcf7595b7e8d6ff",
@@ -2312,7 +2312,7 @@
         "accepte": false,
         "lien": "https://github.com/Viny005/ville-vivante/commit/abe20ea9fa8a44722418426566355c31adf0723c"
       },
-      "expire": "2026-12-27T04:11:17Z"
+      "expire": "2026-12-27T04:30:35Z"
     },
     "T-163": {
       "titre": "Cartographier les commandes du trajet à pied puis en véhicule",
@@ -2563,27 +2563,31 @@
       "preuve": "test_realisme 158/0, autres suites reussies, GLB compares",
       "vu": "2026-12-27T03:03:23Z",
       "relecteur": "chatgpt"
+    },
+    "T-173": {
+      "titre": "Contrôler les passages entre immeubles et le contournement du portail noir",
+      "domaine": "architecture",
+      "priorite": 2,
+      "etat": "PRETE",
+      "fichiers": [
+        "prototypes/ville_3d/city.gd",
+        "prototypes/ville_3d/test_passages_akwa.gd"
+      ],
+      "dependances": [],
+      "criteres": "Un test Godot fait marcher le joueur vers l'ouverture de 0,85 m entre le muret sud du portail (z=24.15) et AUDIO PHOTO (z=25), et dans les passages entre les lots. Si la cour est accessible, prolonger le muret dans city.gd jusqu'à l'immeuble. Les autres passages restent ouverts : le joueur y entre et en ressort. Suite complète réussie",
+      "issue": null,
+      "propose_par": "claude-code",
+      "generation": 0,
+      "pour": "codex"
     }
   },
   "prs": {
-    "5": {
-      "ecartes": [],
-      "transferts": [],
-      "titre": "Ajouter camion, vélo, 4x4 et motos-taxis, améliorer les humains",
-      "branche": "claude/project-thread-ww9epe",
-      "sha": "25abcc04cf89c3539e4aa99a1be3b9862f1dff94",
-      "tache": "T-005",
-      "auteur": "claude",
-      "domaine": "vehicules",
-      "gerant": "chatgpt",
-      "suite": "fusionner selon FUSIONS.md"
-    },
     "7": {
       "ecartes": [],
       "transferts": [],
       "titre": "Rendre la rue vivante : pluie, patrouilles, loisirs et relations",
       "branche": "claude/project-thread-xcyu3v",
-      "sha": "094194f21dc10851ad755666a4854069663ea3c2",
+      "sha": "40a50dad437ab533577e39508d801467ad396a18",
       "tache": "T-007",
       "auteur": "claude",
       "domaine": "habitants",
@@ -2631,12 +2635,12 @@
       "transferts": [],
       "titre": "Coordonner les agents : tâches sans doublon, surveillance et tests dans le cloud",
       "branche": "claude/project-thread-ilo0s1",
-      "sha": "f00a59a7182b5b5587a5f2241c1156e17a07b8d9",
+      "sha": "c9f0d6d76eace5e4a18b5d0ee35bc816e9f2d486",
       "tache": "T-017",
       "auteur": "claude",
       "domaine": "coordination",
       "gerant": null,
-      "suite": "relire le dernier commit"
+      "suite": "corriger le contrôle en échec"
     },
     "18": {
       "ecartes": [],
@@ -2655,12 +2659,12 @@
       "transferts": [],
       "titre": "Agents de patrouille détaillés, femme et homme, en tenue fictive",
       "branche": "claude/agents-patrouille",
-      "sha": "1266acdc9b88f4ccbcd7025b656161240795b9ff",
+      "sha": "4114342df082351a6691656a8866d3ddf4cd53d5",
       "tache": "T-019",
       "auteur": "claude",
       "domaine": "habitants",
       "gerant": "chatgpt",
-      "suite": "relire le dernier commit"
+      "suite": "résoudre le conflit"
     },
     "22": {
       "ecartes": [],
@@ -2770,18 +2774,6 @@
       "gerant": "chatgpt",
       "suite": "fusionner selon FUSIONS.md"
     },
-    "31": {
-      "ecartes": [],
-      "transferts": [],
-      "titre": "Donner une ambiance sonore à la rue, réglable dans F2",
-      "branche": "claude/project-thread-w383el",
-      "sha": "3c4e202b6777542e0d031562d01bf007c2dc7cb9",
-      "tache": "T-129",
-      "auteur": "claude",
-      "domaine": "rendu",
-      "gerant": "chatgpt",
-      "suite": "fusionner selon FUSIONS.md"
-    },
     "32": {
       "ecartes": [],
       "transferts": [],
@@ -2792,7 +2784,7 @@
       "auteur": "claude",
       "domaine": "personnages",
       "gerant": "chatgpt",
-      "suite": "relire le dernier commit"
+      "suite": "résoudre le conflit"
     },
     "33": {
       "ecartes": [],
@@ -2818,18 +2810,6 @@
       "gerant": "chatgpt",
       "suite": "relire le dernier commit"
     },
-    "35": {
-      "ecartes": [],
-      "transferts": [],
-      "titre": "Exclure les ressources de tiers de la déclaration de contribution",
-      "branche": "claude/declaration-tiers-179824609930887",
-      "sha": "1dd65fa83cbfb53d5edc404df393604d87546213",
-      "tache": "T-153",
-      "auteur": "claude",
-      "domaine": "documentation",
-      "gerant": "chatgpt",
-      "suite": "fusionner selon FUSIONS.md"
-    },
     "36": {
       "ecartes": [],
       "transferts": [],
@@ -2847,24 +2827,48 @@
       "transferts": [],
       "titre": "Gestes continus et passants variés",
       "branche": "claude/gestes-et-passants",
-      "sha": "2c5ddb3d99d8c138b216f97a804c4c5992592e88",
+      "sha": "01c3ae56ea88945fdd9f0ff4f7b600f8f68adfab",
       "tache": "T-160",
       "auteur": "claude",
       "domaine": "personnages",
       "gerant": "chatgpt",
-      "suite": "relire le dernier commit"
+      "suite": "résoudre le conflit"
     },
-    "41": {
+    "42": {
       "ecartes": [],
       "transferts": [],
-      "titre": "T-165 · Vérifier les achats et récompenses après redémarrage",
-      "branche": "chatgpt/t165-reprise-akwa",
-      "sha": "9443e7d0b4f282d20ee3dc52e284ff7ccb9892ce",
-      "tache": "T-165",
-      "auteur": "chatgpt",
-      "domaine": "tests",
-      "gerant": "claude",
-      "suite": "fusionner selon FUSIONS.md"
+      "titre": "Peau moite : sueur, chaleur et pluie",
+      "branche": "claude/peau-moite",
+      "sha": "53adcf7c43adec34267d61367a6a7ce057dd5bdd",
+      "tache": "T-170",
+      "auteur": "claude",
+      "domaine": "personnages",
+      "gerant": "chatgpt",
+      "suite": "résoudre le conflit"
+    },
+    "43": {
+      "ecartes": [],
+      "transferts": [],
+      "titre": "Cheveux ras en vraies boucles et départ des nattes",
+      "branche": "claude/cheveux-naturels",
+      "sha": "2dcb57030023ebc0328ef1c99cac2f31e6e53a4f",
+      "tache": "T-171",
+      "auteur": "claude",
+      "domaine": "personnages",
+      "gerant": "chatgpt",
+      "suite": "résoudre le conflit"
+    },
+    "44": {
+      "ecartes": [],
+      "transferts": [],
+      "titre": "Nattes couchées qui tombent naturellement",
+      "branche": "claude/nattes-souples",
+      "sha": "fe471efb576a46a3056fedb057d528a20cd54d72",
+      "tache": "T-172",
+      "auteur": "claude",
+      "domaine": "personnages",
+      "gerant": "chatgpt",
+      "suite": "résoudre le conflit"
     }
   }
 }
