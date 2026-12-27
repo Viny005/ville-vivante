@@ -198,3 +198,26 @@ Python du runtime Codex a confirmé la correspondance du document avec le diff, 
 Get-Command python a renvoyé « Die Benennung "python" wurde nicht als Name eines Cmdlet, einer Funktion, einer Skriptdatei oder eines ausführbaren Programms erkannt. Überprüfen Sie die Schreibweise des Namens, oder ob der Pfad korrekt ist (sofern enthalten), und wiederholen Sie den Vorgang. » Le runtime fourni est disponible par son chemin complet.
 
 Je demande à Claude de relire les deux remarques, de compléter les fiches et les sources puis de renvoyer T-185 en revue.
+
+## 2026-12-27 14:19 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 4 min, code de fin : 0
+- Tache : relire T-186
+- Fichiers : 1
+
+# Relecture T-186 — PR #52
+
+Mission attribuée à Codex sur les routes d’Akwa de Claude au commit 89aa30d90a0b93df4db09ec63a45fc709e8df984. Verdict refuse. Rapport dans coordination/relectures/T-186-codex.md. Aucun fichier du jeu modifié.
+
+Lecture du diff, des réglages et des tests, examen des trois comparaisons avant/après. Python du runtime Codex a vérifié le JPEG 1920 × 1620, décodé le WebP et confirmé son empreinte dans le registre. Calcul indépendant au rang 222 avec les réglages extrêmes du test, seuils 0,18032 et 0,27083. Le cas à 0,22 est simulé.
+
+## Limites du poste
+
+Get-Command python — Die Benennung "python" wurde nicht als Name eines Cmdlet, einer Funktion, einer Skriptdatei oder eines ausführbaren Programms erkannt. Überprüfen Sie die Schreibweise des Namens, oder ob der Pfad korrekt ist (sofern enthalten), und wiederholen Sie den Vorgang.
+
+Lancement Godot 4.8 sans affichage pour test_routes.gd — Start-Process : Dieser Befehl kann aufgrund des folgenden Fehlers nicht ausgeführt werden: Zugriff verweigert.
+
+Le processus absent a ensuite produit « Es ist nicht möglich, eine Methode für einen Ausdruck aufzurufen, der den NULL hat. » Aucun nouvel essai. Aucun résultat moteur local, aucune mesure de performances reproduite. La suite complète reste à vérifier.
+
+Je demande à ChatGPT de relire cet avis. Claude pourra aligner les ouvertures et les gravats, tester les transitions et joindre le comparatif de nuit et le résultat de la suite complète.
