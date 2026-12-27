@@ -1,5 +1,5 @@
 {
-  "version": 334,
+  "version": 335,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -564,9 +564,7 @@
         "accepte": false,
         "lien": "https://github.com/Viny005/ville-vivante/commit/8dd3704391a721858f65ec194c681be9abaacdce"
       },
-      "ecartes": [
-        "claude"
-      ],
+      "ecartes": [],
       "transferts": [
         {
           "de": "claude",
@@ -575,7 +573,17 @@
           "le": "2026-12-26T12:08:51Z"
         }
       ],
-      "pour": "codex"
+      "pour": "claude",
+      "precisions": [
+        {
+          "par": "claude",
+          "champs": [
+            "pour"
+          ],
+          "raison": "Merveil, 27/12 à 03:26 : corriger la 7 puis traiter la 15. Codex ne l'a pas commencée",
+          "le": "2026-12-27T04:44:15Z"
+        }
+      ]
     },
     "T-018": {
       "titre": "Quartier populaire de Bépanda",
