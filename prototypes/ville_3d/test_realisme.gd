@@ -365,6 +365,18 @@ func test_monde() -> void:
                 sans.append(modele)
         essai.free()
     check(sans.is_empty(),"cheveux crépus et nattes : boucles posées sur le crâne, relais au loin et retour depuis F2 "+str(sans))
+    # Les nattes suivent le crâne puis pendent : aucune arche dressée au sommet.
+    var dressees := []
+    for modele: String in ["maya","passante_estelle","passante_sandrine","mireille_ecoliere","lyceenne_aicha"]:
+        var essai: Node3D = Personnage.new()
+        root.add_child(essai)
+        essai.installer(modele)
+        var nattes: MeshInstance3D = essai.find_children("*_nattes","MeshInstance3D",true,false)[0]
+        var crane: MeshInstance3D = essai.find_children("*_corps","MeshInstance3D",true,false)[0]
+        if nattes.mesh.get_aabb().end.y-crane.mesh.get_aabb().end.y>.032:
+            dressees.append(modele)
+        essai.free()
+    check(dressees.is_empty(),"nattes couchées sur le crâne "+str(dressees))
     f2.call({"eclat_cheveux":.6})
     check(is_equal_approx(Matieres._boucles.get_shader_parameter("eclat"),.6),"le reflet des cheveux de F2 atteint les boucles")
     f2.call(Matieres.Reglages.defaults())
