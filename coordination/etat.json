@@ -1,5 +1,5 @@
 {
-  "version": 327,
+  "version": 328,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -970,7 +970,7 @@
       "titre": "Peau, yeux, cheveux et tissus des personnages",
       "domaine": "personnages",
       "priorite": 2,
-      "etat": "VALIDEE",
+      "etat": "EN_REVUE",
       "fichiers": [
         "prototypes/ville_3d/apparence/",
         "prototypes/ville_3d/personnage_realiste.gd",
@@ -989,12 +989,12 @@
       "contributeurs": [
         "claude"
       ],
-      "sha": "042464d33504db75e12261ae2ee7b130e0782820",
+      "sha": "875a8058b51a5c489e9dc04a89cf06fb94e59852",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/32",
-      "vu": "2026-12-27T02:01:02Z",
+      "vu": "2026-12-27T04:43:21Z",
       "relecteur": "codex",
       "reprise": "reprise le 27/12 : cinq smoothstep inversés, blanc de l'œil, sourcils, barbe lointaine d'Eboa, tests F2, sur claude/visages-realistes depuis 40124e1",
-      "relecture_depuis": "2026-12-27T02:01:02Z",
+      "relecture_depuis": "2026-12-27T04:43:21Z",
       "revue": {
         "par": "codex",
         "sha": "042464d33504db75e12261ae2ee7b130e0782820",
