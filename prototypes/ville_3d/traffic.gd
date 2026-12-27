@@ -11,6 +11,8 @@ const RECYCLE_DISTANCE := 48.0
 const MAX_SPEED := 8.5
 const Reglages = preload("res://reglages/vehicules.gd")
 var reglages: Dictionary = Reglages.defaults()
+const Caracteres = preload("res://reglages/modeles_vehicules.gd")
+var caracteres: Dictionary = Caracteres.facteurs(Caracteres.defaults())
 var vehicles: Array[CharacterBody3D] = []
 ## Un conducteur différent par véhicule, dans l'ordre des identifiants.
 const CONDUCTEURS := ["barthelemy_taximan","tchoumi_affaires","passante_sandrine","passant_armand","barthelemy_taximan","passant_joel"]
@@ -37,7 +39,7 @@ func setup() -> void:
         var body := Vehicle.new()
         var genre: String = v.get("modele",Gabarits.DEFAUT)
         body.configure(v.plaque,Color(v.couleur),v.taxi,-direction*(2.15+float(Gabarits.de(genre).bord)),direction,genre)
-        body.solidite = v.solidite/100.0
+        body.solidite = _solidite(v)
         add_child(body)
         # Jusqu'à trois véhicules par sens : positions d'origine. Au-delà, on resserre.
         var ecart := 49.0*3.0/maxf(3.0,par_sens[v.sens])
@@ -57,6 +59,19 @@ func configurer(visuels: Dictionary) -> void:
         if vehicles[i].realiste!=null:
             vehicles[i].realiste.seuil_vitre = visuels.glass_threshold
             vehicles[i].refresh_damage()
+
+## Caractère du modèle de cette fiche : facteurs de vitesse, reprise, freinage, tenue et solidité.
+func caractere(fiche: Dictionary) -> Dictionary:
+    return caracteres[Gabarits.modele(fiche.get("modele",Gabarits.DEFAUT),fiche.taxi)]
+
+func _solidite(fiche: Dictionary) -> float:
+    return fiche.solidite/100.0*caractere(fiche).solidite
+
+## Réglages F2 des modèles. Les véhicules gardent leur position et leurs dégâts.
+func regler_modeles(donnees: Dictionary) -> void:
+    caracteres = Caracteres.facteurs(donnees)
+    for i in vehicles.size():
+        vehicles[i].solidite = _solidite(reglages.flotte[i])
 
 func _conducteur(rang: int, genre: String) -> String:
     if not CONDUCTEURS_PAR_GENRE.has(genre):
@@ -81,7 +96,7 @@ func regler(donnees: Dictionary, personnes: Array = []) -> void:
     reglages = donnees.duplicate(true)
     if not refaire:
         for i in vehicles.size():
-            vehicles[i].solidite = reglages.flotte[i].solidite/100.0
+            vehicles[i].solidite = _solidite(reglages.flotte[i])
         return
     setup()
     for car in vehicles:
@@ -164,7 +179,11 @@ func tick(delta: float, player: Vector3, people: Array, conditions, minute: int)
             continue
         var local: Dictionary = conditions.conditions(conditions.sector(car.position),minute)
         var fiche: Dictionary = reglages.flotte[i]
-        var limit: float = (fiche.vitesse/3.6)*(reglages.facteur_pointe if local.get("rush",false) else 1.0)*car.damage.speed_factor()*float(local.get("weather_speed",1.0))
+        var propre := caractere(fiche)
+        var freinage: float = fiche.freinage*propre.freinage
+        # Un modèle peu stable perd plus de vitesse sur chaussée mouillée.
+        var meteo := clampf(1.0-(1.0-float(local.get("weather_speed",1.0)))/float(propre.tenue),.2,1.0)
+        var limit: float = (fiche.vitesse/3.6)*propre.vitesse*(reglages.facteur_pointe if local.get("rush",false) else 1.0)*car.damage.speed_factor()*meteo
         if local.get("road_event",false):
             limit *= reglages.facteur_travaux
         var imposee: float = aleas.limite(car)
@@ -176,9 +195,9 @@ func tick(delta: float, player: Vector3, people: Array, conditions, minute: int)
         # une borne dure même pour un grand delta ou un obstacle soudain.
         var stop_gap := 0.0 if gap >= EDGE-car.position.z*car.direction-.001 else float(reglages.distance_securite)
         var allowed := maxf(0.0,gap-stop_gap)
-        var desired := minf(limit,sqrt(2.0*.7*float(fiche.freinage)*allowed))
+        var desired := minf(limit,sqrt(2.0*.7*freinage*allowed))
         var before: float = car.speed
-        car.speed = move_toward(car.speed,desired,delta*(float(fiche.reprise) if desired>car.speed else float(fiche.freinage)))
+        car.speed = move_toward(car.speed,desired,delta*(float(fiche.reprise)*propre.reprise if desired>car.speed else freinage))
         var distance := minf(car.speed*delta,allowed)
         var libre: float = aleas.course_libre(car,people,distance)
         var retenu := libre<distance-.0001
@@ -188,7 +207,7 @@ func tick(delta: float, player: Vector3, people: Array, conditions, minute: int)
         var ecart: float = aleas.ligne(car)-car.position.x
         var lateral := 0.0
         if absf(ecart)>.001 and imposee>0.0 and not retenu:
-            lateral = clampf(ecart,-1.0,1.0)*minf(1.0,delta*maxf(.32*car.speed,.45 if gap<5.0 or aleas.en_cours(car) else 0.0)/absf(clampf(ecart,-1.0,1.0)))
+            lateral = clampf(ecart,-1.0,1.0)*minf(1.0,delta*maxf(.32*car.speed*propre.tenue,.45 if gap<5.0 or aleas.en_cours(car) else 0.0)/absf(clampf(ecart,-1.0,1.0)))
         var collision := car.move_and_collide(Vector3(lateral,0,distance*car.direction))
         var travelled := absf(car.position.z-prior.z)
         car.orienter(car.position.x-prior.x,travelled)
