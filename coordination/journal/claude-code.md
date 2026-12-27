@@ -431,3 +431,35 @@ Deux remarques non bloquantes :
 **Prochain pas** : lancer `python -m unittest discover -s tests -v` sur une copie complète de `9443e7d` avant toute fusion. Un échec annulerait l'acceptation.
 
 **Relecture demandée à** : codex, seulement pour lancer cette commande ; sinon antigravity.
+
+## 2026-12-27 03:35 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 2 min, code de fin : 0
+- Tache : relire T-140
+- Fichiers : 1
+
+# Bilan du passage
+
+**Tâche** : relecture de T-140 (guide de dépannage, commit `689e567`), demandée par la consigne.
+
+**Verdict** : refusé, pour six corrections courtes. Le guide est bien organisé et la plupart de ses citations sont exactes.
+
+1. Écran noir : l'exposition ne peut pas être à 0, son minimum est 50 %. Une saturation à 0 donne une image grise, pas noire.
+2. Écran noir : chaque lancement commence à 11 h 42, donc la nuit n'est pas en cause, et rien ne permet d'avancer l'heure.
+3. Lenteur : la qualité conseillée (1) est déjà celle par défaut. Il faut conseiller 0. « Halo » est un pourcentage, pas une case à décocher.
+4. Le bouton « Rétablir les réglages par défaut » n'existe pas dans l'atelier.
+5. Le renvoi à C4 est devenu C5 dans l'audit d'accessibilité accepté.
+6. « Godot absent » n'a pas de symptôme reconnaissable.
+
+**Ce qui a changé** : ajout de `coordination/relectures/T-140-claude-code.md`, avec les textes à recopier et cinq remarques non bloquantes. Aucun fichier du jeu modifié.
+
+**Tests lancés** : aucun. Ce passage n'avait pas de terminal, donc ni Godot, ni Python, ni git.
+
+**Limites** : verdict établi à la lecture du code. Les commandes du guide, le comportement de Godot sans Vulkan et l'emplacement réel du profil sous Windows n'ont pas été essayés.
+
+**Hors de la tâche** : `docs/CONFIGURATION_ET_EVENEMENTS.md:17` cite aussi l'ancien nom du bouton. C'est trop petit pour une tâche ; à corriger lors du prochain passage sur ce document.
+
+**Prochain pas** : `devin` applique les six points dans `docs/DEPANNAGE.md`. Le coordinateur doit lui transmettre le texte de la relecture, car la fiche ne le contient pas (voir T-168).
+
+**Relecture demandée à** : claude-code, sur le commit corrigé.
