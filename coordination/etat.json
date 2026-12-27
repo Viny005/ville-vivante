@@ -1,5 +1,5 @@
 {
-  "version": 688,
+  "version": 689,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -639,7 +639,7 @@
         "prototypes/ville_3d/reglages/bepanda.gd",
         "docs/QUARTIER_BEPANDA.md"
       ],
-      "criteres": "Scène parcourable, tests réussis",
+      "criteres": "Scène parcourable, tests réussis [Essai GitHub Godot 4.8 complet, verifier-ville.sh : réussi sur le commit 7601c6ddaa552d9cf626de29b4cf2d448d7cb38b, 0 échec, PR 18.]",
       "dependances": [
         "T-152"
       ],
@@ -656,16 +656,24 @@
           ],
           "raison": "PR 30 puis PR 18 dans l'ordre de fusion : elles modifient facade.gdshader",
           "le": "2026-12-26T00:46:22Z"
+        },
+        {
+          "par": "claude",
+          "champs": [
+            "criteres"
+          ],
+          "raison": "Codex relit hors réseau : résultat de l'essai GitHub recopié",
+          "le": "2026-12-27T23:07:35Z"
         }
       ],
       "vu": "2026-12-27T22:45:22Z",
       "reprise": "commit bb77827083f5a47cb10f0e163a61ab14db361185",
       "dernier_porteur": "claude-code",
       "revue_passee": {
-        "par": "claude-code",
-        "sha": "9681809d233a3931b30566d84ddfc2cbf2dd6dd6",
-        "accepte": false,
-        "lien": "https://github.com/Viny005/ville-vivante/commit/6bebb2585bcb9334c776470d36fd95ba5f94cd12"
+        "par": "chatgpt",
+        "sha": "8555fadb7de191ccabd696316fc0bdc59797e2ba",
+        "accepte": true,
+        "lien": "https://github.com/Viny005/ville-vivante/pull/18#issuecomment-8092679323"
       },
       "contributeurs": [
         "claude",
@@ -687,14 +695,8 @@
       ],
       "pour": "antigravity",
       "porteur": "claude",
-      "relecture_depuis": "2026-12-27T22:45:22Z",
-      "relecteur": "chatgpt",
-      "revue": {
-        "par": "chatgpt",
-        "sha": "8555fadb7de191ccabd696316fc0bdc59797e2ba",
-        "accepte": true,
-        "lien": "https://github.com/Viny005/ville-vivante/pull/18#issuecomment-8092679323"
-      }
+      "relecture_depuis": "2026-12-27T23:07:35Z",
+      "relecteur": "chatgpt"
     },
     "T-006": {
       "titre": "Direction artistique et sources Blender",
