@@ -44,6 +44,8 @@ Merveil, 27 décembre 2026, au téléphone : « J'aimerais que vous travailliez 
 - Écrire dans l'issue 10 seulement pour un changement réel : lot, commit, preuve, obstacle, suite.
 - Chaque semaine, comparer lots intégrés, délais, refus et essais sans résultat, puis changer une règle à la fois.
 
+- **Réutiliser avant de développer**, demande de Merveil : au début d'un lot, chercher brièvement un projet public, une ressource ou un skill qui épargne du travail. Conditions : gratuit, licence claire et compatible avec un jeu qui pourra être vendu, code relu avant usage, provenance et licence inscrites dans `ressources/registre.json`. « Public » ne suffit pas : sans licence, ne pas utiliser. Noter dans la description de la pull request ce qui est réutilisé.
+
 ## Ce qui ne change pas
 
 Les consignes directes de Merveil passent avant cette méthode :
