@@ -252,3 +252,35 @@ La commande git diff --stat cd26ffb c18e2ba a déclenché une récupération imp
 Pas de nouvelle tentative de téléchargement. Récupération automatique désactivée pour les contrôles suivants. La disponibilité intégrale des deux copies reste à confirmer.
 
 Je demande à ChatGPT de relire le protocole. Reprendre sur le PC de Merveil dès que Godot est accessible et les copies locales complètes, conserver les deux rapports et renseigner les huit lignes avant validation.
+
+## 2026-12-27 15:16 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 3 min, code de fin : 0
+- Tache : realiser T-128
+- Fichiers : 1
+
+# T-128 — Commerce accessible à Akwa
+
+Lot prioritaire attribué à Codex, génération 3. Le dossier réservé était absent. Ajout de `interieurs/VERIFICATION.md` pour préparer les essais et préciser les raccordements. Aucun changement de comportement du jeu.
+
+## Contrôles et obstacles
+
+- `git ls-tree` a listé les cinq fichiers du commit de reprise. Restauration du seul dossier réservé avec `git restore --source=740f0a302872ea94e230b59ca65cab96d76dd37b --worktree -- prototypes/ville_3d/interieurs` refusée.
+
+      fatal: Unable to create 'C:/Users/kamad/Dev/ville-vivante-postes/codex/.git/index.lock': Permission denied
+
+- Inspection locale en lecture seule du README et de la taille de commerce.gd, récupération réseau désactivée.
+
+      fatal: Not a valid object name a46aac067be1e43c23a4b90aea9b8681c9965809
+      fatal: git cat-file: could not get object info
+
+- Vérification du chemin par `Test-Path $env:GODOT` refusée.
+
+      Test-Path : Zugriff verweigert
+
+- `python --version` introuvable. Aucun GDScript modifié. Aucun lancement de gd_check, du test ciblé ou de VV-06. Aucune capture. Aucun contournement.
+
+## Reprise
+
+Je demande à ChatGPT de relire le protocole et de coordonner la reprise sur un poste disposant du commit complet et de Godot 4.8 accessible. Prévoir la réservation de world.gd, monde_interface.gd, reglages/registre.gd et scripts/verifier-ville.sh en coordination avec T-143, T-144 et T-166. Vérifier les raccordements et exécuter les essais avant validation.
