@@ -75,21 +75,26 @@ def braids(n, c, arm, dens, count=130, col=(.045, .035, .032), length=3.6, seed=
     hd = c[cand]; C = np.array([0, hd[:, 1].max()-1.05, (hd[:, 2].min()+hd[:, 2].max())/2]); rad = np.array([abs(hd[:, 0]).max()+.05, 1.12, (hd[:, 2].max()-hd[:, 2].min())/2+.05])
     neck = c[char.groups()['joint-neck']].mean(0); sh = c[char.groups()['joint-l-shoulder']].mean(0)
     V = []; F = []; U = []; NS = 7; base = 0; face = c[char.groups()['joint-mouth']].mean(0)
-    W = []
+    W = []; tete = np.unique(FV[body]); tete = tete[c[tete, 1] > C[1]-.9]; crane, nc = c[tete], nr[tete]
     for vi in pts:
-        p = c[vi]-nr[vi]*.02; d = nr[vi]*1.0; path = [p]; st = .16; L = length*(.85+.3*r.random()); front = p[2] > C[2]+.25
-        sd = np.sign(p[0]) if abs(p[0]) > .05 else r.choice([-1, 1])
+        # La natte part couchée, suit le crâne vers l'arrière et le côté, puis pend. Celles du sommet passent par-dessus.
+        p = c[vi]-nr[vi]*.02; path = [p]; st = .15; L = length*(.85+.3*r.random()); front = p[2] > C[2]+.25
+        sd = np.sign(p[0]) if abs(p[0]) > .05 else r.choice([-1, 1]); haut = np.clip((p[1]-C[1])/1.0, 0, 1); couche = .05+.10*haut+.04*r.random()
+        pente = np.array([sd*(.55+.25*r.random()), -.45, -.80 if front else -.25-.4*r.random()]); d = nr[vi]*.30+pente*.7; d /= np.linalg.norm(d)
         for k in range(int(L/st)):
-            hi_ = p[1] > C[1]-.15; pull = np.array([sd*.5*(front and hi_), -.25 if k < 2 else -1.3, -.9*front if hi_ else 0])
-            if not hi_: d[0] *= .5; d[2] *= .5
-            d = d*.62+pull*.38; d /= np.linalg.norm(d); q = p+d*st
-            e = (q-C)/(rad+.07+.10*r.random()); m = np.linalg.norm(e)
+            nl = (p-C)/rad**2; nl /= np.linalg.norm(nl); sur = p[1] > C[1]-.25
+            but = pente-nl*(pente@nl) if sur else np.array([0, -1., 0]); but /= max(np.linalg.norm(but), .2)
+            d = d*.55+(but+np.array([0, -.35, 0])*sur)*.45; d /= np.linalg.norm(d); q = p+d*st
+            e = (q-C)/(rad+couche*min(1, (k+1)/3)); m = np.linalg.norm(e)
             if m < 1: q = C+(q-C)/m
-            rn = np.array([.75, .72]); xz = np.array([q[0], q[2]-neck[2]]); 
+            elif sur and k > 0: q = C+(q-C)*(1-.45*(1-1/m))   # la natte retombe sur la chevelure au lieu de faire une arche
+            j = np.linalg.norm(crane-q, axis=1).argmin(); creux = .035+.02*min(k, 2)+couche*.25*min(k, 3)/3-(q-crane[j])@nc[j]
+            if creux > 0 and np.linalg.norm(crane[j]-q) < .5: q = q+nc[j]*creux   # jamais sous la peau
+            rn = np.array([.75, .72]); xz = np.array([q[0], q[2]-neck[2]])
             if q[1] < C[1]-.7:
-                m = np.hypot(*(xz/rn)); 
+                m = np.hypot(*(xz/rn))
                 if m < 1: xz = xz/max(m, .01); q[0] = xz[0]; q[2] = xz[1]+neck[2]
-            if q[2] > C[2]+.35 and q[1] < C[1]+.4 and abs(q[0]) < rad[0]*.98: q[0] = sd*rad[0]*1.0
+            if q[2] > C[2]+.35 and q[1] < C[1]+.25 and abs(q[0]) < rad[0]*.98: q[0] += (sd*rad[0]-q[0])*.6   # le visage reste dégagé
             if q[1] < sh[1]+.35+.2*r.random() and abs(q[0]) > .5: break
             path.append(q); d = (q-p)/max(np.linalg.norm(q-p), 1e-6); p = q
         path = np.array(path); m = len(path)
