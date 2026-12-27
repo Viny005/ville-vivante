@@ -37,7 +37,7 @@ const SANS_OMBRE: Array[String] = ["_teeth_base","_tongue01","_eyelashes","_eyeb
 const GROUPE := &"personnages_detailles"
 static var valeurs: Dictionary = Reglages.defaults()
 ## Matière d'origine -> matière détaillée, partagée par tous les personnages.
-const FORCE_RENVOI := 1.9
+const FORCE_RENVOI := 1.0
 static var _jour := 0.0
 static var _lu := -1.0
 static var _faites: Dictionary = {}

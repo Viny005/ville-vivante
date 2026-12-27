@@ -65,8 +65,11 @@ void fragment() {
     vec3 dehors = (INV_VIEW_MATRIX * vec4(NORMAL, 0.0)).xyz;
     // Au loin, la figure allégée prend le relais sans ce détail.
     float proche = 1.0 - smoothstep(8.0, 12.0, length(VERTEX));
-    vec3 clair = mix(base, vec3(dot(base, vec3(.3, .6, .1))), .18) * carnation * (.62 - .38 * dehors.y) * (1.0 - .6 * sous) * proche * renvoi;
-    EMISSION = vers_sortie(clair, OUTPUT_IS_SRGB);
+    // Une peau foncée en a le plus besoin ; une peau claire se lit déjà, elle rosirait.
+    float valeur = dot(base, vec3(.3, .6, .1));
+    float besoin = mix(1.0, .45, smoothstep(.02, .16, valeur * carnation));
+    // Comme une ambiance de plus : même teinte que la peau, dans les deux moteurs de rendu.
+    EMISSION = ALBEDO * besoin * (.62 - .38 * dehors.y) * (1.0 - .6 * sous) * proche * renvoi;
     SPECULAR = .42 * (1.0 - creux * .30) * (1.0 - .45 * voile);
     // Seconde couche, plus nette et faible : le sébum.
     CLEARCOAT = mix(.05 * brillance * (1.0 - creux), .55, max(film * .6, perles)) * (1.0 - voile);
