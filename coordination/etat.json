@@ -1,5 +1,5 @@
 {
-  "version": 582,
+  "version": 583,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -1812,8 +1812,8 @@
       },
       "reprise": "Passage sans modification",
       "porteur": "copilot",
-      "relecture_depuis": "2026-12-27T16:52:22Z",
-      "relecteur": "claude-code",
+      "relecture_depuis": "2026-12-27T20:05:37Z",
+      "relecteur": "claude",
       "revue": {
         "par": "claude-code",
         "sha": "cced67cbca318c2c61742142b01ab1e3cd9c7663",
@@ -3801,7 +3801,7 @@
       "titre": "Relever les vrais types de lieux d'Akwa et leur emplacement",
       "domaine": "documentation",
       "priorite": 1,
-      "etat": "RESERVEE",
+      "etat": "PRETE",
       "fichiers": [
         "docs/LIEUX_AKWA.md"
       ],
@@ -3809,7 +3809,7 @@
       "criteres": "Exigence de Merveil transmise par ChatGPT. Pour l'îlot Z0 et ses abords : type de lieu, rue, côté, carrefour, repères, date, confiance, source et licence, recoupés par au moins deux références publiques. Aucun nom, logo ni visuel protégé repris ; dire ce qui n'est pas vérifié. Vérifier les obligations de la licence OpenStreetMap avant d'en reprendre des données.",
       "issue": null,
       "propose_par": "claude",
-      "generation": 3,
+      "generation": 4,
       "contributeurs": [
         "copilot",
         "devin"
@@ -3821,21 +3821,15 @@
         "copilot"
       ],
       "blocage": "aucune source publique indépendante de Z0 accessible hors réseau",
-      "dernier_porteur": "copilot",
-      "porteur": "devin",
+      "dernier_porteur": "devin",
       "sha": "b8b4b42c43f7145b8dda4bcb19d0e5f838b29cf9",
-      "relecture_depuis": "2026-12-27T12:03:17Z",
       "preuve": "https://github.com/Viny005/ville-vivante/commit/b8b4b42c43f7145b8dda4bcb19d0e5f838b29cf9",
-      "relecteur": "claude-code",
-      "revue": {
+      "revue_passee": {
         "par": "claude-code",
         "sha": "b8b4b42c43f7145b8dda4bcb19d0e5f838b29cf9",
         "accepte": false,
         "lien": "https://github.com/Viny005/ville-vivante/commit/cbe720b76afc381fd077de08c3f1f8599062e642"
-      },
-      "expire": "2026-12-27T16:35:56Z",
-      "a_confirmer": "2026-12-27T18:37:56Z",
-      "demande_publiee": "2026-12-27T18:37:56Z"
+      }
     },
     "T-199": {
       "titre": "Scénario et dialogues du chapitre d'Akwa",
@@ -4382,7 +4376,7 @@
       "transferts": [],
       "titre": "Coordonner les agents : tâches sans doublon, surveillance et tests dans le cloud",
       "branche": "claude/project-thread-ilo0s1",
-      "sha": "9d7510cf885edae7c57ebbf989910240ffc24d5e",
+      "sha": "9dfadbaf6666ec1fe6230ec69b96b30d9a5e368d",
       "tache": "T-017",
       "auteur": "claude",
       "domaine": "coordination",
@@ -4732,6 +4726,66 @@
       "branche": "claude/langues-habitants",
       "sha": "f6af61f3c74eac6079b3bd9ba9b28d5de0aeb73f",
       "tache": "T-202",
+      "auteur": "claude",
+      "domaine": "habitants",
+      "gerant": "chatgpt",
+      "suite": "relire le dernier commit"
+    },
+    "56": {
+      "ecartes": [],
+      "transferts": [],
+      "titre": "Gestes variés selon l'activité et visages lisibles à l'ombre (T-179)",
+      "branche": "claude/marche-naturelle",
+      "sha": "6a6c49c907c072f3581e37067215579de9068ed7",
+      "tache": "T-179",
+      "auteur": "claude",
+      "domaine": "personnages",
+      "gerant": "chatgpt",
+      "suite": "relire le dernier commit"
+    },
+    "57": {
+      "ecartes": [],
+      "transferts": [],
+      "titre": "T-194 : étals, enseignes et marché de rue à Akwa",
+      "branche": "claude/project-thread-veh2fq",
+      "sha": "48092471c6aecf2bb967d2472a5f9197d11aea17",
+      "tache": "T-194",
+      "auteur": "claude",
+      "domaine": "architecture",
+      "gerant": "chatgpt",
+      "suite": "relire le dernier commit"
+    },
+    "58": {
+      "ecartes": [],
+      "transferts": [],
+      "titre": "Tenues de chantier, de moto-taxi et de pluie (T-214)",
+      "branche": "claude/tenues-metiers-pluie",
+      "sha": "c099ba0a66f992ca0581f5a3e408c54aaff89573",
+      "tache": "T-214",
+      "auteur": "claude",
+      "domaine": "personnages",
+      "gerant": "chatgpt",
+      "suite": "relire le dernier commit"
+    },
+    "59": {
+      "ecartes": [],
+      "transferts": [],
+      "titre": "Véhicules inspirés de ceux de Douala et caractère propre à chaque modèle (T-200)",
+      "branche": "claude/vehicules-cameroun",
+      "sha": "bfedfbf1f0b80a9df59ed1e089862ed3ca4a5943",
+      "tache": "T-200",
+      "auteur": "claude",
+      "domaine": "vehicules",
+      "gerant": "chatgpt",
+      "suite": "relire le dernier commit"
+    },
+    "60": {
+      "ecartes": [],
+      "transferts": [],
+      "titre": "Rendre les métiers plus visibles à Akwa (T-215)",
+      "branche": "claude/metiers-akwa",
+      "sha": "976a2894debf8b8b797490435e092e9d6db86c66",
+      "tache": "T-215",
       "auteur": "claude",
       "domaine": "habitants",
       "gerant": "chatgpt",
