@@ -215,21 +215,6 @@
       "dans_le_depot": true,
       "fichiers": [
         {
-          "chemin": "prototypes/ville_3d/sons/fichiers/chien.ogg",
-          "octets": 21704,
-          "sha256": "1dc03f6b17e84faf0a8dcbe5a129d2699ead856f0c217b0bf21366845585b1d0"
-        },
-        {
-          "chemin": "prototypes/ville_3d/sons/fichiers/coq.ogg",
-          "octets": 29947,
-          "sha256": "c2c83b70f044dc1fb673330178e6c7c629ec8dc3b902bc4db6385ef85baafa65"
-        },
-        {
-          "chemin": "prototypes/ville_3d/sons/fichiers/foule.ogg",
-          "octets": 184186,
-          "sha256": "dcd9aba6a94ca8f2646eec537d2cd67e9becb7b87c1fb823e5b90b3d8007d9ee"
-        },
-        {
           "chemin": "prototypes/ville_3d/sons/fichiers/grenouilles.ogg",
           "octets": 255278,
           "sha256": "b41622397fd75f22c0d2661fee9fafe6a3c1a2175b3c4fc2a9797356de6ee163"
@@ -238,16 +223,6 @@
           "chemin": "prototypes/ville_3d/sons/fichiers/groupe.ogg",
           "octets": 93213,
           "sha256": "f83d8edb2057f6b4085300f79d036994daaab5cb33f9785ec72b4e54c2c7301c"
-        },
-        {
-          "chemin": "prototypes/ville_3d/sons/fichiers/insectes.ogg",
-          "octets": 378245,
-          "sha256": "2c1473f44a8a2d3f941b63ccf63b9fde33a0ec4d9356b9e39131739f6f5cfd65"
-        },
-        {
-          "chemin": "prototypes/ville_3d/sons/fichiers/klaxon_1.ogg",
-          "octets": 10752,
-          "sha256": "a77e8730fa92bee0f3a06ae9364791017c56dac1b9b8ea994eb5aa0886ff5109"
         },
         {
           "chemin": "prototypes/ville_3d/sons/fichiers/klaxon_2.ogg",
@@ -260,29 +235,14 @@
           "sha256": "bde878d1fd8728b22770c4e237ed121b02a4fad5f9c695be8857b06333f4dfd2"
         },
         {
-          "chemin": "prototypes/ville_3d/sons/fichiers/marche.ogg",
-          "octets": 206611,
-          "sha256": "66ea67bcdaf507d4af1821c5cc0b04b08db13b4eb035d64fc0bc14dbc1bae0cf"
-        },
-        {
           "chemin": "prototypes/ville_3d/sons/fichiers/moteur_camion.ogg",
           "octets": 62513,
           "sha256": "8c449eed5bd2a7a27f6d53f571f57f0150e74d22bb1c3082ef46861a7654a397"
         },
         {
-          "chemin": "prototypes/ville_3d/sons/fichiers/moteur_moto.ogg",
-          "octets": 47340,
-          "sha256": "18fa778f6a20380b03d2006f827193774ed72e4b85fc6aee980677133491fad9"
-        },
-        {
           "chemin": "prototypes/ville_3d/sons/fichiers/moteur_voiture.ogg",
           "octets": 52071,
           "sha256": "707ac9827e4f53cc4b658cbb26d1c12fea33040cca794e3f17ff75aa2d7532b0"
-        },
-        {
-          "chemin": "prototypes/ville_3d/sons/fichiers/moto_passage.ogg",
-          "octets": 103265,
-          "sha256": "8573581aad4a5ed242bea7332660c0fb59480030f8cd6efef11a139373e03277"
         },
         {
           "chemin": "prototypes/ville_3d/sons/fichiers/oiseaux.ogg",
@@ -355,11 +315,6 @@
           "sha256": "b2ba4b392438a0ce8c28d582dc7f12473d7549e755bda55e069bc76b04b4d33f"
         },
         {
-          "chemin": "prototypes/ville_3d/sons/fichiers/pluie_forte.ogg",
-          "octets": 274925,
-          "sha256": "741763c10f3ed1fa57349c402e71c25765224ac4704d7417743bbbdcd7c651f8"
-        },
-        {
           "chemin": "prototypes/ville_3d/sons/fichiers/tonnerre_1.ogg",
           "octets": 62065,
           "sha256": "f23dca9091ad9f1995d4b1bddef8ba78754799b8427112cce748467557c53927"
@@ -373,11 +328,319 @@
           "chemin": "prototypes/ville_3d/sons/fichiers/tonnerre_3.ogg",
           "octets": 62427,
           "sha256": "3778375ca541fa83b332e1dc948dbe4d2697298d830f893fcd8dbfc69f4f60c1"
+        }
+      ]
+    },
+    {
+      "id": "freesound:582962",
+      "genre": "son",
+      "usage": "ambiance sonore de la ville",
+      "titre": "AMBTraf Ambience market hawker traffic near road BY SKY SOUND LIBRARY",
+      "source": "https://freesound.org/people/SFXAFRIK/sounds/582962/",
+      "auteur": "SFXAFRIK",
+      "licence": "CC-BY-4.0",
+      "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution_requise": true,
+      "attribution": "« AMBTraf Ambience market hawker traffic near road BY SKY SOUND LIBRARY » par SFXAFRIK, https://freesound.org/people/SFXAFRIK/sounds/582962/, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), modifié",
+      "modifications": "extrait de l'écoute publique, mixé, bouclé ou raccourci, niveau ajusté",
+      "date_acces": "2026-12-27",
+      "dans_le_depot": true,
+      "fichiers": [
+        {
+          "chemin": "prototypes/ville_3d/sons/fichiers/marche.ogg",
+          "octets": 334186,
+          "sha256": "22109d925ad53f4e1f6b76f693774d0c9136b0359b2855b510fe1655b28f2b8a"
+        }
+      ]
+    },
+    {
+      "id": "freesound:173153",
+      "genre": "son",
+      "usage": "ambiance sonore de la ville",
+      "titre": "Market in Africa, in the small village of Diafarabé (Mali)",
+      "source": "https://freesound.org/people/felix.blume/sounds/173153/",
+      "auteur": "felix.blume",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution_requise": false,
+      "attribution": "« Market in Africa, in the small village of Diafarabé (Mali) » par felix.blume, https://freesound.org/people/felix.blume/sounds/173153/, CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/), modifié",
+      "modifications": "extrait de l'écoute publique, mixé, bouclé ou raccourci, niveau ajusté",
+      "date_acces": "2026-12-27",
+      "dans_le_depot": true,
+      "fichiers": [
+        {
+          "chemin": "prototypes/ville_3d/sons/fichiers/marche.ogg",
+          "octets": 334186,
+          "sha256": "22109d925ad53f4e1f6b76f693774d0c9136b0359b2855b510fe1655b28f2b8a"
         },
         {
+          "chemin": "prototypes/ville_3d/sons/fichiers/foule.ogg",
+          "octets": 286376,
+          "sha256": "511dc445c9e8682d1d7d6cab6d8925900966e8d0442ed304dad5288d41df9d87"
+        }
+      ]
+    },
+    {
+      "id": "freesound:176385",
+      "genre": "son",
+      "usage": "ambiance sonore de la ville",
+      "titre": "African Town : BAMAKO",
+      "source": "https://freesound.org/people/felix.blume/sounds/176385/",
+      "auteur": "felix.blume",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution_requise": false,
+      "attribution": "« African Town : BAMAKO » par felix.blume, https://freesound.org/people/felix.blume/sounds/176385/, CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/), modifié",
+      "modifications": "extrait de l'écoute publique, mixé, bouclé ou raccourci, niveau ajusté",
+      "date_acces": "2026-12-27",
+      "dans_le_depot": true,
+      "fichiers": [
+        {
           "chemin": "prototypes/ville_3d/sons/fichiers/ville.ogg",
-          "octets": 511569,
-          "sha256": "6fe58b986107431fb81106cd9d88ef7388126ddfee4f21b8038511509126ad53"
+          "octets": 406919,
+          "sha256": "6a975411661a3b84eaebd04f119af5cbee31bcc3d2ec238ef35d41a3619ad57a"
+        }
+      ]
+    },
+    {
+      "id": "freesound:451118",
+      "genre": "son",
+      "usage": "ambiance sonore de la ville",
+      "titre": "traffic heavy dense close city big street center throaty mopeds horns Casablanca, Morocco MS",
+      "source": "https://freesound.org/people/kyles/sounds/451118/",
+      "auteur": "kyles",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution_requise": false,
+      "attribution": "« traffic heavy dense close city big street center throaty mopeds horns Casablanca, Morocco MS » par kyles, https://freesound.org/people/kyles/sounds/451118/, CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/), modifié",
+      "modifications": "extrait de l'écoute publique, mixé, bouclé ou raccourci, niveau ajusté",
+      "date_acces": "2026-12-27",
+      "dans_le_depot": true,
+      "fichiers": [
+        {
+          "chemin": "prototypes/ville_3d/sons/fichiers/ville.ogg",
+          "octets": 406919,
+          "sha256": "6a975411661a3b84eaebd04f119af5cbee31bcc3d2ec238ef35d41a3619ad57a"
+        }
+      ]
+    },
+    {
+      "id": "freesound:574322",
+      "genre": "son",
+      "usage": "ambiance sonore de la ville",
+      "titre": "Jerry Honda 125 Kickstart & ride off",
+      "source": "https://freesound.org/people/3bagbrew/sounds/574322/",
+      "auteur": "3bagbrew",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution_requise": false,
+      "attribution": "« Jerry Honda 125 Kickstart & ride off » par 3bagbrew, https://freesound.org/people/3bagbrew/sounds/574322/, CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/), modifié",
+      "modifications": "extrait de l'écoute publique, mixé, bouclé ou raccourci, niveau ajusté",
+      "date_acces": "2026-12-27",
+      "dans_le_depot": true,
+      "fichiers": [
+        {
+          "chemin": "prototypes/ville_3d/sons/fichiers/moteur_moto.ogg",
+          "octets": 20006,
+          "sha256": "e78e229c6da340a16e8c9efb2a3803c1e65736479c1d4589e9f52fbd92ec7b18"
+        }
+      ]
+    },
+    {
+      "id": "freesound:432804",
+      "genre": "son",
+      "usage": "ambiance sonore de la ville",
+      "titre": "Passing motorcycle",
+      "source": "https://freesound.org/people/JanIsAGuy/sounds/432804/",
+      "auteur": "JanIsAGuy",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution_requise": false,
+      "attribution": "« Passing motorcycle » par JanIsAGuy, https://freesound.org/people/JanIsAGuy/sounds/432804/, CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/), modifié",
+      "modifications": "extrait de l'écoute publique, mixé, bouclé ou raccourci, niveau ajusté",
+      "date_acces": "2026-12-27",
+      "dans_le_depot": true,
+      "fichiers": [
+        {
+          "chemin": "prototypes/ville_3d/sons/fichiers/moto_passage.ogg",
+          "octets": 42279,
+          "sha256": "cf7443abe943d6fc0e9f89c926be6bc91d447e35be0cd4617eaf37e130b5ee86"
+        }
+      ]
+    },
+    {
+      "id": "freesound:182474",
+      "genre": "son",
+      "usage": "ambiance sonore de la ville",
+      "titre": "car horn",
+      "source": "https://freesound.org/people/keweldog/sounds/182474/",
+      "auteur": "keweldog",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution_requise": false,
+      "attribution": "« car horn » par keweldog, https://freesound.org/people/keweldog/sounds/182474/, CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/), modifié",
+      "modifications": "extrait de l'écoute publique, mixé, bouclé ou raccourci, niveau ajusté",
+      "date_acces": "2026-12-27",
+      "dans_le_depot": true,
+      "fichiers": [
+        {
+          "chemin": "prototypes/ville_3d/sons/fichiers/klaxon_1.ogg",
+          "octets": 21789,
+          "sha256": "1ab603ec7c6cf04743b0420b6ecfe8b3a42bbbe0ad9043e5202e2497534370b1"
+        }
+      ]
+    },
+    {
+      "id": "freesound:435506",
+      "genre": "son",
+      "usage": "ambiance sonore de la ville",
+      "titre": "Rooster Crow 3",
+      "source": "https://freesound.org/people/BenjaminNelan/sounds/435506/",
+      "auteur": "BenjaminNelan",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution_requise": false,
+      "attribution": "« Rooster Crow 3 » par BenjaminNelan, https://freesound.org/people/BenjaminNelan/sounds/435506/, CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/), modifié",
+      "modifications": "extrait de l'écoute publique, mixé, bouclé ou raccourci, niveau ajusté",
+      "date_acces": "2026-12-27",
+      "dans_le_depot": true,
+      "fichiers": [
+        {
+          "chemin": "prototypes/ville_3d/sons/fichiers/coq.ogg",
+          "octets": 23270,
+          "sha256": "de5ed449afca74fd6f332d7d4c2c44c8529bc2d5240d8d1eb6fdac08c860d2c9"
+        }
+      ]
+    },
+    {
+      "id": "freesound:705299",
+      "genre": "son",
+      "usage": "ambiance sonore de la ville",
+      "titre": "Dogs barking far with echo in a small village at night",
+      "source": "https://freesound.org/people/felix.blume/sounds/705299/",
+      "auteur": "felix.blume",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution_requise": false,
+      "attribution": "« Dogs barking far with echo in a small village at night » par felix.blume, https://freesound.org/people/felix.blume/sounds/705299/, CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/), modifié",
+      "modifications": "extrait de l'écoute publique, mixé, bouclé ou raccourci, niveau ajusté",
+      "date_acces": "2026-12-27",
+      "dans_le_depot": true,
+      "fichiers": [
+        {
+          "chemin": "prototypes/ville_3d/sons/fichiers/chien.ogg",
+          "octets": 35214,
+          "sha256": "85975c094ea59eae2d8af2871beeb7dfa1e3965142118ed7130345bddf8135b1"
+        }
+      ]
+    },
+    {
+      "id": "freesound:395939",
+      "genre": "son",
+      "usage": "ambiance sonore de la ville",
+      "titre": "Night in Haiti: crickets, dogs, some sounds of the city far away",
+      "source": "https://freesound.org/people/felix.blume/sounds/395939/",
+      "auteur": "felix.blume",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution_requise": false,
+      "attribution": "« Night in Haiti: crickets, dogs, some sounds of the city far away » par felix.blume, https://freesound.org/people/felix.blume/sounds/395939/, CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/), modifié",
+      "modifications": "extrait de l'écoute publique, mixé, bouclé ou raccourci, niveau ajusté",
+      "date_acces": "2026-12-27",
+      "dans_le_depot": true,
+      "fichiers": [
+        {
+          "chemin": "prototypes/ville_3d/sons/fichiers/insectes.ogg",
+          "octets": 207865,
+          "sha256": "eabe82f0954f827e6a8ac4ea5858d014071e3c159e465d69e0d37b35a65ac16d"
+        }
+      ]
+    },
+    {
+      "id": "freesound:132823",
+      "genre": "son",
+      "usage": "ambiance sonore de la ville",
+      "titre": "Rain on Corrugated Iron",
+      "source": "https://freesound.org/people/Benboncan/sounds/132823/",
+      "auteur": "Benboncan",
+      "licence": "CC-BY-4.0",
+      "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution_requise": true,
+      "attribution": "« Rain on Corrugated Iron » par Benboncan, https://freesound.org/people/Benboncan/sounds/132823/, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), modifié",
+      "modifications": "extrait de l'écoute publique, mixé, bouclé ou raccourci, niveau ajusté",
+      "date_acces": "2026-12-27",
+      "dans_le_depot": true,
+      "fichiers": [
+        {
+          "chemin": "prototypes/ville_3d/sons/fichiers/pluie_forte.ogg",
+          "octets": 207618,
+          "sha256": "71c9944f6b0e1a715da7467876fe0a2f5df085afbd0cc3c625e5e11a6eb3f859"
+        }
+      ]
+    },
+    {
+      "id": "ambiances:fond_axe",
+      "genre": "fond_sonore",
+      "usage": "fond sonore d'une zone",
+      "titre": "Circulation dense, toute proche.",
+      "source": "https://freesound.org/people/kyles/sounds/451118/",
+      "auteur": "kyles",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution_requise": false,
+      "attribution": "« traffic heavy dense close city big street center throaty mopeds horns Casablanca, Morocco MS » par kyles, https://freesound.org/people/kyles/sounds/451118/, CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/), modifié",
+      "modifications": "extraits de l'écoute publique, superposés, filtrés, bouclés, niveau ajusté",
+      "date_acces": "2026-12-27",
+      "dans_le_depot": true,
+      "fichiers": [
+        {
+          "chemin": "prototypes/ville_3d/ambiances/fichiers/fond_axe.ogg",
+          "octets": 385956,
+          "sha256": "86a254497775e4be713f42ac375cc4ce0025eb8be5a5b1b9e660ad57f37f4eb5"
+        }
+      ]
+    },
+    {
+      "id": "ambiances:fond_bureaux",
+      "genre": "fond_sonore",
+      "usage": "fond sonore d'une zone",
+      "titre": "La même ville derrière les immeubles : grave et sourde, sans voix.",
+      "source": "https://freesound.org/people/kyles/sounds/451118/",
+      "auteur": "kyles",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution_requise": false,
+      "attribution": "« traffic heavy dense close city big street center throaty mopeds horns Casablanca, Morocco MS » par kyles, https://freesound.org/people/kyles/sounds/451118/, CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/), modifié",
+      "modifications": "extraits de l'écoute publique, superposés, filtrés, bouclés, niveau ajusté",
+      "date_acces": "2026-12-27",
+      "dans_le_depot": true,
+      "fichiers": [
+        {
+          "chemin": "prototypes/ville_3d/ambiances/fichiers/fond_bureaux.ogg",
+          "octets": 327745,
+          "sha256": "f7088f34eb05b5f15b50f6fc27ee2d171fe2f300da1541ec6461e0d64793e78d"
+        }
+      ]
+    },
+    {
+      "id": "ambiances:fond_habitations",
+      "genre": "fond_sonore",
+      "usage": "fond sonore d'une zone",
+      "titre": "Rue calme de Bamako ; le voisinage s'entend à travers les murs, sans mot reconnaissable.",
+      "source": "https://freesound.org/people/felix.blume/sounds/176385/ ; https://freesound.org/people/felix.blume/sounds/173153/",
+      "auteur": "felix.blume",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution_requise": false,
+      "attribution": "« African Town : BAMAKO » par felix.blume, https://freesound.org/people/felix.blume/sounds/176385/, CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/), modifié ; « Market in Africa, in the small village of Diafarabé (Mali) » par felix.blume, https://freesound.org/people/felix.blume/sounds/173153/, CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/), modifié",
+      "modifications": "extraits de l'écoute publique, superposés, filtrés, bouclés, niveau ajusté",
+      "date_acces": "2026-12-27",
+      "dans_le_depot": true,
+      "fichiers": [
+        {
+          "chemin": "prototypes/ville_3d/ambiances/fichiers/fond_habitations.ogg",
+          "octets": 362338,
+          "sha256": "6fe22cc0e45ff24c38e9f0672b6b88f37918fc24d8afa7fbc43446370f2ff294"
         }
       ]
     }
