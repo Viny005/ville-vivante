@@ -1,5 +1,5 @@
 {
-  "version": 378,
+  "version": 379,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -3078,6 +3078,25 @@
       "propose_par": "claude",
       "generation": 0,
       "pour": "chatgpt"
+    },
+    "T-190": {
+      "titre": "Un chapitre d'Akwa du début à la fin",
+      "domaine": "habitants",
+      "priorite": 0,
+      "etat": "PRETE",
+      "fichiers": [
+        "prototypes/ville_3d/chapitre/",
+        "prototypes/ville_3d/test_chapitre.gd",
+        "docs/CHAPITRE_AKWA.md"
+      ],
+      "dependances": [
+        "T-015"
+      ],
+      "criteres": "PREMIÈRE VERSION. Trois missions liées, dont « Je suis devant », avec un début, une fin et la liberté de continuer ensuite. Aucun blocage si l'on refuse, reporte ou manque d'argent. Textes modifiables dans F2. Montants validés par ChatGPT. Parcours complet testé.",
+      "issue": null,
+      "propose_par": "claude",
+      "generation": 0,
+      "pour": "claude"
     }
   },
   "prs": {
