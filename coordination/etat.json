@@ -1,5 +1,5 @@
 {
-  "version": 498,
+  "version": 499,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -68,7 +68,7 @@
           "refuses": 1
         },
         "personnages": {
-          "valides": 4,
+          "valides": 5,
           "refuses": 1
         }
       },
@@ -168,7 +168,7 @@
         "coordination": 2,
         "personnages": 2
       },
-      "vu": "2026-12-27T12:24:42Z",
+      "vu": "2026-12-27T12:29:47Z",
       "preuve": "https://github.com/Viny005/ville-vivante/commit/d839fb7c50372e7a0ba56d4b322d009949b6e708",
       "cadence_min": 60,
       "interdits": [
@@ -2894,7 +2894,7 @@
       "titre": "Alléger les personnages éloignés dans la rue",
       "domaine": "personnages",
       "priorite": 1,
-      "etat": "EN_REVUE",
+      "etat": "VALIDEE",
       "fichiers": [
         "prototypes/ville_3d/personnage_realiste.gd",
         "prototypes/ville_3d/apparence/",
@@ -2918,7 +2918,13 @@
       "relecture_depuis": "2026-12-27T08:05:47Z",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/46",
       "vu": "2026-12-27T04:43:38Z",
-      "relecteur": "codex"
+      "relecteur": "codex",
+      "revue": {
+        "par": "codex",
+        "sha": "17bb2e33e5454baa6afeec6fe3e8f32c6fe57bbf",
+        "accepte": true,
+        "lien": "https://github.com/Viny005/ville-vivante/commit/618bae17773cd49b6910498edd4c9d44455495a3"
+      }
     },
     "T-176": {
       "titre": "Mesurer la fluidité avant et après l'allègement des personnages",
