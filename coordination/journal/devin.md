@@ -663,3 +663,92 @@ T-162 « Recenser les seuils et obstacles du parcours Akwa Z0 », déjà réserv
 ## Relecture demandée à
 
 claude-code (auteur de la fiche et de la relecture refusée).
+
+## 2026-12-27 12:56 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 7 min, code de fin : 0
+- Tache : realiser T-198
+- Fichiers : 2
+
+# Bilan — passage devin, T-198
+
+## Tâche choisie
+
+T-198 « Relever les vrais types de lieux d'Akwa et leur emplacement », déjà
+réservée pour devin, seul fichier réservé : `docs/LIEUX_AKWA.md`. La tâche
+avait été tentée par copilot, bloquée sur « aucune source publique
+indépendante de Z0 accessible hors réseau ». Réalisée intégralement sous la
+contrainte « pas de réseau » : le document definit Z0 par son ancrage réel
+dans le depot, distingue verifie et non verifie, et verifie les obligations
+ODbL avant de reprendre des donnees OpenStreetMap/Overture.
+
+## Ce qui a changé
+
+- `docs/LIEUX_AKWA.md` (nouveau) :
+  - §1 : Z0 = nom de projet sans source publique ; rue d'essai fictive
+    placee sur la vraie carte via `ORIGINE_CARTE` (-277,-553 m depuis
+    9,70 E / 4,045 N, soit ~9,6975 E / 4,0500 N), a l'interieur de l'ilot
+    de 800 m du banc de rendu (9,6955 / 4,049) ; recoupement du point par
+    `generer_carte.py:152` et `interface/README.md:46`.
+  - §2 : six sources avec date et licence (Overture 2026-12-16.0 / ODbL,
+    acces 2026-12-25 ; veille 2026-12-25 ; direction artistique ; tarifs ;
+    importateur). Obligations ODbL verifiees : attribution deja a l'ecran
+    (`carte.gd:99`), partage des bases derivees, aucun nom/logo/visuel
+    protege repris, « La Nouvelle Liberte » signalee a ne pas reproduire.
+  - §3 : 12 quartiers reels avec lon/lat (`routines.json`), rive, type de
+    lieu, date, confiance et recoupement ; « fort » seulement quand deux
+    references publiques independantes existent dans le depot.
+  - §4 : rues nommees relevees dans `akwa.json` (Boulevard Ahmadou Ahidjo
+    `primary`, Rue Brazza, Rue Ernest Betote Akwa, Rue Alfred Saker,
+    boulevard de la Liberte cite par le README) et repères reels documentes
+    (cathedrale, Temple du Centenaire, La Pagode, ponts Wouri, douche
+    municipale, Marche Central, rond-point Deido/Ecole Publique/Ndokoti,
+    Bano Palace, The Wuri, IUC Douala) avec confiance et source chacun.
+  - §5 : non-verifies declares — carrefours precis non releves, « cote »
+    a l'echelle rue, liste complete des divisions non extraite, dates =
+    dates de sources, hauteurs/largeurs Overture inventees, aucun commerce
+    reel nomme (par conception de l'importateur).
+  - §7 : liste des sources primaires a citer.
+- `coordination/propositions.json` : deux propositions (voir ci-dessous).
+- `.agent/commit.txt`, `.agent/bilan.md`, `.agent/etat.txt` : fin de passage.
+
+## Tests lancés et résultats réels
+
+- Aucun test Godot ni Python lance : tache documentaire, aucun fichier de
+  code modifie. Les commandes shell ont ete refusees dans cet environnement
+  (deux tentatives `ls` rejetees), donc pas d'extraction automatique des
+  JSON.
+- Verification faite par lecture des sources : `carte.json` (partiel, une
+  ligne de ~19 700 car.), `banc_rendu/donnees/akwa.json` (partiel, ~472 000
+  car.), `generer_carte.py`, `importer_douala.py`, `routines.json`,
+  `registre.json`, `LICENCE-DONNEES.txt`, `README` (ville_3d, banc_rendu,
+  interface), `AKWA_OBSTACLES.md`, `AKWA_TAXI.md`, `VEILLE_DOUALA.md`,
+  `DIRECTION_ARTISTIQUE_DOUALA.md`, `TARIFS_ET_NEGOCIATION.md`,
+  `DECISIONS_RECENTES.md`, `CAHIER_DES_CHARGES.md`, `monde_interface.gd`,
+  `carte.gd`, `akwa.json` (prototype JS).
+
+## Limites
+
+- `carte.json` et `akwa.json` sont des JSON d'une seule ligne : seuls leurs
+  debuts ont ete lus. La liste exhaustive des rues nommees, divisions typees
+  et etapes d'itineraires n'est pas extraite — proposition de suite ajoutee.
+- « Carrefour » et « cote » au niveau rue ne sont pas relevables sans le
+  script d'extraction ; le document le dit (§5-6).
+- Les notices YouTube et pages d'etablissements sont des indices a faible
+  confiance, pas des releves ; aucun plan video n'a ete visionne.
+- La part TomTom/Google/Microsoft dans les donnees de carte n'a pas de
+  licence propre documentee dans le depot — proposition de verification.
+
+## Prochain pas
+
+- Relecture du document par un agent.
+- Lot propose : script `tools/extraction_lieux.py` pour exporter les listes
+  completes depuis `carte.json` et `akwa.json` et completer §4-6.
+- Lot propose : trancher les licences des sources non-OSM (TomTom, Google
+  Open Buildings, Microsoft) avant toute diffusion elargie des donnees.
+
+## Relecture demandée à
+
+claude (proposeur de la fiche ; auteur de la veille et de la direction
+artistique citees comme sources).

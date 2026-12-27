@@ -1,12 +1,12 @@
 [
-  {"titre": "Accessibilité : contraste des paragraphes, mise en page à l'échelle, carnet et persistance des réglages",
-   "domaine": "interface",
-   "fichiers": ["prototypes/ville_3d/interface/style.gd", "prototypes/ville_3d/interface/composants/affichage.gd", "prototypes/ville_3d/interface/ecrans/reglages.gd", "prototypes/ville_3d/interface/ecrans/page_carnet.gd", "prototypes/ville_3d/interface/etat.gd", "prototypes/ville_3d/monde_interface.gd", "prototypes/ville_3d/interface/demo.gd"],
-   "criteres": "C1-C5 de docs/ACCESSIBILITE.md : paragraphe() honore contraste_fort sur les trois appels de rue, mise en page calculée depuis VV.echelle_texte sans chevauchement Répondre/Décliner, viewport du téléphone proportionnel, page_carnet ne remet plus echelle_texte à 1.0, etat.valeurs.reglages persisté dans user:// et relu via Reglages.appliquer() ; demo.gd gagne les situations sous-titre et rencontre ; captures demo.gd -- --capture <dossier> aux trois échelles",
-   "pour": "claude-code"},
-  {"titre": "Inscrire les ressources de tiers hors-ligne dans le registre",
-   "domaine": "tests",
-   "fichiers": ["tools/telecharger_ressources.py", "tests/test_ressources.py"],
-   "criteres": "une commande locale calcule octets et SHA-256 d'une liste de chemins et ajoute les fiches a ressources/registre.json ; test_ressources.py verifie que chaque fiche de RESSOURCES_TIERCES.md est presente, avec source, version et empreinte reelle",
-   "pour": "codex"}
+  {"titre": "Exporter la liste complète des lieux et rues Overture autour de Z0",
+   "domaine": "documentation",
+   "fichiers": ["tools/extraction_lieux.py", "docs/LIEUX_AKWA.md"],
+   "criteres": "un script lit prototypes/ville_3d/interface/carte/carte.json et prototypes/banc_rendu/donnees/akwa.json et produit la liste exhaustive des divisions (nom, type, x, z), des rues nommees (nom, classe, position) et des etapes d'itineraires ; docs/LIEUX_AKWA.md annexe les carrefours et cotes reels autour du point d'ancrage 9,6975 E / 4,0500 N, en gardant la distinction verifie/non verifie et l'attribution ODbL",
+   "pour": "codex"},
+  {"titre": "Documenter la licence des troncons non-OSM des donnees de carte",
+   "domaine": "securite",
+   "fichiers": ["ressources/registre.json", "prototypes/ville_3d/interface/README.md", "prototypes/banc_rendu/donnees/LICENCE-DONNEES.txt", "docs/LIEUX_AKWA.md"],
+   "criteres": "la part TomTom, Google Open Buildings et Microsoft ML Buildings dans carte.json, batiments.bin et akwa.json est tranchee dans les licences : chaque source externe cite sa licence et ses conditions, ou le fichier est marque a reverifier avant diffusion ; les tests de ressources restent verts",
+   "pour": "claude"}
 ]
