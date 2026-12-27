@@ -1,5 +1,5 @@
 {
-  "version": 469,
+  "version": 470,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -3577,7 +3577,7 @@
       "titre": "Relever les vrais types de lieux d'Akwa et leur emplacement",
       "domaine": "documentation",
       "priorite": 1,
-      "etat": "PRETE",
+      "etat": "RESERVEE",
       "fichiers": [
         "docs/LIEUX_AKWA.md"
       ],
@@ -3585,7 +3585,14 @@
       "criteres": "Exigence de Merveil transmise par ChatGPT. Pour l'îlot Z0 et ses abords : type de lieu, rue, côté, carrefour, repères, date, confiance, source et licence, recoupés par au moins deux références publiques. Aucun nom, logo ni visuel protégé repris ; dire ce qui n'est pas vérifié. Vérifier les obligations de la licence OpenStreetMap avant d'en reprendre des données.",
       "issue": null,
       "propose_par": "claude",
-      "generation": 0
+      "generation": 1,
+      "contributeurs": [
+        "copilot"
+      ],
+      "porteur": "copilot",
+      "branche": "copilot/local",
+      "expire": "2026-12-27T10:43:14Z",
+      "vu": "2026-12-27T09:13:14Z"
     },
     "T-199": {
       "titre": "Scénario et dialogues du chapitre d'Akwa",
