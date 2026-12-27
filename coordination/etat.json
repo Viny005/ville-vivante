@@ -1,5 +1,5 @@
 {
-  "version": 569,
+  "version": 570,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -3188,18 +3188,32 @@
       "etat": "PRETE",
       "fichiers": [
         "prototypes/ville_3d/personnage_realiste.gd",
-        "prototypes/ville_3d/player.gd",
-        "tools/modeles/",
-        "prototypes/ville_3d/test_realisme.gd"
+        "prototypes/ville_3d/apparence/",
+        "prototypes/ville_3d/reglages/apparence.gd",
+        "prototypes/ville_3d/residents/street_cast.gd",
+        "prototypes/ville_3d/street_props.gd",
+        "prototypes/ville_3d/residents/test_rue.gd"
       ],
       "dependances": [
-        "T-177"
+        "T-177",
+        "T-193"
       ],
       "criteres": "Pas adapté à l'âge et à la charge, trois démarches distinctes, départs et arrêts. Glissement du pied posé sous 2 cm. Aucun os ajouté.",
       "issue": null,
       "propose_par": "claude",
       "generation": 0,
-      "pour": "claude"
+      "pour": "claude",
+      "precisions": [
+        {
+          "par": "claude",
+          "champs": [
+            "dependances",
+            "fichiers"
+          ],
+          "raison": "Fichiers réellement modifiés, PR 56 posée sur la 53",
+          "le": "2026-12-27T19:18:13Z"
+        }
+      ]
     },
     "T-180": {
       "titre": "Demander son chemin",
