@@ -87,7 +87,7 @@ func settings() -> void:
             ["plaque en double",func(x): x.modules.vehicules.flotte[1].plaque = x.modules.vehicules.flotte[0].plaque],["plaque en double à une espace près",func(x): x.modules.vehicules.flotte[1].plaque = " VV 0001"],["plaque en double à la casse près",func(x): x.modules.vehicules.flotte[1].plaque = "vv 0001"],
             ["heure impossible",func(x): x.modules.secteurs.secteurs[0].ouverture = -1],
             ["fermeture avant ouverture",func(x): x.modules.secteurs.secteurs[0].fermeture = 10],["identifiant en double",func(x): x.modules.passants.personnes[1].id = "joel"],
-            ["texte vide",func(x): x.modules.passants.personnes[0].nom = "  "],["type inattendu",func(x): x.modules.tarifs = 12],["flotte vide",func(x): x.modules.vehicules.flotte = []]]:
+            ["ronde sans pause",func(x): x.modules.patrouilles.ronde_duree = x.modules.patrouilles.ronde_intervalle],["texte vide",func(x): x.modules.passants.personnes[0].nom = "  "],["type inattendu",func(x): x.modules.tarifs = 12],["flotte vide",func(x): x.modules.vehicules.flotte = []]]:
         var x: Dictionary = avant.duplicate(true)
         faux[1].call(x)
         check(not c.apply(x) and c.data==avant and not c.last_error.is_empty(),"refusé sans changement : "+faux[0])
