@@ -1,5 +1,5 @@
 {
-  "version": 385,
+  "version": 386,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -1265,7 +1265,7 @@
         "prototypes/ville_3d/interieurs/"
       ],
       "dependances": [
-        "T-018"
+        "T-152"
       ],
       "criteres": "Entrer et sortir sans écran de chargement, horaires et coupures respectés, avec un étage ou une arrière-cour si possible, réglages F2, suite complète (VV-06)",
       "issue": null,
@@ -1287,6 +1287,14 @@
           ],
           "raison": "Première version : passe avant les nouvelles idées",
           "le": "2026-12-27T07:17:53Z"
+        },
+        {
+          "par": "claude",
+          "champs": [
+            "dependances"
+          ],
+          "raison": "Le commerce est à Akwa : il ne dépend pas de Bépanda",
+          "le": "2026-12-27T07:18:02Z"
         }
       ]
     },
