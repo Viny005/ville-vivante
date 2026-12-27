@@ -41,6 +41,7 @@ func _ready() -> void:
     telephone = Telephone.new()
     telephone.etat = etat
     racine.add_child(telephone)
+    affichage.telephone = telephone
 
 func ouvrir_telephone(page: String = "accueil") -> void:
     telephone.montrer(page)
