@@ -56,7 +56,7 @@ Encore calculés : `groupe`, `pluie_fine`, `tonnerre`, `grenouilles`, `oiseaux`,
 
 ## Pour les autres modules
 
-- Véhicule : l'ambiance lit `genre`, `speed`, `en_attente` et `damage`. Pour un nouveau genre, ajouter une ligne à `MOTEURS` dans `sons/ambiance.gd` ; sans ligne, il est muet.
+- Véhicule : l'ambiance lit `genre`, `speed`, `en_attente` et `damage`. Pour un nouveau genre, ajouter une ligne à `MOTEURS` dans `sons/ambiance.gd` ; sans ligne, il prend le bruit de la voiture. Seul `velo` est muet.
 - Quartier : si `world.quartier` n'est pas `akwa`, marché, voix et groupes se placent autour des passants et non le long de la rue droite.
 - Une famille de volume = un bus audio (`Circulation`, `Rue`, `Meteo`, `Nature`, `Pas`), tous reliés à `Ambiance`.
 - L'ambiance lit le monde et ne le modifie jamais.

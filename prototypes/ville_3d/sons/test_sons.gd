@@ -68,7 +68,7 @@ func niveau_bus(nom: String) -> float:
 
 ## Les véhicules à moteur ; un vélo n'en a pas.
 func motorises() -> Array:
-    return world.traffic.vehicles.filter(func(v): return v.get("genre")==null or Ambiance.MOTEURS.has(v.genre))
+    return world.traffic.vehicles.filter(func(v): return v.get("genre")!="velo")
 
 func run() -> void:
     regles()
@@ -121,6 +121,9 @@ func regles() -> void:
     var voiture: Array = Ambiance.MOTEURS.voiture
     check(Ambiance.regime(0,voiture)<Ambiance.regime(13,voiture) and Ambiance.regime(15,voiture)<Ambiance.regime(13,voiture),"régime : montée puis passage de rapport")
     check(is_equal_approx(Ambiance.regime(200,voiture),1.65),"régime borné à grande vitesse")
+    var citadine: Array = Ambiance.fiche_moteur("citadine")
+    check([0,10,20,40,60].all(func(k): return Ambiance.regime(k,citadine)>Ambiance.regime(k,voiture)) and citadine[4]<voiture[4],"petite voiture : moteur plus aigu et plus discret")
+    check(Ambiance.fiche_moteur("genre_a_venir")==voiture and Ambiance.fiche_moteur(null)==voiture and Ambiance.fiche_moteur("velo").is_empty(),"genre inconnu : bruit de voiture ; vélo muet")
     check(Ambiance.foulee(1.5)<Ambiance.foulee(3.2) and Ambiance.foulee(3.2)<Ambiance.foulee(5.6),"foulée plus longue en courant")
 
 func fichiers() -> void:
