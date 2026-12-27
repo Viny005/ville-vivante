@@ -14,7 +14,7 @@ godot --path prototypes/ville_3d res://animaux/rue_vivante.tscn
 godot --headless --fixed-fps 60 --path prototypes/ville_3d --script res://animaux/test_animaux.gd
 ```
 
-La première commande lance le jeu habituel avec les animaux. La seconde fait 56 contrôles, en moins d'une minute.
+La première commande lance le jeu habituel avec les animaux. La seconde fait 56 contrôles, en moins d'une minute. `scripts/verifier-ville.sh` la lance aussi.
 
 ## Ce qu'ils font
 
@@ -28,7 +28,8 @@ La première commande lance le jeu habituel avec les animaux. La seconde fait 56
 - **Gens** : l'animal s'écarte d'une personne qui vient vers lui, et part au trot devant une personne qui court.
 - **Véhicules** : il ne va jamais sur la chaussée. Si un véhicule monte sur le trottoir, il fuit avant son passage.
 - Il n'a pas de collision : il ne peut ni bloquer ni faire tomber un passant, et il n'est jamais blessé.
-- Distances minimales relevées dans le test d'une minute avec les passants et la circulation du jeu : 0,63 m entre l'animal et une personne, 2,11 m d'un véhicule.
+- Marges les plus faibles, de bord à bord (rayon de l'animal et de la personne retirés), dans le test d'une minute avec les passants et la circulation du jeu : 0,22 m pour une personne, 1,01 m pour un véhicule, sans aucun chevauchement. Le test affiche l'espèce et le pas. Sur dix-huit autres parties de 150 secondes, de jour et de nuit : 0,10 m et 0,51 m au minimum.
+- Il quitte le chemin de la personne par le côté, trotte si elle est à moins de 0,40 m, et fait un pas de côté sous 0,10 m.
 
 ## Coût
 
@@ -38,7 +39,7 @@ La première commande lance le jeu habituel avec les animaux. La seconde fait 56
 
 ## Provenance et licence
 
-Modèles, plumes, pelages et gestes sont originaux, calculés par les scripts de `animaux/fabrique/` (Python, numpy, scikit-image, fast-simplification). Aucun modèle, texture ou mouvement extérieur n'est utilisé. Les modèles libres trouvés étaient trop simplifiés pour le niveau demandé. Ils suivent la licence du projet.
+Modèles, plumes, pelages et gestes sont originaux, calculés par les scripts de `animaux/fabrique/` (Python, numpy, scikit-image, fast-simplification). Aucun modèle, texture ou mouvement extérieur n'est utilisé. Les modèles libres trouvés étaient trop simplifiés pour le niveau demandé. Ils suivent la licence du projet. Les quatre fiches, avec l'empreinte de chaque fichier, sont dans `ressources/registre.json` ; `tests/test_animaux.py` les compare aux modèles livrés. Après une nouvelle fabrication, mettre ces empreintes à jour.
 
 Pour refaire les modèles :
 

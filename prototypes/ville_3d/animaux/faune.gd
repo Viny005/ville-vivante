@@ -10,6 +10,8 @@ const TROTTOIRS: Array[Rect2] = [Rect2(4.85,-80,4.2,160),Rect2(-9.05,-80,4.2,160
 const SOL := .053
 const CASE := .25
 const PERSONNE := .28       ## demi-encombrement d'une personne
+const PRESSE := .4          ## marge (m) sous laquelle il trotte devant quelqu'un qui vient
+const ESQUIVE := .10        ## marge (m) sous laquelle il fait un pas de côté sans attendre
 const REFLEXION := .12      ## secondes entre deux choix de direction
 const ANTICIPATION := 1.3   ## secondes d'avance prises sur un véhicule
 const COMPLETS := 3         ## animaux affichés avec tous leurs poils à la fois
@@ -125,7 +127,7 @@ func _place(rayon: float, autour: Vector3, ecart: float) -> Vector3:
         else:
             ou += Vector3(_hasard.randf_range(-3,3),0,_hasard.randf_range(-ecart,ecart))
         ou.y = SOL
-        if praticable(ou,rayon) and _garde(ou,null)>.1:
+        if praticable(ou,rayon) and _garde(ou,null)>rayon+.1:
             return ou
     return autour
 
@@ -190,6 +192,11 @@ func _garde(ou: Vector3, sauf: Variant, dans := 0.0) -> float:
             libre = minf(libre,Vector2(ou.x-b.corps.position.x,ou.z-b.corps.position.z).length()-b.corps.rayon)
     return libre
 
+## Le côté où l'animal est déjà, sauf si un mur ou la chaussée l'y arrête.
+func _cote_libre(corps: Node3D, travers: Vector3, decalage: float) -> Vector3:
+    var sens := travers if decalage>=0 else -travers
+    return sens if praticable(corps.position+sens*(corps.rayon+.5),corps.rayon) else -sens
+
 ## Direction à fuir, ou zéro. Une personne tranquille fait s'écarter l'animal, une
 ## personne qui court ou un véhicule qui arrive sur lui le fait partir au trot.
 func _menace(corps: Node3D) -> Dictionary:
@@ -208,18 +215,19 @@ func _menace(corps: Node3D) -> Dictionary:
             portee *= .45
         if pres<portee:
             var part := 1.0-maxf(pres,0)/portee
-            fuite += ecart.normalized()*part
-            urgence = maxf(urgence,2.0 if elan>2.4 or pres<.1 else 1.0)
+            var vers := ecart.normalized()
+            if vient:
+                # Hors du chemin de la personne plutôt que droit devant elle.
+                var travers := Vector3(g.elan.z,0,-g.elan.x)/elan
+                vers = (vers*.4+_cote_libre(corps,travers,ecart.dot(travers))).normalized()
+            fuite += vers*part
+            urgence = maxf(urgence,2.0 if elan>2.4 or pres<(PRESSE if vient else .1) else 1.0)
     for v in _voitures:
         if v.vitesse<.3 and _au_vehicule(corps.position,v,0.0)>corps.rayon+.1:
             continue
         if _au_vehicule(corps.position,v,ANTICIPATION)<corps.rayon+.25:
             var travers := Vector3(v.avant.z,0,-v.avant.x)
-            var cote := signf((corps.position-v.ou).dot(travers))
-            # Du côté où il est déjà, sauf si le mur l'y arrête.
-            if not praticable(corps.position+travers*cote*(corps.rayon+.5),corps.rayon):
-                cote = -cote
-            fuite += travers*cote*2.0
+            fuite += _cote_libre(corps,travers,(corps.position-v.ou).dot(travers))*2.0
             urgence = 3.0
     return {"vers":fuite,"urgence":urgence}
 
@@ -340,6 +348,7 @@ func _vivre(b: Dictionary, delta: float, minute: int) -> void:
             b.bloque += delta
             if b.bloque>2.5 and b.peur<=0 and b.reste>.0 and b.but!=b.gite:
                 b.reste = 0.0
+    _pas_de_cote(corps,delta)
     var bouge: bool = corps.allure>.06
     if bouge:
         corps.jouer("trot" if corps.allure>corps.vitesse_du("marche")*1.5 else "marche")
@@ -347,6 +356,21 @@ func _vivre(b: Dictionary, delta: float, minute: int) -> void:
         corps.jouer("arret")
     else:
         corps.jouer(b.etat)
+
+## Dernier recours, quand quelqu'un arrive sur lui avant qu'il ait pu se tourner :
+## un petit pas de côté, vers le premier endroit libre qui l'éloigne.
+func _pas_de_cote(corps: Node3D, delta: float) -> void:
+    for g in _gens.values():
+        var ecart := Vector3(corps.position.x-g.ou.x,0,corps.position.z-g.ou.z)
+        var marge: float = ecart.length()-PERSONNE-corps.rayon
+        if marge>=ESQUIVE:
+            continue
+        var loin := ecart.normalized() if ecart.length()>.01 else Vector3.RIGHT
+        for tour: float in [0.0,.6,-.6,1.2,-1.2]:
+            var la: Vector3 = corps.position+loin.rotated(Vector3.UP,tour)*minf(ESQUIVE-marge,maxf(1.2,g.elan.length()*1.15)*delta)
+            if praticable(la,corps.rayon):
+                corps.position = la
+                break
 
 func _voler(m: Dictionary, delta: float, minute: int) -> void:
     var corps: Node3D = m.corps

@@ -15,8 +15,11 @@ var passants
 var meteo = Conditions.new()
 var passed := 0
 var failed := 0
-var proche_personne := 9.0
-var proche_vehicule := 9.0
+## Marges réelles les plus faibles : du bord de l'animal au bord de la personne ou du véhicule.
+## Une valeur négative est un chevauchement. "de" garde l'espèce, "pas" le numéro du pas depuis remettre().
+var marge_personne := {"m":9.0,"de":"-","pas":0}
+var marge_vehicule := {"m":9.0,"de":"-","pas":0}
+var pas := 0
 var dehors := 0
 var saut := 0.0
 
@@ -39,6 +42,7 @@ func vivre(secondes: float, minute: int, gens: Array, voitures: Array, ciel := {
         if rue:
             passants.tick(PAS)
             traffic.tick(PAS,Vector3(6.5,0,0),gens,meteo,minute)
+        pas += 1
         var avant := {}
         for b in faune.betes:
             avant[b.corps] = b.corps.position
@@ -49,13 +53,23 @@ func vivre(secondes: float, minute: int, gens: Array, voitures: Array, ciel := {
             if not faune.praticable(c.position,c.rayon):
                 dehors += 1
             for g in gens:
-                proche_personne = minf(proche_personne,Vector2(c.position.x-g.global_position.x,c.position.z-g.global_position.z).length())
+                noter(marge_personne,Vector2(c.position.x-g.global_position.x,c.position.z-g.global_position.z).length()-Faune.PERSONNE-c.rayon,c.espece)
             for v in faune._voitures:
-                proche_vehicule = minf(proche_vehicule,faune._au_vehicule(c.position,v,0.0))
+                noter(marge_vehicule,faune._au_vehicule(c.position,v,0.0)-c.rayon,c.espece)
+
+func noter(pire: Dictionary, marge: float, espece: String) -> void:
+    if marge<pire.m:
+        pire.m = marge
+        pire.de = espece
+        pire.pas = pas
+
+func dire(pire: Dictionary) -> String:
+    return "%.2f m, %s, pas %d" % [pire.m,pire.de,pire.pas]
 
 func remettre() -> void:
-    proche_personne = 9.0
-    proche_vehicule = 9.0
+    marge_personne = {"m":9.0,"de":"-","pas":0}
+    marge_vehicule = {"m":9.0,"de":"-","pas":0}
+    pas = 0
     dehors = 0
     saut = 0.0
 
@@ -114,12 +128,12 @@ func run() -> void:
     var bouge := 0
     for i in depart.size():
         bouge += int(depart[i].distance_to(faune.betes[i].corps.position)>.5)
-    print("Matinée : personne %.2f m, véhicule %.2f m, gestes %s" % [proche_personne,proche_vehicule,vus.keys()])
+    print("Matinée, marges : personne %s ; véhicule %s ; gestes %s" % [dire(marge_personne),dire(marge_vehicule),vus.keys()])
     check(bouge>=8,"la plupart se déplacent en une minute (%d sur 11)" % bouge)
     check(vus.has("poule picore") and vus.has("chevre broute") and vus.has("chien marche"),"les poules picorent, les chèvres broutent, les chiens marchent")
     check(dehors==0,"jamais sur la chaussée, dans un mur ou dans un arbre")
-    check(proche_personne>.4,"aucun passant traversé")
-    check(proche_vehicule>.5,"aucun véhicule approché")
+    check(marge_personne.m>0,"aucun passant touché (%s)" % dire(marge_personne))
+    check(marge_vehicule.m>0,"aucun véhicule touché (%s)" % dire(marge_vehicule))
     check(saut<.06,"aucun saut brusque")
     # Une personne marche droit sur l'animal, puis une autre court.
     var essai := Node3D.new()
@@ -135,7 +149,7 @@ func run() -> void:
                 await vivre(PAS,480,[essai],[],{},false)
                 trot = trot or b.corps.geste=="trot"
             check(Vector2(b.corps.position.x-6.9,0).length()>.3 or b.corps.position.z>14.5,"%s : s'écarte d'une personne à %.1f m/s" % [espece,vitesse])
-            check(proche_personne>.3,"%s : pas de contact à %.1f m/s (%.2f m)" % [espece,vitesse,proche_personne])
+            check(marge_personne.m>0,"%s : pas de contact à %.1f m/s (%s)" % [espece,vitesse,dire(marge_personne)])
             if vitesse>3:
                 check(trot,"%s : part au trot devant une personne qui court" % espece)
     # Un véhicule monte sur le trottoir.
@@ -151,7 +165,7 @@ func run() -> void:
         for i in 420:
             voiture.position.z += voiture.speed*PAS
             await vivre(PAS,480,[],[voiture],{},false)
-        check(proche_vehicule>.0,"%s : évite un véhicule monté sur le trottoir (%.2f m)" % [espece,proche_vehicule])
+        check(marge_vehicule.m>0,"%s : évite un véhicule monté sur le trottoir (%s)" % [espece,dire(marge_vehicule)])
         check(dehors==0,"%s : ne fuit pas vers la chaussée" % espece)
     voiture.speed = 0.0
     traffic.setup()
