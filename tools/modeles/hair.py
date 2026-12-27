@@ -64,10 +64,14 @@ def shells(n, c, arm, dens, height, col, name, N=9, seed=0, grey=0, coil=1.):
             for t_, v in uu.items(): i_, dd = mh.target('expression/units/african/'+t_); c2[i_] += dd*v
             dlt = np.tile((c2-c)[us], (N, 1)); s = o.shape_key_add(name=en, from_mix=False); s.value = 0; s.data.foreach_set('co', B3(P+dlt).astype(np.float32).ravel())
     return o
-def braids(n, c, arm, dens, count=130, col=(.045, .035, .032), length=3.6, seed=4, tie=False):
-    nr = normals(c); r = np.random.default_rng(seed); cand = np.nonzero(dens > .5)[0]; pts = [cand[0]]
+def racines(c, dens, count):
+    """départs des nattes, répartis le plus régulièrement possible sur le cuir chevelu"""
+    cand = np.nonzero(dens > .5)[0]; pts = [cand[0]]
     dm = np.linalg.norm(c[cand]-c[pts[0]], axis=1)
     while len(pts) < count: k = dm.argmax(); pts.append(cand[k]); dm = np.minimum(dm, np.linalg.norm(c[cand]-c[cand[k]], axis=1))
+    return cand, pts
+def braids(n, c, arm, dens, count=130, col=(.045, .035, .032), length=3.6, seed=4, tie=False):
+    nr = normals(c); r = np.random.default_rng(seed); cand, pts = racines(c, dens, count)
     hd = c[cand]; C = np.array([0, hd[:, 1].max()-1.05, (hd[:, 2].min()+hd[:, 2].max())/2]); rad = np.array([abs(hd[:, 0]).max()+.05, 1.12, (hd[:, 2].max()-hd[:, 2].min())/2+.05])
     neck = c[char.groups()['joint-neck']].mean(0); sh = c[char.groups()['joint-l-shoulder']].mean(0)
     V = []; F = []; U = []; NS = 7; base = 0; face = c[char.groups()['joint-mouth']].mean(0)
