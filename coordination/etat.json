@@ -1,5 +1,5 @@
 {
-  "version": 496,
+  "version": 497,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -68,7 +68,7 @@
           "refuses": 1
         },
         "personnages": {
-          "valides": 3,
+          "valides": 4,
           "refuses": 1
         }
       },
@@ -168,7 +168,7 @@
         "coordination": 2,
         "personnages": 2
       },
-      "vu": "2026-12-27T12:19:24Z",
+      "vu": "2026-12-27T12:24:26Z",
       "preuve": "https://github.com/Viny005/ville-vivante/commit/bd36b9bbcc65602ba0c223c09f99362278b992b8",
       "cadence_min": 60,
       "interdits": [
@@ -2733,7 +2733,7 @@
       "titre": "Peau moite : sueur, chaleur et pluie",
       "domaine": "personnages",
       "priorite": 1,
-      "etat": "EN_REVUE",
+      "etat": "VALIDEE",
       "fichiers": [
         "prototypes/ville_3d/apparence/",
         "prototypes/ville_3d/personnage_realiste.gd",
@@ -2761,7 +2761,13 @@
       "relecture_depuis": "2026-12-27T08:05:47Z",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/42",
       "vu": "2026-12-27T04:43:27Z",
-      "relecteur": "codex"
+      "relecteur": "codex",
+      "revue": {
+        "par": "codex",
+        "sha": "d30c77e8d3a0b197569f1338563f37635711a671",
+        "accepte": true,
+        "lien": "https://github.com/Viny005/ville-vivante/commit/d839fb7c50372e7a0ba56d4b322d009949b6e708"
+      }
     },
     "T-171": {
       "titre": "Cheveux ras et tresses plus naturels",
