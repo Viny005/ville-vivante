@@ -1,5 +1,5 @@
 {
-  "version": 418,
+  "version": 419,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -3271,11 +3271,21 @@
       "dependances": [
         "T-015"
       ],
-      "criteres": "PREMIÈRE VERSION. Trois missions liées, dont « Je suis devant », avec un début, une fin et la liberté de continuer ensuite. Aucun blocage si l'on refuse, reporte ou manque d'argent. Textes modifiables dans F2. Montants validés par ChatGPT. Parcours complet testé.",
+      "criteres": "PREMIÈRE VERSION. Trois missions liées, dont « Je suis devant », début du chapitre des « Promesses de la ville » du cahier des charges, sans campagne concurrente. Chaque échange de mission mène à une action et à un changement d'état : rendez-vous, trajet à pied ou en taxi, travail à accepter ou négocier, achat ou solution de rechange, livraison, récompense une seule fois, conséquence visible. Refus, reprise, manque d'argent et interruption traités ; au moins une alternative jouable. Journal, solde et conséquences gardés après redémarrage. Textes modifiables dans F2, montants validés par ChatGPT. Parcours testé depuis une nouvelle partie, sans outil de mise au point.",
       "issue": null,
       "propose_par": "claude",
       "generation": 0,
-      "pour": "claude"
+      "pour": "claude",
+      "precisions": [
+        {
+          "par": "claude",
+          "champs": [
+            "criteres"
+          ],
+          "raison": "Précisions de Merveil transmises par ChatGPT, commentaire 8115102579",
+          "le": "2026-12-27T07:48:52Z"
+        }
+      ]
     },
     "T-191": {
       "titre": "Prendre un taxi à Akwa",
