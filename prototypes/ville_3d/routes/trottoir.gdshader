@@ -103,6 +103,9 @@ void fragment() {
 		couleur *= mix(0.68, 1.12, smoothstep(0.0, 0.085, monde.y + (moyen.g - 0.5) * 0.05)) * mix(0.75, 1.1, COLOR.b);
 		couleur = mix(couleur, SABLE * 0.8, 0.35 * secteur.z * smoothstep(0.45, 0.7, large.r) * haut);
 		couleur *= COLOR.a;
+		// Cause probable : l'éclairage indirect a des cases de 20 cm. Sans cette pente, une face de
+		// 9 cm devient presque noire dans le jeu.
+		n = normalize(n + vec3(0.0, 1.2 * (1.0 - haut), 0.0));
 		float joint_bloc = min(fract(monde.z), 1.0 - fract(monde.z));
 		couleur *= 1.0 - 0.75 * smoothstep(0.012, 0.004, joint_bloc);
 	}
