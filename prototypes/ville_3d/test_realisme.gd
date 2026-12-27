@@ -303,6 +303,7 @@ func test_monde() -> void:
         return [pres[0].visibility_range_end,loin[0].visibility_range_begin] if pres.size()==1 and loin.size()==1 else []
     check(bornes.call()==[8.0,8.0],"de loin, une barbe allégée remplace la barbe complète")
     apparence.distance_details = 12.0
+    apparence.distance_figure = 30.0
     Matieres.regler(apparence,world.get_tree())
     check(bornes.call()==[12.0,12.0],"distance des détails réglable dans F2")
     barbu.free()
@@ -323,7 +324,7 @@ func test_monde() -> void:
     var lus := func() -> Array:
         return [vues[Matieres.PEAU].get_shader_parameter("grain"),vues[Matieres.PEAU].get_shader_parameter("brillance"),vues[Matieres.OEIL].get_shader_parameter("eclat"),
             cornee.get_shader_parameter("eclat"),vues[Matieres.CHEVEUX].get_shader_parameter("eclat"),vues[Matieres.TISSU].get_shader_parameter("grain")]
-    f2.call({"grain_peau":.3,"brillance_peau":.4,"eclat_yeux":.5,"eclat_cheveux":.6,"grain_tissu":.7,"distance_details":17.0})
+    f2.call({"grain_peau":.3,"brillance_peau":.4,"eclat_yeux":.5,"eclat_cheveux":.6,"grain_tissu":.7,"distance_details":17.0,"distance_figure":30.0})
     var attendus := [.3,.4,.5,.5,.6,.7]
     check(range(6).all(func(i): return is_equal_approx(lus.call()[i],attendus[i])),"les cinq dosages de F2 arrivent aux matières, cornée comprise")
     for piece in ["_teeth_base","_tongue01","_eyelashes"]:
@@ -401,6 +402,53 @@ func test_monde() -> void:
     tressee.position = place+Vector3(60,0,0)
     check(avancer.call(1.4,1.0)==Vector3.ZERO,"tresses au repos loin de la caméra")
     tressee.free()
+    # Figure éloignée : une pièce par personne, relais exact, réglage F2, poses espacées au loin.
+    var lourdes := []
+    for modele: String in Visuels.ADULTES.keys()+Visuels.AGENTS.keys()+Visuels.HABITANTS.keys():
+        var essai: Node3D = Personnage.new()
+        root.add_child(essai)
+        essai.installer(modele)
+        f2.call({"distance_figure":25.0})
+        var pieces: Array = essai.squelette.find_children("*","MeshInstance3D",true,false).filter(func(m): return m.skin!=null)
+        var au_loin: Array = pieces.filter(func(m): return m.visible and m.visibility_range_end==0.0)
+        var ici: Array = pieces.filter(func(m): return m.visible and m.visibility_range_begin==0.0)
+        var figure: MeshInstance3D = essai.find_child("Figure_eloignee",true,false)
+        var bien: bool = essai.allegee and au_loin==[figure] and figure.visibility_range_begin==25.0 and not figure in ici and ici.size()>=6
+        bien = bien and ici.all(func(m): return m.visibility_range_end<=25.0) and figure.mesh.get_surface_count()==1
+        bien = bien and figure.mesh.surface_get_array_index_len(0)/3<9000 and figure.material_override.get_shader_parameter("couleur").get_image().has_mipmaps()
+        # Même taille que le modèle complet, à trois centimètres près.
+        bien = bien and absf(figure.mesh.get_aabb().size.y-pieces.reduce(func(a,m): return a if m==figure else a.merge(m.mesh.get_aabb()),figure.mesh.get_aabb()).size.y)<.03
+        if not bien:
+            lourdes.append(modele)
+        essai.free()
+    f2.call(Matieres.Reglages.defaults())
+    check(lourdes.is_empty(),"au loin, une seule pièce par personnage "+str(lourdes))
+    var lointain = world.pedestrians.people[0]
+    lointain.global_position = maya.global_position+Vector3(0,0,90)
+    world.update_detail()
+    check(lointain.realiste.visible and not lointain.hips.visible,"au bout de la rue, la figure allégée remplace la silhouette simple")
+    var vue := Camera3D.new()
+    root.add_child(vue)
+    vue.make_current()
+    var marcheur: Node3D = Personnage.new()
+    root.add_child(marcheur)
+    marcheur.installer("passant_armand")
+    marcheur.process_mode = Node.PROCESS_MODE_DISABLED
+    var poses := func(ecart: float) -> int:
+        marcheur.global_position = vue.global_position+Vector3(0,0,ecart)
+        marcheur.jouer(&"Marche_1m40",0.0)
+        var n := 0
+        for i in 60:
+            var instant: float = marcheur.lecteur.current_animation_position
+            marcheur._loin(1.0/60.0)
+            n += int(marcheur.lecteur.current_animation_position!=instant)
+        return n
+    var rares: int = poses.call(60.0)
+    var moyennes: int = poses.call(30.0)
+    check(rares in range(6,9) and moyennes in range(11,16) and marcheur._loin(0.0),"poses espacées au loin (%d et %d par seconde)" % [rares,moyennes])
+    check(poses.call(3.0)==0 and marcheur.lecteur.callback_mode_process==AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_IDLE and not marcheur._loin(0.0),"de près, l'animation reprend à chaque image")
+    marcheur.free()
+    vue.free()
     f2.call({"eclat_cheveux":.6})
     check(is_equal_approx(Matieres._boucles.get_shader_parameter("eclat"),.6),"le reflet des cheveux de F2 atteint les boucles")
     f2.call(Matieres.Reglages.defaults())

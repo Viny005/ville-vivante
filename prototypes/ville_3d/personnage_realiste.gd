@@ -50,6 +50,10 @@ var _nattes: Array[MeshInstance3D] = []
 var _bout := Vector3.INF
 var _elan := Vector3.ZERO
 var _penche := Vector3.ZERO
+var allegee := false   ## une figure d'une seule pièce prend le relais au loin
+## Distance à la caméra -> secondes entre deux poses. De loin, le corps bouge par petits pas.
+const CADENCES := [[45.0,.125],[20.0,.066]]
+var _retard := 0.0
 var stature := 1.0
 ## Uniforme scolaire ou de patrouille : mêmes couleurs pour tous.
 const UNIFORMES := ["junior_ecolier","mireille_ecoliere","lyceen_boris","lyceenne_aicha","patrouille_femme","patrouille_homme"]
@@ -90,6 +94,7 @@ func installer(modele: String) -> bool:
             if matiere!=null and matiere.transparency==BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR:
                 # Bords des cheveux et cils adoucis avec l'anticrénelage MSAA.
                 matiere.alpha_antialiasing_mode = BaseMaterial3D.ALPHA_ANTIALIASING_ALPHA_TO_COVERAGE
+    allegee = Matieres.silhouetter(racine,modele)
     Matieres.habiller(racine)
     bras_telephone = Telephone.new()
     bras_telephone.source = lecteur.get_animation(&"Telephone_main_droite")
@@ -136,6 +141,23 @@ func transpirer(delta: float, allure: float, chaleur: float, pluie: float) -> vo
     moiteur = voulue
     for peau in _peaux:
         peau.set_instance_shader_parameter(&"moiteur",moiteur)
+
+## Espace les poses d'une personne lointaine. Vrai quand son visage ne se voit plus.
+func _loin(delta: float) -> bool:
+    var camera := get_viewport().get_camera_3d()
+    var ecart := camera.global_position.distance_to(global_position) if camera!=null else 0.0
+    var attente := 0.0
+    for cadence: Array in CADENCES:
+        if ecart>cadence[0]:
+            attente = cadence[1]
+            break
+    lecteur.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL if attente>0.0 else AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_IDLE
+    if attente>0.0:
+        _retard += delta
+        if _retard>=attente:
+            lecteur.advance(_retard)
+            _retard = 0.0
+    return allegee and ecart>Matieres.valeurs.distance_figure+3.0
 
 func balancer(delta: float) -> void:
     var camera := get_viewport().get_camera_3d()
@@ -356,6 +378,8 @@ func _process(delta: float) -> void:
         _avant_rire = randf_range(11.0,24.0)
         _rit = 3.2
     _syllabe += delta*7.0
+    if _loin(delta):
+        return
     for visage in _visages:
         visage.set_blend_shape_value(visage.find_blend_shape_by_name(&"clignement"),paupiere)
         for nom in EXPRESSIONS:

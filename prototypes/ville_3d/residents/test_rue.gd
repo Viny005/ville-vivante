@@ -206,6 +206,9 @@ func umbrella_hand(id: int) -> void:
     var cast = world.residents
     var body: CharacterBody3D = cast.cast[id].body
     check(body.habiller(cast.modele_pour(cast.sim.resident(id))), "modèle détaillé chargé")
+    # De près : au loin, les poses sont espacées et la main bouge par à-coups.
+    var eye: Vector3 = root.get_camera_3d().global_position
+    body.position.z = eye.z-4.0
     var arm = body.realiste.bras_telephone
     var phone = body.realiste.telephone
     await act(id, 1.0, {})
@@ -226,6 +229,13 @@ func umbrella_hand(id: int) -> void:
     check(not phone.visible and arm.melange == 0.0, "l'appel fini, le bras revient au repos")
     await act(id, .5, {"activite":"trajet_parapluie", "pose":"parapluie", "parapluie":true})
     check(grip(id) < .03 and not phone.visible, "la pluie revient, le parapluie aussi")
+    check(eye.distance_to(body.global_position) < 12.0, "ces contrôles se font sous les yeux du joueur")
+    body.position.z = eye.z-45.0
+    var worst := 0.0
+    for _i in 30:
+        await act(id, .02, {})
+        worst = maxf(worst, grip(id))
+    check(worst < .08, "au loin, le manche suit la main à une image près (%.3f m)" % worst)
 
 func friends_in_street() -> void:
     var cast = world.residents

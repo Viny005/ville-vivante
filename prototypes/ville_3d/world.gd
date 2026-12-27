@@ -174,8 +174,9 @@ const PORTEE_REGARD := 3.6
 ## croise ainsi le regard des passants. Aucune décision sociale n'en dépend.
 func croiser_regards() -> void:
     var presents: Array = []
+    var portee_utile: float = configuration.data.visuals.distance
     for body in everyone():
-        if body.realiste!=null and body.realiste.visible and body.visible:
+        if body.realiste!=null and body.realiste.visible and body.visible and body.global_position.distance_to(actor().global_position)<portee_utile:
             presents.append(body)
     for body in presents:
         var proche: Node3D = null

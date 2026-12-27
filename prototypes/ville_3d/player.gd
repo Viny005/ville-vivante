@@ -399,6 +399,9 @@ func habiller(nom: String) -> bool:
     return true
 
 func montrer_detail(proche: bool) -> void:
+    # La figure éloignée coûte une pièce ; la silhouette simple, une trentaine.
+    if realiste!=null and realiste.allegee:
+        proche = true
     if realiste==null or realiste.visible==proche:
         return
     realiste.visible = proche

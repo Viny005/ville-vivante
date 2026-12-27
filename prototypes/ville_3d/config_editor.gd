@@ -629,7 +629,7 @@ func _populate_visuals() -> void:
     visual_fields["people"] = _flag(form,"Personnages détaillés",visuals.people)
     visual_fields["vehicles"] = _flag(form,"Véhicules détaillés",visuals.vehicles)
     visual_fields["drivers"] = _flag(form,"Conducteurs visibles",visuals.drivers)
-    visual_fields["distance"] = _number(form,"Distance d'affichage des modèles détaillés (m)",visuals.distance,0,150)
+    visual_fields["distance"] = _number(form,"Distance d'affichage des véhicules détaillés (m)",visuals.distance,0,150)
     visual_fields["glass_threshold"] = _number(form,"Dégâts avant bris des vitres (%)",visuals.glass_threshold*100.0,10,100)
     visual_fields["protagonists"] = []
     for i in visuals.protagonists.size():
