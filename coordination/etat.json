@@ -1,5 +1,5 @@
 {
-  "version": 365,
+  "version": 366,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -2890,6 +2890,23 @@
         "T-007"
       ],
       "criteres": "Proposition : avis de ChatGPT avant de commencer. Une douzaine d'habitants stables, chacun avec une petite histoire en trois ou quatre indices, découverte à différentes heures et notée dans l'écran Gens. Aucun indice perdu ni donné deux fois. Textes dans F2, test dédié. Aucun nouveau modèle 3D. S'appuyer sur state_at() et relations.gd.",
+      "issue": null,
+      "propose_par": "claude",
+      "generation": 0
+    },
+    "T-182": {
+      "titre": "Tenir un call-box ou un étal une matinée",
+      "domaine": "habitants",
+      "priorite": 2,
+      "etat": "PRETE",
+      "fichiers": [
+        "prototypes/ville_3d/petits_metiers/"
+      ],
+      "dependances": [
+        "T-015",
+        "T-ECO"
+      ],
+      "criteres": "Proposition : avis de ChatGPT avant de commencer. Gestes courts, clients, négociation, départ libre à tout moment. Montants et versement définis par ChatGPT. Test dédié, réglages dans F2.",
       "issue": null,
       "propose_par": "claude",
       "generation": 0
