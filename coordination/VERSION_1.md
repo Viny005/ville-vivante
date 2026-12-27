@@ -49,6 +49,7 @@ Données à ChatGPT le 27 décembre, commentaires [8115102579](https://github.co
 - Montants, portefeuille et règles économiques : ChatGPT (T-ECO, T-189). Côté rue : T-203 et T-204, après les lots en cours. La première version garde les gains du chapitre et au moins un petit boulot.
 - Le joueur forge lui-même sa réputation. Les témoins d'un problème s'en souviennent, une partie en parle autour d'eux, puis le quartier oublie avec le temps (T-205).
 - La police cherche le joueur un certain temps dans une zone marquée sur la carte, pas dans tout le jeu (T-206).
+- S'il est repéré, elle le poursuit à pied, à vélo, à moto ou en voiture, selon les moyens présents, et peut réquisitionner le véhicule d'un citoyen (T-207).
 - Chaque habitant a ses langues : français, anglais, camfranglais, pidgin, ou plusieurs (T-202).
 
 ## Ordre
