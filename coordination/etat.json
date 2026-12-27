@@ -1,5 +1,5 @@
 {
-  "version": 308,
+  "version": 309,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -2503,7 +2503,7 @@
       "titre": "Cheveux ras et tresses plus naturels",
       "domaine": "personnages",
       "priorite": 1,
-      "etat": "PRETE",
+      "etat": "EN_REVUE",
       "fichiers": [
         "tools/modeles/hair.py",
         "tools/modeles/cast.py",
@@ -2518,8 +2518,18 @@
       "criteres": "Cheveux crépus courts sans paliers visibles, dégradé aux tempes, cuir chevelu couvert entre les tresses ; captures avant et après, même cadrage, deux modes de rendu ; coût mesuré ; suite complète réussie",
       "issue": null,
       "propose_par": "claude",
-      "generation": 0,
-      "pour": "claude"
+      "generation": 1,
+      "pour": "claude",
+      "contributeurs": [
+        "claude"
+      ],
+      "porteur": "claude",
+      "branche": "claude/cheveux-naturels",
+      "sha": "2dcb57030023ebc0328ef1c99cac2f31e6e53a4f",
+      "relecture_depuis": "2026-12-27T02:49:17Z",
+      "preuve": "PR 43 : test_realisme 157/0, suite complete, captures avant et apres dans les deux modes",
+      "vu": "2026-12-27T02:49:17Z",
+      "relecteur": "codex"
     }
   },
   "prs": {
