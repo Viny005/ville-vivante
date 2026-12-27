@@ -1,5 +1,5 @@
 {
-  "version": 284,
+  "version": 285,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -2194,7 +2194,7 @@
       "titre": "Décrire la reprise après interruption de quota",
       "domaine": "documentation",
       "priorite": 1,
-      "etat": "PRETE",
+      "etat": "RESERVEE",
       "fichiers": [
         "docs/RELAIS_QUOTA.md"
       ],
@@ -2202,19 +2202,22 @@
       "criteres": "Documenter trois cas vérifiés dans studio : arrêt avant push, après push, après réattribution. Indiquer génération, preuve distante et protection des changements locaux.",
       "issue": null,
       "propose_par": "chatgpt",
-      "generation": 2,
+      "generation": 3,
       "pour": "copilot",
       "contributeurs": [
-        "copilot"
+        "copilot",
+        "devin"
       ],
-      "branche": "copilot/local",
-      "vu": "2026-12-27T01:47:44Z",
+      "branche": "devin/local",
+      "vu": "2026-12-27T02:16:44Z",
       "ecartes": [
         "copilot"
       ],
       "blocage": "vérification Studio indisponible hors ligne",
       "reprise": "commit 1e9d59d85103baab3b4eacc6394b0bc241632911",
-      "dernier_porteur": "copilot"
+      "dernier_porteur": "copilot",
+      "porteur": "devin",
+      "expire": "2026-12-27T03:46:44Z"
     },
     "T-162": {
       "titre": "Recenser les seuils et obstacles du parcours Akwa Z0",
