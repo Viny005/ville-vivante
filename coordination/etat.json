@@ -1,5 +1,5 @@
 {
-  "version": 322,
+  "version": 323,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -2653,6 +2653,21 @@
       "preuve": "suite complete, test_realisme 165/0, rue 4394 puis 2875 appels",
       "vu": "2026-12-27T03:33:28Z",
       "relecteur": "antigravity"
+    },
+    "T-176": {
+      "titre": "Mesurer la fluidité avant et après l'allègement des personnages",
+      "domaine": "tests",
+      "priorite": 1,
+      "etat": "PRETE",
+      "fichiers": [
+        "docs/MESURES_ALLEGEMENT.md"
+      ],
+      "dependances": [],
+      "criteres": "Sur l'ordinateur de Merveil : comparer cd26ffb (PR 45) et c18e2ba (PR 46) avec mesurer_fluidite.gd de la PR 30 (c25e1d5), en 1920x1080, qualités basse et moyenne, rue de jour et pluie de nuit. Images par seconde, pire image et appels de dessin dans un tableau. Déroulé dans l'issue 10.",
+      "issue": null,
+      "propose_par": "claude",
+      "generation": 0,
+      "pour": "claude-code"
     }
   },
   "prs": {
