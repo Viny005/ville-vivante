@@ -1,5 +1,5 @@
 {
-  "version": 548,
+  "version": 549,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -3309,8 +3309,8 @@
         "claude"
       ],
       "branche": "claude/project-thread-oxokzm",
-      "vu": "2026-12-27T13:18:28Z",
-      "reprise": "Changement de branche seulement",
+      "vu": "2026-12-27T18:36:20Z",
+      "reprise": "Corrections demandées par codex sur 89aa30d",
       "dernier_porteur": "claude",
       "porteur": "claude",
       "sha": "89aa30d90a0b93df4db09ec63a45fc709e8df984",
@@ -3323,7 +3323,7 @@
         "accepte": false,
         "lien": "https://github.com/Viny005/ville-vivante/commit/5bb94e94955c25806fceacba6d741e92004cca5b"
       },
-      "expire": "2026-12-27T14:48:28Z"
+      "expire": "2026-12-27T20:06:20Z"
     },
     "T-186": {
       "titre": "Routes réalistes à Akwa",
