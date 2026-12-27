@@ -458,8 +458,13 @@ def preciser(etat, maintenant, agent, code, raison, criteres=None, fichiers=None
         if any(d == code or code in amont(etat, d) for d in dependances):
             raise Refus(f"{code} dépendrait d'elle-même")
     champs = {k: v for k, v in dict(criteres=criteres, fichiers=fichiers and _perimetre(fichiers), dependances=dependances, pour=pour).items() if v is not None}
-    if all(t.get(k) == v for k, v in champs.items()):
+    leve = pour is not None and pour in t.get("ecartes", [])
+    if leve and agent != COORDINATEUR:
+        raise Refus(f"{pour} a transmis ou bloqué {code} : seul {COORDINATEUR} peut la lui rendre, avec la raison")
+    if not leve and all(t.get(k) == v for k, v in champs.items()):
         raise Refus("rien n'a changé")
+    if leve:
+        t["ecartes"].remove(pour)
     elargi = all(any(couvre(n, f) for n in champs.get("fichiers", t["fichiers"])) for f in t["fichiers"])
     relancer = not elargi or any(k in champs and champs[k] != t.get(k) for k in ("criteres", "dependances"))
     t.update(champs)

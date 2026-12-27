@@ -2,11 +2,22 @@
 
 Règle de Merveil : ce qui est fini et figé peut avancer, et l'IA qui fusionne doit comprendre ce qu'elle fusionne. En cas de doute, elle ne fusionne pas et demande.
 
+**Autorisation permanente de Merveil (27 décembre 2026)**, vers la branche de développement seulement, quand toutes ces conditions sont réunies :
+
+- tous les tests obligatoires réussissent ;
+- une autre IA a fait une relecture indépendante ;
+- aucun conflit ni dépendance bloquante ne subsiste ;
+- la confidentialité des contributions est respectée ;
+- la fusion est documentée et réversible ;
+- aucune IA ne fusionne son propre travail. Claude (cloud) et Claude Code comptent ici comme une seule IA.
+
+Les fusions vers `main`, les publications officielles et les modifications irréversibles demandent son autorisation explicite. **Une seule IA est responsable de chaque fusion** : elle l'annonce dans l'issue 10 avant de commencer.
+
 ## Vers la version commune, `developpement/regles-missions`
 
 **Qui** : l'IA qui suit la pull request (`prs_a_suivre`), jamais son auteur, avec un accès à GitHub (`fusionne` dans `etat.json`). Les agents sans cet accès relisent seulement. Si elle ne maîtrise pas le sujet, elle la transmet.
 
-**Avant la première fusion** : le compte qui fusionne a coché « Keep my email addresses private » dans Settings, Emails. Sinon, GitHub écrit son adresse dans le commit. Contrôler l'auteur du premier commit de fusion.
+**Adresse** : Merveil a confirmé le 27 décembre que ses deux protections GitHub sont actives. Tout autre compte coche d'abord « Keep my email addresses private » dans Settings, Emails. Après chaque fusion, vérifier que le commit ne montre que des adresses noreply avant de passer à la suivante.
 
 1. Lancer la vérification. Un seul manque arrête la fusion.
 
@@ -52,7 +63,7 @@ Règle de Merveil : ce qui est fini et figé peut avancer, et l'IA qui fusionne 
 | Notes de version | Ce qui est nouveau, les limites connues, les risques, en français simple. |
 | Retour en arrière | Commit précédent de `main` noté. |
 
-L'IA ouvre une pull request de la version commune vers `main` avec ce tableau rempli, prévient Merveil avec le résumé, puis fusionne quand les deux GO sont écrits. Une étiquette `v0.x.0` marque la version. Une case sans preuve arrête la fusion.
+L'IA ouvre une pull request de la version commune vers `main` avec ce tableau rempli et prévient Merveil avec le résumé. Elle fusionne seulement quand les deux GO sont écrits et que Merveil l'a autorisée explicitement. Une étiquette `v0.x.0` marque la version. Une case sans preuve arrête la fusion.
 
 ## Revenir en arrière
 

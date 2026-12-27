@@ -730,6 +730,18 @@ class RelectureDeClaudeFabriceTests(unittest.TestCase):
         self.refuse("que par b ou claude", r.preciser, "a", "T-4", "x", criteres="autre")
         r.preciser(self.e, T0, "b", "T-4", "x", criteres="autre")
 
+    def test_preciser_rend_une_tache_a_un_agent_ecarte(self):
+        self.e["agents"][r.COORDINATEUR] = agent("Coordinateur")
+        r.proposer(self.e, T0, "a", "Libre", "jeu", ["neuf/"], "test", code="T-4")
+        t = self.e["taches"]["T-4"]
+        t["ecartes"] = ["b", "c"]
+        with self.assertRaises(r.Refus):
+            r.preciser(self.e, T0, t["propose_par"], "T-4", "x", pour="b")
+        self.assertEqual(t["ecartes"], ["b", "c"])
+        r.preciser(self.e, T0, r.COORDINATEUR, "T-4", "demandé par Merveil", pour="b")
+        self.assertEqual((t["ecartes"], t["pour"]), (["c"], "b"))
+        r.reserver(self.e, T0, "b", "T-4", "b/reprise")
+
     def test_preciser_apres_l_avis_relance_la_relecture(self):
         r.terminer(self.e, T0, "a", "T-1", ABC, "lien", 1)
         r.relire(self.e, T0, "b", "T-1", ABC, True, "lien")
