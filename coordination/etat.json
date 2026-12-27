@@ -1,5 +1,5 @@
 {
-  "version": 437,
+  "version": 438,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -25,8 +25,8 @@
         "coordination": 3,
         "personnages": 3
       },
-      "vu": "2026-12-27T07:23:52Z",
-      "preuve": "https://github.com/Viny005/ville-vivante/issues/10#issuecomment-8114767104",
+      "vu": "2026-12-27T08:02:59Z",
+      "preuve": "https://github.com/Viny005/ville-vivante/issues/10#issuecomment-8115433532",
       "responsable": "Viny005",
       "automatique": "2026-12-27T07:23:52Z",
       "preuve_automatique": "https://github.com/Viny005/ville-vivante/issues/10#issuecomment-8114767104",
@@ -131,8 +131,8 @@
         "coordination": 3,
         "personnages": 2
       },
-      "vu": "2026-12-27T07:37:57Z",
-      "preuve": "https://github.com/Viny005/ville-vivante/issues/10#issuecomment-8114442625",
+      "vu": "2026-12-27T07:50:13Z",
+      "preuve": "https://github.com/Viny005/ville-vivante/issues/10#issuecomment-8115220033",
       "responsable": "Viny005",
       "resultats": {
         "coordination": {
@@ -594,8 +594,8 @@
         "claude"
       ],
       "porteur": "claude",
-      "relecture_depuis": "2026-12-27T05:01:35Z",
-      "relecteur": "chatgpt"
+      "relecture_depuis": "2026-12-27T08:05:47Z",
+      "relecteur": "antigravity"
     },
     "T-018": {
       "titre": "Quartier populaire de Bépanda",
@@ -1004,8 +1004,8 @@
         "claude"
       ],
       "porteur": "claude",
-      "relecture_depuis": "2026-12-27T04:43:18Z",
-      "relecteur": "chatgpt"
+      "relecture_depuis": "2026-12-27T08:05:47Z",
+      "relecteur": "codex"
     },
     "T-106": {
       "titre": "Peau, yeux, cheveux et tissus des personnages",
@@ -1033,9 +1033,9 @@
       "sha": "875a8058b51a5c489e9dc04a89cf06fb94e59852",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/32",
       "vu": "2026-12-27T04:43:21Z",
-      "relecteur": "codex",
+      "relecteur": "chatgpt",
       "reprise": "reprise le 27/12 : cinq smoothstep inversés, blanc de l'œil, sourcils, barbe lointaine d'Eboa, tests F2, sur claude/visages-realistes depuis 40124e1",
-      "relecture_depuis": "2026-12-27T04:43:21Z",
+      "relecture_depuis": "2026-12-27T08:05:47Z",
       "revue": {
         "par": "codex",
         "sha": "042464d33504db75e12261ae2ee7b130e0782820",
@@ -2446,10 +2446,10 @@
       "porteur": "claude",
       "branche": "claude/gestes-et-passants",
       "sha": "98baf7c4972c05822dd0aedc67d494eb2c8d0ec6",
-      "relecture_depuis": "2026-12-27T04:43:24Z",
+      "relecture_depuis": "2026-12-27T08:05:47Z",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/38",
       "vu": "2026-12-27T04:43:24Z",
-      "relecteur": "antigravity"
+      "relecteur": "chatgpt"
     },
     "T-161": {
       "titre": "Décrire la reprise après interruption de quota",
@@ -2726,10 +2726,10 @@
       "porteur": "claude",
       "branche": "claude/peau-moite",
       "sha": "d30c77e8d3a0b197569f1338563f37635711a671",
-      "relecture_depuis": "2026-12-27T04:43:27Z",
+      "relecture_depuis": "2026-12-27T08:05:47Z",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/42",
       "vu": "2026-12-27T04:43:27Z",
-      "relecteur": "antigravity"
+      "relecteur": "codex"
     },
     "T-171": {
       "titre": "Cheveux ras et tresses plus naturels",
@@ -2758,10 +2758,10 @@
       "porteur": "claude",
       "branche": "claude/cheveux-naturels",
       "sha": "880ebdfe0fa62e0775682edf9f5c1cd4bd7b4eda",
-      "relecture_depuis": "2026-12-27T04:43:29Z",
+      "relecture_depuis": "2026-12-27T08:05:47Z",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/43",
       "vu": "2026-12-27T04:43:29Z",
-      "relecteur": "codex"
+      "relecteur": "antigravity"
     },
     "T-172": {
       "titre": "Nattes couchées qui tombent naturellement",
@@ -2788,10 +2788,10 @@
       "porteur": "claude",
       "branche": "claude/nattes-souples",
       "sha": "b1f6da387ec2498bf08fb9cc84293c08197a2ac7",
-      "relecture_depuis": "2026-12-27T04:43:32Z",
+      "relecture_depuis": "2026-12-27T08:05:47Z",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/44",
       "vu": "2026-12-27T04:43:32Z",
-      "relecteur": "chatgpt"
+      "relecteur": "antigravity"
     },
     "T-173": {
       "titre": "Contrôler les passages entre immeubles et le contournement du portail noir",
@@ -2847,10 +2847,10 @@
       "porteur": "claude",
       "branche": "claude/nattes-balancement",
       "sha": "3adc1e31c7dc9f1be8f031149a0e56b5e7337079",
-      "relecture_depuis": "2026-12-27T04:43:35Z",
+      "relecture_depuis": "2026-12-27T08:05:47Z",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/45",
       "vu": "2026-12-27T04:43:35Z",
-      "relecteur": "codex"
+      "relecteur": "chatgpt"
     },
     "T-175": {
       "titre": "Alléger les personnages éloignés dans la rue",
@@ -2877,10 +2877,10 @@
       "porteur": "claude",
       "branche": "claude/allegement-personnages",
       "sha": "17bb2e33e5454baa6afeec6fe3e8f32c6fe57bbf",
-      "relecture_depuis": "2026-12-27T04:43:38Z",
+      "relecture_depuis": "2026-12-27T08:05:47Z",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/46",
       "vu": "2026-12-27T04:43:38Z",
-      "relecteur": "antigravity"
+      "relecteur": "codex"
     },
     "T-176": {
       "titre": "Mesurer la fluidité avant et après l'allègement des personnages",
@@ -3368,8 +3368,8 @@
       ],
       "porteur": "claude",
       "branche": "claude/tenues-douala",
-      "expire": "2026-12-27T08:51:46Z",
-      "vu": "2026-12-27T07:21:46Z",
+      "expire": "2026-12-27T09:35:05Z",
+      "vu": "2026-12-27T08:05:05Z",
       "precisions": [
         {
           "par": "claude",
@@ -3626,7 +3626,7 @@
       "auteur": "claude",
       "domaine": "habitants",
       "gerant": "chatgpt",
-      "suite": "relire le dernier commit"
+      "suite": "fusionner selon FUSIONS.md"
     },
     "8": {
       "ecartes": [],
@@ -3645,12 +3645,12 @@
       "transferts": [],
       "titre": "Traiter plusieurs espaces dans une plaque comme un seul",
       "branche": "claude/project-thread-c84qu9",
-      "sha": "ad3850c8c9d3af1aac8bc5e68a53625f3b99a745",
+      "sha": "aa1afc567fa5cc27d34dfac2a7a577deb8e29cc3",
       "tache": "T-009",
       "auteur": "claude",
       "domaine": "vehicules",
       "gerant": "chatgpt",
-      "suite": "résoudre le conflit"
+      "suite": "relire le dernier commit"
     },
     "15": {
       "ecartes": [],
@@ -3669,12 +3669,12 @@
       "transferts": [],
       "titre": "Coordonner les agents : tâches sans doublon, surveillance et tests dans le cloud",
       "branche": "claude/project-thread-ilo0s1",
-      "sha": "3bc263c4eb619ceaae4a9bed6fa11c2d5f39a8ad",
+      "sha": "d4759912ec21f65d0fe384913a284b282e2533ca",
       "tache": "T-017",
       "auteur": "claude",
       "domaine": "coordination",
       "gerant": null,
-      "suite": "corriger le contrôle en échec"
+      "suite": "relire le dernier commit"
     },
     "18": {
       "ecartes": [],
@@ -3686,7 +3686,7 @@
       "auteur": "claude",
       "domaine": "architecture",
       "gerant": "chatgpt",
-      "suite": "fusionner selon FUSIONS.md"
+      "suite": "résoudre le conflit"
     },
     "19": {
       "ecartes": [],
@@ -3796,18 +3796,6 @@
       "gerant": "chatgpt",
       "suite": "fusionner selon FUSIONS.md"
     },
-    "30": {
-      "ecartes": [],
-      "transferts": [],
-      "titre": "Rendre façades, boutiques et arbres d'Akwa plus réalistes, et alléger la rue",
-      "branche": "claude/rendu-akwa",
-      "sha": "c25e1d531998b2ea0426cd48877e318c5e2b095d",
-      "tache": "T-152",
-      "auteur": "claude",
-      "domaine": "rendu",
-      "gerant": "chatgpt",
-      "suite": "fusionner selon FUSIONS.md"
-    },
     "32": {
       "ecartes": [],
       "transferts": [],
@@ -3842,7 +3830,7 @@
       "auteur": "claude",
       "domaine": "architecture",
       "gerant": "chatgpt",
-      "suite": "relire le dernier commit"
+      "suite": "résoudre le conflit"
     },
     "36": {
       "ecartes": [],
@@ -3945,10 +3933,58 @@
       "transferts": [],
       "titre": "Alléger les véhicules éloignés (T-155)",
       "branche": "claude/allegement-vehicules",
-      "sha": "5baf2f7518144b34c7b4b259a32d559264c5aa16",
+      "sha": "ece8d4b8dc676317afc7acce0cc82ab50af92a35",
       "tache": "T-155",
       "auteur": "claude",
       "domaine": "personnages",
+      "gerant": "chatgpt",
+      "suite": "fusionner selon FUSIONS.md"
+    },
+    "49": {
+      "ecartes": [],
+      "transferts": [],
+      "titre": "Animaux de rue et oiseaux (T-138)",
+      "branche": "claude/animaux-de-rue",
+      "sha": "8955d1294bda920f93b27cecdccdfdb09da2625b",
+      "tache": "T-138",
+      "auteur": "claude",
+      "domaine": "rendu",
+      "gerant": "chatgpt",
+      "suite": "relire le dernier commit"
+    },
+    "50": {
+      "ecartes": [],
+      "transferts": [],
+      "titre": "Ajouter le guide du parler de Douala pour les dialogues",
+      "branche": "claude/project-thread-abuu4z",
+      "sha": "f8bb0452adb65d31d8a9bc66805a99435c5213c7",
+      "tache": "T-196",
+      "auteur": "claude",
+      "domaine": "documentation",
+      "gerant": "chatgpt",
+      "suite": "relire le dernier commit"
+    },
+    "51": {
+      "ecartes": [],
+      "transferts": [],
+      "titre": "Sons : dix vrais enregistrements libres à la place des sons générés",
+      "branche": "claude/sons-reels",
+      "sha": "ce623b1ff633f14dcb21d265772c0a134dc93979",
+      "tache": "T-195",
+      "auteur": "claude",
+      "domaine": "rendu",
+      "gerant": "chatgpt",
+      "suite": "relire le dernier commit"
+    },
+    "52": {
+      "ecartes": [],
+      "transferts": [],
+      "titre": "Routes d'Akwa d'après de vraies rues de Douala",
+      "branche": "claude/project-thread-oxokzm",
+      "sha": "89aa30d90a0b93df4db09ec63a45fc709e8df984",
+      "tache": "T-185",
+      "auteur": "claude",
+      "domaine": "documentation",
       "gerant": "chatgpt",
       "suite": "relire le dernier commit"
     }
