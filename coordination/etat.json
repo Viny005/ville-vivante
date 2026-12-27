@@ -1,5 +1,5 @@
 {
-  "version": 556,
+  "version": 557,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -3800,7 +3800,7 @@
       "titre": "Scénario et dialogues du chapitre d'Akwa",
       "domaine": "documentation",
       "priorite": 0,
-      "etat": "RESERVEE",
+      "etat": "EN_REVUE",
       "fichiers": [
         "docs/CHAPITRE_AKWA.md"
       ],
@@ -3815,9 +3815,12 @@
       ],
       "porteur": "claude",
       "branche": "claude/project-thread-tjfhnq",
-      "expire": "2026-12-27T20:06:03Z",
-      "vu": "2026-12-27T18:36:03Z",
-      "reprise": "Reprise le 27/12 à 19:36 (Paris), pause levée par Merveil"
+      "vu": "2026-12-27T18:40:48Z",
+      "reprise": "Reprise le 27/12 à 19:36 (Paris), pause levée par Merveil",
+      "sha": "e4bf85fb33c9f2e0c2f317eca25890c4e6e7b14d",
+      "relecture_depuis": "2026-12-27T18:40:48Z",
+      "preuve": "https://github.com/Viny005/ville-vivante/pull/54",
+      "relecteur": "chatgpt"
     },
     "T-200": {
       "titre": "Véhicules fidèles à ceux qui roulent à Douala",
