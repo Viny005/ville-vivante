@@ -20,6 +20,7 @@ const GREET_DISTANCE := 2.2
 const WITNESS_DISTANCE := 16.0
 const STANDING_SHARE := .65     # part maximale de personnes immobiles
 const WALKERS := ["trajet", "trajet_pluie", "trajet_parapluie", "courses", "courir"]
+const TURN_SECONDS := 3.5       # temps de parole de chacun quand deux amis sont réunis
 const BUMP_DISTANCE := .72
 const SWEEP := 12               # habitants réévalués par image physique
 const SHIRTS := [Color("#8d7454"), Color("#c97d58"), Color("#548476"), Color("#ad8d58"), Color("#5d7790"), Color("#8d687b"), Color("#d9d2c0"), Color("#4c5f86")]
@@ -61,6 +62,7 @@ var _pairs := {}                # "a-b" -> secondes avant de se saluer à nouvea
 var _talk_wait := 0.0
 var _answer := {}               # réponse attendue d'un échange : {"id", "texte", "reste"}
 var _listener := Vector3.INF
+var _beat := 0.0                # secondes de jeu, règle les tours de parole
 var _rescue := {}               # corps -> secondes restantes avant la prise en charge
 
 func setup(simulation: Simulation, current: Standing, minute: int, maximum: int = 14) -> void:
@@ -312,6 +314,7 @@ func tick(delta: float, minute: int, player: CharacterBody3D) -> void:
     if sim == null or delta <= 0.0:
         return
     _minute = minute
+    _beat += delta
     sim.advance(minute)
     for _i in mini(SWEEP, sim.size()):
         _watch(_cursor)
@@ -372,7 +375,8 @@ func _drive(id: int, delta: float, player_position: Vector3) -> void:
         var end_z: float = EDGE*actor.sens if not actor.part else EDGE if body.position.z > 0.0 else -EDGE
         if _is_walker(id) and _present[id].activite == "courir":
             pace = .85
-        if actor.part and absf(player_position.z-end_z) < HIDE_DISTANCE:
+        # Un mètre de marge : le but est atteint un peu avant le bout de la rue.
+        if actor.part and absf(player_position.z-end_z) < HIDE_DISTANCE+1.0:
             end_z = -end_z
         goal = Vector3(signf(body.position.x)*WALK_X, 0, end_z)
         if absf(body.position.z-end_z) < 1.0 and _flat(player_position, body.position) >= HIDE_DISTANCE:
@@ -381,7 +385,6 @@ func _drive(id: int, delta: float, player_position: Vector3) -> void:
         if absf(body.position.z-end_z) < 1.0 and not actor.part:
             actor.sens = -actor.sens   # le joueur regarde : faire demi-tour
     var step := _step(body.position, goal)
-    body.geste_continu = GESTES.get(pose, &"") if step == Vector2.ZERO else &""
     body.a_l_abri = pose == "parapluie" or (sheltering and _flat(body.position, goal) < 1.0)
     body.interlocuteur = _interlocuteur(id) if step == Vector2.ZERO else null
     # Un passant bloqué longe l'obstacle par la bande libre au lieu de pousser.
@@ -391,16 +394,21 @@ func _drive(id: int, delta: float, player_position: Vector3) -> void:
         actor.bloque = maxf(0.0, actor.bloque-delta*.5)
     if actor.bloque > .8:
         step = Vector2(signf(body.position.x)*WALK_X-body.position.x, signf(step.y)).limit_length(1.0)
+    var mate := _mate(id) if step == Vector2.ZERO and actor.reste == 0.0 else -1
+    if mate >= 0 and _flat(cast[mate].body.position, body.position) >= 2.2:
+        mate = -1
+    if mate >= 0:
+        # Deux amis réunis parlent à tour de rôle ; celui qui écoute se tait.
+        if (int(_beat/TURN_SECONDS)+(0 if id < mate else 1))%2 == 0:
+            pose = "discuter"
+        elif pose == "discuter":
+            pose = "attendre"
+    # Avant drive(), qui transmet le geste au modèle détaillé.
+    body.geste_continu = GESTES.get(pose, &"") if step == Vector2.ZERO else &""
     body.drive(step*pace, 0.0, false, delta, false)
-    _show_props(id, step == Vector2.ZERO)
     if step == Vector2.ZERO:
-        var mate := _mate(id) if actor.reste == 0.0 else -1
-        if mate >= 0 and _flat(cast[mate].body.position, body.position) < 2.2:
-            # Deux amis se font face et parlent à tour de rôle.
+        if mate >= 0:
             _face(body, cast[mate].body.global_position)
-            if (int(Time.get_ticks_msec()/3500.0)+(0 if id < mate else 1))%2 == 0:
-                pose = "discuter"
-                body.geste_continu = GESTES.discuter
         elif actor.reste > 0.0 and actor.vers.is_finite():
             _face(body, actor.vers)
         else:
@@ -408,6 +416,15 @@ func _drive(id: int, delta: float, player_position: Vector3) -> void:
         _pose(body, pose)
     elif pose in ["porter", "proteger", "parapluie"]:
         _pose(body, pose)
+    _show_props(id, step == Vector2.ZERO)   # après la pose : la main est à sa place
+
+## Où se trouve la main droite affichée. Sur le modèle détaillé, le bras levé est
+## ajouté après l'animation : seule l'attache de la main le suit, pas la pose
+## lue dans le squelette.
+static func _right_hand(body: CharacterBody3D) -> Vector3:
+    if body.realiste != null and body.realiste.visible and body.realiste.squelette.find_bone("hand_r") >= 0:
+        return body.realiste.telephone.get_parent().global_position
+    return body.right_forearm.global_transform*Vector3(0, -.29, 0)
 
 ## Parapluie à la main, étal devant le vendeur et bâche sous la pluie.
 func _show_props(id: int, still: bool) -> void:
@@ -421,15 +438,21 @@ func _show_props(id: int, still: bool) -> void:
     if actor.parapluie != null:
         actor.parapluie.visible = open
         if open:
-            var hand: Vector3 = body.right_forearm.global_transform*Vector3(0, -.29, 0)
-            if body.realiste != null and body.realiste.visible:
+            if body.realiste != null:
                 body.realiste.bras_telephone.cible = 1.0   # même bras levé que pour le téléphone
-                var bones: Skeleton3D = body.realiste.squelette
-                hand = bones.global_transform*bones.get_bone_global_pose(bones.find_bone("hand_r")).origin
-            # Le manche penche vers l'épaule : la toile reste au-dessus de la tête.
-            var top: Vector3 = body.global_position+Vector3(0, 1.80*body.figure.scale.y+.24, 0)
+            var hand := _right_hand(body)
+            # Le manche penche un peu vers l'épaule : la toile couvre la tête sans
+            # se coucher en arrière, même quand le bras est tendu devant.
+            var top: Vector3 = body.global_position.lerp(hand, .55)
+            top.y = body.global_position.y+1.80*body.figure.scale.y+.24
             var up := (top-hand).normalized()
             actor.parapluie.global_transform = Transform3D(Basis(Quaternion(Vector3.UP, up)), top-up*Props.CANOPY)
+            Props.fit_shaft(actor.parapluie, top.distance_to(hand))
+    # Le téléphone n'apparaît qu'avec le geste, donc jamais avec le parapluie.
+    var calling: bool = body.geste_continu == GESTES.telephone and not open
+    body.phone.visible = calling
+    if body.realiste != null:
+        body.realiste.telephone.visible = calling
     var selling: bool = still and sim.life.etals and state.get("activite", "") in SELLING
     if selling and actor.etal == null:
         actor.etal = Props.stall(id)
@@ -457,7 +480,8 @@ func _talk(delta: float) -> void:
     if not _answer.is_empty():
         _answer.reste -= delta
         if _answer.reste <= 0.0:
-            if cast.has(_answer.id):
+            # Le joueur a pu s'éloigner depuis la première phrase.
+            if cast.has(_answer.id) and _flat(cast[_answer.id].body.global_position, _listener) <= HEARING:
                 _say(_answer.id, _answer.texte)
             _answer = {}
     for key in _pairs.keys():
