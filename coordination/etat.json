@@ -1,5 +1,5 @@
 {
-  "version": 577,
+  "version": 578,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -4250,7 +4250,7 @@
       "titre": "Métiers visibles à Akwa : moto-taxis, maçons",
       "domaine": "habitants",
       "priorite": 1,
-      "etat": "PRETE",
+      "etat": "RESERVEE",
       "fichiers": [
         "prototypes/ville_3d/residents/data/routines.json",
         "prototypes/ville_3d/residents/test_metiers.gd"
@@ -4261,8 +4261,15 @@
       "criteres": "Signalé par le fil des personnages : deux conducteurs de moto-taxi seulement à Akwa et neuf maçons sur 620 habitants. Part d'hommes et de femmes par métier, station de moto-taxi plus fournie, un chantier à Akwa. Parts sourcées, ou marquées estimation et réglables dans F2. Aucun métier interdit à personne. Contrôle : ces métiers se voient dans la rue aux heures de travail.",
       "issue": null,
       "propose_par": "claude",
-      "generation": 0,
-      "pour": "claude"
+      "generation": 1,
+      "pour": "claude",
+      "contributeurs": [
+        "claude"
+      ],
+      "porteur": "claude",
+      "branche": "claude/metiers-akwa",
+      "expire": "2026-12-27T21:12:52Z",
+      "vu": "2026-12-27T19:42:52Z"
     },
     "T-216": {
       "titre": "Conducteurs habillés sur les motos de la circulation",
