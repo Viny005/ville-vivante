@@ -1,5 +1,5 @@
 {
-  "version": 273,
+  "version": 274,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -917,7 +917,7 @@
       "titre": "Agents de patrouille détaillés",
       "domaine": "habitants",
       "priorite": 1,
-      "etat": "PRETE",
+      "etat": "EN_REVUE",
       "fichiers": [
         "tools/modeles/uniforme.py"
       ],
@@ -928,11 +928,11 @@
       ],
       "issue": "https://github.com/Viny005/ville-vivante/pull/19",
       "propose_par": "claude",
-      "generation": 1,
+      "generation": 2,
       "branche": "claude/agents-patrouille",
-      "sha": "1266acdc9b88f4ccbcd7025b656161240795b9ff",
+      "sha": "4114342df082351a6691656a8866d3ddf4cd53d5",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/19",
-      "vu": "2026-12-26T18:30:59Z",
+      "vu": "2026-12-27T02:06:32Z",
       "reprise": "Depuis 1266acd (PR 19) : au retour à l'équipe mixte dans F2, remettre les deux modèles dans la ronde existante, patrol.gd ligne 152, et ajouter les deux transitions à teams() ; détail dans coordination/relectures/T-019-codex.md, commit 59e72a6. Attend T-007",
       "dernier_porteur": "claude",
       "revue_passee": {
@@ -940,7 +940,13 @@
         "sha": "1266acdc9b88f4ccbcd7025b656161240795b9ff",
         "accepte": false,
         "lien": "https://github.com/Viny005/ville-vivante/commit/59e72a6232984f4a8a6cdc2a6702cf6f38e180f7"
-      }
+      },
+      "contributeurs": [
+        "claude"
+      ],
+      "porteur": "claude",
+      "relecture_depuis": "2026-12-27T02:06:32Z",
+      "relecteur": "chatgpt"
     },
     "T-106": {
       "titre": "Peau, yeux, cheveux et tissus des personnages",
