@@ -1,5 +1,5 @@
 {
-  "version": 426,
+  "version": 427,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -3130,7 +3130,7 @@
       "titre": "Références des routes camerounaises par secteur",
       "domaine": "documentation",
       "priorite": 0,
-      "etat": "RESERVEE",
+      "etat": "EN_REVUE",
       "fichiers": [
         "docs/REFERENCES_ROUTES_CAMEROUN.md"
       ],
@@ -3144,11 +3144,14 @@
         "claude"
       ],
       "branche": "claude/project-thread-oxokzm",
-      "vu": "2026-12-27T07:19:13Z",
+      "vu": "2026-12-27T07:58:43Z",
       "reprise": "Changement de branche seulement",
       "dernier_porteur": "claude",
       "porteur": "claude",
-      "expire": "2026-12-27T08:49:13Z"
+      "sha": "89aa30d90a0b93df4db09ec63a45fc709e8df984",
+      "relecture_depuis": "2026-12-27T07:58:43Z",
+      "preuve": "https://github.com/Viny005/ville-vivante/pull/52",
+      "relecteur": "codex"
     },
     "T-186": {
       "titre": "Routes réalistes à Akwa",
