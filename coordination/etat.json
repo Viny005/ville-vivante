@@ -1,5 +1,5 @@
 {
-  "version": 685,
+  "version": 686,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -3692,7 +3692,7 @@
       "titre": "Un chapitre d'Akwa du début à la fin",
       "domaine": "habitants",
       "priorite": 0,
-      "etat": "RESERVEE",
+      "etat": "EN_REVUE",
       "fichiers": [
         "prototypes/ville_3d/chapitre/",
         "prototypes/ville_3d/test_chapitre.gd"
@@ -3746,8 +3746,11 @@
       ],
       "porteur": "claude",
       "branche": "claude/chapitre-akwa",
-      "expire": "2026-12-28T00:35:00Z",
-      "vu": "2026-12-27T23:05:00Z"
+      "vu": "2026-12-27T23:07:26Z",
+      "sha": "9b5743613c7a9bf8ded1612653006eee66dabc7c",
+      "relecture_depuis": "2026-12-27T23:07:26Z",
+      "preuve": "https://github.com/Viny005/ville-vivante/pull/66",
+      "relecteur": "chatgpt"
     },
     "T-191": {
       "titre": "Prendre un taxi à Akwa",
