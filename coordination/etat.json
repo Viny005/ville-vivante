@@ -1,5 +1,5 @@
 {
-  "version": 313,
+  "version": 314,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -2538,7 +2538,7 @@
       "titre": "Nattes couchées qui tombent naturellement",
       "domaine": "personnages",
       "priorite": 1,
-      "etat": "PRETE",
+      "etat": "EN_REVUE",
       "fichiers": [
         "tools/modeles/hair.py",
         "prototypes/ville_3d/modeles/personnages/",
@@ -2551,8 +2551,18 @@
       "criteres": "Nattes sans arche dressée au sommet, visage dégagé ; seuls les maillages des nattes changent ; captures avant et après ; suite complète réussie",
       "issue": null,
       "propose_par": "claude",
-      "generation": 0,
-      "pour": "claude"
+      "generation": 1,
+      "pour": "claude",
+      "contributeurs": [
+        "claude"
+      ],
+      "porteur": "claude",
+      "branche": "claude/nattes-souples",
+      "sha": "fe471efb576a46a3056fedb057d528a20cd54d72",
+      "relecture_depuis": "2026-12-27T03:03:23Z",
+      "preuve": "test_realisme 158/0, autres suites reussies, GLB compares",
+      "vu": "2026-12-27T03:03:23Z",
+      "relecteur": "chatgpt"
     }
   },
   "prs": {
