@@ -1,5 +1,5 @@
 {
-  "version": 439,
+  "version": 440,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -3368,8 +3368,8 @@
       ],
       "porteur": "claude",
       "branche": "claude/tenues-douala",
-      "expire": "2026-12-27T09:35:05Z",
-      "vu": "2026-12-27T08:05:05Z",
+      "expire": "2026-12-27T09:37:05Z",
+      "vu": "2026-12-27T08:07:05Z",
       "precisions": [
         {
           "par": "claude",
@@ -3379,7 +3379,8 @@
           "raison": "Fichiers annoncés par le fil des personnages",
           "le": "2026-12-27T07:22:48Z"
         }
-      ]
+      ],
+      "reprise": "Tenues en cours, fil actif à 09:03"
     },
     "T-194": {
       "titre": "Enseignes, étals et marché de rue à Akwa",
