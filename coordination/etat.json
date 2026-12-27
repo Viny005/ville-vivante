@@ -1,5 +1,5 @@
 {
-  "version": 430,
+  "version": 431,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -3382,7 +3382,9 @@
         "prototypes/ville_3d/test_marche.gd",
         "docs/MARCHE_AKWA.md",
         "prototypes/ville_3d/rendu.gd",
-        "prototypes/ville_3d/reglages/marche.gd"
+        "prototypes/ville_3d/reglages/marche.gd",
+        "prototypes/ville_3d/reglages/affichage.gd",
+        "scripts/verifier-ville.sh"
       ],
       "dependances": [
         "T-152"
@@ -3407,6 +3409,14 @@
           ],
           "raison": "Branchement minimal dans rendu.gd, libre",
           "le": "2026-12-27T08:00:35Z"
+        },
+        {
+          "par": "claude",
+          "champs": [
+            "fichiers"
+          ],
+          "raison": "Réglages F2 du marché dans la page affichage, libre",
+          "le": "2026-12-27T08:00:43Z"
         }
       ],
       "contributeurs": [
