@@ -1,5 +1,5 @@
 {
-  "version": 252,
+  "version": 253,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -339,9 +339,9 @@
       "nom": "Claude de nfabrice2011",
       "famille": "claude",
       "connecte": true,
-      "relit": true,
-      "simultanees": 2,
-      "horaire": "Minute :25 conseillée, avec son propre abonnement",
+      "relit": false,
+      "simultanees": 1,
+      "horaire": "Ponctuel uniquement sur autorisation de nfabrice2011, sans horaire fixe",
       "ordinateur": true,
       "competences": {
         "vehicules": 2,
@@ -1631,7 +1631,7 @@
       "titre": "Structure du dépôt, des branches et du code",
       "domaine": "coordination",
       "priorite": 2,
-      "etat": "RESERVEE",
+      "etat": "PRETE",
       "fichiers": [
         "docs/PROPOSITION_STRUCTURE.md"
       ],
@@ -1639,24 +1639,14 @@
       "criteres": "Constats vérifiés, étapes réversibles, rien déplacé sans relecture",
       "issue": null,
       "propose_par": "claude-fabrice",
-      "generation": 1,
-      "pour": "claude-fabrice",
+      "generation": 2,
       "contributeurs": [
         "claude-fabrice"
       ],
-      "porteur": "claude-fabrice",
       "branche": "fabrice/structure-projet",
       "vu": "2026-12-26T12:39:36Z",
       "sha": "c1de6f00e82014cb267fb799aeae3c91c67e5fb6",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/23",
-      "relecteur": "claude-code",
-      "relecture_depuis": "2026-12-26T12:08:51Z",
-      "revue": {
-        "par": "claude-code",
-        "sha": "c1de6f00e82014cb267fb799aeae3c91c67e5fb6",
-        "accepte": false,
-        "lien": "https://github.com/Viny005/ville-vivante/commit/819a7643c342fb7cbd36a0cfb412cea364f60146"
-      },
       "relecteurs": [
         {
           "par": "chatgpt",
@@ -1666,7 +1656,14 @@
           "le": "2026-12-26T12:08:51Z"
         }
       ],
-      "expire": "2026-12-26T14:09:36Z"
+      "reprise": "Relais par coordination après expiration. Préserver PR #23 fabrice/structure-projet, dernier SHA enregistré c1de6f00e82014cb267fb799aeae3c91c67e5fb6. Vérifier HEAD et avis avant reprise sur branche distincte, sans attendre Fabrice.",
+      "dernier_porteur": "claude-fabrice",
+      "revue_passee": {
+        "par": "claude-code",
+        "sha": "c1de6f00e82014cb267fb799aeae3c91c67e5fb6",
+        "accepte": false,
+        "lien": "https://github.com/Viny005/ville-vivante/commit/819a7643c342fb7cbd36a0cfb412cea364f60146"
+      }
     },
     "T-146": {
       "titre": "Contrôle des dépendances entre les scripts du jeu",
@@ -2261,8 +2258,7 @@
       "criteres": "Sur les accès existants, tester aller-retour et touche maintenue, une interaction par pression. Signaler explicitement si la scène ne propose aucun accès. Sans modifier le lanceur commun.",
       "issue": null,
       "propose_par": "chatgpt",
-      "generation": 0,
-      "pour": "claude-fabrice"
+      "generation": 0
     },
     "T-167": {
       "titre": "Contrôler le retour à pied après abandon du véhicule",
