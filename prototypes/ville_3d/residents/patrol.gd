@@ -145,14 +145,26 @@ func _tenue_suivante() -> String:
     _arrives += 1
     return tenues[(_arrives-1)%tenues.size()]
 
-## Réglages F2. Les agents déjà dans la rue suivent aussi l'équipe choisie.
+## Réglages F2. Les agents déjà dans la rue suivent aussi l'équipe choisie, à leur
+## poste : une ronde d'au moins deux agents montre toutes les tenues de l'équipe.
 func regler(nouveaux: Dictionary) -> void:
     settings = nouveaux
+    var tenues := _tenues()
     for body in people:
-        if not body.get_meta("tenue") in _tenues():
-            body.set_meta("tenue", _tenue_suivante())
-            if detaille:
-                body.habiller(body.get_meta("tenue"))
+        if not body.get_meta("tenue") in tenues:
+            _changer(body, _tenue_suivante())
+    var portees := people.map(func(b): return b.get_meta("tenue"))
+    for tenue: String in tenues:
+        if tenue in portees or people.size() < tenues.size():
+            continue
+        # Une tenue manque : la donner à un agent sur deux.
+        for i in range(1, people.size(), 2):
+            _changer(people[i], tenue)
+
+func _changer(body: CharacterBody3D, tenue: String) -> void:
+    body.set_meta("tenue", tenue)
+    if detaille:
+        body.habiller(tenue)
 
 func habiller(oui: bool) -> void:
     detaille = oui

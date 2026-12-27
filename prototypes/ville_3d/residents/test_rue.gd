@@ -241,6 +241,18 @@ func teams(patrol, player) -> void:
         check(seen.slice(1).all(func(m): return m in pair[1]) and pair[1].all(func(m): return m in seen), "équipe « %s » respectée à l'arrivée" % pair[0])
     team.call("femmes")
     check(models.call().size() == 3 and models.call().all(func(m): return m == "patrouille_femme"), "équipe changée dans F2 : les agents déjà dans la rue suivent")
+    # À effectif constant, le retour à l'équipe mixte montre les deux tenues sans déplacer personne.
+    for only in ["femmes", "hommes"]:
+        team.call(only)
+        var bodies: Array = patrol.people.duplicate()
+        var before: Array = bodies.map(func(b): return b.position)
+        var states: Array = patrol.agents.map(func(a): return [a.etat, a.poste])
+        team.call("mixte")
+        var mixed: Array = models.call()
+        check(mixed.size() == 3 and "patrouille_femme" in mixed and "patrouille_homme" in mixed, "« %s » puis « mixte » : les deux tenues reviennent dans la ronde" % only)
+        check(patrol.people == bodies and bodies.map(func(b): return b.position) == before and patrol.agents.map(func(a): return [a.etat, a.poste]) == states, "mêmes agents, mêmes postes après le changement d'équipe")
+        team.call("mixte")
+        check(models.call() == mixed, "le même réglage appliqué deux fois garde les tenues")
     while patrol.agents.size() > 1:
         patrol._leave(patrol.agents[-1])
     patrol.regler(normal)
