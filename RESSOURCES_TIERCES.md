@@ -19,6 +19,10 @@ Ces éléments n'appartiennent pas à Merveil Kamadjou et ne sont pas couverts p
 
 [Godot Engine](https://godotengine.org/license/) est sous licence MIT : joindre sa notice et celles de ses composants à chaque version distribuée.
 
+## Consultées seulement, hors du dépôt et du jeu
+
+Photos de Douala sur Wikimedia Commons, sous CC BY-SA 4.0 : ni copiées ni transformées en texture. Auteurs et liens dans `docs/REFERENCES_PHOTOS_DOUALA.md` et `ressources/references_photos.json`.
+
 ## Crédit obligatoire dans le jeu
 
 > © OpenStreetMap contributors, Overture Maps Foundation
