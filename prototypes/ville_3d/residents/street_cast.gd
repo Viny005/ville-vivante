@@ -27,7 +27,8 @@ const POSES := {
 }
 
 ## Même pose, avec une animation du modèle détaillé. Les autres restent au repos.
-const GESTES := {"telephone":&"Telephone_main_droite", "discuter":&"Conversation"}
+const GESTES := {"telephone":&"Telephone_main_droite", "discuter":&"Conversation",
+    "assis":&"Assis", "vendre":&"Negociation"}
 const FEMMES := ["passante_estelle", "passante_sandrine", "passante_claudine", "passante_nadine"]
 const HOMMES := ["passant_joel", "passant_armand", "rodrigue_bendskineur", "barthelemy_taximan"]
 
