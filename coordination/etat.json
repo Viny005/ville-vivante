@@ -1,5 +1,5 @@
 {
-  "version": 262,
+  "version": 263,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -103,7 +103,7 @@
       "branche": "claude-code/local",
       "responsable": "Viny005",
       "fusionne": false,
-      "vu": "2026-12-26T12:39:50Z",
+      "vu": "2026-12-27T02:00:07Z",
       "preuve": "https://github.com/Viny005/ville-vivante/commit/819a7643c342fb7cbd36a0cfb412cea364f60146",
       "automatique": "2026-12-26T12:39:50Z",
       "preuve_automatique": "https://github.com/Viny005/ville-vivante/commit/819a7643c342fb7cbd36a0cfb412cea364f60146",
@@ -139,6 +139,10 @@
         "coordination": {
           "valides": 0,
           "refuses": 1
+        },
+        "tests": {
+          "valides": 1,
+          "refuses": 0
         }
       }
     },
@@ -2256,7 +2260,7 @@
       "titre": "Vérifier après redémarrage achat et récompense unique",
       "domaine": "tests",
       "priorite": 1,
-      "etat": "EN_REVUE",
+      "etat": "VALIDEE",
       "fichiers": [
         "tests/test_akwa_restart.py"
       ],
@@ -2275,7 +2279,13 @@
       "sha": "9443e7d0b4f282d20ee3dc52e284ff7ccb9892ce",
       "relecture_depuis": "2026-12-27T01:34:56Z",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/41",
-      "relecteur": "claude-code"
+      "relecteur": "claude-code",
+      "revue": {
+        "par": "claude-code",
+        "sha": "9443e7d0b4f282d20ee3dc52e284ff7ccb9892ce",
+        "accepte": true,
+        "lien": "https://github.com/Viny005/ville-vivante/commit/dcbff287c3ec7db218f9630fb084dd2324ba76bd"
+      }
     },
     "T-166": {
       "titre": "Vérifier les transitions entre intérieur et rue sans double interaction",
