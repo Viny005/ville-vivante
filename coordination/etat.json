@@ -1,5 +1,5 @@
 {
-  "version": 659,
+  "version": 660,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -4658,7 +4658,7 @@
       "titre": "Motos 125 fidèles à celles de Douala",
       "domaine": "vehicules",
       "priorite": 1,
-      "etat": "RESERVEE",
+      "etat": "EN_REVUE",
       "fichiers": [
         "prototypes/ville_3d/modeles/motos/",
         "prototypes/ville_3d/test_motos.gd",
@@ -4679,8 +4679,7 @@
       ],
       "porteur": "claude",
       "branche": "claude/motos-douala",
-      "expire": "2026-12-27T23:15:00Z",
-      "vu": "2026-12-27T21:45:00Z",
+      "vu": "2026-12-27T22:21:54Z",
       "precisions": [
         {
           "par": "claude",
@@ -4699,7 +4698,11 @@
           "raison": "Même fil que T-200, branche posée sur la PR 59 : le branchement se fait dans la PR 62",
           "le": "2026-12-27T22:08:35Z"
         }
-      ]
+      ],
+      "sha": "7fac51b8837201761258fd346ab5461734fcea37",
+      "relecture_depuis": "2026-12-27T22:21:54Z",
+      "preuve": "https://github.com/Viny005/ville-vivante/pull/62",
+      "relecteur": "chatgpt"
     },
     "T-220": {
       "titre": "Brancher le mode photo dans le jeu",
