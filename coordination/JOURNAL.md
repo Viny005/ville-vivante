@@ -10,6 +10,21 @@ Qui a fait quoi, mis à jour chaque heure par la surveillance. Ne pas modifier �
 
 | Heure | Personne | IA | Tâche | Ce qui a été fait | Branche |
 |---|---|---|---|---|---|
+| 21:00 | Viny005 ✓ | Claude (cloud) | T-215 | [Essai Godot de la PR 60 (métiers visibles à Akwa)](https://github.com/Viny005/ville-vivante/commit/9dfadbaf6666ec1fe6230ec69b96b30d9a5e368d) | claude/project-thread-ilo0s1 |
+| 20:49 | Viny005 ✓ | Claude (cloud) | T-215 | [Rendre les métiers plus visibles à Akwa](https://github.com/Viny005/ville-vivante/commit/976a2894debf8b8b797490435e092e9d6db86c66) | claude/metiers-akwa |
+| 20:44 | Viny005 ✓ | Claude (cloud) | T-200 | [Essai Godot de la PR 59 (véhicules de Douala)](https://github.com/Viny005/ville-vivante/commit/dbcac9d670e409f86c346178c24630fbd21b1297) | claude/project-thread-ilo0s1 |
+| 20:44 | Viny005 ✓ | Claude (cloud) | T-200 | [Caractère propre à chaque modèle de véhicule, réglable dans F2](https://github.com/Viny005/ville-vivante/commit/bfedfbf1f0b80a9df59ed1e089862ed3ca4a5943) | claude/vehicules-cameroun |
+| 20:42 | Viny005 ✓ | Claude (cloud) | T-214 | [Essai Godot de la PR 58 (tenues de métier et de pluie)](https://github.com/Viny005/ville-vivante/commit/0512c2e9644049e4f9b36c024e9bbbb931985e39) | claude/project-thread-ilo0s1 |
+| 20:41 | Viny005 ✓ | Claude (cloud) | T-214 | [Imperméables pour deux modèles de plus, capuche fermée à la nuque, contrôles et fiche](https://github.com/Viny005/ville-vivante/commit/c099ba0a66f992ca0581f5a3e408c54aaff89573) | claude/tenues-metiers-pluie |
+| 20:31 | Viny005 ✓ | Claude (cloud) | T-200 | [Monospace familial : modèle, gabarit et version éloignée](https://github.com/Viny005/ville-vivante/commit/cc4d9dd67a71b8db2befc129c10dcc005b6d1f3b) | claude/vehicules-cameroun |
+| 20:30 | Viny005 ✓ | Claude (cloud) | T-214 | [Ajoute les pièces de chantier, de moto-taxi et de pluie portées selon le métier et l'averse](https://github.com/Viny005/ville-vivante/commit/cdc6f20a90b34f0ddb79fa7eeb456b20522d7105) | claude/tenues-metiers-pluie |
+| 20:30 | Viny005 ✓ | Claude (cloud) | T-194 | [Essai Godot de la PR 57 (marché de rue d'Akwa)](https://github.com/Viny005/ville-vivante/commit/2c11c40f039f25a532e7ccc34f0e5da4cf60ce1d) | claude/project-thread-ilo0s1 |
+| 20:20 | Viny005 ✓ | Claude (cloud) | T-194 | [Marché d'Akwa : foyer à braise, pagnes assortis, coût mesuré et captures](https://github.com/Viny005/ville-vivante/commit/48092471c6aecf2bb967d2472a5f9197d11aea17) | claude/project-thread-veh2fq |
+| 20:18 | Viny005 ✓ | Claude (cloud) | T-214 | [Établi du mécanicien réuni en un seul maillage](https://github.com/Viny005/ville-vivante/commit/593cfcf52d4a128660dc68eac4c16247c08c0b41) | claude/tenues-metiers-pluie |
+| 20:18 | Viny005 ✓ | Claude (cloud) | T-179 | [Essai Godot de la PR 56 (marche naturelle)](https://github.com/Viny005/ville-vivante/commit/c281577f0348bce612ebc845d2c8177a6db67a72) | claude/project-thread-ilo0s1 |
+| 20:17 | Viny005 ✓ | Claude (cloud) | T-179 | [Visages à l'ombre : clarté sans dérive de teinte, dosée selon la carnation](https://github.com/Viny005/ville-vivante/commit/6a6c49c907c072f3581e37067215579de9068ed7) | claude/marche-naturelle |
+| 20:09 | Viny005 ✓ | Claude (cloud) | T-179 | [Gestes : établi du mécanicien, clarté des visages réglée, contrôles et fiche](https://github.com/Viny005/ville-vivante/commit/fa35619d796dd2c3c9bdae0f128f75c852f5b92b) | claude/marche-naturelle |
+| 20:08 | Viny005 ✓ | Claude (cloud) | T-194 | [Marché d'Akwa : pagnes différents par vendeuse, arachides et compression](https://github.com/Viny005/ville-vivante/commit/833b0a18dfc2daddb76b0673e3911bb425c5932a) | claude/project-thread-veh2fq |
 | 20:02 | Viny005 ✓ | Claude (cloud) | T-186 | [Essai Godot de la PR 52 sur e0daaca](https://github.com/Viny005/ville-vivante/commit/9d7510cf885edae7c57ebbf989910240ffc24d5e) | claude/project-thread-ilo0s1 |
 | 20:02 | Viny005 ✓ | Claude (cloud) | T-186 | [Routes : regard suivi jusqu'à la première dalle en place, sans limite de 12](https://github.com/Viny005/ville-vivante/commit/e0daaca2e588e4f899f3a552e5dfaeb2fc0fa7a8) | claude/project-thread-oxokzm |
 | 19:59 | Viny005 ✓ | Claude (cloud) | T-186 | [Essai Godot de la PR 52 (routes corrigées)](https://github.com/Viny005/ville-vivante/commit/1245e4c981461d48536aa3067ff989e8e79d1017) | claude/project-thread-ilo0s1 |

@@ -3878,5 +3878,155 @@
   "tache": "T-202",
   "titre": "Contrôler les langues de la rue dans la suite officielle",
   "branche": "claude/langues-habitants"
+ },
+ "9dfadbaf6666ec1fe6230ec69b96b30d9a5e368d": {
+  "date": "2026-12-27T20:00:44Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-215",
+  "titre": "Essai Godot de la PR 60 (métiers visibles à Akwa)",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "976a2894debf8b8b797490435e092e9d6db86c66": {
+  "date": "2026-12-27T19:49:52Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-215",
+  "titre": "Rendre les métiers plus visibles à Akwa",
+  "branche": "claude/metiers-akwa"
+ },
+ "dbcac9d670e409f86c346178c24630fbd21b1297": {
+  "date": "2026-12-27T19:44:58Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-200",
+  "titre": "Essai Godot de la PR 59 (véhicules de Douala)",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "bfedfbf1f0b80a9df59ed1e089862ed3ca4a5943": {
+  "date": "2026-12-27T19:44:25Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-200",
+  "titre": "Caractère propre à chaque modèle de véhicule, réglable dans F2",
+  "branche": "claude/vehicules-cameroun"
+ },
+ "0512c2e9644049e4f9b36c024e9bbbb931985e39": {
+  "date": "2026-12-27T19:42:40Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-214",
+  "titre": "Essai Godot de la PR 58 (tenues de métier et de pluie)",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "c099ba0a66f992ca0581f5a3e408c54aaff89573": {
+  "date": "2026-12-27T19:41:54Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-214",
+  "titre": "Imperméables pour deux modèles de plus, capuche fermée à la nuque, contrôles et fiche",
+  "branche": "claude/tenues-metiers-pluie"
+ },
+ "cc4d9dd67a71b8db2befc129c10dcc005b6d1f3b": {
+  "date": "2026-12-27T19:31:21Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-200",
+  "titre": "Monospace familial : modèle, gabarit et version éloignée",
+  "branche": "claude/vehicules-cameroun"
+ },
+ "cdc6f20a90b34f0ddb79fa7eeb456b20522d7105": {
+  "date": "2026-12-27T19:30:22Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-214",
+  "titre": "Ajoute les pièces de chantier, de moto-taxi et de pluie portées selon le métier et l'averse",
+  "branche": "claude/tenues-metiers-pluie"
+ },
+ "2c11c40f039f25a532e7ccc34f0e5da4cf60ce1d": {
+  "date": "2026-12-27T19:30:17Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-194",
+  "titre": "Essai Godot de la PR 57 (marché de rue d'Akwa)",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "48092471c6aecf2bb967d2472a5f9197d11aea17": {
+  "date": "2026-12-27T19:20:52Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-194",
+  "titre": "Marché d'Akwa : foyer à braise, pagnes assortis, coût mesuré et captures",
+  "branche": "claude/project-thread-veh2fq"
+ },
+ "593cfcf52d4a128660dc68eac4c16247c08c0b41": {
+  "date": "2026-12-27T19:18:51Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-214",
+  "titre": "Établi du mécanicien réuni en un seul maillage",
+  "branche": "claude/tenues-metiers-pluie"
+ },
+ "c281577f0348bce612ebc845d2c8177a6db67a72": {
+  "date": "2026-12-27T19:18:18Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-179",
+  "titre": "Essai Godot de la PR 56 (marche naturelle)",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "6a6c49c907c072f3581e37067215579de9068ed7": {
+  "date": "2026-12-27T19:17:30Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-179",
+  "titre": "Visages à l'ombre : clarté sans dérive de teinte, dosée selon la carnation",
+  "branche": "claude/marche-naturelle"
+ },
+ "fa35619d796dd2c3c9bdae0f128f75c852f5b92b": {
+  "date": "2026-12-27T19:09:08Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-179",
+  "titre": "Gestes : établi du mécanicien, clarté des visages réglée, contrôles et fiche",
+  "branche": "claude/marche-naturelle"
+ },
+ "833b0a18dfc2daddb76b0673e3911bb425c5932a": {
+  "date": "2026-12-27T19:08:03Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-194",
+  "titre": "Marché d'Akwa : pagnes différents par vendeuse, arachides et compression",
+  "branche": "claude/project-thread-veh2fq"
  }
 }
