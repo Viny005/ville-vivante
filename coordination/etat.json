@@ -1,5 +1,5 @@
 {
-  "version": 341,
+  "version": 342,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -25,7 +25,7 @@
         "coordination": 3,
         "personnages": 3
       },
-      "vu": "2026-12-27T05:02:29Z",
+      "vu": "2026-12-27T05:07:25Z",
       "preuve": "https://github.com/Viny005/ville-vivante/issues/10#issuecomment-8112434276",
       "responsable": "Viny005",
       "automatique": "2026-12-27T04:06:54Z",
@@ -338,7 +338,7 @@
       "preuve_automatique": "https://github.com/Viny005/ville-vivante/commit/894dc43498340d233b638941d57ec45d87a0d695",
       "resultats": {
         "documentation": {
-          "valides": 1,
+          "valides": 2,
           "refuses": 4
         }
       }
@@ -2382,7 +2382,7 @@
       "titre": "Tracer les états du taxi de la demande à la descente",
       "domaine": "documentation",
       "priorite": 1,
-      "etat": "EN_REVUE",
+      "etat": "VALIDEE",
       "fichiers": [
         "docs/AKWA_TAXI.md"
       ],
@@ -2401,7 +2401,13 @@
       "sha": "2bb120191d530d7de0b0170811c54f7c5d38e451",
       "relecture_depuis": "2026-12-27T02:15:41Z",
       "preuve": "https://github.com/Viny005/ville-vivante/commit/2bb120191d530d7de0b0170811c54f7c5d38e451",
-      "relecteur": "chatgpt"
+      "relecteur": "claude",
+      "revue": {
+        "par": "claude",
+        "sha": "2bb120191d530d7de0b0170811c54f7c5d38e451",
+        "accepte": true,
+        "lien": "https://github.com/Viny005/ville-vivante/commit/2bb120191d530d7de0b0170811c54f7c5d38e451#commitcomment-217378194"
+      }
     },
     "T-165": {
       "titre": "Vérifier après redémarrage achat et récompense unique",
