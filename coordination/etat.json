@@ -1,5 +1,5 @@
 {
-  "version": 480,
+  "version": 481,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -57,7 +57,7 @@
         },
         "interface": {
           "valides": 0,
-          "refuses": 1
+          "refuses": 2
         },
         "tests": {
           "valides": 1,
@@ -215,7 +215,7 @@
           "refuses": 2
         }
       },
-      "vu": "2026-12-27T02:35:42Z",
+      "vu": "2026-12-27T10:02:15Z",
       "preuve": "https://github.com/Viny005/ville-vivante/commit/7674a83a5a6e0aee18c01332af79e55809e75295",
       "automatique": "2026-12-27T02:35:42Z",
       "preuve_automatique": "https://github.com/Viny005/ville-vivante/commit/7674a83a5a6e0aee18c01332af79e55809e75295"
@@ -543,7 +543,7 @@
       "titre": "Missions dans F2, manette, écrans Gens et Sac",
       "domaine": "interface",
       "priorite": 1,
-      "etat": "EN_REVUE",
+      "etat": "RESERVEE",
       "fichiers": [
         "prototypes/ville_3d/interface/",
         "prototypes/ville_3d/mission*",
@@ -563,7 +563,7 @@
       "sha": "21bcafbd6a0054e78febcaf688e4268419394b75",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/15",
       "branche": "claude/project-thread-u0pwup",
-      "vu": "2026-12-27T05:01:35Z",
+      "vu": "2026-12-27T10:02:15Z",
       "reprise": "Base publiée 39270c0d1844b7213d005a999d7efa930c54be74 ; https://github.com/Viny005/ville-vivante/pull/15 ; vérifier HEAD avant reprise.",
       "dernier_porteur": "claude",
       "revue_passee": {
@@ -597,7 +597,14 @@
       ],
       "porteur": "claude",
       "relecture_depuis": "2026-12-27T08:05:47Z",
-      "relecteur": "antigravity"
+      "relecteur": "antigravity",
+      "revue": {
+        "par": "antigravity",
+        "sha": "21bcafbd6a0054e78febcaf688e4268419394b75",
+        "accepte": false,
+        "lien": "https://github.com/Viny005/ville-vivante/commit/1fc2325266c1e0e9a5e49b69f3a302eb5f1ba050"
+      },
+      "expire": "2026-12-27T11:32:15Z"
     },
     "T-018": {
       "titre": "Quartier populaire de Bépanda",
