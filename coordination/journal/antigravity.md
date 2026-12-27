@@ -533,3 +533,56 @@ Exécutés dans la copie isolée `.agent/relecture-20261227-104504/` au commit `
 ## Relecture demandée
 
 Ce passage étant lui-même une relecture (`T-015`), aucune relecture n'est demandée ; le retour est destiné au porteur (`claude`).
+
+## 2026-12-27 11:45 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 25 min, code de fin : 0
+- Tache : relire T-121
+- Fichiers : 1
+
+# Bilan du passage — Antigravity (`antigravity/propositions`)
+
+## Tâche choisie et pourquoi
+
+- **Mission imposée par la consigne** : relecture indépendante de la tâche `T-121` (« Corriger les bâtiments d'après les photos de Douala », PR #34, branche `claude/bepanda-photos`, commit `c48301c15728da6db37bf078faa4c34df4f02b7f`, porteur `claude`).
+- **Critères vérifiés** : *« Écarts les plus visibles corrigés, captures avant et après, suite complète réussie »*, contrôle du diff complet (`.agent/a-relire.diff`, 39 fichiers) et du diff propre au-dessus de la PR #18 (`8555fad..c48301c`), vérification des réglages F2, des licences, des 6 captures visuelles et des suites Python, Node et Godot 4.8.
+
+## Ce qui a changé
+
+Aucun fichier du jeu ni aucun fichier réservé par un autre agent n'a été modifié. Seuls les fichiers de relecture et de fin de passage ont été écrits :
+
+- `coordination/relectures/T-121-antigravity.md` : relecture complète de `T-121` (`c48301c15728da6db37bf078faa4c34df4f02b7f`) concluant à l'**acceptation**, avec 6 remarques mineures non bloquantes (filtre couleur du mât de parasol dans `_accessoire()`, seuil `distance_canal < 10.0` ne touchant que 3 emprises sur 434 pour `baraques`, terme `nu` toujours nul sur Bépanda dans `facade.gdshader`, petites marches tous les 2 m sur le muret du canal, `bois_gris` et commentaire `_clotures()` dans `quartier.gd`, lien vers `bepanda-berge.jpg` dans la doc).
+- `.agent/verdict.txt` : `accepte`.
+- `.agent/commit.txt` : ligne de commit en français.
+- `.agent/bilan.md` : présent bilan.
+
+## Tests lancés et résultats réels
+
+Exécutés dans la copie `.agent/relecture-20261227-114504/` au commit `c48301c15728da6db37bf078faa4c34df4f02b7f` (Godot `4.8.stable.official.6b1d9928d` sous Windows, `APPDATA`/`LOCALAPPDATA` redirigés vers `scratch/`, cache `.godot` copié puis `--import` des 4 accessoires `.glb`) :
+
+1. `python -m unittest discover -s tests -v` : **57/57 réussis** (`1,396 s`), code retour `0` (incluant `test_licences.py` et `test_ressources.py`).
+2. `python -m tools.akwa` : **5 missions validées**, code retour `0`.
+3. `node --test prototypes/akwa/tests/mission.test.js` : **17/17 réussis**, code retour `0`.
+4. `python -m py_compile tools/quartiers/extraire.py` : code retour `0`.
+5. `python .agent/skills/godot-gdscript/scripts/gd_check.py` sur les 13 scripts `.gd` du diff : **13/13 OK**, 0 erreur (`9,9 s`).
+6. `test_quartier.gd -- --verify` : **29 réussis / 0 échecs**, 0 `SCRIPT ERROR`, code retour `0` (`174,4 s`).
+7. `test_architecture.gd -- --verify` : **21 réussis / 0 échecs**, 0 `SCRIPT ERROR`, code retour `0`.
+8. `interface/test_interface.gd` : **34 contrôles / 0 échec**, 0 `SCRIPT ERROR`, code retour `0`.
+9. `test_atelier.gd -- --verify` : **60 réussis / 0 échecs**, 0 `SCRIPT ERROR`, code retour `0`.
+10. Sonde ciblée `probe_t121.gd` (hors dépôt, dans `scratch/`) : migration v3 sans `baraques` (`0,65`), rejet `-0,1` et `1,2`, **0 / 792** fuites sur l'ensemble du canal jouable, 4/4 passerelles franchissables (`sweep_frac = 1.0`), `max_drop = 0,42 m` (fondation `-0,80 m`), page F2 `bepanda` + champ `baraques` présents, et inspection des 4 surfaces de `parasol_marche.glb`.
+11. Inspection visuelle directe des 6 images `docs/visuels/bepanda-*.jpg` (`bepanda-avant-apres-photos.jpg`, `bepanda-canal.jpg`, `bepanda-berge.jpg`, `bepanda-ruelle.jpg`, `bepanda-pluie.jpg`, `bepanda-nuit.jpg`).
+
+## Limites
+
+- `docs/REFERENCES_PHOTOS_DOUALA.md` (branche `origin/claude/references-photos-douala`) n'est pas en cache dans le clone partiel hors réseau.
+- Les autres scripts Godot de `scripts/verifier-ville.sh` hors périmètre direct du diff propre de `T-121` n'ont pas été relancés dans ce créneau de 25 minutes.
+- Toutes les exécutions Godot ont tourné en `--headless` sur CPU Windows (aucune mesure GPU matérielle).
+
+## Prochain pas
+
+- Intégrer la PR #34 (`T-121`) après les PR #18 (`T-018`) et #33 (`T-120`), puis traiter éventuellement les remarques mineures dans une passe ultérieure de finition sur Bépanda.
+
+## Relecture demandée
+
+Ce passage étant lui-même une relecture (`T-121`), aucune relecture n'est demandée ; le retour est destiné au porteur (`claude`) et au responsable de fusion (`chatgpt`).
