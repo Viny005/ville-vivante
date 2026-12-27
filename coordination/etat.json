@@ -1,5 +1,5 @@
 {
-  "version": 391,
+  "version": 392,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -793,7 +793,7 @@
     "T-008": {
       "titre": "Contexte commun des IA",
       "domaine": "documentation",
-      "priorite": 1,
+      "priorite": 2,
       "etat": "PRETE",
       "fichiers": [
         "AGENTS.md",
@@ -825,7 +825,17 @@
           "le": "2026-12-26T04:36:26Z"
         }
       ],
-      "pour": "antigravity"
+      "pour": "antigravity",
+      "precisions": [
+        {
+          "par": "claude",
+          "champs": [
+            "priorite"
+          ],
+          "raison": "Après la première version, centrée sur Akwa",
+          "le": "2026-12-27T07:18:18Z"
+        }
+      ]
     },
     "T-101": {
       "titre": "Protocole de mesure des performances",
