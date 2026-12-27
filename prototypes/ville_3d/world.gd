@@ -15,7 +15,7 @@ const Soleil = preload("res://soleil.gd")
 const RainVisual = preload("res://rain_visual.gd")
 const Rendu = preload("res://rendu.gd")
 var rendu: Node3D
-const Ambiance = preload("res://sons/ambiance.gd")
+const Ambiance = preload("res://ambiances/ambiance_zones.gd")
 var ambiance: Node3D
 var weather_model = Weather.new()
 var weather_state: Dictionary = {}
