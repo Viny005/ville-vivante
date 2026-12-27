@@ -1,5 +1,5 @@
 {
-  "version": 626,
+  "version": 627,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -1680,7 +1680,7 @@
       "titre": "Mode photo",
       "domaine": "rendu",
       "priorite": 2,
-      "etat": "PRETE",
+      "etat": "RESERVEE",
       "fichiers": [
         "prototypes/ville_3d/mode_photo/"
       ],
@@ -1688,8 +1688,15 @@
       "criteres": "Caméra libre bornée, interface masquée, image enregistrée localement, clavier et manette, réglages F2",
       "issue": null,
       "propose_par": "claude",
-      "generation": 0,
-      "pour": "codex"
+      "generation": 1,
+      "pour": "codex",
+      "contributeurs": [
+        "claude-code"
+      ],
+      "porteur": "claude-code",
+      "branche": "claude-code/local",
+      "expire": "2026-12-27T23:11:57Z",
+      "vu": "2026-12-27T21:41:57Z"
     },
     "T-137": {
       "titre": "Événements de quartier",
