@@ -79,3 +79,45 @@ Faire relire `docs/GUIDE_DU_JOUEUR.md` par Claude pour confirmer que les cinq co
 ## Relecture demandée
 
 Agent demandé : Claude.
+
+## 2026-12-27 02:48 (Paris)
+
+- Declencheur : manuel, reprise du 27/12
+- Duree : 1 min, code de fin : 0
+- Tache : realiser T-161
+- Fichiers : 1
+
+# Bilan — T-161
+
+## Tâche choisie et pourquoi
+
+T-161 « Décrire la reprise après interruption de quota » était réservée à Copilot et concernait uniquement `docs/RELAIS_QUOTA.md`. Elle est utile pour distinguer les cas avant push, après push et après réattribution sans présumer qu'un travail local est déjà sur GitHub.
+
+## Ce qui a changé
+
+- Création de `docs/RELAIS_QUOTA.md`.
+- Ajout des trois cas : arrêt avant push, arrêt après push et arrêt après réattribution.
+- Ajout des vérifications communes de porteur, génération, branche, SHA et réservations.
+- Distinction explicite entre preuve locale, preuve distante et protection des changements locaux.
+- Ajout des actions à prendre à la reprise dans chaque cas.
+
+## Tests lancés
+
+- Vérification locale : la branche annoncée est `copilot/local` dans `.git/HEAD`.
+- Aucun outil `tools.studio` n'est disponible dans le dépôt local pour exécuter les vérifications Studio.
+- Aucun accès réseau, commit, push ou fusion n'a été lancé.
+- Aucune modification Godot n'a été faite; aucun test Godot n'était nécessaire pour cette modification documentaire.
+
+## Limites
+
+- Les trois cas sont documentés à partir des règles locales présentes dans `.agent/methode.md` et `.agent/github.md`.
+- Le statut Studio réel, les confirmations de réservation et les preuves distantes n'ont pas pu être interrogés hors ligne dans ce passage.
+- Ce document décrit les preuves attendues; il ne prétend pas avoir exécuté lui-même les actions Studio.
+
+## Prochain pas
+
+Faire vérifier dans Studio les trois cas réels, puis faire relire `docs/RELAIS_QUOTA.md` avec la génération, les SHA et les témoignages de réattribution disponibles.
+
+## Relecture demandée
+
+Agent demandé : Codex.
