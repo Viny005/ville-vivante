@@ -1,5 +1,5 @@
 {
-  "version": 323,
+  "version": 324,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -25,8 +25,8 @@
         "coordination": 3,
         "personnages": 3
       },
-      "vu": "2026-12-27T03:06:33Z",
-      "preuve": "https://github.com/Viny005/ville-vivante/issues/10#issuecomment-8110468450",
+      "vu": "2026-12-27T03:38:34Z",
+      "preuve": "https://github.com/Viny005/ville-vivante/issues/10#issuecomment-8111013728",
       "responsable": "Viny005",
       "automatique": "2026-12-27T03:06:33Z",
       "preuve_automatique": "https://github.com/Viny005/ville-vivante/issues/10#issuecomment-8110468450",
@@ -167,8 +167,8 @@
         "coordination": 2,
         "personnages": 2
       },
-      "vu": "2026-12-27T02:31:57Z",
-      "preuve": "https://github.com/Viny005/ville-vivante/commit/333e806c0984ca4ffe65ef623d67af73cd07f9c4",
+      "vu": "2026-12-27T03:37:37Z",
+      "preuve": "https://github.com/Viny005/ville-vivante/pull/7#issuecomment-8110998080",
       "cadence_min": 60,
       "interdits": [
         ".github/"
@@ -686,7 +686,8 @@
       "vu": "2026-12-27T02:03:14Z",
       "porteur": "chatgpt",
       "branche": "chatgpt/economie",
-      "reprise": "6529b6c584ed57de2635cef85f8dee609e8451d6 : save_protected Python facultatif, 7 tests miroir + 19 existants + 2 PR41 OK. Reste intégration Godot, gestion du mode dégradé et restauration explicite. Ne pas fusionner la branche complète sans réconciliation."
+      "reprise": "6529b6c584ed57de2635cef85f8dee609e8451d6 : save_protected Python facultatif, 7 tests miroir + 19 existants + 2 PR41 OK. Reste intégration Godot, gestion du mode dégradé et restauration explicite. Ne pas fusionner la branche complète sans réconciliation.",
+      "a_confirmer": "2026-12-27T04:05:36Z"
     },
     "T-017": {
       "titre": "Ordonnanceur, surveillance et outils gratuits",
@@ -769,7 +770,8 @@
         "accepte": false,
         "lien": "https://github.com/Viny005/ville-vivante/commit/0a45f0d282e2aca688c0da5cbc73d29f6c9bcb69"
       },
-      "expire": "2026-12-27T03:26:16Z"
+      "expire": "2026-12-27T03:26:16Z",
+      "a_confirmer": "2026-12-27T04:05:36Z"
     },
     "T-008": {
       "titre": "Contexte commun des IA",
@@ -2705,7 +2707,7 @@
       "auteur": "claude",
       "domaine": "vehicules",
       "gerant": "chatgpt",
-      "suite": "fusionner selon FUSIONS.md"
+      "suite": "résoudre le conflit"
     },
     "15": {
       "ecartes": [],
@@ -2717,19 +2719,19 @@
       "auteur": "claude",
       "domaine": "coordination",
       "gerant": "chatgpt",
-      "suite": "relire le dernier commit"
+      "suite": "résoudre le conflit"
     },
     "16": {
       "ecartes": [],
       "transferts": [],
       "titre": "Coordonner les agents : tâches sans doublon, surveillance et tests dans le cloud",
       "branche": "claude/project-thread-ilo0s1",
-      "sha": "c9f0d6d76eace5e4a18b5d0ee35bc816e9f2d486",
+      "sha": "441f4db6c8910c90a5fe00da7cd3e0c97224fcb3",
       "tache": "T-017",
       "auteur": "claude",
       "domaine": "coordination",
       "gerant": null,
-      "suite": "corriger le contrôle en échec"
+      "suite": "relire le dernier commit"
     },
     "18": {
       "ecartes": [],
@@ -2954,6 +2956,30 @@
       "branche": "claude/nattes-souples",
       "sha": "fe471efb576a46a3056fedb057d528a20cd54d72",
       "tache": "T-172",
+      "auteur": "claude",
+      "domaine": "personnages",
+      "gerant": "chatgpt",
+      "suite": "résoudre le conflit"
+    },
+    "45": {
+      "ecartes": [],
+      "transferts": [],
+      "titre": "Balancement léger des tresses",
+      "branche": "claude/nattes-balancement",
+      "sha": "cd26ffb948db6afe055fed92087af13546395417",
+      "tache": "T-174",
+      "auteur": "claude",
+      "domaine": "personnages",
+      "gerant": "chatgpt",
+      "suite": "résoudre le conflit"
+    },
+    "46": {
+      "ecartes": [],
+      "transferts": [],
+      "titre": "Alléger les personnages au loin",
+      "branche": "claude/allegement-personnages",
+      "sha": "c18e2badc2709d725811a8e3a7c3f41814bdd241",
+      "tache": "T-175",
       "auteur": "claude",
       "domaine": "personnages",
       "gerant": "chatgpt",
