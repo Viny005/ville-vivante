@@ -1,5 +1,5 @@
 {
-  "version": 513,
+  "version": 514,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -1224,7 +1224,7 @@
       "titre": "Remplacer l'illustration akwa.png de provenance inconnue",
       "domaine": "rendu",
       "priorite": 1,
-      "etat": "RESERVEE",
+      "etat": "PRETE",
       "fichiers": [
         "prototypes/akwa/preview/akwa.png"
       ],
@@ -1234,7 +1234,7 @@
       "criteres": "Image originale rendue avec le kit du projet, captures de docs/visuels refaites, tests réussis",
       "issue": "https://github.com/Viny005/ville-vivante/pull/20",
       "propose_par": "claude",
-      "generation": 1,
+      "generation": 2,
       "precisions": [
         {
           "par": "claude",
@@ -1248,10 +1248,22 @@
       "contributeurs": [
         "claude-code"
       ],
-      "porteur": "claude-code",
       "branche": "claude-code/local",
-      "expire": "2026-12-27T15:05:22Z",
-      "vu": "2026-12-27T13:35:22Z"
+      "vu": "2026-12-27T13:35:22Z",
+      "reprise": "rien de commence",
+      "dernier_porteur": "claude-code",
+      "ecartes": [
+        "claude-code"
+      ],
+      "transferts": [
+        {
+          "de": "claude-code",
+          "vers": "antigravity",
+          "raison": "il faut Godot avec affichage pour rendre l'image et refaire les captures, ce poste n'a pas de terminal ; réservation à élargir (captures, akwa.json, script de capture), voir le bilan",
+          "le": "2026-12-27T13:37:10Z"
+        }
+      ],
+      "pour": "antigravity"
     },
     "T-126": {
       "titre": "Inscrire toutes les ressources de tiers au registre",
