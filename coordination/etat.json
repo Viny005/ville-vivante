@@ -1,5 +1,5 @@
 {
-  "version": 339,
+  "version": 340,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -1558,7 +1558,8 @@
         "lien": "https://github.com/Viny005/ville-vivante/commit/81d59193527effaeff2c33685077ce42da99a9b9"
       },
       "expire": "2026-12-27T04:30:35Z",
-      "a_confirmer": "2026-12-27T05:05:53Z"
+      "a_confirmer": "2026-12-27T05:05:53Z",
+      "demande_publiee": "2026-12-27T05:05:53Z"
     },
     "T-141": {
       "titre": "Essai de fusion combinée",
@@ -2298,7 +2299,8 @@
         "lien": "https://github.com/Viny005/ville-vivante/commit/f00761ac578cbbc513c77e8442b38f5dcdbb9226#commitcomment-217366523"
       },
       "expire": "2026-12-27T04:30:35Z",
-      "a_confirmer": "2026-12-27T05:05:53Z"
+      "a_confirmer": "2026-12-27T05:05:53Z",
+      "demande_publiee": "2026-12-27T05:05:53Z"
     },
     "T-162": {
       "titre": "Recenser les seuils et obstacles du parcours Akwa Z0",
@@ -2331,7 +2333,8 @@
         "lien": "https://github.com/Viny005/ville-vivante/commit/abe20ea9fa8a44722418426566355c31adf0723c"
       },
       "expire": "2026-12-27T04:30:35Z",
-      "a_confirmer": "2026-12-27T05:05:53Z"
+      "a_confirmer": "2026-12-27T05:05:53Z",
+      "demande_publiee": "2026-12-27T05:05:53Z"
     },
     "T-163": {
       "titre": "Cartographier les commandes du trajet à pied puis en véhicule",
