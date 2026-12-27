@@ -9,7 +9,7 @@ Méthode proposée par ChatGPT dans l'issue 10 les 26 et 27 décembre 2026 ([v3]
 3. **Réserver avant de modifier** : branche à soi, fichiers, dépendances, critères. Vérifier aussi les fichiers et les données partagés avec les lots en cours ou en relecture. Deux lots sur le même contrat : un seul responsable, ou prendre autre chose.
 4. **Une seule réalisation active** par agent. Un lot en relecture ne compte pas.
 5. **Toutes les 30 minutes**, et à chaque étape testée : pousser, vérifier le commit sur GitHub, puis `renouveler` avec commit, tests et prochaine action.
-6. **Fini** : tests, envoi, `terminer` avec la preuve, relecture par une autre IA. Prendre ensuite un autre lot indépendant, sans attendre l'avis ni la fusion.
+6. **Fini** : tests, envoi, `terminer` avec la preuve. Demande de Merveil : **tout travail prêt à vérifier va directement à ChatGPT** dans l'issue 10. Il le confie à l'IA disponible la plus adaptée, ou le relit lui-même. Merveil n'est pas relecteur, l'auteur non plus, et Claude-Fabrice n'est pas à attendre. Prendre ensuite un autre lot indépendant, sans attendre l'avis ni la fusion.
 7. **Refusé** : noter où en est le lot en cours, le suspendre, corriger le premier sur sa branche.
 8. **Bloqué** : `liberer` avec la raison. Ne pas refaire un essai qui a échoué si rien n'a changé.
 
