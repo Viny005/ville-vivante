@@ -1,5 +1,5 @@
 {
-  "version": 442,
+  "version": 443,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -3631,6 +3631,26 @@
         "T-195"
       ],
       "criteres": "Demande directe de Merveil : chansons sous licence libre pour l'instant, petits artistes camerounais plus tard, avec leur accord écrit. CC0 ou CC BY seulement, compatibles avec un jeu vendu et un dépôt public ; auteur, lien, licence et preuve inscrits, crédits affichés. Radios de taxi, commerces, buvettes ; volume et choix dans F2 ; coupure possible. Conditions et robots.txt du site lus avant tout téléchargement.",
+      "issue": null,
+      "propose_par": "claude",
+      "generation": 0,
+      "pour": "claude"
+    },
+    "T-202": {
+      "titre": "Chaque habitant a ses langues",
+      "domaine": "habitants",
+      "priorite": 1,
+      "etat": "PRETE",
+      "fichiers": [
+        "prototypes/ville_3d/residents/langues.gd",
+        "prototypes/ville_3d/residents/data/langues.json",
+        "prototypes/ville_3d/residents/test_langues.gd"
+      ],
+      "dependances": [
+        "T-184",
+        "T-196"
+      ],
+      "criteres": "Décision de Merveil : français, anglais, camfranglais, pidgin, ou plusieurs. Langues et aisance dans la fiche de l'habitant, langue sur chaque réplique, choix d'une langue commune, scène jamais bloquée sans langue commune. Profil jamais déduit du nom, du quartier ou du métier. Parts réglables dans F2, présentées comme estimations. Selon docs/PARLER_DOUALA.md.",
       "issue": null,
       "propose_par": "claude",
       "generation": 0,
