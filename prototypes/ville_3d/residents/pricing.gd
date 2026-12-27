@@ -86,8 +86,8 @@ func _relation(opinion: float) -> Array:
         return [["Client mal vu", float(settings.surprix_mefiance)]]
     return []
 
-## À Douala on annonce sa destination et son prix au taxi qui ralentit ; il
-## klaxonne s'il accepte, sinon il repart. taxis = standing.effects().taxis.
+## On annonce sa destination au taxi qui ralentit ; il klaxonne s'il accepte et
+## accélère sinon (attesté à Douala). Annoncer aussi son prix l'est à Yaoundé. taxis = standing.effects().taxis.
 func hail_taxi(offer: int, trip: Dictionary, passing: int, taxis: bool = true) -> Dictionary:
     if not taxis:
         return {"accepte":false, "raison":"recherche", "replique":line("taxi_recherche")}
