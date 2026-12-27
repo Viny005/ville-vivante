@@ -3008,5 +3008,295 @@
   "tache": "aucune",
   "titre": "Suivi des agents : état du 27 décembre à 07:10",
   "branche": "claude/project-thread-ilo0s1"
+ },
+ "3e49c3dfc088c8ff233dbefc1f617544ad0d3273": {
+  "date": "2026-12-27T08:05:05Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-193",
+  "titre": "Coupes nettes, répartition des tenues, contrôles et fiche des sources",
+  "branche": "claude/tenues-douala"
+ },
+ "ca90c28312c07187ec504de32acc46c311d71f4f": {
+  "date": "2026-12-27T07:59:36Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "aucune",
+  "titre": "Première version : exigence de graphisme moderne",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "db9751fd5954dec5d18cf0e542aad8219314868b": {
+  "date": "2026-12-27T07:58:49Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-186",
+  "titre": "Demander l'essai Godot de la PR 52",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "89aa30d90a0b93df4db09ec63a45fc709e8df984": {
+  "date": "2026-12-27T07:58:13Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-186",
+  "titre": "Routes : bordures éclairées et image avant/après",
+  "branche": "claude/project-thread-oxokzm"
+ },
+ "76179ac562b1d5b29e0b0df4cbe1b79082d488ae": {
+  "date": "2026-12-27T07:50:19Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-196",
+  "titre": "Demander l'essai Godot de la nouvelle tête de la PR 50",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "f8bb0452adb65d31d8a9bc66805a99435c5213c7": {
+  "date": "2026-12-27T07:49:50Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-196",
+  "titre": "Nuancer le guide du parler de Douala après relecture",
+  "branche": "claude/project-thread-abuu4z"
+ },
+ "647816e95943878dd02f53ea53e1a5516c26288c": {
+  "date": "2026-12-27T07:49:22Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-195",
+  "titre": "Demander l'essai Godot de la PR 51",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "267524dd5c1967a2651daee7434bab74fe752756": {
+  "date": "2026-12-27T07:49:05Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "aucune",
+  "titre": "Première version : histoire, conversations libres et vrais emplacements",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "ce623b1ff633f14dcb21d265772c0a134dc93979": {
+  "date": "2026-12-27T07:48:30Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-195",
+  "titre": "Sons : dix vrais enregistrements libres à la place des sons générés",
+  "branche": "claude/sons-reels"
+ },
+ "04ba64fbfff1ccd5b206a5c1c7475ef68e86fe96": {
+  "date": "2026-12-27T07:46:52Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-185",
+  "titre": "Décrire les routes de Douala par secteur et corriger les bordures",
+  "branche": "claude/project-thread-oxokzm"
+ },
+ "0b35c1df8568879732f6d1d1fd079a63c0c2a9ca": {
+  "date": "2026-12-27T07:43:30Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-193",
+  "titre": "Tenues selon l'âge, le métier et le dimanche, réglables dans F2 ; tissus et figures éloignées refaits",
+  "branche": "claude/tenues-douala"
+ },
+ "9294bd8c2c7835f7f7d2b73f82b7153e2d4a635c": {
+  "date": "2026-12-27T07:40:42Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-196",
+  "titre": "Demander l'essai Godot de la PR 50",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "0850f73f7c3ce023881f50fc4d76d943d07da15f": {
+  "date": "2026-12-27T07:40:22Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-196",
+  "titre": "Ajouter le guide du parler de Douala pour les dialogues",
+  "branche": "claude/project-thread-abuu4z"
+ },
+ "4015ccb34aa44cd5ed0fcff5c2925b7218406bfc": {
+  "date": "2026-12-27T07:36:35Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-193",
+  "titre": "Habits portés à Douala : pagnes, chemises, maillot, uniformes, sandales et sacs pour 18 personnages",
+  "branche": "claude/tenues-douala"
+ },
+ "e4157fc770652db9c18ee5908661aef21b199ae3": {
+  "date": "2026-12-27T07:36:08Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-186",
+  "titre": "Refaire la rue d'Akwa d'après des photos réelles",
+  "branche": "claude/project-thread-oxokzm"
+ },
+ "aa1afc567fa5cc27d34dfac2a7a577deb8e29cc3": {
+  "date": "2026-12-27T07:32:46Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "aucune",
+  "titre": "Réunir avec la version commune après la pull request 5",
+  "branche": "claude/project-thread-c84qu9"
+ },
+ "1354f157851a4a8aa1bbb3db492193357ffe79bb": {
+  "date": "2026-12-27T07:26:43Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-152",
+  "titre": "Relectures confiées par ChatGPT ; essai de la version commune après les façades",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "062978229a7d79699efc407b173d42b25803df82": {
+  "date": "2026-12-27T07:25:01Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-152",
+  "titre": "Façades, commerces et feuillages réalistes à Akwa (#30)",
+  "branche": "developpement/regles-missions"
+ },
+ "41d3ddc8b6879169923cde826cae78f3e0d71b3f": {
+  "date": "2026-12-27T07:24:37Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "aucune",
+  "titre": "Suivi : Grok Build laissé de côté, sans crédits",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "075fd9b991e79f9e367a6132edd1461dbf5b0a80": {
+  "date": "2026-12-27T07:24:19Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "aucune",
+  "titre": "Méthode : réutiliser des projets publics sous licence compatible",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "34697c91ccc85689d738ecf9575cc51e73d47303": {
+  "date": "2026-12-27T07:23:30Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "aucune",
+  "titre": "Première version : précisions de ChatGPT",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "764b4b96c2994ce7bb08f354845dc6cbb4c86b1f": {
+  "date": "2026-12-27T07:21:49Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "aucune",
+  "titre": "Méthode : avancer sans Merveil et ménager les crédits",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "31d26797d43544946fa3dd55c6921678bbcb9d66": {
+  "date": "2026-12-27T07:20:29Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "aucune",
+  "titre": "Première version : ce qui se voit dans la rue passe en premier ; essai de la PR 48",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "ece8d4b8dc676317afc7acce0cc82ab50af92a35": {
+  "date": "2026-12-27T07:19:00Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-155",
+  "titre": "Véhicules : aucun calcul sur les roues et le cycliste cachés (relecture ChatGPT, PR 48)",
+  "branche": "claude/allegement-vehicules"
+ },
+ "86cc0c30e1fe4053fd476a1fa62e2e9c42dccc0e": {
+  "date": "2026-12-27T07:18:40Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "aucune",
+  "titre": "Définir la première version finie du jeu, centrée sur Akwa",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "a76d1ecdafc9adb431941bab75665f6cb8ad20ad": {
+  "date": "2026-12-27T07:17:06Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "aucune",
+  "titre": "Ordonnanceur : le coordinateur peut changer la priorité d'une tâche",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "8955d1294bda920f93b27cecdccdfdb09da2625b": {
+  "date": "2026-12-27T07:15:18Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-138",
+  "titre": "Animaux : fiche, provenance, branchement et images",
+  "branche": "claude/animaux-de-rue"
+ },
+ "f00958a03b263660ac2ab61357e1d577f30c36f1": {
+  "date": "2026-12-27T07:11:40Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "chatgpt",
+  "deduit": false,
+  "tache": "T-ECO",
+  "titre": "Protéger la dernière transaction Godot par un miroir récupérable",
+  "branche": "chatgpt/economie"
+ },
+ "6198ff7d6c8332319e045d55cffb5f298ff1507f": {
+  "date": "2026-12-27T07:07:17Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-138",
+  "titre": "Animaux : vie de la rue, nuit, pluie, évitement, réglages F2 et test",
+  "branche": "claude/animaux-de-rue"
  }
 }
