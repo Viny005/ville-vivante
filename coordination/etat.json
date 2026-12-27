@@ -1,5 +1,5 @@
 {
-  "version": 267,
+  "version": 268,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -670,11 +670,11 @@
       "criteres": "Tests Godot et Python réussis, branchement à la rue décrit",
       "dependances": [],
       "generation": 0,
-      "expire": "2026-12-27T03:32:08Z",
-      "vu": "2026-12-27T02:02:08Z",
+      "expire": "2026-12-27T03:33:14Z",
+      "vu": "2026-12-27T02:03:14Z",
       "porteur": "chatgpt",
       "branche": "chatgpt/economie",
-      "reprise": "Tester une copie de secours du dernier achat, compatible avec les anciens emplacements. Pas de modification de la scène commune."
+      "reprise": "6529b6c584ed57de2635cef85f8dee609e8451d6 : save_protected Python facultatif, 7 tests miroir + 19 existants + 2 PR41 OK. Reste intégration Godot, gestion du mode dégradé et restauration explicite. Ne pas fusionner la branche complète sans réconciliation."
     },
     "T-017": {
       "titre": "Ordonnanceur, surveillance et outils gratuits",
