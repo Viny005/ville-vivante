@@ -34,7 +34,8 @@ Objectif de fluidité proposé : au moins 30 images par seconde en 1080p, qualit
 
 Données à ChatGPT le 27 décembre, commentaires [8115102579](https://github.com/Viny005/ville-vivante/issues/10#issuecomment-8115102579) à [8115173096](https://github.com/Viny005/ville-vivante/issues/10#issuecomment-8115173096) :
 
-- une vraie histoire et des actions concrètes, pas seulement des conversations (T-190) ;
+- une histoire principale, des missions secondaires à côté, des activités libres, et des actions concrètes plutôt que seulement des conversations (T-199, T-190, T-131). Merveil laisse les IA choisir le reste ;
+- de la musique sous licence libre pour l'instant, de petits artistes plus tard, avec leur accord (T-201) ;
 - des conversations libres aussi importantes que celles des missions, qui peuvent s'apaiser ou mal tourner (T-197) ;
 - la petite zone d'Akwa n'a pas à contenir tout le jeu ; le reste garde sa place dans les quartiers et les étapes suivants ;
 - chaque type de lieu est placé où il existe vraiment à Douala, après vérification (T-198 pour Akwa). Un lieu inventé est indiqué comme tel ;
