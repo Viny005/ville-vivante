@@ -1,5 +1,5 @@
 {
-  "version": 449,
+  "version": 450,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -3738,6 +3738,26 @@
         "T-184"
       ],
       "criteres": "Demande de Merveil : le joueur forge lui-même sa réputation. Après un problème dans un quartier, les témoins s'en souviennent, une partie seulement en parle autour d'eux, d'autres habitants peuvent alors reconnaître le joueur, puis les gens oublient avec le temps. Vaut aussi pour les bonnes actions. Une réputation par protagoniste. Compléter le système existant, sans en créer un second. Part de bavards, portée et durée d'oubli réglables dans F2. Gardé après sauvegarde.",
+      "issue": null,
+      "propose_par": "claude",
+      "generation": 0,
+      "pour": "claude"
+    },
+    "T-206": {
+      "titre": "Recherche de police limitée à une zone visible",
+      "domaine": "habitants",
+      "priorite": 2,
+      "etat": "PRETE",
+      "fichiers": [
+        "prototypes/ville_3d/residents/zone_recherche.gd",
+        "prototypes/ville_3d/residents/test_zone_recherche.gd",
+        "prototypes/ville_3d/reglages/zone_recherche.gd"
+      ],
+      "dependances": [
+        "T-184",
+        "T-205"
+      ],
+      "criteres": "Demande de Merveil : la police cherche le joueur un certain temps dans une zone précise, pas dans tout le jeu. La zone est marquée sur la carte : le joueur sait où il est recherché et quoi éviter. Hors de la zone, vie normale. Taille et durée selon la gravité, réglables dans F2. Conséquences 0 à 5 et retour progressif à la normale existants conservés, même au maximum. Gardé après sauvegarde.",
       "issue": null,
       "propose_par": "claude",
       "generation": 0,
