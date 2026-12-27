@@ -1,5 +1,5 @@
 {
-  "version": 601,
+  "version": 602,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -737,7 +737,8 @@
         "chatgpt"
       ],
       "porteur": "chatgpt",
-      "expire": "2026-12-27T20:06:14Z"
+      "expire": "2026-12-27T20:06:14Z",
+      "a_confirmer": "2026-12-27T21:05:35Z"
     },
     "T-017": {
       "titre": "Ordonnanceur, surveillance et outils gratuits",
@@ -4407,12 +4408,12 @@
       "transferts": [],
       "titre": "Coordonner les agents : tâches sans doublon, surveillance et tests dans le cloud",
       "branche": "claude/project-thread-ilo0s1",
-      "sha": "9dfadbaf6666ec1fe6230ec69b96b30d9a5e368d",
+      "sha": "dae6150e9de522eb82873adbc397b2e69e7c96ca",
       "tache": "T-017",
       "auteur": "claude",
       "domaine": "coordination",
       "gerant": null,
-      "suite": "corriger le contrôle en échec"
+      "suite": "relire le dernier commit"
     },
     "18": {
       "ecartes": [],
@@ -4544,7 +4545,7 @@
       "auteur": "claude",
       "domaine": "personnages",
       "gerant": "chatgpt",
-      "suite": "relire le dernier commit"
+      "suite": "corriger les remarques"
     },
     "33": {
       "ecartes": [],
