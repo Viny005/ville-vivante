@@ -1,5 +1,5 @@
 {
-  "version": 356,
+  "version": 357,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -25,11 +25,11 @@
         "coordination": 3,
         "personnages": 3
       },
-      "vu": "2026-12-27T06:03:06Z",
-      "preuve": "https://github.com/Viny005/ville-vivante/issues/10#issuecomment-8113427607",
+      "vu": "2026-12-27T06:06:49Z",
+      "preuve": "https://github.com/Viny005/ville-vivante/pull/48#issuecomment-8113491689",
       "responsable": "Viny005",
-      "automatique": "2026-12-27T05:07:29Z",
-      "preuve_automatique": "https://github.com/Viny005/ville-vivante/issues/10#issuecomment-8112516943",
+      "automatique": "2026-12-27T06:06:49Z",
+      "preuve_automatique": "https://github.com/Viny005/ville-vivante/pull/48#issuecomment-8113491689",
       "resultats": {
         "documentation": {
           "valides": 2,
