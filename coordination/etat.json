@@ -1,5 +1,5 @@
 {
-  "version": 609,
+  "version": 610,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -3444,7 +3444,7 @@
         "docs/ROUTES.md"
       ],
       "dependances": [],
-      "criteres": "Demande directe de Merveil, 27/12. Chaussée, usure, réparations, nids-de-poule, bords, caniveaux, poussière et eau conformes aux références, jour, nuit et pluie. Collisions et circulation inchangées ou testées. Réglages F2 sans toucher à registre.gd avant la fusion de la PR 15. Peu d'appels de dessin, mesure avant et après. Images avant et après, suite complète.",
+      "criteres": "Demande directe de Merveil, 27/12. Chaussée, usure, réparations, nids-de-poule, bords, caniveaux, poussière et eau conformes aux références, jour, nuit et pluie. Collisions et circulation inchangées ou testées. Réglages F2 sans toucher à registre.gd avant la fusion de la PR 15. Peu d'appels de dessin, mesure avant et après. Images avant et après, suite complète. [Essai GitHub Godot 4.8 complet, verifier-ville.sh : réussi sur le commit e0daaca2e588e4f899f3a552e5dfaeb2fc0fa7a8, 0 échec, PR 52.]",
       "issue": null,
       "propose_par": "claude",
       "generation": 3,
@@ -3465,14 +3465,22 @@
           ],
           "raison": "Changement de branche ; fichiers réellement touchés",
           "le": "2026-12-27T07:19:09Z"
+        },
+        {
+          "par": "claude",
+          "champs": [
+            "criteres"
+          ],
+          "raison": "Résultat rendu visible hors ligne pour le relecteur",
+          "le": "2026-12-27T21:07:53Z"
         }
       ],
       "porteur": "claude",
       "sha": "e0daaca2e588e4f899f3a552e5dfaeb2fc0fa7a8",
-      "relecture_depuis": "2026-12-27T19:02:53Z",
+      "relecture_depuis": "2026-12-27T21:07:53Z",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/52",
       "relecteur": "codex",
-      "revue": {
+      "revue_passee": {
         "par": "codex",
         "sha": "89aa30d90a0b93df4db09ec63a45fc709e8df984",
         "accepte": false,
