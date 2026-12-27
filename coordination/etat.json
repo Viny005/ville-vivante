@@ -1,5 +1,5 @@
 {
-  "version": 564,
+  "version": 565,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -3324,12 +3324,12 @@
         "claude"
       ],
       "branche": "claude/project-thread-oxokzm",
-      "vu": "2026-12-27T18:59:07Z",
+      "vu": "2026-12-27T19:02:49Z",
       "reprise": "Corrections demandées par codex sur 89aa30d",
       "dernier_porteur": "claude",
       "porteur": "claude",
-      "sha": "c6db8006df258ea2e11bae3654d96fb6157379e7",
-      "relecture_depuis": "2026-12-27T18:59:07Z",
+      "sha": "e0daaca2e588e4f899f3a552e5dfaeb2fc0fa7a8",
+      "relecture_depuis": "2026-12-27T19:02:49Z",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/52",
       "relecteur": "codex",
       "revue": {
