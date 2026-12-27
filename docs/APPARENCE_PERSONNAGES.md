@@ -115,7 +115,30 @@ Les quatre modèles ajoutés dans la vraie rue, 14 habitants, sans affichage (re
 
 Chaque modèle arrête le jeu 0,6 à 0,75 s à son premier affichage, comme les modèles déjà présents. À traiter avec l'allègement.
 
+## Allègement au loin
+
+- Au-delà de 10 m de la caméra (F2 « Personnages allégés au-delà de »), une figure d'une seule pièce et d'une seule image
+  de 512 points remplace les 10 à 25 pièces du modèle. Même squelette, mêmes gestes, mêmes couleurs propres à chaque personne.
+- Elle remplace aussi la silhouette simple au bout de la rue, faite d'une trentaine de pièces. La distance d'affichage de la
+  page des modèles ne règle donc plus que les véhicules et les regards.
+- Au-delà de 20 m, le corps prend 15 poses par seconde, puis 8 au-delà de 45 m. Les expressions s'arrêtent.
+- Dents, langue, cils, sourcils et yeux ne projettent plus d'ombre.
+- Pour refaire les figures après un changement de modèle : `apparence/assembler_silhouettes.gd`, puis un import. 7,5 Mo en tout.
+
+Mesure dans la rue complète, de jour, mode Compatibility, même vue :
+
+| | Avant | Maintenant |
+|---|---|---|
+| Appels de dessin, toute la scène | 4 394 | 2 875 |
+| Triangles | 2 554 000 | 2 034 000 |
+| Appels dus aux personnes | environ 1 640 | environ 120 |
+
+Le reste vient surtout de la circulation (environ 1 460 appels) et de la ville (environ 1 070), ombres comprises.
+Images par seconde à mesurer sur le PC de référence.
+
 ## Limites
+
+- Ourlets et bas de jupe de la figure éloignée légèrement irréguliers si on l'affiche de près.
 
 - Uniformes scolaires provisoires : les filles portent la chemise et le pantalon du modèle garçon. Coupe et couleurs à faire
   valider par des habitants de Douala.

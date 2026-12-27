@@ -14,6 +14,7 @@ const SERGE = preload("res://apparence/serge.png")
 const GOUTTES = preload("res://apparence/gouttes.png")
 const BOUCLES = preload("res://apparence/boucles.png")
 const BOUCLES_MATIERE = preload("res://apparence/boucles.gdshader")
+const FIGURE = preload("res://apparence/silhouette.gdshader")
 const JERSEY = preload("res://apparence/jersey.png")
 ## Fin du nom de matière -> trame, répétitions, duvet, rugosité.
 const TISSUS := {
@@ -26,11 +27,17 @@ const DE_PRES: Array[String] = ["_teeth_base","_tongue01","_eyelashes","_barbe"]
 const DE_LOIN := "_barbe_loin"
 ## Cheveux crépus : vraies boucles de près, coques d'origine de loin.
 const COIFFURES := "res://modeles/coiffures/%s.res"
+## Personne vue de loin : une pièce et une matière au lieu d'une dizaine.
+const SILHOUETTES := "res://modeles/silhouettes/%s"
+const FIGURE_NOM := "Figure_eloignee"
+## Trop petites pour que leur ombre se voie.
+const SANS_OMBRE: Array[String] = ["_teeth_base","_tongue01","_eyelashes","_eyebrow","_high-poly"]
 const GROUPE := &"personnages_detailles"
 static var valeurs: Dictionary = Reglages.defaults()
 ## Matière d'origine -> matière détaillée, partagée par tous les personnages.
 static var _faites: Dictionary = {}
 static var _boucles: ShaderMaterial
+static var _figures: Dictionary = {}
 
 static func regler(nouvelles: Dictionary, arbre: SceneTree = null) -> void:
     var bascule: bool = nouvelles.actif!=valeurs.actif
@@ -47,6 +54,8 @@ static func regler(nouvelles: Dictionary, arbre: SceneTree = null) -> void:
         _doser(matiere)
     if _boucles!=null:
         _doser(_boucles)
+    for figure: ShaderMaterial in _figures.values():
+        figure.set_shader_parameter("varie",1.0 if valeurs.actif else 0.0)
 
 static func habiller(racine: Node) -> void:
     racine.add_to_group(GROUPE)
@@ -59,23 +68,59 @@ static func habiller(racine: Node) -> void:
             maille.set_surface_override_material(i,_pour(origine) if valeurs.actif and origine!=null else null)
 
 static func _eloigner(racine: Node) -> void:
-    var limite: float = valeurs.distance_details
+    var figure := racine.find_child(FIGURE_NOM,true,false) as MeshInstance3D
+    var fin: float = valeurs.distance_figure if figure!=null else 0.0   # 0 : visible à toute distance
+    var limite: float = minf(valeurs.distance_details,fin) if figure!=null else valeurs.distance_details
     var boucles := racine.find_child("Boucles",true,false) as MultiMeshInstance3D
     if boucles!=null:
         boucles.visible = valeurs.actif
-        boucles.visibility_range_end = limite
-        boucles.visibility_range_end_margin = .5
+        _borner(boucles,0.0,limite)
     for maille: MeshInstance3D in racine.find_children("*","MeshInstance3D",true,false):
         var nom := String(maille.name)
-        if nom.ends_with(DE_LOIN):
-            maille.visibility_range_begin = limite
-            maille.visibility_range_begin_margin = .5
-        elif nom.ends_with("_afro") and boucles!=null:
-            maille.visibility_range_begin = limite if valeurs.actif else 0.0
-            maille.visibility_range_begin_margin = .5 if valeurs.actif else 0.0
+        if SANS_OMBRE.any(func(p): return p in nom):
+            maille.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+        if maille==figure:
+            _borner(maille,fin,0.0)
+        elif nom.ends_with(DE_LOIN):
+            _borner(maille,limite,fin)
         elif DE_PRES.any(func(p): return p in nom):
-            maille.visibility_range_end = limite
-            maille.visibility_range_end_margin = .5
+            _borner(maille,0.0,limite)
+        elif nom.ends_with("_afro") and boucles!=null and valeurs.actif:
+            _borner(maille,limite,fin)
+        else:
+            _borner(maille,0.0,fin)
+        # Deux distances égales : le relais n'aurait aucune place.
+        if limite==fin and fin>0.0 and maille.visibility_range_begin==fin and maille!=figure:
+            maille.visible = false
+        else:
+            maille.visible = true
+
+static func _borner(piece: GeometryInstance3D, debut: float, fin: float) -> void:
+    piece.visibility_range_begin = debut
+    piece.visibility_range_begin_margin = .5 if debut>0.0 else 0.0
+    piece.visibility_range_end = fin
+    piece.visibility_range_end_margin = .5 if fin>0.0 else 0.0
+
+## Ajoute la figure éloignée, posée sur le même squelette.
+static func silhouetter(racine: Node, modele: String) -> bool:
+    if not ResourceLoader.exists(SILHOUETTES % modele+".res"):
+        return false
+    if not _figures.has(modele):
+        var matiere := ShaderMaterial.new()
+        matiere.shader = FIGURE
+        matiere.set_shader_parameter("couleur",load(SILHOUETTES % modele+".png"))
+        matiere.set_shader_parameter("varie",1.0 if valeurs.actif else 0.0)
+        _figures[modele] = matiere
+    var squelette: Skeleton3D = racine.find_children("*","Skeleton3D",true,false)[0]
+    var exemple: MeshInstance3D = squelette.find_children("*","MeshInstance3D",true,false)[0]
+    var figure := MeshInstance3D.new()
+    figure.name = FIGURE_NOM
+    figure.mesh = load(SILHOUETTES % modele+".res")
+    figure.skin = exemple.skin
+    figure.material_override = _figures[modele]
+    squelette.add_child(figure)
+    figure.skeleton = NodePath("..")
+    return true
 
 ## Un seul appel d'affichage par tête : toutes les boucles sont dans le même MultiMesh.
 static func _coiffer(racine: Node) -> void:
