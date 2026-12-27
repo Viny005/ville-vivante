@@ -1,5 +1,5 @@
 {
-  "version": 670,
+  "version": 671,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -4773,7 +4773,7 @@
       "titre": "Véhicules très éloignés plus légers",
       "domaine": "vehicules",
       "priorite": 0,
-      "etat": "RESERVEE",
+      "etat": "EN_REVUE",
       "fichiers": [
         "prototypes/ville_3d/vehicules_tres_loin/",
         "prototypes/ville_3d/test_vehicules_tres_loin.gd"
@@ -4791,8 +4791,7 @@
       ],
       "porteur": "claude",
       "branche": "claude/vehicules-legers",
-      "expire": "2026-12-27T23:52:15Z",
-      "vu": "2026-12-27T22:22:15Z",
+      "vu": "2026-12-27T22:42:33Z",
       "precisions": [
         {
           "par": "claude",
@@ -4802,7 +4801,11 @@
           "raison": "Fusion après la PR 62",
           "le": "2026-12-27T22:22:17Z"
         }
-      ]
+      ],
+      "sha": "876cd258b73f92a7f1332898ff7b02162035889c",
+      "relecture_depuis": "2026-12-27T22:42:33Z",
+      "preuve": "https://github.com/Viny005/ville-vivante/pull/64",
+      "relecteur": "chatgpt"
     }
   },
   "prs": {
