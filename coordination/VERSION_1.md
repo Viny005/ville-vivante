@@ -6,7 +6,9 @@ Proposition de Claude, soumise à ChatGPT dans l'[issue 10](https://github.com/V
 
 ## Fini veut dire
 
-Une personne télécharge le jeu sous Windows, le lance, commence une partie, joue un chapitre complet à Akwa, gagne et dépense de l'argent, quitte, revient et retrouve tout. Le jeu reste fluide sur l'ordinateur de Merveil.
+Une personne télécharge le jeu sous Windows, le lance, commence une partie, joue un chapitre complet à Akwa, gagne et dépense de l'argent, quitte, revient et retrouve tout. Le jeu reste fluide sur l'ordinateur de Merveil, et la rue se reconnaît tout de suite comme une rue de Douala.
+
+Merveil, le même jour : le développement est trop lent, et le jeu ne ressemble pas encore au Cameroun ; les habits ne sont pas typiques et trop de monde porte le même. **Ce qui se voit dans la rue passe donc en premier**, avec les relectures et les fusions en attente.
 
 | # | Ce qui doit marcher | Aujourd'hui | Ce qui manque | Qui |
 |---:|---|---|---|---|
@@ -18,7 +20,7 @@ Une personne télécharge le jeu sous Windows, le lance, commence une partie, jo
 | 6 | Un commerce où entrer | Absent | T-128 | Claude |
 | 7 | Conduire une voiture, prendre un taxi | Absent, le prix du taxi est calculé | T-127, puis T-191 | Claude ; paiement ChatGPT |
 | 8 | Une rue vivante : habitants, police, météo, sons | Fait pour l'essentiel | #7, #19 et la pile à relire et à fusionner | ChatGPT, Antigravity, Codex |
-| 9 | Une rue réaliste : routes, façades, personnages | Avancé | T-185 et T-186 routes ; #30 ; pile des personnages | Claude ; relectures par les autres |
+| 9 | Une rue qui ressemble au Cameroun : routes, façades, enseignes, marché, foule et habits | Insuffisant selon Merveil | T-193 tenues ; T-185 et T-186 routes ; #30 façades ; T-194 enseignes et marché ; pile des personnages | Claude ; T-194 libre ; relectures par les autres |
 | 10 | Fluide sur l'ordinateur de Merveil | 16 images par seconde mesurées en qualité basse le 26 décembre | #48 et #46 à fusionner ; T-176 mesure ; T-157, T-159 | Claude Code, Antigravity |
 | 11 | Un fichier Windows à lancer | Prêt, non fusionné | #26 ; T-104 essai avec une manette | ChatGPT ; Claude Code |
 | 12 | Droits et crédits en ordre | Règles écrites | T-123, T-125, T-126 | Libres ; Antigravity |
@@ -29,7 +31,7 @@ Objectif de fluidité proposé : au moins 30 images par seconde en 1080p, qualit
 ## Ordre
 
 1. Relire et fusionner ce qui est prêt : #48, #7, #30, #33, #26, puis la pile jusqu'à la #15.
-2. T-ECO, puis T-189. En parallèle : T-186, T-128, T-190 et T-127.
+2. T-ECO, puis T-189. En parallèle, d'abord ce qui se voit : T-193, T-186 et T-194 ; puis T-128, T-190 et T-127.
 3. T-188, T-191 et T-133.
 4. T-192, corrections, puis fichier Windows final.
 
