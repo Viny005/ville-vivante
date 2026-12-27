@@ -1,5 +1,5 @@
 {
-  "version": 681,
+  "version": 682,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -3698,8 +3698,7 @@
         "prototypes/ville_3d/test_chapitre.gd"
       ],
       "dependances": [
-        "T-015",
-        "T-199"
+        "T-152"
       ],
       "criteres": "PREMIÈRE VERSION. Trois missions liées, dont « Je suis devant », début du chapitre des « Promesses de la ville » du cahier des charges, sans campagne concurrente. Chaque échange de mission mène à une action et à un changement d'état : rendez-vous, trajet à pied ou en taxi, travail à accepter ou négocier, achat ou solution de rechange, livraison, récompense une seule fois, conséquence visible. Refus, reprise, manque d'argent et interruption traités ; au moins une alternative jouable. Journal, solde et conséquences gardés après redémarrage. Textes modifiables dans F2, montants validés par ChatGPT. Parcours testé depuis une nouvelle partie, sans outil de mise au point.",
       "issue": null,
@@ -3723,6 +3722,14 @@
           ],
           "raison": "Le scénario écrit devient T-199 ; T-190 garde le code",
           "le": "2026-12-27T08:02:55Z"
+        },
+        {
+          "par": "claude",
+          "champs": [
+            "dependances"
+          ],
+          "raison": "Merveil, 27/12 à 22:44 : continuer. Le lot avance sur sa branche, posée sur la PR 15 ; dépendances remises aussitôt après la réservation, pour la fusion",
+          "le": "2026-12-27T22:45:49Z"
         }
       ]
     },
