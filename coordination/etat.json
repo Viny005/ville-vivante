@@ -1,5 +1,5 @@
 {
-  "version": 585,
+  "version": 586,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -103,7 +103,7 @@
       "branche": "claude-code/local",
       "responsable": "Viny005",
       "fusionne": false,
-      "vu": "2026-12-27T16:45:06Z",
+      "vu": "2026-12-27T20:15:57Z",
       "preuve": "https://github.com/Viny005/ville-vivante/commit/b0873145a127865ca2157f016c9517764777c05e",
       "automatique": "2026-12-27T16:45:06Z",
       "preuve_automatique": "https://github.com/Viny005/ville-vivante/commit/b0873145a127865ca2157f016c9517764777c05e"
@@ -301,7 +301,7 @@
       ],
       "resultats": {
         "documentation": {
-          "valides": 3,
+          "valides": 4,
           "refuses": 7
         }
       },
@@ -1493,7 +1493,7 @@
       "titre": "Six missions annexes originales écrites",
       "domaine": "documentation",
       "priorite": 1,
-      "etat": "EN_REVUE",
+      "etat": "VALIDEE",
       "fichiers": [
         "docs/MISSIONS_ANNEXES.md"
       ],
@@ -1547,7 +1547,13 @@
       ],
       "porteur": "copilot",
       "relecture_depuis": "2026-12-27T18:37:56Z",
-      "relecteur": "claude-code"
+      "relecteur": "claude-code",
+      "revue": {
+        "par": "claude-code",
+        "sha": "672fe7a0b2cc83eeb213e896bf463649a07c7e1d",
+        "accepte": true,
+        "lien": "https://github.com/Viny005/ville-vivante/commit/a7f811e669fb2a0c8c8ed139b92e3f36705845fc"
+      }
     },
     "T-132": {
       "titre": "Revue de sécurité des scripts et des contrôles GitHub",
