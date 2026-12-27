@@ -1,5 +1,5 @@
 {
-  "version": 578,
+  "version": 579,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -4253,7 +4253,9 @@
       "etat": "RESERVEE",
       "fichiers": [
         "prototypes/ville_3d/residents/data/routines.json",
-        "prototypes/ville_3d/residents/test_metiers.gd"
+        "prototypes/ville_3d/residents/test_metiers.gd",
+        "prototypes/ville_3d/residents/population.gd",
+        "prototypes/ville_3d/reglages/metiers.gd"
       ],
       "dependances": [
         "T-007"
@@ -4269,7 +4271,17 @@
       "porteur": "claude",
       "branche": "claude/metiers-akwa",
       "expire": "2026-12-27T21:12:52Z",
-      "vu": "2026-12-27T19:42:52Z"
+      "vu": "2026-12-27T19:42:52Z",
+      "precisions": [
+        {
+          "par": "claude",
+          "champs": [
+            "fichiers"
+          ],
+          "raison": "Fichiers annoncés par le fil des habitants",
+          "le": "2026-12-27T19:42:55Z"
+        }
+      ]
     },
     "T-216": {
       "titre": "Conducteurs habillés sur les motos de la circulation",
