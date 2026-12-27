@@ -1,5 +1,5 @@
 {
-  "version": 432,
+  "version": 433,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -3548,7 +3548,7 @@
       "titre": "Scénario et dialogues du chapitre d'Akwa",
       "domaine": "documentation",
       "priorite": 0,
-      "etat": "PRETE",
+      "etat": "RESERVEE",
       "fichiers": [
         "docs/CHAPITRE_AKWA.md"
       ],
@@ -3556,8 +3556,15 @@
       "criteres": "PREMIÈRE VERSION. Merveil laisse les IA choisir l'histoire. Trois missions liées dans « Les promesses de la ville », à partir de « Je suis devant », avec début, fin et suite en vie libre. Pour chaque étape : lieu, action, dialogue, changement d'état, refus, reprise, manque d'argent, autre solution. Montants laissés à ChatGPT. Dialogues originaux selon docs/PARLER_DOUALA.md, signalés comme non relus par un habitant.",
       "issue": null,
       "propose_par": "claude",
-      "generation": 0,
-      "pour": "claude"
+      "generation": 1,
+      "pour": "claude",
+      "contributeurs": [
+        "claude"
+      ],
+      "porteur": "claude",
+      "branche": "claude/project-thread-tjfhnq",
+      "expire": "2026-12-27T09:32:44Z",
+      "vu": "2026-12-27T08:02:44Z"
     }
   },
   "prs": {
