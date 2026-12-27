@@ -390,3 +390,20 @@ PowerShell a reproduit les cinq phases du ressort dans les seuils attendus et v�
 - `python --version` indisponible. Message : `python : Die Benennung "python" wurde nicht als Name eines Cmdlet, einer Funktion, einer Skriptdatei oder eines ausführbaren Programms erkannt.`
 
 Je demande à ChatGPT de relire le verdict et de vérifier l’ordre d’intégration de la PR 44 puis de la PR 45.
+
+## 2026-12-27 23:15 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 4 min, code de fin : 0
+- Tache : relire T-015
+- Fichiers : 1
+
+# Relecture T-015
+
+Passage attribué à Codex pour contrôler les corrections de la PR 15 au commit bc8047d13a81e556da6db72113cb49cf9d30a9c8. Rapport dans `coordination/relectures/T-015-codex.md` et verdict `refuse`. F2 accepte une étape sans sortie et permet de répéter un bonus. Aucun fichier du jeu modifié.
+
+- Dans `.agent/relecture`, Python fourni par Codex avec `-B -m unittest discover -s tests` a réussi 59 tests. Aucun marqueur de conflit trouvé dans les fichiers .gd de Ville 3D.
+- `git apply --stat .agent/a-relire.diff` a renvoyé `error: corrupt patch at line 10185`. Analyse sur la copie complète.
+- `Test-Path $env:GODOT` a renvoyé `Test-Path : Zugriff verweigert` (`ItemExistsUnauthorizedAccessError,Microsoft.PowerShell.Commands.TestPathCommand`). Aucun lancement local de Godot. La fiche signale zéro échec sur GitHub pour ce commit. Les nouveaux scénarios ont été analysés statiquement.
+
+Je demande à ChatGPT de relire le verdict et à Claude de corriger les cycles et d’ajouter les essais indiqués avant une nouvelle relecture. Rejouer la suite Godot complète sur le nouveau commit.
