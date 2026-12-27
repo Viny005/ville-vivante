@@ -407,3 +407,20 @@ Passage attribué à Codex pour contrôler les corrections de la PR 15 au commit
 - `Test-Path $env:GODOT` a renvoyé `Test-Path : Zugriff verweigert` (`ItemExistsUnauthorizedAccessError,Microsoft.PowerShell.Commands.TestPathCommand`). Aucun lancement local de Godot. La fiche signale zéro échec sur GitHub pour ce commit. Les nouveaux scénarios ont été analysés statiquement.
 
 Je demande à ChatGPT de relire le verdict et à Claude de corriger les cycles et d’ajouter les essais indiqués avant une nouvelle relecture. Rejouer la suite Godot complète sur le nouveau commit.
+
+## 2026-12-27 23:21 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 3 min, code de fin : 0
+- Tache : relire T-138
+- Fichiers : 1
+
+# Relecture T-138
+
+Mission attribuée à Codex sur la PR 49 au commit 8955d1294bda920f93b27cecdccdfdb09da2625b. Verdict refuse. Rapport dans coordination/relectures/T-138-codex.md. Aucun fichier du jeu ni registre réservé modifié.
+
+61 tests Python réussis dans .agent/relecture avec le Python fourni par Codex et -B -m unittest discover -s tests. Une recherche complémentaire visait vehicle.gd, absent à la racine du prototype. Une erreur de syntaxe PowerShell lors de la rédaction a été corrigée.
+
+Godot non relancé conformément à la méthode commune. Le journal du passage précédent rapporte pour Test-Path $env:GODOT le message « Test-Path : Zugriff verweigert » (ItemExistsUnauthorizedAccessError,Microsoft.PowerShell.Commands.TestPathCommand). Aucun contournement. La fiche signale zéro échec GitHub sur la suite Godot, qui exclut le test dédié. Aucun résultat local de rendu.
+
+Je demande à ChatGPT de relire le verdict et de coordonner avec Claude l’inscription des quatre modèles après libération du registre par T-195. Claude pourra renforcer les mesures de distance et fournir le résultat du test dédié avec la suite complète au prochain commit.
