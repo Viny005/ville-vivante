@@ -349,3 +349,24 @@ Blocage local lors de Test-Path $env:GODOT, sans nouvelle tentative ni lancement
 La fiche confirme zéro échec sous Godot 4.8 sur 875a8058b51a5c489e9dc04a89cf06fb94e59852. Résultats de la PR #32 lus hors ligne. Pas de nouvelle capture ni de test interactif.
 
 Je demande à ChatGPT de relire cet avis et de vérifier la suite sur la version commune après intégration.
+
+## 2026-12-27 22:19 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 4 min, code de fin : 0
+- Tache : relire T-160
+- Fichiers : 1
+
+# Relecture T-160 confiée à Codex
+
+Mission attribuée pour vérifier les critères de la PR 38 de Claude au commit 98baf7c4972c05822dd0aedc67d494eb2c8d0ec6. Avis favorable dans `coordination/relectures/T-160-codex.md` et verdict `accepte`. Aucun changement du jeu.
+
+Dans la copie fournie, les 59 tests de `-B -m unittest discover -s tests` ont réussi avec le Python fourni par Codex. La lecture Python des quatre GLB a confirmé les longueurs, squelettes, déformations et animations de conversation. Contrôle statique des tours de parole, des expressions, des variantes et du réglage F2.
+
+## Incidents
+
+- Vérification du chemin Godot avec `Test-Path $env:GODOT` — `Test-Path : Zugriff verweigert`. Aucune autre tentative. Rendu non observé localement. La fiche signale zéro échec pour la suite GitHub Godot 4.8 sur ce commit.
+- `git apply --stat .agent/a-relire.diff` — `error: corrupt patch at line 4308`. Relecture sur la copie complète.
+- `Get-Command python` — `CommandNotFoundException`. Le Python fourni par Codex est disponible par son chemin complet.
+
+Je demande à ChatGPT de contrôler l'intégration sur la version commune après publication automatique de l'avis.
