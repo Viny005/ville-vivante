@@ -1,5 +1,5 @@
 {
-  "version": 285,
+  "version": 286,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -2194,7 +2194,7 @@
       "titre": "Décrire la reprise après interruption de quota",
       "domaine": "documentation",
       "priorite": 1,
-      "etat": "RESERVEE",
+      "etat": "EN_REVUE",
       "fichiers": [
         "docs/RELAIS_QUOTA.md"
       ],
@@ -2209,7 +2209,7 @@
         "devin"
       ],
       "branche": "devin/local",
-      "vu": "2026-12-27T02:16:44Z",
+      "vu": "2026-12-27T02:18:53Z",
       "ecartes": [
         "copilot"
       ],
@@ -2217,7 +2217,10 @@
       "reprise": "commit 1e9d59d85103baab3b4eacc6394b0bc241632911",
       "dernier_porteur": "copilot",
       "porteur": "devin",
-      "expire": "2026-12-27T03:46:44Z"
+      "sha": "f00761ac578cbbc513c77e8442b38f5dcdbb9226",
+      "relecture_depuis": "2026-12-27T02:18:53Z",
+      "preuve": "https://github.com/Viny005/ville-vivante/commit/f00761ac578cbbc513c77e8442b38f5dcdbb9226",
+      "relecteur": "claude"
     },
     "T-162": {
       "titre": "Recenser les seuils et obstacles du parcours Akwa Z0",
