@@ -1,5 +1,5 @@
 {
-  "version": 815,
+  "version": 816,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -1429,7 +1429,7 @@
       "titre": "Conduite jouable d'une voiture",
       "domaine": "vehicules",
       "priorite": 0,
-      "etat": "PRETE",
+      "etat": "RESERVEE",
       "fichiers": [
         "prototypes/ville_3d/conduite/"
       ],
@@ -1440,7 +1440,7 @@
       "criteres": "Entrer, conduire, freiner et sortir au clavier et à la manette ; reprise après blocage ; réglages F2 ; test dédié et suite complète (VV-03)",
       "issue": null,
       "propose_par": "claude",
-      "generation": 4,
+      "generation": 5,
       "precisions": [
         {
           "par": "claude",
@@ -1452,10 +1452,11 @@
         }
       ],
       "contributeurs": [
-        "claude-code"
+        "claude-code",
+        "codex"
       ],
-      "branche": "claude-code/local",
-      "vu": "2026-12-28T02:35:23Z",
+      "branche": "codex/qualite-integration",
+      "vu": "2026-12-28T10:11:52Z",
       "dernier_porteur": "claude-code",
       "reprise": "commit 1986c5f4d436dfa64663be100edace14bfc10cf2",
       "ecartes": [
@@ -1469,7 +1470,9 @@
           "le": "2026-12-28T02:44:33Z"
         }
       ],
-      "pour": "antigravity"
+      "pour": "antigravity",
+      "porteur": "codex",
+      "expire": "2026-12-28T11:41:52Z"
     },
     "T-128": {
       "titre": "Un premier commerce avec intérieur accessible",
