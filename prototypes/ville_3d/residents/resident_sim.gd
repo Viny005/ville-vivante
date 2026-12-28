@@ -607,7 +607,8 @@ func restore(data: Dictionary) -> bool:
             if not item is Dictionary or not item.has_all(["type", "poids", "jour", "source", "relais", "qui"]) \
                     or not copy.town.social.incidents.has(item.type) or not (item.poids is float or item.poids is int) \
                     or not (item.jour is float or item.jour is int) or not (item.relais is float or item.relais is int) \
-                    or not (item.qui is float or item.qui is int) or int(item.qui) < 0 or int(item.qui) >= PLAYERS:
+                    or not (item.qui is float or item.qui is int) or not is_finite(item.qui) \
+                    or item.qui < 0 or item.qui >= PLAYERS or item.qui != floorf(item.qui):
                 return false
             copy.remember(id, item.type, item.poids, int(item.jour), str(item.source), int(item.relais), int(item.qui))
     copy.town.social = town.social if not town.social.is_empty() else copy.town.social   # garder les réglages

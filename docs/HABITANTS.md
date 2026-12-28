@@ -73,7 +73,7 @@ Mesure locale sans affichage, sur la machine de test : environ 20 µs par habita
 | 4 | Recherché en ville | 3 jours | se présenter, retour à 1 |
 | 5 | Recherche générale | 7 jours | se présenter, retour à 2 |
 
-Depuis le niveau 5, le seul fait d'éviter tout incident ramène à 0 en environ 11 jours de jeu, soit 11 heures réelles au réglage par défaut. Rien n'atteint la police sans appel, et l'appel met quelques minutes à partir. La gravité d'un fait fixe un plafond : une bousculade ne dépasse jamais le niveau 2. Sans argent, se présenter reste possible et prend deux fois plus de temps. Montants et durées sont fictifs.
+Depuis le niveau 5, sans nouvel incident ni suspension du retour au calme, la recherche retombe à 0 en environ 11 jours de jeu, soit 11 heures réelles au réglage par défaut. Les signalements des témoins mettent généralement quelques minutes à parvenir à la police. La gravité d'un fait fixe un plafond : une bousculade ne dépasse jamais le niveau 2. Sans argent, se présenter reste possible et prend deux fois plus de temps. Montants et durées sont fictifs.
 
 ## Réglages sans code
 

@@ -1263,3 +1263,155 @@ Au démarrage du rendu, sans contournement
     ERROR: Failed to read the root certificate store.
 
 Réserver city.gd et les réglages F2 avec ChatGPT après coordination T-128. Intégrer le regroupement dès la construction, vérifier en mouvement avec étals et résidents, reprendre la suite sur environnement où l’import aboutit. Aucun changement dans le jeu livré.
+
+## 2026-12-28 19:16 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 8 min, code de fin : 0
+- Tache : realiser T-184
+- Fichiers : 2
+
+# T-184 — Passage Codex
+
+Tâche attribuée par la consigne. Sur codex/qualite-integration à 23dd697, les PR 7 et 55 manquent. Les sources de référence existent localement à 7f309f9 et f6af61f. Importer seulement les fichiers réservés casserait notamment les préchargements de langues.gd et reglages/vie_rue.gd.
+
+## Modifications sur la branche
+
+Le guide précise les conditions du retour au calme et le délai des témoignages. La restauration refuse les identifiants de protagoniste fractionnaires ou non finis dans les souvenirs. Le champ avec des nouvelles visé par la relecture est absent de cette version. Aucun nouveau réglage.
+
+## Vérifications
+
+- gd_check.py --no-import sur resident_sim.gd et le test temporaire test_rue.gd avec Python embarqué, 2 scripts compilés, 0 erreur.
+- Godot 4.8 --headless --quit-after 150, test temporaire des souvenirs, code 0. Rejet de 0.5, -0.5, INF et NAN, acceptation de 1.0. Test retiré pour éviter un conflit avec le fichier complet de la PR 55.
+- Même moteur, residents/test_residents.gd, 72 réussites, 0 échec. git diff --check réussi. Suite complète de la ville non exécutée.
+- Au lancement du test ciblé, sans nouvelle tentative d'accès aux ressources concernées
+  - ERROR: Failed to open log file for writing: user://logs/godot.log
+  - ERROR: Failed to read the root certificate store.
+
+## Reprise demandée à ChatGPT pour relecture et coordination
+
+Reprendre sur une base intégrant les PR 7 et 55. Réserver aussi prototypes/ville_3d/world.gd et prototypes/ville_3d/residents/langues.gd. police.gd n'existe pas, standing.gd utilise consequences.gd. Aucun fichier hors réservation modifié.
+
+Dans world.gd, faire passer patrol.tick avant la boucle de standing.tick pour que hold intervienne avant la baisse. Tester dans la scène avec un joueur déjà reconnu pendant une ronde, au niveau 1, à une minute du seuil. Avancer d'une minute en vue et vérifier le maintien du niveau, puis d'une minute hors de vue et vérifier la baisse. Le test actuel appelle déjà hold avant tick et ne vérifie donc pas l'ordre réel.
+
+Dans langues.gd, résoudre hero par les identifiants maya, idriss et nadia. Dans say, chercher la traduction avec une chaîne vide comme repli et renvoyer original si elle est vide avant de formater les valeurs traduites. Relancer test_rue, test_langues et test_langues_rue, puis la suite complète.
+
+## Correctif préparé sur f6af61f
+
+Les contextes ont été retrouvés dans les fichiers de la PR 55. Ce diff reste à appliquer et tester après intégration. Il ne contient pas les modifications hors réservation.
+
+```diff
+--- a/prototypes/ville_3d/residents/resident_sim.gd
++++ b/prototypes/ville_3d/residents/resident_sim.gd
+@@ -720,7 +720,7 @@
+     for key in told:
+         var item = told[key]
+         if not str(key).is_valid_int() or copy.resident(int(str(key))).is_empty() or not item is Dictionary or not item.get("type") is String \
+-                or not (item.get("avec") is float or item.get("avec") is int) or copy.resident(int(item.avec)).is_empty() \
++                or not (item.get("avec") is float or item.get("avec") is int) or not is_finite(item.avec) or item.avec != floorf(item.avec) or copy.resident(int(item.avec)).is_empty() \
+                 or not (item.get("jour") is float or item.get("jour") is int) \
+                 or float(item.jour) != floorf(item.jour) or item.jour < 0 or item.jour > data.jour:
+             return false
+--- a/prototypes/ville_3d/residents/street_cast.gd
++++ b/prototypes/ville_3d/residents/street_cast.gd
+@@ -348,6 +348,8 @@
+     actor.repos = maxf(0.0, actor.repos-delta)
+     actor.reste = maxf(0.0, actor.reste-delta)
+     if body.condition.mobility() == 0.0:
++        if actor.parapluie != null:
++            actor.parapluie.hide()
+         body.drive(Vector2.ZERO, 0.0, false, delta, false)
+         return
+     actor.part = not _present.has(id)
+--- a/prototypes/ville_3d/residents/patrol.gd
++++ b/prototypes/ville_3d/residents/patrol.gd
+@@ -173,7 +173,7 @@
+     var resting: bool = _minute < int(_respite.get(standing.who, 0))
+     var goal := body.position
+     var pace := .40
+-    if not searched:
++    if not searched or (resting and agent.etat in ["approche", "controle"]):
+         agent.etat = "ronde"
+     match agent.etat:
+         "ronde":
+@@ -245,6 +245,12 @@
+ func _settle(agent: Dictionary, standing: Standing) -> void:
+     agent.etat = "ronde"
+     agent.vu = 0.0
++    # Un seul contrôle pour le groupe, même si le répit est réglé à zéro.
++    for other in agents:
++        if other.etat in ["approche", "controle"]:
++            other.etat = "ronde"
++            other.vu = 0.0
++            other.reste = 0.0
+     _respite[standing.who] = _minute+int(settings.repit)
+     if standing.police.level <= int(settings.apaise):
+         standing.police.settle(standing.police.level-1, _minute, 1)
+--- a/docs/HABITANTS.md
++++ b/docs/HABITANTS.md
+@@ -94,7 +94,7 @@
+ | Contrôle accepté, niveau 3 ou plus | L'agent invite à se présenter au poste, puis laisse 60 min de répit |
+ | S'éloigner de plus de 8 m pendant un contrôle | Signalé comme « Fuite devant un contrôle », courte poursuite |
+ 
+-La nuit hors des lampadaires, la pluie, un mur ou le dos de l'agent empêchent d'être reconnu. Reconnu à chaque ronde, ou resté en vue du contrôle fixe, le joueur revient tout de même de 5 à 0. Aucun agent ne blesse le joueur. Ces règles sont fictives.
++La pluie et la nuit hors des lampadaires réduisent la portée de la vue. Un mur bloque le regard. À deux mètres ou moins, un agent peut aussi reconnaître quelqu’un derrière lui. Reconnu à chaque ronde, ou resté en vue du contrôle fixe, le joueur revient tout de même de 5 à 0. Aucun agent ne blesse le joueur. Ces règles sont fictives.
+ 
+ **Loisirs et relations.** Deux amis réunis se font face et parlent à tour de rôle. Deux proches qui se croisent s'arrêtent parfois. Le joueur entend l'échange à moins de 7 m. Couples, ruptures, amitiés et disputes deviennent des nouvelles (`sim.news(id, jour)`), qu'un habitant ami du joueur raconte (`sim.confidence(id, minute)`), avec ses rendez-vous du jour. Parler à quelqu'un laisse un léger bon souvenir, une fois par jour. Partager son loisir en laisse un plus fort. G salue toujours la personne la plus proche, passant, habitant ou agent, à moins de 2,2 m : celle que l'écran nomme.
+ 
+--- a/prototypes/ville_3d/residents/test_rue.gd
++++ b/prototypes/ville_3d/residents/test_rue.gd
+@@ -21,6 +21,13 @@
+         push_error(message)
+ 
+ func run() -> void:
++    var languages = load("res://residents/langues.gd").new()
++    var values: Dictionary = languages.settings.duplicate(true)
++    values.protagonistes.reverse()
++    values.vente[0].anglais = ""
++    languages.setup(0, values)
++    check(languages.hero(0).id == "maya" and languages.hero(2).id == "nadia", "les langues suivent les identifiants")
++    check(languages.say("vente/"+values.vente[0].id, "Voici {article}", "anglais", {"article":"bread"}, {"article":"du pain"}) == "Voici du pain", "une traduction vide restitue toute la phrase française")
+     rain()
+     relations()
+     world = load("res://main.tscn").instantiate()
+@@ -97,6 +104,9 @@
+     check(other.restore(data) and other._news.is_empty(), "un instantané plus ancien reste lisible")
+     data["nouvelles"] = {"3":{"type":"couple", "avec":99999, "jour":2}}
+     check(not other.restore(data), "nouvelle invalide refusée")
++    data.nouvelles["3"].jour = data.jour
++    data.nouvelles["3"].avec = 4.5
++    check(not other.restore(data), "identifiant fractionnaire refusé dans une nouvelle")
+     var refused := true
+     for day in [1000, -1, 2.5, INF, NAN]:
+         data["nouvelles"] = {"3":{"type":"couple", "avec":4, "jour":day}}
+@@ -218,6 +228,10 @@
+     check(not phone.visible and arm.melange == 0.0, "l'appel fini, le bras revient au repos")
+     await act(id, .5, {"activite":"trajet_parapluie", "pose":"parapluie", "parapluie":true})
+     check(grip(id) < .03 and not phone.visible, "la pluie revient, le parapluie aussi")
++    body.condition.apply_incident(3)
++    cast._drive(id, 1.0/60.0, world.actor().global_position)
++    check(not cast.cast[id].parapluie.visible, "une personne immobilisée range le parapluie")
++    body.condition.receive_care()
+ 
+ func friends_in_street() -> void:
+     var cast = world.residents
+@@ -356,6 +370,18 @@
+     check(me.police.last_change > calm and me.police.level == 2, "être reconnu suspend le retour au calme")
+     await patrol_for(8.0, minute+7)
+     check(me.police.level == 1 and agent.etat == "ronde", "accepter le contrôle fait descendre d'un niveau")
++    me.police.level = 2
++    patrol._respite.clear()
++    patrol._enter(player.global_position)
++    var second: Dictionary = patrol.agents.back()
++    for current in [agent, second]:
++        current.body.position = player.position+Vector3(0, 0, 1)
++        current.etat = "controle"
++        current.reste = 0.0
++    patrol.tick(.02, minute+14, player, me, 0.0, false)
++    check(me.police.level == 1 and agent.etat == "ronde" and second.etat == "ronde", "deux contrôles simultanés ne retirent qu'un niveau")
++    if second in patrol.agents:
++        patrol._leave(second)
+     # Fuir aggrave, puis semer l'agent reste possible.
+     me.police.escalate(3, minute+20, "agression")
+     patrol._respite.clear()
+```
