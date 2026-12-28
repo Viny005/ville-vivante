@@ -1,5 +1,5 @@
 {
-  "version": 711,
+  "version": 712,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -25,8 +25,8 @@
         "coordination": 3,
         "personnages": 3
       },
-      "vu": "2026-12-27T23:08:14Z",
-      "preuve": "https://github.com/Viny005/ville-vivante/pull/66",
+      "vu": "2026-12-27T23:30:29Z",
+      "preuve": "https://github.com/Viny005/ville-vivante/issues/10#issuecomment-8133227805",
       "responsable": "Viny005",
       "automatique": "2026-12-27T23:08:14Z",
       "preuve_automatique": "https://github.com/Viny005/ville-vivante/pull/66",
@@ -137,8 +137,8 @@
         "coordination": 3,
         "personnages": 2
       },
-      "vu": "2026-12-27T07:50:13Z",
-      "preuve": "https://github.com/Viny005/ville-vivante/issues/10#issuecomment-8115220033",
+      "vu": "2026-12-27T23:18:25Z",
+      "preuve": "https://github.com/Viny005/ville-vivante/issues/10#issuecomment-8132995891",
       "responsable": "Viny005",
       "resultats": {
         "coordination": {
@@ -4969,8 +4969,8 @@
       ],
       "porteur": "claude",
       "branche": "claude/version-essai",
-      "expire": "2026-12-28T00:40:08Z",
-      "vu": "2026-12-27T23:10:08Z"
+      "expire": "2026-12-28T01:16:37Z",
+      "vu": "2026-12-27T23:46:37Z"
     },
     "T-225": {
       "titre": "Refaire les figures éloignées des vendeurs et des clients",
@@ -5034,24 +5034,24 @@
       "transferts": [],
       "titre": "Créer missions et passants dans F2, jouer à la manette, relier Gens et Sac",
       "branche": "claude/project-thread-u0pwup",
-      "sha": "bc8047d13a81e556da6db72113cb49cf9d30a9c8",
+      "sha": "fef1a3dcdbd3a361340aaf992ca3409c61d11f01",
       "tache": "T-015",
       "auteur": "claude",
       "domaine": "interface",
       "gerant": "chatgpt",
-      "suite": "corriger les remarques"
+      "suite": "relire le dernier commit"
     },
     "16": {
       "ecartes": [],
       "transferts": [],
       "titre": "Coordonner les agents : tâches sans doublon, surveillance et tests dans le cloud",
       "branche": "claude/project-thread-ilo0s1",
-      "sha": "b5583068e98e001347f05f382c0f6fe323eb6759",
+      "sha": "a03820491260156a52575853c59d69e64f51085d",
       "tache": "T-017",
       "auteur": "claude",
       "domaine": "coordination",
       "gerant": null,
-      "suite": "relire le dernier commit"
+      "suite": "corriger le contrôle en échec"
     },
     "18": {
       "ecartes": [],
@@ -5250,7 +5250,7 @@
       "transferts": [],
       "titre": "Cheveux ras en vraies boucles et départ des nattes",
       "branche": "claude/cheveux-naturels",
-      "sha": "880ebdfe0fa62e0775682edf9f5c1cd4bd7b4eda",
+      "sha": "3612535b0503042e55a72e8ffdf8ab855c4e326c",
       "tache": "T-171",
       "auteur": "claude",
       "domaine": "personnages",
@@ -5262,7 +5262,7 @@
       "transferts": [],
       "titre": "Nattes couchées qui tombent naturellement",
       "branche": "claude/nattes-souples",
-      "sha": "b1f6da387ec2498bf08fb9cc84293c08197a2ac7",
+      "sha": "53fddbf55ae4ca5f32b276932c9358c17bdda425",
       "tache": "T-172",
       "auteur": "claude",
       "domaine": "personnages",
@@ -5322,12 +5322,12 @@
       "transferts": [],
       "titre": "Animaux de rue et oiseaux (T-138)",
       "branche": "claude/animaux-de-rue",
-      "sha": "8955d1294bda920f93b27cecdccdfdb09da2625b",
+      "sha": "b14aaa42c06de6b32c6081c4c89d082888bb5b38",
       "tache": "T-138",
       "auteur": "claude",
       "domaine": "rendu",
       "gerant": "chatgpt",
-      "suite": "corriger les remarques"
+      "suite": "fusionner selon FUSIONS.md"
     },
     "50": {
       "ecartes": [],
@@ -5490,7 +5490,7 @@
       "transferts": [],
       "titre": "T-208 : maquis et grillades du soir à Akwa (après la PR 57)",
       "branche": "claude/maquis-du-soir",
-      "sha": "74a094c00ee6d25748b92136e63f6974f1b451c5",
+      "sha": "39271635a0570ed05701063208faab3163d862d0",
       "tache": "T-208",
       "auteur": "claude",
       "domaine": "architecture",
@@ -5518,6 +5518,18 @@
       "tache": "T-128",
       "auteur": "claude",
       "domaine": "architecture",
+      "gerant": "chatgpt",
+      "suite": "relire le dernier commit"
+    },
+    "66": {
+      "ecartes": [],
+      "transferts": [],
+      "titre": "Chapitre d'Akwa jouable (T-190, après la PR 15)",
+      "branche": "claude/chapitre-akwa",
+      "sha": "16856306ccc755b0a66a3934f5aecd129d9f271e",
+      "tache": "T-190",
+      "auteur": "claude",
+      "domaine": "habitants",
       "gerant": "chatgpt",
       "suite": "relire le dernier commit"
     }
