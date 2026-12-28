@@ -1,5 +1,5 @@
 {
-  "version": 729,
+  "version": 730,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -25,8 +25,8 @@
         "coordination": 3,
         "personnages": 3
       },
-      "vu": "2026-12-27T23:30:29Z",
-      "preuve": "https://github.com/Viny005/ville-vivante/issues/10#issuecomment-8133227805",
+      "vu": "2026-12-28T00:19:52Z",
+      "preuve": "https://github.com/Viny005/ville-vivante/issues/10#issuecomment-8134165443",
       "responsable": "Viny005",
       "automatique": "2026-12-27T23:08:14Z",
       "preuve_automatique": "https://github.com/Viny005/ville-vivante/pull/66",
@@ -773,7 +773,8 @@
       ],
       "pour": "chatgpt",
       "porteur": "chatgpt",
-      "expire": "2026-12-28T01:00:25Z"
+      "expire": "2026-12-28T01:00:25Z",
+      "a_confirmer": "2026-12-28T01:05:50Z"
     },
     "T-017": {
       "titre": "Ordonnanceur, surveillance et outils gratuits",
@@ -3409,10 +3410,10 @@
       "porteur": "claude",
       "branche": "claude/finitions-peau-tissu",
       "sha": "21529480522dc12bdd1c74b0ce2f6430058f03d2",
-      "relecture_depuis": "2026-12-27T21:07:46Z",
+      "relecture_depuis": "2026-12-28T01:05:50Z",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/47",
       "vu": "2026-12-27T05:35:28Z",
-      "relecteur": "codex",
+      "relecteur": "chatgpt",
       "revue_passee": {
         "par": "chatgpt",
         "sha": "21529480522dc12bdd1c74b0ce2f6430058f03d2",
@@ -3619,9 +3620,9 @@
       "dernier_porteur": "claude",
       "porteur": "claude",
       "sha": "e0daaca2e588e4f899f3a552e5dfaeb2fc0fa7a8",
-      "relecture_depuis": "2026-12-27T22:05:39Z",
+      "relecture_depuis": "2026-12-28T01:05:50Z",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/52",
-      "relecteur": "chatgpt",
+      "relecteur": "codex",
       "revue": {
         "par": "codex",
         "sha": "89aa30d90a0b93df4db09ec63a45fc709e8df984",
@@ -3677,9 +3678,9 @@
       ],
       "porteur": "claude",
       "sha": "e0daaca2e588e4f899f3a552e5dfaeb2fc0fa7a8",
-      "relecture_depuis": "2026-12-27T21:07:53Z",
+      "relecture_depuis": "2026-12-28T01:05:50Z",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/52",
-      "relecteur": "codex",
+      "relecteur": "chatgpt",
       "revue_passee": {
         "par": "codex",
         "sha": "89aa30d90a0b93df4db09ec63a45fc709e8df984",
@@ -4006,9 +4007,9 @@
       "vu": "2026-12-27T21:20:32Z",
       "reprise": "Reprise le 27/12 à 19:36 (Paris), pause levée par Merveil",
       "sha": "e89ef2020bbe768c8fda1fa43d12a767c9a69bae",
-      "relecture_depuis": "2026-12-27T21:20:32Z",
+      "relecture_depuis": "2026-12-28T01:05:50Z",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/57",
-      "relecteur": "chatgpt"
+      "relecteur": "codex"
     },
     "T-195": {
       "titre": "Remplacer les sons générés par de vrais enregistrements libres",
@@ -4053,9 +4054,9 @@
         }
       ],
       "sha": "8e6c7099d10e7b5528cd445cfb456150e711f5a1",
-      "relecture_depuis": "2026-12-27T21:07:49Z",
+      "relecture_depuis": "2026-12-28T01:05:50Z",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/51",
-      "relecteur": "codex"
+      "relecteur": "chatgpt"
     },
     "T-196": {
       "titre": "Guide du parler de Douala pour les dialogues",
@@ -4078,9 +4079,9 @@
       "branche": "claude/project-thread-abuu4z",
       "vu": "2026-12-27T08:08:32Z",
       "sha": "685f5a797aa587a358cf9e395f113dfdcbab250f",
-      "relecture_depuis": "2026-12-27T21:07:56Z",
+      "relecture_depuis": "2026-12-28T01:05:50Z",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/50",
-      "relecteur": "codex",
+      "relecteur": "chatgpt",
       "relecteurs": [
         {
           "par": "chatgpt",
@@ -4199,9 +4200,9 @@
       "vu": "2026-12-27T18:40:48Z",
       "reprise": "Reprise le 27/12 à 19:36 (Paris), pause levée par Merveil",
       "sha": "e4bf85fb33c9f2e0c2f317eca25890c4e6e7b14d",
-      "relecture_depuis": "2026-12-27T22:05:39Z",
+      "relecture_depuis": "2026-12-28T01:05:50Z",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/54",
-      "relecteur": "codex"
+      "relecteur": "chatgpt"
     },
     "T-200": {
       "titre": "Véhicules fidèles à ceux qui roulent à Douala",
@@ -4768,9 +4769,9 @@
         }
       ],
       "sha": "976a2894debf8b8b797490435e092e9d6db86c66",
-      "relecture_depuis": "2026-12-27T21:07:59Z",
+      "relecture_depuis": "2026-12-28T01:05:50Z",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/60",
-      "relecteur": "codex"
+      "relecteur": "chatgpt"
     },
     "T-216": {
       "titre": "Conducteurs habillés sur les motos de la circulation",
@@ -5139,19 +5140,19 @@
       "auteur": "claude",
       "domaine": "interface",
       "gerant": "chatgpt",
-      "suite": "relire le dernier commit"
+      "suite": "fusionner selon FUSIONS.md"
     },
     "16": {
       "ecartes": [],
       "transferts": [],
       "titre": "Coordonner les agents : tâches sans doublon, surveillance et tests dans le cloud",
       "branche": "claude/project-thread-ilo0s1",
-      "sha": "a03820491260156a52575853c59d69e64f51085d",
+      "sha": "a52bc0f00b4d4ee20528834a90516a10d7357148",
       "tache": "T-017",
       "auteur": "claude",
       "domaine": "coordination",
       "gerant": null,
-      "suite": "corriger le contrôle en échec"
+      "suite": "relire le dernier commit"
     },
     "18": {
       "ecartes": [],
@@ -5355,7 +5356,7 @@
       "auteur": "claude",
       "domaine": "personnages",
       "gerant": "chatgpt",
-      "suite": "relire le dernier commit"
+      "suite": "fusionner selon FUSIONS.md"
     },
     "44": {
       "ecartes": [],
@@ -5367,7 +5368,7 @@
       "auteur": "claude",
       "domaine": "personnages",
       "gerant": "chatgpt",
-      "suite": "relire le dernier commit"
+      "suite": "fusionner selon FUSIONS.md"
     },
     "45": {
       "ecartes": [],
