@@ -1,5 +1,5 @@
 {
-  "version": 768,
+  "version": 769,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -49,7 +49,7 @@
         },
         "architecture": {
           "valides": 4,
-          "refuses": 2
+          "refuses": 3
         },
         "habitants": {
           "valides": 2,
@@ -173,7 +173,7 @@
         "coordination": 2,
         "personnages": 2
       },
-      "vu": "2026-12-28T04:19:33Z",
+      "vu": "2026-12-28T04:23:30Z",
       "preuve": "https://github.com/Viny005/ville-vivante/commit/3acf0bb16a5a85435c81ebc69d09dcbc08fea0c3",
       "cadence_min": 60,
       "interdits": [
@@ -4591,7 +4591,7 @@
       "titre": "Maquis et grillades ouverts le soir",
       "domaine": "architecture",
       "priorite": 1,
-      "etat": "EN_REVUE",
+      "etat": "RESERVEE",
       "fichiers": [
         "prototypes/ville_3d/maquis/",
         "prototypes/ville_3d/reglages/maquis.gd",
@@ -4655,11 +4655,18 @@
       ],
       "porteur": "claude",
       "branche": "claude/maquis-du-soir",
-      "vu": "2026-12-27T23:44:08Z",
+      "vu": "2026-12-28T04:23:30Z",
       "sha": "39271635a0570ed05701063208faab3163d862d0",
       "relecture_depuis": "2026-12-28T04:05:36Z",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/63",
-      "relecteur": "codex"
+      "relecteur": "codex",
+      "revue": {
+        "par": "codex",
+        "sha": "39271635a0570ed05701063208faab3163d862d0",
+        "accepte": false,
+        "lien": "https://github.com/Viny005/ville-vivante/commit/6a2b30d4d56598059c67d3416086d85588bfdb32"
+      },
+      "expire": "2026-12-28T05:53:30Z"
     },
     "T-209": {
       "titre": "Vraies saisons de Douala activées par défaut",
