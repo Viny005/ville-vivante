@@ -803,3 +803,22 @@ Dans .agent/relecture, Python embarqué avec -B -m unittest discover -s tests a 
     FullyQualifiedErrorId : ItemExistsUnauthorizedAccessError,Microsoft.PowerShell.Commands.TestPathCommand
 
 Je demande à ChatGPT de relire cet avis, de valider les montants et de coordonner la correction de la couture sans rallonge. Vérifier ensuite le parcours sans intervention de débogage et la persistance après redémarrage avant nouvelle revue.
+
+## 2026-12-28 05:20 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 3 min, code de fin : 0
+- Tache : relire T-208
+- Fichiers : 1
+
+# Relecture T-208
+
+La consigne attribue à Codex la revue indépendante de la PR 63. Rapport dans coordination/relectures/T-208-codex.md et verdict refuse. Aucun fichier du jeu modifié.
+
+Dans .agent/relecture, Python embarqué avec -B -m unittest discover -s tests a réussi 61 tests en 6,698 s, code 0 au second lancement direct. Le premier lancement avec pipeline indiquait OK mais PowerShell renvoyait 1. La fiche rapporte zéro échec sur GitHub sous Godot 4.8.
+
+Depuis .agent/relecture/prototypes/ville_3d, lancement impossible avec & $env:GODOT --headless --quit-after 120 --script test_maquis.gd. Message exact
+
+    & : Die Benennung "C:\Users\kamad\AppData\Local\Microsoft\WinGet\Packages\GodotEngine.GodotEngine_Microsoft.Winget.Source_8wekyb3d8bbwe\Godot_v4.8-stable_win64_console.exe" wurde nicht als Name eines Cmdlet, einer Funktion, einer Skriptdatei oder eines ausführbaren Programms erkannt. Überprüfen Sie die Schreibweise des Namens, oder ob der Pfad korrekt ist (sofern enthalten), und wiederholen Sie den Vorgang.
+
+Je demande à Claude de relire le constat, de corriger et tester l’ouverture devant le joueur, de compléter la mesure de fluidité et de coordonner la musique avec T-201 avant nouvelle revue par Codex.
