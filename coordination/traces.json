@@ -4738,5 +4738,95 @@
   "tache": "aucune",
   "titre": "Passation : ordre des fusions, reste à faire et coordination sans Claude",
   "branche": "claude/project-thread-ilo0s1"
+ },
+ "1986c5f4d436dfa64663be100edace14bfc10cf2": {
+  "date": "2026-12-28T02:44:20Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude-code",
+  "deduit": false,
+  "tache": "T-127",
+  "titre": "[claude-code] T-127 : écrire la conduite d'une voiture (monter, conduire, freiner, descendre, reprise après blocage, clavier et manette, page F2) et son test, jamais exécutés et pas encore branchés dans le jeu",
+  "branche": "claude-code/local"
+ },
+ "05d9d3631eb501b30e4de914cb0bbdf4a1fbee0a": {
+  "date": "2026-12-28T02:27:56Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-210",
+  "titre": "[codex] Relire T-210 et documenter la coupure du fondu en sortie de zone sonore",
+  "branche": "codex/qualite-integration"
+ },
+ "6e4b8e1fa735da964927d77eefc089858f845e4a": {
+  "date": "2026-12-28T02:23:40Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-202",
+  "titre": "[codex] Relever les langues manquantes dans les fiches et les répliques de T-202",
+  "branche": "codex/qualite-integration"
+ },
+ "305862b7ec942d5fc2d6dd9976559083d6f8ef0c": {
+  "date": "2026-12-28T02:18:53Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-200",
+  "titre": "[codex] Documenter les trois critères restant à satisfaire pour la PR 59 de T-200",
+  "branche": "codex/qualite-integration"
+ },
+ "af6ed463de86f4de0e3e5b1c707573dff2f5a400": {
+  "date": "2026-12-28T01:56:57Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "chatgpt",
+  "deduit": false,
+  "tache": "T-007",
+  "titre": "Demander le contrôle Godot post-fusion T-007 sur la branche commune",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "386de8bff2c075bb23f8740b1e7af9551a3a15b4": {
+  "date": "2026-12-28T01:27:03Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-194",
+  "titre": "[codex] Documenter la relecture T-194 et les corrections attendues pour le marché à Akwa",
+  "branche": "codex/qualite-integration"
+ },
+ "957be3b0c2bbb9b14bf94043e30d9979639c160d": {
+  "date": "2026-12-28T01:22:46Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-193",
+  "titre": "[codex] Documenter le doublon de tenues entre voisins dans la relecture de T-193",
+  "branche": "codex/qualite-integration"
+ },
+ "61a96213cdb023d926a8217bb0038b5681704b12": {
+  "date": "2026-12-28T01:18:08Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-185",
+  "titre": "[codex] Accepter les corrections des fiches de routes de Douala après relecture de T-185",
+  "branche": "codex/qualite-integration"
+ },
+ "e143645d26c74bc43f8d915df0a34bf26b32fa65": {
+  "date": "2026-12-28T01:10:07Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-017",
+  "titre": "Fusions : retrouver un essai Godot au-delà des trente derniers",
+  "branche": "claude/project-thread-ilo0s1"
  }
 }
