@@ -1,5 +1,5 @@
 {
-  "version": 731,
+  "version": 732,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -3954,7 +3954,7 @@
       "dependances": [
         "T-152"
       ],
-      "criteres": "PREMIÈRE VERSION, demande directe de Merveil. Enseignes peintes originales et variées, étals, parasols, vendeurs et marchandises crédibles dans l'îlot Z0, d'après des photos datées et sous licence notée. Types de commerces placés selon le relevé T-198, lieux fictifs indiqués comme tels. Passage à pied libre. Aucune marque réelle. Réglable dans F2. Test et captures réelles du moteur.",
+      "criteres": "PREMIÈRE VERSION, demande directe de Merveil. Enseignes peintes originales et variées, étals, parasols, vendeurs et marchandises crédibles dans l'îlot Z0, d'après des photos datées et sous licence notée. Types de commerces placés selon le relevé T-198, lieux fictifs indiqués comme tels. Passage à pied libre. Aucune marque réelle. Réglable dans F2. Test et captures réelles du moteur. [Essai GitHub Godot 4.8 complet, verifier-ville.sh : réussi sur le commit e89ef2020bbe768c8fda1fa43d12a767c9a69bae, 0 échec, PR 57.]",
       "issue": null,
       "propose_par": "claude",
       "generation": 1,
@@ -3998,6 +3998,14 @@
           ],
           "raison": "Outils de fabrication livrés dans la PR 57",
           "le": "2026-12-27T19:30:25Z"
+        },
+        {
+          "par": "claude",
+          "champs": [
+            "criteres"
+          ],
+          "raison": "Codex relit hors réseau : résultat de l'essai GitHub recopié",
+          "le": "2026-12-28T01:10:19Z"
         }
       ],
       "contributeurs": [
@@ -4008,7 +4016,7 @@
       "vu": "2026-12-27T21:20:32Z",
       "reprise": "Reprise le 27/12 à 19:36 (Paris), pause levée par Merveil",
       "sha": "e89ef2020bbe768c8fda1fa43d12a767c9a69bae",
-      "relecture_depuis": "2026-12-28T01:05:50Z",
+      "relecture_depuis": "2026-12-28T01:10:19Z",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/57",
       "relecteur": "codex"
     },
