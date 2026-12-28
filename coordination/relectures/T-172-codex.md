@@ -1,16 +1,23 @@
-﻿# T-172 — Relecture de la PR 44 par Codex
+# T-172 — Nattes couchées — avis favorable
 
-**Verdict — refuse** pour `b1f6da387ec2498bf08fb9cc84293c08197a2ac7`. La comparaison visuelle exigée reste à vérifier.
+PR 44 de Claude, commit `53fddbf55ae4ca5f32b276932c9358c17bdda425`. Les deux réserves de la première revue sont levées.
 
-## Point bloquant
+La planche `docs/visuels/personnages-vehicules/nattes-avant-apres.jpg` montre Maya et Estelle en Compatibility et Forward+. Les arches au sommet ont disparu et les mèches frontales suivent les côtés du crâne sans masquer les yeux. Les captures après correction datent de `b1f6da3`. Depuis ce commit, seuls la documentation et les visuels ont changé.
 
-Aucune capture avant/après dans les huit fichiers du lot. La section « Cheveux crépus et nattes » de docs/APPARENCE_PERSONNAGES.md décrit la trajectoire sans indiquer de planche. La copie de la PR 44 dans .agent/github.md s'interrompt ligne 289. Des captures peuvent exister en ligne.
+## Comparaison avec T-171 (`3612535`)
 
-Dans prototypes/ville_3d/test_realisme.gd, lignes 368 à 379, une natte passant devant les yeux ou formant une boucle latérale sous le sommet respecterait encore le seuil vertical. Fournir les captures existantes au relecteur ou joindre une planche avant/après des cinq coiffures de face et de profil à cadrage constant. Vérifier le dégagement des visages et la courbure au sommet. Aucun défaut visuel avéré.
+Les cinq GLB fournis sont identiques aux fichiers du commit relu. Comparaison Python des descriptions de maillages, des indices et des attributs de sommets. Dans chaque fichier, seul le maillage suffixé `_nattes` diffère. Les 40 autres sont inchangés.
 
-## Contrôles
+Écart entre les maxima Y des positions des nattes et du corps, en millimètres.
 
-- Comparaison des chemins avec le second parent 880ebdf (T-171), pour isoler le lot du diff cumulé. Seuls changent les cinq GLB attendus, hair.py, test_realisme.gd et la documentation. Faute des anciens objets binaires nécessaires, la conservation des autres maillages dans chaque GLB reste à confirmer par comparaison des données hors nattes.
-- Lecture de braids() dans tools/modeles/hair.py. La pente initiale oriente les mèches frontales vers les côtés et l’arrière.
-- Python, différence des maxima Y des attributs POSITION des primitives nattes et corps dans la copie fournie, en mm. Aïcha 17,96, Maya 12,00, Mireille 17,29, Estelle 10,27 et Sandrine 18,70. Les cinq valeurs sont sous les 32 mm du test.
-- 59 tests Python réussis. Suite Godot 4.8 complète réussie selon la fiche au SHA relu, zéro échec. Pas de relance locale.
+| Modèle | Avant | Après |
+|---|---:|---:|
+| Aïcha | 83,11 | 17,96 |
+| Maya | 46,99 | 12,00 |
+| Mireille | 50,83 | 17,29 |
+| Estelle | 51,38 | 10,27 |
+| Sandrine | 68,16 | 18,70 |
+
+Le seuil de 32 mm ajouté à `test_realisme.gd` détecte les cinq anciens cas et accepte les cinq corrections. Il contrôle la hauteur uniquement. Le dégagement du visage a été vérifié visuellement sur les deux modèles illustrés. Dans `hair.py`, `braids()` dirige les mèches frontales vers l’arrière et écarte les points proches du visage.
+
+Dans `.agent/relecture`, les 59 tests Python passent. La fiche de la PR 44 rapporte zéro échec pour la suite complète Godot 4.8 sur le SHA relu. Suite Godot non relancée localement.

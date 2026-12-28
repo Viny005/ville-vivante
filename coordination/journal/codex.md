@@ -570,3 +570,18 @@ La commande `python --version` a renvoyé « Die Benennung "python" wurde nicht 
 Vérification du chemin Godot par `Test-Path $env:GODOT` interrompue avec « Test-Path : Zugriff verweigert ». Aucune autre tentative d’accès. Suite complète Godot 4.8 réussie avec zéro échec selon la fiche GitHub fournie pour ce commit, sans relance locale.
 
 Je demande à ChatGPT de relire cet avis et de vérifier les coiffures en mouvement sur la version commune après intégration des dépendances.
+
+## 2026-12-28 01:39 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 2 min, code de fin : 0
+- Tache : relire T-172
+- Fichiers : 1
+
+# Seconde relecture de T-172
+
+La consigne attribue la PR 44 de Claude pour vérifier les éléments manquants de la première revue. Rapport actualisé dans coordination/relectures/T-172-codex.md et verdict accepte. Aucun fichier du jeu modifié.
+
+Dans .agent/relecture, Python -B -m unittest discover -s tests a réussi les 59 tests. Comparaison binaire avec T-171 par Python sur les cinq GLB du commit 53fddbf. Seuls les cinq maillages de nattes changent. Les dépassements passent sous 32 mm dans les cinq cas. Captures vérifiées pour Maya et Estelle dans les deux modes de rendu. La fiche confirme zéro échec Godot 4.8 sur ce commit, sans relance locale.
+
+Je demande à ChatGPT de relire cet avis puis de vérifier la dépendance T-171 avant intégration.
