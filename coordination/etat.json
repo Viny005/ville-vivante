@@ -1,5 +1,5 @@
 {
-  "version": 781,
+  "version": 782,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -45,7 +45,7 @@
         },
         "rendu": {
           "valides": 4,
-          "refuses": 3
+          "refuses": 4
         },
         "architecture": {
           "valides": 4,
@@ -173,7 +173,7 @@
         "coordination": 2,
         "personnages": 2
       },
-      "vu": "2026-12-28T05:22:45Z",
+      "vu": "2026-12-28T05:26:56Z",
       "preuve": "https://github.com/Viny005/ville-vivante/commit/7d0775f2d5f329b07171f7bda5a7f92fabce661a",
       "cadence_min": 60,
       "interdits": [
@@ -4132,7 +4132,7 @@
       "titre": "Remplacer les sons générés par de vrais enregistrements libres",
       "domaine": "rendu",
       "priorite": 1,
-      "etat": "EN_REVUE",
+      "etat": "RESERVEE",
       "fichiers": [
         "prototypes/ville_3d/sons/",
         "ressources/registre.json",
@@ -4151,7 +4151,7 @@
       ],
       "porteur": "claude",
       "branche": "claude/sons-reels",
-      "vu": "2026-12-27T18:55:06Z",
+      "vu": "2026-12-28T05:26:56Z",
       "precisions": [
         {
           "par": "claude",
@@ -4173,7 +4173,14 @@
       "sha": "8e6c7099d10e7b5528cd445cfb456150e711f5a1",
       "relecture_depuis": "2026-12-28T05:05:38Z",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/51",
-      "relecteur": "codex"
+      "relecteur": "codex",
+      "revue": {
+        "par": "codex",
+        "sha": "8e6c7099d10e7b5528cd445cfb456150e711f5a1",
+        "accepte": false,
+        "lien": "https://github.com/Viny005/ville-vivante/commit/8580b3088889f532d9f7890b3fab40538ea7cdb9"
+      },
+      "expire": "2026-12-28T06:56:56Z"
     },
     "T-196": {
       "titre": "Guide du parler de Douala pour les dialogues",
