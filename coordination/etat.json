@@ -1,5 +1,5 @@
 {
-  "version": 805,
+  "version": 806,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -4166,7 +4166,7 @@
       "titre": "Remplacer les sons générés par de vrais enregistrements libres",
       "domaine": "rendu",
       "priorite": 1,
-      "etat": "RESERVEE",
+      "etat": "PRETE",
       "fichiers": [
         "prototypes/ville_3d/sons/",
         "ressources/registre.json",
@@ -4178,12 +4178,11 @@
       "criteres": "PREMIÈRE VERSION, demande directe de Merveil. Rue, marché, motos-taxis, klaxons, voix, puis coq et chien. CC0 ou domaine public, sinon CC BY avec crédit ; jamais NC ni ND. Provenance et licence de chaque fichier inscrites. Aucune voix d'une personne identifiable sans droit clair. Réglages F2 gardés. Test des sons et poids total indiqué. [Essai GitHub Godot 4.8 complet, verifier-ville.sh : réussi sur le commit 8e6c7099d10e7b5528cd445cfb456150e711f5a1, 0 échec, PR 51.]",
       "issue": null,
       "propose_par": "claude",
-      "generation": 1,
+      "generation": 2,
       "pour": "claude",
       "contributeurs": [
         "claude"
       ],
-      "porteur": "claude",
       "branche": "claude/sons-reels",
       "vu": "2026-12-28T05:26:56Z",
       "precisions": [
@@ -4205,18 +4204,14 @@
         }
       ],
       "sha": "8e6c7099d10e7b5528cd445cfb456150e711f5a1",
-      "relecture_depuis": "2026-12-28T05:05:38Z",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/51",
-      "relecteur": "codex",
-      "revue": {
+      "dernier_porteur": "claude",
+      "revue_passee": {
         "par": "codex",
         "sha": "8e6c7099d10e7b5528cd445cfb456150e711f5a1",
         "accepte": false,
         "lien": "https://github.com/Viny005/ville-vivante/commit/8580b3088889f532d9f7890b3fab40538ea7cdb9"
-      },
-      "expire": "2026-12-28T06:56:56Z",
-      "a_confirmer": "2026-12-28T07:05:38Z",
-      "demande_publiee": "2026-12-28T07:05:38Z"
+      }
     },
     "T-196": {
       "titre": "Guide du parler de Douala pour les dialogues",
@@ -4966,7 +4961,8 @@
         "accepte": false,
         "lien": "https://github.com/Viny005/ville-vivante/commit/10707860101dba4da54a1d97087ac850fcf89f19"
       },
-      "expire": "2026-12-28T07:56:27Z"
+      "expire": "2026-12-28T07:56:27Z",
+      "a_confirmer": "2026-12-28T08:05:55Z"
     },
     "T-216": {
       "titre": "Conducteurs habillés sur les motos de la circulation",
@@ -5397,7 +5393,7 @@
       "transferts": [],
       "titre": "Coordonner les agents : tâches sans doublon, surveillance et tests dans le cloud",
       "branche": "claude/project-thread-ilo0s1",
-      "sha": "d601e52ff8e914639e6ee17b0a149305d6f1c766",
+      "sha": "7fa022574f21d5aa48a79cd811be8b3c1c16a803",
       "tache": "T-017",
       "auteur": "claude",
       "domaine": "coordination",
@@ -5882,7 +5878,7 @@
       "auteur": "claude",
       "domaine": "habitants",
       "gerant": "chatgpt",
-      "suite": "corriger les remarques"
+      "suite": "relire le dernier commit"
     }
   }
 }
