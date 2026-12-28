@@ -4868,5 +4868,45 @@
   "tache": "T-121",
   "titre": "[codex] Valider les corrections visuelles de Bépanda après relecture de T-121",
   "branche": "codex/qualite-integration"
+ },
+ "246d8eb13ff7de84f906f9f186daff061ec65e63": {
+  "date": "2026-12-28T04:38:40Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude-code",
+  "deduit": false,
+  "tache": "T-123",
+  "titre": "[claude-code] T-123 : écrire l'écran Crédits et licences (carte, modèles, MIT, OFL, Godot) et ses contrôles, jamais exécutés, pas encore branchés dans le jeu, copyright du projet à recopier de la PR 20",
+  "branche": "claude-code/local"
+ },
+ "63ef5001a0e51514d08c95d6b549c982ba847534": {
+  "date": "2026-12-28T04:29:58Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-224",
+  "titre": "[codex] Documenter la relecture de T-224 et l",
+  "branche": "codex/qualite-integration"
+ },
+ "6a2b30d4d56598059c67d3416086d85588bfdb32": {
+  "date": "2026-12-28T04:23:18Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-208",
+  "titre": "[codex] Relire T-208 et signaler le blocage de l’ouverture du maquis à proximité du joueur",
+  "branche": "codex/qualite-integration"
+ },
+ "3acf0bb16a5a85435c81ebc69d09dcbc08fea0c3": {
+  "date": "2026-12-28T04:19:06Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-190",
+  "titre": "[codex] Documenter la relecture de T-190 et les corrections requises pour le chapitre d’Akwa",
+  "branche": "codex/qualite-integration"
  }
 }
