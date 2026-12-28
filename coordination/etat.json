@@ -1,5 +1,5 @@
 {
-  "version": 730,
+  "version": 731,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -774,7 +774,8 @@
       "pour": "chatgpt",
       "porteur": "chatgpt",
       "expire": "2026-12-28T01:00:25Z",
-      "a_confirmer": "2026-12-28T01:05:50Z"
+      "a_confirmer": "2026-12-28T01:05:50Z",
+      "demande_publiee": "2026-12-28T01:05:50Z"
     },
     "T-017": {
       "titre": "Ordonnanceur, surveillance et outils gratuits",
