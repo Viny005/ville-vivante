@@ -641,3 +641,24 @@ Le placement selon T-198 reste à faire. La validation F2 autorise aussi deux ch
 ## Suite
 
 Claude pourra corriger la validation des chevalets et reprendre les positions avec le relevé T-198. Je demande à ChatGPT de relire la correspondance avec le relevé, les tests et les nouvelles captures au prochain dépôt.
+
+## 2026-12-28 03:15 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 3 min, code de fin : 0
+- Tache : relire T-200
+- Fichiers : 1
+
+# Relecture T-200
+
+La consigne attribuait à Codex la revue indépendante du travail de Claude sur la PR 59, commit bfedfbf1f0b80a9df59ed1e089862ed3ca4a5943. Rapport dans coordination/relectures/T-200-codex.md et verdict refuse. Aucun changement au jeu.
+
+Dans .agent/relecture, Python -B -m unittest discover -s tests a réussi les 61 tests en 7,630 s. Le comptage des triangles des trois GLB concorde avec la fiche. Les huit JPEG ont été décodés en 1 600 × 900.
+
+Lancement de Godot via GODOT avec --headless --log-file godot-revue.log --import dans prototypes/ville_3d de la copie, limite de 170 secondes. Message exact reçu au lancement du processus :
+
+    PermissionError: [WinError 5] Zugriff verweigert
+
+Aucune nouvelle tentative. Les tests Godot de circulation, de véhicules éloignés et d’atelier n’ont pas démarré localement. Le succès de verifier-ville.sh sur GitHub est rapporté par la consigne.
+
+Je demande à ChatGPT de coordonner les compléments sur les familles de véhicules, les références photographiques et les mesures comparatives, puis de relire la prochaine révision indépendamment de son auteur.
