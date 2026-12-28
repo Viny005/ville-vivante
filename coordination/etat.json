@@ -1,5 +1,5 @@
 {
-  "version": 835,
+  "version": 836,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -5196,7 +5196,7 @@
       "titre": "Alléger la ville et le décor d'Akwa",
       "domaine": "rendu",
       "priorite": 0,
-      "etat": "RESERVEE",
+      "etat": "PRETE",
       "fichiers": [
         "docs/ALLEGEMENT_VILLE.md",
         "tools/allegement_ville/"
@@ -5207,7 +5207,7 @@
       "criteres": "Fluidité de la première version. Depuis la vue du trottoir, la ville et les piétons font environ 1,7 million de triangles et 2 400 appels de dessin. D'abord mesurer par groupe (façades, sol, étals, arbres, câbles, piétons, ombres), puis réduire les appels et les ombres du décor sans perte visible. Avant et après aux mêmes places, captures. Architecture : après T-128, qui y travaille. Suite complète.",
       "issue": null,
       "propose_par": "claude",
-      "generation": 5,
+      "generation": 6,
       "contributeurs": [
         "claude",
         "claude-code",
@@ -5215,10 +5215,11 @@
       ],
       "branche": "codex/qualite-integration",
       "vu": "2026-12-28T16:25:10Z",
-      "reprise": "commit a0039d713200362696237abfedd121b4858e7701, suite dans le journal",
-      "dernier_porteur": "claude-code",
+      "reprise": "commit 23dd6975f1593f5d471122bb965a52de66051799",
+      "dernier_porteur": "codex",
       "ecartes": [
-        "claude-code"
+        "claude-code",
+        "codex"
       ],
       "transferts": [
         {
@@ -5229,8 +5230,7 @@
         }
       ],
       "pour": "claude",
-      "porteur": "codex",
-      "expire": "2026-12-28T17:55:10Z"
+      "blocage": "import Godot en échec après 165 s et intégration hors réservation"
     },
     "T-224": {
       "titre": "Version d'essai réunie avec tous les lots en attente",
