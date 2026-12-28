@@ -46,6 +46,11 @@ func _cool(minute: int, ease: float) -> void:
     if level == 0:
         motive = ""
 
+## Reconnu par une patrouille : le calme attend, sans repartir de zéro.
+func hold(minutes: int, minute: int) -> void:
+    if level > 0:
+        last_change = maxi(last_change, mini(minute, last_change+minutes))
+
 func step(method: String, at_level: int) -> Dictionary:
     for item in settings.demarches:
         if item.methode == method and int(item.niveau) == at_level:

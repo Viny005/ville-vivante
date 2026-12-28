@@ -34,8 +34,12 @@ const Residents = preload("res://residents/street_cast.gd")
 const ResidentSim = preload("res://residents/resident_sim.gd")
 const Standing = preload("res://residents/standing.gd")
 const ConsequenceSettings = preload("res://reglages/consequences.gd")
+const LifeSettings = preload("res://reglages/vie_rue.gd")
+const PatrolSettings = preload("res://reglages/patrouilles.gd")
+const Patrol = preload("res://residents/patrol.gd")
 const PriceSettings = preload("res://reglages/tarifs.gd")
 var residents: Node3D
+var patrol: Node3D
 ## Réputation, population et police, propres à chaque protagoniste.
 var standings := [Standing.new(),Standing.new(),Standing.new()]
 var standing = standings[0]
@@ -100,6 +104,8 @@ func _ready() -> void:
     for i in standings.size():
         standings[i].setup(simulation,i)
     residents.setup(simulation,standing,game_minute())
+    patrol = Patrol.new()
+    add_child(patrol)
     # Les coupures programmées viennent des réglages F2 (reglages/secteurs.gd).
     var names := Config.DEFAULT_NAMES
     var colors := [Color("#445d79"),Color("#cba06c"),Color("#879374")]
@@ -153,7 +159,7 @@ func apply_visuals() -> void:
 ## évite un va-et-vient à la limite.
 func update_detail() -> void:
     var limit: float = configuration.data.visuals.distance
-    for body in characters+pedestrians.people+residents.people+traffic.vehicles:
+    for body in everyone()+traffic.vehicles:
         if body.realiste==null:
             continue
         var distance: float = body.global_position.distance_to(actor().global_position)
@@ -250,6 +256,11 @@ func setup_marker() -> void:
 func actor() -> CharacterBody3D:
     return characters[player_index]
 
+## Tous les corps à pied : la circulation doit les connaître, en roulant comme
+## au moment de placer une nouvelle flotte.
+func everyone() -> Array:
+    return characters+pedestrians.people+residents.people+patrol.people
+
 func switch_person() -> void:
     if not encounters.pending.is_empty():
         encounters.settle("ignored")
@@ -259,10 +270,34 @@ func switch_person() -> void:
     characters[player_index].active = true
     standing = standings[player_index]
     residents.play_as(player_index,standing)
+    patrol.reset()
     heading = characters[player_index].direction
     pitch = -.18
     update_camera(0)
     update_hud()
+
+## Personne la plus proche à portée de salut, tous groupes confondus. L'invite
+## affichée et la touche G s'en servent toutes les deux.
+func person_nearby() -> CharacterBody3D:
+    var at := actor().global_position
+    var found: CharacterBody3D
+    for group in [pedestrians,residents,patrol]:
+        var body: CharacterBody3D = group.nearest(at)
+        if body!=null and (found==null or _flat_gap(at,body)<_flat_gap(at,found)):
+            found = body
+    return found
+
+static func _flat_gap(at: Vector3, body: CharacterBody3D) -> float:
+    return Vector2(at.x-body.global_position.x,at.z-body.global_position.z).length()
+
+func greet_nearby() -> String:
+    var body := person_nearby()
+    if body==null:
+        return ""
+    var at := actor().global_position
+    if patrol.people.has(body):
+        return patrol.greet(at,standing)
+    return pedestrians.greet(at) if pedestrians.people.has(body) else residents.greet(at)
 
 func action_use() -> void:
     if mission.stage == "incoming" and phone_open:
@@ -294,9 +329,7 @@ func read_actions() -> void:
     if Input.is_action_just_pressed("encounter_decline"):
         answer_encounter("declined")
     if Input.is_action_just_pressed("greet"):
-        var reply: String = pedestrians.greet(actor().global_position)
-        if reply.is_empty():
-            reply = residents.greet(actor().global_position)
+        var reply := greet_nearby()
         if not reply.is_empty():
             social_reply = reply
             social_time = 4.0
@@ -334,10 +367,14 @@ func _physics_process(delta: float) -> void:
     for item in standings:
         item.tick(game_minute(),"akwa")
     residents.tick(delta,game_minute(),actor())
-    if not residents.last_line.is_empty():
-        social_reply = residents.last_line
+    var clock := game_minute()%1440
+    var dark: bool = (clock>=1140 or clock<360) and not city.lit_at(actor().global_position)
+    patrol.tick(delta,game_minute(),actor(),standing,weather_state.get("rain",0.0),dark)
+    var heard_line: String = patrol.last_line if not patrol.last_line.is_empty() else residents.last_line
+    if not heard_line.is_empty():
+        social_reply = heard_line
         social_time = maxf(social_time,.5)
-    traffic.tick(delta,actor().global_position,characters+pedestrians.people+residents.people,conditions,game_minute())
+    traffic.tick(delta,actor().global_position,everyone(),conditions,game_minute())
     social_time = maxf(0.0,social_time-delta)
     time_elapsed += delta
     update_daylight()
@@ -565,6 +602,8 @@ func configure_residents() -> void:
     for item in standings:
         item.configure(rules)
     residents.pricing.setup(residents.sim,modules.get(PriceSettings.CLE,PriceSettings.defaults()))
+    residents.sim.configure_life(modules.get(LifeSettings.CLE,LifeSettings.defaults()))
+    patrol.settings = modules.get(PatrolSettings.CLE,PatrolSettings.defaults())
     residents.minutes_per_second = 1440.0/(configuration.data.day_minutes*60.0)
 
 ## Transmet à chaque système ses réglages F2, au lancement et à l'enregistrement.
@@ -573,7 +612,7 @@ func apply_modules() -> void:
     conditions.regler(m.secteurs)
     pedestrians.regler(m.passants)
     mission.regler(m.mission)
-    traffic.regler(m.vehicules,characters+pedestrians.people+residents.people)
+    traffic.regler(m.vehicules,everyone())
     for body in characters:
         body.marche = m.joueur.marche
         body.course = m.joueur.course
@@ -672,9 +711,7 @@ func update_hud() -> void:
     district_label.text = " · ".join(alerts)
     contact_label.text = mission.textes.contact
     message_label.text = mission.note
-    var nearby = pedestrians.nearest(actor().global_position,2.2)
-    if nearby == null:
-        nearby = residents.nearest(actor().global_position,2.2)
+    var nearby := person_nearby()
     if not encounters.pending.is_empty() and not phone_open:
         social_label.text = str(encounters.pending.speaker)+" : "+str(encounters.pending.line)+ "\nH  Répondre   •   N  Décliner   •   Continuer librement"
     elif social_time > 0.0:

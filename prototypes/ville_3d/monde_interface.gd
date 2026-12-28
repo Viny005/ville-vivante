@@ -172,9 +172,7 @@ func _rencontre(donnees: Dictionary, p: Vector3) -> void:
         donnees.sous_titre = {"qui":parole.get_slice(" : ",0),"texte":parole.substr(parole.find(" : ")+3)}
     elif not parole.is_empty():
         donnees.sous_titre = {"qui":"","texte":parole}
-    var proche = pedestrians.nearest(p,2.2)
-    if proche==null:
-        proche = residents.nearest(p,2.2)
+    var proche := person_nearby()
     if proche!=null and social_time<=0.0 and not camera.is_position_behind(proche.global_position):
         donnees.actions.append({"touche":"G","verbe":"Saluer "+str(proche.identity),"ecran":_ecran(proche.global_position+Vector3(.3,1.7,0))})
 
