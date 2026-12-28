@@ -1,5 +1,5 @@
 {
-  "version": 841,
+  "version": 842,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -4193,7 +4193,7 @@
       "titre": "Remplacer les sons générés par de vrais enregistrements libres",
       "domaine": "rendu",
       "priorite": 1,
-      "etat": "RESERVEE",
+      "etat": "PRETE",
       "fichiers": [
         "prototypes/ville_3d/sons/",
         "ressources/registre.json",
@@ -4205,7 +4205,7 @@
       "criteres": "PREMIÈRE VERSION, demande directe de Merveil. Rue, marché, motos-taxis, klaxons, voix, puis coq et chien. CC0 ou domaine public, sinon CC BY avec crédit ; jamais NC ni ND. Provenance et licence de chaque fichier inscrites. Aucune voix d'une personne identifiable sans droit clair. Réglages F2 gardés. Test des sons et poids total indiqué. [Essai GitHub Godot 4.8 complet, verifier-ville.sh : réussi sur le commit 8e6c7099d10e7b5528cd445cfb456150e711f5a1, 0 échec, PR 51.]",
       "issue": null,
       "propose_par": "claude",
-      "generation": 3,
+      "generation": 4,
       "pour": "claude",
       "contributeurs": [
         "claude",
@@ -4233,15 +4233,18 @@
       ],
       "sha": "8e6c7099d10e7b5528cd445cfb456150e711f5a1",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/51",
-      "dernier_porteur": "claude",
+      "dernier_porteur": "codex",
       "revue_passee": {
         "par": "codex",
         "sha": "8e6c7099d10e7b5528cd445cfb456150e711f5a1",
         "accepte": false,
         "lien": "https://github.com/Viny005/ville-vivante/commit/8580b3088889f532d9f7890b3fab40538ea7cdb9"
       },
-      "porteur": "codex",
-      "expire": "2026-12-28T20:45:27Z"
+      "ecartes": [
+        "codex"
+      ],
+      "blocage": "écoute des voix à confirmer, outils de remontage hors réservation et système T-129 absent de la branche",
+      "reprise": "commit 906a9dca84bfc59f58c521a96205dc26af4d6021"
     },
     "T-196": {
       "titre": "Guide du parler de Douala pour les dialogues",
