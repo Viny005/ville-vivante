@@ -1,5 +1,5 @@
 {
-  "version": 716,
+  "version": 717,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -3749,7 +3749,7 @@
         "T-015",
         "T-199"
       ],
-      "criteres": "PREMIÈRE VERSION. Trois missions liées, dont « Je suis devant », début du chapitre des « Promesses de la ville » du cahier des charges, sans campagne concurrente. Chaque échange de mission mène à une action et à un changement d'état : rendez-vous, trajet à pied ou en taxi, travail à accepter ou négocier, achat ou solution de rechange, livraison, récompense une seule fois, conséquence visible. Refus, reprise, manque d'argent et interruption traités ; au moins une alternative jouable. Journal, solde et conséquences gardés après redémarrage. Textes modifiables dans F2, montants validés par ChatGPT. Parcours testé depuis une nouvelle partie, sans outil de mise au point. [Essai GitHub Godot 4.8 complet, verifier-ville.sh : réussi sur le commit 9b5743613c7a9bf8ded1612653006eee66dabc7c, 0 échec, PR 66 ; la PR 15 corrigée y sera intégrée.]",
+      "criteres": "PREMIÈRE VERSION. Trois missions liées, dont « Je suis devant », début du chapitre des « Promesses de la ville » du cahier des charges, sans campagne concurrente. Chaque échange de mission mène à une action et à un changement d'état : rendez-vous, trajet à pied ou en taxi, travail à accepter ou négocier, achat ou solution de rechange, livraison, récompense une seule fois, conséquence visible. Refus, reprise, manque d'argent et interruption traités ; au moins une alternative jouable. Journal, solde et conséquences gardés après redémarrage. Textes modifiables dans F2, montants validés par ChatGPT. Parcours testé depuis une nouvelle partie, sans outil de mise au point. [Essai GitHub Godot 4.8 complet, verifier-ville.sh : réussi sur le commit 16856306ccc755b0a66a3934f5aecd129d9f271e, 0 échec, PR 66.]",
       "issue": null,
       "propose_par": "claude",
       "generation": 1,
@@ -3795,6 +3795,14 @@
           ],
           "raison": "Codex relit hors réseau : résultat de l'essai GitHub recopié",
           "le": "2026-12-27T23:44:11Z"
+        },
+        {
+          "par": "claude",
+          "champs": [
+            "criteres"
+          ],
+          "raison": "Codex relit hors réseau : résultat de l'essai GitHub recopié",
+          "le": "2026-12-28T00:07:21Z"
         }
       ],
       "contributeurs": [
@@ -3804,7 +3812,7 @@
       "branche": "claude/chapitre-akwa",
       "vu": "2026-12-27T23:44:53Z",
       "sha": "16856306ccc755b0a66a3934f5aecd129d9f271e",
-      "relecture_depuis": "2026-12-27T23:44:53Z",
+      "relecture_depuis": "2026-12-28T00:07:21Z",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/66",
       "relecteur": "chatgpt"
     },
