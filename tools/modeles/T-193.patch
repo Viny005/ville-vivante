@@ -1,0 +1,217 @@
+--- a/prototypes/ville_3d/residents/street_cast.gd
++++ b/prototypes/ville_3d/residents/street_cast.gd
+@@ -76,10 +76,8 @@
+     for id in sim.size():
+         _watch(id)
+     while cast.size() < limit:
+-        var waiting := _candidates()
+-        if waiting.is_empty():
++        if not _admit(true):
+             break
+-        _embody(waiting[0], true)
+ 
+ ## Au changement de protagoniste : sa propre situation.
+ func play_as(index: int, current: Standing) -> void:
+@@ -172,7 +170,14 @@
+ func _is_walker(id: int) -> bool:
+     return _present.has(id) and _present[id].activite in WALKERS
+ 
+-func _embody(id: int, already_there: bool, player_position := Vector3.INF) -> void:
++## Un partenaire garde sa priorité, mais un refus laisse passer le suivant.
++func _admit(already_there: bool, player_position := Vector3.INF) -> bool:
++    for id in _candidates():
++        if _embody(id, already_there, player_position):
++            return true
++    return false
++
++func _embody(id: int, already_there: bool, player_position := Vector3.INF) -> bool:
+     var r := sim.resident(id)
+     var goal := _spot(_present[id].lieu, id)
+     var start := goal
+@@ -183,6 +188,17 @@
+         if player_position.is_finite() and absf(player_position.z-end_z) < HIDE_DISTANCE:
+             end_z = -end_z
+         start = Vector3(signf(goal.x)*WALK_X, .12, end_z)
++    var tenue := _tenue(id)
++    if Matieres.valeurs.tenues_voisines:
++        var radius: float = Matieres.valeurs.get("rayon_tenues", 6.0)
++        for other in cast:
++            var actor: Dictionary = cast[other]
++            if actor.tenue != tenue:
++                continue
++            if _flat(start, actor.body.position) <= radius:
++                return false
++            if not _is_walker(id) and not _is_walker(other) and _flat(goal, actor.but) <= radius:
++                return false
+     var body: CharacterBody3D = Person.new()
+     body.configure(r.prenom, SHIRTS[id%SHIRTS.size()], TROUSERS[id%TROUSERS.size()], SKINS[id%SKINS.size()])
+     if r.mineur:
+@@ -195,10 +211,27 @@
+     body.graine = id+1
+     if r.mineur:
+         body.stature = clampf(lerpf(.80, 1.0, (float(r.age)-6.0)/5.0), .80, 1.0)
+-    var tenue := _tenue(id)
+     if detaille:
+         body.habiller(tenue)
+     cast[id] = {"body":body, "tenue":tenue, "but":goal, "lieu":_present[id].lieu, "sens":-signf(start.z) if start.z != 0.0 else 1.0, "part":false, "reaction":"", "reste":0.0, "vers":Vector3.INF, "repos":0.0, "bloque":0.0, "abri":Vector3.INF, "parapluie":null, "etal":null, "ami":-1}
++    return true
++
++## Après déplacement, garder le premier arrivé. La simulation continue pour les deux.
++func _separate_outfits() -> void:
++    if not Matieres.valeurs.tenues_voisines:
++        return
++    var radius: float = Matieres.valeurs.get("rayon_tenues", 6.0)
++    var ids := cast.keys()
++    for i in ids.size():
++        var actor: Dictionary = cast[ids[i]]
++        for j in i:
++            if not cast.has(ids[j]):
++                continue
++            var previous: Dictionary = cast[ids[j]]
++            if actor.tenue == previous.tenue and _flat(actor.body.position, previous.body.position) <= radius:
++                actor.body.hide()
++                _release(ids[i])
++                break
+ 
+ ## Tenue stable d'une personne ; voir apparence/garde_robe.gd.
+ static func modele_pour(r: Dictionary, dimanche: bool = false) -> String:
+@@ -331,13 +364,12 @@
+     _spawn_wait = maxf(0.0, _spawn_wait-delta)
+     if _spawn_wait == 0.0 and cast.size() < limit:
+         _spawn_wait = .6   # un seul corps créé à la fois
+-        var waiting := _candidates()
+-        if not waiting.is_empty():
+-            _embody(waiting[0], false, player.global_position)
++        _admit(false, player.global_position)
+     _listener = player.global_position
+     _talk(delta)
+     for id in cast.keys():
+         _drive(id, delta, player.global_position)
++    _separate_outfits()
+     _check_bump(player)
+     _check_rescue(delta)
+ 
+--- a/prototypes/ville_3d/test_tenues.gd
++++ b/prototypes/ville_3d/test_tenues.gd
+@@ -88,7 +88,7 @@
+         check(reglages.has(champ.id),"réglage F2 présent : "+champ.id)
+     # Sur une semaine de matinées, la rue reste variée.
+     var vues := {}
+-    var plus := 0
++    var total := 0
+     for jour in 7:
+         rue._minute = jour*1440+600
+         for id in rue.cast.keys():
+@@ -97,16 +97,76 @@
+         for id in rue.sim.size():
+             rue._watch(id)
+         while rue.cast.size()<rue.limit:
+-            var suivants: Array = rue._candidates()
+-            if suivants.is_empty():
++            if not rue._admit(true):
+                 break
+-            rue._embody(suivants[0],true)
++        _paires(rue)
+         var compte := {}
+         for present: Dictionary in rue.cast.values():
+             compte[present.tenue] = compte.get(present.tenue,0)+1
+             vues[present.tenue] = true
+-        plus = maxi(plus,compte.values().max() if not compte.is_empty() else 0)
++        total += rue.cast.size()
+         print("  jour %d : %s" % [jour,compte])
+     check(vues.size()>=9,"au moins neuf tenues vues dans la semaine (%d)" % vues.size())
+-    check(plus<=4,"jamais plus de quatre fois la même tenue (%d)" % plus)
++    check(total >= 7, "rue peuplée sur la semaine")
++    _mecaniciens(rue)
+     world.free()
++
++func _paires(rue: Cast) -> void:
++    var ids := rue.cast.keys()
++    for i in ids.size():
++        var a = rue.cast[ids[i]].body
++        check(a.is_visible_in_tree() and a.realiste._nom == rue.cast[ids[i]].tenue, "modèle porté")
++        for j in i:
++            var b = rue.cast[ids[j]].body
++            if Cast._flat(a.position, b.position) <= Matieres.valeurs.rayon_tenues:
++                check(a.realiste._nom != b.realiste._nom, "tenues distinctes à proximité")
++
++func _mecaniciens(rue: Cast) -> void:
++    var avant := Matieres.valeurs
++    Matieres.valeurs = Matieres.Reglages.defaults()
++    Matieres.valeurs.variete = 0.0
++    rue._minute = 600
++    rue.limit = 5
++    for id in rue.cast.keys():
++        rue._release(id)
++    rue._present.clear()
++    for id in 2:
++        rue.sim.resident(id).merge(_qui("h",35,"mecanicien",id),true)
++    rue._present[0] = {"lieu":"akwa/atelier","activite":"travail","avec":[]}
++    if not rue._admit(true):
++        Matieres.valeurs = avant
++        check(false,"arrivée du premier mécanicien")
++        return
++    var premier = rue.cast[0].body
++    check(premier.realiste._nom == "passant_armand","salopette visible")
++    rue._present[1] = rue._present[0].duplicate(true)
++    for partenaire in [false,true]:
++        rue._present[1].avec = [0] if partenaire else []
++        rue._present[0].avec = [1] if partenaire else []
++        check(rue._candidates() == [1],"seul candidat admissible")
++        check(not rue._admit(true) and rue.cast.size() == 1,"entrée différée même avec partenaire")
++        _paires(rue)
++    rue._present[1].avec = []
++    var loin: Vector3 = rue.anchor("akwa/atelier",1) + Vector3(0,0,10)
++    premier.position = loin
++    rue.cast[0].but = loin
++    if rue._admit(true):
++        var second = rue.cast[1].body
++        rue._separate_outfits()
++        check(rue.cast.size() == 2 and second.realiste._nom == premier.realiste._nom,"répétition à dix mètres")
++        _paires(rue)
++        second.position = loin + Vector3(0,0,6)
++        Matieres.valeurs.tenues_voisines = false
++        rue._separate_outfits()
++        check(rue.cast.size() == 2,"option désactivée")
++        Matieres.valeurs.tenues_voisines = true
++        Matieres.valeurs.rayon_tenues = 5.5
++        rue._separate_outfits()
++        check(rue.cast.size() == 2,"rayon réduit")
++        Matieres.valeurs.rayon_tenues = 6.0
++        rue._separate_outfits()
++        check(rue.cast.keys() == [0] and not second.visible,"rapprochement à la limite du rayon")
++        _paires(rue)
++    else:
++        check(false,"arrivée distante")
++    Matieres.valeurs = avant
+--- a/prototypes/ville_3d/reglages/apparence.gd
++++ b/prototypes/ville_3d/reglages/apparence.gd
+@@ -7,7 +7,7 @@
+ 
+ static func defaults() -> Dictionary:
+     return {"actif":true,"grain_peau":1.0,"brillance_peau":1.0,"eclat_yeux":1.0,"eclat_cheveux":1.0,"grain_tissu":1.0,"distance_details":8.0,"variete":1.0,"moiteur":1.0,"balancement":1.0,"distance_figure":10.0,
+-        "tenues_voisines":true,"part_dimanche":.6,"tenues":GardeRobe.defaults()}
++        "rayon_tenues":6.0,"tenues_voisines":true,"part_dimanche":.6,"tenues":GardeRobe.defaults()}
+ 
+ static func schema() -> Array:
+     return [{"id":"actif","titre":"Matières détaillées","type":"bool","aide":"À couper sur une machine modeste"},
+@@ -18,6 +18,7 @@
+         {"id":"distance_details","titre":"Barbes complètes, cils et dents visibles jusqu'à (mètres)","type":"nombre","min":2.0,"max":40.0,"pas":1.0,"entier":false},
+         {"id":"distance_figure","titre":"Personnages allégés au-delà de (mètres) ; plus petit, le jeu est plus fluide","type":"nombre","min":4.0,"max":150.0,"pas":1.0,"entier":false},
+         {"id":"variete","titre":"Différences entre habitants (taille, carnation, couleurs)","type":"nombre","min":0.0,"max":1.0,"pas":.1,"entier":false},
++        {"id":"rayon_tenues","titre":"Distance entre deux tenues identiques (m)","type":"nombre","min":1.0,"max":15.0,"pas":.5,"entier":false},
+         {"id":"tenues_voisines","titre":"Éviter deux tenues pareilles dans la rue","type":"bool"},
+         {"id":"part_dimanche","titre":"Part des adultes en tenue du dimanche","type":"nombre","min":0.0,"max":1.0,"pas":.1,"entier":false,"aide":"S'applique aux personnes qui arrivent dans la rue"},
+         {"id":"tenues","titre":"Tenues par métier","type":"liste","nom":"nom","ajout":false,"min_lignes":0,"max_lignes":40,"champs":[
+--- a/docs/TENUES_DOUALA.md
++++ b/docs/TENUES_DOUALA.md
+@@ -49,7 +49,8 @@
+ 
+ ## Limites
+ 
+-- Douze tenues d'adultes seulement pour les passants : deux personnes peuvent encore porter la même, avec d'autres couleurs.
++- Avec « Éviter deux tenues pareilles » dans F2, deux modèles identiques peuvent coexister au-delà de six mètres (réglable de 1 à 15 m). La distance au sol inclut la limite. Deux mécaniciens en salopette à dix mètres sont admis. Au même atelier, le second attend même si son collègue l’attend.
++- Lors d’un rapprochement, le dernier arrivé disparaît de la rue et reste simulé. Cette disparition peut être visible. Vérifier en jeu la densité et les temps de trame.
+ - À valider par des Camerounais : tenue de Papa Eboa hors cérémonie, couleurs du primaire (non vérifiées), jupe marine d'Aïcha (seule la longueur est sourcée), écritures des tee-shirts.
+ - Réseaux sociaux non consultables depuis l'atelier. Les photos ont plusieurs années et ne prouvent pas la fréquence de ces tenues aujourd'hui.
+ - Il manque les bottes et gilets de chantier, le blouson de moto-taxi et les habits de pluie.

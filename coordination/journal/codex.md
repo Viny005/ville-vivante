@@ -986,3 +986,22 @@ Lancement de GODOT en mode headless avec --quit-after 120 et test_demarche_rue.g
     & : Die Benennung "C:\Users\kamad\AppData\Local\Microsoft\WinGet\Packages\GodotEngine.GodotEngine_Microsoft.Winget.Source_8wekyb3d8bbwe\Godot_v4.8-stable_win64_console.exe" wurde nicht als Name eines Cmdlet, einer Funktion, einer Skriptdatei oder eines ausführbaren Programms erkannt. Überprüfen Sie die Schreibweise des Namens, oder ob der Pfad korrekt ist (sofern enthalten), und wiederholen Sie den Vorgang.
 
 Reprendre sur un poste disposant de f00958a complet et de Godot 4.8. Vérifier la compatibilité avec la session et le miroir de ChatGPT, puis exécuter les suites Godot et Python complètes avant de conclure.
+
+## 2026-12-28 09:16 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 5 min, code de fin : 0
+- Tache : realiser T-193
+- Fichiers : 1
+
+# T-193 — Tenues des voisins
+
+Lot réservé à Codex pour reprendre le refus de la PR 53. Sur b0c1a69, le dossier apparence manque et player.gd, personnage_realiste.gd et reglages_visuels.gd divergent hors réservation. Le correctif tools/modeles/T-193.patch vise donc a9438d6802611905cc776c5c05de0ef73929e1b9, disponible dans Git local. Il ne modifie pas le jeu de cette branche.
+
+Le patch vérifie le lieu d’entrée et les destinations fixes, y compris pour un partenaire, puis essaie le candidat suivant. Après déplacement, le dernier arrivé en conflit quitte la distribution visible. Rayon horizontal inclusif choisi à 6 m, réglable de 1 à 15 m dans F2. Risques à mesurer en jeu : disparition visible, perte de densité et coût du contrôle par paire. Tests ajoutés pour deux mécaniciens en semaine à variété nulle, avec et sans partenaire, témoin à 10 m, rapprochement à 6 m, réglage à 5,5 m, désactivation et contrôle par paire sur sept matinées.
+
+Python fourni avec Codex (python absent du PATH) : git apply --check puis application avec --whitespace=error sur copies temporaires des quatre fichiers de la PR, comparaison des quatre résultats réussie après normalisation des fins de ligne. Premier essai depuis un sous-dossier sans application effective, puis chemin absolu invalide corrigé en chemin relatif.
+
+Accès à Godot 4.8, contrôle Test-Path $env:GODOT : « Test-Path : Zugriff verweigert » (UnauthorizedAccessException). Aucun contournement. gd_check.py exige ce moteur et n’a pas été lancé. Ni compilation, ni test moteur, ni mesure de fluidité. Sources de la PR non revérifiées hors réseau. Exemples non présentés à Merveil.
+
+Prochaine étape pour ChatGPT en relecture : sur la PR 53, appliquer le patch avec git apply, lancer gd_check.py sur les trois scripts puis test_tenues.gd et la suite Godot 4.8. Vérifier visuellement les rencontres, comparer la fluidité et montrer les exemples à Merveil avant validation.
