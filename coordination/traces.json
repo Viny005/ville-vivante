@@ -3292,7 +3292,7 @@
  "6198ff7d6c8332319e045d55cffb5f298ff1507f": {
   "date": "2026-12-27T07:07:17Z",
   "personne": "Viny005",
-  "verifie": false,
+  "verifie": true,
   "agent": "claude",
   "deduit": false,
   "tache": "T-138",
@@ -4368,5 +4368,305 @@
   "tache": "T-018",
   "titre": "Fusionner la version commune à jour : façades d'Akwa, sons et véhicules dans la scène de Bépanda",
   "branche": "claude/quartier-populaire-douala"
+ },
+ "326bb917d92e7d3763465cd4b9cce680aa6c85a1": {
+  "date": "2026-12-27T23:46:37Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-224",
+  "titre": "Version d'essai : figures lointaines du marché et du maquis refaites avec les tenues de la PR 53",
+  "branche": "claude/version-essai"
+ },
+ "43595b03d6da55073c70f47b690f90a2e4d46b38": {
+  "date": "2026-12-27T23:45:50Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-224",
+  "titre": "Version d'essai : réunion de la PR 49, contrôles réunis",
+  "branche": "claude/version-essai"
+ },
+ "1c2fa23d46c4717639ce0a7f27d23e1de732207b": {
+  "date": "2026-12-27T23:45:39Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-224",
+  "titre": "Version d'essai : prise de vues possible en Forward+",
+  "branche": "claude/version-essai"
+ },
+ "a03820491260156a52575853c59d69e64f51085d": {
+  "date": "2026-12-27T23:45:26Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-171",
+  "titre": "Demander les essais Godot des PR 43 et 44 avec leurs captures",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "53fddbf55ae4ca5f32b276932c9358c17bdda425": {
+  "date": "2026-12-27T23:44:59Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-172",
+  "titre": "Nattes : planche rangée sous celle des cheveux, sans conflit avec la PR 47",
+  "branche": "claude/nattes-souples"
+ },
+ "583022086dbcedf504ad8c0ed032f722866b943b": {
+  "date": "2026-12-27T23:44:56Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-190",
+  "titre": "Demander l'essai Godot de la PR 66 avec la PR 15 corrigée",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "7678986174dc9fd80c4fc2d57c27e31dcaf29a30": {
+  "date": "2026-12-27T23:44:42Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-172",
+  "titre": "Nattes couchées : planche avant et après dans les deux modes de rendu",
+  "branche": "claude/nattes-souples"
+ },
+ "3612535b0503042e55a72e8ffdf8ab855c4e326c": {
+  "date": "2026-12-27T23:44:31Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-171",
+  "titre": "Cheveux crépus : planche avant et après dans les deux modes de rendu",
+  "branche": "claude/cheveux-naturels"
+ },
+ "c3ac7b2184bf1a933fce40badbe661623062fa5f": {
+  "date": "2026-12-27T23:44:14Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-208",
+  "titre": "Demander l'essai Godot de la PR 63 corrigée",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "39271635a0570ed05701063208faab3163d862d0": {
+  "date": "2026-12-27T23:43:44Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-208",
+  "titre": "Marché et maquis : même pagne de près et de loin avec les nouvelles tenues",
+  "branche": "claude/maquis-du-soir"
+ },
+ "77608b8926f0cc5951b0e11ff5bf6fecd03d184f": {
+  "date": "2026-12-27T23:43:04Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-015",
+  "titre": "Demander l'essai Godot de la PR 15 corrigée",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "fef1a3dcdbd3a361340aaf992ca3409c61d11f01": {
+  "date": "2026-12-27T23:33:32Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-015",
+  "titre": "Garder les sous-titres lisibles à côté du téléphone et des annonces",
+  "branche": "claude/project-thread-u0pwup"
+ },
+ "05dd2c287547504c04db6a59b54cdb186fadd8e5": {
+  "date": "2026-12-27T23:30:07Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-172",
+  "titre": "[codex] Documenter la relecture T-172 et les vérifications manquantes sur les cinq coiffures",
+  "branche": "codex/qualite-integration"
+ },
+ "f863be902a620fd788022aedd64d564ac76fbd1b": {
+  "date": "2026-12-27T23:27:19Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-224",
+  "titre": "Version d'essai : registre F2 réuni sans erreur et prise de vues à hauteur du joueur",
+  "branche": "claude/version-essai"
+ },
+ "ba7262ead7792469cf56519f9f7178de6dc0d751": {
+  "date": "2026-12-27T23:25:28Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-138",
+  "titre": "[codex] Accepter la relecture T-138 après vérification du registre et des marges d’évitement",
+  "branche": "codex/qualite-integration"
+ },
+ "95455e0e505b6f616f3beac7cff2ab3eb989b5bc": {
+  "date": "2026-12-27T23:19:47Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-171",
+  "titre": "[codex] Relire T-171 et préciser les captures nécessaires pour valider les coiffures",
+  "branche": "codex/qualite-integration"
+ },
+ "1a28d59bc5aec83d7cae980c701dbf85d9e192e9": {
+  "date": "2026-12-27T23:18:56Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-138",
+  "titre": "Demander l'essai Godot de la PR 49 corrigée",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "b14aaa42c06de6b32c6081c4c89d082888bb5b38": {
+  "date": "2026-12-27T23:18:29Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-138",
+  "titre": "Animaux : aucun contact avec les passants, marges réelles mesurées, modèles au registre",
+  "branche": "claude/animaux-de-rue"
+ },
+ "e68cca7094faf9eef73f9a1ee6bef9fe5463019c": {
+  "date": "2026-12-27T23:11:33Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-015",
+  "titre": "Refuser dans F2 une mission sans issue et compter un supplément une fois",
+  "branche": "claude/project-thread-u0pwup"
+ },
+ "197154a2e1b08a1dcb99d7f148508bd3dcec76dd": {
+  "date": "2026-12-27T23:11:29Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-224",
+  "titre": "Version d'essai : réunion de la PR 66, conflits résolus",
+  "branche": "claude/version-essai"
+ },
+ "b22c565c220d11836d7dd99f441b9c1b2cff9bac": {
+  "date": "2026-12-27T23:11:27Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-224",
+  "titre": "Version d'essai : réunion de la PR 60, conflits résolus",
+  "branche": "claude/version-essai"
+ },
+ "401af408e447c807b9b39281cfccab1a39390d41": {
+  "date": "2026-12-27T23:11:26Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-224",
+  "titre": "Version d'essai : réunion de la PR 55, conflits résolus",
+  "branche": "claude/version-essai"
+ },
+ "360b24324f827690dd9b97219521904b04dc24dd": {
+  "date": "2026-12-27T23:11:26Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-224",
+  "titre": "Version d'essai : réunion de la PR 65, conflits résolus",
+  "branche": "claude/version-essai"
+ },
+ "2e4f28aac4c507e6f03a433c489c556d5ca2bcc3": {
+  "date": "2026-12-27T23:11:21Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-224",
+  "titre": "Version d'essai : réunion de la PR 63, conflits résolus",
+  "branche": "claude/version-essai"
+ },
+ "9018f7ead5358c680c1cdfd6a863d204d73a99fa": {
+  "date": "2026-12-27T23:11:20Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-224",
+  "titre": "Version d'essai : réunion de la PR 57, conflits résolus",
+  "branche": "claude/version-essai"
+ },
+ "250b336c9305ba540738f8ac57683f50a7864110": {
+  "date": "2026-12-27T23:11:11Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-224",
+  "titre": "Version d'essai : réunion de la PR 61, conflits résolus",
+  "branche": "claude/version-essai"
+ },
+ "6c56e63971a13df35ff2480c4ba43e04df0ae229": {
+  "date": "2026-12-27T23:11:01Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-224",
+  "titre": "Version d'essai : réunion de la PR 59, conflits résolus",
+  "branche": "claude/version-essai"
+ },
+ "97929a60ad345d5f480f02687a1c21e78a00a746": {
+  "date": "2026-12-27T23:09:40Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-223",
+  "titre": "Mesure du poids de la rue d'Akwa, groupe par groupe",
+  "branche": "claude/ville-legere"
+ },
+ "a37cfc758330571f68b15fb197d65db9bb2b2590": {
+  "date": "2026-12-27T23:08:12Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "aucune",
+  "titre": "Version 1 : chapitre, boutique, maquis et sons par zone en relecture",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "59969208a4fd381c4402df6826cceb56f34546a8": {
+  "date": "2026-12-27T23:07:43Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-190",
+  "titre": "Demander l'essai Godot de la PR 66",
+  "branche": "claude/project-thread-ilo0s1"
  }
 }
