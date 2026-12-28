@@ -1,5 +1,5 @@
 {
-  "version": 798,
+  "version": 799,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -4199,7 +4199,8 @@
         "lien": "https://github.com/Viny005/ville-vivante/commit/8580b3088889f532d9f7890b3fab40538ea7cdb9"
       },
       "expire": "2026-12-28T06:56:56Z",
-      "a_confirmer": "2026-12-28T07:05:38Z"
+      "a_confirmer": "2026-12-28T07:05:38Z",
+      "demande_publiee": "2026-12-28T07:05:38Z"
     },
     "T-196": {
       "titre": "Guide du parler de Douala pour les dialogues",
