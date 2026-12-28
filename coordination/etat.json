@@ -1,5 +1,5 @@
 {
-  "version": 777,
+  "version": 778,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -68,7 +68,7 @@
           "refuses": 1
         },
         "personnages": {
-          "valides": 10,
+          "valides": 11,
           "refuses": 4
         }
       },
@@ -173,7 +173,7 @@
         "coordination": 2,
         "personnages": 2
       },
-      "vu": "2026-12-28T04:30:25Z",
+      "vu": "2026-12-28T05:19:00Z",
       "preuve": "https://github.com/Viny005/ville-vivante/commit/63ef5001a0e51514d08c95d6b549c982ba847534",
       "cadence_min": 60,
       "interdits": [
@@ -3408,7 +3408,7 @@
       "titre": "Finitions de peau et de tissu",
       "domaine": "personnages",
       "priorite": 2,
-      "etat": "EN_REVUE",
+      "etat": "VALIDEE",
       "fichiers": [
         "prototypes/ville_3d/apparence/",
         "prototypes/ville_3d/test_realisme.gd",
@@ -3485,6 +3485,12 @@
         "sha": "21529480522dc12bdd1c74b0ce2f6430058f03d2",
         "accepte": true,
         "lien": "https://github.com/Viny005/ville-vivante/pull/47#issuecomment-8114590007"
+      },
+      "revue": {
+        "par": "codex",
+        "sha": "21529480522dc12bdd1c74b0ce2f6430058f03d2",
+        "accepte": true,
+        "lien": "https://github.com/Viny005/ville-vivante/commit/e188dcdbbf5729602acccdcdd9c03ae3e06f768c"
       }
     },
     "T-178": {
