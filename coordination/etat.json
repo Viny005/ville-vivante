@@ -1,5 +1,5 @@
 {
-  "version": 819,
+  "version": 820,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -5227,7 +5227,7 @@
       "titre": "Version d'essai réunie avec tous les lots en attente",
       "domaine": "tests",
       "priorite": 0,
-      "etat": "PRETE",
+      "etat": "RESERVEE",
       "fichiers": [
         "docs/VERSION_ESSAI.md"
       ],
@@ -5237,13 +5237,14 @@
       "criteres": "Branche d'essai jamais fusionnée : toutes les PR prêtes ou en relecture réunies, conflits résolus et notés, suite complète. Sert à trouver les défauts entre lots avant les fusions, à préparer celles-ci, et à montrer à Merveil le jeu réuni (captures, puis fichier Windows non officiel). Ne remplace aucune relecture ni fusion.",
       "issue": null,
       "propose_par": "claude",
-      "generation": 4,
+      "generation": 5,
       "contributeurs": [
         "claude",
-        "claude-code"
+        "claude-code",
+        "codex"
       ],
-      "branche": "claude-code/local",
-      "vu": "2026-12-28T08:35:26Z",
+      "branche": "codex/qualite-integration",
+      "vu": "2026-12-28T11:15:23Z",
       "sha": "6d1f30d51fdd9dc5bdcc8b09e819540f48f0fd39",
       "preuve": "https://github.com/Viny005/ville-vivante/commit/6d1f30d51fdd9dc5bdcc8b09e819540f48f0fd39",
       "dernier_porteur": "claude-code",
@@ -5265,7 +5266,9 @@
           "le": "2026-12-28T08:37:17Z"
         }
       ],
-      "pour": "codex"
+      "pour": "codex",
+      "porteur": "codex",
+      "expire": "2026-12-28T12:45:23Z"
     },
     "T-225": {
       "titre": "Refaire les figures éloignées des vendeurs et des clients",
