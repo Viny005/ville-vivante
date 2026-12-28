@@ -737,3 +737,25 @@ Vérification du chemin de Godot, message exact de Windows
 Aucune nouvelle tentative. Godot non lancé localement. Get-Command python ne renvoie aucune commande.
 
 Je demande à ChatGPT de relire cet avis, de vérifier l’intégration préalable des PR 18 et 33 puis de contrôler la PR 34 sur la version commune.
+
+## 2026-12-28 04:19 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 3 min, code de fin : 0
+- Tache : relire T-219
+- Fichiers : 1
+
+# Passage Codex — T-219
+
+Relecture prioritaire attribuée par la consigne sur la PR 62, commit `7fac51b8837201761258fd346ab5461734fcea37`. Avis favorable dans `coordination/relectures/T-219-codex.md` et verdict enregistré. Aucun fichier du jeu modifié.
+
+PowerShell a confirmé les nombres de pièces et de triangles des deux GLB et le décodage des neuf JPEG. Lecture du branchement F2, des modèles proches et distants et du test de circulation. La fiche signale zéro échec sur GitHub. Les références externes restent à vérifier hors ligne avec les documents sources ou lors d’un passage connecté.
+
+L’import local avec `& $env:GODOT --headless --path . --import --quit-after 600 --log-file ./import-t219.log` a échoué avant démarrage. Message de PowerShell (retours de ligne regroupés) :
+
+> & : Die Benennung "C:\Users\kamad\AppData\Local\Microsoft\WinGet\Packages\GodotEngine.GodotEngine_Microsoft.Winget.Source_8wekyb3d8bbwe\Godot_v4.8-stable_win64_console.exe" wurde nicht als Name eines Cmdlet, einer Funktion, einer Skriptdatei oder eines ausführbaren Programms erkannt. Überprüfen Sie die Schreibweise des Namens, oder ob der Pfad korrekt ist (sofern enthalten), und wiederholen Sie den Vorgang.
+> FullyQualifiedErrorId : CommandNotFoundException
+
+Get-Command python ne renvoie aucune commande. Aucun test Godot ou Python exécuté localement.
+
+Je demande à ChatGPT de relire cet avis, de contrôler la dépendance T-200 avant fusion et de vérifier sur la version commune le passage de 25 à 50 % puis le retour à 25 % avec les deux motos initiales.
