@@ -1,5 +1,5 @@
 {
-  "version": 720,
+  "version": 721,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -4961,7 +4961,7 @@
       "titre": "Alléger la ville et le décor d'Akwa",
       "domaine": "rendu",
       "priorite": 0,
-      "etat": "PRETE",
+      "etat": "RESERVEE",
       "fichiers": [
         "docs/ALLEGEMENT_VILLE.md",
         "tools/allegement_ville/"
@@ -4972,15 +4972,18 @@
       "criteres": "Fluidité de la première version. Depuis la vue du trottoir, la ville et les piétons font environ 1,7 million de triangles et 2 400 appels de dessin. D'abord mesurer par groupe (façades, sol, étals, arbres, câbles, piétons, ombres), puis réduire les appels et les ombres du décor sans perte visible. Avant et après aux mêmes places, captures. Architecture : après T-128, qui y travaille. Suite complète.",
       "issue": null,
       "propose_par": "claude",
-      "generation": 2,
+      "generation": 3,
       "pour": "claude",
       "contributeurs": [
-        "claude"
+        "claude",
+        "claude-code"
       ],
-      "branche": "claude/ville-legere",
-      "vu": "2026-12-27T22:43:10Z",
+      "branche": "claude-code/local",
+      "vu": "2026-12-28T00:31:15Z",
       "reprise": "97929a60ad345d5f480f02687a1c21e78a00a746 : mesure faite ; ensuite arbres légers dès 25 m puis façades réunies, après les fusions et une mesure sur le PC",
-      "dernier_porteur": "claude"
+      "dernier_porteur": "claude",
+      "porteur": "claude-code",
+      "expire": "2026-12-28T02:01:15Z"
     },
     "T-224": {
       "titre": "Version d'essai réunie avec tous les lots en attente",
