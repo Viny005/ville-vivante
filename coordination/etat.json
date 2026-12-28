@@ -1,5 +1,5 @@
 {
-  "version": 715,
+  "version": 716,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -3130,7 +3130,7 @@
       "dependances": [
         "T-171"
       ],
-      "criteres": "Nattes sans arche dressée au sommet, visage dégagé ; seuls les maillages des nattes changent ; captures avant et après ; suite complète réussie [Essai GitHub Godot 4.8 complet, verifier-ville.sh : réussi sur le commit b1f6da387ec2498bf08fb9cc84293c08197a2ac7, 0 échec, PR 44.]",
+      "criteres": "Nattes sans arche dressée au sommet, visage dégagé ; seuls les maillages des nattes changent ; captures avant et après ; suite complète réussie [Essai GitHub Godot 4.8 complet, verifier-ville.sh : réussi sur le commit 53fddbf55ae4ca5f32b276932c9358c17bdda425, 0 échec, PR 44.]",
       "issue": null,
       "propose_par": "claude",
       "generation": 1,
@@ -3141,7 +3141,7 @@
       "porteur": "claude",
       "branche": "claude/nattes-souples",
       "sha": "53fddbf55ae4ca5f32b276932c9358c17bdda425",
-      "relecture_depuis": "2026-12-27T23:45:23Z",
+      "relecture_depuis": "2026-12-28T00:07:19Z",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/44",
       "vu": "2026-12-27T23:45:23Z",
       "relecteur": "codex",
@@ -3153,9 +3153,17 @@
           ],
           "raison": "Codex relit hors réseau : résultat de l'essai GitHub recopié",
           "le": "2026-12-27T22:07:17Z"
+        },
+        {
+          "par": "claude",
+          "champs": [
+            "criteres"
+          ],
+          "raison": "Codex relit hors réseau : résultat de l'essai GitHub recopié",
+          "le": "2026-12-28T00:07:19Z"
         }
       ],
-      "revue": {
+      "revue_passee": {
         "par": "codex",
         "sha": "b1f6da387ec2498bf08fb9cc84293c08197a2ac7",
         "accepte": false,
