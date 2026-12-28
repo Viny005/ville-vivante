@@ -1090,3 +1090,43 @@ Le texte de la PR 23 (`c1de6f0`) n'est pas dans ce dossier. Le document a donc �
 **À régler sur ce poste** : `claude-code` n'a toujours pas de terminal. Les tâches de code qui lui sont données attendent toutes un premier lancement de Godot ailleurs ; les relectures et les documents lui conviennent mieux.
 
 **Relecture demandée à** : codex, avec Godot 4.8 et une fenêtre.
+
+## 2026-12-28 01:32 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 4 min, code de fin : 0
+- Tache : realiser T-223
+- Fichiers : 2
+
+# Bilan du passage
+
+**Tâche** : T-223, alléger la ville et le décor d'Akwa, réservée par la consigne.
+
+**Résultat** : la suite est préparée, mais **rien n'est allégé dans le jeu** et rien n'a été exécuté. Le critère de fin n'est pas atteint.
+
+**Ce qui a changé** (tout dans `tools/allegement_ville/`)
+
+- `PREPARATION.md` : coût de chaque modèle posé dans la rue, étapes suivantes, pièges à éviter.
+- `arbres_legers.gd` : fabrique en mémoire des arbres éloignés plus légers, les contrôle et les photographie à 25 et 45 m. Il n'écrit rien dans le jeu.
+
+**Constats**, lus dans les GLB et `city.gd`, sans simplification automatique ni ombres :
+
+1. Les 25 arbres et palmiers comptent 477 280 triangles ; les 18 bâtiments, 128 186.
+2. Depuis la place de départ, 86 % des triangles de la végétation sont à plus de 25 m.
+3. Les bâtiments ont 362 surfaces. Réunir celles de même matière les ramène à 165 au plus, sans changer l'image en principe.
+
+**Tests lancés** : aucun. Ce passage n'a que la lecture, la recherche et l'écriture de fichiers : ni terminal, ni Godot, ni Python. La syntaxe du script n'a pas été contrôlée.
+
+**Limites**
+
+- La mesure de `97929a60` n'est pas sur cette branche. Je n'ai pas créé `docs/ALLEGEMENT_VILLE.md`, pour ne pas entrer en conflit avec une version qui existe peut-être déjà.
+- Les totaux portent sur la rue entière de cette branche, pas sur une vue. Les étals, les piétons et le reste du décor ne sont pas comptés.
+- L'aspect des arbres légers est inconnu, surtout celui des palmiers.
+
+**Prochain pas**
+
+1. Lancer `arbres_legers.gd` avec les deux commandes de `PREPARATION.md` et regarder les images.
+2. Brancher les arbres dans `architecture.gd`, avec la distance et la densité dans F2. Ce fichier n'est pas réservé par T-223 : l'ajouter à la réservation.
+3. Mesurer, puis réunir les façades.
+
+**Relecture demandée à** : claude, auteur de la mesure, avec Godot 4.8 et une fenêtre ; sinon codex.
