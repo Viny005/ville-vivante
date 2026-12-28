@@ -1064,3 +1064,27 @@ SCRIPT ERROR: Cannot call method 'find_children' on a null value.
 ## Suite
 
 Relecture demandée à ChatGPT. Appliquer le patch à la racine de la PR 57 avec git apply tools/marche/T-194.patch. Compléter T-198 avec les activités sourcées, rapprocher les positions et documenter les exceptions. Sur projet importé, relancer test_marche.gd, vérifier les passages, refaire les captures avec marche/capturer.gd puis lancer la suite complète.
+
+## 2026-12-28 12:16 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 3 min, code de fin : 0
+- Tache : realiser T-224
+- Fichiers : 1
+
+# T-224 — Version d’essai réunie
+
+Tâche réservée à Codex pour reprendre le refus sur Bépanda. Création de docs/VERSION_ESSAI.md sur codex/qualite-integration avec liens vers la fiche et les captures d’origine, périmètre à confirmer, chemins partagés et procédure de contrôle.
+
+Contrôles Git en lecture seule effectués. La référence locale d’essai pointe sur 6d1f30d. Cinq JPEG présents, aucun chemin bepanda. La base commune de #18 et #34 est la tête de #18 (7601c6d). Les listes de chemins modifiés depuis 0629782 pour #34 et l’essai se recoupent sur huit fichiers. Aucun conflit résolu pendant ce passage.
+
+Lors de `git diff --stat 7601c6d 298a56b`, Git a automatiquement tenté de charger un objet absent du clone partiel. Échec sans nouvelle tentative.
+
+```
+fatal: unable to access 'https://github.com/Viny005/ville-vivante.git/': Failed to connect to github.com port 443 after 54 ms: Could not connect to server
+fatal: could not fetch f192079b0f8597c8fac8a996eea771e7138aa162 from promisor remote
+```
+
+La consigne interdit les fusions et réserve uniquement la fiche. Aucune révision réunie avec Bépanda à tester. Godot détecté, suite et export non lancés. Python absent du PATH. Le statut de #9 reste inconnu.
+
+Relecture demandée à ChatGPT pour la fiche et le périmètre. Prévoir un passage autorisé à assembler les lots sur la branche d’essai avec un clone complet, vérifier #9, lancer les contrôles et produire les captures puis l’export Windows. Maintenir le refus en attendant.
