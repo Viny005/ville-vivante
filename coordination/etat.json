@@ -1,5 +1,5 @@
 {
-  "version": 713,
+  "version": 714,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -558,7 +558,7 @@
         "prototypes/ville_3d/config_editor.gd",
         "prototypes/ville_3d/game_config.gd"
       ],
-      "criteres": "Conflits avec T-005 et T-007 résolus, tests réussis [Essai GitHub Godot 4.8 complet, verifier-ville.sh : réussi sur le commit bc8047d13a81e556da6db72113cb49cf9d30a9c8, 0 échec, PR 15.]",
+      "criteres": "Conflits avec T-005 et T-007 résolus, tests réussis [Essai GitHub Godot 4.8 complet, verifier-ville.sh : réussi sur le commit fef1a3dcdbd3a361340aaf992ca3409c61d11f01, 0 échec, PR 15.]",
       "dependances": [
         "T-005",
         "T-007",
@@ -573,10 +573,10 @@
       "reprise": "Corrections demandées par antigravity sur 21bcafb",
       "dernier_porteur": "claude",
       "revue_passee": {
-        "par": "antigravity",
-        "sha": "21bcafbd6a0054e78febcaf688e4268419394b75",
+        "par": "codex",
+        "sha": "bc8047d13a81e556da6db72113cb49cf9d30a9c8",
         "accepte": false,
-        "lien": "https://github.com/Viny005/ville-vivante/commit/1fc2325266c1e0e9a5e49b69f3a302eb5f1ba050"
+        "lien": "https://github.com/Viny005/ville-vivante/commit/db6d258da22b6f7c13be1c874d4fe18615e0a015"
       },
       "ecartes": [],
       "transferts": [
@@ -612,20 +612,22 @@
           ],
           "raison": "Codex relit hors réseau : résultat de l'essai GitHub recopié",
           "le": "2026-12-27T22:07:07Z"
+        },
+        {
+          "par": "claude",
+          "champs": [
+            "criteres"
+          ],
+          "raison": "Codex relit hors réseau : résultat de l'essai GitHub recopié",
+          "le": "2026-12-28T00:07:13Z"
         }
       ],
       "contributeurs": [
         "claude"
       ],
       "porteur": "claude",
-      "relecture_depuis": "2026-12-27T23:43:01Z",
-      "relecteur": "codex",
-      "revue": {
-        "par": "codex",
-        "sha": "bc8047d13a81e556da6db72113cb49cf9d30a9c8",
-        "accepte": false,
-        "lien": "https://github.com/Viny005/ville-vivante/commit/db6d258da22b6f7c13be1c874d4fe18615e0a015"
-      }
+      "relecture_depuis": "2026-12-28T00:07:13Z",
+      "relecteur": "codex"
     },
     "T-018": {
       "titre": "Quartier populaire de Bépanda",
