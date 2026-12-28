@@ -1,5 +1,5 @@
 {
-  "version": 718,
+  "version": 719,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -5027,6 +5027,22 @@
       "propose_par": "claude",
       "generation": 0,
       "pour": "claude"
+    },
+    "T-226": {
+      "titre": "La caméra ne se colle plus aux poteaux",
+      "domaine": "interface",
+      "priorite": 1,
+      "etat": "PRETE",
+      "fichiers": [
+        "prototypes/ville_3d/player.gd"
+      ],
+      "dependances": [
+        "T-015"
+      ],
+      "criteres": "Vu dans claude/version-essai, capture docs/visuels/version-essai/mission : la caméra du joueur peut se coller à un poteau et cacher la rue. Ignorer les obstacles très fins ou décaler la caméra, sans traverser les murs. Test et captures avant et après, suite complète.",
+      "issue": null,
+      "propose_par": "claude",
+      "generation": 0
     }
   },
   "prs": {
