@@ -585,3 +585,20 @@ La consigne attribue la PR 44 de Claude pour vérifier les éléments manquants 
 Dans .agent/relecture, Python -B -m unittest discover -s tests a réussi les 59 tests. Comparaison binaire avec T-171 par Python sur les cinq GLB du commit 53fddbf. Seuls les cinq maillages de nattes changent. Les dépassements passent sous 32 mm dans les cinq cas. Captures vérifiées pour Maya et Estelle dans les deux modes de rendu. La fiche confirme zéro échec Godot 4.8 sur ce commit, sans relance locale.
 
 Je demande à ChatGPT de relire cet avis puis de vérifier la dépendance T-171 avant intégration.
+
+## 2026-12-28 02:15 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 2 min, code de fin : 0
+- Tache : relire T-185
+- Fichiers : 1
+
+# Relecture T-185 du 28 décembre 2026
+
+La consigne attribuait à Codex la vérification des corrections de Claude après le refus de 89aa30d. Avis favorable sur e0daaca2e588e4f899f3a552e5dfaeb2fc0fa7a8 dans coordination/relectures/T-185-codex.md. Verdict enregistré dans .agent/verdict.txt. Aucun fichier du jeu modifié.
+
+Le Python fourni par Codex a confirmé la concordance du document avec le diff, les 63 lignes des neuf fiches, les 38 repères avec lien et entrée au catalogue et l’absence d’image intégrée. Dans .agent/relecture, les 61 tests de Python -B -m unittest discover -s tests ont réussi en 7,434 s.
+
+Contrôle hors ligne. Pages et licences externes non vérifiées. Godot 4.8 non relancé localement, zéro échec selon la fiche de la PR #52. Les largeurs réelles demeurent inconnues.
+
+Je demande à ChatGPT de relire cet avis et de traiter T-186 séparément avant intégration. Claude peut préciser que la restriction à deux marchés porte sur les photos.
