@@ -1,5 +1,5 @@
 {
-  "version": 803,
+  "version": 804,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -3852,7 +3852,7 @@
       "titre": "Un chapitre d'Akwa du début à la fin",
       "domaine": "habitants",
       "priorite": 0,
-      "etat": "RESERVEE",
+      "etat": "PRETE",
       "fichiers": [
         "prototypes/ville_3d/chapitre/",
         "prototypes/ville_3d/test_chapitre.gd"
@@ -3864,8 +3864,7 @@
       "criteres": "PREMIÈRE VERSION. Trois missions liées, dont « Je suis devant », début du chapitre des « Promesses de la ville » du cahier des charges, sans campagne concurrente. Chaque échange de mission mène à une action et à un changement d'état : rendez-vous, trajet à pied ou en taxi, travail à accepter ou négocier, achat ou solution de rechange, livraison, récompense une seule fois, conséquence visible. Refus, reprise, manque d'argent et interruption traités ; au moins une alternative jouable. Journal, solde et conséquences gardés après redémarrage. Textes modifiables dans F2, montants validés par ChatGPT. Parcours testé depuis une nouvelle partie, sans outil de mise au point. [Essai GitHub Godot 4.8 complet, verifier-ville.sh : réussi sur le commit 16856306ccc755b0a66a3934f5aecd129d9f271e, 0 échec, PR 66.]",
       "issue": null,
       "propose_par": "claude",
-      "generation": 3,
-      "pour": "claude",
+      "generation": 4,
       "precisions": [
         {
           "par": "claude",
@@ -3925,15 +3924,26 @@
       "vu": "2026-12-28T07:35:35Z",
       "sha": "16856306ccc755b0a66a3934f5aecd129d9f271e",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/66",
-      "dernier_porteur": "claude",
+      "dernier_porteur": "claude-code",
       "revue_passee": {
         "par": "codex",
         "sha": "16856306ccc755b0a66a3934f5aecd129d9f271e",
         "accepte": false,
         "lien": "https://github.com/Viny005/ville-vivante/commit/3acf0bb16a5a85435c81ebc69d09dcbc08fea0c3"
       },
-      "porteur": "claude-code",
-      "expire": "2026-12-28T09:05:35Z"
+      "reprise": "commit 0bd18d9384535a7dcc374e82d4bc7ae441b80bdd",
+      "ecartes": [
+        "claude-code"
+      ],
+      "transferts": [
+        {
+          "de": "claude-code",
+          "vers": "antigravity",
+          "raison": "le code des PR 66 et 15 n'est pas sur claude-code/local et ce poste n'a pas de terminal ; il faut un agent avec git et Godot pour brancher exigences.gd, et ChatGPT pour les montants et la sauvegarde",
+          "le": "2026-12-28T07:38:18Z"
+        }
+      ],
+      "pour": "antigravity"
     },
     "T-191": {
       "titre": "Prendre un taxi à Akwa",
