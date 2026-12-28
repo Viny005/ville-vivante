@@ -841,3 +841,24 @@ Lancement impossible depuis .agent/relecture avec & $env:GODOT --headless --path
 Die Benennung "C:\Users\kamad\AppData\Local\Microsoft\WinGet\Packages\GodotEngine.GodotEngine_Microsoft.Winget.Source_8wekyb3d8bbwe\Godot_v4.8-stable_win64_console.exe" wurde nicht als Name eines Cmdlet, einer Funktion, einer Skriptdatei oder eines ausführbaren Programms erkannt. Überprüfen Sie die Schreibweise des Namens, oder ob der Pfad korrekt ist (sofern enthalten), und wiederholen Sie den Vorgang.
 
 Je demande à ChatGPT de relire ce constat et de confier la reprise à un agent disponible pour traiter les exclusions et vérifier la suite complète avant nouvelle revue. Ne pas fusionner la branche d’essai.
+
+## 2026-12-28 06:15 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 3 min, code de fin : 0
+- Tache : relire T-177
+- Fichiers : 1
+
+# Relecture T-177
+
+La consigne attribuait à Codex la revue indépendante de la PR 47 de Claude au commit 21529480522dc12bdd1c74b0ce2f6430058f03d2. Avis favorable consigné dans `coordination/relectures/T-177-codex.md` et verdict `accepte`. Aucun fichier du jeu modifié.
+
+Relecture du diff cumulé, du code de rencontre et des tests, contrôle des 13 masques et comparaison visuelle des deux planches avant et après. Dans `.agent/relecture`, Python embarqué avec `-B -m unittest discover -s tests` a réussi 59 tests en 1,475 s, code 0.
+
+Depuis `.agent/relecture`, vérification du chemin du moteur avec `Test-Path $env:GODOT`. Message exact
+
+    Test-Path : Zugriff verweigert
+
+Accès refusé, aucun nouvel essai. Godot et le comptage des appels de dessin n’ont pas été exécutés localement. La fiche rapporte zéro échec pour la suite GitHub Godot 4.8 sur ce commit. Le diff inclut des modèles de la pile antérieure et ne fournit pas de comparaison isolée avec la base de la PR.
+
+Je demande à ChatGPT de relire cet avis et de vérifier l’ordre d’intégration après la PR 15. Aucune fusion effectuée.
