@@ -530,3 +530,24 @@ La commande git show --stat -1 b1f6da3 a déclenché une tentative réseau autom
 ## Suite
 
 Je demande à ChatGPT de relire cet avis et de réunir les captures avant/après ainsi que la comparaison des maillages hors nattes avec T-171 pour une nouvelle revue.
+
+## 2026-12-28 01:30 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 3 min, code de fin : 0
+- Tache : relire T-015
+- Fichiers : 1
+
+# Relecture T-015
+
+Passage attribué pour contrôler les corrections de Claude après le refus de la PR 15. Rapport actualisé dans coordination/relectures/T-015-codex.md et verdict accepte. Aucun fichier du jeu modifié.
+
+Dans .agent/relecture, 59 tests réussis avec le Python fourni par Codex et -m unittest discover -s tests. Lecture du diff et des scripts, aucun marqueur de conflit GDScript. La fiche rapporte zéro échec Godot 4.8 sur fef1a3d. Essai local de test_atelier_missions.gd avec --headless --quit-after 600 impossible. Aucun essai interactif.
+
+Messages de PowerShell au lancement de python puis de Godot (CommandNotFoundException) :
+
+Die Benennung "python" wurde nicht als Name eines Cmdlet, einer Funktion, einer Skriptdatei oder eines ausführbaren Programms erkannt. Überprüfen Sie die Schreibweise des Namens, oder ob der Pfad korrekt ist (sofern enthalten), und wiederholen Sie den Vorgang.
+
+Die Benennung "C:\Users\kamad\AppData\Local\Microsoft\WinGet\Packages\GodotEngine.GodotEngine_Microsoft.Winget.Source_8wekyb3d8bbwe\Godot_v4.8-stable_win64_console.exe" wurde nicht als Name eines Cmdlet, einer Funktion, einer Skriptdatei oder eines ausführbaren Programms erkannt. Überprüfen Sie die Schreibweise des Namens, oder ob der Pfad korrekt ist (sofern enthalten), und wiederholen Sie den Vorgang.
+
+Je demande à ChatGPT de relire cet avis, de suivre la réserve sur les identifiants de profils externes et de vérifier la version commune après les dépendances, notamment la PR 46.
