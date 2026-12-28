@@ -1,5 +1,5 @@
 {
-  "version": 766,
+  "version": 767,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -53,7 +53,7 @@
         },
         "habitants": {
           "valides": 2,
-          "refuses": 4
+          "refuses": 5
         },
         "interface": {
           "valides": 1,
@@ -173,7 +173,7 @@
         "coordination": 2,
         "personnages": 2
       },
-      "vu": "2026-12-28T03:28:55Z",
+      "vu": "2026-12-28T04:19:17Z",
       "preuve": "https://github.com/Viny005/ville-vivante/commit/ad28da184f04464474df2087b2834d50755da648",
       "cadence_min": 60,
       "interdits": [
@@ -3820,7 +3820,7 @@
       "titre": "Un chapitre d'Akwa du début à la fin",
       "domaine": "habitants",
       "priorite": 0,
-      "etat": "EN_REVUE",
+      "etat": "RESERVEE",
       "fichiers": [
         "prototypes/ville_3d/chapitre/",
         "prototypes/ville_3d/test_chapitre.gd"
@@ -3890,11 +3890,18 @@
       ],
       "porteur": "claude",
       "branche": "claude/chapitre-akwa",
-      "vu": "2026-12-27T23:44:53Z",
+      "vu": "2026-12-28T04:19:17Z",
       "sha": "16856306ccc755b0a66a3934f5aecd129d9f271e",
       "relecture_depuis": "2026-12-28T04:05:36Z",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/66",
-      "relecteur": "codex"
+      "relecteur": "codex",
+      "revue": {
+        "par": "codex",
+        "sha": "16856306ccc755b0a66a3934f5aecd129d9f271e",
+        "accepte": false,
+        "lien": "https://github.com/Viny005/ville-vivante/commit/3acf0bb16a5a85435c81ebc69d09dcbc08fea0c3"
+      },
+      "expire": "2026-12-28T05:49:17Z"
     },
     "T-191": {
       "titre": "Prendre un taxi à Akwa",
