@@ -1005,3 +1005,62 @@ Python fourni avec Codex (python absent du PATH) : git apply --check puis applic
 Accès à Godot 4.8, contrôle Test-Path $env:GODOT : « Test-Path : Zugriff verweigert » (UnauthorizedAccessException). Aucun contournement. gd_check.py exige ce moteur et n’a pas été lancé. Ni compilation, ni test moteur, ni mesure de fluidité. Sources de la PR non revérifiées hors réseau. Exemples non présentés à Merveil.
 
 Prochaine étape pour ChatGPT en relecture : sur la PR 53, appliquer le patch avec git apply, lancer gd_check.py sur les trois scripts puis test_tenues.gd et la suite Godot 4.8. Vérifier visuellement les rencontres, comparer la fluidité et montrer les exemples à Merveil avant validation.
+
+## 2026-12-28 12:00 (Paris)
+
+- Declencheur : manuel
+- Duree : 6 min, code de fin : 0
+- Tache : realiser T-194
+- Fichiers : 1
+
+# T-194 — Reprise du refus de la PR 57
+
+Lot attribué à Codex. La branche 40419bf ne contient pas le marché et son rendu diverge. Pour préserver la PR et son historique, le correctif tools/marche/T-194.patch cible e89ef2020bbe768c8fda1fa43d12a767c9a69bae. Aucun changement actif du jeu sur cette branche.
+
+Le rendu et F2 partagent les dimensions et l’angle du chevalet. Le contrôle compare les projections de la distance sur les axes des deux boîtes parallèles. Tests ajoutés à 0, 40 et 50 cm et sur les trottoirs opposés. Inventaire par côté dans le guide. T-198 (3e920a6, §5) ne confirme aucun type de commerce. Les 19 étals et six panneaux gardent leurs positions fictives.
+
+## Vérifications sur copie temporaire
+
+- Python du runtime Codex, python absent du PATH. Après création du dossier docs manquant dans la copie, git apply --check et application --whitespace=error réussis, quatre fichiers comparés avec succès.
+- Godot 4.8.stable.official.6b1d9928d, gd_check.py --no-import sur les trois scripts modifiés, zéro erreur. Essai isolé de Affichage.coherence, défauts puis décalages de -1 à +1 m par pas de 10 cm des deux côtés, 43 contrôles réussis.
+- Import Godot arrêté à 88 %, timed out after 175.0 seconds. test_marche.gd -- --verify interrompu par --quit-after 300 sans bilan malgré le code 0. Modèles non importés dont bache_vivres, livres_occasion et foyer_braise. Passage non validé, aucune nouvelle capture. Suite complète non lancée.
+
+## Incidents
+
+Lecture de 683f32d:docs/LIEUX_AKWA.md par git show. Tentative automatique du clone partiel, connexion échouée. Téléchargements implicites désactivés pour la suite, aucune nouvelle tentative sur cet objet.
+
+    fatal: unable to access 'https://github.com/Viny005/ville-vivante.git/': Failed to connect to github.com port 443 after 53 ms: Could not connect to server
+    fatal: could not fetch 91d3cd66af658e641cf4fbd4d4c5fc7af8a7049e from promisor remote
+
+Messages de l’import Godot et de l’essai, sans contournement des restrictions.
+
+~~~
+ERROR: Cannot create file 'C:/Users/kamad/AppData/Local/Godot/editor_doc_cache-4.8.res'.
+ERROR: Cannot open directory 'C:/Users/kamad/AppData/Roaming/Godot/feature_profiles'.
+ERROR: Cannot save editor help cache (C:/Users/kamad/AppData/Local/Godot/editor_doc_cache-4.8.res).
+ERROR: Condition "p_image.is_null()" is true.
+ERROR: Could not create editor cache directory: C:/Users/kamad/AppData/Local/Godot
+ERROR: Could not create editor config directory: C:/Users/kamad/AppData/Roaming/Godot
+ERROR: Could not create editor data directory: C:/Users/kamad/AppData/Roaming/Godot
+ERROR: Could not open 'user://' directory: 'user://'.
+ERROR: Failed to read the root certificate store.
+
+ERROR: Failed to read the root certificate store.
+ERROR: Cannot open file 'res://.godot/imported/bache_vivres.glb-fdf3c3ddb91fad458fc65b1399defa36.scn'.
+ERROR: Failed loading resource: res://.godot/imported/bache_vivres.glb-fdf3c3ddb91fad458fc65b1399defa36.scn.
+ERROR: Failed loading resource: res://marche/modeles/bache_vivres.glb.
+SCRIPT ERROR: Attempt to call function 'instantiate' in base 'null instance' on a null instance.
+ERROR: Cannot open file 'res://.godot/imported/livres_occasion.glb-086eef04c36fff81a6196b8727977259.scn'.
+ERROR: Failed loading resource: res://.godot/imported/livres_occasion.glb-086eef04c36fff81a6196b8727977259.scn.
+ERROR: Failed loading resource: res://marche/modeles/livres_occasion.glb.
+SCRIPT ERROR: Attempt to call function 'instantiate' in base 'null instance' on a null instance.
+ERROR: Cannot open file 'res://.godot/imported/foyer_braise.glb-f1cdcfdc17b31344ac1831edaf62e83d.scn'.
+ERROR: Failed loading resource: res://.godot/imported/foyer_braise.glb-f1cdcfdc17b31344ac1831edaf62e83d.scn.
+ERROR: Failed loading resource: res://marche/modeles/foyer_braise.glb.
+SCRIPT ERROR: Attempt to call function 'instantiate' in base 'null instance' on a null instance.
+SCRIPT ERROR: Cannot call method 'find_children' on a null value.
+~~~
+
+## Suite
+
+Relecture demandée à ChatGPT. Appliquer le patch à la racine de la PR 57 avec git apply tools/marche/T-194.patch. Compléter T-198 avec les activités sourcées, rapprocher les positions et documenter les exceptions. Sur projet importé, relancer test_marche.gd, vérifier les passages, refaire les captures avec marche/capturer.gd puis lancer la suite complète.

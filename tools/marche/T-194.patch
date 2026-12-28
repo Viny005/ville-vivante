@@ -1,0 +1,100 @@
+--- a/prototypes/ville_3d/reglages/marche.gd
++++ b/prototypes/ville_3d/reglages/marche.gd
+@@ -16,6 +16,9 @@
+ 	"beignets":[-1.095,1.055],"braise_plantain":[-.93,1.17]}
+ ## Vide à garder entre deux étals.
+ const ECART := .3
++## Collision commune au rendu et au contrôle F2.
++const TAILLE_CHEVALET := Vector3(.8,.9,.4)
++const ANGLE_CHEVALET := .22
+ ## Ces étals restent en place, fermés, en dehors des horaires.
+ const FIXES := ["kiosque_monisawa"]
+ ## Mobilier déjà présent : [position le long de la rue, demi-largeur].
+@@ -101,7 +104,18 @@
+ 			var ensemble: bool = a.ouverture<e.fermeture and e.ouverture<a.fermeture
+ 			if se_touchent(a,e) and (ensemble or a.genre in FIXES or e.genre in FIXES):
+ 				return "%s et %s se gênent : éloigne l'un des deux étals." % [a.nom,e.nom]
+-	for p in v.marche_panneaux:
++	var panneaux: Array = v.marche_panneaux
++	for i in panneaux.size():
++		var p: Dictionary = panneaux[i]
++		if p.pose=="chevalet":
++			for j in i:
++				var autre: Dictionary = panneaux[j]
++				if autre.pose!="chevalet" or autre.cote!=p.cote:
++					continue
++				# Deux boîtes parallèles, décalées uniquement le long de la rue.
++				var dz := absf(p.z-autre.z)
++				if dz*cos(ANGLE_CHEVALET)<TAILLE_CHEVALET.z and dz*sin(ANGLE_CHEVALET)<TAILLE_CHEVALET.x:
++					return "Éloigne les chevalets « %s » et « %s »." % [PANNEAUX[autre.modele],PANNEAUX[p.modele]]
+ 		if p.modele=="defense" and p.pose=="chevalet":
+ 			return "L'enseigne « Défense d'uriner » se fixe au mur."
+ 		if p.modele in ["beignets","poisson"] and p.pose=="mural":
+--- a/prototypes/ville_3d/marche/marche.gd
++++ b/prototypes/ville_3d/marche/marche.gd
+@@ -171,11 +171,11 @@
+ 		maille.transform = Transform3D(Basis(Vector3.UP,-cote*PI*.5),Vector3(cote*x,1.55,p.z))
+ 	else:
+ 		# Chevalet tourné vers les passants des deux sens, près de la façade.
+-		maille.transform = Transform3D(Basis(Vector3.UP,-cote*.22),Vector3(cote*8.7,SOL,p.z))
++		maille.transform = Transform3D(Basis(Vector3.UP,-cote*Reglages.ANGLE_CHEVALET),Vector3(cote*8.7,SOL,p.z))
+ 		var corps := StaticBody3D.new()
+ 		var forme := CollisionShape3D.new()
+ 		forme.shape = BoxShape3D.new()
+-		forme.shape.size = Vector3(.8,.9,.4)
++		forme.shape.size = Reglages.TAILLE_CHEVALET
+ 		forme.position.y = .45
+ 		corps.add_child(forme)
+ 		maille.add_child(corps)
+--- a/prototypes/ville_3d/test_marche.gd
++++ b/prototypes/ville_3d/test_marche.gd
+@@ -79,11 +79,19 @@
+ 	for faux: Array in [["place d'un arbre",func(p): p.marche_etals[4].z = -2.0],
+ 			["vendeurs l'un dans l'autre",func(p): p.marche_etals[0].z = 16.6; p.marche_etals[3].z = 14.0],
+ 			["place d'un kiosque fermé",func(p): p.marche_etals[2].z = p.marche_etals[0].z; p.marche_etals[2].ouverture = 1140],["deux étals superposés",func(p): p.marche_etals[1].z = p.marche_etals[0].z+1.0],
++			["chevalets superposés",func(p): p.marche_panneaux[2].cote = "droite"; p.marche_panneaux[2].z = .6],
++			["chevalets inclinés à 40 cm",func(p): p.marche_panneaux[2].cote = "droite"; p.marche_panneaux[2].z = 1.0],
+ 			["départ avant installation",func(p): p.marche_etals[0].fermeture = 60],["interdiction sur chevalet",func(p): p.marche_panneaux[5].pose = "chevalet"]]:
+ 		var p := Affichage.defaults()
+ 		faux[1].call(p)
+ 		check(not Affichage.coherence(p).is_empty(),"refusé : "+faux[0])
+ 
++	var voisins := Affichage.defaults()
++	voisins.marche_panneaux[2].z = .6
++	check(Affichage.coherence(voisins).is_empty(),"chevalets en face sur deux trottoirs")
++	voisins.marche_panneaux[2].cote = "droite"
++	voisins.marche_panneaux[2].z = 1.1
++	check(Affichage.coherence(voisins).is_empty(),"chevalets séparés de 50 cm")
+ 	var monde = load("res://main.tscn").instantiate()
+ 	root.add_child(monde)
+ 	await process_frame
+--- a/docs/MARCHE_AKWA.md
++++ b/docs/MARCHE_AKWA.md
+@@ -1,7 +1,26 @@
+ # Marché de rue d'Akwa (T-194)
+ 
+ La rue d'Akwa a maintenant des étals, des vendeuses, des vendeurs et des enseignes peintes.
+-**Tous les commerces, noms et emplacements sont fictifs.** Le relevé des vrais types de lieux (T-198) manque encore : les emplacements se changent dans F2.
++**Tous les commerces, noms et emplacements sont fictifs.** Les emplacements se changent dans F2.
++Sur un même trottoir, laisser au moins 50 cm entre les centres de deux chevalets
++au pas de 10 cm de l’éditeur. À 40 cm, leurs volumes inclinés se recoupent encore.
++
++## Implantation provisoire et relevé T-198
++
++La section 5 de `docs/LIEUX_AKWA.md` (version Git `3e920a6`) situe Z0 sur
++l’avenue King Akwa entre les rues Castelnau et Boué de Lapeyrère. Elle décrit
++les bâtiments au nord-ouest et au sud-est sans établir leur activité.
++Les côtés du décor sont relatifs à la rue jouable. Leur orientation géographique reste à confirmer.
++
++| Côté F2 | Bord de chaussée | Façade |
++| --- | --- | --- |
++| Droite | Fruits (2), téléphonie, kiosque, arachides | Vivres, tomates, friperie, arachides, beignets, livres |
++| Gauche | Fruits (2), kiosque, téléphonie | Plantain braisé, friperie, vivres, tomates |
++
++Ces 19 étals et les six panneaux restent des exceptions fictives. Les photos
++documentent leur apparence. Pour réviser les positions, associer chaque activité
++confirmée à son côté et à ses repères dans le relevé, puis vérifier les trajets
++avec `test_marche.gd` et refaire les vues avec `marche/capturer.gd`.
+ 
+ ![Le marché dans le jeu](visuels/marche-akwa.jpg)
+ 
