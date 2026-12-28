@@ -1,5 +1,5 @@
 {
-  "version": 717,
+  "version": 718,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -4986,7 +4986,7 @@
       "titre": "Version d'essai réunie avec tous les lots en attente",
       "domaine": "tests",
       "priorite": 0,
-      "etat": "RESERVEE",
+      "etat": "EN_REVUE",
       "fichiers": [
         "docs/VERSION_ESSAI.md"
       ],
@@ -5003,8 +5003,11 @@
       ],
       "porteur": "claude",
       "branche": "claude/version-essai",
-      "expire": "2026-12-28T01:16:37Z",
-      "vu": "2026-12-27T23:46:37Z"
+      "vu": "2026-12-28T00:19:46Z",
+      "sha": "6d1f30d51fdd9dc5bdcc8b09e819540f48f0fd39",
+      "relecture_depuis": "2026-12-28T00:19:46Z",
+      "preuve": "https://github.com/Viny005/ville-vivante/commit/6d1f30d51fdd9dc5bdcc8b09e819540f48f0fd39",
+      "relecteur": "chatgpt"
     },
     "T-225": {
       "titre": "Refaire les figures éloignées des vendeurs et des clients",
