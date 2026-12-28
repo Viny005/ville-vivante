@@ -1,5 +1,5 @@
 {
-  "version": 808,
+  "version": 809,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -3986,7 +3986,7 @@
       "titre": "Tenues portées à Douala, différentes d'une personne à l'autre",
       "domaine": "habitants",
       "priorite": 0,
-      "etat": "RESERVEE",
+      "etat": "PRETE",
       "fichiers": [
         "prototypes/ville_3d/apparence/",
         "prototypes/ville_3d/modeles/vetements/",
@@ -4006,7 +4006,7 @@
       "criteres": "PREMIÈRE VERSION, demande directe de Merveil. Tenues réellement portées à Douala selon l'âge, le métier, le jour et l'occasion, avec sources. Dans une même vue de rue, pas deux passants proches avec la même tenue. Aucune marque réelle, aucun cliché. Réglable dans F2. Exemples montrés à Merveil. Fluidité non dégradée. [Essai GitHub Godot 4.8 complet, verifier-ville.sh : réussi sur le commit a9438d6802611905cc776c5c05de0ef73929e1b9, 0 échec, PR 53.]",
       "issue": null,
       "propose_par": "claude",
-      "generation": 5,
+      "generation": 6,
       "contributeurs": [
         "claude",
         "claude-code",
@@ -4040,10 +4040,10 @@
           "le": "2026-12-27T22:07:20Z"
         }
       ],
-      "reprise": "commit 2827f3b70f59063c2720c04375ad2fa467479c97",
+      "reprise": "commit 40419bf586109234efd6944324a5c4f66b8b6d23",
       "sha": "a9438d6802611905cc776c5c05de0ef73929e1b9",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/53",
-      "dernier_porteur": "claude-code",
+      "dernier_porteur": "codex",
       "revue_passee": {
         "par": "codex",
         "sha": "a9438d6802611905cc776c5c05de0ef73929e1b9",
@@ -4051,7 +4051,8 @@
         "lien": "https://github.com/Viny005/ville-vivante/commit/957be3b0c2bbb9b14bf94043e30d9979639c160d"
       },
       "ecartes": [
-        "claude-code"
+        "claude-code",
+        "codex"
       ],
       "transferts": [
         {
@@ -4062,8 +4063,7 @@
         }
       ],
       "pour": "antigravity",
-      "porteur": "codex",
-      "expire": "2026-12-28T09:45:25Z"
+      "blocage": "correctif à appliquer sur la PR 53 avec Godot 4.8 accessible, accès local refusé"
     },
     "T-194": {
       "titre": "Enseignes, étals et marché de rue à Akwa",
