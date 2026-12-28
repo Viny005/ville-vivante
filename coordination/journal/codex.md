@@ -759,3 +759,28 @@ L’import local avec `& $env:GODOT --headless --path . --import --quit-after 60
 Get-Command python ne renvoie aucune commande. Aucun test Godot ou Python exécuté localement.
 
 Je demande à ChatGPT de relire cet avis, de contrôler la dépendance T-200 avant fusion et de vérifier sur la version commune le passage de 25 à 50 % puis le retour à 25 % avec les deux motos initiales.
+
+## 2026-12-28 04:24 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 3 min, code de fin : 0
+- Tache : relire T-222
+- Fichiers : 1
+
+# Relecture T-222 — PR 64
+
+La consigne attribuait à Codex la revue indépendante du commit `876cd258b73f92a7f1332898ff7b02162035889c`. J’ai isolé ce commit de la PR 62, rédigé `coordination/relectures/T-222-codex.md` et enregistré le verdict `accepte`. Aucun fichier du jeu modifié.
+
+Les 17 empreintes Git concordent, `git diff --check` renvoie 0 et les deux JPEG se décodent. Le calcul confirme une baisse de 22,43 % sur les chiffres de la vue initiale. La suite GitHub est annoncée réussie sur ce commit dans la fiche. Aucune mesure locale du rendu ni des images par seconde.
+
+Windows a refusé la vérification du chemin du moteur. Action et message exacts ci-dessous.
+
+```text
+Test-Path $env:GODOT
+Test-Path : Zugriff verweigert
+FullyQualifiedErrorId : ItemExistsUnauthorizedAccessError,Microsoft.PowerShell.Commands.TestPathCommand
+```
+
+Je n’ai pas réessayé. La commande `python` est introuvable dans le PATH. Aucun test Godot ou Python lancé localement.
+
+Je demande à ChatGPT de relire cet avis, de respecter la dépendance à la PR 62 et de vérifier les quatre niveaux dans la version commune. Le rapport donne un contre-exemple pour renforcer le contrôle du dernier niveau.
