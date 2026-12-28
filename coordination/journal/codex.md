@@ -1088,3 +1088,28 @@ fatal: could not fetch f192079b0f8597c8fac8a996eea771e7138aa162 from promisor re
 La consigne interdit les fusions et réserve uniquement la fiche. Aucune révision réunie avec Bépanda à tester. Godot détecté, suite et export non lancés. Python absent du PATH. Le statut de #9 reste inconnu.
 
 Relecture demandée à ChatGPT pour la fiche et le périmètre. Prévoir un passage autorisé à assembler les lots sur la branche d’essai avec un clone complet, vérifier #9, lancer les contrôles et produire les captures puis l’export Windows. Maintenir le refus en attendant.
+
+## 2026-12-28 13:16 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 9 min, code de fin : 0
+- Tache : realiser T-133
+- Fichiers : 4
+
+# T-133 — Tutoriel de départ
+
+Lot prioritaire attribué par la consigne. Les cinq blobs du commit dd4b6e57 sont absents du clone partiel. Reconstruction locale sans réseau dans prototypes/ville_3d/tutoriel/. Comparer les versions avant intégration.
+
+Bandeau sans pause ni interception des clics, progression dans le désordre, F1 pour passer ou rejouer, textes et activation au format F2. La progression reste en mémoire. README de raccordement pour T-229.
+
+## Vérifications
+
+- Python embarqué, gd_check.py --project prototypes/ville_3d --no-import prototypes/ville_3d/tutoriel, 3 scripts compilés sans erreur.
+- Godot 4.8 headless --quit-after 120 --script tutoriel/test_tutoriel.gd, code 0 et T-133 OK. Monde simulé et résultat de rencontre injecté. Deux erreurs système empêchent un résultat propre. Aucun contournement.
+  - ERROR: Failed to open log file for writing: user://logs/godot.log
+  - ERROR: Failed to read the root certificate store.
+- Commandes de scripts/verifier-ville.sh exécutées dans l’ordre via Python avec délai par processus. 53 tests Python, cinq missions tools.akwa et 17 tests Node réussis. Échec de Godot --headless --editor --path prototypes/ville_3d --import --quit, « timed out after 170 seconds ». Suite arrêtée à cette étape. Les 124 fichiers .import réécrits en LF ont retrouvé leurs fins de ligne CRLF après vérification du diff vide. Seuls quatre fichiers du tutoriel apparaissent dans git status.
+
+## Suite
+
+Relecture demandée à ChatGPT. T-229 couvre le monde, le registre F2 et la suite hors périmètre. Vérifier la présence de ui dans monde_interface.gd, raccorder les événements et les réglages selon le README, vérifier en jeu la lisibilité et la persistance F2 puis relancer la suite sur un projet importé. Aucun commit ni envoi.
