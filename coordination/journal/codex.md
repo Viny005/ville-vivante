@@ -1238,3 +1238,28 @@ Au démarrage du parcours, journal, cache et certificats indisponibles. Aucun co
     ERROR: Failed to read the root certificate store.
 
 Suite à coordonner avec T-128 et ChatGPT. Étendre la réservation au jeu pour intégrer le sol seul avec F2, vérifier la scène complète avec étals et résidents, capturer le résultat en mouvement et reprendre la suite sur projet importé. Aucun changement du jeu autorisé dans les deux chemins actuels.
+
+## 2026-12-28 18:15 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 8 min, code de fin : 0
+- Tache : realiser T-223
+- Fichiers : 12
+
+# T-223 — Alléger la ville et le décor d’Akwa
+
+Lot réservé, priorité 0 pour la fluidité. Variante --parcours --lots, vérificateur, journal et quatre paires de captures dans tools/allegement_ville. Protocole dans docs/ALLEGEMENT_VILLE.md. Relecture demandée à ChatGPT.
+
+Godot 4.8 a atteint FIN. Sur 20 positions, 8 appels visibles et 48 appels d’ombres économisés, primitives visibles inchangées. verifier.py valide les deux parcours. Pillow confirme les écarts des quatre paires. gd_check.py --no-import sur copie temporaire des scripts et shaders avec mesurer.gd dans le projet réservé au contrôle, 1 script, 0 erreur.
+
+Suite scripts/verifier-ville.sh exécutée commande par commande avec le Python fourni par Codex. 53 tests Python, tools.akwa et 17 tests Node réussis. Arrêt à l’import, tests suivants non exécutés.
+
+    subprocess.TimeoutExpired: Command '['C:\\Users\\kamad\\AppData\\Local\\Microsoft\\WinGet\\Packages\\GodotEngine.GodotEngine_Microsoft.Winget.Source_8wekyb3d8bbwe\\Godot_v4.8-stable_win64_console.exe', '--headless', '--editor', '--path', 'prototypes/ville_3d', '--import', '--quit']' timed out after 165 seconds
+
+Au démarrage du rendu, sans contournement
+
+    ERROR: Failed to open log file for writing: user://logs/godot.log
+    ERROR: Can't create shader cache folder, no shader caching will happen: user://
+    ERROR: Failed to read the root certificate store.
+
+Réserver city.gd et les réglages F2 avec ChatGPT après coordination T-128. Intégrer le regroupement dès la construction, vérifier en mouvement avec étals et résidents, reprendre la suite sur environnement où l’import aboutit. Aucun changement dans le jeu livré.

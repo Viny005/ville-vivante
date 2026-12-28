@@ -36,6 +36,7 @@ class Ville extends "res://city.gd":
 		super._finish_batches()
 		for i in cles.size():
 			get_child(debut+i).set_meta("groupes",etiquettes[cles[i]])
+			get_child(debut+i).set_meta("lot",cles[i])
 
 var ville := Ville.new()
 var pietons := preload("res://pedestrians.gd").new()
@@ -104,7 +105,7 @@ func alleger(arbres := true) -> void:
 			retires += 1
 	print("emetteurs retires ",retires)
 
-func relever(nom: String, capture := false) -> void:
+func relever(nom: String, capture := false, fichier_png := "") -> void:
 	for i in 6:
 		await RenderingServer.frame_post_draw
 	var appels := root.get_render_info(Viewport.RENDER_INFO_TYPE_VISIBLE,Viewport.RENDER_INFO_DRAW_CALLS_IN_FRAME)
@@ -112,7 +113,8 @@ func relever(nom: String, capture := false) -> void:
 	var primitives := root.get_render_info(Viewport.RENDER_INFO_TYPE_VISIBLE,Viewport.RENDER_INFO_PRIMITIVES_IN_FRAME)
 	print(nom," ",appels," ",ombre," ",primitives)
 	if capture:
-		var fichier: String = get_script().resource_path.get_base_dir().path_join(nom+".png")
+		var base := nom if fichier_png.is_empty() else fichier_png
+		var fichier: String = get_script().resource_path.get_base_dir().path_join(base+".png")
 		if root.get_texture().get_image().save_png(fichier)!=OK:
 			push_error(fichier)
 			quit(1)
@@ -135,7 +137,40 @@ func comparer(reference: Image) -> void:
 				pixels += 1
 	print("pixels ",pixels," max ",maximum)
 
-func parcours() -> void:
+func fusionner_sol() -> Array:
+	var sources := []
+	var total := 0
+	for n in groupes["sol"]:
+		var cle: String = n.get_meta("lot","")
+		if cle.begins_with("cube:") and cle.ends_with(":solid"):
+			sources.append(n)
+			total += n.multimesh.instance_count
+	var multi := MultiMesh.new()
+	multi.transform_format = MultiMesh.TRANSFORM_3D
+	multi.use_colors = true
+	multi.instance_count = total
+	var materiau := StandardMaterial3D.new()
+	materiau.roughness = 0.88
+	materiau.vertex_color_use_as_albedo = true
+	var cube := BoxMesh.new()
+	cube.material = materiau
+	multi.mesh = cube
+	var index := 0
+	for n in sources:
+		var original: MultiMesh = n.multimesh
+		var couleur: Color = original.mesh.material.albedo_color.srgb_to_linear()
+		for i in original.instance_count:
+			multi.set_instance_transform(index,original.get_instance_transform(i))
+			multi.set_instance_color(index,couleur)
+			index += 1
+		n.hide()
+	var lot := MultiMeshInstance3D.new()
+	lot.multimesh = multi
+	lot.cast_shadow = OFF
+	ville.add_child(lot)
+	return [lot,sources]
+
+func parcours(lots: bool) -> void:
 	for angle in [-48,-12]:
 		soleil.rotation_degrees.x = angle
 		for i in VUES.size():
@@ -143,14 +178,25 @@ func parcours() -> void:
 			for pas in range(-2,3):
 				camera.position = VUES[i] - camera.basis.z * pas * 2.0
 				print("vue ",i," angle ",angle," avance ",pas*2)
-				await relever("reference")
+				var suffixe := str(i)+"_"+str(-angle)
+				var capture := lots and pas == 0
+				await relever("reference",capture,"origine_"+suffixe)
 				var reference := root.get_texture().get_image()
 				await relever("temoin")
 				comparer(reference)
-				for arbres in [false,true]:
+				for arbres in ([false] if lots else [false,true]):
 					alleger(arbres)
 					await relever("sol_arbres" if arbres else "sol")
 					comparer(reference)
+					restaurer()
+				if lots:
+					alleger(false)
+					var fusion := fusionner_sol()
+					await relever("lots",capture,"lots_"+suffixe)
+					comparer(reference)
+					fusion[0].free()
+					for n in fusion[1]:
+						n.show()
 					restaurer()
 
 func mesurer() -> void:
@@ -178,7 +224,7 @@ func mesurer() -> void:
 			push_error("Le parcours exige un affichage.")
 			quit(1)
 			return
-		await parcours()
+		await parcours(OS.get_cmdline_user_args().has("--lots"))
 		print("FIN")
 		quit()
 		return

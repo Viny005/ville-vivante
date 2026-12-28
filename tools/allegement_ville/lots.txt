@@ -1,0 +1,211 @@
+ERROR: Failed to open log file for writing: user://logs/godot.log
+   at: rotate_file (core/io/logger.cpp:164)
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+Vulkan 1.4.323 - Forward+ - Using Device #0: Intel - Intel(R) Iris(R) Xe Graphics
+ERROR: Can't create shader cache folder, no shader caching will happen: user://
+   at: RendererCompositorRD (servers/rendering/renderer_rd/renderer_compositor_rd.cpp:338)
+
+ERROR: Failed to read the root certificate store.
+   at: get_system_ca_certificates (platform/windows/os_windows.cpp:2647)
+triangles {"arbres":477280,"cables":432,"facades":128510,"mobilier":2304,"pietons":614272,"sol":6300}
+vue 0 angle -48 avance -4
+reference 245 659 269118
+temoin 245 659 269118
+pixels 0 max 6
+emetteurs retires 12
+sol 245 611 269118
+pixels 2 max 15
+emetteurs retires 12
+lots 237 611 269118
+pixels 2 max 15
+vue 0 angle -48 avance -2
+reference 239 674 242108
+temoin 239 674 242108
+pixels 0 max 5
+emetteurs retires 12
+sol 239 626 242108
+pixels 0 max 5
+emetteurs retires 12
+lots 231 626 242108
+pixels 0 max 5
+vue 0 angle -48 avance 0
+reference 230 642 235244
+temoin 230 642 235244
+pixels 11 max 14
+emetteurs retires 12
+sol 230 594 235244
+pixels 8 max 14
+emetteurs retires 12
+lots 222 594 235244
+pixels 29 max 14
+vue 0 angle -48 avance 2
+reference 230 695 254610
+temoin 230 695 254610
+pixels 0 max 8
+emetteurs retires 12
+sol 230 647 254610
+pixels 0 max 8
+emetteurs retires 12
+lots 222 647 254610
+pixels 0 max 8
+vue 0 angle -48 avance 4
+reference 229 688 271506
+temoin 229 688 271506
+pixels 3 max 11
+emetteurs retires 12
+sol 229 640 271506
+pixels 6 max 12
+emetteurs retires 12
+lots 221 640 271506
+pixels 11 max 13
+vue 1 angle -48 avance -4
+reference 442 797 402488
+temoin 442 797 402488
+pixels 0 max 8
+emetteurs retires 12
+sol 442 749 402488
+pixels 0 max 8
+emetteurs retires 12
+lots 434 749 402488
+pixels 0 max 3
+vue 1 angle -48 avance -2
+reference 419 820 410704
+temoin 419 820 410704
+pixels 0 max 4
+emetteurs retires 12
+sol 419 772 410704
+pixels 3 max 26
+emetteurs retires 12
+lots 411 772 410704
+pixels 4 max 26
+vue 1 angle -48 avance 0
+reference 426 818 374292
+temoin 426 818 374292
+pixels 10 max 13
+emetteurs retires 12
+sol 426 770 374292
+pixels 11 max 13
+emetteurs retires 12
+lots 418 770 374292
+pixels 16 max 14
+vue 1 angle -48 avance 2
+reference 415 816 336152
+temoin 415 816 336152
+pixels 1 max 15
+emetteurs retires 12
+sol 415 768 336152
+pixels 5 max 16
+emetteurs retires 12
+lots 407 768 336152
+pixels 5 max 16
+vue 1 angle -48 avance 4
+reference 411 817 338912
+temoin 411 817 338912
+pixels 4 max 13
+emetteurs retires 12
+sol 411 769 338912
+pixels 0 max 9
+emetteurs retires 12
+lots 403 769 338912
+pixels 1 max 11
+vue 0 angle -12 avance -4
+reference 245 1306 269118
+temoin 245 1306 269118
+pixels 2 max 14
+emetteurs retires 12
+sol 245 1258 269118
+pixels 0 max 8
+emetteurs retires 12
+lots 237 1258 269118
+pixels 0 max 9
+vue 0 angle -12 avance -2
+reference 239 1310 242108
+temoin 239 1310 242108
+pixels 0 max 9
+emetteurs retires 12
+sol 239 1262 242108
+pixels 0 max 6
+emetteurs retires 12
+lots 231 1262 242108
+pixels 0 max 9
+vue 0 angle -12 avance 0
+reference 230 1281 235244
+temoin 230 1281 235244
+pixels 12 max 16
+emetteurs retires 12
+sol 230 1233 235244
+pixels 10 max 16
+emetteurs retires 12
+lots 222 1233 235244
+pixels 16 max 16
+vue 0 angle -12 avance 2
+reference 230 1294 254610
+temoin 230 1294 254610
+pixels 0 max 4
+emetteurs retires 12
+sol 230 1246 254610
+pixels 0 max 3
+emetteurs retires 12
+lots 222 1246 254610
+pixels 0 max 4
+vue 0 angle -12 avance 4
+reference 229 1260 271506
+temoin 229 1260 271506
+pixels 10 max 16
+emetteurs retires 12
+sol 229 1212 271506
+pixels 4 max 27
+emetteurs retires 12
+lots 221 1212 271506
+pixels 0 max 6
+vue 1 angle -12 avance -4
+reference 442 961 402488
+temoin 442 961 402488
+pixels 5 max 67
+emetteurs retires 12
+sol 442 913 402488
+pixels 4 max 40
+emetteurs retires 12
+lots 434 913 402488
+pixels 2 max 23
+vue 1 angle -12 avance -2
+reference 419 978 410704
+temoin 419 978 410704
+pixels 0 max 2
+emetteurs retires 12
+sol 419 930 410704
+pixels 0 max 2
+emetteurs retires 12
+lots 411 930 410704
+pixels 1 max 22
+vue 1 angle -12 avance 0
+reference 426 987 374292
+temoin 426 987 374292
+pixels 14 max 67
+emetteurs retires 12
+sol 426 939 374292
+pixels 19 max 67
+emetteurs retires 12
+lots 418 939 374292
+pixels 11 max 67
+vue 1 angle -12 avance 2
+reference 415 972 336152
+temoin 415 972 336152
+pixels 0 max 4
+emetteurs retires 12
+sol 415 924 336152
+pixels 0 max 4
+emetteurs retires 12
+lots 407 924 336152
+pixels 4 max 39
+vue 1 angle -12 avance 4
+reference 411 972 338912
+temoin 411 972 338912
+pixels 7 max 66
+emetteurs retires 12
+sol 411 924 338912
+pixels 0 max 7
+emetteurs retires 12
+lots 403 924 338912
+pixels 10 max 67
+FIN
