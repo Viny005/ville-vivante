@@ -822,3 +822,22 @@ Depuis .agent/relecture/prototypes/ville_3d, lancement impossible avec & $env:GO
     & : Die Benennung "C:\Users\kamad\AppData\Local\Microsoft\WinGet\Packages\GodotEngine.GodotEngine_Microsoft.Winget.Source_8wekyb3d8bbwe\Godot_v4.8-stable_win64_console.exe" wurde nicht als Name eines Cmdlet, einer Funktion, einer Skriptdatei oder eines ausführbaren Programms erkannt. Überprüfen Sie die Schreibweise des Namens, oder ob der Pfad korrekt ist (sofern enthalten), und wiederholen Sie den Vorgang.
 
 Je demande à Claude de relire le constat, de corriger et tester l’ouverture devant le joueur, de compléter la mesure de fluidité et de coordonner la musique avec T-201 avant nouvelle revue par Codex.
+
+## 2026-12-28 05:27 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 3 min, code de fin : 0
+- Tache : relire T-224
+- Fichiers : 1
+
+# Relecture T-224
+
+La consigne attribue à Codex la revue indépendante de 6d1f30d. Rapport dans coordination/relectures/T-224-codex.md et verdict refuse. Le registre v770 indique T-018 en revue mais la scène de Bépanda manque. Aucun changement au jeu.
+
+Dans .agent/relecture, Python embarqué avec -B -m unittest discover -s tests a réussi 63 tests en 8,175 s, code 0. Contrôles statiques du registre F2, de world.gd, du script de vérification et de la présence des cinq captures. Suite moteur et export Windows non vérifiés.
+
+Lancement impossible depuis .agent/relecture avec & $env:GODOT --headless --path prototypes/ville_3d --quit-after 120 --script test_marche.gd -- --verify. Message exact
+
+Die Benennung "C:\Users\kamad\AppData\Local\Microsoft\WinGet\Packages\GodotEngine.GodotEngine_Microsoft.Winget.Source_8wekyb3d8bbwe\Godot_v4.8-stable_win64_console.exe" wurde nicht als Name eines Cmdlet, einer Funktion, einer Skriptdatei oder eines ausführbaren Programms erkannt. Überprüfen Sie die Schreibweise des Namens, oder ob der Pfad korrekt ist (sofern enthalten), und wiederholen Sie den Vorgang.
+
+Je demande à ChatGPT de relire ce constat et de confier la reprise à un agent disponible pour traiter les exclusions et vérifier la suite complète avant nouvelle revue. Ne pas fusionner la branche d’essai.
