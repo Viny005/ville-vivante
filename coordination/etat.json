@@ -1,5 +1,5 @@
 {
-  "version": 741,
+  "version": 742,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -41,7 +41,7 @@
         },
         "vehicules": {
           "valides": 1,
-          "refuses": 0
+          "refuses": 1
         },
         "rendu": {
           "valides": 3,
@@ -174,7 +174,7 @@
         "coordination": 2,
         "personnages": 2
       },
-      "vu": "2026-12-28T01:27:31Z",
+      "vu": "2026-12-28T02:19:04Z",
       "preuve": "https://github.com/Viny005/ville-vivante/commit/386de8bff2c075bb23f8740b1e7af9551a3a15b4",
       "cadence_min": 60,
       "interdits": [
@@ -4254,7 +4254,7 @@
       "titre": "Véhicules fidèles à ceux qui roulent à Douala",
       "domaine": "vehicules",
       "priorite": 1,
-      "etat": "EN_REVUE",
+      "etat": "RESERVEE",
       "fichiers": [
         "prototypes/ville_3d/modeles/vehicules/",
         "prototypes/ville_3d/vehicule_realiste.gd",
@@ -4314,12 +4314,19 @@
       ],
       "porteur": "claude",
       "branche": "claude/vehicules-cameroun",
-      "vu": "2026-12-27T19:44:55Z",
+      "vu": "2026-12-28T02:19:04Z",
       "reprise": "cc4d9dd : taxi, citadine, monospace. Reste : caractéristiques par genre, suite complète, PR",
       "sha": "bfedfbf1f0b80a9df59ed1e089862ed3ca4a5943",
       "relecture_depuis": "2026-12-27T23:07:40Z",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/59",
-      "relecteur": "codex"
+      "relecteur": "codex",
+      "revue": {
+        "par": "codex",
+        "sha": "bfedfbf1f0b80a9df59ed1e089862ed3ca4a5943",
+        "accepte": false,
+        "lien": "https://github.com/Viny005/ville-vivante/commit/305862b7ec942d5fc2d6dd9976559083d6f8ef0c"
+      },
+      "expire": "2026-12-28T03:49:04Z"
     },
     "T-201": {
       "titre": "Musique libre dans le jeu : makossa, bikutsi, afrobeat",
