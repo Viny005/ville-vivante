@@ -1,5 +1,5 @@
 {
-  "version": 795,
+  "version": 796,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -4055,7 +4055,7 @@
       "titre": "Enseignes, étals et marché de rue à Akwa",
       "domaine": "architecture",
       "priorite": 0,
-      "etat": "RESERVEE",
+      "etat": "PRETE",
       "fichiers": [
         "prototypes/ville_3d/marche/",
         "prototypes/ville_3d/test_marche.gd",
@@ -4071,7 +4071,7 @@
       "criteres": "PREMIÈRE VERSION, demande directe de Merveil. Enseignes peintes originales et variées, étals, parasols, vendeurs et marchandises crédibles dans l'îlot Z0, d'après des photos datées et sous licence notée. Types de commerces placés selon le relevé T-198, lieux fictifs indiqués comme tels. Passage à pied libre. Aucune marque réelle. Réglable dans F2. Test et captures réelles du moteur. [Essai GitHub Godot 4.8 complet, verifier-ville.sh : réussi sur le commit e89ef2020bbe768c8fda1fa43d12a767c9a69bae, 0 échec, PR 57.]",
       "issue": null,
       "propose_par": "claude",
-      "generation": 3,
+      "generation": 4,
       "precisions": [
         {
           "par": "claude",
@@ -4128,18 +4128,28 @@
       ],
       "branche": "claude-code/local",
       "vu": "2026-12-28T06:35:23Z",
-      "reprise": "Reprise le 27/12 à 19:36 (Paris), pause levée par Merveil",
+      "reprise": "commit 3356ccf165f1def0409a6c6dcc6b1bae6ff1690a",
       "sha": "e89ef2020bbe768c8fda1fa43d12a767c9a69bae",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/57",
-      "dernier_porteur": "claude",
+      "dernier_porteur": "claude-code",
       "revue_passee": {
         "par": "codex",
         "sha": "e89ef2020bbe768c8fda1fa43d12a767c9a69bae",
         "accepte": false,
         "lien": "https://github.com/Viny005/ville-vivante/commit/386de8bff2c075bb23f8740b1e7af9551a3a15b4"
       },
-      "porteur": "claude-code",
-      "expire": "2026-12-28T08:05:23Z"
+      "ecartes": [
+        "claude-code"
+      ],
+      "transferts": [
+        {
+          "de": "claude-code",
+          "vers": "antigravity",
+          "raison": "le refus dépend du relevé T-198, qui demande le réseau (chatgpt), puis du code de la PR 57 et de Godot 4.8, absents de ce poste",
+          "le": "2026-12-28T06:38:02Z"
+        }
+      ],
+      "pour": "antigravity"
     },
     "T-195": {
       "titre": "Remplacer les sons générés par de vrais enregistrements libres",
