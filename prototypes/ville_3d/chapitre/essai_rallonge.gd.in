@@ -1,0 +1,45 @@
+extends SceneTree
+## À lancer sur la PR 66 avec le correctif rallonge.patch.
+const Akwa = preload("res://chapitre/akwa.gd")
+const Mission = preload("res://mission_libre.gd")
+const Sac = preload("res://inventaire.gd")
+const Objets = preload("res://reglages/objets.gd")
+
+func _initialize() -> void:
+    quit(0 if parcourir(1) and parcourir(2) else 1)
+
+func parcourir(option: int) -> bool:
+    var sac := Sac.new()
+    var config := Objets.defaults()
+    config.objets.append_array(Akwa.objets())
+    sac.regler(config)
+    var fiche = Akwa.missions().filter(func(f): return f.id=="promesse_chambre")[0]
+    var m := Mission.new(fiche)
+    m.sac = sac
+    if not m.accept(0) or not m.interact(0,m.target_position()) or not m.choose(0,option):
+        return false
+    if option==2:
+        if m.stage!="isaac" or not m.interact(0,m.target_position()) or m.stage!="sylvie":
+            return false
+        var sol := Vector3(0,0,50)
+        if not sac.poser(0,"rallonge",sol):
+            return false
+        var avant := sac.snapshot()
+        var trajet := m.parcours.duplicate()
+        if m.interact(0,m.target_position()) or m.stage!="sylvie" or m.parcours!=trajet:
+            return false
+        if sac.snapshot()!=avant or not m.note.contains(sac.nom("rallonge")):
+            return false
+        if sac.ramasser(0,sol)!="rallonge":
+            return false
+    elif m.stage!="paul":
+        return false
+    if not m.interact(0,m.target_position()) or not sac.possede(0,"costumes_finis") or sac.possede(0,"costumes_epingles"):
+        return false
+    if option==2:
+        if m.stage!="rendre" or not sac.possede(0,"rallonge") or not m.interact(0,m.target_position()):
+            return false
+    if sac.possede(0,"rallonge") or m.stage!="livrer" or not m.interact(0,m.target_position()):
+        return false
+    print("Livraison, option ",option," : ",m.stage)
+    return m.stage=="chambre" and not sac.possede(0,"costumes_finis")

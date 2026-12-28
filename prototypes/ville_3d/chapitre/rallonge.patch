@@ -1,0 +1,14 @@
+diff --git a/prototypes/ville_3d/mission_libre.gd b/prototypes/ville_3d/mission_libre.gd
+--- a/prototypes/ville_3d/mission_libre.gd
++++ b/prototypes/ville_3d/mission_libre.gd
+@@ -90,6 +90,10 @@
+     var e := etape(stage)
+     var refaite: bool = e.id in parcours   # retour en arrière : les objets ont déjà changé de main
+     if sac!=null and not refaite:
++        # Sylvie utilise la rallonge sur place. Seul Isaac la reprend.
++        if identifiant=="promesse_chambre" and e.id=="sylvie" and not sac.possede(owner,"rallonge"):
++            note = "Il te manque : %s." % sac.nom("rallonge")
++            return false
+         if not e.donne.is_empty() and not sac.possede(owner,e.donne):
+             note = "Il te manque : %s." % sac.nom(e.donne)
+             return false

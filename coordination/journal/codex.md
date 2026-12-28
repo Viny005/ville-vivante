@@ -1113,3 +1113,38 @@ Bandeau sans pause ni interception des clics, progression dans le désordre, F1 
 ## Suite
 
 Relecture demandée à ChatGPT. T-229 couvre le monde, le registre F2 et la suite hors périmètre. Vérifier la présence de ui dans monde_interface.gd, raccorder les événements et les réglages selon le README, vérifier en jeu la lisibilité et la persistance F2 puis relancer la suite sur un projet importé. Aucun commit ni envoi.
+
+## 2026-12-28 14:16 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 6 min, code de fin : 0
+- Tache : realiser T-190
+- Fichiers : 3
+
+# T-190 — Les promesses de la ville
+
+Lot réservé par la consigne. Reprise du deuxième défaut de la revue de la PR 66. La branche locale ne contient ni le chapitre ni mission_libre.gd. Les trois fichiers de reprise de 0bd18d93 sont référencés dans son arbre mais leurs contenus ne sont pas disponibles localement. Le contrôle doit précéder les échanges dans mission_libre.gd, hors réservation.
+
+Dans prototypes/ville_3d/chapitre/, rallonge.patch prépare ce contrôle pour 16856306. Il ne modifie pas le jeu actif. verifier_rallonge.py assemble temporairement les sources locales de ce commit, y applique le correctif et exécute essai_rallonge.gd.in. Aucun montant ni réglage ajouté.
+
+## Vérification
+
+Depuis la racine, python prototypes/ville_3d/chapitre/verifier_rallonge.py avec le Python fourni par Codex (python absent du PATH). Premier essai arrêté par le contrôle « Correctif non appliqué », chemin corrigé. Dernier essai, gd_check.py --project sur les deux scripts, 0 erreur. Godot 4.8 stable 6b1d9928d, sortie 0, « Livraison, option 1 : chambre » et « Livraison, option 2 : chambre ». Paul sans rallonge, Sylvie avec refus après dépôt, inventaire et parcours inchangés, ramassage, couture, restitution et livraison. Essai de logique uniquement, sans horloge ni scène.
+
+## Incidents
+
+git show --stat 0bd18d93 et 16856306 ont déclenché des téléchargements automatiques involontaires du clone partiel. Aucun nouvel essai réseau. Lectures suivantes avec --no-lazy-fetch.
+
+    fatal: unable to access 'https://github.com/Viny005/ville-vivante.git/': Failed to connect to github.com port 443 after 104 ms: Could not connect to server
+    fatal: could not fetch 153eb3f813ee7188b9d11371d629c35bb146bc24 from promisor remote
+    fatal: unable to access 'https://github.com/Viny005/ville-vivante.git/': Failed to connect to github.com port 443 after 109 ms: Could not connect to server
+    fatal: could not fetch 2bb40de2ab22d4f8479a97c7c9c2a9579e93fe9e from promisor remote
+
+Godot a signalé au démarrage de l’essai isolé
+
+    ERROR: Failed to open log file for writing: user://logs/godot.log
+    ERROR: Failed to read the root certificate store.
+
+## Suite
+
+Relecture demandée à ChatGPT pour la transaction, les montants et la sauvegarde. Sur une base réunissant les PR 15 et 66, réserver mission_libre.gd et rapprocher le correctif de exigences.gd avant intégration pour éviter un double contrôle. Vérifier la durée de couture en scène, la négociation, le solde insuffisant et le cahier, le versement unique et les deux redémarrages avec journal, inventaire, solde et courant. Parcours complet aux commandes ordinaires non réalisé. Tâche non terminée.
