@@ -1,5 +1,5 @@
 {
-  "version": 806,
+  "version": 807,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -4962,7 +4962,8 @@
         "lien": "https://github.com/Viny005/ville-vivante/commit/10707860101dba4da54a1d97087ac850fcf89f19"
       },
       "expire": "2026-12-28T07:56:27Z",
-      "a_confirmer": "2026-12-28T08:05:55Z"
+      "a_confirmer": "2026-12-28T08:05:55Z",
+      "demande_publiee": "2026-12-28T08:05:55Z"
     },
     "T-216": {
       "titre": "Conducteurs habillés sur les motos de la circulation",
