@@ -1415,3 +1415,18 @@ Les contextes ont été retrouvés dans les fichiers de la PR 55. Ce diff reste 
      me.police.escalate(3, minute+20, "agression")
      patrol._respite.clear()
 ```
+
+## 2026-12-28 20:16 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 4 min, code de fin : 0
+- Tache : realiser T-195
+- Fichiers : 22
+
+# T-195 — Reprise après refus de la PR 51
+
+Lot imposé par la réservation. Cette branche ne contenait ni sons ni système T-129. Reprise depuis le commit local 8e6c7099 des dix Ogg enregistrés et de leurs imports, ajout de onze fiches au registre existant (neuf CC0 et deux CC BY 4.0), crédits et protocole d’écoute dans le guide. Aucun changement de F2. Sources externes non consultées.
+
+Python embarqué sous Windows, six tests de test_ressources.py et deux de test_sons.py (chargés en mémoire depuis 8e6c7099) réussis. Chemins POSIX, imports, tailles et SHA-256 des dix fichiers vérifiés pour chaque source. En-têtes Ogg/Vorbis, tailles et empreintes des 33 fichiers de référence conformes. Total distinct de 2 972 970 octets dont 1 585 522 présents ici. git diff --check réussi avec avertissement LF/CRLF. Godot et F2 non testés, le système et le scénario sonore manquent ici.
+
+Demande de relecture à ChatGPT après reprise. Réunir T-129 et ces fichiers, conserver les autres sections du guide de la PR 51. Étendre la réservation à tools/sons/monter.py et generer.py, absents ici, pour employer relative_to(RACINE).as_posix() à la comparaison et à l’écriture. Régénérer et remonter sous Windows puis relancer les tests. Faire écouter les mixages finaux, surtout marché, foule et ville, et consigner les droits ou remplacer tout extrait identifiable avant diffusion. Aucun contrôle auditif réalisé pendant ce passage.
