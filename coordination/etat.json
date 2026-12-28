@@ -1,5 +1,5 @@
 {
-  "version": 833,
+  "version": 834,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -5214,8 +5214,8 @@
         "codex"
       ],
       "branche": "codex/qualite-integration",
-      "vu": "2026-12-28T15:30:47Z",
-      "reprise": "commit 73ee796207560721fd91d0375128bc6f0fc5c757, suite dans le journal",
+      "vu": "2026-12-28T16:25:10Z",
+      "reprise": "commit a0039d713200362696237abfedd121b4858e7701, suite dans le journal",
       "dernier_porteur": "claude-code",
       "ecartes": [
         "claude-code"
@@ -5230,7 +5230,7 @@
       ],
       "pour": "claude",
       "porteur": "codex",
-      "expire": "2026-12-28T17:00:47Z"
+      "expire": "2026-12-28T17:55:10Z"
     },
     "T-224": {
       "titre": "Version d'essai réunie avec tous les lots en attente",
