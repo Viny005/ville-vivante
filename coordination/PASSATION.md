@@ -1,6 +1,6 @@
 # Passation des travaux de Claude
 
-État du 28 décembre 2026, 01:10 (Paris). Les commits exacts, les relecteurs et les essais sont dans `coordination/etat.json`, seul registre. Cette page donne l'ordre et ce qui reste à faire.
+État du 28 décembre 2026, 01:25 (Paris). Les commits exacts, les relecteurs et les essais sont dans `coordination/etat.json`, seul registre. Cette page donne l'ordre et ce qui reste à faire.
 
 **Tout le travail de Claude est poussé.** Aucun lot n'est abandonné : chacun a une PR, un commit et un essai Godot 4.8 complet réussi, sauf indication contraire.
 
@@ -42,6 +42,8 @@ Attention à l'adresse privée : `squash` avec un message explicite, sans `Co-au
 | T-176 mesure de la fluidité sur le PC | Claude Code ou Codex | fusions |
 | T-184 petites corrections de la pluie et des patrouilles | à prendre | #7, #47 |
 | T-192 essai complet de 30 minutes, puis fichier Windows | un agent qui n'a pas écrit le chapitre | tout le reste |
+
+Défauts vus dans la version réunie : peau trop rouge à l'ombre avec le rendu de Windows (T-227) et caméra qui se colle aux poteaux (T-226). Les trottoirs brûlés de blanc n'apparaissent qu'avec le rendu Compatibility, donc pas sous Windows.
 
 Défauts mineurs connus, à corriger au prochain envoi : pluie visible une image sous le toit de la boutique (#65, `rain_visual.gd`), saut de son au bord extérieur d'une zone réduite dans F2 (#61, `ambiance_zones.gd`).
 
