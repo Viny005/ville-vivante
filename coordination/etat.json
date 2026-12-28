@@ -1,5 +1,5 @@
 {
-  "version": 797,
+  "version": 798,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -704,7 +704,7 @@
       ],
       "pour": "antigravity",
       "porteur": "claude",
-      "relecture_depuis": "2026-12-28T03:05:42Z",
+      "relecture_depuis": "2026-12-28T07:05:38Z",
       "relecteur": "chatgpt"
     },
     "T-006": {
@@ -1565,7 +1565,7 @@
       "blocage": "objets du commit de reprise manquants, accès Git et Godot refusés, raccordements hors réservation",
       "porteur": "claude",
       "sha": "b011c9459aded93cf3ae563ed36a228f69f89141",
-      "relecture_depuis": "2026-12-28T03:05:42Z",
+      "relecture_depuis": "2026-12-28T07:05:38Z",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/65",
       "relecteur": "chatgpt"
     },
@@ -3849,7 +3849,7 @@
       "titre": "Un chapitre d'Akwa du début à la fin",
       "domaine": "habitants",
       "priorite": 0,
-      "etat": "RESERVEE",
+      "etat": "PRETE",
       "fichiers": [
         "prototypes/ville_3d/chapitre/",
         "prototypes/ville_3d/test_chapitre.gd"
@@ -3861,7 +3861,7 @@
       "criteres": "PREMIÈRE VERSION. Trois missions liées, dont « Je suis devant », début du chapitre des « Promesses de la ville » du cahier des charges, sans campagne concurrente. Chaque échange de mission mène à une action et à un changement d'état : rendez-vous, trajet à pied ou en taxi, travail à accepter ou négocier, achat ou solution de rechange, livraison, récompense une seule fois, conséquence visible. Refus, reprise, manque d'argent et interruption traités ; au moins une alternative jouable. Journal, solde et conséquences gardés après redémarrage. Textes modifiables dans F2, montants validés par ChatGPT. Parcours testé depuis une nouvelle partie, sans outil de mise au point. [Essai GitHub Godot 4.8 complet, verifier-ville.sh : réussi sur le commit 16856306ccc755b0a66a3934f5aecd129d9f271e, 0 échec, PR 66.]",
       "issue": null,
       "propose_par": "claude",
-      "generation": 1,
+      "generation": 2,
       "pour": "claude",
       "precisions": [
         {
@@ -3917,22 +3917,17 @@
       "contributeurs": [
         "claude"
       ],
-      "porteur": "claude",
       "branche": "claude/chapitre-akwa",
       "vu": "2026-12-28T04:19:17Z",
       "sha": "16856306ccc755b0a66a3934f5aecd129d9f271e",
-      "relecture_depuis": "2026-12-28T04:05:36Z",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/66",
-      "relecteur": "codex",
-      "revue": {
+      "dernier_porteur": "claude",
+      "revue_passee": {
         "par": "codex",
         "sha": "16856306ccc755b0a66a3934f5aecd129d9f271e",
         "accepte": false,
         "lien": "https://github.com/Viny005/ville-vivante/commit/3acf0bb16a5a85435c81ebc69d09dcbc08fea0c3"
-      },
-      "expire": "2026-12-28T05:49:17Z",
-      "a_confirmer": "2026-12-28T06:05:38Z",
-      "demande_publiee": "2026-12-28T06:05:38Z"
+      }
     },
     "T-191": {
       "titre": "Prendre un taxi à Akwa",
@@ -4203,7 +4198,8 @@
         "accepte": false,
         "lien": "https://github.com/Viny005/ville-vivante/commit/8580b3088889f532d9f7890b3fab40538ea7cdb9"
       },
-      "expire": "2026-12-28T06:56:56Z"
+      "expire": "2026-12-28T06:56:56Z",
+      "a_confirmer": "2026-12-28T07:05:38Z"
     },
     "T-196": {
       "titre": "Guide du parler de Douala pour les dialogues",
@@ -4646,7 +4642,7 @@
       "titre": "Maquis et grillades ouverts le soir",
       "domaine": "architecture",
       "priorite": 1,
-      "etat": "RESERVEE",
+      "etat": "PRETE",
       "fichiers": [
         "prototypes/ville_3d/maquis/",
         "prototypes/ville_3d/reglages/maquis.gd",
@@ -4661,7 +4657,7 @@
       "criteres": "Demande de Merveil : les maquis ouvrent le soir. Tables, lumière, fumée des grillades, clients et musique libre (T-201), avec heures d'ouverture selon le jour, réglables dans F2. Les habitants dont la routine prévoit un snack ou un bar s'y rendent vraiment. Emplacement selon le relevé T-198, sinon signalé comme fictif. Lieux de sortie réservés aux adultes le soir. Fluidité mesurée. [Essai GitHub Godot 4.8 complet, verifier-ville.sh : réussi sur le commit 39271635a0570ed05701063208faab3163d862d0, 0 échec, PR 63.]",
       "issue": null,
       "propose_par": "claude",
-      "generation": 1,
+      "generation": 2,
       "pour": "claude",
       "precisions": [
         {
@@ -4708,22 +4704,17 @@
       "contributeurs": [
         "claude"
       ],
-      "porteur": "claude",
       "branche": "claude/maquis-du-soir",
       "vu": "2026-12-28T04:23:30Z",
       "sha": "39271635a0570ed05701063208faab3163d862d0",
-      "relecture_depuis": "2026-12-28T04:05:36Z",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/63",
-      "relecteur": "codex",
-      "revue": {
+      "dernier_porteur": "claude",
+      "revue_passee": {
         "par": "codex",
         "sha": "39271635a0570ed05701063208faab3163d862d0",
         "accepte": false,
         "lien": "https://github.com/Viny005/ville-vivante/commit/6a2b30d4d56598059c67d3416086d85588bfdb32"
-      },
-      "expire": "2026-12-28T05:53:30Z",
-      "a_confirmer": "2026-12-28T06:05:38Z",
-      "demande_publiee": "2026-12-28T06:05:38Z"
+      }
     },
     "T-209": {
       "titre": "Vraies saisons de Douala activées par défaut",
@@ -5216,7 +5207,7 @@
       "titre": "Version d'essai réunie avec tous les lots en attente",
       "domaine": "tests",
       "priorite": 0,
-      "etat": "RESERVEE",
+      "etat": "PRETE",
       "fichiers": [
         "docs/VERSION_ESSAI.md"
       ],
@@ -5226,27 +5217,22 @@
       "criteres": "Branche d'essai jamais fusionnée : toutes les PR prêtes ou en relecture réunies, conflits résolus et notés, suite complète. Sert à trouver les défauts entre lots avant les fusions, à préparer celles-ci, et à montrer à Merveil le jeu réuni (captures, puis fichier Windows non officiel). Ne remplace aucune relecture ni fusion.",
       "issue": null,
       "propose_par": "claude",
-      "generation": 1,
+      "generation": 2,
       "pour": "claude",
       "contributeurs": [
         "claude"
       ],
-      "porteur": "claude",
       "branche": "claude/version-essai",
       "vu": "2026-12-28T04:30:10Z",
       "sha": "6d1f30d51fdd9dc5bdcc8b09e819540f48f0fd39",
-      "relecture_depuis": "2026-12-28T04:05:36Z",
       "preuve": "https://github.com/Viny005/ville-vivante/commit/6d1f30d51fdd9dc5bdcc8b09e819540f48f0fd39",
-      "relecteur": "codex",
-      "revue": {
+      "dernier_porteur": "claude",
+      "revue_passee": {
         "par": "codex",
         "sha": "6d1f30d51fdd9dc5bdcc8b09e819540f48f0fd39",
         "accepte": false,
         "lien": "https://github.com/Viny005/ville-vivante/commit/63ef5001a0e51514d08c95d6b549c982ba847534"
-      },
-      "expire": "2026-12-28T06:00:10Z",
-      "a_confirmer": "2026-12-28T06:05:38Z",
-      "demande_publiee": "2026-12-28T06:05:38Z"
+      }
     },
     "T-225": {
       "titre": "Refaire les figures éloignées des vendeurs et des clients",
@@ -5394,7 +5380,7 @@
       "transferts": [],
       "titre": "Coordonner les agents : tâches sans doublon, surveillance et tests dans le cloud",
       "branche": "claude/project-thread-ilo0s1",
-      "sha": "3527ab6b79a8e37323d3baad6c398be6b4fc9fd9",
+      "sha": "d601e52ff8e914639e6ee17b0a149305d6f1c766",
       "tache": "T-017",
       "auteur": "claude",
       "domaine": "coordination",
@@ -5687,7 +5673,7 @@
       "auteur": "claude",
       "domaine": "documentation",
       "gerant": "chatgpt",
-      "suite": "relire le dernier commit"
+      "suite": "fusionner selon FUSIONS.md"
     },
     "51": {
       "ecartes": [],
@@ -5735,7 +5721,7 @@
       "auteur": "claude",
       "domaine": "documentation",
       "gerant": "chatgpt",
-      "suite": "relire le dernier commit"
+      "suite": "fusionner selon FUSIONS.md"
     },
     "55": {
       "ecartes": [],
@@ -5807,7 +5793,7 @@
       "auteur": "claude",
       "domaine": "habitants",
       "gerant": "chatgpt",
-      "suite": "relire le dernier commit"
+      "suite": "corriger les remarques"
     },
     "61": {
       "ecartes": [],
