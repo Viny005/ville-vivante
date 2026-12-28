@@ -1,5 +1,5 @@
 {
-  "version": 727,
+  "version": 728,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -68,7 +68,7 @@
           "refuses": 1
         },
         "personnages": {
-          "valides": 9,
+          "valides": 10,
           "refuses": 4
         }
       },
@@ -173,7 +173,7 @@
         "coordination": 2,
         "personnages": 2
       },
-      "vu": "2026-12-28T00:38:49Z",
+      "vu": "2026-12-28T00:42:49Z",
       "preuve": "https://github.com/Viny005/ville-vivante/commit/7e5cbf4fe6a996884e16ce4fd6c7c6ca2d952a96",
       "cadence_min": 60,
       "interdits": [
@@ -3132,7 +3132,7 @@
       "titre": "Nattes couchées qui tombent naturellement",
       "domaine": "personnages",
       "priorite": 1,
-      "etat": "EN_REVUE",
+      "etat": "VALIDEE",
       "fichiers": [
         "tools/modeles/hair.py",
         "prototypes/ville_3d/modeles/personnages/",
@@ -3180,6 +3180,12 @@
         "sha": "b1f6da387ec2498bf08fb9cc84293c08197a2ac7",
         "accepte": false,
         "lien": "https://github.com/Viny005/ville-vivante/commit/05dd2c287547504c04db6a59b54cdb186fadd8e5"
+      },
+      "revue": {
+        "par": "codex",
+        "sha": "53fddbf55ae4ca5f32b276932c9358c17bdda425",
+        "accepte": true,
+        "lien": "https://github.com/Viny005/ville-vivante/commit/874f2ea3617eb886692786882738e82b88075b55"
       }
     },
     "T-173": {
