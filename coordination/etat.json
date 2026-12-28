@@ -1,5 +1,5 @@
 {
-  "version": 811,
+  "version": 812,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -5224,7 +5224,7 @@
       "titre": "Version d'essai réunie avec tous les lots en attente",
       "domaine": "tests",
       "priorite": 0,
-      "etat": "RESERVEE",
+      "etat": "PRETE",
       "fichiers": [
         "docs/VERSION_ESSAI.md"
       ],
@@ -5234,8 +5234,7 @@
       "criteres": "Branche d'essai jamais fusionnée : toutes les PR prêtes ou en relecture réunies, conflits résolus et notés, suite complète. Sert à trouver les défauts entre lots avant les fusions, à préparer celles-ci, et à montrer à Merveil le jeu réuni (captures, puis fichier Windows non officiel). Ne remplace aucune relecture ni fusion.",
       "issue": null,
       "propose_par": "claude",
-      "generation": 3,
-      "pour": "claude",
+      "generation": 4,
       "contributeurs": [
         "claude",
         "claude-code"
@@ -5244,15 +5243,26 @@
       "vu": "2026-12-28T08:35:26Z",
       "sha": "6d1f30d51fdd9dc5bdcc8b09e819540f48f0fd39",
       "preuve": "https://github.com/Viny005/ville-vivante/commit/6d1f30d51fdd9dc5bdcc8b09e819540f48f0fd39",
-      "dernier_porteur": "claude",
+      "dernier_porteur": "claude-code",
       "revue_passee": {
         "par": "codex",
         "sha": "6d1f30d51fdd9dc5bdcc8b09e819540f48f0fd39",
         "accepte": false,
         "lien": "https://github.com/Viny005/ville-vivante/commit/63ef5001a0e51514d08c95d6b549c982ba847534"
       },
-      "porteur": "claude-code",
-      "expire": "2026-12-28T10:05:26Z"
+      "reprise": "rien de commence",
+      "ecartes": [
+        "claude-code"
+      ],
+      "transferts": [
+        {
+          "de": "claude-code",
+          "vers": "codex",
+          "raison": "lever le refus demande de réunir les PR 18 et 34 sur claude/version-essai puis de lancer la suite Godot ; ce poste n'a ni terminal ni le contenu de cette branche. Étapes et commits dans le bilan.",
+          "le": "2026-12-28T08:37:17Z"
+        }
+      ],
+      "pour": "codex"
     },
     "T-225": {
       "titre": "Refaire les figures éloignées des vendeurs et des clients",
