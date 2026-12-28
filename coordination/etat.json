@@ -1,5 +1,5 @@
 {
-  "version": 822,
+  "version": 823,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -1738,7 +1738,7 @@
       "titre": "Tutoriel de départ sans menu bloquant",
       "domaine": "interface",
       "priorite": 0,
-      "etat": "PRETE",
+      "etat": "RESERVEE",
       "fichiers": [
         "prototypes/ville_3d/tutoriel/"
       ],
@@ -1748,7 +1748,7 @@
       "criteres": "Marche, téléphone, carte et première rencontre appris en jouant ; passable et rejouable ; textes dans F2 ; suite complète",
       "issue": null,
       "propose_par": "claude",
-      "generation": 2,
+      "generation": 3,
       "precisions": [
         {
           "par": "claude",
@@ -1760,10 +1760,11 @@
         }
       ],
       "contributeurs": [
-        "claude-code"
+        "claude-code",
+        "codex"
       ],
-      "branche": "claude-code/local",
-      "vu": "2026-12-28T03:35:24Z",
+      "branche": "codex/qualite-integration",
+      "vu": "2026-12-28T12:15:21Z",
       "reprise": "commit dd4b6e5718a41553172c2d3e138eaaea00819fb2",
       "dernier_porteur": "claude-code",
       "ecartes": [
@@ -1777,7 +1778,9 @@
           "le": "2026-12-28T03:41:16Z"
         }
       ],
-      "pour": "antigravity"
+      "pour": "antigravity",
+      "porteur": "codex",
+      "expire": "2026-12-28T13:45:21Z"
     },
     "T-134": {
       "titre": "Succès et carnet de souvenirs",
