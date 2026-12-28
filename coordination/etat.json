@@ -1,5 +1,5 @@
 {
-  "version": 775,
+  "version": 776,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -775,7 +775,8 @@
       ],
       "pour": "chatgpt",
       "porteur": "chatgpt",
-      "expire": "2026-12-28T04:37:31Z"
+      "expire": "2026-12-28T04:37:31Z",
+      "a_confirmer": "2026-12-28T05:05:38Z"
     },
     "T-017": {
       "titre": "Ordonnanceur, surveillance et outils gratuits",
@@ -3474,10 +3475,10 @@
       "porteur": "claude",
       "branche": "claude/finitions-peau-tissu",
       "sha": "21529480522dc12bdd1c74b0ce2f6430058f03d2",
-      "relecture_depuis": "2026-12-28T01:05:50Z",
+      "relecture_depuis": "2026-12-28T05:05:38Z",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/47",
       "vu": "2026-12-27T05:35:28Z",
-      "relecteur": "chatgpt",
+      "relecteur": "codex",
       "revue_passee": {
         "par": "chatgpt",
         "sha": "21529480522dc12bdd1c74b0ce2f6430058f03d2",
@@ -3758,9 +3759,9 @@
       ],
       "porteur": "claude",
       "sha": "e0daaca2e588e4f899f3a552e5dfaeb2fc0fa7a8",
-      "relecture_depuis": "2026-12-28T01:05:50Z",
+      "relecture_depuis": "2026-12-28T05:05:38Z",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/52",
-      "relecteur": "chatgpt",
+      "relecteur": "codex",
       "revue_passee": {
         "par": "codex",
         "sha": "89aa30d90a0b93df4db09ec63a45fc709e8df984",
@@ -3963,7 +3964,7 @@
       "titre": "Tenues portées à Douala, différentes d'une personne à l'autre",
       "domaine": "habitants",
       "priorite": 0,
-      "etat": "RESERVEE",
+      "etat": "PRETE",
       "fichiers": [
         "prototypes/ville_3d/apparence/",
         "prototypes/ville_3d/modeles/vetements/",
@@ -3983,12 +3984,11 @@
       "criteres": "PREMIÈRE VERSION, demande directe de Merveil. Tenues réellement portées à Douala selon l'âge, le métier, le jour et l'occasion, avec sources. Dans une même vue de rue, pas deux passants proches avec la même tenue. Aucune marque réelle, aucun cliché. Réglable dans F2. Exemples montrés à Merveil. Fluidité non dégradée. [Essai GitHub Godot 4.8 complet, verifier-ville.sh : réussi sur le commit a9438d6802611905cc776c5c05de0ef73929e1b9, 0 échec, PR 53.]",
       "issue": null,
       "propose_par": "claude",
-      "generation": 1,
+      "generation": 2,
       "pour": "claude",
       "contributeurs": [
         "claude"
       ],
-      "porteur": "claude",
       "branche": "claude/tenues-douala",
       "vu": "2026-12-28T01:22:57Z",
       "precisions": [
@@ -4019,24 +4019,20 @@
       ],
       "reprise": "Tenues en cours, fil actif à 09:03",
       "sha": "a9438d6802611905cc776c5c05de0ef73929e1b9",
-      "relecture_depuis": "2026-12-27T22:07:20Z",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/53",
-      "relecteur": "codex",
-      "revue": {
+      "dernier_porteur": "claude",
+      "revue_passee": {
         "par": "codex",
         "sha": "a9438d6802611905cc776c5c05de0ef73929e1b9",
         "accepte": false,
         "lien": "https://github.com/Viny005/ville-vivante/commit/957be3b0c2bbb9b14bf94043e30d9979639c160d"
-      },
-      "expire": "2026-12-28T02:52:57Z",
-      "a_confirmer": "2026-12-28T03:05:42Z",
-      "demande_publiee": "2026-12-28T03:05:42Z"
+      }
     },
     "T-194": {
       "titre": "Enseignes, étals et marché de rue à Akwa",
       "domaine": "architecture",
       "priorite": 0,
-      "etat": "RESERVEE",
+      "etat": "PRETE",
       "fichiers": [
         "prototypes/ville_3d/marche/",
         "prototypes/ville_3d/test_marche.gd",
@@ -4052,7 +4048,7 @@
       "criteres": "PREMIÈRE VERSION, demande directe de Merveil. Enseignes peintes originales et variées, étals, parasols, vendeurs et marchandises crédibles dans l'îlot Z0, d'après des photos datées et sous licence notée. Types de commerces placés selon le relevé T-198, lieux fictifs indiqués comme tels. Passage à pied libre. Aucune marque réelle. Réglable dans F2. Test et captures réelles du moteur. [Essai GitHub Godot 4.8 complet, verifier-ville.sh : réussi sur le commit e89ef2020bbe768c8fda1fa43d12a767c9a69bae, 0 échec, PR 57.]",
       "issue": null,
       "propose_par": "claude",
-      "generation": 1,
+      "generation": 2,
       "precisions": [
         {
           "par": "claude",
@@ -4106,23 +4102,18 @@
       "contributeurs": [
         "claude"
       ],
-      "porteur": "claude",
       "branche": "claude/project-thread-veh2fq",
       "vu": "2026-12-28T01:27:14Z",
       "reprise": "Reprise le 27/12 à 19:36 (Paris), pause levée par Merveil",
       "sha": "e89ef2020bbe768c8fda1fa43d12a767c9a69bae",
-      "relecture_depuis": "2026-12-28T01:10:19Z",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/57",
-      "relecteur": "codex",
-      "revue": {
+      "dernier_porteur": "claude",
+      "revue_passee": {
         "par": "codex",
         "sha": "e89ef2020bbe768c8fda1fa43d12a767c9a69bae",
         "accepte": false,
         "lien": "https://github.com/Viny005/ville-vivante/commit/386de8bff2c075bb23f8740b1e7af9551a3a15b4"
-      },
-      "expire": "2026-12-28T02:57:14Z",
-      "a_confirmer": "2026-12-28T03:05:42Z",
-      "demande_publiee": "2026-12-28T03:05:42Z"
+      }
     },
     "T-195": {
       "titre": "Remplacer les sons générés par de vrais enregistrements libres",
@@ -4167,9 +4158,9 @@
         }
       ],
       "sha": "8e6c7099d10e7b5528cd445cfb456150e711f5a1",
-      "relecture_depuis": "2026-12-28T01:05:50Z",
+      "relecture_depuis": "2026-12-28T05:05:38Z",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/51",
-      "relecteur": "chatgpt"
+      "relecteur": "codex"
     },
     "T-196": {
       "titre": "Guide du parler de Douala pour les dialogues",
@@ -4192,9 +4183,9 @@
       "branche": "claude/project-thread-abuu4z",
       "vu": "2026-12-27T08:08:32Z",
       "sha": "685f5a797aa587a358cf9e395f113dfdcbab250f",
-      "relecture_depuis": "2026-12-28T01:05:50Z",
+      "relecture_depuis": "2026-12-28T05:05:38Z",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/50",
-      "relecteur": "chatgpt",
+      "relecteur": "codex",
       "relecteurs": [
         {
           "par": "chatgpt",
@@ -4313,15 +4304,15 @@
       "vu": "2026-12-27T18:40:48Z",
       "reprise": "Reprise le 27/12 à 19:36 (Paris), pause levée par Merveil",
       "sha": "e4bf85fb33c9f2e0c2f317eca25890c4e6e7b14d",
-      "relecture_depuis": "2026-12-28T01:05:50Z",
+      "relecture_depuis": "2026-12-28T05:05:38Z",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/54",
-      "relecteur": "chatgpt"
+      "relecteur": "codex"
     },
     "T-200": {
       "titre": "Véhicules fidèles à ceux qui roulent à Douala",
       "domaine": "vehicules",
       "priorite": 1,
-      "etat": "RESERVEE",
+      "etat": "PRETE",
       "fichiers": [
         "prototypes/ville_3d/modeles/vehicules/",
         "prototypes/ville_3d/vehicule_realiste.gd",
@@ -4340,7 +4331,7 @@
       "criteres": "Demande directe de Merveil. Silhouettes de berline et monospace compacts japonais, motos 125, cars, d'après des photos datées et sous licence notée. Ni logo, ni nom, ni copie d'un modèle existant : dessin original. Plaques, dégâts, occupants, lumières et modèles éloignés conservés. Appels de dessin et triangles comparés avant et après. Vraies captures du moteur. [Essai GitHub Godot 4.8 complet, verifier-ville.sh : réussi sur le commit bfedfbf1f0b80a9df59ed1e089862ed3ca4a5943, 0 échec, PR 59.]",
       "issue": null,
       "propose_par": "claude",
-      "generation": 1,
+      "generation": 2,
       "pour": "claude",
       "precisions": [
         {
@@ -4379,23 +4370,18 @@
       "contributeurs": [
         "claude"
       ],
-      "porteur": "claude",
       "branche": "claude/vehicules-cameroun",
       "vu": "2026-12-28T02:19:04Z",
       "reprise": "cc4d9dd : taxi, citadine, monospace. Reste : caractéristiques par genre, suite complète, PR",
       "sha": "bfedfbf1f0b80a9df59ed1e089862ed3ca4a5943",
-      "relecture_depuis": "2026-12-27T23:07:40Z",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/59",
-      "relecteur": "codex",
-      "revue": {
+      "dernier_porteur": "claude",
+      "revue_passee": {
         "par": "codex",
         "sha": "bfedfbf1f0b80a9df59ed1e089862ed3ca4a5943",
         "accepte": false,
         "lien": "https://github.com/Viny005/ville-vivante/commit/305862b7ec942d5fc2d6dd9976559083d6f8ef0c"
-      },
-      "expire": "2026-12-28T03:49:04Z",
-      "a_confirmer": "2026-12-28T04:05:36Z",
-      "demande_publiee": "2026-12-28T04:05:36Z"
+      }
     },
     "T-201": {
       "titre": "Musique libre dans le jeu : makossa, bikutsi, afrobeat",
@@ -4432,7 +4418,7 @@
       "titre": "Chaque habitant a ses langues",
       "domaine": "habitants",
       "priorite": 1,
-      "etat": "RESERVEE",
+      "etat": "PRETE",
       "fichiers": [
         "prototypes/ville_3d/reglages/langues.gd",
         "prototypes/ville_3d/residents/langues.gd",
@@ -4447,7 +4433,7 @@
       "criteres": "Décision de Merveil : français, anglais, camfranglais, pidgin, ou plusieurs. Langues et aisance dans la fiche de l'habitant, langue sur chaque réplique, choix d'une langue commune, scène jamais bloquée sans langue commune. Profil jamais déduit du nom, du quartier ou du métier. Parts réglables dans F2, présentées comme estimations. Selon docs/PARLER_DOUALA.md. [Essai GitHub Godot 4.8 complet, verifier-ville.sh : réussi sur le commit f6af61f3c74eac6079b3bd9ba9b28d5de0aeb73f, 0 échec, PR 55.]",
       "issue": null,
       "propose_par": "claude",
-      "generation": 1,
+      "generation": 2,
       "pour": "claude",
       "precisions": [
         {
@@ -4471,23 +4457,18 @@
       "contributeurs": [
         "claude"
       ],
-      "porteur": "claude",
       "branche": "claude/langues-habitants",
       "vu": "2026-12-28T02:23:51Z",
       "reprise": "Reprise le 27/12 à 19:36 (Paris), pause levée par Merveil",
       "sha": "f6af61f3c74eac6079b3bd9ba9b28d5de0aeb73f",
-      "relecture_depuis": "2026-12-27T22:07:24Z",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/55",
-      "relecteur": "codex",
-      "revue": {
+      "dernier_porteur": "claude",
+      "revue_passee": {
         "par": "codex",
         "sha": "f6af61f3c74eac6079b3bd9ba9b28d5de0aeb73f",
         "accepte": false,
         "lien": "https://github.com/Viny005/ville-vivante/commit/6e4b8e1fa735da964927d77eefc089858f845e4a"
-      },
-      "expire": "2026-12-28T03:53:51Z",
-      "a_confirmer": "2026-12-28T04:05:36Z",
-      "demande_publiee": "2026-12-28T04:05:36Z"
+      }
     },
     "T-203": {
       "titre": "Délits : témoins, foule, police et fuite",
@@ -4710,7 +4691,7 @@
       "titre": "Sons différents selon la zone et la ville",
       "domaine": "rendu",
       "priorite": 1,
-      "etat": "RESERVEE",
+      "etat": "PRETE",
       "fichiers": [
         "prototypes/ville_3d/ambiances/",
         "prototypes/ville_3d/reglages/zones_sonores.gd",
@@ -4724,7 +4705,7 @@
       "criteres": "Demande de Merveil : pas le même son partout. Akwa : marché, bureaux, habitations, grand axe, avec passage progressif, selon l'heure et la pluie. Prévu pour d'autres quartiers et villes. Zones et volumes réglables dans F2. Sons sous licence libre, provenance inscrite. L'ambiance du maquis le soir s'ajoute après T-208. PR 61 posée sur la PR 51 : relire seulement ba9bb5f. [Essai GitHub Godot 4.8 complet, verifier-ville.sh : réussi sur le commit ba9bb5fd79cb2b6978b855bfc9bc774e4925fd7a, 0 échec, PR 61.]",
       "issue": null,
       "propose_par": "claude",
-      "generation": 1,
+      "generation": 2,
       "pour": "claude",
       "precisions": [
         {
@@ -4781,22 +4762,17 @@
       "contributeurs": [
         "claude"
       ],
-      "porteur": "claude",
       "branche": "claude/sons-par-zone",
       "vu": "2026-12-28T02:28:07Z",
       "sha": "ba9bb5fd79cb2b6978b855bfc9bc774e4925fd7a",
-      "relecture_depuis": "2026-12-27T22:16:47Z",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/61",
-      "relecteur": "codex",
-      "revue": {
+      "dernier_porteur": "claude",
+      "revue_passee": {
         "par": "codex",
         "sha": "ba9bb5fd79cb2b6978b855bfc9bc774e4925fd7a",
         "accepte": false,
         "lien": "https://github.com/Viny005/ville-vivante/commit/05d9d3631eb501b30e4de914cb0bbdf4a1fbee0a"
-      },
-      "expire": "2026-12-28T03:58:07Z",
-      "a_confirmer": "2026-12-28T04:05:36Z",
-      "demande_publiee": "2026-12-28T04:05:36Z"
+      }
     },
     "T-211": {
       "titre": "Brancher la boutique et les événements de quartier dans le jeu",
@@ -4916,9 +4892,9 @@
         }
       ],
       "sha": "976a2894debf8b8b797490435e092e9d6db86c66",
-      "relecture_depuis": "2026-12-28T01:05:50Z",
+      "relecture_depuis": "2026-12-28T05:05:38Z",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/60",
-      "relecteur": "chatgpt"
+      "relecteur": "codex"
     },
     "T-216": {
       "titre": "Conducteurs habillés sur les motos de la circulation",
@@ -5291,6 +5267,23 @@
       "propose_par": "claude-code",
       "generation": 0,
       "pour": "codex"
+    },
+    "T-230": {
+      "titre": "Brancher l'écran Crédits dans Réglages",
+      "domaine": "interface",
+      "priorite": 2,
+      "etat": "PRETE",
+      "fichiers": [
+        "prototypes/ville_3d/interface/interface.gd",
+        "prototypes/ville_3d/interface/ecrans/reglages.gd",
+        "prototypes/ville_3d/interface/test_interface.gd"
+      ],
+      "dependances": [],
+      "criteres": "Après T-123, et pas en même temps que T-169 (reglages.gd). Suivre la section « Branchement » du bilan T-123 dans coordination/journal/claude-code.md. Attendu : Espace ou Entrée dans Réglages ouvre les crédits, Échap revient à Réglages, une commande équivalente existe à la manette, les sept rubriques défilent jusqu'au bout aux trois tailles de texte, credits.gd controles() renvoie une liste vide dans test_interface.gd, suite complète réussie. À confier à un agent qui lance Godot",
+      "issue": null,
+      "propose_par": "claude-code",
+      "generation": 0,
+      "pour": "codex"
     }
   },
   "prs": {
@@ -5335,7 +5328,7 @@
       "transferts": [],
       "titre": "Coordonner les agents : tâches sans doublon, surveillance et tests dans le cloud",
       "branche": "claude/project-thread-ilo0s1",
-      "sha": "284e970e3654ea698a3278e5fb869f54c017f2ed",
+      "sha": "03090d0c808e4d608072cef0d37e9e7827087b9a",
       "tache": "T-017",
       "auteur": "claude",
       "domaine": "coordination",
@@ -5820,7 +5813,7 @@
       "auteur": "claude",
       "domaine": "habitants",
       "gerant": "chatgpt",
-      "suite": "relire le dernier commit"
+      "suite": "corriger les remarques"
     }
   }
 }
