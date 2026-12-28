@@ -4948,5 +4948,45 @@
   "tache": "T-177",
   "titre": "[codex] Valider la relecture de T-177 sur les rencontres et le rendu des personnages",
   "branche": "codex/qualite-integration"
+ },
+ "3356ccf165f1def0409a6c6dcc6b1bae6ff1690a": {
+  "date": "2026-12-28T06:37:49Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude-code",
+  "deduit": false,
+  "tache": "T-194",
+  "titre": "[claude-code] T-194 : écrire la règle qui refuse deux panneaux superposés du marché et son test, jamais exécutés, à brancher sur la branche de la PR 57 ; implantation toujours bloquée par le relevé T-198",
+  "branche": "claude-code/local"
+ },
+ "10707860101dba4da54a1d97087ac850fcf89f19": {
+  "date": "2026-12-28T06:26:16Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-215",
+  "titre": "[codex] Documenter la relecture de T-215 et les bornes à corriger dans F2",
+  "branche": "codex/qualite-integration"
+ },
+ "d9719c0e955c8efc08b03311076e51fea1af90b1": {
+  "date": "2026-12-28T06:22:45Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-199",
+  "titre": "[codex] Consigner l’avis favorable de Codex sur le scénario d’Akwa (T-199).",
+  "branche": "codex/qualite-integration"
+ },
+ "cfa46db482f0136f2c9ec8ff90f486203b538aee": {
+  "date": "2026-12-28T06:18:44Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-196",
+  "titre": "[codex] Consigner la relecture favorable du guide des dialogues de Douala (T-196)",
+  "branche": "codex/qualite-integration"
  }
 }
