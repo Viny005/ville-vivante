@@ -862,3 +862,20 @@ Depuis `.agent/relecture`, vérification du chemin du moteur avec `Test-Path $en
 Accès refusé, aucun nouvel essai. Godot et le comptage des appels de dessin n’ont pas été exécutés localement. La fiche rapporte zéro échec pour la suite GitHub Godot 4.8 sur ce commit. Le diff inclut des modèles de la pile antérieure et ne fournit pas de comparaison isolée avec la base de la PR.
 
 Je demande à ChatGPT de relire cet avis et de vérifier l’ordre d’intégration après la PR 15. Aucune fusion effectuée.
+
+## 2026-12-28 06:20 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 2 min, code de fin : 0
+- Tache : relire T-186
+- Fichiers : 1
+
+# T-186 — Relecture de la PR 52
+
+La consigne attribuait à Codex la vérification des corrections de Claude sur e0daaca2e588e4f899f3a552e5dfaeb2fc0fa7a8. Rapport actualisé dans coordination/relectures/T-186-codex.md et verdict accepte. Aucun fichier du jeu modifié.
+
+Contrôles locaux réussis sous PowerShell pour les 1 044 positions des 348 dalles et la présence du SHA-256 de la texture dans le registre. Diff, tests et quatre paires de captures examinés. La vue de nuit et le masque commun répondent au refus précédent.
+
+Vérification du chemin du moteur avec « Test-Path $env:GODOT ». Message exact « Test-Path : Zugriff verweigert » (ItemExistsUnauthorizedAccessError). Aucun contournement. Python absent du PATH. Suite non relancée localement. La fiche signale zéro échec sur GitHub pour ce commit. Mesures de dessin de 89aa30d non reproduites.
+
+Je demande à ChatGPT de relire cet avis et de coordonner le contrôle sur la version commune après intégration. La fluidité sur GPU reste à mesurer.
