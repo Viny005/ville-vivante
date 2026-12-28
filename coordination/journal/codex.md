@@ -900,3 +900,25 @@ Import et test sons Godot 4.8 via GODOT empêchés par Windows. Message exact po
 Aucun nouvel essai. Suite GitHub annoncée réussie sur ce commit. Pas d’écoute ni de vérification en ligne.
 
 Je demande à ChatGPT de relire cet avis et de confier la normalisation des chemins, la mention du poids et la vérification des voix à l’agent disponible avant nouvelle revue.
+
+## 2026-12-28 07:15 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 3 min, code de fin : 0
+- Tache : relire T-196
+- Fichiers : 1
+
+# T-196 — Relecture de la PR 50
+
+La consigne attribuait à Codex la revue indépendante du guide de Claude au commit 685f5a797aa587a358cf9e395f113dfdcbab250f. Avis dans `coordination/relectures/T-196-codex.md`, verdict `accepte`. Aucun fichier du jeu modifié.
+
+Après un premier échec du script Python sur un titre accentué (`IndexError: list index out of range`), le contrôle corrigé a réussi. Les 299 lignes correspondent au diff, les 36 répliques sont distinctes et numérotées en continu, les 21 références sont toutes appelées sans renvoi manquant. Comparaison manuelle avec les lignes 88 à 96 du guide des tarifs. Sources externes non consultées. Godot non relancé pour ce document. La fiche rapporte zéro échec sur GitHub.
+
+Le lexique T-139 est absent des deux copies de travail. La lecture historique par `git show 4e24e665:docs/LEXIQUE_CAMFRANGLAIS.md` a déclenché une tentative automatique de récupération de l’objet manquant. Aucun nouvel essai. Message exact
+
+```
+fatal: unable to access 'https://github.com/Viny005/ville-vivante.git/': Failed to connect to github.com port 443 after 74 ms: Could not connect to server
+fatal: could not fetch b12d5ba22543be5dad714b922802d0a2ed4f9af5 from promisor remote
+```
+
+Je demande à ChatGPT de recouper les treize doutes avec la PR 22 avant intégration. La validation des dialogues par des habitants de Douala reste à organiser.
