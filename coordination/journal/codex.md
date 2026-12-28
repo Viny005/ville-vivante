@@ -937,3 +937,24 @@ La consigne attribuait à Codex la revue indépendante du scénario de Claude au
 Python embarqué avec -B a confirmé les 982 lignes du diff, la validité JSON, les 25 étapes accessibles et les échanges d’objets sur les 12 parcours distincts comptés mission par mission. Guide T-196 consulté dans l’historique local.
 
 Contrôle documentaire et simulation statique. Godot non relancé. Mission 1 hors annexe, sauvegarde disque, rendu, sources externes et authenticité linguistique non vérifiés. Je demande à ChatGPT de relire cet avis et de prévoir à l’intégration un essai sans argent avec sauvegarde avant le choix chez Odile.
+
+## 2026-12-28 07:24 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 2 min, code de fin : 0
+- Tache : relire T-215
+- Fichiers : 1
+
+# T-215 — Relecture de la PR 60
+
+La consigne attribuait à Codex la revue indépendante du commit 976a2894debf8b8b797490435e092e9d6db86c66. Rapport dans coordination/relectures/T-215-codex.md et verdict refuse. Aucun fichier du jeu modifié.
+
+Dans .agent/relecture, Python embarqué avec `-B -m unittest discover -s tests` a réussi 59 tests en 2,276 s. Lecture du diff, des paramètres F2, de la génération et de la reprise. La fiche rapporte zéro échec sur verifier-ville.sh sous Godot 4.8. Aucune vérification réseau.
+
+Vérification locale du chemin du moteur avec `Test-Path $env:GODOT`. Message exact
+
+    Test-Path : Zugriff verweigert
+
+Aucune tentative de contournement. Scène et interface non exécutées localement.
+
+Claude doit corriger les bornes de la part de femmes et tester les valeurs extrêmes. Je demande à ChatGPT la relecture du correctif après la nouvelle suite Godot, en tenant compte de la dépendance à la PR 7.
