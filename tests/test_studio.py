@@ -777,6 +777,18 @@ class RelectureDeClaudeFabriceTests(unittest.TestCase):
         self.assertEqual(r.hors_perimetre(self.e, 7, ["jeu/world.gd", "ailleurs.gd", r.PARTAGES[0]]), ["ailleurs.gd"])
         self.assertEqual(r.hors_perimetre(self.e, 8, ["ailleurs.gd"]), [])
 
+    def test_essai_demande_ancien_retrouve_sur_une_page_suivante(self):
+        def api(chemin, *_):
+            if "/jobs" in chemin:
+                nom = f"controler (7, {'a' * 40}) / Suite complète" if "/runs/99/" in chemin else "autre"
+                corps = {"jobs": [{"name": nom, "conclusion": "success"}]}
+            else:
+                corps = {"workflow_runs": [{"id": 1}] * 50 if chemin.endswith("&page=1") else [{"id": 99}]}
+            return mock.Mock(returncode=0, stdout=json.dumps(corps))
+        with mock.patch.object(outil, "api", api):
+            self.assertEqual(outil.essai_demande("d/d", 7, lambda s: True), "success")
+            self.assertIsNone(outil.essai_demande("d/d", 8, lambda s: True))
+
     def test_essai_demande_lu_dans_les_travaux(self):
         travaux = [dict(name=f"controler (7, {ABC}) / Suite complète", conclusion="success"), dict(name=f"controler (77, {DEF}) / Suite complète", conclusion="failure"),
                    dict(name=f"controler (8, {DEF}) / Autre", conclusion="success")]

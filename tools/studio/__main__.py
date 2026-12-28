@@ -119,17 +119,22 @@ ACCORD = re.compile(r"J['’]accepte l['’]accord de contribution de Ville Viva
 def essai_demande(depot, pr, inchange):
     """Conclusion de la suite Godot demandée par essais.json pour ce code, lue dans les travaux de GitHub, pas dans un commentaire."""
     nom = re.compile(rf"controler \({int(pr)}, ([0-9a-f]{{40}})\) / Suite complète")
-    rep = api(f"repos/{depot}/actions/workflows/essais-demandes.yml/runs?status=completed&per_page=30")
-    if rep.returncode:
-        raise r.Refus("essais illisibles sur GitHub, recommencer plus tard")
-    for run in json.loads(rep.stdout)["workflow_runs"]:   # du plus récent au plus ancien
-        travaux = api(f"repos/{depot}/actions/runs/{run['id']}/jobs?per_page=100")
-        if travaux.returncode:
+    for page in range(1, 6):   # une journée chargée dépasse trente essais : remonter jusqu'à deux cent cinquante
+        rep = api(f"repos/{depot}/actions/workflows/essais-demandes.yml/runs?status=completed&per_page=50&page={page}")
+        if rep.returncode:
             raise r.Refus("essais illisibles sur GitHub, recommencer plus tard")
-        for t in json.loads(travaux.stdout)["jobs"]:
-            m = nom.fullmatch(t["name"])
-            if m and inchange(m.group(1)):
-                return t["conclusion"]
+        passages = json.loads(rep.stdout)["workflow_runs"]
+        with ThreadPoolExecutor(8) as fils:
+            lus = list(fils.map(lambda run: api(f"repos/{depot}/actions/runs/{run['id']}/jobs?per_page=100"), passages))
+        for travaux in lus:   # du plus récent au plus ancien
+            if travaux.returncode:
+                raise r.Refus("essais illisibles sur GitHub, recommencer plus tard")
+            for t in json.loads(travaux.stdout)["jobs"]:
+                m = nom.fullmatch(t["name"])
+                if m and inchange(m.group(1)):
+                    return t["conclusion"]
+        if len(passages) < 50:
+            break
     return None
 
 
