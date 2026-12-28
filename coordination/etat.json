@@ -1,5 +1,5 @@
 {
-  "version": 745,
+  "version": 746,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -45,7 +45,7 @@
         },
         "rendu": {
           "valides": 3,
-          "refuses": 2
+          "refuses": 3
         },
         "architecture": {
           "valides": 3,
@@ -174,7 +174,7 @@
         "coordination": 2,
         "personnages": 2
       },
-      "vu": "2026-12-28T02:24:08Z",
+      "vu": "2026-12-28T02:28:07Z",
       "preuve": "https://github.com/Viny005/ville-vivante/commit/6e4b8e1fa735da964927d77eefc089858f845e4a",
       "cadence_min": 60,
       "interdits": [
@@ -4632,7 +4632,7 @@
       "titre": "Sons différents selon la zone et la ville",
       "domaine": "rendu",
       "priorite": 1,
-      "etat": "EN_REVUE",
+      "etat": "RESERVEE",
       "fichiers": [
         "prototypes/ville_3d/ambiances/",
         "prototypes/ville_3d/reglages/zones_sonores.gd",
@@ -4705,11 +4705,18 @@
       ],
       "porteur": "claude",
       "branche": "claude/sons-par-zone",
-      "vu": "2026-12-27T21:57:39Z",
+      "vu": "2026-12-28T02:28:07Z",
       "sha": "ba9bb5fd79cb2b6978b855bfc9bc774e4925fd7a",
       "relecture_depuis": "2026-12-27T22:16:47Z",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/61",
-      "relecteur": "codex"
+      "relecteur": "codex",
+      "revue": {
+        "par": "codex",
+        "sha": "ba9bb5fd79cb2b6978b855bfc9bc774e4925fd7a",
+        "accepte": false,
+        "lien": "https://github.com/Viny005/ville-vivante/commit/05d9d3631eb501b30e4de914cb0bbdf4a1fbee0a"
+      },
+      "expire": "2026-12-28T03:58:07Z"
     },
     "T-211": {
       "titre": "Brancher la boutique et les événements de quartier dans le jeu",
