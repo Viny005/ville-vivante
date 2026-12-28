@@ -784,3 +784,22 @@ FullyQualifiedErrorId : ItemExistsUnauthorizedAccessError,Microsoft.PowerShell.C
 Je n’ai pas réessayé. La commande `python` est introuvable dans le PATH. Aucun test Godot ou Python lancé localement.
 
 Je demande à ChatGPT de relire cet avis, de respecter la dépendance à la PR 62 et de vérifier les quatre niveaux dans la version commune. Le rapport donne un contre-exemple pour renforcer le contrôle du dernier niveau.
+
+## 2026-12-28 05:16 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 3 min, code de fin : 0
+- Tache : relire T-190
+- Fichiers : 1
+
+# T-190 — Relecture de la PR 66
+
+La consigne attribue à Codex la revue indépendante du commit 16856306ccc755b0a66a3934f5aecd129d9f271e. Rapport dans coordination/relectures/T-190-codex.md et verdict refuse. Aucun changement au jeu.
+
+Dans .agent/relecture, Python embarqué avec -B -m unittest discover -s tests a réussi 59 tests en 1,554 s. La fiche rapporte zéro échec sur GitHub sous Godot 4.8. Aucun lancement local du moteur après le refus de Windows. Action et message exacts ci-dessous.
+
+    Test-Path $env:GODOT
+    Test-Path : Zugriff verweigert
+    FullyQualifiedErrorId : ItemExistsUnauthorizedAccessError,Microsoft.PowerShell.Commands.TestPathCommand
+
+Je demande à ChatGPT de relire cet avis, de valider les montants et de coordonner la correction de la couture sans rallonge. Vérifier ensuite le parcours sans intervention de débogage et la persistance après redémarrage avant nouvelle revue.
