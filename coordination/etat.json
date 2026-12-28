@@ -1,5 +1,5 @@
 {
-  "version": 787,
+  "version": 788,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -3931,7 +3931,8 @@
         "lien": "https://github.com/Viny005/ville-vivante/commit/3acf0bb16a5a85435c81ebc69d09dcbc08fea0c3"
       },
       "expire": "2026-12-28T05:49:17Z",
-      "a_confirmer": "2026-12-28T06:05:38Z"
+      "a_confirmer": "2026-12-28T06:05:38Z",
+      "demande_publiee": "2026-12-28T06:05:38Z"
     },
     "T-191": {
       "titre": "Prendre un taxi à Akwa",
@@ -4696,7 +4697,8 @@
         "lien": "https://github.com/Viny005/ville-vivante/commit/6a2b30d4d56598059c67d3416086d85588bfdb32"
       },
       "expire": "2026-12-28T05:53:30Z",
-      "a_confirmer": "2026-12-28T06:05:38Z"
+      "a_confirmer": "2026-12-28T06:05:38Z",
+      "demande_publiee": "2026-12-28T06:05:38Z"
     },
     "T-209": {
       "titre": "Vraies saisons de Douala activées par défaut",
@@ -5211,7 +5213,8 @@
         "lien": "https://github.com/Viny005/ville-vivante/commit/63ef5001a0e51514d08c95d6b549c982ba847534"
       },
       "expire": "2026-12-28T06:00:10Z",
-      "a_confirmer": "2026-12-28T06:05:38Z"
+      "a_confirmer": "2026-12-28T06:05:38Z",
+      "demande_publiee": "2026-12-28T06:05:38Z"
     },
     "T-225": {
       "titre": "Refaire les figures éloignées des vendeurs et des clients",
