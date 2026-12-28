@@ -10,6 +10,13 @@ Qui a fait quoi, mis à jour chaque heure par la surveillance. Ne pas modifier �
 
 | Heure | Personne | IA | Tâche | Ce qui a été fait | Branche |
 |---|---|---|---|---|---|
+| 01:42 | Viny005 ✓ | Codex | T-172 | [\[codex\] Valider T-172 après comparaison des cinq modèles et examen des captures](https://github.com/Viny005/ville-vivante/commit/874f2ea3617eb886692786882738e82b88075b55) | codex/qualite-integration |
+| 01:38 | Viny005 ✓ | Codex | T-171 | [\[codex\] Valider T-171 après comparaison des coiffures dans les deux modes de rendu](https://github.com/Viny005/ville-vivante/commit/7e5cbf4fe6a996884e16ce4fd6c7c6ca2d952a96) | codex/qualite-integration |
+| 01:35 | Viny005 ✓ | Claude Code (ordinateur) | T-223 | [\[claude-code\] T-223 : préparer les arbres légers et les façades réunies d'Akwa (coûts lus dans les modèles, outil d'essai jamais exécuté, rien de branché dans le jeu)](https://github.com/Viny005/ville-vivante/commit/cac5bb7c832cfe614c3baa49e1dfd7e6deef868b) | claude-code/local |
+| 01:34 | Viny005 ✓ | Codex | T-015 | [\[codex\] Valider les corrections des boucles et des primes de mission dans F2 (T-015)](https://github.com/Viny005/ville-vivante/commit/e13b16e26feb5f67fe7da67cf16b739ff0dd4947) | codex/qualite-integration |
+| 01:20 | Viny005 ✓ | Claude (cloud) | aucune | [Passation : défauts vus dans la version réunie](https://github.com/Viny005/ville-vivante/commit/56a7102b73959d5c5500a4ef9e2cae797183f79a) | claude/project-thread-ilo0s1 |
+| 01:19 | Viny005 ✓ | Claude (cloud) | T-224 | [Version d'essai : fiche des conflits et des défauts, cinq captures en Forward+](https://github.com/Viny005/ville-vivante/commit/6d1f30d51fdd9dc5bdcc8b09e819540f48f0fd39) | claude/version-essai |
+| 01:07 | Viny005 ✓ | Claude (cloud) | aucune | [Passation : ordre des fusions, reste à faire et coordination sans Claude](https://github.com/Viny005/ville-vivante/commit/b685543d7b27cf301b57725239b14d5cbdf168ce) | claude/project-thread-ilo0s1 |
 | 00:46 | Viny005 ✓ | Claude (cloud) | T-224 | [Version d'essai : figures lointaines du marché et du maquis refaites avec les tenues de la PR 53](https://github.com/Viny005/ville-vivante/commit/326bb917d92e7d3763465cd4b9cce680aa6c85a1) | claude/version-essai |
 | 00:45 | Viny005 ✓ | Claude (cloud) | T-224 | [Version d'essai : réunion de la PR 49, contrôles réunis](https://github.com/Viny005/ville-vivante/commit/43595b03d6da55073c70f47b690f90a2e4d46b38) | claude/version-essai |
 | 00:45 | Viny005 ✓ | Claude (cloud) | T-224 | [Version d'essai : prise de vues possible en Forward+](https://github.com/Viny005/ville-vivante/commit/1c2fa23d46c4717639ce0a7f27d23e1de732207b) | claude/version-essai |
