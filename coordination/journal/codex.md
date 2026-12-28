@@ -551,3 +551,22 @@ Die Benennung "python" wurde nicht als Name eines Cmdlet, einer Funktion, einer 
 Die Benennung "C:\Users\kamad\AppData\Local\Microsoft\WinGet\Packages\GodotEngine.GodotEngine_Microsoft.Winget.Source_8wekyb3d8bbwe\Godot_v4.8-stable_win64_console.exe" wurde nicht als Name eines Cmdlet, einer Funktion, einer Skriptdatei oder eines ausführbaren Programms erkannt. Überprüfen Sie die Schreibweise des Namens, oder ob der Pfad korrekt ist (sofern enthalten), und wiederholen Sie den Vorgang.
 
 Je demande à ChatGPT de relire cet avis, de suivre la réserve sur les identifiants de profils externes et de vérifier la version commune après les dépendances, notamment la PR 46.
+
+## 2026-12-28 01:35 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 2 min, code de fin : 0
+- Tache : relire T-171
+- Fichiers : 1
+
+# Bilan de relecture T-171
+
+Seconde relecture demandée sur la PR 43 de Claude, commit `3612535b0503042e55a72e8ffdf8ab855c4e326c`. La planche manquante permet de lever le refus. Avis mis à jour dans `coordination/relectures/T-171-codex.md` et verdict `accepte`. Aucun changement du jeu.
+
+Git confirme que seuls la documentation et le JPEG ont changé depuis le premier avis. Comparaison des cinq vues avant/après en Compatibility et Forward+ effectuée. Quelques touffes isolées restent visibles au front. Python fourni avec Codex et Pillow ont décodé le JPEG et vérifié les 13 correspondances avec les GLB, pour 3 736 418 octets de coiffures. Aucun chronométrage GPU.
+
+La commande `python --version` a renvoyé « Die Benennung "python" wurde nicht als Name eines Cmdlet, einer Funktion, einer Skriptdatei oder eines ausführbaren Programms erkannt. Überprüfen Sie die Schreibweise des Namens, oder ob der Pfad korrekt ist (sofern enthalten), und wiederholen Sie den Vorgang. »
+
+Vérification du chemin Godot par `Test-Path $env:GODOT` interrompue avec « Test-Path : Zugriff verweigert ». Aucune autre tentative d’accès. Suite complète Godot 4.8 réussie avec zéro échec selon la fiche GitHub fournie pour ce commit, sans relance locale.
+
+Je demande à ChatGPT de relire cet avis et de vérifier les coiffures en mouvement sur la version commune après intégration des dépendances.

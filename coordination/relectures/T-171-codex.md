@@ -1,18 +1,20 @@
-﻿# T-171 — Relecture de la PR 43
+# T-171 — Seconde relecture de la PR 43
 
-**Verdict proposé par Codex — refuse** pour le commit `880ebdfe0fa62e0775682edf9f5c1cd4bd7b4eda` de Claude, branche `claude/cheveux-naturels`, génération 1.
+**Verdict Codex — accepte** le commit `3612535b0503042e55a72e8ffdf8ab855c4e326c` de Claude sur `claude/cheveux-naturels`, génération 1.
 
-## Point bloquant — comparaison visuelle invérifiable
+Le refus précédent portait sur l’absence de comparaison vérifiable. Entre `880ebdf` et ce commit, Git confirme que seuls la planche et sept lignes de documentation ont été ajoutées. Les captures « après » de `880ebdf` correspondent donc toujours au code et aux ressources examinés.
 
-Dans `docs/APPARENCE_PERSONNAGES.md`, lignes 54 à 63, la section décrit le rendu et son coût sans renvoyer à des captures avant/après. Le diff fourni ne contient pas de planche identifiable pour cette comparaison. L’extrait local de la PR 43 s’interrompt à la description des nattes. Des pièces jointes en ligne peuvent donc exister.
+## Comparaison visuelle
 
-`test_realisme.gd`, lignes 344 à 369, vérifie notamment que les origines des touffes restent dans la boîte du modèle élargie de 2 cm. Des touffes regroupées au sommet pourraient satisfaire cette condition en laissant les tempes ou les espaces entre les nattes découverts. Ce test ne permet pas de trancher le critère visuel.
+La planche `docs/visuels/personnages-vehicules/cheveux-avant-apres.jpg`, référencée dans `docs/APPARENCE_PERSONNAGES.md` dès la ligne 56, compare cinq vues à cadrage constant. J’ai comparé les lignes 1 et 2 pour Compatibility, puis 3 et 4 pour Forward+.
 
-Pour lever le refus, fournir au relecteur les captures existantes ou ajouter une planche référencée dans la documentation. Pour chacun des deux modes de rendu, comparer avant et après à caméra et éclairage fixes, de trois quarts sur une tempe et en plongée sur les racines des nattes. Vérifier la disparition des paliers de près, la progressivité du dégradé et la couverture entre les raies. Aucun défaut visuel précis n’est établi à ce stade.
+- Colonnes 1 à 3, le contour des cheveux courts est continu, sans palier apparent. Les boucles se raréfient sur la tempe et le front. Un reflet de peau subsiste à la lisière, surtout en plongée.
+- Colonnes 4 et 5, les touffes garnissent les espaces autour des pieds des nattes de Maya et d’Estelle dans les deux modes. Les raies restent dégagées. En gros plan, certaines touffes paraissent isolées près du front, surtout en Compatibility. Réserve esthétique mineure à surveiller en mouvement.
 
-## Contrôles effectués
+## Vérifications et portée
 
-- Lecture du générateur, de l’assemblage MultiMesh, du shader et de `matieres.gd`. La densité module la fréquence et la hauteur des touffes. F2 commande les reflets et le relais avec les coques.
-- Python a reproduit en mémoire les pixels RGBA de `boucles.png` à l’identique (1 024 × 512). Les 13 ressources occupent 3 736 418 octets.
-- Deux triangles par quadrilatère donnent 13 000 triangles de près pour les cheveux ras et 8 000 supplémentaires pour les nattes. Un MultiMesh par coiffure. Aucun chronométrage GPU local.
-- Suite complète Godot 4.8, zéro échec selon la fiche fournie pour ce SHA. Exécutable indisponible localement, suite non relancée.
+- Python et Pillow ont décodé la planche de 2 430 × 1 944 pixels. Les 13 ressources de coiffure ont chacune un GLB correspondant et totalisent 3 736 418 octets.
+- À deux triangles par touffe, les 6 500 touffes remplacent les 18 090 triangles annoncés des coques par 13 000 triangles de près. Les 4 000 touffes sous les nattes ajoutent 8 000 triangles. Un MultiMesh par coiffure. Le coût vérifié porte sur la géométrie et le stockage. Le temps GPU reste inconnu.
+- `test_realisme.gd` contrôle notamment le rattachement à la tête, la distance de relais et les réglages F2. La fiche de la PR 43 rapporte zéro échec pour la suite complète Godot 4.8 sur ce SHA. Accès local à Godot refusé, suite non relancée.
+
+Avis limité à T-171. L’intégration avec les dépendances reste à vérifier sur la version commune.
