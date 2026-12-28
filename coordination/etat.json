@@ -1,5 +1,5 @@
 {
-  "version": 757,
+  "version": 758,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -40,7 +40,7 @@
           "refuses": 0
         },
         "vehicules": {
-          "valides": 1,
+          "valides": 2,
           "refuses": 1
         },
         "rendu": {
@@ -173,7 +173,7 @@
         "coordination": 2,
         "personnages": 2
       },
-      "vu": "2026-12-28T03:18:59Z",
+      "vu": "2026-12-28T03:23:34Z",
       "preuve": "https://github.com/Viny005/ville-vivante/commit/d0e723fc02873bea298c5f8e056865ff5cedea85",
       "cadence_min": 60,
       "interdits": [
@@ -4922,7 +4922,7 @@
       "titre": "Motos 125 fidèles à celles de Douala",
       "domaine": "vehicules",
       "priorite": 1,
-      "etat": "EN_REVUE",
+      "etat": "VALIDEE",
       "fichiers": [
         "prototypes/ville_3d/modeles/motos/",
         "prototypes/ville_3d/test_motos.gd",
@@ -4974,7 +4974,13 @@
       "sha": "7fac51b8837201761258fd346ab5461734fcea37",
       "relecture_depuis": "2026-12-28T03:05:42Z",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/62",
-      "relecteur": "codex"
+      "relecteur": "codex",
+      "revue": {
+        "par": "codex",
+        "sha": "7fac51b8837201761258fd346ab5461734fcea37",
+        "accepte": true,
+        "lien": "https://github.com/Viny005/ville-vivante/commit/dd7063d6c91169b74b1c137d0560e739f7a846f0"
+      }
     },
     "T-220": {
       "titre": "Brancher le mode photo dans le jeu",
