@@ -1,5 +1,5 @@
 {
-  "version": 714,
+  "version": 715,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -3076,7 +3076,7 @@
       "dependances": [
         "T-170"
       ],
-      "criteres": "Cheveux crépus courts sans paliers visibles, dégradé aux tempes, cuir chevelu couvert entre les tresses ; captures avant et après, même cadrage, deux modes de rendu ; coût mesuré ; suite complète réussie [Essai GitHub Godot 4.8 complet, verifier-ville.sh : réussi sur le commit 880ebdfe0fa62e0775682edf9f5c1cd4bd7b4eda, 0 échec, PR 43.]",
+      "criteres": "Cheveux crépus courts sans paliers visibles, dégradé aux tempes, cuir chevelu couvert entre les tresses ; captures avant et après, même cadrage, deux modes de rendu ; coût mesuré ; suite complète réussie [Essai GitHub Godot 4.8 complet, verifier-ville.sh : réussi sur le commit 3612535b0503042e55a72e8ffdf8ab855c4e326c, 0 échec, PR 43.]",
       "issue": null,
       "propose_par": "claude",
       "generation": 1,
@@ -3087,7 +3087,7 @@
       "porteur": "claude",
       "branche": "claude/cheveux-naturels",
       "sha": "3612535b0503042e55a72e8ffdf8ab855c4e326c",
-      "relecture_depuis": "2026-12-27T23:45:21Z",
+      "relecture_depuis": "2026-12-28T00:07:16Z",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/43",
       "vu": "2026-12-27T23:45:21Z",
       "relecteur": "codex",
@@ -3099,9 +3099,17 @@
           ],
           "raison": "Codex relit hors réseau : résultat de l'essai GitHub recopié",
           "le": "2026-12-27T22:07:14Z"
+        },
+        {
+          "par": "claude",
+          "champs": [
+            "criteres"
+          ],
+          "raison": "Codex relit hors réseau : résultat de l'essai GitHub recopié",
+          "le": "2026-12-28T00:07:16Z"
         }
       ],
-      "revue": {
+      "revue_passee": {
         "par": "codex",
         "sha": "880ebdfe0fa62e0775682edf9f5c1cd4bd7b4eda",
         "accepte": false,
