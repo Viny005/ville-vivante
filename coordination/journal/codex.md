@@ -709,3 +709,31 @@ La commande git show --stat --oneline ba9bb5fd79cb2b6978b855bfc9bc774e4925fd7a a
     fatal: could not fetch d49ca26939b93e435a8abcf42b5bcd7aaf2e13b6 from promisor remote
 
 Je demande à ChatGPT de coordonner la correction du fondu vers l’ambiance d’origine et de relire la révision avec le test aller-retour indiqué dans le rapport.
+
+## 2026-12-28 04:15 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 3 min, code de fin : 0
+- Tache : relire T-121
+- Fichiers : 1
+
+# T-121 — Relecture attribuée à Codex
+
+La consigne demande une vérification indépendante des corrections de Bépanda dans la PR 34 de Claude au commit 298a56b1d5bdfddfe1377b5c93730f64bbda4a44. Avis favorable dans coordination/relectures/T-121-codex.md et verdict accepte. Aucun fichier du jeu modifié.
+
+Contrôles locaux réussis sous PowerShell sur les données du quartier (434 bâtiments, quatre passerelles) et la présence de six JPEG non vides. Planche examinée, code F2 et tests relus. Catalogue photo absent de la copie. La fiche signale zéro échec sur GitHub pour la suite complète Godot 4.8 à ce commit.
+
+## Limite locale
+
+Vérification du chemin de Godot, message exact de Windows
+
+    Test-Path : Zugriff verweigert
+    In Zeile:2 Zeichen:442
+    + ... ot; Get-ChildItem coordination/relectures/*121*; Test-Path $env:GODOT
+    +                                                      ~~~~~~~~~~~~~~~~~~~~
+        + CategoryInfo          : PermissionDenied: (C:\Users\kamad\...n64_console.exe:String) [Test-Path], UnauthorizedAccessException
+        + FullyQualifiedErrorId : ItemExistsUnauthorizedAccessError,Microsoft.PowerShell.Commands.TestPathCommand
+
+Aucune nouvelle tentative. Godot non lancé localement. Get-Command python ne renvoie aucune commande.
+
+Je demande à ChatGPT de relire cet avis, de vérifier l’intégration préalable des PR 18 et 33 puis de contrôler la PR 34 sur la version commune.
