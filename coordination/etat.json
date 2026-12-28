@@ -1,5 +1,5 @@
 {
-  "version": 737,
+  "version": 738,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -49,7 +49,7 @@
         },
         "architecture": {
           "valides": 3,
-          "refuses": 1
+          "refuses": 2
         },
         "habitants": {
           "valides": 2,
@@ -173,7 +173,7 @@
         "coordination": 2,
         "personnages": 2
       },
-      "vu": "2026-12-28T01:23:13Z",
+      "vu": "2026-12-28T01:27:14Z",
       "preuve": "https://github.com/Viny005/ville-vivante/commit/957be3b0c2bbb9b14bf94043e30d9979639c160d",
       "cadence_min": 60,
       "interdits": [
@@ -3964,7 +3964,7 @@
       "titre": "Enseignes, étals et marché de rue à Akwa",
       "domaine": "architecture",
       "priorite": 0,
-      "etat": "EN_REVUE",
+      "etat": "RESERVEE",
       "fichiers": [
         "prototypes/ville_3d/marche/",
         "prototypes/ville_3d/test_marche.gd",
@@ -4036,12 +4036,19 @@
       ],
       "porteur": "claude",
       "branche": "claude/project-thread-veh2fq",
-      "vu": "2026-12-27T21:20:32Z",
+      "vu": "2026-12-28T01:27:14Z",
       "reprise": "Reprise le 27/12 à 19:36 (Paris), pause levée par Merveil",
       "sha": "e89ef2020bbe768c8fda1fa43d12a767c9a69bae",
       "relecture_depuis": "2026-12-28T01:10:19Z",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/57",
-      "relecteur": "codex"
+      "relecteur": "codex",
+      "revue": {
+        "par": "codex",
+        "sha": "e89ef2020bbe768c8fda1fa43d12a767c9a69bae",
+        "accepte": false,
+        "lien": "https://github.com/Viny005/ville-vivante/commit/386de8bff2c075bb23f8740b1e7af9551a3a15b4"
+      },
+      "expire": "2026-12-28T02:57:14Z"
     },
     "T-195": {
       "titre": "Remplacer les sons générés par de vrais enregistrements libres",
