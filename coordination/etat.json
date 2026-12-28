@@ -1,5 +1,5 @@
 {
-  "version": 779,
+  "version": 780,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -44,7 +44,7 @@
           "refuses": 1
         },
         "rendu": {
-          "valides": 3,
+          "valides": 4,
           "refuses": 3
         },
         "architecture": {
@@ -173,7 +173,7 @@
         "coordination": 2,
         "personnages": 2
       },
-      "vu": "2026-12-28T05:19:16Z",
+      "vu": "2026-12-28T05:22:30Z",
       "preuve": "https://github.com/Viny005/ville-vivante/commit/e188dcdbbf5729602acccdcdd9c03ae3e06f768c",
       "cadence_min": 60,
       "interdits": [
@@ -3722,7 +3722,7 @@
       "titre": "Routes réalistes à Akwa",
       "domaine": "rendu",
       "priorite": 0,
-      "etat": "EN_REVUE",
+      "etat": "VALIDEE",
       "fichiers": [
         "prototypes/ville_3d/city.gd",
         "prototypes/ville_3d/city_conditions.gd",
@@ -3774,6 +3774,12 @@
         "sha": "89aa30d90a0b93df4db09ec63a45fc709e8df984",
         "accepte": false,
         "lien": "https://github.com/Viny005/ville-vivante/commit/117723a21e4846f5a903c1f035b010867eb6ef4c"
+      },
+      "revue": {
+        "par": "codex",
+        "sha": "e0daaca2e588e4f899f3a552e5dfaeb2fc0fa7a8",
+        "accepte": true,
+        "lien": "https://github.com/Viny005/ville-vivante/commit/7d0775f2d5f329b07171f7bda5a7f92fabce661a"
       }
     },
     "T-187": {
