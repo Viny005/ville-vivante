@@ -1,5 +1,5 @@
 {
-  "version": 753,
+  "version": 754,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -736,15 +736,15 @@
       "titre": "Économie, transactions, sauvegardes",
       "domaine": "economie",
       "priorite": 0,
-      "etat": "PRETE",
+      "etat": "RESERVEE",
       "fichiers": [
         "prototypes/economie_prive/",
         "tools/save_store.py"
       ],
       "criteres": "Tests Godot et Python réussis, branchement à la rue décrit",
       "dependances": [],
-      "generation": 7,
-      "vu": "2026-12-27T23:30:25Z",
+      "generation": 8,
+      "vu": "2026-12-28T03:07:29Z",
       "branche": "chatgpt/economie",
       "reprise": "f00958a03b263660ac2ab61357e1d577f30c36f1 sur chatgpt/economie, demande de ChatGPT, issue 10, commentaire 8132929891",
       "dernier_porteur": "chatgpt",
@@ -773,7 +773,9 @@
           "le": "2026-12-27T22:37:03Z"
         }
       ],
-      "pour": "chatgpt"
+      "pour": "chatgpt",
+      "porteur": "chatgpt",
+      "expire": "2026-12-28T04:37:29Z"
     },
     "T-017": {
       "titre": "Ordonnanceur, surveillance et outils gratuits",
