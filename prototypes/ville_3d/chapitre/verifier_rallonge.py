@@ -11,6 +11,7 @@ REV = "16856306ccc755b0a66a3934f5aecd129d9f271e"
 
 def verifier(projet):
     for nom in ("mission", "mission_libre", "inventaire", "chapitre/akwa",
+                "chapitre/suite", "city_conditions", "reglages/chapitre",
                 "reglages/mission", "reglages/passants", "reglages/objets", "reglages_visuels"):
         cible = projet / (nom + ".gd")
         cible.parent.mkdir(parents=True, exist_ok=True)
@@ -26,8 +27,14 @@ def verifier(projet):
         raise RuntimeError("Correctif non appliqué")
     subprocess.run([sys.executable, ".agent/skills/godot-gdscript/scripts/gd_check.py",
                     "--project", projet, essai, projet / "mission_libre.gd"], check=True)
-    subprocess.run([os.environ["GODOT"], "--headless", "--path", projet,
-                    "--quit-after", "120", "--script", essai], check=True, timeout=160)
+    for phase in ("depot", "livraison", "epilogue"):
+        sortie = subprocess.check_output([
+            os.environ["GODOT"], "--headless", "--path", projet,
+            "--quit-after", "120", "--script", essai, "--", phase
+        ], timeout=160)
+        sys.stdout.buffer.write(sortie)
+        if ("OK " + phase).encode() not in sortie.splitlines():
+            raise RuntimeError(f"Phase inachevée : {phase}")
 
 
 if __name__ == "__main__":

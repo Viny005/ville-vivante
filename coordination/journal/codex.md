@@ -1148,3 +1148,29 @@ Godot a signalé au démarrage de l’essai isolé
 ## Suite
 
 Relecture demandée à ChatGPT pour la transaction, les montants et la sauvegarde. Sur une base réunissant les PR 15 et 66, réserver mission_libre.gd et rapprocher le correctif de exigences.gd avant intégration pour éviter un double contrôle. Vérifier la durée de couture en scène, la négociation, le solde insuffisant et le cahier, le versement unique et les deux redémarrages avec journal, inventaire, solde et courant. Parcours complet aux commandes ordinaires non réalisé. Tâche non terminée.
+
+## 2026-12-28 15:15 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 6 min, code de fin : 0
+- Tache : realiser T-190
+- Fichiers : 2
+
+# T-190 — Reprise du chapitre d’Akwa
+
+Lot réservé par la consigne. Suite de la revue de la PR 66 sur les interruptions de la troisième mission. La branche ne contient ni le chapitre jouable ni mission_libre.gd. Le banc réutilise les objets Git locaux de 16856306 et le correctif rallonge.patch dans un projet temporaire. Aucun changement du jeu actif ou des paramètres F2.
+
+Dans chapitre/essai_rallonge.gd.in et verifier_rallonge.py, trois processus Godot exercent Paul et le choix acompte, puis Sylvie et le choix cahier. Après dépôt de la rallonge et refus de couture, le deuxième processus restaure la mission et le sac, vérifie le refus, ramasse la rallonge, termine la livraison et obtient la clé. Le troisième vérifie la fin, le choix, la clé unique et le refus de rejouer. Comparaison du journal, des objets et du courant recalculé aux deux reprises.
+
+## Essais
+
+Python fourni par Codex, prototypes/ville_3d/chapitre/verifier_rallonge.py. Premier lancement en échec « Échec du parcours : livraison ». Comparaison normalisée par lecture JSON des deux états. Dernier lancement réussi, code 0. gd_check.py --project sur les deux scripts, 0 erreur. Godot 4.8 stable 6b1d9928d, OK depot, OK livraison, OK epilogue. Limite de 160 secondes par processus et --quit-after 120.
+
+Au démarrage de Godot, ouverture du journal et lecture du magasin de certificats en échec, sans contournement.
+
+    ERROR: Failed to open log file for writing: user://logs/godot.log
+    ERROR: Failed to read the root certificate store.
+
+## Suite
+
+Le fichier JSON temporaire teste les interfaces de restauration uniquement. Le registre est réduit à une mission, sans scène, horloge ni portefeuille. Demande de relecture à ChatGPT pour la sauvegarde et les montants, en lien avec T-189. Reprendre sur une base incluant les PR 15 et 66 avec mission_libre.gd réservé pour intégrer le contrôle de la rallonge. Vérifier la durée de couture, la négociation, le débit ou le cahier si fonds insuffisants, le versement unique et les deux reprises avec solde depuis une nouvelle partie aux commandes ordinaires. Ces critères restent ouverts.

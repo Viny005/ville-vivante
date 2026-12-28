@@ -5,8 +5,53 @@ const Mission = preload("res://mission_libre.gd")
 const Sac = preload("res://inventaire.gd")
 const Objets = preload("res://reglages/objets.gd")
 
+
+
+const ETAT := "res://reprise.json"
+const SOL := Vector3(0,0,50)
+var suite := preload("res://chapitre/suite.gd").new()
+var ville := preload("res://city_conditions.gd").new()
+var mission
+var phase: String
+
 func _initialize() -> void:
-    quit(0 if parcourir(1) and parcourir(2) else 1)
+    phase = OS.get_cmdline_user_args()[0]
+    if (phase=="depot" and not parcourir(1)) or not parcourir(2):
+        push_error("Échec du parcours : "+phase)
+        quit(1)
+        return
+    print("OK "+phase)
+    quit(0)
+
+# Interface minimale du registre pour Suite.suivre.
+func trouver(id: String):
+    return mission if id==mission.identifiant else null
+
+func courant() -> bool:
+    suite.suivre(self,mission,ville,940)
+    return ville.conditions("commerces",940).power
+
+# Fichier temporaire du banc uniquement. Le courant est recalculé par Suite.
+func enregistrer() -> bool:
+    var fichier := FileAccess.open(ETAT,FileAccess.WRITE)
+    if fichier==null:
+        return false
+    fichier.store_string(JSON.stringify([mission.snapshot(),mission.sac.snapshot(),mission.etapes(),courant()]))
+    fichier.close()
+    return true
+
+func reprendre() -> bool:
+    var etat = JSON.parse_string(FileAccess.get_file_as_string(ETAT))
+    if not etat is Array or etat.size()!=4:
+        return false
+    if not mission.restore(etat[0]) or not mission.sac.restore(etat[1]):
+        return false
+    # JSON relit les entiers sous forme de flottants.
+    var relu = JSON.parse_string(JSON.stringify([mission.snapshot(),mission.sac.snapshot(),mission.etapes(),courant()]))
+    if relu!=etat:
+        push_error("État attendu %s, obtenu %s" % [etat,relu])
+        return false
+    return true
 
 func parcourir(option: int) -> bool:
     var sac := Sac.new()
@@ -16,21 +61,32 @@ func parcourir(option: int) -> bool:
     var fiche = Akwa.missions().filter(func(f): return f.id=="promesse_chambre")[0]
     var m := Mission.new(fiche)
     m.sac = sac
-    if not m.accept(0) or not m.interact(0,m.target_position()) or not m.choose(0,option):
+    mission = m
+    if phase=="epilogue":
+        if not reprendre() or m.stage!="completed" or m.outcome!="cahier" or not courant():
+            return false
+        var fin := sac.snapshot()
+        return sac.sacs[0].count("cle_chambre")==1 and not m.accept(0) and not m.interact(0,m.target_position()) and sac.snapshot()==fin
+    if phase=="livraison":
+        if not reprendre() or courant() or m.stage!="sylvie":
+            return false
+    elif not m.accept(0) or not m.interact(0,m.target_position()) or not m.choose(0,option):
         return false
     if option==2:
-        if m.stage!="isaac" or not m.interact(0,m.target_position()) or m.stage!="sylvie":
-            return false
-        var sol := Vector3(0,0,50)
-        if not sac.poser(0,"rallonge",sol):
-            return false
+        if phase=="depot":
+            if m.stage!="isaac" or not m.interact(0,m.target_position()) or m.stage!="sylvie":
+                return false
+            if courant() or not sac.poser(0,"rallonge",SOL):
+                return false
         var avant := sac.snapshot()
         var trajet := m.parcours.duplicate()
         if m.interact(0,m.target_position()) or m.stage!="sylvie" or m.parcours!=trajet:
             return false
         if sac.snapshot()!=avant or not m.note.contains(sac.nom("rallonge")):
             return false
-        if sac.ramasser(0,sol)!="rallonge":
+        if phase=="depot":
+            return enregistrer()
+        if sac.ramasser(0,SOL)!="rallonge":
             return false
     elif m.stage!="paul":
         return false
@@ -42,4 +98,10 @@ func parcourir(option: int) -> bool:
     if sac.possede(0,"rallonge") or m.stage!="livrer" or not m.interact(0,m.target_position()):
         return false
     print("Livraison, option ",option," : ",m.stage)
-    return m.stage=="chambre" and not sac.possede(0,"costumes_finis")
+    if m.stage!="chambre" or sac.possede(0,"costumes_finis") or courant():
+        return false
+    if not m.interact(0,m.target_position()) or not m.choose(0,option) or m.stage!="cle":
+        return false
+    if not m.interact(0,m.target_position()) or m.stage!="completed" or not courant() or not sac.possede(0,"cle_chambre"):
+        return false
+    return m.outcome=="acompte" if option==1 else m.outcome=="cahier" and enregistrer()
