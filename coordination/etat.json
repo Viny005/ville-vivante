@@ -1,5 +1,5 @@
 {
-  "version": 752,
+  "version": 753,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -434,7 +434,7 @@
       "titre": "Pluie, patrouilles, loisirs, relations",
       "domaine": "habitants",
       "priorite": 0,
-      "etat": "VALIDEE",
+      "etat": "INTEGREE",
       "fichiers": [
         "prototypes/ville_3d/residents/patrol.gd",
         "prototypes/ville_3d/residents/street_props.gd",
@@ -492,7 +492,9 @@
         "sha": "7f309f9513b766bbb81307b79bf3b8937f22a744",
         "accepte": true,
         "lien": "https://github.com/Viny005/ville-vivante/pull/7#issuecomment-8114767895"
-      }
+      },
+      "fusion": "ccabcc335b5a9a90e61c79288474b4af9917715b",
+      "integree_par": "chatgpt"
     },
     "T-014": {
       "titre": "Prix et dialogues vérifiés",
