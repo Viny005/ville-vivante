@@ -1,5 +1,5 @@
 {
-  "version": 759,
+  "version": 760,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -40,7 +40,7 @@
           "refuses": 0
         },
         "vehicules": {
-          "valides": 2,
+          "valides": 3,
           "refuses": 1
         },
         "rendu": {
@@ -173,7 +173,7 @@
         "coordination": 2,
         "personnages": 2
       },
-      "vu": "2026-12-28T03:23:56Z",
+      "vu": "2026-12-28T03:28:39Z",
       "preuve": "https://github.com/Viny005/ville-vivante/commit/dd7063d6c91169b74b1c137d0560e739f7a846f0",
       "cadence_min": 60,
       "interdits": [
@@ -5020,7 +5020,7 @@
       "titre": "Véhicules très éloignés plus légers",
       "domaine": "vehicules",
       "priorite": 0,
-      "etat": "EN_REVUE",
+      "etat": "VALIDEE",
       "fichiers": [
         "docs/ALLEGEMENT_VEHICULES.md",
         "docs/visuels/vehicules-legers/"
@@ -5069,7 +5069,13 @@
       "sha": "876cd258b73f92a7f1332898ff7b02162035889c",
       "relecture_depuis": "2026-12-28T03:05:42Z",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/64",
-      "relecteur": "codex"
+      "relecteur": "codex",
+      "revue": {
+        "par": "codex",
+        "sha": "876cd258b73f92a7f1332898ff7b02162035889c",
+        "accepte": true,
+        "lien": "https://github.com/Viny005/ville-vivante/commit/ad28da184f04464474df2087b2834d50755da648"
+      }
     },
     "T-223": {
       "titre": "Alléger la ville et le décor d'Akwa",
