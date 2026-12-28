@@ -1,5 +1,5 @@
 {
-  "version": 813,
+  "version": 814,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -112,7 +112,8 @@
           "valides": 1,
           "refuses": 0
         }
-      }
+      },
+      "pause": true
     },
     "chatgpt": {
       "nom": "ChatGPT",
