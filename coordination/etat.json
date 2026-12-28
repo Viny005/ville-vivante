@@ -1,5 +1,5 @@
 {
-  "version": 735,
+  "version": 736,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -53,7 +53,7 @@
         },
         "habitants": {
           "valides": 2,
-          "refuses": 2
+          "refuses": 3
         },
         "interface": {
           "valides": 1,
@@ -173,7 +173,7 @@
         "coordination": 2,
         "personnages": 2
       },
-      "vu": "2026-12-28T01:18:39Z",
+      "vu": "2026-12-28T01:22:57Z",
       "preuve": "https://github.com/Viny005/ville-vivante/commit/61a96213cdb023d926a8217bb0038b5681704b12",
       "cadence_min": 60,
       "interdits": [
@@ -3893,7 +3893,7 @@
       "titre": "Tenues portées à Douala, différentes d'une personne à l'autre",
       "domaine": "habitants",
       "priorite": 0,
-      "etat": "EN_REVUE",
+      "etat": "RESERVEE",
       "fichiers": [
         "prototypes/ville_3d/apparence/",
         "prototypes/ville_3d/modeles/vetements/",
@@ -3920,7 +3920,7 @@
       ],
       "porteur": "claude",
       "branche": "claude/tenues-douala",
-      "vu": "2026-12-27T08:14:31Z",
+      "vu": "2026-12-28T01:22:57Z",
       "precisions": [
         {
           "par": "claude",
@@ -3951,7 +3951,14 @@
       "sha": "a9438d6802611905cc776c5c05de0ef73929e1b9",
       "relecture_depuis": "2026-12-27T22:07:20Z",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/53",
-      "relecteur": "codex"
+      "relecteur": "codex",
+      "revue": {
+        "par": "codex",
+        "sha": "a9438d6802611905cc776c5c05de0ef73929e1b9",
+        "accepte": false,
+        "lien": "https://github.com/Viny005/ville-vivante/commit/957be3b0c2bbb9b14bf94043e30d9979639c160d"
+      },
+      "expire": "2026-12-28T02:52:57Z"
     },
     "T-194": {
       "titre": "Enseignes, étals et marché de rue à Akwa",
