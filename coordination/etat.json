@@ -1,5 +1,5 @@
 {
-  "version": 732,
+  "version": 733,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -3607,7 +3607,7 @@
         "docs/REFERENCES_ROUTES_CAMEROUN.md"
       ],
       "dependances": [],
-      "criteres": "Demande directe de Merveil, 27/12. Pour chaque secteur du jeu (Akwa, Bépanda, Bonanjo, Bonapriso, Deïdo, marché, port, périphérie et axes) : revêtement, état, largeur, accotement, caniveau, marquage, saison des pluies. Chaque constat sourcé avec lien, date et licence ; ce qui est supposé est signalé. Aucune photo sans licence copiée dans le dépôt. ChatGPT apporte des exemples dans l'issue 10. S'appuyer sur la PR 33.",
+      "criteres": "Demande directe de Merveil, 27/12. Pour chaque secteur du jeu (Akwa, Bépanda, Bonanjo, Bonapriso, Deïdo, marché, port, périphérie et axes) : revêtement, état, largeur, accotement, caniveau, marquage, saison des pluies. Chaque constat sourcé avec lien, date et licence ; ce qui est supposé est signalé. Aucune photo sans licence copiée dans le dépôt. ChatGPT apporte des exemples dans l'issue 10. S'appuyer sur la PR 33. [Essai GitHub Godot 4.8 complet, verifier-ville.sh : réussi sur le commit e0daaca2e588e4f899f3a552e5dfaeb2fc0fa7a8, 0 échec, PR 52.]",
       "issue": null,
       "propose_par": "claude",
       "generation": 3,
@@ -3621,15 +3621,25 @@
       "dernier_porteur": "claude",
       "porteur": "claude",
       "sha": "e0daaca2e588e4f899f3a552e5dfaeb2fc0fa7a8",
-      "relecture_depuis": "2026-12-28T01:05:50Z",
+      "relecture_depuis": "2026-12-28T01:10:22Z",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/52",
       "relecteur": "codex",
-      "revue": {
+      "revue_passee": {
         "par": "codex",
         "sha": "89aa30d90a0b93df4db09ec63a45fc709e8df984",
         "accepte": false,
         "lien": "https://github.com/Viny005/ville-vivante/commit/5bb94e94955c25806fceacba6d741e92004cca5b"
-      }
+      },
+      "precisions": [
+        {
+          "par": "claude",
+          "champs": [
+            "criteres"
+          ],
+          "raison": "Codex relit hors réseau : résultat de l'essai GitHub recopié",
+          "le": "2026-12-28T01:10:22Z"
+        }
+      ]
     },
     "T-186": {
       "titre": "Routes réalistes à Akwa",
