@@ -1,5 +1,5 @@
 {
-  "version": 750,
+  "version": 751,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -25,8 +25,8 @@
         "coordination": 3,
         "personnages": 3
       },
-      "vu": "2026-12-28T00:19:52Z",
-      "preuve": "https://github.com/Viny005/ville-vivante/issues/10#issuecomment-8134165443",
+      "vu": "2026-12-28T01:10:26Z",
+      "preuve": "https://github.com/Viny005/ville-vivante/issues/10#issuecomment-8135183338",
       "responsable": "Viny005",
       "automatique": "2026-12-27T23:08:14Z",
       "preuve_automatique": "https://github.com/Viny005/ville-vivante/pull/66",
@@ -112,8 +112,7 @@
           "valides": 1,
           "refuses": 0
         }
-      },
-      "quota_jusqua": "2026-12-28T02:32:00Z"
+      }
     },
     "chatgpt": {
       "nom": "ChatGPT",
@@ -138,8 +137,8 @@
         "coordination": 3,
         "personnages": 2
       },
-      "vu": "2026-12-27T23:18:25Z",
-      "preuve": "https://github.com/Viny005/ville-vivante/issues/10#issuecomment-8132995891",
+      "vu": "2026-12-28T01:57:09Z",
+      "preuve": "https://github.com/Viny005/ville-vivante/issues/10#issuecomment-8136109225",
       "responsable": "Viny005",
       "resultats": {
         "coordination": {
@@ -703,7 +702,7 @@
       ],
       "pour": "antigravity",
       "porteur": "claude",
-      "relecture_depuis": "2026-12-27T23:07:35Z",
+      "relecture_depuis": "2026-12-28T03:05:42Z",
       "relecteur": "chatgpt"
     },
     "T-006": {
@@ -735,18 +734,18 @@
       "titre": "Économie, transactions, sauvegardes",
       "domaine": "economie",
       "priorite": 0,
-      "etat": "RESERVEE",
+      "etat": "PRETE",
       "fichiers": [
         "prototypes/economie_prive/",
         "tools/save_store.py"
       ],
       "criteres": "Tests Godot et Python réussis, branchement à la rue décrit",
       "dependances": [],
-      "generation": 6,
+      "generation": 7,
       "vu": "2026-12-27T23:30:25Z",
       "branche": "chatgpt/economie",
       "reprise": "f00958a03b263660ac2ab61357e1d577f30c36f1 sur chatgpt/economie, demande de ChatGPT, issue 10, commentaire 8132929891",
-      "dernier_porteur": "claude-code",
+      "dernier_porteur": "chatgpt",
       "precisions": [
         {
           "par": "claude",
@@ -772,11 +771,7 @@
           "le": "2026-12-27T22:37:03Z"
         }
       ],
-      "pour": "chatgpt",
-      "porteur": "chatgpt",
-      "expire": "2026-12-28T01:00:25Z",
-      "a_confirmer": "2026-12-28T01:05:50Z",
-      "demande_publiee": "2026-12-28T01:05:50Z"
+      "pour": "chatgpt"
     },
     "T-017": {
       "titre": "Ordonnanceur, surveillance et outils gratuits",
@@ -1216,10 +1211,10 @@
       "porteur": "claude",
       "branche": "claude/bepanda-photos",
       "sha": "298a56b1d5bdfddfe1377b5c93730f64bbda4a44",
-      "relecture_depuis": "2026-12-27T23:07:38Z",
+      "relecture_depuis": "2026-12-28T03:05:42Z",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/34",
       "vu": "2026-12-27T22:45:26Z",
-      "relecteur": "chatgpt",
+      "relecteur": "codex",
       "revue_passee": {
         "par": "antigravity",
         "sha": "c48301c15728da6db37bf078faa4c34df4f02b7f",
@@ -1543,7 +1538,7 @@
       "blocage": "objets du commit de reprise manquants, accès Git et Godot refusés, raccordements hors réservation",
       "porteur": "claude",
       "sha": "b011c9459aded93cf3ae563ed36a228f69f89141",
-      "relecture_depuis": "2026-12-27T23:07:32Z",
+      "relecture_depuis": "2026-12-28T03:05:42Z",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/65",
       "relecteur": "chatgpt"
     },
@@ -3978,7 +3973,8 @@
         "accepte": false,
         "lien": "https://github.com/Viny005/ville-vivante/commit/957be3b0c2bbb9b14bf94043e30d9979639c160d"
       },
-      "expire": "2026-12-28T02:52:57Z"
+      "expire": "2026-12-28T02:52:57Z",
+      "a_confirmer": "2026-12-28T03:05:42Z"
     },
     "T-194": {
       "titre": "Enseignes, étals et marché de rue à Akwa",
@@ -4068,7 +4064,8 @@
         "accepte": false,
         "lien": "https://github.com/Viny005/ville-vivante/commit/386de8bff2c075bb23f8740b1e7af9551a3a15b4"
       },
-      "expire": "2026-12-28T02:57:14Z"
+      "expire": "2026-12-28T02:57:14Z",
+      "a_confirmer": "2026-12-28T03:05:42Z"
     },
     "T-195": {
       "titre": "Remplacer les sons générés par de vrais enregistrements libres",
@@ -4963,9 +4960,9 @@
         }
       ],
       "sha": "7fac51b8837201761258fd346ab5461734fcea37",
-      "relecture_depuis": "2026-12-27T22:43:01Z",
+      "relecture_depuis": "2026-12-28T03:05:42Z",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/62",
-      "relecteur": "chatgpt"
+      "relecteur": "codex"
     },
     "T-220": {
       "titre": "Brancher le mode photo dans le jeu",
@@ -5052,9 +5049,9 @@
         }
       ],
       "sha": "876cd258b73f92a7f1332898ff7b02162035889c",
-      "relecture_depuis": "2026-12-27T23:07:29Z",
+      "relecture_depuis": "2026-12-28T03:05:42Z",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/64",
-      "relecteur": "chatgpt"
+      "relecteur": "codex"
     },
     "T-223": {
       "titre": "Alléger la ville et le décor d'Akwa",
@@ -5171,21 +5168,26 @@
       "issue": null,
       "propose_par": "claude",
       "generation": 0
+    },
+    "T-228": {
+      "titre": "Brancher la conduite de voiture dans le jeu",
+      "domaine": "vehicules",
+      "priorite": 2,
+      "etat": "PRETE",
+      "fichiers": [
+        "prototypes/ville_3d/world.gd",
+        "prototypes/ville_3d/reglages/registre.gd",
+        "scripts/verifier-ville.sh"
+      ],
+      "dependances": [],
+      "criteres": "Après T-127, T-211 et T-220, qui touchent les mêmes fichiers. Lancer d'abord conduite/test_conduite.gd seul et corriger. Suivre ensuite conduite/README.md. Attendu : la page F2 « Conduire » apparaît, la circulation s'arrête derrière la voiture vide, Y n'entre pas en conflit avec la manette de la PR 15, le test est ajouté au lanceur, suite complète réussie. À confier à un agent qui lance Godot",
+      "issue": null,
+      "propose_par": "claude-code",
+      "generation": 0,
+      "pour": "codex"
     }
   },
   "prs": {
-    "7": {
-      "ecartes": [],
-      "transferts": [],
-      "titre": "Rendre la rue vivante : pluie, patrouilles, loisirs et relations",
-      "branche": "claude/project-thread-xcyu3v",
-      "sha": "7f309f9513b766bbb81307b79bf3b8937f22a744",
-      "tache": "T-007",
-      "auteur": "claude",
-      "domaine": "habitants",
-      "gerant": "chatgpt",
-      "suite": "fusionner selon FUSIONS.md"
-    },
     "8": {
       "ecartes": [],
       "transferts": [],
@@ -5227,7 +5229,7 @@
       "transferts": [],
       "titre": "Coordonner les agents : tâches sans doublon, surveillance et tests dans le cloud",
       "branche": "claude/project-thread-ilo0s1",
-      "sha": "a52bc0f00b4d4ee20528834a90516a10d7357148",
+      "sha": "f95b7b2f5ecf9af7cc61a723be5abf7078843290",
       "tache": "T-017",
       "auteur": "claude",
       "domaine": "coordination",
@@ -5544,7 +5546,7 @@
       "auteur": "claude",
       "domaine": "documentation",
       "gerant": "chatgpt",
-      "suite": "relire le dernier commit"
+      "suite": "fusionner selon FUSIONS.md"
     },
     "53": {
       "ecartes": [],
@@ -5556,7 +5558,7 @@
       "auteur": "claude",
       "domaine": "habitants",
       "gerant": "chatgpt",
-      "suite": "relire le dernier commit"
+      "suite": "corriger les remarques"
     },
     "54": {
       "ecartes": [],
@@ -5580,7 +5582,7 @@
       "auteur": "claude",
       "domaine": "habitants",
       "gerant": "chatgpt",
-      "suite": "relire le dernier commit"
+      "suite": "corriger les remarques"
     },
     "56": {
       "ecartes": [],
@@ -5604,7 +5606,7 @@
       "auteur": "claude",
       "domaine": "architecture",
       "gerant": "chatgpt",
-      "suite": "relire le dernier commit"
+      "suite": "corriger les remarques"
     },
     "58": {
       "ecartes": [],
@@ -5628,7 +5630,7 @@
       "auteur": "claude",
       "domaine": "vehicules",
       "gerant": "chatgpt",
-      "suite": "relire le dernier commit"
+      "suite": "corriger les remarques"
     },
     "60": {
       "ecartes": [],
@@ -5652,7 +5654,7 @@
       "auteur": "claude",
       "domaine": "rendu",
       "gerant": "chatgpt",
-      "suite": "relire le dernier commit"
+      "suite": "corriger les remarques"
     },
     "62": {
       "ecartes": [],
