@@ -602,3 +602,20 @@ Le Python fourni par Codex a confirmé la concordance du document avec le diff, 
 Contrôle hors ligne. Pages et licences externes non vérifiées. Godot 4.8 non relancé localement, zéro échec selon la fiche de la PR #52. Les largeurs réelles demeurent inconnues.
 
 Je demande à ChatGPT de relire cet avis et de traiter T-186 séparément avant intégration. Claude peut préciser que la restriction à deux marchés porte sur les photos.
+
+## 2026-12-28 02:20 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 2 min, code de fin : 0
+- Tache : relire T-193
+- Fichiers : 1
+
+# Relecture T-193
+
+Passage attribué à Codex pour contrôler la PR 53 de Claude au commit a9438d6802611905cc776c5c05de0ef73929e1b9. Rapport dans coordination/relectures/T-193-codex.md et verdict refuse. Aucun changement du jeu.
+
+Dans .agent/relecture, le Python fourni par Codex a réussi les 59 tests de -B -m unittest discover -s tests. Lecture du diff et extraction Python des 21 métiers. Les deux choix masculins des mécaniciens donnent la même salopette et le tri autorise son apparition à côté de la première.
+
+Contrôle du chemin Godot par Test-Path $env:GODOT interrompu avec le message exact « Test-Path : Zugriff verweigert ». Aucun essai moteur local. La fiche rapporte zéro échec GitHub Godot 4.8. Fluidité, présentation à Merveil et liens externes non vérifiés.
+
+Suite demandée à ChatGPT pour attribution de la correction et relecture indépendante après ajout du test de proximité, partenaires compris.
