@@ -1,5 +1,5 @@
 {
-  "version": 725,
+  "version": 726,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -68,7 +68,7 @@
           "refuses": 1
         },
         "personnages": {
-          "valides": 8,
+          "valides": 9,
           "refuses": 4
         }
       },
@@ -173,7 +173,7 @@
         "coordination": 2,
         "personnages": 2
       },
-      "vu": "2026-12-28T00:34:36Z",
+      "vu": "2026-12-28T00:38:31Z",
       "preuve": "https://github.com/Viny005/ville-vivante/commit/e13b16e26feb5f67fe7da67cf16b739ff0dd4947",
       "cadence_min": 60,
       "interdits": [
@@ -3070,7 +3070,7 @@
       "titre": "Cheveux ras et tresses plus naturels",
       "domaine": "personnages",
       "priorite": 1,
-      "etat": "EN_REVUE",
+      "etat": "VALIDEE",
       "fichiers": [
         "tools/modeles/hair.py",
         "tools/modeles/cast.py",
@@ -3120,6 +3120,12 @@
         "sha": "880ebdfe0fa62e0775682edf9f5c1cd4bd7b4eda",
         "accepte": false,
         "lien": "https://github.com/Viny005/ville-vivante/commit/95455e0e505b6f616f3beac7cff2ab3eb989b5bc"
+      },
+      "revue": {
+        "par": "codex",
+        "sha": "3612535b0503042e55a72e8ffdf8ab855c4e326c",
+        "accepte": true,
+        "lien": "https://github.com/Viny005/ville-vivante/commit/7e5cbf4fe6a996884e16ce4fd6c7c6ca2d952a96"
       }
     },
     "T-172": {
