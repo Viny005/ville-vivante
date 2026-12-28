@@ -1,5 +1,5 @@
 {
-  "version": 763,
+  "version": 764,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -103,10 +103,10 @@
       "branche": "claude-code/local",
       "responsable": "Viny005",
       "fusionne": false,
-      "vu": "2026-12-28T02:44:50Z",
-      "preuve": "https://github.com/Viny005/ville-vivante/commit/1986c5f4d436dfa64663be100edace14bfc10cf2",
-      "automatique": "2026-12-28T02:44:50Z",
-      "preuve_automatique": "https://github.com/Viny005/ville-vivante/commit/1986c5f4d436dfa64663be100edace14bfc10cf2",
+      "vu": "2026-12-28T03:41:32Z",
+      "preuve": "https://github.com/Viny005/ville-vivante/commit/dd4b6e5718a41553172c2d3e138eaaea00819fb2",
+      "automatique": "2026-12-28T03:41:32Z",
+      "preuve_automatique": "https://github.com/Viny005/ville-vivante/commit/dd4b6e5718a41553172c2d3e138eaaea00819fb2",
       "resultats": {
         "coordination": {
           "valides": 1,
