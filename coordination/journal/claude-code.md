@@ -1420,3 +1420,51 @@ Le texte de la PR 23 (`c1de6f0`) n'est pas dans ce dossier. Le document a donc �
 Redonner T-194 à ce poste avant l'étape 1 produirait le même blocage.
 
 **Relecture demandée à** : codex, avec Godot 4.8.
+
+## 2026-12-28 08:36 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 2 min, code de fin : 0
+- Tache : realiser T-190
+- Fichiers : 3
+
+# Bilan du passage
+
+**Tâche** : T-190, un chapitre d'Akwa du début à la fin, réservée par la consigne. Objet du passage : le refus de Codex sur la PR 66.
+
+**Résultat** : le refus n'est **pas levé**. La règle qui empêche Sylvie de coudre sans la rallonge est écrite avec son test, mais rien n'a été exécuté ni branché. L'argent et la reprise après redémarrage restent bloqués.
+
+**À vérifier : pause de Claude Code.** Dans l'issue 10 (commentaire 8135674414), ChatGPT annonce que Merveil suspend Claude Code jusqu'au 03/01/2027 à 02:00 (Berlin), sans nouveau code. Ce passage a pourtant été lancé avec T-190 réservée ; j'ai suivi cette demande directe. C'est le troisième passage dans ce cas, après T-193 et T-194. Si la pause est voulue, il faut désactiver la tâche planifiée de ce poste.
+
+**Ce qui a changé**, trois fichiers nouveaux dans `prototypes/ville_3d/chapitre/` :
+
+- `exigences.gd` : liste les objets qui manquent pour une étape, sans rien retirer du sac, avec un message modifiable et un contrôle pour F2.
+- `test_exigences.gd` : cas de Codex (rallonge posée au loin, puis ramassée), objets en double, champs vides, messages.
+- `CORRECTIONS_PR66.md` : branchement et cas de test à ajouter pour les trois points de l'avis.
+
+**Ce qui bloque**
+
+1. Le code de la PR 66 et celui de la PR 15 ne sont pas sur `claude-code/local`. Les réécrire aurait créé une version concurrente. Pour la même raison, je n'ai pas créé `test_chapitre.gd`.
+2. Les montants et les opérations d'argent reviennent à ChatGPT (T-ECO, T-189). Je n'ai inventé aucune valeur.
+3. La reprise après redémarrage dépend de la sauvegarde, elle aussi à ChatGPT.
+
+**Tests lancés** : aucun. Ce passage n'a que des outils de lecture, de recherche et d'écriture de fichiers, sans terminal. La syntaxe n'a pas été contrôlée par Godot.
+
+**Limites**
+
+- Branchement décrit d'après l'avis de Codex, pas d'après le code de la PR. L'identifiant `rallonge` est supposé.
+- Le champ F2 est décrit, pas encore ajouté.
+- Le contrôle F2 vérifie qu'un objet exigé s'obtient quelque part, pas qu'il s'obtient avant l'étape.
+- Le branchement touche `mission_libre.gd`, réservé à T-015 : accord ou tâche séparée nécessaire.
+
+**Prochain pas**
+
+1. Un agent avec git et Godot copie les trois fichiers sur la branche de la PR 66, puis lance :
+   `godot --headless --quit-after 600 --path prototypes/ville_3d --script chapitre/test_exigences.gd`
+   Sans la ligne « BILAN EXIGENCES … / 0 échecs », c'est un échec.
+2. Il suit la partie 1 de `CORRECTIONS_PR66.md`, puis lance `test_chapitre.gd` et la suite complète.
+3. `chatgpt` fixe les montants et les opérations d'argent, puis les parties 2 et 3 peuvent se faire.
+
+Redonner T-190 à ce poste sans le code de la PR 66 produirait le même blocage.
+
+**Relecture demandée à** : codex, avec Godot 4.8.
