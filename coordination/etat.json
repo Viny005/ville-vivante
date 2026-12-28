@@ -1,5 +1,5 @@
 {
-  "version": 743,
+  "version": 744,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -53,7 +53,7 @@
         },
         "habitants": {
           "valides": 2,
-          "refuses": 3
+          "refuses": 4
         },
         "interface": {
           "valides": 1,
@@ -174,7 +174,7 @@
         "coordination": 2,
         "personnages": 2
       },
-      "vu": "2026-12-28T02:19:20Z",
+      "vu": "2026-12-28T02:23:51Z",
       "preuve": "https://github.com/Viny005/ville-vivante/commit/305862b7ec942d5fc2d6dd9976559083d6f8ef0c",
       "cadence_min": 60,
       "interdits": [
@@ -4363,7 +4363,7 @@
       "titre": "Chaque habitant a ses langues",
       "domaine": "habitants",
       "priorite": 1,
-      "etat": "EN_REVUE",
+      "etat": "RESERVEE",
       "fichiers": [
         "prototypes/ville_3d/reglages/langues.gd",
         "prototypes/ville_3d/residents/langues.gd",
@@ -4404,12 +4404,19 @@
       ],
       "porteur": "claude",
       "branche": "claude/langues-habitants",
-      "vu": "2026-12-27T18:49:17Z",
+      "vu": "2026-12-28T02:23:51Z",
       "reprise": "Reprise le 27/12 à 19:36 (Paris), pause levée par Merveil",
       "sha": "f6af61f3c74eac6079b3bd9ba9b28d5de0aeb73f",
       "relecture_depuis": "2026-12-27T22:07:24Z",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/55",
-      "relecteur": "codex"
+      "relecteur": "codex",
+      "revue": {
+        "par": "codex",
+        "sha": "f6af61f3c74eac6079b3bd9ba9b28d5de0aeb73f",
+        "accepte": false,
+        "lien": "https://github.com/Viny005/ville-vivante/commit/6e4b8e1fa735da964927d77eefc089858f845e4a"
+      },
+      "expire": "2026-12-28T03:53:51Z"
     },
     "T-203": {
       "titre": "Délits : témoins, foule, police et fuite",
