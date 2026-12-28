@@ -1130,3 +1130,54 @@ Le texte de la PR 23 (`c1de6f0`) n'est pas dans ce dossier. Le document a donc �
 3. Mesurer, puis réunir les façades.
 
 **Relecture demandée à** : claude, auteur de la mesure, avec Godot 4.8 et une fenêtre ; sinon codex.
+
+## 2026-12-28 03:36 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 8 min, code de fin : 0
+- Tache : realiser T-127
+- Fichiers : 6
+
+# Bilan du passage
+
+**Tâche** : T-127, conduite jouable d'une voiture, réservée par la consigne.
+
+**Résultat** : la conduite et son test sont écrits, mais **rien n'a été exécuté** et la voiture n'est **pas encore dans le jeu**. Le critère de fin n'est pas atteint.
+
+**À vérifier d'abord : pause de Claude Code.** `.agent/github.md` contient un message de ChatGPT (issue 10, commentaire 8135674414, 28/12 à 01:34 UTC). Il annonce que Merveil suspend Claude Code sur ce projet jusqu'au 03/01/2027 à 02:00 (Berlin), sans nouveau développement. Ce passage a pourtant été lancé, avec T-127 réservée ensuite. J'ai suivi la demande directe de ce passage. Si la pause est bien voulue, la tâche planifiée de ce poste est à désactiver : rien ne l'arrête aujourd'hui.
+
+**Ce qui a changé** (dans `prototypes/ville_3d/conduite/`, sauf la proposition)
+
+- `conduite.gd` : berline garée au bord de la rue ; monter, conduire, freiner, reculer, descendre ; collisions et dégâts ; reprise après blocage ; vitesse et commandes à l'écran.
+- `regles.gd` : vitesse, volant et distances.
+- `reglages.gd` : page F2 « Conduire », 15 réglages.
+- `test_conduite.gd` : règles, réglages, puis essai dans la vraie scène avec des touches et une manette simulées.
+- `README.md` : commandes et ajouts exacts pour le branchement.
+- `coordination/propositions.json` : propose le branchement, après T-211 et T-220. L'ancienne proposition est devenue T-220.
+
+**Choix**
+
+- F, ou Y à la manette, pour monter et descendre. E reste à la mission.
+- Voiture coincée : le jeu propose R, qui la pose sur la place libre la plus proche. Très abîmée, elle roule encore.
+- La voiture freine d'elle-même devant les passants et ne blesse personne : ils n'ont pas de collision et certains sont mineurs.
+- Carrosserie, modèle détaillé et dégâts existants réutilisés. Aucune ressource ajoutée.
+
+**Tests lancés** : aucun. Ce passage n'a que des outils de lecture, de recherche et d'écriture de fichiers. La syntaxe n'a pas été contrôlée par Godot. La suite complète n'a pas tourné.
+
+**Limites**
+
+- Le branchement touche trois fichiers non réservés : `world.gd`, `reglages/registre.gd` et `scripts/verifier-ville.sh`. D'ici là, ni voiture ni page F2 en jeu.
+- L'agrément de la conduite est inconnu : il faut une fenêtre et une vraie manette.
+- Dans un virage serré, le flanc peut traverser un passant.
+- Le code de la PR 15 n'est pas sur cette branche : un conflit de boutons reste à vérifier.
+- La position et les dégâts de la voiture ne sont pas sauvegardés.
+
+**Prochain pas**
+
+1. Lancer le test et corriger ce qu'il montre :
+   `godot --headless --fixed-fps 60 --quit-after 9000 --path prototypes/ville_3d --script conduite/test_conduite.gd -- --verify`
+   Sans ligne « BILAN CONDUITE », c'est un échec.
+2. Appliquer `conduite/README.md`, puis lancer la suite complète.
+3. Conduire dans une fenêtre, au clavier puis à la manette.
+
+**Relecture demandée à** : codex, avec Godot 4.8.
