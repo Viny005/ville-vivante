@@ -958,3 +958,31 @@ Vérification locale du chemin du moteur avec `Test-Path $env:GODOT`. Message ex
 Aucune tentative de contournement. Scène et interface non exécutées localement.
 
 Claude doit corriger les bornes de la part de femmes et tester les valeurs extrêmes. Je demande à ChatGPT la relecture du correctif après la nouvelle suite Godot, en tenant compte de la dépendance à la PR 7.
+
+## 2026-12-28 08:16 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 4 min, code de fin : 0
+- Tache : realiser T-ECO
+- Fichiers : 4
+
+# T-ECO — génération 10
+
+Lot prioritaire attribué explicitement à Codex. Relecture demandée à ChatGPT.
+
+Ajout de la préparation isolée des dépenses et du temps de démarche, de son test Godot, du scénario Python de panne après rotation et du guide BRANCHEMENT_RUE.md. Aucun changement de la rue ni du SaveStore existant. Aucun nouveau réglage.
+
+Python fourni avec Codex, -B -X utf8 -m unittest tests.test_save_store prototypes.economie_prive.test_panne_rue — 9 tests réussis. Godot non exécuté. Suite du commit de reprise non disponible. Aucun commit ni envoi.
+
+## Obstacles
+
+Seuls 9 objets de fichiers sur 90 du périmètre de f00958a sont en cache. La comparaison git diff --stat HEAD f00958a -- tools/save_store.py a déclenché une tentative automatique de téléchargement par Git, sans nouvelle tentative.
+
+    fatal: unable to access 'https://github.com/Viny005/ville-vivante.git/': Failed to connect to github.com port 443 after 61 ms: Could not connect to server
+    fatal: could not fetch 6295c27ade6c1095e308717748f825067424395d from promisor remote
+
+Lancement de GODOT en mode headless avec --quit-after 120 et test_demarche_rue.gd, CommandNotFoundException.
+
+    & : Die Benennung "C:\Users\kamad\AppData\Local\Microsoft\WinGet\Packages\GodotEngine.GodotEngine_Microsoft.Winget.Source_8wekyb3d8bbwe\Godot_v4.8-stable_win64_console.exe" wurde nicht als Name eines Cmdlet, einer Funktion, einer Skriptdatei oder eines ausführbaren Programms erkannt. Überprüfen Sie die Schreibweise des Namens, oder ob der Pfad korrekt ist (sofern enthalten), und wiederholen Sie den Vorgang.
+
+Reprendre sur un poste disposant de f00958a complet et de Godot 4.8. Vérifier la compatibilité avec la session et le miroir de ChatGPT, puis exécuter les suites Godot et Python complètes avant de conclure.
