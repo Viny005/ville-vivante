@@ -10,6 +10,8 @@ Qui a fait quoi, mis à jour chaque heure par la surveillance. Ne pas modifier �
 
 | Heure | Personne | IA | Tâche | Ce qui a été fait | Branche |
 |---|---|---|---|---|---|
+| 08:38 | Viny005 ✓ | Claude Code (ordinateur) | T-190 | [\[claude-code\] T-190 : écrire la règle qui exige la rallonge avant la couture de Sylvie et son test, jamais exécutés, à brancher sur la branche de la PR 66 ; montants et sauvegarde toujours en attente de ChatGPT](https://github.com/Viny005/ville-vivante/commit/0bd18d9384535a7dcc374e82d4bc7ae441b80bdd) | claude-code/local |
+| 08:20 | Viny005 ✓ | Codex | T-ECO | [\[codex\] Préparer les dépenses de rue sans mutation et tester une panne après rotation de sauvegarde](https://github.com/Viny005/ville-vivante/commit/b0c1a696424edbd7e0f1e39b13bfa654d0cb6222) | codex/qualite-integration |
 | 07:37 | Viny005 ✓ | Claude Code (ordinateur) | T-194 | [\[claude-code\] T-194 : écrire la règle qui refuse deux panneaux superposés du marché et son test, jamais exécutés, à brancher sur la branche de la PR 57 ; implantation toujours bloquée par le relevé T-198](https://github.com/Viny005/ville-vivante/commit/3356ccf165f1def0409a6c6dcc6b1bae6ff1690a) | claude-code/local |
 | 07:26 | Viny005 ✓ | Codex | T-215 | [\[codex\] Documenter la relecture de T-215 et les bornes à corriger dans F2](https://github.com/Viny005/ville-vivante/commit/10707860101dba4da54a1d97087ac850fcf89f19) | codex/qualite-integration |
 | 07:22 | Viny005 ✓ | Codex | T-199 | [\[codex\] Consigner l’avis favorable de Codex sur le scénario d’Akwa (T-199).](https://github.com/Viny005/ville-vivante/commit/d9719c0e955c8efc08b03311076e51fea1af90b1) | codex/qualite-integration |

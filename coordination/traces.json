@@ -4988,5 +4988,25 @@
   "tache": "T-196",
   "titre": "[codex] Consigner la relecture favorable du guide des dialogues de Douala (T-196)",
   "branche": "codex/qualite-integration"
+ },
+ "0bd18d9384535a7dcc374e82d4bc7ae441b80bdd": {
+  "date": "2026-12-28T07:38:06Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude-code",
+  "deduit": false,
+  "tache": "T-190",
+  "titre": "[claude-code] T-190 : écrire la règle qui exige la rallonge avant la couture de Sylvie et son test, jamais exécutés, à brancher sur la branche de la PR 66 ; montants et sauvegarde toujours en attente de ChatGPT",
+  "branche": "claude-code/local"
+ },
+ "b0c1a696424edbd7e0f1e39b13bfa654d0cb6222": {
+  "date": "2026-12-28T07:20:11Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-ECO",
+  "titre": "[codex] Préparer les dépenses de rue sans mutation et tester une panne après rotation de sauvegarde",
+  "branche": "codex/qualite-integration"
  }
 }
