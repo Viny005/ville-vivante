@@ -1174,3 +1174,40 @@ Au démarrage de Godot, ouverture du journal et lecture du magasin de certificat
 ## Suite
 
 Le fichier JSON temporaire teste les interfaces de restauration uniquement. Le registre est réduit à une mission, sans scène, horloge ni portefeuille. Demande de relecture à ChatGPT pour la sauvegarde et les montants, en lien avec T-189. Reprendre sur une base incluant les PR 15 et 66 avec mission_libre.gd réservé pour intégrer le contrôle de la rallonge. Vérifier la durée de couture, la négociation, le débit ou le cahier si fonds insuffisants, le versement unique et les deux reprises avec solde depuis une nouvelle partie aux commandes ordinaires. Ces critères restent ouverts.
+
+## 2026-12-28 16:16 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 14 min, code de fin : 0
+- Tache : realiser T-223
+- Fichiers : 7
+
+# T-223 — Alléger la ville et le décor d’Akwa
+
+Lot réservé, priorité 0 pour la fluidité. Banc Godot autonome dans tools/allegement_ville, sortie brute, quatre PNG et protocole dans docs/ALLEGEMENT_VILLE.md. Relecture demandée à ChatGPT.
+
+## Résultats
+
+Premier inventaire de la scène entière, puis banc isolant la ville détaillée et dix passants. Correction du typage et du classement des lots mixtes. Godot 4.8 headless puis Vulkan Forward+ sur Iris Xe, FIN obtenu. Après suppression des ombres du sol et des arbres au-delà de 65 m, 642 → 587 et 818 → 759 appels d’ombres. Appels visibles inchangés à 230 et 426. Pillow trouve 49 et 6 pixels avec écart supérieur à 10 sur 255. Aucun gain de FPS établi.
+
+gd_check.py --project prototypes/ville_3d --no-import tools/allegement_ville/mesurer.gd échoue car le script est externe (ValueError, is not in the subpath). Sur copie temporaire dans le dossier réservé, premier essai sans facade.gdshader en échec, puis avec les scripts et shaders du projet, 1 script vérifié et 0 erreur.
+
+Suite scripts/verifier-ville.sh exécutée commande par commande sous Windows avec Python fourni par Codex. 53 tests Python et 17 Node réussis, python -m tools.akwa réussi. Arrêt à l’import, aucun test suivant exécuté.
+
+    timeout 165 run_godot --headless --editor --path prototypes/ville_3d --import --quit
+
+## Incidents
+
+Au démarrage headless, sans contournement
+
+    ERROR: Failed to open log file for writing: user://logs/godot.log
+    ERROR: Failed to read the root certificate store.
+
+Inspection de la reprise par git show --stat -1 cac5bb7c. Git a tenté automatiquement de récupérer un objet absent du clone partiel. Aucun nouvel essai réseau, récupération automatique désactivée pour les lectures suivantes.
+
+    fatal: unable to access 'https://github.com/Viny005/ville-vivante.git/': Failed to connect to github.com port 443 after 88 ms: Could not connect to server
+    fatal: could not fetch 789fb3db0e70c3b5f952405570ed05083673789c from promisor remote
+
+## Suite
+
+Les contenus de reprise cac5bb7c et de mesure 97929a60 ne sont pas disponibles ici. Comparer les travaux avant intégration. Le banc seul est modifié, aucun réglage du jeu ajouté. Réserver les fichiers du jeu avec le responsable de T-128, vérifier les étals absents ici, le passage du seuil en mouvement et la lumière rasante. Intégrer le réglage via F2, mesurer dans la scène complète et reprendre la suite sur projet importé.

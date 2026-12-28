@@ -1,0 +1,25 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+Vulkan 1.4.323 - Forward+ - Using Device #0: Intel - Intel(R) Iris(R) Xe Graphics
+
+triangles {"arbres":477280,"cables":432,"facades":128510,"mobilier":2304,"pietons":614272,"sol":6300}
+avant_0 230 642 235244
+sans_facades 82 194 167136
+sans_arbres 217 617 91466
+sans_sol 218 594 229736
+sans_mixtes 227 630 233060
+sans_mobilier 216 594 233972
+sans_pietons 190 581 220850
+sans_ombres 230 0 235244
+emetteurs retires 28
+apres_0 230 587 235244
+avant_1 426 818 374292
+sans_facades 156 280 271246
+sans_arbres 410 787 171768
+sans_sol 414 770 368784
+sans_mixtes 423 806 372108
+sans_mobilier 412 772 373008
+sans_pietons 315 675 314546
+sans_ombres 426 0 374292
+emetteurs retires 21
+apres_1 426 759 374292
+FIN
