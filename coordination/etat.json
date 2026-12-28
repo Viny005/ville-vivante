@@ -1,5 +1,5 @@
 {
-  "version": 770,
+  "version": 771,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -61,7 +61,7 @@
         },
         "tests": {
           "valides": 1,
-          "refuses": 0
+          "refuses": 1
         },
         "coordination": {
           "valides": 0,
@@ -173,7 +173,7 @@
         "coordination": 2,
         "personnages": 2
       },
-      "vu": "2026-12-28T04:23:45Z",
+      "vu": "2026-12-28T04:30:10Z",
       "preuve": "https://github.com/Viny005/ville-vivante/commit/6a2b30d4d56598059c67d3416086d85588bfdb32",
       "cadence_min": 60,
       "interdits": [
@@ -5157,7 +5157,7 @@
       "titre": "Version d'essai réunie avec tous les lots en attente",
       "domaine": "tests",
       "priorite": 0,
-      "etat": "EN_REVUE",
+      "etat": "RESERVEE",
       "fichiers": [
         "docs/VERSION_ESSAI.md"
       ],
@@ -5174,11 +5174,18 @@
       ],
       "porteur": "claude",
       "branche": "claude/version-essai",
-      "vu": "2026-12-28T00:19:46Z",
+      "vu": "2026-12-28T04:30:10Z",
       "sha": "6d1f30d51fdd9dc5bdcc8b09e819540f48f0fd39",
       "relecture_depuis": "2026-12-28T04:05:36Z",
       "preuve": "https://github.com/Viny005/ville-vivante/commit/6d1f30d51fdd9dc5bdcc8b09e819540f48f0fd39",
-      "relecteur": "codex"
+      "relecteur": "codex",
+      "revue": {
+        "par": "codex",
+        "sha": "6d1f30d51fdd9dc5bdcc8b09e819540f48f0fd39",
+        "accepte": false,
+        "lien": "https://github.com/Viny005/ville-vivante/commit/63ef5001a0e51514d08c95d6b549c982ba847534"
+      },
+      "expire": "2026-12-28T06:00:10Z"
     },
     "T-225": {
       "titre": "Refaire les figures éloignées des vendeurs et des clients",
