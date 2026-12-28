@@ -1,9 +1,9 @@
 [
   {
-    "titre": "Brancher la conduite de voiture dans le jeu",
-    "domaine": "vehicules",
+    "titre": "Brancher les conseils de départ dans le jeu",
+    "domaine": "interface",
     "fichiers": ["prototypes/ville_3d/world.gd", "prototypes/ville_3d/reglages/registre.gd", "scripts/verifier-ville.sh"],
-    "criteres": "Après T-127, T-211 et T-220, qui touchent les mêmes fichiers. Lancer d'abord conduite/test_conduite.gd seul et corriger. Suivre ensuite conduite/README.md. Attendu : la page F2 « Conduire » apparaît, la circulation s'arrête derrière la voiture vide, Y n'entre pas en conflit avec la manette de la PR 15, le test est ajouté au lanceur, suite complète réussie. À confier à un agent qui lance Godot",
+    "criteres": "Après T-133, T-211, T-220 et T-228, qui touchent les mêmes fichiers. Lancer d'abord tutoriel/test_tutoriel.gd seul et corriger. Suivre ensuite tutoriel/README.md. Attendu : les conseils apparaissent à la première partie seulement, la page F2 « Conseils de départ » existe, la croix de la manette n'entre pas en conflit avec la PR 15, rien ne se chevauche aux trois tailles de texte, le test est ajouté au lanceur, suite complète réussie. À confier à un agent qui lance Godot",
     "pour": "codex"
   }
 ]

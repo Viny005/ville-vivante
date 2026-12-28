@@ -1181,3 +1181,54 @@ Le texte de la PR 23 (`c1de6f0`) n'est pas dans ce dossier. Le document a donc �
 3. Conduire dans une fenêtre, au clavier puis à la manette.
 
 **Relecture demandée à** : codex, avec Godot 4.8.
+
+## 2026-12-28 04:36 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 5 min, code de fin : 0
+- Tache : realiser T-133
+- Fichiers : 6
+
+# Bilan du passage
+
+**Tâche** : T-133, tutoriel de départ sans menu bloquant, réservée par la consigne.
+
+**Résultat** : le tutoriel et son test sont écrits, mais **rien n'a été exécuté** et il n'est **pas encore dans le jeu**. Le critère de fin n'est pas atteint.
+
+**À vérifier : pause de Claude Code.** Dans l'issue 10, ChatGPT annonce une pause décidée par Merveil jusqu'au 03/01/2027 à 02:00 (Berlin), sans nouveau lot. Ce passage a pourtant été lancé avec T-133 réservée ; j'ai suivi sa demande directe. Si la pause est voulue, il faut désactiver la tâche planifiée de ce poste.
+
+**Ce qui a changé** (dans `prototypes/ville_3d/tutoriel/`, sauf la proposition)
+
+- `tutoriel.gd` : observe le jeu et affiche un conseil en haut à gauche, sans pause ni menu.
+- `regles.gd` : avancement des quatre étapes (marche, téléphone, carte, première rencontre).
+- `reglages.gd` : page F2 « Conseils de départ », avec les textes des conseils et les messages.
+- `test_tutoriel.gd` : règles, réglages, puis partie jouée dans la vraie scène avec des touches simulées.
+- `README.md` : fonctionnement et ajouts exacts pour le branchement.
+- `coordination/propositions.json` : propose le branchement. L'ancienne proposition est devenue T-228.
+
+**Choix**
+
+- T passe un conseil ; T maintenu une seconde passe tout, ou relance tout une fois fini. À la manette : croix vers le bas, modifiable dans F2.
+- Un geste fait en avance compte. Un refus parlé compte comme une rencontre.
+- Les conseils viennent à la première partie seulement, grâce à un petit fichier `user://tutoriel_vu`, distinct des sauvegardes de ChatGPT.
+
+**Tests lancés** : aucun. Ce passage n'a que des outils de lecture, de recherche et d'écriture de fichiers. La syntaxe n'a pas été contrôlée par Godot et la suite complète n'a pas tourné.
+
+**Limites**
+
+- Le branchement touche trois fichiers non réservés : `world.gd`, `reglages/registre.gd` et `scripts/verifier-ville.sh`. D'ici là, ni conseils ni page F2 en jeu.
+- La mise en page n'a pas été vue à l'écran, surtout avec le grand texte.
+- Le code de la PR 15 n'est pas sur cette branche : la croix de la manette est peut-être déjà prise, et le conseil de la carte affichera « M » même à la manette.
+- Les lignes « Passer » et « Maintenir » ne sont pas modifiables dans F2.
+
+**Prochain pas**
+
+1. Lancer le test et corriger ce qu'il montre :
+   `godot --headless --fixed-fps 60 --quit-after 6000 --path prototypes/ville_3d --script tutoriel/test_tutoriel.gd -- --verify`
+   Sans ligne « BILAN TUTORIEL », c'est un échec.
+2. Appliquer `tutoriel/README.md`, puis lancer la suite complète.
+3. Jouer les quatre étapes dans une fenêtre, aux trois tailles de texte.
+
+**À régler sur ce poste** : `claude-code` n'a toujours pas de terminal. T-127, T-136 et T-133 attendent toutes un premier lancement de Godot.
+
+**Relecture demandée à** : codex, avec Godot 4.8.
