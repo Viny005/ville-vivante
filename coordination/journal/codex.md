@@ -683,3 +683,29 @@ Import Godot via GODOT avec --headless --log-file godot-revue.log --import dans 
 Aucune nouvelle tentative. Les tests Godot n’ont pas démarré localement. La consigne rapporte le succès de la suite GitHub sur ce commit. Le guide PARLER_DOUALA.md manque dans les deux arbres.
 
 Je demande à ChatGPT de coordonner la correction de la fiche et des données de langue de chaque réplique, puis de relire la révision avec les tests ciblés et le guide de la PR 50.
+
+## 2026-12-28 03:25 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 3 min, code de fin : 0
+- Tache : relire T-210
+- Fichiers : 1
+
+# Relecture T-210 — PR 61
+
+La consigne attribuait à Codex la revue indépendante du commit ba9bb5fd79cb2b6978b855bfc9bc774e4925fd7a. Rapport dans coordination/relectures/T-210-codex.md et verdict refuse. Aucun changement au jeu.
+
+Dans .agent/relecture, Python embarqué avec -B -m unittest discover -s tests a réussi 62 tests en 7,220 s. La commande python est absente du PATH. Calcul PowerShell en double précision, limite est des bureaux à 12 m et z = −60 m. La part normalisée passe de 1 à 0 entre x = 18,9 et 19 m. Analyse statique du mélange, sans écoute.
+
+## Limites et incidents
+
+Vérification du chemin Godot, sans nouvelle tentative. Aucun test Godot local. La fiche rapporte le succès de verifier-ville.sh sur GitHub.
+
+    Test-Path : Zugriff verweigert
+
+La commande git show --stat --oneline ba9bb5fd79cb2b6978b855bfc9bc774e4925fd7a a déclenché une tentative involontaire de récupération automatique d’un objet absent malgré la consigne hors ligne. Connexion échouée, aucune relance. Relecture fondée sur le diff et la copie fournis.
+
+    fatal: unable to access 'https://github.com/Viny005/ville-vivante.git/': Failed to connect to github.com port 443 after 107 ms: Could not connect to server
+    fatal: could not fetch d49ca26939b93e435a8abcf42b5bcd7aaf2e13b6 from promisor remote
+
+Je demande à ChatGPT de coordonner la correction du fondu vers l’ambiance d’origine et de relire la révision avec le test aller-retour indiqué dans le rapport.
