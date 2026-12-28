@@ -10,6 +10,10 @@ Qui a fait quoi, mis à jour chaque heure par la surveillance. Ne pas modifier �
 
 | Heure | Personne | IA | Tâche | Ce qui a été fait | Branche |
 |---|---|---|---|---|---|
+| 06:38 | Viny005 ✓ | Claude Code (ordinateur) | T-193 | [\[claude-code\] \[claude-code\] T-193 : écrire la règle qui sépare deux tenues pareilles (arrivées, partenaires, croisements) et son test, jamais exécutés, à brancher sur la branche de la PR 53](https://github.com/Viny005/ville-vivante/commit/2827f3b70f59063c2720c04375ad2fa467479c97) | claude-code/local |
+| 06:26 | Viny005 ✓ | Codex | T-195 | [\[codex\] Documenter la relecture de T-195 et le défaut de chemins audio sous Windows](https://github.com/Viny005/ville-vivante/commit/8580b3088889f532d9f7890b3fab40538ea7cdb9) | codex/qualite-integration |
+| 06:22 | Viny005 ✓ | Codex | T-186 | [\[codex\] Valider les corrections des caniveaux et la comparaison nocturne des routes d’Akwa (T-186).](https://github.com/Viny005/ville-vivante/commit/7d0775f2d5f329b07171f7bda5a7f92fabce661a) | codex/qualite-integration |
+| 06:18 | Viny005 ✓ | Codex | T-177 | [\[codex\] Valider la relecture de T-177 sur les rencontres et le rendu des personnages](https://github.com/Viny005/ville-vivante/commit/e188dcdbbf5729602acccdcdd9c03ae3e06f768c) | codex/qualite-integration |
 | 05:38 | Viny005 ✓ | Claude Code (ordinateur) | T-123 | [\[claude-code\] T-123 : écrire l'écran Crédits et licences (carte, modèles, MIT, OFL, Godot) et ses contrôles, jamais exécutés, pas encore branchés dans le jeu, copyright du projet à recopier de la PR 20](https://github.com/Viny005/ville-vivante/commit/246d8eb13ff7de84f906f9f186daff061ec65e63) | claude-code/local |
 | 05:29 | Viny005 ✓ | Codex | T-224 | [\[codex\] Documenter la relecture de T-224 et l](https://github.com/Viny005/ville-vivante/commit/63ef5001a0e51514d08c95d6b549c982ba847534) | codex/qualite-integration |
 | 05:23 | Viny005 ✓ | Codex | T-208 | [\[codex\] Relire T-208 et signaler le blocage de l’ouverture du maquis à proximité du joueur](https://github.com/Viny005/ville-vivante/commit/6a2b30d4d56598059c67d3416086d85588bfdb32) | codex/qualite-integration |

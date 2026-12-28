@@ -4908,5 +4908,45 @@
   "tache": "T-190",
   "titre": "[codex] Documenter la relecture de T-190 et les corrections requises pour le chapitre d’Akwa",
   "branche": "codex/qualite-integration"
+ },
+ "2827f3b70f59063c2720c04375ad2fa467479c97": {
+  "date": "2026-12-28T05:38:48Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude-code",
+  "deduit": false,
+  "tache": "T-193",
+  "titre": "[claude-code] [claude-code] T-193 : écrire la règle qui sépare deux tenues pareilles (arrivées, partenaires, croisements) et son test, jamais exécutés, à brancher sur la branche de la PR 53",
+  "branche": "claude-code/local"
+ },
+ "8580b3088889f532d9f7890b3fab40538ea7cdb9": {
+  "date": "2026-12-28T05:26:44Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-195",
+  "titre": "[codex] Documenter la relecture de T-195 et le défaut de chemins audio sous Windows",
+  "branche": "codex/qualite-integration"
+ },
+ "7d0775f2d5f329b07171f7bda5a7f92fabce661a": {
+  "date": "2026-12-28T05:22:16Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-186",
+  "titre": "[codex] Valider les corrections des caniveaux et la comparaison nocturne des routes d’Akwa (T-186).",
+  "branche": "codex/qualite-integration"
+ },
+ "e188dcdbbf5729602acccdcdd9c03ae3e06f768c": {
+  "date": "2026-12-28T05:18:48Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-177",
+  "titre": "[codex] Valider la relecture de T-177 sur les rencontres et le rendu des personnages",
+  "branche": "codex/qualite-integration"
  }
 }
