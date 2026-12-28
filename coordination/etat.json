@@ -1,5 +1,5 @@
 {
-  "version": 783,
+  "version": 784,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -3977,7 +3977,7 @@
       "titre": "Tenues portées à Douala, différentes d'une personne à l'autre",
       "domaine": "habitants",
       "priorite": 0,
-      "etat": "PRETE",
+      "etat": "RESERVEE",
       "fichiers": [
         "prototypes/ville_3d/apparence/",
         "prototypes/ville_3d/modeles/vetements/",
@@ -3997,13 +3997,14 @@
       "criteres": "PREMIÈRE VERSION, demande directe de Merveil. Tenues réellement portées à Douala selon l'âge, le métier, le jour et l'occasion, avec sources. Dans une même vue de rue, pas deux passants proches avec la même tenue. Aucune marque réelle, aucun cliché. Réglable dans F2. Exemples montrés à Merveil. Fluidité non dégradée. [Essai GitHub Godot 4.8 complet, verifier-ville.sh : réussi sur le commit a9438d6802611905cc776c5c05de0ef73929e1b9, 0 échec, PR 53.]",
       "issue": null,
       "propose_par": "claude",
-      "generation": 2,
+      "generation": 3,
       "pour": "claude",
       "contributeurs": [
-        "claude"
+        "claude",
+        "claude-code"
       ],
-      "branche": "claude/tenues-douala",
-      "vu": "2026-12-28T01:22:57Z",
+      "branche": "claude-code/local",
+      "vu": "2026-12-28T05:35:24Z",
       "precisions": [
         {
           "par": "claude",
@@ -4039,7 +4040,9 @@
         "sha": "a9438d6802611905cc776c5c05de0ef73929e1b9",
         "accepte": false,
         "lien": "https://github.com/Viny005/ville-vivante/commit/957be3b0c2bbb9b14bf94043e30d9979639c160d"
-      }
+      },
+      "porteur": "claude-code",
+      "expire": "2026-12-28T07:05:24Z"
     },
     "T-194": {
       "titre": "Enseignes, étals et marché de rue à Akwa",
