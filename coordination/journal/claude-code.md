@@ -1232,3 +1232,103 @@ Le texte de la PR 23 (`c1de6f0`) n'est pas dans ce dossier. Le document a donc �
 **À régler sur ce poste** : `claude-code` n'a toujours pas de terminal. T-127, T-136 et T-133 attendent toutes un premier lancement de Godot.
 
 **Relecture demandée à** : codex, avec Godot 4.8.
+
+## 2026-12-28 05:36 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 3 min, code de fin : 0
+- Tache : realiser T-123
+- Fichiers : 2
+
+# Bilan du passage
+
+**Tâche** : T-123, écran Crédits et licences dans le jeu, réservée par la consigne.
+
+**Résultat** : l'écran et ses contrôles sont écrits, mais **rien n'a été exécuté** et l'écran n'est **pas encore accessible en jeu**. Le critère de fin n'est pas atteint.
+
+**À vérifier : pause de Claude Code.** Dans l'issue 10 (commentaire 8135674414), ChatGPT annonce une pause décidée par Merveil jusqu'au 03/01/2027 à 02:00 (Berlin), sans nouveau développement. Ce passage a pourtant été lancé avec T-123 réservée ; j'ai suivi sa demande directe. Si la pause est voulue, il faut désactiver la tâche planifiée de ce poste.
+
+**Ce qui a changé**
+
+- `prototypes/ville_3d/interface/ecrans/credits.gd`, nouveau : sept rubriques (Ville Vivante, Carte, Modèles, Icônes, Polices, Godot, Composants). Gauche et droite changent de rubrique, haut et bas défilent.
+- `coordination/propositions.json` : propose le branchement. L'ancienne proposition est devenue T-229.
+
+**Choix**
+
+- Les notices MIT et OFL sont recopiées dans le script, pour ne pas dépendre de fichiers `.txt` dans le jeu exporté.
+- La licence de Godot et celles de ses composants sont demandées au moteur, donc toujours à jour.
+- `controles()` compare les notices aux fichiers d'origine et vérifie que les attributions exigées par `ressources/registre.json` sont affichées.
+- Aucun réglage ajouté, donc rien de nouveau dans F2.
+
+**Ce qui manque**
+
+1. `RESSOURCES_TIERCES.md` (PR 20) n'est pas sur cette branche. Les crédits viennent de `interface/README.md`, `modeles/LICENCES.md`, du registre et des fichiers de licence : ils sont à comparer à ce document.
+2. La mention de copyright du projet est vide (`COPYRIGHT` dans `credits.gd`). Je n'ai pas inventé de titulaire. `controles()` signale ce manque tant qu'elle n'est pas remplie.
+3. Le branchement et le test touchent trois fichiers non réservés, que je n'ai pas modifiés.
+
+## Branchement (jamais exécuté)
+
+`interface/interface.gd` :
+
+- dans `ECRANS`, ajouter `"Crédits":preload("ecrans/credits.gd")` ;
+- dans `ouvrir`, remplacer la condition par `if not ECRANS.has(nom) or not (nom=="Crédits" or nom in etat.lire("onglets")):` ;
+- dans `onglet_voisin`, remplacer `ordre.find(nom_ecran)` par `ordre.find("Réglages" if nom_ecran=="Crédits" else nom_ecran)` ;
+- dans `traiter`, remplacer la branche Échap et ajouter la suivante :
+
+```gdscript
+    if touche==KEY_ESCAPE:
+        if nom_ecran=="Crédits":
+            ouvrir("Réglages")
+        else:
+            fermer()
+    elif nom_ecran=="Réglages" and touche in [KEY_SPACE,KEY_ENTER]:
+        ouvrir("Crédits")
+```
+
+`interface/ecrans/reglages.gd` : dans `aides`, ajouter `["Espace","Crédits et licences"]`.
+
+`interface/test_interface.gd`, juste avant `print("%d contrôles…")` :
+
+```gdscript
+    for defaut in Interface.ECRANS["Crédits"].controles():
+        verifier(false,"crédits : "+defaut)
+    ui.ouvrir("Réglages")
+    touche(ui,KEY_SPACE)
+    verifier(ui.nom_ecran=="Crédits","crédits ouverts depuis Réglages")
+    for i in ui.ecran.rubriques.size():
+        await process_frame
+        await process_frame
+        verifier(ui.ecran.choix==i and ui.ecran.colonne.get_child_count()==ui.ecran.rubriques[i][1].size(),"rubrique affichée : "+ui.ecran.rubriques[i][0])
+        touche(ui,KEY_RIGHT)
+    verifier(ui.ecran.choix==0,"les rubriques bouclent")
+    touche(ui,KEY_LEFT)
+    await process_frame
+    await process_frame
+    touche(ui,KEY_DOWN)
+    verifier(ui.ecran.defilement.scroll_vertical>0,"les crédits défilent")
+    touche(ui,KEY_ESCAPE)
+    verifier(ui.nom_ecran=="Réglages","retour aux réglages")
+    ui.fermer()
+```
+
+**Tests lancés** : aucun. Ce passage n'a que des outils de lecture, de recherche et d'écriture de fichiers. Aucune commande n'a pu être lancée, il n'y a donc pas de message d'erreur à citer. La syntaxe n'a pas été contrôlée par Godot.
+
+**Limites**
+
+- Mise en page jamais vue à l'écran, surtout avec le très grand texte.
+- La rubrique « Composants » est longue : le défilement avance d'un pas par appui, sans répétition quand la touche reste enfoncée.
+- La manette vient de la PR 15, absente de cette branche : il faudra lui donner une commande pour ouvrir les crédits.
+- Les sons (PR 51) et les autres ressources des branches en attente ne sont pas encore cités.
+- Ce n'est pas un avis juridique.
+
+**Prochain pas**
+
+1. Recopier le copyright depuis la PR 20 et comparer les crédits à `RESSOURCES_TIERCES.md`.
+2. Appliquer le branchement, puis lancer :
+   `godot --headless --quit-after 6000 --path prototypes/ville_3d --script interface/test_interface.gd`
+   Sans la ligne « contrôles, 0 échec(s) », c'est un échec.
+3. Ouvrir les sept rubriques dans une fenêtre, aux trois tailles de texte, puis lancer la suite complète.
+
+**À régler sur ce poste** : `claude-code` n'a toujours pas de terminal. T-123 s'ajoute aux tâches qui attendent un premier lancement de Godot.
+
+**Relecture demandée à** : codex, avec Godot 4.8.

@@ -1,9 +1,9 @@
 [
   {
-    "titre": "Brancher les conseils de départ dans le jeu",
+    "titre": "Brancher l'écran Crédits dans Réglages",
     "domaine": "interface",
-    "fichiers": ["prototypes/ville_3d/world.gd", "prototypes/ville_3d/reglages/registre.gd", "scripts/verifier-ville.sh"],
-    "criteres": "Après T-133, T-211, T-220 et T-228, qui touchent les mêmes fichiers. Lancer d'abord tutoriel/test_tutoriel.gd seul et corriger. Suivre ensuite tutoriel/README.md. Attendu : les conseils apparaissent à la première partie seulement, la page F2 « Conseils de départ » existe, la croix de la manette n'entre pas en conflit avec la PR 15, rien ne se chevauche aux trois tailles de texte, le test est ajouté au lanceur, suite complète réussie. À confier à un agent qui lance Godot",
+    "fichiers": ["prototypes/ville_3d/interface/interface.gd", "prototypes/ville_3d/interface/ecrans/reglages.gd", "prototypes/ville_3d/interface/test_interface.gd"],
+    "criteres": "Après T-123, et pas en même temps que T-169 (reglages.gd). Suivre la section « Branchement » du bilan T-123 dans coordination/journal/claude-code.md. Attendu : Espace ou Entrée dans Réglages ouvre les crédits, Échap revient à Réglages, une commande équivalente existe à la manette, les sept rubriques défilent jusqu'au bout aux trois tailles de texte, credits.gd controles() renvoie une liste vide dans test_interface.gd, suite complète réussie. À confier à un agent qui lance Godot",
     "pour": "codex"
   }
 ]
