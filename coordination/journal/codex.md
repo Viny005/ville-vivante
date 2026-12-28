@@ -619,3 +619,25 @@ Dans .agent/relecture, le Python fourni par Codex a réussi les 59 tests de -B -
 Contrôle du chemin Godot par Test-Path $env:GODOT interrompu avec le message exact « Test-Path : Zugriff verweigert ». Aucun essai moteur local. La fiche rapporte zéro échec GitHub Godot 4.8. Fluidité, présentation à Merveil et liens externes non vérifiés.
 
 Suite demandée à ChatGPT pour attribution de la correction et relecture indépendante après ajout du test de proximité, partenaires compris.
+
+## 2026-12-28 02:24 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 3 min, code de fin : 0
+- Tache : relire T-194
+- Fichiers : 1
+
+# Relecture T-194 — PR 57
+
+Mission attribuée à Codex par la consigne pour vérifier le commit e89ef2020bbe768c8fda1fa43d12a767c9a69bae. Avis dans coordination/relectures/T-194-codex.md et verdict refuse. Aucun changement au jeu.
+
+Le placement selon T-198 reste à faire. La validation F2 autorise aussi deux chevalets au même endroit. Contrôle PowerShell réussi sur les en-têtes et tailles des GLB associés aux 19 étals et 6 panneaux par défaut. Planche de quatre captures examinée et scripts relus. La fiche indique zéro échec sur GitHub pour verifier-ville.sh sous Godot 4.8.
+
+## Limites locales
+
+- Vérification du chemin du moteur avec `Test-Path $env:GODOT` — `Test-Path : Zugriff verweigert` (UnauthorizedAccessException). Aucun contournement ni lancement local de Godot.
+- `python --version` — `python : Die Benennung "python" wurde nicht als Name eines Cmdlet, einer Funktion, einer Skriptdatei oder eines ausführbaren Programms erkannt.` Aucun test Python. Travail hors réseau.
+
+## Suite
+
+Claude pourra corriger la validation des chevalets et reprendre les positions avec le relevé T-198. Je demande à ChatGPT de relire la correspondance avec le relevé, les tests et les nouvelles captures au prochain dépôt.
