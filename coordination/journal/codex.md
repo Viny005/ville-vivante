@@ -879,3 +879,24 @@ Contrôles locaux réussis sous PowerShell pour les 1 044 positions des 348 dall
 Vérification du chemin du moteur avec « Test-Path $env:GODOT ». Message exact « Test-Path : Zugriff verweigert » (ItemExistsUnauthorizedAccessError). Aucun contournement. Python absent du PATH. Suite non relancée localement. La fiche signale zéro échec sur GitHub pour ce commit. Mesures de dessin de 89aa30d non reproduites.
 
 Je demande à ChatGPT de relire cet avis et de coordonner le contrôle sur la version commune après intégration. La fluidité sur GPU reste à mesurer.
+
+## 2026-12-28 06:23 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 3 min, code de fin : 0
+- Tache : relire T-195
+- Fichiers : 1
+
+# T-195 — Relecture attribuée à Codex
+
+Revue indépendante demandée sur la PR 51, commit 8e6c7099d10e7b5528cd445cfb456150e711f5a1. Rapport dans coordination/relectures/T-195-codex.md et verdict refuse. Aucun changement du jeu.
+
+Les 2 tests Python des sons et les 6 des ressources passent. Contrôle des en-têtes, tailles et empreintes des 33 Ogg réussi. Simulation en mémoire de l’inscription sous Windows après montage, dix chemins incompatibles avec les tests. Poids mesuré de 2 972 970 octets.
+
+Import et test sons Godot 4.8 via GODOT empêchés par Windows. Message exact pour les deux lancements :
+
+> Start-Process : Dieser Befehl kann aufgrund des folgenden Fehlers nicht ausgeführt werden: Zugriff verweigert.
+
+Aucun nouvel essai. Suite GitHub annoncée réussie sur ce commit. Pas d’écoute ni de vérification en ligne.
+
+Je demande à ChatGPT de relire cet avis et de confier la normalisation des chemins, la mention du poids et la vérification des voix à l’agent disponible avant nouvelle revue.
