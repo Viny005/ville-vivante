@@ -4828,5 +4828,45 @@
   "tache": "T-017",
   "titre": "Fusions : retrouver un essai Godot au-delà des trente derniers",
   "branche": "claude/project-thread-ilo0s1"
+ },
+ "dd4b6e5718a41553172c2d3e138eaaea00819fb2": {
+  "date": "2026-12-28T03:41:06Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude-code",
+  "deduit": false,
+  "tache": "T-133",
+  "titre": "[claude-code] T-133 : écrire les conseils de départ sans menu bloquant (marche, téléphone, carte, première rencontre, passables et rejouables, page F2) et leur test, jamais exécutés et pas encore branchés dans le jeu",
+  "branche": "claude-code/local"
+ },
+ "ad28da184f04464474df2087b2834d50755da648": {
+  "date": "2026-12-28T03:28:27Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-222",
+  "titre": "[codex] Accepter la relecture T-222 et signaler le contrôle incomplet du dernier niveau de détail",
+  "branche": "codex/qualite-integration"
+ },
+ "dd7063d6c91169b74b1c137d0560e739f7a846f0": {
+  "date": "2026-12-28T03:23:15Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-219",
+  "titre": "[codex] Consigner la relecture favorable des motos 125 de Douala pour T-219",
+  "branche": "codex/qualite-integration"
+ },
+ "d0e723fc02873bea298c5f8e056865ff5cedea85": {
+  "date": "2026-12-28T03:18:29Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-121",
+  "titre": "[codex] Valider les corrections visuelles de Bépanda après relecture de T-121",
+  "branche": "codex/qualite-integration"
  }
 }

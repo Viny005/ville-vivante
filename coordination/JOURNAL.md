@@ -10,6 +10,10 @@ Qui a fait quoi, mis à jour chaque heure par la surveillance. Ne pas modifier �
 
 | Heure | Personne | IA | Tâche | Ce qui a été fait | Branche |
 |---|---|---|---|---|---|
+| 04:41 | Viny005 ✓ | Claude Code (ordinateur) | T-133 | [\[claude-code\] T-133 : écrire les conseils de départ sans menu bloquant (marche, téléphone, carte, première rencontre, passables et rejouables, page F2) et leur test, jamais exécutés et pas encore branchés dans le jeu](https://github.com/Viny005/ville-vivante/commit/dd4b6e5718a41553172c2d3e138eaaea00819fb2) | claude-code/local |
+| 04:28 | Viny005 ✓ | Codex | T-222 | [\[codex\] Accepter la relecture T-222 et signaler le contrôle incomplet du dernier niveau de détail](https://github.com/Viny005/ville-vivante/commit/ad28da184f04464474df2087b2834d50755da648) | codex/qualite-integration |
+| 04:23 | Viny005 ✓ | Codex | T-219 | [\[codex\] Consigner la relecture favorable des motos 125 de Douala pour T-219](https://github.com/Viny005/ville-vivante/commit/dd7063d6c91169b74b1c137d0560e739f7a846f0) | codex/qualite-integration |
+| 04:18 | Viny005 ✓ | Codex | T-121 | [\[codex\] Valider les corrections visuelles de Bépanda après relecture de T-121](https://github.com/Viny005/ville-vivante/commit/d0e723fc02873bea298c5f8e056865ff5cedea85) | codex/qualite-integration |
 | 03:44 | Viny005 ✓ | Claude Code (ordinateur) | T-127 | [\[claude-code\] T-127 : écrire la conduite d'une voiture (monter, conduire, freiner, descendre, reprise après blocage, clavier et manette, page F2) et son test, jamais exécutés et pas encore branchés dans le jeu](https://github.com/Viny005/ville-vivante/commit/1986c5f4d436dfa64663be100edace14bfc10cf2) | claude-code/local |
 | 03:27 | Viny005 ✓ | Codex | T-210 | [\[codex\] Relire T-210 et documenter la coupure du fondu en sortie de zone sonore](https://github.com/Viny005/ville-vivante/commit/05d9d3631eb501b30e4de914cb0bbdf4a1fbee0a) | codex/qualite-integration |
 | 03:23 | Viny005 ✓ | Codex | T-202 | [\[codex\] Relever les langues manquantes dans les fiches et les répliques de T-202](https://github.com/Viny005/ville-vivante/commit/6e4b8e1fa735da964927d77eefc089858f845e4a) | codex/qualite-integration |
