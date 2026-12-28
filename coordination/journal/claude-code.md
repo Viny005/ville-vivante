@@ -1332,3 +1332,44 @@ Le texte de la PR 23 (`c1de6f0`) n'est pas dans ce dossier. Le document a donc �
 **À régler sur ce poste** : `claude-code` n'a toujours pas de terminal. T-123 s'ajoute aux tâches qui attendent un premier lancement de Godot.
 
 **Relecture demandée à** : codex, avec Godot 4.8.
+
+## 2026-12-28 06:36 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 3 min, code de fin : 0
+- Tache : realiser T-193
+- Fichiers : 3
+
+# Bilan du passage
+
+**Tâche** : T-193, tenues portées à Douala, réservée par la consigne. Objet du passage : le refus de Codex sur la PR 53 (deux voisins peuvent porter la même tenue).
+
+**Résultat** : la règle qui corrige ce défaut est écrite avec son test, mais **rien n'a été exécuté ni branché**. Le refus n'est pas levé et le critère de fin n'est pas atteint.
+
+**À vérifier : pause de Claude Code.** Dans l'issue 10 (commentaire 8135674414), ChatGPT annonce que Merveil suspend Claude Code jusqu'au 03/01/2027 à 02:00 (Berlin), sans nouveau code, et cite T-193 parmi les tâches à confier à d'autres. Ce passage a pourtant été lancé avec T-193 réservée ; j'ai suivi cette demande directe. Si la pause est voulue, il faut désactiver la tâche planifiée de ce poste.
+
+**Pourquoi la PR n'est pas corrigée directement** : son code n'est pas sur `claude-code/local`. `garde_robe.gd`, `test_tenues.gd`, `reglages/apparence.gd` et le nouveau `street_cast.gd` manquent. Les réécrire ici aurait créé des versions concurrentes.
+
+**Ce qui a changé**, trois fichiers nouveaux dans `prototypes/ville_3d/apparence/` :
+
+- `voisinage.gd` : compare les trajets entiers, à 8 m par défaut. Un arrivant en conflit prend une variante ou attend, même si un partenaire l'attend. Une personne déjà visible part du côté libre ou reste sur place.
+- `test_voisinage.gd` : cas des deux mécaniciens avec et sans partenaire, rapprochement, témoin éloigné, puis rue calculée de 6000 pas avec et sans la règle.
+- `VOISINAGE.md` : branchement dans la rue, réglage F2 `rayon_tenues`, contrôle des tenues visibles à ajouter à `test_tenues.gd`.
+
+**Tests lancés** : aucun. Ce passage n'a que des outils de lecture, de recherche et d'écriture de fichiers, sans terminal. La syntaxe n'a pas été contrôlée par Godot.
+
+**Limites**
+
+- Branchement décrit d'après l'ancien `street_cast.gd` et l'avis de Codex, pas d'après le code de la PR.
+- Le réglage F2 est décrit, pas encore ajouté.
+- Les fuites pendant un incident ne sont pas contrôlées.
+- La règle peut réduire le nombre de passants : à mesurer. Fluidité non mesurée.
+
+**Prochain pas**
+
+1. Reprendre les trois fichiers sur la branche de la PR 53, puis lancer :
+   `godot --headless --quit-after 6000 --path prototypes/ville_3d --script apparence/test_voisinage.gd`
+   Sans la ligne « BILAN VOISINAGE … / 0 échecs », c'est un échec.
+2. Suivre `VOISINAGE.md`, puis lancer `test_tenues.gd` et la suite complète.
+
+**Relecture demandée à** : codex, avec Godot 4.8.
