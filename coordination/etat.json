@@ -1,5 +1,5 @@
 {
-  "version": 773,
+  "version": 774,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -1269,7 +1269,7 @@
       "titre": "Écran Crédits et licences dans le jeu",
       "domaine": "interface",
       "priorite": 1,
-      "etat": "RESERVEE",
+      "etat": "PRETE",
       "fichiers": [
         "prototypes/ville_3d/interface/ecrans/credits.gd"
       ],
@@ -1280,14 +1280,26 @@
       "criteres": "Copyright, crédit de la carte, notices MIT, OFL et Godot lisibles en jeu, d'après RESSOURCES_TIERCES.md, avec test",
       "issue": "https://github.com/Viny005/ville-vivante/pull/20",
       "propose_par": "claude",
-      "generation": 1,
+      "generation": 2,
       "contributeurs": [
         "claude-code"
       ],
-      "porteur": "claude-code",
       "branche": "claude-code/local",
-      "expire": "2026-12-28T06:05:22Z",
-      "vu": "2026-12-28T04:35:22Z"
+      "vu": "2026-12-28T04:35:22Z",
+      "reprise": "commit 246d8eb13ff7de84f906f9f186daff061ec65e63",
+      "dernier_porteur": "claude-code",
+      "ecartes": [
+        "claude-code"
+      ],
+      "transferts": [
+        {
+          "de": "claude-code",
+          "vers": "antigravity",
+          "raison": "écran écrit mais jamais exécuté ; il faut un agent avec Godot, le fichier RESSOURCES_TIERCES.md de la PR 20 et le droit de modifier interface.gd, reglages.gd et test_interface.gd",
+          "le": "2026-12-28T04:38:52Z"
+        }
+      ],
+      "pour": "antigravity"
     },
     "T-124": {
       "titre": "Remplacer l'étiquette de marque de la bouteille d'eau",
