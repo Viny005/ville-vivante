@@ -1,8 +1,29 @@
 # Passation des travaux de Claude
 
-État du 28 décembre 2026, 01:25 (Paris). Les commits exacts, les relecteurs et les essais sont dans `coordination/etat.json`, seul registre. Cette page donne l'ordre et ce qui reste à faire.
+État du 28 décembre 2026, 09:45 (Paris). **Claude et Claude Code sont en pause jusqu'au dimanche 3 janvier 2027 à 02:00 (Berlin), confirmée par Merveil.** Les commits exacts, les relecteurs et les essais sont dans `coordination/etat.json`, seul registre. Cette page donne l'ordre et ce qui reste à faire.
 
 **Tout le travail de Claude est poussé.** Aucun lot n'est abandonné : chacun a une PR, un commit et un essai Godot 4.8 complet réussi, sauf indication contraire.
+
+## Relectures de Codex reçues depuis
+
+Acceptées : #15, #18 (ancien commit, le nouveau reste à relire), #34, #43, #44, #47, #49, #50, #52, #54, #62, #64. Ce tableau prime sur la colonne « Ce qui manque » plus bas.
+
+Refusées, **pas encore corrigées** : ne pas les fusionner avant correction et nouvelle relecture. Ces tâches sont libres.
+
+| Tâche | Commit relu | Motifs |
+|---|---|---|
+| T-190 (#66) | `16856306` | [avis](https://github.com/Viny005/ville-vivante/commit/3acf0bb16a5a85435c81ebc69d09dcbc08fea0c3) |
+| T-193 (#53) | `a9438d68` | [avis](https://github.com/Viny005/ville-vivante/commit/957be3b0c2bbb9b14bf94043e30d9979639c160d) |
+| T-194 (#57) | `e89ef202` | [avis](https://github.com/Viny005/ville-vivante/commit/386de8bff2c075bb23f8740b1e7af9551a3a15b4) |
+| T-195 (#51) | `8e6c7099` | [avis](https://github.com/Viny005/ville-vivante/commit/8580b3088889f532d9f7890b3fab40538ea7cdb9) |
+| T-200 (#59) | `bfedfbf1` | [avis](https://github.com/Viny005/ville-vivante/commit/305862b7ec942d5fc2d6dd9976559083d6f8ef0c) |
+| T-202 (#55) | `f6af61f3` | [avis](https://github.com/Viny005/ville-vivante/commit/6e4b8e1fa735da964927d77eefc089858f845e4a) |
+| T-208 (#63) | `39271635` | [avis](https://github.com/Viny005/ville-vivante/commit/6a2b30d4d56598059c67d3416086d85588bfdb32) |
+| T-210 (#61) | `ba9bb5fd` | [avis](https://github.com/Viny005/ville-vivante/commit/05d9d3631eb501b30e4de914cb0bbdf4a1fbee0a) |
+| T-215 (#60) | `976a2894` | [avis](https://github.com/Viny005/ville-vivante/commit/10707860101dba4da54a1d97087ac850fcf89f19) |
+| T-224 (version d'essai) | `6d1f30d5` | [avis](https://github.com/Viny005/ville-vivante/commit/63ef5001a0e51514d08c95d6b549c982ba847534) |
+
+Encore à relire : #65 (T-128) et #18 (T-018), par ChatGPT.
 
 ## Fusionner, une PR à la fois
 
@@ -10,7 +31,7 @@ Relancer `verifier-fusion` avant chaque fusion, car la base change. Claude ne fu
 
 | Ordre | PR | Manière | Ce qui manque |
 |---:|---|---|---|
-| 1 | #7 pluie et patrouilles | `merge` | Rien |
+| 1 | #7 pluie et patrouilles | `merge` | Fusionnée le 28 décembre (`ccabcc3`) |
 | 2 | #48 véhicules éloignés, #26 version Windows, #33 références photo, #49 animaux | `squash` | Rien |
 | 3 | #19, #32, #38, #42 | `merge`, dans cet ordre, après #7 | Vérification au moment de fusionner |
 | 4 | #43, #44 cheveux | `merge` | Relecture du nouveau commit : seules des captures ont été ajoutées |
