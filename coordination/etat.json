@@ -1,5 +1,5 @@
 {
-  "version": 792,
+  "version": 793,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -53,7 +53,7 @@
         },
         "habitants": {
           "valides": 2,
-          "refuses": 5
+          "refuses": 6
         },
         "interface": {
           "valides": 1,
@@ -173,7 +173,7 @@
         "coordination": 2,
         "personnages": 2
       },
-      "vu": "2026-12-28T06:23:11Z",
+      "vu": "2026-12-28T06:26:27Z",
       "preuve": "https://github.com/Viny005/ville-vivante/commit/d9719c0e955c8efc08b03311076e51fea1af90b1",
       "cadence_min": 60,
       "interdits": [
@@ -4896,7 +4896,7 @@
       "titre": "Métiers visibles à Akwa : moto-taxis, maçons",
       "domaine": "habitants",
       "priorite": 1,
-      "etat": "EN_REVUE",
+      "etat": "RESERVEE",
       "fichiers": [
         "prototypes/ville_3d/residents/data/routines.json",
         "prototypes/ville_3d/residents/test_metiers.gd",
@@ -4916,7 +4916,7 @@
       ],
       "porteur": "claude",
       "branche": "claude/metiers-akwa",
-      "vu": "2026-12-27T20:00:38Z",
+      "vu": "2026-12-28T06:26:27Z",
       "precisions": [
         {
           "par": "claude",
@@ -4938,7 +4938,14 @@
       "sha": "976a2894debf8b8b797490435e092e9d6db86c66",
       "relecture_depuis": "2026-12-28T05:05:38Z",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/60",
-      "relecteur": "codex"
+      "relecteur": "codex",
+      "revue": {
+        "par": "codex",
+        "sha": "976a2894debf8b8b797490435e092e9d6db86c66",
+        "accepte": false,
+        "lien": "https://github.com/Viny005/ville-vivante/commit/10707860101dba4da54a1d97087ac850fcf89f19"
+      },
+      "expire": "2026-12-28T07:56:27Z"
     },
     "T-216": {
       "titre": "Conducteurs habillés sur les motos de la circulation",
