@@ -1,5 +1,5 @@
 {
-  "version": 784,
+  "version": 785,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -3977,7 +3977,7 @@
       "titre": "Tenues portées à Douala, différentes d'une personne à l'autre",
       "domaine": "habitants",
       "priorite": 0,
-      "etat": "RESERVEE",
+      "etat": "PRETE",
       "fichiers": [
         "prototypes/ville_3d/apparence/",
         "prototypes/ville_3d/modeles/vetements/",
@@ -3997,8 +3997,7 @@
       "criteres": "PREMIÈRE VERSION, demande directe de Merveil. Tenues réellement portées à Douala selon l'âge, le métier, le jour et l'occasion, avec sources. Dans une même vue de rue, pas deux passants proches avec la même tenue. Aucune marque réelle, aucun cliché. Réglable dans F2. Exemples montrés à Merveil. Fluidité non dégradée. [Essai GitHub Godot 4.8 complet, verifier-ville.sh : réussi sur le commit a9438d6802611905cc776c5c05de0ef73929e1b9, 0 échec, PR 53.]",
       "issue": null,
       "propose_par": "claude",
-      "generation": 3,
-      "pour": "claude",
+      "generation": 4,
       "contributeurs": [
         "claude",
         "claude-code"
@@ -4031,18 +4030,28 @@
           "le": "2026-12-27T22:07:20Z"
         }
       ],
-      "reprise": "Tenues en cours, fil actif à 09:03",
+      "reprise": "commit 2827f3b70f59063c2720c04375ad2fa467479c97",
       "sha": "a9438d6802611905cc776c5c05de0ef73929e1b9",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/53",
-      "dernier_porteur": "claude",
+      "dernier_porteur": "claude-code",
       "revue_passee": {
         "par": "codex",
         "sha": "a9438d6802611905cc776c5c05de0ef73929e1b9",
         "accepte": false,
         "lien": "https://github.com/Viny005/ville-vivante/commit/957be3b0c2bbb9b14bf94043e30d9979639c160d"
       },
-      "porteur": "claude-code",
-      "expire": "2026-12-28T07:05:24Z"
+      "ecartes": [
+        "claude-code"
+      ],
+      "transferts": [
+        {
+          "de": "claude-code",
+          "vers": "antigravity",
+          "raison": "le code refusé de la PR 53 n'est pas sur claude-code/local et ce poste n'a pas de terminal ; la règle et son test sont écrits, il reste à les brancher sur la branche de la PR 53 et à les lancer dans Godot 4.8 (codex, ou un autre agent qui a cette branche et Godot)",
+          "le": "2026-12-28T05:39:00Z"
+        }
+      ],
+      "pour": "antigravity"
     },
     "T-194": {
       "titre": "Enseignes, étals et marché de rue à Akwa",
