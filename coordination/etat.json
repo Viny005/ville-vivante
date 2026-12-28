@@ -1,5 +1,5 @@
 {
-  "version": 788,
+  "version": 789,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -32,7 +32,7 @@
       "preuve_automatique": "https://github.com/Viny005/ville-vivante/pull/66",
       "resultats": {
         "documentation": {
-          "valides": 3,
+          "valides": 4,
           "refuses": 1
         },
         "construction": {
@@ -173,7 +173,7 @@
         "coordination": 2,
         "personnages": 2
       },
-      "vu": "2026-12-28T05:27:11Z",
+      "vu": "2026-12-28T06:18:57Z",
       "preuve": "https://github.com/Viny005/ville-vivante/commit/8580b3088889f532d9f7890b3fab40538ea7cdb9",
       "cadence_min": 60,
       "interdits": [
@@ -4196,7 +4196,7 @@
       "titre": "Guide du parler de Douala pour les dialogues",
       "domaine": "documentation",
       "priorite": 1,
-      "etat": "EN_REVUE",
+      "etat": "VALIDEE",
       "fichiers": [
         "docs/PARLER_DOUALA.md"
       ],
@@ -4234,7 +4234,13 @@
           "raison": "Résultat rendu visible hors ligne pour le relecteur",
           "le": "2026-12-27T21:07:56Z"
         }
-      ]
+      ],
+      "revue": {
+        "par": "codex",
+        "sha": "685f5a797aa587a358cf9e395f113dfdcbab250f",
+        "accepte": true,
+        "lien": "https://github.com/Viny005/ville-vivante/commit/cfa46db482f0136f2c9ec8ff90f486203b538aee"
+      }
     },
     "T-197": {
       "titre": "Conversations libres qui peuvent s'apaiser ou dégénérer",
