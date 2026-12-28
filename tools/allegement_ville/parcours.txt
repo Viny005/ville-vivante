@@ -1,0 +1,211 @@
+ERROR: Failed to open log file for writing: user://logs/godot.log
+   at: rotate_file (core/io/logger.cpp:164)
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+Vulkan 1.4.323 - Forward+ - Using Device #0: Intel - Intel(R) Iris(R) Xe Graphics
+ERROR: Can't create shader cache folder, no shader caching will happen: user://
+   at: RendererCompositorRD (servers/rendering/renderer_rd/renderer_compositor_rd.cpp:338)
+
+ERROR: Failed to read the root certificate store.
+   at: get_system_ca_certificates (platform/windows/os_windows.cpp:2647)
+triangles {"arbres":477280,"cables":432,"facades":128510,"mobilier":2304,"pietons":614272,"sol":6300}
+vue 0 angle -48 avance -4
+reference 245 659 269118
+temoin 245 659 269118
+pixels 0 max 7
+emetteurs retires 12
+sol 245 611 269118
+pixels 0 max 4
+emetteurs retires 27
+sol_arbres 245 604 269118
+pixels 52 max 92
+vue 0 angle -48 avance -2
+reference 237 674 242060
+temoin 237 674 242060
+pixels 0 max 2
+emetteurs retires 12
+sol 237 626 242060
+pixels 0 max 2
+emetteurs retires 28
+sol_arbres 237 619 242060
+pixels 51 max 89
+vue 0 angle -48 avance 0
+reference 230 642 235244
+temoin 230 642 235244
+pixels 6 max 14
+emetteurs retires 12
+sol 230 594 235244
+pixels 23 max 14
+emetteurs retires 28
+sol_arbres 230 587 235244
+pixels 59 max 40
+vue 0 angle -48 avance 2
+reference 230 695 254610
+temoin 230 695 254610
+pixels 0 max 8
+emetteurs retires 12
+sol 230 647 254610
+pixels 0 max 10
+emetteurs retires 29
+sol_arbres 230 640 254610
+pixels 74 max 84
+vue 0 angle -48 avance 4
+reference 229 688 271506
+temoin 229 688 271506
+pixels 16 max 18
+emetteurs retires 12
+sol 229 640 271506
+pixels 8 max 12
+emetteurs retires 29
+sol_arbres 229 634 271506
+pixels 86 max 89
+vue 1 angle -48 avance -4
+reference 442 797 402488
+temoin 442 797 402488
+pixels 0 max 8
+emetteurs retires 12
+sol 442 749 402488
+pixels 0 max 3
+emetteurs retires 23
+sol_arbres 442 733 402488
+pixels 36 max 99
+vue 1 angle -48 avance -2
+reference 419 820 410704
+temoin 419 820 410704
+pixels 3 max 26
+emetteurs retires 12
+sol 419 772 410704
+pixels 0 max 4
+emetteurs retires 21
+sol_arbres 419 761 410704
+pixels 0 max 0
+vue 1 angle -48 avance 0
+reference 426 818 374292
+temoin 426 818 374292
+pixels 8 max 15
+emetteurs retires 12
+sol 426 770 374292
+pixels 1 max 12
+emetteurs retires 21
+sol_arbres 426 759 374292
+pixels 9 max 13
+vue 1 angle -48 avance 2
+reference 415 816 336152
+temoin 415 816 336152
+pixels 12 max 14
+emetteurs retires 12
+sol 415 768 336152
+pixels 9 max 14
+emetteurs retires 21
+sol_arbres 415 757 336152
+pixels 15 max 14
+vue 1 angle -48 avance 4
+reference 411 817 338912
+temoin 411 817 338912
+pixels 0 max 9
+emetteurs retires 12
+sol 411 769 338912
+pixels 0 max 9
+emetteurs retires 21
+sol_arbres 411 757 338912
+pixels 5 max 13
+vue 0 angle -12 avance -4
+reference 245 1306 269118
+temoin 245 1306 269118
+pixels 0 max 9
+emetteurs retires 12
+sol 245 1258 269118
+pixels 0 max 9
+emetteurs retires 27
+sol_arbres 245 1243 269118
+pixels 2 max 14
+vue 0 angle -12 avance -2
+reference 237 1310 242060
+temoin 237 1310 242060
+pixels 0 max 3
+emetteurs retires 12
+sol 237 1262 242060
+pixels 0 max 3
+emetteurs retires 28
+sol_arbres 237 1248 242060
+pixels 0 max 9
+vue 0 angle -12 avance 0
+reference 230 1281 235244
+temoin 230 1281 235244
+pixels 6 max 15
+emetteurs retires 12
+sol 230 1233 235244
+pixels 18 max 16
+emetteurs retires 28
+sol_arbres 230 1218 235244
+pixels 9 max 16
+vue 0 angle -12 avance 2
+reference 230 1294 254610
+temoin 230 1294 254610
+pixels 0 max 5
+emetteurs retires 12
+sol 230 1246 254610
+pixels 0 max 5
+emetteurs retires 29
+sol_arbres 230 1228 254610
+pixels 0 max 5
+vue 0 angle -12 avance 4
+reference 229 1260 271506
+temoin 229 1260 271506
+pixels 4 max 27
+emetteurs retires 12
+sol 229 1212 271506
+pixels 2 max 27
+emetteurs retires 29
+sol_arbres 229 1195 271506
+pixels 10 max 27
+vue 1 angle -12 avance -4
+reference 442 961 402488
+temoin 442 961 402488
+pixels 3 max 40
+emetteurs retires 12
+sol 442 913 402488
+pixels 7 max 40
+emetteurs retires 23
+sol_arbres 442 886 402488
+pixels 3 max 40
+vue 1 angle -12 avance -2
+reference 419 978 410704
+temoin 419 978 410704
+pixels 0 max 0
+emetteurs retires 12
+sol 419 930 410704
+pixels 0 max 0
+emetteurs retires 21
+sol_arbres 419 911 410704
+pixels 0 max 0
+vue 1 angle -12 avance 0
+reference 426 987 374292
+temoin 426 987 374292
+pixels 9 max 34
+emetteurs retires 12
+sol 426 939 374292
+pixels 6 max 67
+emetteurs retires 21
+sol_arbres 426 919 374292
+pixels 14 max 67
+vue 1 angle -12 avance 2
+reference 415 972 336152
+temoin 415 972 336152
+pixels 10 max 67
+emetteurs retires 12
+sol 415 924 336152
+pixels 1 max 36
+emetteurs retires 21
+sol_arbres 415 904 336152
+pixels 4 max 39
+vue 1 angle -12 avance 4
+reference 411 972 338912
+temoin 411 972 338912
+pixels 3 max 67
+emetteurs retires 12
+sol 411 924 338912
+pixels 3 max 66
+emetteurs retires 21
+sol_arbres 411 906 338912
+pixels 0 max 7
+FIN

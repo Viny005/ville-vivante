@@ -94,12 +94,12 @@ func inventorier() -> void:
 			stats[tag] = stats.get(tag,0)+t*compte[tag]
 	print("triangles ",JSON.stringify(stats))
 
-func alleger() -> void:
+func alleger(arbres := true) -> void:
 	var retires := 0
 	for n in ombres:
 		var nom := groupe(n)
 		var loin: bool = nom=="arbres" and n.global_position.distance_to(camera.global_position)>65.0
-		if ombres[n]!=OFF and (loin or nom=="sol"):
+		if ombres[n]!=OFF and ((arbres and loin) or nom=="sol"):
 			n.cast_shadow = OFF
 			retires += 1
 	print("emetteurs retires ",retires)
@@ -116,6 +116,42 @@ func relever(nom: String, capture := false) -> void:
 		if root.get_texture().get_image().save_png(fichier)!=OK:
 			push_error(fichier)
 			quit(1)
+
+func restaurer() -> void:
+	for n in ombres:
+		n.cast_shadow = ombres[n]
+
+func comparer(reference: Image) -> void:
+	var image := root.get_texture().get_image()
+	var maximum := 0
+	var pixels := 0
+	for y in image.get_height():
+		for x in image.get_width():
+			var a := reference.get_pixel(x,y)
+			var b := image.get_pixel(x,y)
+			var ecart := maxi(absi(a.r8-b.r8),maxi(absi(a.g8-b.g8),absi(a.b8-b.b8)))
+			maximum = maxi(maximum,ecart)
+			if ecart > 10:
+				pixels += 1
+	print("pixels ",pixels," max ",maximum)
+
+func parcours() -> void:
+	for angle in [-48,-12]:
+		soleil.rotation_degrees.x = angle
+		for i in VUES.size():
+			camera.rotation.y = PI*i
+			for pas in range(-2,3):
+				camera.position = VUES[i] - camera.basis.z * pas * 2.0
+				print("vue ",i," angle ",angle," avance ",pas*2)
+				await relever("reference")
+				var reference := root.get_texture().get_image()
+				await relever("temoin")
+				comparer(reference)
+				for arbres in [false,true]:
+					alleger(arbres)
+					await relever("sol_arbres" if arbres else "sol")
+					comparer(reference)
+					restaurer()
 
 func mesurer() -> void:
 	var options := Config.defaults()
@@ -137,6 +173,15 @@ func mesurer() -> void:
 	await process_frame
 	inventorier()
 	var rendu := DisplayServer.get_name()!="headless"
+	if OS.get_cmdline_user_args().has("--parcours"):
+		if not rendu:
+			push_error("Le parcours exige un affichage.")
+			quit(1)
+			return
+		await parcours()
+		print("FIN")
+		quit()
+		return
 	for i in VUES.size():
 		camera.position = VUES[i]
 		camera.rotation.y = PI*i
@@ -154,8 +199,7 @@ func mesurer() -> void:
 		alleger()
 		if rendu:
 			await relever("apres_"+str(i),true)
-		for n in ombres:
-			n.cast_shadow = ombres[n]
+		restaurer()
 	print("FIN")
 	quit()
 

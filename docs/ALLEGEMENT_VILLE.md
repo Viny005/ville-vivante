@@ -33,6 +33,23 @@ Après les mesures, le banc coupe la projection des ombres des lots exclusivemen
 
 Sur 921 600 pixels par vue, 49 puis 6 dépassent 10 niveaux sur 255 après conversion en gris de la différence absolue RVB (Pillow, ImageChops.difference puis convert("L")). Maximum 35 puis 11. Ces écarts très localisés ne garantissent pas la continuité en déplacement ni au soleil rasant.
 
+## Parcours échantillonné du 28 décembre 2026
+
+**Intégrer en priorité la variante sol seul.** Ses 12 émetteurs représentent 48 appels d’ombres sur chacun des 20 essais. Retirer aussi les arbres lointains économise 6 à 27 appels supplémentaires, mais à −48° l’écart atteint 99 niveaux sur un canal. Conserver les ombres des arbres en attendant une vérification en mouvement continu.
+
+Pour chaque trottoir, le banc avance de −4 à +4 m par pas de 2 m selon le regard. À chaque arrêt, il compare trois images à la référence locale après six images de stabilisation par état. Le témoin répète la référence sans intervention. Les appels visibles et les primitives visibles restent identiques dans les 60 comparaisons.
+
+| Soleil | Variante | Appels d’ombres économisés | Pixels au-dessus de 10, pire vue | Écart maximal |
+|---|---|---:|---:|---:|
+| −48° | Témoin | 0 | 16 | 26 |
+| −48° | Sol | 48 | 23 | 14 |
+| −48° | Sol et arbres | 54 à 64 | 86 | 99 |
+| −12° | Témoin | 0 | 10 | 67 |
+| −12° | Sol | 48 | 18 | 67 |
+| −12° | Sol et arbres | 62 à 75 | 14 | 67 |
+
+Ici, un pixel compte dès qu’un canal RVB dépasse 10 niveaux de différence absolue sur 255. Les deux maxima sont indépendants. Cette métrique diffère de la conversion en gris des PNG ci-dessus. Le témoin montre une variabilité entre images. Ces mesures ne prouvent donc pas l’absence d’artefacts. Le [journal du parcours](../tools/allegement_ville/parcours.txt) conserve les erreurs de démarrage du moteur et les compteurs jusqu’à FIN.
+
 ## Reproduire depuis la racine sous PowerShell
 
 ```powershell
@@ -41,5 +58,12 @@ $script = (Resolve-Path tools/allegement_ville/mesurer.gd).Path
 ```
 
 Le rendu remplace les quatre PNG. Attendre la marque FIN et contrôler les erreurs. Chaque ligne après six images donne les appels visibles, les appels d’ombres puis les primitives visibles du viewport. Voir [sortie brute](../tools/allegement_ville/rendu.txt). Avec --headless, seul l’inventaire et le nombre d’émetteurs retirés sont disponibles.
+
+Pour refaire le parcours sans remplacer les PNG, utiliser la même variable `$script`. Le vérificateur lit le journal enregistré, contrôle les compteurs et imprime les deux bornes du gain, puis les deux maxima. Examiner séparément toute erreur de démarrage.
+
+```powershell
+& $env:GODOT --path prototypes/ville_3d --script $script --resolution 1280x720 --quit-after 600 -- --verify --parcours 2>&1 | Set-Content -Encoding ascii tools/allegement_ville/parcours.txt
+python tools/allegement_ville/verifier.py
+```
 
 Avant intégration, réserver les fichiers du jeu et coordonner les façades avec T-128. Refaire le parcours avec les étals, les résidents et les réglages de rendu du jeu. Tester une transition progressive autour du seuil en mouvement et à plusieurs heures. Exposer tout nouveau réglage permanent dans F2. Le seuil actuel est uniquement une hypothèse du banc.

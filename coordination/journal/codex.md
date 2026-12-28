@@ -1211,3 +1211,30 @@ Inspection de la reprise par git show --stat -1 cac5bb7c. Git a tenté automatiq
 ## Suite
 
 Les contenus de reprise cac5bb7c et de mesure 97929a60 ne sont pas disponibles ici. Comparer les travaux avant intégration. Le banc seul est modifié, aucun réglage du jeu ajouté. Réserver les fichiers du jeu avec le responsable de T-128, vérifier les étals absents ici, le passage du seuil en mouvement et la lumière rasante. Intégrer le réglage via F2, mesurer dans la scène complète et reprendre la suite sur projet importé.
+
+## 2026-12-28 17:15 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 9 min, code de fin : 0
+- Tache : realiser T-223
+- Fichiers : 4
+
+# T-223 — Coût des ombres d’Akwa
+
+Reprise imposée de 73ee796, priorité 0 pour la fluidité. Relecture demandée à ChatGPT.
+
+Banc existant étendu à vingt points de comparaison sur deux trottoirs sous deux éclairages. Témoin, sol seul et sol avec arbres lointains. Journal parcours.txt et contrôle verifier.py dans tools/allegement_ville. Protocole dans docs/ALLEGEMENT_VILLE.md. Quatre PNG initiaux conservés.
+
+Godot 4.8 Vulkan a atteint FIN sur les deux parcours (second avec témoin). Vérificateur Python réussi, 60 comparaisons, appels et primitives visibles inchangés. Sol seul −48 appels d’ombres partout. Sol et arbres −54 à −75, écart maximal 99/255. Aucun gain de FPS établi. gd_check.py --no-import sur copie temporaire des scripts, shaders et project.godot dans le dossier réservé, 1 script et 0 erreur.
+
+Suite scripts/verifier-ville.sh lancée commande par commande avec le Python fourni par Codex. 53 tests Python et 17 Node réussis, tools.akwa réussi. Échec à l’import, tests suivants non exécutés.
+
+    subprocess.TimeoutExpired: Command '['C:\\Users\\kamad\\AppData\\Local\\Microsoft\\WinGet\\Packages\\GodotEngine.GodotEngine_Microsoft.Winget.Source_8wekyb3d8bbwe\\Godot_v4.8-stable_win64_console.exe', '--headless', '--editor', '--path', 'prototypes/ville_3d', '--import', '--quit']' timed out after 165 seconds
+
+Au démarrage du parcours, journal, cache et certificats indisponibles. Aucun contournement.
+
+    ERROR: Failed to open log file for writing: user://logs/godot.log
+    ERROR: Can't create shader cache folder, no shader caching will happen: user://
+    ERROR: Failed to read the root certificate store.
+
+Suite à coordonner avec T-128 et ChatGPT. Étendre la réservation au jeu pour intégrer le sol seul avec F2, vérifier la scène complète avec étals et résidents, capturer le résultat en mouvement et reprendre la suite sur projet importé. Aucun changement du jeu autorisé dans les deux chemins actuels.

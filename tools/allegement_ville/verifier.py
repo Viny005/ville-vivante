@@ -1,0 +1,43 @@
+"""Vérifie les relevés du parcours et résume les écarts par éclairage."""
+from pathlib import Path
+
+
+def verifier(texte):
+    lignes = iter(texte.splitlines())
+    for ligne in lignes:
+        if ligne.startswith("triangles "):
+            break
+    for angle in (-48, -12):
+        mesures = {"temoin": [], "sol": [], "sol_arbres": []}
+        for vue in range(2):
+            for avance in range(-4, 5, 2):
+                position = f"vue {vue} angle {angle} avance {avance}"
+                if next(lignes, "") != position:
+                    raise ValueError(position)
+                nom, visible, ombres, primitives = next(lignes).split()
+                if nom != "reference" or min(map(int, (visible, ombres, primitives))) <= 0:
+                    raise ValueError(position)
+                for mode, serie in mesures.items():
+                    if mode != "temoin":
+                        retrait = next(lignes).split()
+                        if retrait[:2] != ["emetteurs", "retires"] or int(retrait[2]) <= 0:
+                            raise ValueError(position)
+                    nom, appels, cout, triangles = next(lignes).split()
+                    if (nom, appels, triangles) != (mode, visible, primitives):
+                        raise ValueError(f"{position} : géométrie ou appels visibles modifiés")
+                    gain = int(ombres) - int(cout)
+                    if int(cout) <= 0 or (gain != 0 if mode == "temoin" else gain <= 0):
+                        raise ValueError(f"{position} : ombres inattendues pour {mode}")
+                    p, pixels, m, maximum = next(lignes).split()
+                    if (p, m) != ("pixels", "max") or not 0 <= int(maximum) <= 255:
+                        raise ValueError(position)
+                    serie.append((gain, int(pixels), int(maximum)))
+        for mode, serie in mesures.items():
+            gains, pixels, maxima = zip(*serie)
+            print(angle, mode, min(gains), max(gains), max(pixels), max(maxima))
+    if list(lignes) != ["FIN"]:
+        raise ValueError("Fin de parcours invalide")
+
+
+if __name__ == "__main__":
+    verifier(Path(__file__).with_name("parcours.txt").read_text(encoding="utf-8").strip())
