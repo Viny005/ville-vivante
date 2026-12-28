@@ -1,5 +1,5 @@
 {
-  "version": 765,
+  "version": 766,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -4368,7 +4368,8 @@
         "lien": "https://github.com/Viny005/ville-vivante/commit/305862b7ec942d5fc2d6dd9976559083d6f8ef0c"
       },
       "expire": "2026-12-28T03:49:04Z",
-      "a_confirmer": "2026-12-28T04:05:36Z"
+      "a_confirmer": "2026-12-28T04:05:36Z",
+      "demande_publiee": "2026-12-28T04:05:36Z"
     },
     "T-201": {
       "titre": "Musique libre dans le jeu : makossa, bikutsi, afrobeat",
@@ -4459,7 +4460,8 @@
         "lien": "https://github.com/Viny005/ville-vivante/commit/6e4b8e1fa735da964927d77eefc089858f845e4a"
       },
       "expire": "2026-12-28T03:53:51Z",
-      "a_confirmer": "2026-12-28T04:05:36Z"
+      "a_confirmer": "2026-12-28T04:05:36Z",
+      "demande_publiee": "2026-12-28T04:05:36Z"
     },
     "T-203": {
       "titre": "Délits : témoins, foule, police et fuite",
@@ -4760,7 +4762,8 @@
         "lien": "https://github.com/Viny005/ville-vivante/commit/05d9d3631eb501b30e4de914cb0bbdf4a1fbee0a"
       },
       "expire": "2026-12-28T03:58:07Z",
-      "a_confirmer": "2026-12-28T04:05:36Z"
+      "a_confirmer": "2026-12-28T04:05:36Z",
+      "demande_publiee": "2026-12-28T04:05:36Z"
     },
     "T-211": {
       "titre": "Brancher la boutique et les événements de quartier dans le jeu",
