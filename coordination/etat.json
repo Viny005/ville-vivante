@@ -1,5 +1,5 @@
 {
-  "version": 764,
+  "version": 765,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -25,8 +25,8 @@
         "coordination": 3,
         "personnages": 3
       },
-      "vu": "2026-12-28T01:10:26Z",
-      "preuve": "https://github.com/Viny005/ville-vivante/issues/10#issuecomment-8135183338",
+      "vu": "2026-12-28T03:08:19Z",
+      "preuve": "https://github.com/Viny005/ville-vivante/issues/10#issuecomment-8137520926",
       "responsable": "Viny005",
       "automatique": "2026-12-27T23:08:14Z",
       "preuve_automatique": "https://github.com/Viny005/ville-vivante/pull/66",
@@ -3892,9 +3892,9 @@
       "branche": "claude/chapitre-akwa",
       "vu": "2026-12-27T23:44:53Z",
       "sha": "16856306ccc755b0a66a3934f5aecd129d9f271e",
-      "relecture_depuis": "2026-12-28T00:07:21Z",
+      "relecture_depuis": "2026-12-28T04:05:36Z",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/66",
-      "relecteur": "chatgpt"
+      "relecteur": "codex"
     },
     "T-191": {
       "titre": "Prendre un taxi à Akwa",
@@ -4367,7 +4367,8 @@
         "accepte": false,
         "lien": "https://github.com/Viny005/ville-vivante/commit/305862b7ec942d5fc2d6dd9976559083d6f8ef0c"
       },
-      "expire": "2026-12-28T03:49:04Z"
+      "expire": "2026-12-28T03:49:04Z",
+      "a_confirmer": "2026-12-28T04:05:36Z"
     },
     "T-201": {
       "titre": "Musique libre dans le jeu : makossa, bikutsi, afrobeat",
@@ -4457,7 +4458,8 @@
         "accepte": false,
         "lien": "https://github.com/Viny005/ville-vivante/commit/6e4b8e1fa735da964927d77eefc089858f845e4a"
       },
-      "expire": "2026-12-28T03:53:51Z"
+      "expire": "2026-12-28T03:53:51Z",
+      "a_confirmer": "2026-12-28T04:05:36Z"
     },
     "T-203": {
       "titre": "Délits : témoins, foule, police et fuite",
@@ -4646,9 +4648,9 @@
       "branche": "claude/maquis-du-soir",
       "vu": "2026-12-27T23:44:08Z",
       "sha": "39271635a0570ed05701063208faab3163d862d0",
-      "relecture_depuis": "2026-12-28T00:07:10Z",
+      "relecture_depuis": "2026-12-28T04:05:36Z",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/63",
-      "relecteur": "chatgpt"
+      "relecteur": "codex"
     },
     "T-209": {
       "titre": "Vraies saisons de Douala activées par défaut",
@@ -4757,7 +4759,8 @@
         "accepte": false,
         "lien": "https://github.com/Viny005/ville-vivante/commit/05d9d3631eb501b30e4de914cb0bbdf4a1fbee0a"
       },
-      "expire": "2026-12-28T03:58:07Z"
+      "expire": "2026-12-28T03:58:07Z",
+      "a_confirmer": "2026-12-28T04:05:36Z"
     },
     "T-211": {
       "titre": "Brancher la boutique et les événements de quartier dans le jeu",
@@ -5156,9 +5159,9 @@
       "branche": "claude/version-essai",
       "vu": "2026-12-28T00:19:46Z",
       "sha": "6d1f30d51fdd9dc5bdcc8b09e819540f48f0fd39",
-      "relecture_depuis": "2026-12-28T00:19:46Z",
+      "relecture_depuis": "2026-12-28T04:05:36Z",
       "preuve": "https://github.com/Viny005/ville-vivante/commit/6d1f30d51fdd9dc5bdcc8b09e819540f48f0fd39",
-      "relecteur": "chatgpt"
+      "relecteur": "codex"
     },
     "T-225": {
       "titre": "Refaire les figures éloignées des vendeurs et des clients",
@@ -5228,6 +5231,23 @@
       "propose_par": "claude-code",
       "generation": 0,
       "pour": "codex"
+    },
+    "T-229": {
+      "titre": "Brancher les conseils de départ dans le jeu",
+      "domaine": "interface",
+      "priorite": 2,
+      "etat": "PRETE",
+      "fichiers": [
+        "prototypes/ville_3d/world.gd",
+        "prototypes/ville_3d/reglages/registre.gd",
+        "scripts/verifier-ville.sh"
+      ],
+      "dependances": [],
+      "criteres": "Après T-133, T-211, T-220 et T-228, qui touchent les mêmes fichiers. Lancer d'abord tutoriel/test_tutoriel.gd seul et corriger. Suivre ensuite tutoriel/README.md. Attendu : les conseils apparaissent à la première partie seulement, la page F2 « Conseils de départ » existe, la croix de la manette n'entre pas en conflit avec la PR 15, rien ne se chevauche aux trois tailles de texte, le test est ajouté au lanceur, suite complète réussie. À confier à un agent qui lance Godot",
+      "issue": null,
+      "propose_par": "claude-code",
+      "generation": 0,
+      "pour": "codex"
     }
   },
   "prs": {
@@ -5272,7 +5292,7 @@
       "transferts": [],
       "titre": "Coordonner les agents : tâches sans doublon, surveillance et tests dans le cloud",
       "branche": "claude/project-thread-ilo0s1",
-      "sha": "f95b7b2f5ecf9af7cc61a723be5abf7078843290",
+      "sha": "284e970e3654ea698a3278e5fb869f54c017f2ed",
       "tache": "T-017",
       "auteur": "claude",
       "domaine": "coordination",
@@ -5433,7 +5453,7 @@
       "auteur": "claude",
       "domaine": "architecture",
       "gerant": "chatgpt",
-      "suite": "relire le dernier commit"
+      "suite": "fusionner selon FUSIONS.md"
     },
     "36": {
       "ecartes": [],
@@ -5673,7 +5693,7 @@
       "auteur": "claude",
       "domaine": "vehicules",
       "gerant": "chatgpt",
-      "suite": "corriger les remarques"
+      "suite": "résoudre le conflit"
     },
     "60": {
       "ecartes": [],
@@ -5697,7 +5717,7 @@
       "auteur": "claude",
       "domaine": "rendu",
       "gerant": "chatgpt",
-      "suite": "corriger les remarques"
+      "suite": "résoudre le conflit"
     },
     "62": {
       "ecartes": [],
@@ -5709,7 +5729,7 @@
       "auteur": "claude",
       "domaine": "vehicules",
       "gerant": "chatgpt",
-      "suite": "relire le dernier commit"
+      "suite": "résoudre le conflit"
     },
     "63": {
       "ecartes": [],
@@ -5721,7 +5741,7 @@
       "auteur": "claude",
       "domaine": "architecture",
       "gerant": "chatgpt",
-      "suite": "relire le dernier commit"
+      "suite": "résoudre le conflit"
     },
     "64": {
       "ecartes": [],
@@ -5733,7 +5753,7 @@
       "auteur": "claude",
       "domaine": "vehicules",
       "gerant": "chatgpt",
-      "suite": "relire le dernier commit"
+      "suite": "résoudre le conflit"
     },
     "65": {
       "ecartes": [],
@@ -5745,7 +5765,7 @@
       "auteur": "claude",
       "domaine": "architecture",
       "gerant": "chatgpt",
-      "suite": "relire le dernier commit"
+      "suite": "résoudre le conflit"
     },
     "66": {
       "ecartes": [],
