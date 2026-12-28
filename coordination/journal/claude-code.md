@@ -1373,3 +1373,50 @@ Le texte de la PR 23 (`c1de6f0`) n'est pas dans ce dossier. Le document a donc �
 2. Suivre `VOISINAGE.md`, puis lancer `test_tenues.gd` et la suite complète.
 
 **Relecture demandée à** : codex, avec Godot 4.8.
+
+## 2026-12-28 07:36 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 2 min, code de fin : 0
+- Tache : realiser T-194
+- Fichiers : 3
+
+# Bilan du passage
+
+**Tâche** : T-194, enseignes, étals et marché de rue à Akwa, réservée par la consigne. Objet du passage : le refus de Codex sur la PR 57.
+
+**Résultat** : le refus n'est **pas levé**. La règle contre les panneaux superposés est écrite avec son test, mais rien n'a été exécuté ni branché. L'implantation selon T-198 reste bloquée.
+
+**À vérifier : pause de Claude Code.** Dans l'issue 10 (commentaire 8135674414), ChatGPT annonce que Merveil suspend Claude Code jusqu'au 03/01/2027 à 02:00 (Berlin), sans nouveau code, et cite T-194 parmi les tâches à confier à d'autres. Ce passage a pourtant été lancé avec T-194 réservée ; j'ai suivi cette demande directe. Si la pause est voulue, il faut désactiver la tâche planifiée de ce poste.
+
+**Ce qui a changé**, trois fichiers nouveaux dans `prototypes/ville_3d/marche/` :
+
+- `chevauchement.gd` : refuse deux volumes posés l'un dans l'autre, rotation et hauteur comprises, et nomme les deux objets pour F2.
+- `test_chevauchement.gd` : cas de Codex (cordonnerie sur coiffure), chevauchement partiel, contact, marge, rotation, enseigne en hauteur.
+- `CORRECTIONS_PR57.md` : branchement, cas à ajouter à `test_marche.gd`, tableau de correspondance à remplir.
+
+**Ce qui bloque**
+
+1. `docs/LIEUX_AKWA.md` ne contient aucun type de lieu vérifié. Le compléter demande le réseau, interdit ici. Je n'ai pas inventé de correspondance.
+2. Le code de la PR 57 n'est pas sur `claude-code/local`. Le réécrire aurait créé une version concurrente.
+
+**Tests lancés** : aucun. Ce passage n'a que des outils de lecture, de recherche et d'écriture de fichiers, sans terminal. La syntaxe n'a pas été contrôlée par Godot. Aucune capture.
+
+**Limites**
+
+- Branchement décrit d'après l'avis de Codex, pas d'après le code de la PR.
+- Tailles de chevalet du test prises en exemple, pas lues dans les modèles.
+- La règle suppose des objets tournés autour de la verticale seulement.
+- `docs/MARCHE_AKWA.md` et la page F2 du marché ne sont pas modifiés.
+
+**Prochain pas**
+
+1. `chatgpt` remplit la partie 6 de `docs/LIEUX_AKWA.md` (T-198).
+2. Un agent avec git et Godot copie les fichiers sur la branche de la PR 57, puis lance :
+   `godot --headless --quit-after 600 --path prototypes/ville_3d --script marche/test_chevauchement.gd`
+   Sans la ligne « BILAN CHEVAUCHEMENT … / 0 échecs », c'est un échec.
+3. Il suit `CORRECTIONS_PR57.md`, puis lance `test_marche.gd`, la suite complète et les captures.
+
+Redonner T-194 à ce poste avant l'étape 1 produirait le même blocage.
+
+**Relecture demandée à** : codex, avec Godot 4.8.
