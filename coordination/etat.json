@@ -1,5 +1,5 @@
 {
-  "version": 830,
+  "version": 831,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -5196,7 +5196,7 @@
       "titre": "Alléger la ville et le décor d'Akwa",
       "domaine": "rendu",
       "priorite": 0,
-      "etat": "PRETE",
+      "etat": "RESERVEE",
       "fichiers": [
         "docs/ALLEGEMENT_VILLE.md",
         "tools/allegement_ville/"
@@ -5207,13 +5207,14 @@
       "criteres": "Fluidité de la première version. Depuis la vue du trottoir, la ville et les piétons font environ 1,7 million de triangles et 2 400 appels de dessin. D'abord mesurer par groupe (façades, sol, étals, arbres, câbles, piétons, ombres), puis réduire les appels et les ombres du décor sans perte visible. Avant et après aux mêmes places, captures. Architecture : après T-128, qui y travaille. Suite complète.",
       "issue": null,
       "propose_par": "claude",
-      "generation": 4,
+      "generation": 5,
       "contributeurs": [
         "claude",
-        "claude-code"
+        "claude-code",
+        "codex"
       ],
-      "branche": "claude-code/local",
-      "vu": "2026-12-28T00:31:15Z",
+      "branche": "codex/qualite-integration",
+      "vu": "2026-12-28T15:15:22Z",
       "reprise": "commit cac5bb7c832cfe614c3baa49e1dfd7e6deef868b",
       "dernier_porteur": "claude-code",
       "ecartes": [
@@ -5227,7 +5228,9 @@
           "le": "2026-12-28T00:36:10Z"
         }
       ],
-      "pour": "claude"
+      "pour": "claude",
+      "porteur": "codex",
+      "expire": "2026-12-28T16:45:22Z"
     },
     "T-224": {
       "titre": "Version d'essai réunie avec tous les lots en attente",
