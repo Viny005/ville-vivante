@@ -1,5 +1,5 @@
 {
-  "version": 820,
+  "version": 821,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -5227,7 +5227,7 @@
       "titre": "Version d'essai réunie avec tous les lots en attente",
       "domaine": "tests",
       "priorite": 0,
-      "etat": "RESERVEE",
+      "etat": "PRETE",
       "fichiers": [
         "docs/VERSION_ESSAI.md"
       ],
@@ -5237,7 +5237,7 @@
       "criteres": "Branche d'essai jamais fusionnée : toutes les PR prêtes ou en relecture réunies, conflits résolus et notés, suite complète. Sert à trouver les défauts entre lots avant les fusions, à préparer celles-ci, et à montrer à Merveil le jeu réuni (captures, puis fichier Windows non officiel). Ne remplace aucune relecture ni fusion.",
       "issue": null,
       "propose_par": "claude",
-      "generation": 5,
+      "generation": 6,
       "contributeurs": [
         "claude",
         "claude-code",
@@ -5247,16 +5247,17 @@
       "vu": "2026-12-28T11:15:23Z",
       "sha": "6d1f30d51fdd9dc5bdcc8b09e819540f48f0fd39",
       "preuve": "https://github.com/Viny005/ville-vivante/commit/6d1f30d51fdd9dc5bdcc8b09e819540f48f0fd39",
-      "dernier_porteur": "claude-code",
+      "dernier_porteur": "codex",
       "revue_passee": {
         "par": "codex",
         "sha": "6d1f30d51fdd9dc5bdcc8b09e819540f48f0fd39",
         "accepte": false,
         "lien": "https://github.com/Viny005/ville-vivante/commit/63ef5001a0e51514d08c95d6b549c982ba847534"
       },
-      "reprise": "rien de commence",
+      "reprise": "commit c5dc1b9e18ab14bc42696d85ee8b123fc8ddcfa5",
       "ecartes": [
-        "claude-code"
+        "claude-code",
+        "codex"
       ],
       "transferts": [
         {
@@ -5267,8 +5268,7 @@
         }
       ],
       "pour": "codex",
-      "porteur": "codex",
-      "expire": "2026-12-28T12:45:23Z"
+      "blocage": "réunion de Bépanda interdite par la consigne de ce passage, seul docs/VERSION_ESSAI.md est réservé"
     },
     "T-225": {
       "titre": "Refaire les figures éloignées des vendeurs et des clients",
