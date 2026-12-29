@@ -5,6 +5,40 @@ func _initialize() -> void:
     call_deferred("tester")
 
 
+func pixels() -> PackedByteArray:
+    for i in 3:
+        await RenderingServer.frame_post_draw
+    return root.get_texture().get_image().get_data()
+
+
+func verifier_vue(scene, camera: Camera3D, nom: String, avant: bool) -> bool:
+    var face := "avant" if avant else "arriere"
+    camera.position = Vector3(3, 2.4, 9 if avant else -9)
+    camera.look_at(Vector3.UP * 1.15)
+    var reference := await pixels()
+    if not avant and root.get_texture().get_image().save_jpg("res://" + nom + "_arriere.jpg", .95) != OK:
+        return false
+    scene.regler_feux(avant, not avant)
+    if await pixels() == reference:
+        push_error(nom + " feux invisibles " + face)
+        return false
+    scene.regler_feux(true, true)
+    var mat: StandardMaterial3D = scene.piece("plaque_" + face).get_surface_override_material(0)
+    var inscription := mat.albedo_texture
+    mat.albedo_texture = scene._texture_plaque("")
+    if await pixels() == reference:
+        push_error(nom + " inscription invisible " + face)
+        return false
+    mat.albedo_texture = inscription
+    if avant:
+        scene.conducteur.hide()
+        if await pixels() == reference:
+            push_error(nom + " conducteur invisible")
+            return false
+        scene.conducteur.show()
+    return await pixels() == reference
+
+
 func tester() -> void:
     var camera := Camera3D.new()
     root.add_child(camera)
@@ -60,6 +94,14 @@ func tester() -> void:
             quit(1)
             return
         precedent = triangles
+        var cadrage := camera.transform
+        scene.conducteur.process_mode = Node.PROCESS_MODE_DISABLED
+        for avant in [true, false]:
+            if not await verifier_vue(scene, camera, nom, avant):
+                push_error(nom + " contrôle visuel incomplet")
+                quit(1)
+                return
+        camera.transform = cadrage
         var caisse := scene.piece("caisse") as MeshInstance3D
         for zone in scene.FORMES:
             scene.appliquer_degats(zone, .9)

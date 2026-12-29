@@ -145,6 +145,12 @@ Après installation, le minibus mesure à chaque image la distance entre son ori
 
 Le banc déplace le minibus en (3, 0, −4) et place la caméra successivement à 6, 12,5, 13 et 13,01 m à l’aller, puis à 25, 13, 12,5 et 12 m au retour. À 12,5 et 13 m, le modèle attendu dépend du sens du trajet. Les deux JPEG du tableau restent des vues à cadrage identique des variantes séparées. Le gabarit actuel de 4,36 m dans `traffic_vehicle.gd` est trop court pour cette caisse de 5,43 m.
 
+### Visibilité des équipements du minibus
+
+Comparer les vues arrière du [modèle détaillé](visuels/vehicules-cameroun/car_arriere.jpg) et du [modèle éloigné](visuels/vehicules-cameroun/car_loin_arriere.jpg). Le banc place séparément les deux modèles devant la même caméra en (3, 2,4, −9), feux stop allumés.
+
+Pour chaque variante, le banc fige le conducteur et compare les pixels avant compression JPEG. À l’avant, il éteint les phares, puis les rétablit et efface temporairement le texte de la plaque. Il masque aussi le conducteur seul. À l’arrière, il relâche le frein en gardant les feux de nuit, puis teste l’inscription arrière. Chaque intervention doit modifier l’image et chaque vue restaurée doit retrouver exactement ses pixels initiaux. Ce contrôle détecte une absence d’effet visible sans garantir la lisibilité des caractères en circulation.
+
 ## Reste à faire
 
 1. Taxi : la rouille et les éraflures se voient peu en plein soleil.

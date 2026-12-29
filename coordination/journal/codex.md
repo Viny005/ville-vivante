@@ -1705,3 +1705,33 @@ Second lancement après correction, Python du runtime Codex, Godot 4.8 Compatibi
 Message au rendu
 
     ERROR: Can't create shader cache folder, no shader caching will happen: user://
+
+## 2026-12-29 06:30 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 6 min, code de fin : 0
+- Tache : realiser T-200
+- Fichiers : 6
+
+# T-200 — Équipements visibles du minibus
+
+Tâche réservée à Codex. La relecture de la PR 59 demande des preuves visuelles pour chaque variante. Le banc vérifie désormais par comparaison de pixels les phares, le freinage, les inscriptions avant et arrière et le conducteur, puis le retour à l’image initiale. Deux vues arrière ajoutées et vue proche régénérée. Aucun changement de réglage ni de GLB.
+
+Python du runtime Codex, tools/vehicules/car.py avec Godot 4.8 Compatibility, CAR_OK. gd_check.py --project sur trois scripts, zéro erreur. Près 54 136 triangles et 25 appels, loin 956 et 16. Après transition 956 puis 54 136 triangles. tools/vehicules/comparer.py sans rendu, sortie 0, 1 003 382 puis 831 151 triangles. Suite intégrée non lancée.
+
+Messages pendant l’import et le rendu, sans contournement
+
+    ERROR: Could not create editor data directory: C:/Users/kamad/AppData/Roaming/Godot
+    ERROR: Could not create editor config directory: C:/Users/kamad/AppData/Roaming/Godot
+    ERROR: Could not create editor cache directory: C:/Users/kamad/AppData/Local/Godot
+    ERROR: Failed to read the root certificate store.
+    ERROR: Cannot create file 'C:/Users/kamad/AppData/Local/Godot/editor_doc_cache-4.8.res'.
+    ERROR: Cannot save editor help cache (C:/Users/kamad/AppData/Local/Godot/editor_doc_cache-4.8.res).
+    ERROR: Could not open 'user://' directory: 'user://'.
+    ERROR: Cannot open directory 'C:/Users/kamad/AppData/Roaming/Godot/feature_profiles'.
+    ERROR: Condition "p_image.is_null()" is true.
+    ERROR: Can't save resource to empty path. Provide non-empty path or a Resource with non-empty resource_path.
+    ERROR: Error saving editor settings to
+    ERROR: Can't create shader cache folder, no shader caching will happen: user://
+
+Relecture demandée à ChatGPT sur les comparaisons de pixels. T-200 reste ouverte. Obtenir des auteurs les références individuelles datées et sous licence, absentes des fiches locales, réseau interdit. Coordonner la collision de 5,43 m dans traffic_vehicle.gd hors périmètre avant les essais en circulation. Les six autres modèles n’ont pas été retestés à l’écran ici.

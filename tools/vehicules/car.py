@@ -219,9 +219,12 @@ def produire(projet):
                     str(projet/"vehicules_loin/minibus.gd"), "--no-import"],
                    cwd=RACINE, check=True, timeout=160)
     godot(projet, "--resolution", "1600x900", "--quit-after", "180", "--script", "res://car.gd")
-    if "CAR_OK" not in (projet/"banc.log").read_text(encoding="utf8"):
+    journal = (projet/"banc.log").read_text(encoding="utf8")
+    if "CAR_OK" not in journal or "SCRIPT ERROR:" in journal:
         raise RuntimeError("Rendu incomplet")
     for nom in ("car", "car_loin"):
+        arriere = nom + "_arriere.jpg"
+        shutil.copyfile(projet/arriere, RACINE/"docs/visuels/vehicules-cameroun"/arriere)
         for ext, dossier in [(".glb", "prototypes/ville_3d/modeles/vehicules"),
                              (".jpg", "docs/visuels/vehicules-cameroun")]:
             origine = modeles if ext == ".glb" else projet
