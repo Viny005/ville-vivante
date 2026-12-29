@@ -4,6 +4,11 @@ const Vehicule = preload("res://vehicule_realiste.gd")
 var proche := Vehicule.new()
 var loin := Vehicule.new()
 var actif := proche
+var seuil_vitre: float:
+    get:
+        return actif.seuil_vitre
+    set(valeur):
+        actif.seuil_vitre = valeur
 ## Même hystérésis que FigureVehicule (7fac51b).
 const SEUIL := 13.0
 const MARGE := 1.0
@@ -45,3 +50,20 @@ func afficher_loin(eloigne: bool) -> void:
     actif = suivant
     actif.process_mode = PROCESS_MODE_INHERIT
     actif.show()
+
+
+## Commandes de traffic_vehicle.gd et traffic.gd. La bascule copie cet état.
+func rouler(distance: float) -> void:
+    actif.rouler(distance)
+
+
+func freiner(freinage: bool) -> void:
+    actif.freiner(freinage)
+
+
+func regler_nuit(nuit: bool) -> void:
+    actif.regler_nuit(nuit)
+
+
+func appliquer_degats(zone: StringName, niveau: float) -> void:
+    actif.appliquer_degats(zone, niveau)

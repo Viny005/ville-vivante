@@ -72,6 +72,13 @@ func tester_gabarits() -> bool:
         return false
     boite.shape.size = volume.size
     boite.position = volume.get_center()
+    var minibus: Node3D = load("res://vehicules_loin/minibus.gd").new()
+    bus.add_child(minibus)
+    bus.realiste = minibus
+    bus._montrer_simple(false)
+    if not minibus.installer(Color.WHITE, trafic.reglages.flotte[0].plaque, "barthelemy_taximan"):
+        return false
+    trafic.regler_nuit(true)
     for sens in [-1, 1]:
         bus.direction = sens
         auto.direction = sens
@@ -101,6 +108,29 @@ func tester_gabarits() -> bool:
         pieton.position.x = 2.1
         if not trafic.entry_clear(Vector3.ZERO, bus, [pieton]):
             return false
+        # Le piéton est un obstacle anticipé, sans corps physique.
+        bus.rotation.y = 0.0 if sens > 0 else PI
+        auto.position.z = 60 * sens
+        pieton.position = Vector3(0, 0, 18 * sens)
+        bus.speed = 6.0
+        var cible: float = 18.0 - 2.8 - .35 - trafic.reglages.distance_securite
+        var angle := 0.0
+        minibus.afficher_loin(false)
+        angle = minibus.actif._angle
+        for pas in 300:
+            minibus.afficher_loin(pas >= 30 and pas < 240)
+            trafic.tick(1.0 / 60, Vector3.ZERO, [pieton], self, 720)
+            var avance: float = bus.position.z * sens
+            if avance > cible + .001 or not is_equal_approx(minibus.actif._phare.emission_energy_multiplier, 5.0):
+                return false
+            var attendu := fmod(angle + avance / float(minibus.actif._rayon), TAU)
+            if absf(angle_difference(attendu, minibus.actif._angle)) > .001:
+                return false
+        if absf(bus.position.z * sens - cible) > .01 or bus.speed > .01:
+            return false
+        if not is_equal_approx(minibus.actif._stop.emission_energy_multiplier, 2.2):
+            return false
+        print("MINIBUS_ARRET_OK ", sens, " ", bus.position.z)
     trafic.free()
     print("GABARITS_OK")
     return true

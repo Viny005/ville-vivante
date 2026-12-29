@@ -416,3 +416,16 @@ sont photographiés à cadrage identique dans Godot 4.8 Compatibility,
 à 10 m devant le véhicule et 2,4 m de hauteur, dégâts avant à 0,9.
 Le banc impose chaque modèle pour comparer le pare-brise et la tôle.
 Il vérifie ensuite le retour aux pixels initiaux après réparation.
+
+### Arrêt du minibus en mouvement dans le banc local
+
+Avec `python tools/vehicules/circulation.py`, le banc monte les deux GLB livrés
+et leur conducteur sur le premier corps du trafic, avec la boîte du minibus.
+Il démarre à 6 m/s devant un piéton immobile à 18 m. Le piéton sans collision
+permet d’isoler le freinage anticipé. Sur 300 pas de 1/60 s par sens, le banc
+commande la vue éloignée au pas 30 puis la vue proche au pas 240. Il vérifie
+la rotation selon la distance parcourue, les phares de nuit et les stops à l’arrêt.
+
+Godot 4.8 a mesuré 12,85 m dans les deux sens, soit 18 m moins le demi-gabarit
+de 2,80 m, les 35 cm du piéton et la marge de 2 m. Le montage est propre
+au banc. La sélection du minibus dans la flotte F2 reste à intégrer.

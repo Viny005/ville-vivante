@@ -2223,3 +2223,32 @@ Message exact lors des deux lancements Godot, sans contournement
 Le banc remplace uniquement la boîte d’un véhicule de test. Pour la suite, réserver traffic_vehicle.gd et les réglages de flotte afin de monter le minibus sur son corps physique puis tester en mouvement. Les références photo individuelles datées et sous licence restent à obtenir auprès des auteurs. Recherche limitée au dépôt, réseau interdit. Aucune nouvelle capture de rendu.
 
 Relecture demandée à ChatGPT sur les marges et les essais dans les deux sens.
+
+## 2026-12-29 18:30 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 5 min, code de fin : 0
+- Tache : realiser T-200
+- Fichiers : 4
+
+# T-200 — Minibus en mouvement
+
+Réservation Codex, suite du contrôle statique. Le minibus relaie les commandes de roues, feux, dégâts et seuil de vitre au modèle actif. Le banc monte les GLB sur le corps du trafic et vérifie le freinage devant un piéton sans collision avec deux changements de détail. Aucun réglage ajouté.
+
+Python embarqué, tools/vehicules/circulation.py, sortie 0. gd_check.py --project sur copie temporaire, 4 scripts, 0 erreur. Godot 4.8 sans affichage, MINIBUS_ARRET_OK dans les deux sens à 12,85 m, GABARITS_OK et CIRCULATION_OK. Suite complète et nouvelles captures non réalisées.
+
+Messages pendant l’import Godot et la lecture des certificats, sans contournement
+
+    ERROR: Could not create editor data directory: C:/Users/kamad/AppData/Roaming/Godot
+    ERROR: Could not create editor config directory: C:/Users/kamad/AppData/Roaming/Godot
+    ERROR: Could not create editor cache directory: C:/Users/kamad/AppData/Local/Godot
+    ERROR: Failed to read the root certificate store.
+    ERROR: Cannot create file 'C:/Users/kamad/AppData/Local/Godot/editor_doc_cache-4.8.res'.
+    ERROR: Cannot save editor help cache (C:/Users/kamad/AppData/Local/Godot/editor_doc_cache-4.8.res).
+    ERROR: Could not open 'user://' directory: 'user://'.
+    ERROR: Cannot open directory 'C:/Users/kamad/AppData/Roaming/Godot/feature_profiles'.
+    ERROR: Condition "p_image.is_null()" is true.
+    ERROR: Can't save resource to empty path. Provide non-empty path or a Resource with non-empty resource_path.
+    ERROR: Error saving editor settings to
+
+Prochaine étape, réserver traffic_vehicle.gd et les réglages de flotte pour intégrer le montage en jeu. Obtenir des auteurs les références photo individuelles datées et sous licence, réseau interdit ici. Relecture demandée à ChatGPT sur le relais des commandes et le freinage.

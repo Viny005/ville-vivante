@@ -72,6 +72,8 @@ def verifier(projet, pr59, loin, correctif=False, motos=False, captures=False):
         script.write_text(code, encoding="utf8")
     else:
         fichiers.append("vehicules_loin/minibus.gd")
+        if not pr59:
+            fichiers.extend(["modeles/vehicules/car.glb", "modeles/vehicules/car_loin.glb"])
         for nom in fichiers:
             (projet / nom).parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(source / nom, projet / nom)
@@ -103,6 +105,7 @@ def verifier(projet, pr59, loin, correctif=False, motos=False, captures=False):
         godot(projet, "--headless", "--import", "--quit-after", "1000")
     subprocess.run([sys.executable, ".agent/skills/godot-gdscript/scripts/gd_check.py",
                     "--project", str(projet), "--no-import",
+                    *([] if loin else [str(projet / "vehicules_loin/minibus.gd")]),
                     *(str(projet / nom) for nom in ("traffic.gd", "vehicule_realiste.gd", "circulation.gd"))],
                    cwd=RACINE, check=True, timeout=160)
     affichage = ["--resolution", "1280x720"] if captures else ["--headless"]
