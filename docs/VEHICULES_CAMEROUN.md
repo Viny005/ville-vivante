@@ -296,3 +296,21 @@ des triangles des GLB confirme les trois valeurs proches. La caméra reste
 fixe pour isoler le coût du maillage. Le banc charge directement les GLB
 et les figures .res sans conducteur, personnalisation ni trafic. Il ne
 déclenche pas la transition automatique en jeu.
+
+### Circulation des motos 125 de T-219
+
+Depuis la racine, avec GODOT défini, lancer `python tools/vehicules/circulation.py --motos`.
+Le banc extrait les sources de `7fac51b` et leurs GLB et figures sans les fichiers
+d’import de l’éditeur. Il applique le correctif local de freinage à la copie
+temporaire. Ce résultat ne valide donc pas la révision brute.
+
+Avec deux motos vers le nord et 50 % de motos particulières, après 30 pas à
+60 Hz, Godot 4.8 a relevé 1,1 m/s pour la moto-taxi et 1,265 m/s pour la
+particulière. Aux distances 6, 15, 25, 22, 21, 13 et 12 m, les conducteurs
+restent visibles. Seule la moto-taxi transporte un client, visible à chaque
+étape. La figure remplace les pièces de 15 à 13 m sur ce trajet aller-retour.
+À 25 m, le banc vérifie la présence de la texture de plaque et la rotation des
+roues. Deux impacts arrière coupent les stops sans éteindre le phare. Au retour
+à 12 m, la réparation efface les dégâts et rétablit les stops à 2,2.
+Résultat sans affichage `CIRCULATION_OK`. La visibilité des nœuds ne garantit
+ni la lisibilité de la plaque ni la bonne posture des occupants à l’écran.

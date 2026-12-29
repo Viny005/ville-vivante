@@ -11,9 +11,10 @@ from pathlib import Path
 
 from familles import ICI, RACINE, godot
 from comparer import PR, FLOTTE
+from motos import MOTOS
 
 
-def verifier(projet, pr59, loin, correctif=False):
+def verifier(projet, pr59, loin, correctif=False, motos=False):
     source = RACINE / "prototypes/ville_3d"
     (projet / "project.godot").write_text("config_version=5\n")
     shutil.copyfile(ICI / "circulation.gd", projet / "circulation.gd")
@@ -33,8 +34,12 @@ def verifier(projet, pr59, loin, correctif=False):
             "modeles/personnages/passante_sandrine.glb", "modeles/personnages/passant_armand.glb",
             "modeles/vehicules/citadine.glb", "modeles/vehicules/monospace.glb",
         ])
+        if motos:
+            fichiers.extend([*(f"modeles/motos/moto_{genre}_125.{ext}" for genre in ("taxi", "route") for ext in ("res", "glb")), "modeles/personnages/rodrigue_bendskineur.glb",
+                             "modeles/personnages/passant_joel.glb", "modeles/personnages/passante_estelle.glb",
+                             "modeles/personnages/passante_nadine.glb"])
         archive = projet / "sources.tar"
-        subprocess.run(["git", "archive", "-o", str(archive), PR + ":prototypes/ville_3d",
+        subprocess.run(["git", "archive", "-o", str(archive), (MOTOS if motos else PR) + ":prototypes/ville_3d",
                         *fichiers], cwd=RACINE, check=True, env=dict(os.environ, GIT_NO_LAZY_FETCH="1"))
         with tarfile.open(archive) as contenu:
             contenu.extractall(projet, filter="data")
@@ -47,7 +52,7 @@ def verifier(projet, pr59, loin, correctif=False):
             code = code.replace(ligne, f'static var {constante} := ImageTexture.create_from_image('
                                        f'Image.load_from_file("{chemin}"))')
         if correctif:
-            # Transposer le freinage local dans la copie de bfedfbf uniquement.
+            # Transposer le freinage local dans la copie temporaire uniquement.
             trafic = projet / "traffic.gd"
             for cible, avant, apres in [
                 (script, "var _nuit := false", "var _nuit := false\nvar _freinage := false"),
@@ -100,7 +105,7 @@ def verifier(projet, pr59, loin, correctif=False):
                     *(str(projet / nom) for nom in ("traffic.gd", "vehicule_realiste.gd", "circulation.gd"))],
                    cwd=RACINE, check=True, timeout=160)
     godot(projet, "--headless", "--quit-after", "180", "--fixed-fps", "60",
-          "--script", "res://circulation.gd", "--", "loin" if loin else "pr59" if pr59 else "local")
+          "--script", "res://circulation.gd", "--", "motos" if motos else "loin" if loin else "pr59" if pr59 else "local")
     journal = (projet / "banc.log").read_text(encoding="utf8")
     if "SCRIPT ERROR:" in journal or "Animation not found:" in journal or "CIRCULATION_OK" not in journal:
         raise RuntimeError("Contrôle de circulation incomplet")
@@ -112,7 +117,8 @@ if __name__ == "__main__":
     modes.add_argument("--loin", action="store_true", help="Tester le trafic et les figures de bfedfbf")
     modes.add_argument("--correctif", action="store_true", help="Comme --loin avec le freinage local")
     modes.add_argument("--pr59", action="store_true", help="Tester les quatre GLB de bfedfbf")
+    modes.add_argument("--motos", action="store_true", help="Tester les 125 de T-219 avec le freinage local")
     args = parser.parse_args()
     with tempfile.TemporaryDirectory(dir=ICI) as tmp:
-        verifier(Path(tmp), args.pr59, args.loin or args.correctif, args.correctif)
+        verifier(Path(tmp), args.pr59, args.loin or args.correctif or args.motos, args.correctif or args.motos, args.motos)
 

@@ -1,11 +1,15 @@
 extends SceneTree
 
 const Trafic = preload("res://traffic.gd")
+var motos := "motos" in OS.get_cmdline_user_args()
 var scenes: Array[PackedScene] = []
 
 
 func preparer_modeles() -> bool:
-    for dossier in ["res://modeles/vehicules/", "res://modeles/personnages/"]:
+    var dossiers := ["res://modeles/vehicules/", "res://modeles/personnages/"]
+    if motos:
+        dossiers.append("res://modeles/motos/")
+    for dossier in dossiers:
         for fichier in DirAccess.get_files_at(dossier):
             var chemin: String = dossier + fichier
             if not fichier.ends_with(".glb") or ResourceLoader.exists(chemin):
@@ -47,8 +51,11 @@ func tester() -> void:
     var trafic := Trafic.new()
     root.add_child(trafic)
     var modeles := ["taxi", "berline"]
-    var loin := "loin" in OS.get_cmdline_user_args()
-    if loin or "pr59" in OS.get_cmdline_user_args():
+    var loin := motos or "loin" in OS.get_cmdline_user_args()
+    if motos:
+        modeles = ["moto_taxi_125", "moto_route_125"]
+        trafic.motos_particulieres = .5
+    elif loin or "pr59" in OS.get_cmdline_user_args():
         modeles.append_array(["citadine", "monospace"])
     trafic.reglages.flotte.resize(modeles.size())
     if loin:
@@ -56,6 +63,11 @@ func tester() -> void:
             quit(1)
             return
         for i in modeles.size():
+            if motos:
+                trafic.reglages.flotte[i].modele = "moto_taxi"
+                trafic.reglages.flotte[i].sens = "nord"
+                trafic.reglages.flotte[i].taxi = false
+                continue
             trafic.reglages.flotte[i].modele = "voiture" if i < 2 else modeles[i]
             trafic.reglages.flotte[i].taxi = i == 0
     trafic.setup()
@@ -94,7 +106,7 @@ func verifier(trafic: Node3D, voiture: CharacterBody3D) -> bool:
             return false
         if vue._phare.emission_energy_multiplier != (5.0 if nuit else 0.0):
             return false
-    if "loin" in OS.get_cmdline_user_args():
+    if motos or "loin" in OS.get_cmdline_user_args():
         return verifier_distance(voiture, vue)
     voiture.montrer_detail(false)
     if vue.visible or voiture.plate_labels.size() != 2:
@@ -128,7 +140,11 @@ func verifier_distance(voiture: CharacterBody3D, vue: Node3D) -> bool:
         figure.actualiser()
         print(distance, " m ", figure.entiere, " ", figure.figes, " ", figure._corps.get_shader_parameter("feux"))
         var assemble := distance > 12
-        var fige := distance > 21
+        var fige := not motos and distance > 21
+        if motos:
+            var client: bool = voiture.aspect.modele == "moto_taxi_125"
+            if (vue.passager != null) != client or (client and not vue.passager.is_visible_in_tree()):
+                return false
         if figure.entiere != assemble or vue.racine.visible == assemble:
             return false
         if figure.figes != fige or vue.conducteur.is_visible_in_tree() == fige:

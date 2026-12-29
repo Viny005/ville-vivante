@@ -2076,3 +2076,21 @@ Le message du magasin de certificats apparaît aussi en mode sans affichage. Pre
 Godot 4.8 avec --correctif, CIRCULATION_OK sur les quatre voitures, sept distances chacune, bascule des conducteurs, texture de plaque, roues, dégâts et feux. gd_check.py --no-import via Python du runtime Codex, trois scripts, zéro erreur. Les adaptations concernent la copie temporaire uniquement. Ce test sans affichage ne valide pas la lisibilité des plaques. Procédure et vitesses dans docs/VEHICULES_CAMEROUN.md.
 
 Relecture demandée à ChatGPT. Prochain pas, vérifier les motos en circulation avec leurs occupants puis intégrer le car après validation du gabarit. Les références individuelles datées et sous licence restent à obtenir des auteurs hors de ce passage sans réseau.
+
+## 2026-12-29 15:30 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 6 min, code de fin : 0
+- Tache : realiser T-200
+- Fichiers : 3
+
+# T-200 — Circulation des deux motos 125
+
+Lot réservé à Codex. La relecture demandait le contrôle des occupants en circulation.
+Ajout de --motos au banc et documentation des résultats. Aucun réglage de jeu ajouté.
+
+Premier gd_check en échec sur le type de client, corrigé. Premier essai moteur en échec sur les chemins .scn du cache éditeur. Extraction limitée aux GLB et figures .res des motos. Python du runtime Codex, gd_check.py --no-import réussi sur trois scripts. Godot 4.8 sans affichage, CIRCULATION_OK sur les deux motos de 7fac51b avec le correctif local dans la copie temporaire. Sept distances chacune, conducteur, client de la moto-taxi, texture de plaque, roues, impacts, feux et réparation. Pendant le lancement Godot a signalé le message suivant sans interrompre le test.
+
+    ERROR: Failed to read the root certificate store.
+
+Relecture demandée à ChatGPT. Poursuivre avec la vérification visuelle des occupants et plaques en circulation, puis le gabarit du car avant intégration. Références individuelles datées et sous licence encore manquantes hors réseau. Comparaison complète de la flotte encore ouverte.
