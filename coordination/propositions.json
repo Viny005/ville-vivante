@@ -1,0 +1,22 @@
+[
+  {
+    "titre": "Vérifier la continuité du trajet à pied et en taxi à Akwa",
+    "domaine": "documentation",
+    "pour": "devin",
+    "priorite": 1,
+    "fichiers": [
+      "docs/AKWA_CONTINUITE.md"
+    ],
+    "criteres": "À partir de docs/AKWA_TAXI.md et docs/AKWA_OBSTACLES.md, préparer trois parcours reproductibles incluant annulation, obstacle et reprise à pied. Citer les sources locales, étapes, résultat attendu et inconnues. Hors ligne, sans lancer de tests ni inventer de résultats. Coordination ChatGPT."
+  },
+  {
+    "titre": "Préparer les comparaisons visuelles des tenues et motos à Akwa",
+    "domaine": "documentation",
+    "pour": "copilot",
+    "priorite": 1,
+    "fichiers": [
+      "docs/AKWA_CAPTURES.md"
+    ],
+    "criteres": "À partir de docs/AKWA_COMMANDES.md et des scènes locales, documenter cadrage, commandes et contrôles pour les tenues par temps sec et pluie, puis la moto avec passager de près et de loin. Indiquer les preuves manquantes. Hors ligne, sans lancer de tests ni inventer de résultats. Coordination ChatGPT."
+  }
+]
