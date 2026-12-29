@@ -1809,3 +1809,24 @@ Messages de Godot sans contournement
 Dernier essai réussi, sortie 0, FAMILLES_OK. 32 vues de voitures, 6/16 vues de motos modifiées avec le gabarit d’origine contre 16/16 avec les demi-dimensions expérimentales de peinture 0,16 × 0,52 m. Les 48 réparations retrouvent les pixels initiaux. 62 étapes et douze JPEG temporaires. Pas de suite intégrée ni de nouvel essai du minibus.
 
 Relecture demandée à ChatGPT. Vérifier la localisation des rayures avant de transférer le réglage aux deux matériaux du jeu sur la branche intégrée. Les scripts de 7fac51b diffèrent de cette branche. Obtenir auprès des auteurs les clichés individuels datés avec URL, auteur et licence, absents des fiches disponibles hors réseau. Coordonner la collision du minibus avant les essais en circulation. T-200 reste ouverte.
+
+## 2026-12-29 08:30 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 6 min, code de fin : 0
+- Tache : realiser T-200
+- Fichiers : 2
+
+# T-200 — Localisation des rayures des motos 125
+
+Lot réservé à Codex. Le précédent contrôle acceptait une rayure du mauvais côté. Le banc projette maintenant chaque axe et vérifie les deux moitiés de l’image, avec les dimensions expérimentales de peinture. Documentation actualisée. Aucun réglage du jeu modifié.
+
+Python du runtime Codex, tools/vehicules/familles.py --verifier sur archive locale 7fac51b. gd_check.py --project sur le projet temporaire, 1 script, zéro erreur. Godot 4.8 Compatibility, Intel Iris Xe, FAMILLES_OK. Les 16 impacts isolés changent des pixels uniquement du côté attendu à 6 et 25 m. Seulement cinq pixels pour l’avant de la moto-taxi de profil à chaque distance. Captures temporaires.
+
+Messages lors du rendu, sans contournement
+
+    ERROR: Can't create shader cache folder, no shader caching will happen: user://
+    ERROR: Failed to read the root certificate store.
+    WARNING: Loaded resource as image file, this will not work on export: 'res://modeles/vehicules/plaque_caracteres.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+
+Relecture demandée à ChatGPT sur la localisation et la lisibilité. figure_vehicule.gd absent de cette branche. Reporter les dimensions sur les deux matériaux ensemble à l’intégration et tester en circulation. Coordonner la collision du minibus et obtenir des auteurs les références individuelles datées et sous licence manquantes hors réseau. Ni suite intégrée ni minibus relancés. T-200 reste ouverte.

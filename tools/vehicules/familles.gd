@@ -59,6 +59,36 @@ func rendu() -> PackedByteArray:
     return root.get_texture().get_image().get_data()
 
 
+func localiser_rayures(nom: String, matiere: ShaderMaterial, cible: Vector3, distance: float) -> void:
+    # L'axe testé est horizontal dans l'image, même en perspective.
+    var taille := root.get_texture().get_image().get_size()
+    for axe in [Vector3.BACK, Vector3.RIGHT]:
+        camera.position = cible + (axe.cross(Vector3.UP) + Vector3.UP * 0.3).normalized() * distance
+        camera.look_at(cible)
+        var intact := (await rendu()).to_int32_array()
+        if intact.size() != taille.x * taille.y:
+            verifier(false, nom, "format de capture inattendu")
+            return
+        for signe in [1, -1]:
+            var i := (0 if axe == Vector3.BACK else 2) + (0 if signe == 1 else 1)
+            var zones := Vector4.ZERO
+            zones[i] = 1.0
+            matiere.set_shader_parameter("zones", zones)
+            var impact := (await rendu()).to_int32_array()
+            matiere.set_shader_parameter("zones", Vector4.ZERO)
+            var droite := camera.unproject_position(cible + axe * signe).x > taille.x * 0.5
+            var total := 0
+            var inverses := 0
+            for p in intact.size():
+                if intact[p] != impact[p]:
+                    total += 1
+                    if (p % taille.x >= taille.x * 0.5) != droite:
+                        inverses += 1
+            var point := "%s à %s m" % [Figure.ZONES[i], distance]
+            print("POSITION ", nom, " ", point, " pixels=", total, " inversés=", inverses)
+            verifier(total > 0 and inverses == 0, nom, "localisation " + point)
+
+
 func verifier_rayures(nom: String, pres: Node3D, corps: ShaderMaterial, cible: Vector3, distance: float) -> void:
     var peintes: Array[MeshInstance3D] = []
     var couche := ShaderMaterial.new()
@@ -100,6 +130,9 @@ func verifier_rayures(nom: String, pres: Node3D, corps: ShaderMaterial, cible: V
         matiere.set_shader_parameter("demi", demi)
     if moto:
         verifier(visibles > 0, nom, "aucune rayure avec le gabarit de collision")
+        matiere.set_shader_parameter("demi", Vector2(0.16, 0.52))
+        await localiser_rayures(nom, matiere, cible, distance)
+        matiere.set_shader_parameter("demi", demi)
     for piece in peintes:
         piece.material_overlay = null
 
