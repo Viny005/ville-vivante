@@ -102,6 +102,38 @@ func localiser_rayures(nom: String, matiere: ShaderMaterial, cible: Vector3, dis
     return comptes
 
 
+func verifier_flancs(nom: String, corps: ShaderMaterial, cible: Vector3, distance: float) -> void:
+    for sens in [1, -1]:
+        for cote in [1, -1]:
+            camera.position = cible + Vector3(cote, 0.3, sens).normalized() * distance
+            camera.look_at(cible)
+            var intact := (await rendu()).to_int32_array()
+            var zone := 2 if cote == 1 else 3
+            var choc := Vector4.ZERO
+            choc[zone] = 1.0
+            var point := "%s %s" % [Figure.ZONES[zone], "avant" if sens == 1 else "arrière"]
+            for variante in [false, true]:
+                corps.set_shader_parameter("demi", Vector2(0.10, 0.26) if variante else Vector2(0.16, 0.36))
+                corps.set_shader_parameter("usure_diffuse", 0.45 if variante else 0.0)
+                corps.set_shader_parameter("zones", choc)
+                var impact := (await rendu()).to_int32_array()
+                corps.set_shader_parameter("zones", Vector4.ZERO)
+                var total := 0
+                var contrastes := 0
+                for p in intact.size():
+                    if intact[p] != impact[p]:
+                        total += 1
+                        for bit in [0, 8, 16]:
+                            if absi(((intact[p] >> bit) & 255) - ((impact[p] >> bit) & 255)) >= 16:
+                                contrastes += 1
+                                break
+                print("OBLIQUE ", point, " variante=", variante, " pixels=", total, " contrastés=", contrastes)
+                verifier((await rendu()).to_int32_array() == intact, nom, "restauration " + point)
+                if variante:
+                    verifier(total > 0, nom, "flanc invisible " + point)
+            corps.set_shader_parameter("usure_diffuse", 0.0)
+
+
 func verifier_rayures(nom: String, pres: Node3D, corps: ShaderMaterial, cible: Vector3, distance: float) -> void:
     var peintes: Array[MeshInstance3D] = []
     var couche := ShaderMaterial.new()
@@ -177,6 +209,7 @@ func verifier_rayures(nom: String, pres: Node3D, corps: ShaderMaterial, cible: V
                     if noir[p] != blanc[p]:
                         couverture += 1
                 print("PEINTURE_FACE pixels=", couverture)
+                await verifier_flancs(nom, corps, cible, distance)
             for i in ajuste.size():
                 var expose := pres.visible or i < 2 or couverture > 0
                 verifier(ajuste[i] >= initial[i] and (not expose or ajuste[i] > 0), nom, "champ fixe " + Figure.ZONES[i])

@@ -1895,3 +1895,24 @@ Messages du moteur pendant les essais, sans contournement
     WARNING: Loaded resource as image file, this will not work on export: 'res://modeles/vehicules/plaque_caracteres.png'. Instead, import the image file as an Image resource and load it normally as a resource.
 
 Relecture demandée à ChatGPT sur le contrôle de couverture. Tester ensuite les flancs de trois quarts. Shader distant et figure_vehicule.gd absents de cette branche, aucun changement dans le jeu. Intégration, circulation, collision du minibus et références individuelles datées sous licence à obtenir auprès des auteurs restent ouvertes. Ni suite intégrée ni minibus relancés.
+
+## 2026-12-29 12:00 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 9 min, code de fin : 0
+- Tache : realiser T-200
+- Fichiers : 3
+
+# T-200 — Moto-taxi de trois quarts
+
+Lot réservé à Codex. La vue de face masquait la peinture à 25 m. Le banc compare maintenant huit rendus endommagés aux témoins intacts et contrôle chaque réparation. Mesures dans docs/VEHICULES_CAMEROUN.md. Aucun réglage de jeu ajouté.
+
+Python du runtime Codex, tools/vehicules/familles.py --verifier, archive locale 7fac51b. Premier essai incomplet après les deux vues avant (RuntimeError: Contrôle incomplet). Plafond porté de 1 600 à 3 200 images, délai inchangé de 160 s. Second essai Godot 4.8 Compatibility réussi, FAMILLES_OK, sortie Python 0, six familles et douze captures temporaires. gd_check.py --project sur la copie temporaire, un fichier, zéro erreur aux deux passages. Variante à 25 m, 16 pixels modifiés par côté à l’avant et 5 à l’arrière. Témoin, un seul pixel sur les quatre vues réunies.
+
+Messages pendant le rendu, sans contournement
+
+    ERROR: Can't create shader cache folder, no shader caching will happen: user://
+    ERROR: Failed to read the root certificate store.
+    WARNING: Loaded resource as image file, this will not work on export: 'res://modeles/vehicules/plaque_caracteres.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+
+Relecture demandée à ChatGPT sur les mesures et la restauration. Le shader distant et figure_vehicule.gd manquent sur la branche. Essai isolé, sans modification du jeu. Vérifier ensuite la transition en circulation sur la branche intégrée, coordonner la collision du minibus et obtenir des auteurs les références photo individuelles datées et sous licence manquantes hors réseau. Minibus et suite intégrée non relancés.

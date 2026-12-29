@@ -198,7 +198,18 @@ Dans le même banc, les lignes `ESSAI` précèdent la deuxième série de chaque
 | Taxi à 6 m | 31 / 15 | 93 / 78 | 2 / 2 | 3 / 3 |
 | Taxi à 25 m | 14 / 2 | 16 / 5 | 0 / 0 | 0 / 0 |
 
-À 25 m de face, passer la peinture du noir au blanc ne modifie aucun pixel (`PEINTURE_FACE`). Cette vue ne permet donc pas de juger les rayures latérales. Le banc exige une différence pour les flancs si la peinture apparaît et pour les autres impacts dans tous les cas. Il rejette toute baisse du nombre de pixels modifiés par rapport au témoin. Les dimensions et le shader modifié restent dans le projet temporaire extrait de `7fac51b`. Vérifier les flancs en trois quarts et la transition en circulation avant intégration.
+À 25 m de face, passer la peinture du noir au blanc ne modifie aucun pixel (`PEINTURE_FACE`). Cette vue ne permet donc pas de juger les rayures latérales. Le banc exige une différence pour les flancs si la peinture apparaît et pour les autres impacts dans tous les cas. Il rejette toute baisse du nombre de pixels modifiés par rapport au témoin. Les dimensions et le shader modifié restent dans le projet temporaire extrait de `7fac51b`.
+
+Les vues de trois quarts à 25 m et 70° montrent une différence sur les quatre flancs observés. Chaque ligne OBLIQUE compare une rayure isolée à la peinture intacte, puis le banc exige une restauration exacte. Il exige au moins un pixel modifié par vue pour la variante. Le second nombre donne les pixels dont au moins un canal RVB varie de 16 niveaux ou plus.
+
+| Vue | Témoin | Variante |
+| --- | ---: | ---: |
+| Avant droit | 1 / 0 | 16 / 6 |
+| Avant gauche | 0 / 0 | 16 / 3 |
+| Arrière droit | 0 / 0 | 5 / 2 |
+| Arrière gauche | 0 / 0 | 5 / 3 |
+
+À l’arrière, seuls deux à trois pixels franchissent le seuil de contraste. Vérifier la lisibilité en mouvement et la transition entre les deux modèles avant intégration.
 
 ## Reste à faire
 
