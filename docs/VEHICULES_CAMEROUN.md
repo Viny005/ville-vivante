@@ -260,3 +260,24 @@ arrière. Au retour, il vérifie les stops avant et après réparation.
 Essai du 29 décembre 2026 non validé. Godot 4.8 a dépassé 160 secondes à
 l’import avant le scénario. Ce contrôle sans affichage ne juge pas la
 lisibilité des plaques. Le mode local reste utilisable indépendamment.
+
+### Coût des motos 125 de T-219
+
+Le 29 décembre 2026, `python tools/vehicules/motos.py` a comparé chaque
+125 de `7fac51b` à la seule moto de `ece8d4b`, utilisée pour les deux rôles.
+Godot 4.8, OpenGL Compatibility, 1 600 × 900. Chaque lien ouvre la capture
+du moteur. Les nombres indiquent les appels de dessin puis les primitives
+visibles, identiques sur les cinq dernières images de chaque série de dix.
+
+| Moto | Modèle proche | Modèle éloigné |
+| --- | ---: | ---: |
+| Ancienne moto-taxi | [45 / 67 066](visuels/vehicules-cameroun/moto-base-pres.jpg) | [2 / 15 652](visuels/vehicules-cameroun/moto-base-loin.jpg) |
+| Moto-taxi 125 | [68 / 83 906](visuels/vehicules-cameroun/moto-taxi-pres.jpg) | [2 / 19 138](visuels/vehicules-cameroun/moto-taxi-loin.jpg) |
+| Routière 125 | [64 / 72 026](visuels/vehicules-cameroun/moto-route-pres.jpg) | [2 / 17 446](visuels/vehicules-cameroun/moto-route-loin.jpg) |
+
+Les deux 125 coûtent davantage de près. De loin, elles conservent deux
+appels malgré la hausse du nombre de triangles. Le comptage indépendant
+des triangles des GLB confirme les trois valeurs proches. La caméra reste
+fixe pour isoler le coût du maillage. Le banc charge directement les GLB
+et les figures .res sans conducteur, personnalisation ni trafic. Il ne
+déclenche pas la transition automatique en jeu.

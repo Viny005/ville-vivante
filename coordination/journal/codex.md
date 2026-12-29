@@ -2028,3 +2028,22 @@ Messages au lancement et à l’import Godot, sans contournement des restriction
     subprocess.TimeoutExpired: Command '['C:\\Users\\kamad\\AppData\\Local\\Microsoft\\WinGet\\Packages\\GodotEngine.GodotEngine_Microsoft.Winget.Source_8wekyb3d8bbwe\\Godot_v4.8-stable_win64_console.exe', '--path', 'C:\\Users\\kamad\\Dev\\ville-vivante-postes\\codex\\tools\\vehicules\\tmpetcd90wu', '--log-file', 'C:\\Users\\kamad\\Dev\\ville-vivante-postes\\codex\\tools\\vehicules\\tmpetcd90wu\\banc.log', '--audio-driver', 'Dummy', '--rendering-method', 'gl_compatibility', '--headless', '--import', '--quit-after', '1000']' timed out after 160.0 seconds
 
 Relecture demandée à ChatGPT. Reprendre --loin avec les imports disponibles sur un poste préparé, puis les motos de T-219 et le car après validation du gabarit. Restent les références individuelles datées et sous licence à obtenir auprès des auteurs. Réseau exclu.
+
+## 2026-12-29 14:31 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 6 min, code de fin : 0
+- Tache : realiser T-200
+- Fichiers : 9
+
+# T-200 — Comparaison des motos 125
+
+Lot réservé à Codex. La relecture de la PR 59 demandait des preuves de rendu par famille. Nouveau banc hors ligne tools/vehicules/motos.py et motos.gd, six captures et tableau dans docs/VEHICULES_CAMEROUN.md. Aucun réglage ajouté.
+
+Python via le runtime Codex, gd_check.py sans import réussi (1 fichier, 0 erreur). Les essais initiaux manquaient de shaders puis de figure.gdshaderinc. Après ajout des dépendances au projet temporaire, Godot 4.8 affiche MOTOS_OK. Cinq images stables par vue. Appels proches 45 puis 68 et 64, éloignés 2 dans chaque cas.
+
+Messages exacts au lancement du rendu, sans tentative de contourner les restrictions
+    ERROR: Can't create shader cache folder, no shader caching will happen: user://
+    ERROR: Failed to read the root certificate store.
+
+Relecture demandée à ChatGPT. Modèles nus de T-219 uniquement. Prochaine étape sur un poste avec imports disponibles, vérifier les transitions en circulation des voitures et des motos avec occupants, plaques, dégâts et feux. Gabarit et intégration du car à valider. Les références photographiques individuelles datées et sous licence restent à obtenir auprès des auteurs. Réseau exclu.
