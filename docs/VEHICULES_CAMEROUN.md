@@ -18,6 +18,25 @@ Depuis la racine, avec les deux révisions disponibles localement et GODOT défi
 
 Godot 4.8 stable, Compatibility OpenGL 3.3, Intel Iris Xe, 1 600 × 900, pas fixe 60 Hz. Scène statique, caméra (7, 6, 12) vers (0, 0,8, 0), champ vertical 42°, sans ombres. Les compteurs visibles du viewport sont identiques sur les images 11 à 15 et les primitives concordent avec le comptage Python. Capture à la dernière image. Chargement direct des GLB sans ville, conducteur, habillage dynamique ni changement de niveau de détail.
 
+## Six modèles de près et de loin
+
+Captures Godot 4.8 de la révision locale `7fac51b` (T-219), qui contient aussi les voitures de T-200. Chaque lien ouvre le JPEG original de 1 600 × 900.
+
+| Modèle | GLB détaillé, avant à 6 m | Maillage éloigné, arrière à 25 m |
+|---|---|---|
+| berline | [Avant](visuels/vehicules-cameroun/controle-berline-pres.jpg) | [Arrière](visuels/vehicules-cameroun/controle-berline-loin.jpg) |
+| taxi | [Avant](visuels/vehicules-cameroun/controle-taxi-pres.jpg) | [Arrière](visuels/vehicules-cameroun/controle-taxi-loin.jpg) |
+| citadine | [Avant](visuels/vehicules-cameroun/controle-citadine-pres.jpg) | [Arrière](visuels/vehicules-cameroun/controle-citadine-loin.jpg) |
+| monospace | [Avant](visuels/vehicules-cameroun/controle-monospace-pres.jpg) | [Arrière](visuels/vehicules-cameroun/controle-monospace-loin.jpg) |
+| moto_route_125 | [Avant](visuels/vehicules-cameroun/controle-moto_route_125-pres.jpg) | [Arrière](visuels/vehicules-cameroun/controle-moto_route_125-loin.jpg) |
+| moto_taxi_125 | [Avant](visuels/vehicules-cameroun/controle-moto_taxi_125-pres.jpg) | [Arrière](visuels/vehicules-cameroun/controle-moto_taxi_125-loin.jpg) |
+
+Pour reproduire ces vues depuis la racine, lancer `python tools/vehicules/familles.py` avec Python 3.12, GODOT et la révision en local. Le script extrait les ressources dans un projet temporaire, vérifie le GDScript et charge directement les GLB et les figures .res en mode Compatibility. Le champ de vision se resserre à 25 m pour examiner les détails.
+
+Les six modèles possèdent les matières de plaque et de feux de près et les attributs de peinture, plaque, stop et phare de loin. Les quatre voitures conservent les quatre déformations nommées aux deux distances. Les deux motos n’ont aucune forme de déformation. Le contrôle porte sur les données disponibles, sans simuler un choc.
+
+Le banc applique la plaque fictive VV 0200 et allume les feux. Il utilise les poses fixes du conducteur et du client de la moto-taxi aux deux distances. Les vues ne permettent donc pas de juger les animations, le contact des mains avec le guidon, le passage automatique entre modèles ni le comportement en circulation. Le chargement direct de l’atlas PNG est réservé à cet outil local.
+
 ## Fait : le taxi
 
 ![Taxi, avant](visuels/vehicules-cameroun/taxi-akwa-avant.jpg)

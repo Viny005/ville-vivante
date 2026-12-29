@@ -1456,3 +1456,35 @@ Incidents locaux relevés sans élévation de droits ni nouvelle tentative rése
   ERROR: Can't create shader cache folder, no shader caching will happen: user://
 
 Relecture indépendante demandée à ChatGPT sur le protocole et les captures. Continuer sur la PR 59 avec T-219 (#62). Retrouver les références photo individuelles datées et licenciées, complèter le car, contrôler la berline et les motos, puis toutes les familles de près et de loin avec plaques, occupants, dégâts et feux. Objet local manquant pour le taxi éloigné de base cd4f331a7b6a9241fb044d7577f346d401290052. Relancer la suite sur l’intégration complète.
+
+## 2026-12-29 01:31 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 12 min, code de fin : 0
+- Tache : realiser T-200
+- Fichiers : 15
+
+# T-200 — véhicules de Douala
+
+Lot réservé prioritaire. La relecture de la PR 59 demandait des preuves par famille. Le nouveau banc hors ligne et la fiche documentent les quatre voitures et les deux motos 125 présentes ensemble dans 7fac51b. Aucun changement de jeu ou de réglage F2.
+
+- Lecture Python des GLB, quatre formes de dégâts par voiture, aucune sur les motos.
+- Import Godot 4.8 sans affichage en échec sur passant_armand.glb, arrêté à la limite prévue. Message final exact : timed out after 160.0 seconds
+- Banc indépendant sans éditeur, Python 3.12.14, gd_check.py --project sur le projet temporaire avec --no-import, 1 script, 0 erreur. Godot 4.8 Compatibility Intel Iris Xe, FAMILLES_OK, six modèles sans échec. Douze JPEG décodés en 1600 × 900 et planche examinée. L’atlas PNG lu directement déclenche un avertissement pour l’export.
+- Aucune suite complète, animation, circulation, bascule automatique, collision ni commande F2 vérifiée. Le banc place les occupants figés et règle les matériaux directement.
+
+Messages locaux à l’import de l’éditeur, sans élévation ni nouvelle tentative d’import
+    ERROR: Could not create editor data directory: C:/Users/kamad/AppData/Roaming/Godot
+    ERROR: Could not create editor config directory: C:/Users/kamad/AppData/Roaming/Godot
+    ERROR: Could not create editor cache directory: C:/Users/kamad/AppData/Local/Godot
+    ERROR: Cannot open directory 'C:/Users/kamad/AppData/Roaming/Godot/feature_profiles'.
+    ERROR: Could not open 'user://' directory: 'user://'.
+    ERROR: Cannot create file 'C:/Users/kamad/AppData/Local/Godot/editor_doc_cache-4.8.res'.
+    ERROR: Cannot save editor help cache (C:/Users/kamad/AppData/Local/Godot/editor_doc_cache-4.8.res).
+    ERROR: Condition "p_image.is_null()" is true.
+
+Au démarrage et au rendu
+    ERROR: Failed to read the root certificate store.
+    ERROR: Can't create shader cache folder, no shader caching will happen: user://
+
+Relecture demandée à ChatGPT sur les douze vues et les contrôles. Retrouver les URL individuelles, auteurs, dates et licences des photos avec les auteurs des lots. Ces données manquent hors ligne. Créer le car original à partir de références vérifiées. Sur la branche intégrant les PR 59 et 62, tester en circulation les occupants, les dégâts et les feux aux deux distances, puis la suite complète. La branche locale de contrôle ne contient pas cette intégration.

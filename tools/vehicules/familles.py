@@ -1,0 +1,51 @@
+"""Contrôle hors ligne des véhicules de T-200 et T-219, depuis la racine."""
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import tarfile
+import tempfile
+
+ICI = Path(__file__).resolve().parent
+RACINE = ICI.parents[1]
+REV = "7fac51b8837201761258fd346ab5461734fcea37"
+FICHIERS = [
+    "gabarits.gd", "vehicules_loin", "modeles/motos", "modeles/vehicules",
+]
+
+
+def godot(projet, *options):
+    subprocess.run([os.environ["GODOT"], "--path", str(projet),
+                    "--log-file", str(projet / "banc.log"), "--audio-driver", "Dummy",
+                    "--rendering-method", "gl_compatibility", *options],
+                   check=True, timeout=160)
+
+
+def verifier(projet):
+    archive = projet / "sources.tar"
+    subprocess.run(["git", "archive", "-o", str(archive),
+                    REV + ":prototypes/ville_3d", *FICHIERS], check=True,
+                   cwd=RACINE, env=dict(os.environ, GIT_NO_LAZY_FETCH="1"))
+    with tarfile.open(archive) as source:
+        source.extractall(projet, filter="data")
+    (projet / "project.godot").write_text("config_version=5\n")
+
+    script = projet / "familles.gd"
+    shutil.copyfile(ICI / script.name, script)
+    subprocess.run([sys.executable, ".agent/skills/godot-gdscript/scripts/gd_check.py",
+                    "--project", str(projet), str(script), "--no-import"], cwd=RACINE, check=True, timeout=160)
+    godot(projet, "--resolution", "1600x900", "--fixed-fps", "60",
+          "--quit-after", "600", "--script", "res://familles.gd")
+    if "FAMILLES_OK" not in (projet / "banc.log").read_text(encoding="utf8"):
+        raise RuntimeError("Contrôle incomplet")
+    images = list(projet.glob("controle-*.jpg"))
+    if len(images) != 12:
+        raise RuntimeError("Captures manquantes")
+    for image in images:
+        shutil.copyfile(image, RACINE / "docs/visuels/vehicules-cameroun" / image.name)
+
+
+if __name__ == "__main__":
+    with tempfile.TemporaryDirectory(dir=ICI) as tmp:
+        verifier(Path(tmp))

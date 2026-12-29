@@ -1,0 +1,130 @@
+extends SceneTree
+
+const Gabarits = preload("res://gabarits.gd")
+const FAMILLES := ["berline", "taxi", "citadine", "monospace", "moto_route_125", "moto_taxi_125"]
+var camera := Camera3D.new()
+var erreurs := 0
+
+
+func _initialize() -> void:
+    call_deferred("tester")
+
+
+func verifier(ok: bool, nom: String, point: String) -> void:
+    if not ok:
+        erreurs += 1
+        push_error(nom + " " + point)
+
+
+func tester() -> void:
+    root.add_child(camera)
+    var soleil := DirectionalLight3D.new()
+    root.add_child(soleil)
+    soleil.rotation_degrees = Vector3(-45, 37, 0)
+    var fond := Environment.new()
+    fond.background_mode = Environment.BG_COLOR
+    fond.background_color = Color("#515d69")
+    fond.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+    fond.ambient_light_color = Color.WHITE
+    fond.ambient_light_energy = 0.6
+    camera.environment = fond
+    for nom: String in FAMILLES:
+        await examiner(nom)
+    if erreurs == 0:
+        print("FAMILLES_OK")
+    quit(1 if erreurs else 0)
+
+
+func plaque(moto: bool) -> ImageTexture:
+    var atlas := Image.load_from_file("res://modeles/vehicules/plaque_caracteres.png")
+    atlas.convert(Image.FORMAT_RGB8)
+    var lignes := ["VV", "0200"] if moto else ["VV 0200"]
+    var image := Image.create_empty(320 if moto else 640, 280 if moto else 160, false, Image.FORMAT_RGB8)
+    image.fill(Color8(222, 96, 44))
+    for l in lignes.size():
+        var x := image.get_width() / 2 - 29 * String(lignes[l]).length()
+        for lettre in lignes[l]:
+            var rang := "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ".find(lettre)
+            if rang >= 0:
+                image.blit_rect(atlas, Rect2i(rang * 64, 0, 64, 112), Vector2i(x, 24 + l * 124))
+            x += 58
+    image.generate_mipmaps()
+    return ImageTexture.create_from_image(image)
+
+
+func examiner(nom: String) -> void:
+    var moto := nom in Gabarits.MOTOS
+    var gabarit := Gabarits.de(Gabarits.genre_du_modele(nom))
+    var chemin := "res://modeles/motos/" if moto else "res://modeles/vehicules/"
+    var doc := GLTFDocument.new()
+    var etat := GLTFState.new()
+    if doc.append_from_file(chemin + nom + ".glb", etat) != OK:
+        verifier(false, nom, "GLB")
+        return
+    var support := Node3D.new()
+    root.add_child(support)
+    var pres := doc.generate_scene(etat) as Node3D
+    support.add_child(pres)
+    var loin := MeshInstance3D.new()
+    support.add_child(loin)
+    loin.mesh = load((chemin if moto else "res://vehicules_loin/figures/") + nom + ".res")
+    var corps := loin.get_active_material(0) as ShaderMaterial
+    var texte := plaque(moto)
+    corps.set_shader_parameter("plaque", texte)
+    corps.set_shader_parameter("feux", Vector2(2.2, 5))
+    corps.set_shader_parameter("demi", Vector2(gabarit.large, gabarit.long))
+    var matieres := {}
+    var formes := {}
+    for piece: MeshInstance3D in pres.find_children("*", "MeshInstance3D", true, false):
+        var mat := piece.get_active_material(0) as StandardMaterial3D
+        matieres[mat.resource_name] = true
+        match mat.resource_name:
+            "plaque_avant", "plaque_arriere", "plaque_moto":
+                mat.albedo_texture = texte
+            "peinture", "peinture_moto":
+                if nom != "taxi":
+                    mat.albedo_color = Color("#62a7a5")
+                corps.set_shader_parameter("peinture", mat.albedo_color)
+                corps.set_shader_parameter("vernis", mat.albedo_texture)
+            "feu_rouge", "ampoule", "reflecteur":
+                mat.emission_enabled = true
+                mat.emission = Color("#ff2a1c") if mat.resource_name == "feu_rouge" else Color("#fff0cf")
+                mat.emission_energy_multiplier = 2.2 if mat.resource_name == "feu_rouge" else 5.0
+        for i in piece.get_blend_shape_count():
+            formes[piece.mesh.get_blend_shape_name(i)] = true
+    var attendues := ["plaque_moto", "reflecteur"] if moto else ["plaque_avant", "plaque_arriere", "ampoule"]
+    verifier(matieres.has_all(attendues + ["feu_rouge"]), nom, "plaques et feux")
+    var donnees: PackedFloat32Array = loin.mesh.surface_get_arrays(0)[Mesh.ARRAY_CUSTOM0]
+    var roles := {}
+    for i in range(0, donnees.size(), 4):
+        roles[int(donnees[i])] = true
+    verifier(roles.has_all([1, 4, 5, 6]), nom, "peinture, plaque et feux de loin")
+    if not moto:
+        for zone in ["avant", "arriere", "gauche", "droite"]:
+            var cle := "degat_" + String(zone)
+            verifier(formes.has(cle) and loin.find_blend_shape_by_name(cle) >= 0, nom, cle)
+    var poses := ["passant_joel_conduite_moto" if moto else "passant_joel_conduite_voiture"]
+    if nom == "moto_taxi_125":
+        poses.append("passant_armand_passager_moto")
+    for i in poses.size():
+        var corps_pose := MeshInstance3D.new()
+        corps_pose.mesh = load("res://vehicules_loin/figures/%s.res" % poses[i])
+        verifier(corps_pose.mesh != null, nom, poses[i])
+        support.add_child(corps_pose)
+        corps_pose.position = gabarit.place + Vector3(0, 0, -0.36 * i)
+        corps_pose.rotation.y = PI
+    var cible := Vector3.UP * (1.0 if moto else 0.8)
+    for distant in [false, true]:
+        pres.visible = not distant
+        loin.visible = distant
+        var distance := 25.0 if distant else 6.0
+        camera.position = cible + Vector3(1, 0.33, -1 if distant else 1).normalized() * distance
+        camera.look_at(cible)
+        camera.fov = rad_to_deg(2 * atan((1.28 if moto else 1.55) / distance))
+        for i in 5:
+            await RenderingServer.frame_post_draw
+        var fichier := "res://controle-%s-%s.jpg" % [nom, "loin" if distant else "pres"]
+        verifier(root.get_texture().get_image().save_jpg(fichier, 0.94) == OK, nom, fichier)
+    print(nom, " formes ", formes.size(), "/", loin.get_blend_shape_count(), " erreurs cumulees ", erreurs)
+    support.queue_free()
+    await process_frame
