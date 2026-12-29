@@ -31,6 +31,8 @@ var _angle := 0.0
 var _rayon := RAYON
 var _place := PLACE_CONDUCTEUR
 var _nuit := false
+var _freinage := false
+var _braquage := 0.0
 
 static func disponible(modele: String) -> bool:
     return not modele.is_empty() and ResourceLoader.exists(DOSSIER % modele)
@@ -125,11 +127,13 @@ func vitre_cassee(zone: StringName) -> bool:
     return niveaux[zone]>=seuil_vitre
 
 func rouler(distance: float, braquage: float = 0.0) -> void:
+    _braquage = braquage
     _angle = fmod(_angle+distance/_rayon,TAU)
     for i in _roues.size():
         _roues[i].basis = Basis(Vector3.UP,braquage if i<2 else 0.0)*Basis(Vector3.RIGHT,_angle)
 
 func regler_feux(freinage: bool, nuit: bool) -> void:
+    _freinage = freinage
     _nuit = nuit
     if _stop!=null:
         var actif: bool = niveaux[&"rear"]<SEUIL_PHARE
@@ -139,6 +143,15 @@ func regler_feux(freinage: bool, nuit: bool) -> void:
 
 func freiner(freinage: bool) -> void:
     regler_feux(freinage,_nuit)
+
+## À la bascule entre deux représentations du même véhicule.
+func reprendre_etat(source: Node3D) -> void:
+    seuil_vitre = source.seuil_vitre
+    for zone in FORMES:
+        appliquer_degats(zone, source.niveaux[zone])
+    _angle = source._angle
+    rouler(0.0, source._braquage)
+    regler_feux(source._freinage, source._nuit)
 
 ## Portes, capot et coffre. part : 0 fermé, 1 ouvert.
 func ouvrir(nom: String, part: float) -> void:

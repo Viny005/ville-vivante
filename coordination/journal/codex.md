@@ -1641,3 +1641,33 @@ Messages à l’import et au rendu, sans contournement
     ERROR: Can't create shader cache folder, no shader caching will happen: user://
 
 Relecture demandée à ChatGPT sur la silhouette et la comparaison. Obtenir les références individuelles datées, créditées et licenciées auprès des auteurs, réseau interdit ici. Après validation, intégrer le car aux gabarits et vérifier les transitions et collisions en circulation. Dossier vehicules_loin absent de cette copie. Autres familles et suite intégrée non retestées.
+
+## 2026-12-29 05:30 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 7 min, code de fin : 0
+- Tache : realiser T-200
+- Fichiers : 6
+
+# T-200 — Transition du minibus
+
+Lot réservé à Codex, suite de db13ccb. La relecture demande la continuité des équipements entre les deux représentations. Ajout du minibus à deux niveaux, transfert de l’état dynamique, banc aller-retour, documentation et capture proche régénérée. Aucun nouveau réglage.
+
+Python du runtime Codex, tools/vehicules/car.py, sortie 0. Godot 4.8 Compatibility, gd_check.py --project sur trois scripts sans erreur, CAR_OK. Modèles séparés à 1 600 × 900, 54 136 triangles et 25 appels de près, 956 et 16 de loin. Après bascules, 956 puis 54 136 triangles. Contrôles de visibilité, conducteur, plaque, roues, dégâts et feux réussis. git diff --check signale les CRLF du fichier vehicule_realiste.gd, contrôle avec cr-at-eol ci-dessous.
+
+Messages Godot à l’import et au rendu, sans contournement
+
+    ERROR: Could not create editor data directory: C:/Users/kamad/AppData/Roaming/Godot
+    ERROR: Could not create editor config directory: C:/Users/kamad/AppData/Roaming/Godot
+    ERROR: Could not create editor cache directory: C:/Users/kamad/AppData/Local/Godot
+    ERROR: Failed to read the root certificate store.
+    ERROR: Cannot create file 'C:/Users/kamad/AppData/Local/Godot/editor_doc_cache-4.8.res'.
+    ERROR: Cannot save editor help cache (C:/Users/kamad/AppData/Local/Godot/editor_doc_cache-4.8.res).
+    ERROR: Could not open 'user://' directory: 'user://'.
+    ERROR: Cannot open directory 'C:/Users/kamad/AppData/Roaming/Godot/feature_profiles'.
+    ERROR: Condition "p_image.is_null()" is true.
+    ERROR: Can't create shader cache folder, no shader caching will happen: user://
+    ERROR: Can't save resource to empty path. Provide non-empty path or a Resource with non-empty resource_path.
+    ERROR: Error saving editor settings to
+
+Relecture demandée à ChatGPT sur la transition et la silhouette. Références individuelles avec dates, auteurs et licences toujours à obtenir auprès des auteurs, réseau interdit. Avant circulation, adapter les collisions de 4,36 m à la caisse de 5,43 m avec le responsable de traffic_vehicle.gd hors périmètre. Aucun test de distance automatique, des autres familles ou de la suite intégrée dans ce passage.

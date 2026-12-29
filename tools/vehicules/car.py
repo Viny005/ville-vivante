@@ -206,7 +206,7 @@ def produire(projet):
     source = RACINE/"prototypes/ville_3d"
     modeles = projet/"modeles/vehicules"
     modeles.mkdir(parents=True)
-    for fichier in ["vehicule_realiste.gd", "personnage_realiste.gd", "geste_telephone.gd",
+    for fichier in ["vehicules_loin/minibus.gd", "vehicule_realiste.gd", "personnage_realiste.gd", "geste_telephone.gd",
                     "modeles/personnages/barthelemy_taximan.glb",
                     "modeles/vehicules/vitre_brisee.png", "modeles/vehicules/plaque_caracteres.png"]:
         (projet/fichier).parent.mkdir(parents=True, exist_ok=True)
@@ -215,7 +215,8 @@ def produire(projet):
         construire(modeles/(nom+".glb"), nom == "car_loin")
     godot(projet, "--headless", "--import", "--quit-after", "1000")
     subprocess.run([sys.executable, ".agent/skills/godot-gdscript/scripts/gd_check.py",
-                    "--project", str(projet), str(script), str(projet/"vehicule_realiste.gd"), "--no-import"],
+                    "--project", str(projet), str(script), str(projet/"vehicule_realiste.gd"),
+                    str(projet/"vehicules_loin/minibus.gd"), "--no-import"],
                    cwd=RACINE, check=True, timeout=160)
     godot(projet, "--resolution", "1600x900", "--quit-after", "180", "--script", "res://car.gd")
     if "CAR_OK" not in (projet/"banc.log").read_text(encoding="utf8"):

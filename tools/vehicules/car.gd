@@ -76,5 +76,44 @@ func tester() -> void:
             quit(1)
             return
         scene.queue_free()
+    await process_frame
+    var bus := preload("res://vehicules_loin/minibus.gd").new()
+    root.add_child(bus)
+    if not bus.installer(Color.WHITE, "LT 204 VV", "barthelemy_taximan"):
+        quit(1)
+        return
+    bus.actif.seuil_vitre = .4
+    bus.actif.appliquer_degats(&"left", .45)
+    bus.actif.regler_feux(true, true)
+    var plaque = bus.actif.piece("plaque_avant").get_surface_override_material(0).albedo_texture.get_image().get_data()
+    for distant in [true, false]:
+        var ancien := bus.actif
+        ancien.rouler(.71, .21 if distant else -.13)
+        bus.afficher_loin(distant)
+        var courant := bus.actif
+        if ancien.is_visible_in_tree() or ancien.can_process() or not courant.conducteur.is_visible_in_tree():
+            quit(1)
+            return
+        if not courant.piece("roue_avant_g").basis.is_equal_approx(ancien.piece("roue_avant_g").basis):
+            quit(1)
+            return
+        if courant.piece("plaque_avant").get_surface_override_material(0).albedo_texture.get_image().get_data() != plaque:
+            quit(1)
+            return
+        if courant.piece("porte_avant_d_vitre").material_override == null or courant.niveaux != ancien.niveaux:
+            quit(1)
+            return
+        if courant._stop.emission_energy_multiplier != ancien._stop.emission_energy_multiplier or courant._phare.emission_energy_multiplier != ancien._phare.emission_energy_multiplier:
+            quit(1)
+            return
+        for i in 5:
+            await RenderingServer.frame_post_draw
+        var total := root.get_render_info(Viewport.RENDER_INFO_TYPE_VISIBLE, Viewport.RENDER_INFO_PRIMITIVES_IN_FRAME)
+        print("Transition loin=", distant, " triangles=", total)
+        if total <= 0 or (distant and total > 1000) or (not distant and total < 50000):
+            quit(1)
+            return
+        courant.appliquer_degats(&"front", .9)
+        courant.freiner(false)
     print("CAR_OK")
     quit()
