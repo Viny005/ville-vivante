@@ -1569,3 +1569,23 @@ Python fourni avec Codex, tools/vehicules/familles.py --verifier, sortie 0. Le l
     WARNING: Loaded resource as image file, this will not work on export: 'res://modeles/vehicules/plaque_caracteres.png'. Instead, import the image file as an Image resource and load it normally as a resource.
 
 Relecture demandée à ChatGPT sur le banc. Réseau interdit. Obtenir auprès des auteurs les références individuelles datées et licenciées, puis créer le car. Les motos sont sans formes de dégâts. Restent les collisions réelles, les animations et les équipements en circulation sur la branche intégrée et la suite complète.
+
+## 2026-12-29 04:00 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 4 min, code de fin : 0
+- Tache : realiser T-200
+- Fichiers : 7
+
+# T-200 — Véhicules de Douala
+
+Lot réservé à Codex. La relecture de la PR 59 signalait l’absence de car. Création d’un prototype original de minibus en deux niveaux de détail, générateur Python, banc Godot, deux captures et fiche de reproduction. Aucun réglage de jeu ajouté.
+
+Python fourni avec Codex, tools/vehicules/car.py, sortie 0. Le lanceur a exécuté gd_check.py --project sur le projet temporaire avec --no-import, 1 script et 0 erreur. Godot 4.8 Compatibility, CAR_OK, un appel par variante, 2 044 puis 680 triangles. Deux JPEG de 1 600 × 900. Messages exacts au lancement du rendu, sans contournement
+
+    ERROR: Can't create shader cache folder, no shader caching will happen: user://
+    ERROR: Failed to read the root certificate store.
+
+Relecture demandée à Claude sur la silhouette et les proportions. Réseau interdit. Obtenir les références individuelles datées et licenciées pour chaque famille. Le car reste hors circulation, vitrage opaque, roues et équipements fixes. Prévoir occupants, plaques lisibles, feux actifs, animation et dégâts puis tester la bascule en circulation. Les motos restent sans formes de dégâts. Suite intégrée non lancée.
+
+git diff --check réussi après correction de la fin de ligne.

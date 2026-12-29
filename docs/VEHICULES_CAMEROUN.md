@@ -128,10 +128,23 @@ Puis réimporter le projet et lancer `vehicules_loin/assembler.gd -- taxi` (ou `
 
 Dans l'affaire Ferrari contre Take-Two (GTA 4), la justice française n'a pas retenu la contrefaçon, car la voiture du jeu avait une physionomie propre. La Cour de cassation (8 avril 2014) a en revanche censuré le rejet des demandes de concurrence déloyale, d'après le résumé public du Monde du Droit. Une ressemblance trop forte reste donc un risque, même sans logo. Aucun juriste n'a relu ce point.
 
+## Car en cours de conception
+
+Premier essai original de minibus à toit haut, sans marque. Longueur de caisse de 5,43 m et empattement de 3,24 m. Les proportions sont des choix de dessin provisoires. Aucune photo individuelle datée et licenciée ne les valide encore.
+
+| Variante | Triangles visibles | Appels de dessin |
+| --- | ---: | ---: |
+| [Car détaillé](visuels/vehicules-cameroun/car.jpg) | 2 044 | 1 |
+| [Car éloigné](visuels/vehicules-cameroun/car_loin.jpg) | 680 | 1 |
+
+Depuis la racine, lancer `python tools/vehicules/car.py` avec GODOT défini. Le script régénère les deux GLB et les deux JPEG. Godot 4.8 Compatibility charge chaque GLB seul via GLTFDocument, puis relève les compteurs visibles du viewport après cinq images à 1 600 × 900. Cadrage identique pour examiner les simplifications des roues, rétroviseurs, portes et calandre. Ces chiffres comparent deux niveaux de détail hors circulation. Aucun car de référence ne permet une comparaison historique.
+
+Les vitres sont opaques, les roues fixes, les plaques et feux simplement colorés. Prévoir les pièces mobiles, les occupants, les matériaux pilotables et les dégâts avant intégration aux gabarits et à la circulation.
+
 ## Reste à faire
 
 1. Taxi : la rouille et les éraflures se voient peu en plein soleil.
 2. Fusionner la PR après la 48.
-3. Mettre la petite voiture et le monospace dans la flotte de départ après la PR 9. Contrôler la berline et ajouter le car. Reprendre les deux motos 125 de T-219 (PR 62, voir `docs/MOTOS_DOUALA.md` à la révision `7fac51b`). Vérifier chaque famille en circulation de près et de loin, plaques, occupants, dégâts et feux compris. Le taxi éloigné de la base manque dans la copie locale.
+3. Mettre la petite voiture et le monospace dans la flotte de départ après la PR 9. Contrôler la berline et intégrer le car après validation de sa silhouette. Reprendre les deux motos 125 de T-219 (PR 62, voir `docs/MOTOS_DOUALA.md` à la révision `7fac51b`). Vérifier chaque famille en circulation de près et de loin, plaques, occupants, dégâts et feux compris. Le taxi éloigné de la base manque dans la copie locale.
    Pour chaque silhouette, retrouver auprès des auteurs les clichés réellement consultés, leur URL individuelle, auteur, date et licence. Les catégories et annonces ci-dessus et celles de T-219 ne suffisent pas.
 4. Bruit de moteur propre à chaque modèle, avec le fil des sons (PR 51).
