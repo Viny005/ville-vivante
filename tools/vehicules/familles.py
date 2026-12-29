@@ -31,6 +31,17 @@ def verifier(projet, copier):
     with tarfile.open(archive) as source:
         source.extractall(projet, filter="data")
     (projet / "project.godot").write_text("config_version=5\n")
+    # Variante expérimentale du matériau distant, inactive sur les vues témoins.
+    shader = projet / "vehicules_loin/carrosserie.gdshader"
+    code = shader.read_text(encoding="utf8")
+    for marque, ajout in [
+        ("varying flat int role;", "uniform float usure_diffuse = 0.0;"),
+        ("float coeur = arrachee", "nue = max(nue, usure_diffuse * force);"),
+    ]:
+        if code.count(marque) != 1:
+            raise RuntimeError("Shader inattendu : " + marque)
+        code = code.replace(marque, ajout + "\n" + marque)
+    shader.write_text(code, encoding="utf8")
 
     script = projet / "familles.gd"
     shutil.copyfile(ICI / script.name, script)

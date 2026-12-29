@@ -154,7 +154,32 @@ func verifier_rayures(nom: String, pres: Node3D, corps: ShaderMaterial, cible: V
                     verifier(essai[i] >= reference[i], nom, "recul %s à %s m" % [Figure.ZONES[i], distance])
         var champ := camera.fov
         camera.fov = 70.0
-        await localiser_rayures(nom, matiere, cible, distance, true)
+        var initial := await localiser_rayures(nom, matiere, cible, distance, true)
+        if nom == "moto_taxi_125":
+            print("ESSAI moto-taxi à ", distance, " m")
+            matiere.set_shader_parameter("demi", Vector2(0.10, 0.26))
+            if not pres.visible:
+                corps.set_shader_parameter("usure_diffuse", 0.45)
+            var ajuste := await localiser_rayures(nom, matiere, cible, distance, true)
+            if not pres.visible:
+                corps.set_shader_parameter("usure_diffuse", 0.0)
+            # La dernière vue regarde la moto de face. Isoler la peinture
+            # pour distinguer une occultation d'un motif trop fin.
+            var couverture := 0
+            var peinture: Color = corps.get_shader_parameter("peinture")
+            if not pres.visible:
+                corps.set_shader_parameter("peinture", Color.BLACK)
+                var noir := (await rendu()).to_int32_array()
+                corps.set_shader_parameter("peinture", Color.WHITE)
+                var blanc := (await rendu()).to_int32_array()
+                corps.set_shader_parameter("peinture", peinture)
+                for p in noir.size():
+                    if noir[p] != blanc[p]:
+                        couverture += 1
+                print("PEINTURE_FACE pixels=", couverture)
+            for i in ajuste.size():
+                var expose := pres.visible or i < 2 or couverture > 0
+                verifier(ajuste[i] >= initial[i] and (not expose or ajuste[i] > 0), nom, "champ fixe " + Figure.ZONES[i])
         camera.fov = champ
         matiere.set_shader_parameter("demi", demi)
     for piece in peintes:

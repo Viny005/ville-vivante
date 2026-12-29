@@ -189,6 +189,17 @@ Avec `python tools/vehicules/familles.py --verifier`, lire les lignes `CHAMP70`.
 
 Godot 4.8 Compatibility, 1 600 × 900, motos immobiles. À champ fixe le test impose la restauration exacte et rejette tout pixel du mauvais côté. Il consigne les absences sans faire échouer le banc. À 25 m, seule la rayure arrière de la moto-taxi modifie l’image dans ces vues. Vérifier la couverture de peinture du modèle éloigné avant de reprendre ces dimensions en jeu.
 
+### Essai sur la peinture de la moto-taxi
+
+Dans le même banc, les lignes `ESSAI` précèdent la deuxième série de chaque distance. Le témoin utilise des demi-dimensions de 0,16 × 0,36 m. Avec 0,10 × 0,26 m seules, les trois absences persistent à 25 m. Ajouter un minimum de tôle apparente proportionnel à la force locale (coefficient 0,45) rétablit l’avant, mais laisse les deux côtés à zéro. Les extensions latérales jusqu’à 65 cm puis 1,10 m du centre n’ont rien changé et ont été retirées.
+
+| Essai à 70° | Avant | Arrière | Droite | Gauche |
+| --- | ---: | ---: | ---: | ---: |
+| Taxi à 6 m | 31 / 15 | 93 / 78 | 2 / 2 | 3 / 3 |
+| Taxi à 25 m | 14 / 2 | 16 / 5 | 0 / 0 | 0 / 0 |
+
+À 25 m de face, passer la peinture du noir au blanc ne modifie aucun pixel (`PEINTURE_FACE`). Cette vue ne permet donc pas de juger les rayures latérales. Le banc exige une différence pour les flancs si la peinture apparaît et pour les autres impacts dans tous les cas. Il rejette toute baisse du nombre de pixels modifiés par rapport au témoin. Les dimensions et le shader modifié restent dans le projet temporaire extrait de `7fac51b`. Vérifier les flancs en trois quarts et la transition en circulation avant intégration.
+
 ## Reste à faire
 
 1. Taxi : la rouille et les éraflures se voient peu en plein soleil.

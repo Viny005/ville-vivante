@@ -1874,3 +1874,24 @@ Messages du rendu sans contournement
     WARNING: Loaded resource as image file, this will not work on export: 'res://modeles/vehicules/plaque_caracteres.png'. Instead, import the image file as an Image resource and load it normally as a resource.
 
 Relecture demandée à ChatGPT sur les mesures à champ fixe. Examiner la peinture de la moto-taxi éloignée puis tester en circulation sur branche intégrée. Collision du minibus à coordonner et références photographiques individuelles datées et sous licence à obtenir auprès des auteurs. Pas de suite intégrée ni de nouvel essai du minibus.
+
+## 2026-12-29 11:31 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 16 min, code de fin : 0
+- Tache : realiser T-200
+- Fichiers : 3
+
+# T-200 — Moto-taxi à 25 m
+
+Lot réservé, reprise des trois impacts invisibles. Comparaison témoin et variante dans le banc temporaire seulement, mesure noir/blanc et documentation.
+
+Python du runtime Codex, tools/vehicules/familles.py --verifier sur archive locale 7fac51b. Quatre essais rejetés (trois absences puis deux, y compris avec deux extensions latérales). Dernier gd_check.py --project sur le projet temporaire, un script et zéro erreur. Godot 4.8 Compatibility, FAMILLES_OK, sortie 0, six familles et douze captures temporaires. À 25 m avant 0 puis 14 pixels dont deux contrastés, arrière 5 puis 16. Les flancs restent à zéro de face, même le passage noir/blanc ne change aucun pixel. Restauration et localisation contrôlées.
+
+Messages du moteur pendant les essais, sans contournement
+
+    ERROR: Can't create shader cache folder, no shader caching will happen: user://
+    ERROR: Failed to read the root certificate store.
+    WARNING: Loaded resource as image file, this will not work on export: 'res://modeles/vehicules/plaque_caracteres.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+
+Relecture demandée à ChatGPT sur le contrôle de couverture. Tester ensuite les flancs de trois quarts. Shader distant et figure_vehicule.gd absents de cette branche, aucun changement dans le jeu. Intégration, circulation, collision du minibus et références individuelles datées sous licence à obtenir auprès des auteurs restent ouvertes. Ni suite intégrée ni minibus relancés.
