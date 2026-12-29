@@ -116,7 +116,8 @@ def verifier(projet, pr59, loin, correctif=False, motos=False, captures=False):
     if "SCRIPT ERROR:" in journal or "Animation not found:" in journal or "CIRCULATION_OK" not in journal:
         raise RuntimeError("Contrôle de circulation incomplet")
     if captures:
-        for modele in (["moto_taxi_125", "moto_route_125"] if motos else FLOTTE):
+        modeles = ["moto_taxi_125", "moto_route_125"] if motos else FLOTTE if loin else ["car"]
+        for modele in modeles:
             for vue in ("avant_6", "avant_25", "arriere_6", "arriere_25"):
                 nom = f"circulation_{modele}_{vue}m.jpg"
                 shutil.copyfile(projet / nom, RACINE / "docs/visuels/vehicules-cameroun" / nom)
@@ -131,8 +132,8 @@ if __name__ == "__main__":
     modes.add_argument("--motos", action="store_true", help="Tester les 125 de T-219 avec le freinage local")
     parser.add_argument("--captures", action="store_true", help="Enregistrer les vues avant et arrière à 6 et 25 m")
     args = parser.parse_args()
-    if args.captures and not (args.motos or args.correctif or args.loin):
-        parser.error("--captures exige --motos, --correctif ou --loin")
+    if args.captures and args.pr59:
+        parser.error("--captures sans autre option pour le minibus, avec --motos, --correctif ou --loin pour les autres modèles")
     with tempfile.TemporaryDirectory(dir=ICI) as tmp:
         verifier(Path(tmp), args.pr59, args.loin or args.correctif or args.motos,
                  args.correctif or args.motos, args.motos, args.captures)

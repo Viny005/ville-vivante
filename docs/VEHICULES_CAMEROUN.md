@@ -496,3 +496,22 @@ il vérifie la commande de près, de loin et de près à nouveau. Après retour
 à la voiture et réparation de l’arrière, les feux stop émettent à 2,2.
 Après relâchement et reconfiguration de jour, ils reviennent à 0,03.
 Godot 4.8 a confirmé ce scénario avec `MINIBUS_FREINAGE_OK`.
+
+### Minibus après 30 pas de circulation
+
+Depuis la racine, `python tools/vehicules/circulation.py --captures` avec
+`GODOT` défini reproduit ces vues Godot 4.8 en 1 280 × 720.
+Le banc monte le minibus sur le premier corps de la flotte, seul en piste.
+Après 30 pas à 60 Hz, il vérifie la vitesse et la rotation des roues,
+puis commande les phares et le freinage pour les quatre prises.
+
+| Distance | Face | Trois quarts arrière |
+|---|---|---|
+| 6 m | [Conducteur détaillé](visuels/vehicules-cameroun/circulation_car_avant_6m.jpg) | [Feux stop](visuels/vehicules-cameroun/circulation_car_arriere_6m.jpg) |
+| 25 m | [Silhouette](visuels/vehicules-cameroun/circulation_car_avant_25m.jpg) | [Feux stop](visuels/vehicules-cameroun/circulation_car_arriere_25m.jpg) |
+
+La caméra déclenche les bascules de distance. Le banc contrôle à chaque
+prise le modèle actif, la visibilité du conducteur et les émissions des
+phares (5) et des feux stop (2,2). La plaque VV 0001 se lit sur les quatre
+images avec ce zoom. Le champ se resserre à 25 m pour examiner les détails.
+À 6 m, la caméra basse laisse voir seulement le haut du visage du conducteur.

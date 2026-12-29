@@ -320,6 +320,22 @@ func tester() -> void:
             quit(1)
             return
     if "captures" in OS.get_cmdline_user_args():
+        if "local" in OS.get_cmdline_user_args():
+            trafic.reglages.flotte.resize(1)
+            trafic.setup()
+            if not trafic.monter_minibus(0, {"drivers": true, "vehicles": true, "glass_threshold": .55}):
+                quit(1)
+                return
+            await physics_frame
+            for pas in 30:
+                trafic.tick(1.0 / 60, Vector3.ZERO, [], self, 720)
+                await physics_frame
+            var bus := trafic.vehicles[0]
+            if bus.speed <= 0 or bus.realiste.actif._angle == 0:
+                quit(1)
+                return
+            trafic.regler_nuit(true)
+            bus.animate(0, true)
         if not await photographier(trafic):
             quit(1)
             return
@@ -341,7 +357,8 @@ func photographier(trafic: Node3D) -> bool:
     root.add_child(camera)
     camera.make_current()
     for voiture: CharacterBody3D in trafic.vehicles:
-        var figure: MeshInstance3D = voiture.realiste.figure
+        var car := "local" in OS.get_cmdline_user_args()
+        var figure: Node3D = voiture.realiste if car else voiture.realiste.figure
         for prise in [6, 25, -6, -25]:
             var distance := absi(prise)
             var direction := Vector3(.42, .20, signi(prise)).normalized()
@@ -349,13 +366,21 @@ func photographier(trafic: Node3D) -> bool:
             if not motos and prise > 0:
                 direction = Vector3(.08, .045, 1).normalized()
             camera.global_position = figure.global_position + voiture.global_basis * direction * distance
-            camera.look_at(figure.global_position + Vector3.UP * .95)
-            camera.fov = rad_to_deg(2 * atan(1.35 / distance))
-            figure.actualiser()
+            camera.look_at(figure.global_position + Vector3.UP * (1.1 if car else .95))
+            camera.fov = rad_to_deg(2 * atan((2.55 if car else 1.35) / distance))
+            if not car:
+                figure.actualiser()
             await RenderingServer.frame_post_draw
             await RenderingServer.frame_post_draw
-            if figure.entiere != (distance == 25):
+            var eloigne: bool = figure.actif == figure.loin if car else figure.entiere
+            if eloigne != (distance == 25):
                 return false
+            if car:
+                var vue: Node3D = figure.actif
+                if not vue.conducteur.is_visible_in_tree() or vue._phare.emission_energy_multiplier != 5.0:
+                    return false
+                if not is_equal_approx(vue._stop.emission_energy_multiplier, 2.2):
+                    return false
             var face := "avant" if prise > 0 else "arriere"
             var nom := "circulation_%s_%s_%dm.jpg" % [voiture.aspect.modele, face, distance]
             print(nom, " ", voiture.plate_id)
