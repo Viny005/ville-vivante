@@ -203,5 +203,45 @@ func tester() -> void:
             return
         courant.appliquer_degats(&"front", .9)
         courant.freiner(false)
+    if not await verifier_trajet(bus, camera):
+        push_error("État du minibus incohérent en mouvement")
+        quit(1)
+        return
     print("CAR_OK")
     quit()
+
+
+func verifier_trajet(bus: Node3D, camera: Camera3D) -> bool:
+    camera.position = Vector3(3, 0, 5)
+    bus.rotation.y = PI
+    bus.actif.regler_feux(true, true)
+    bus.actif.appliquer_degats(&"front", 0.0)
+    bus.actif.rouler(-bus.actif._angle * .355)
+    # Caméra fixe, marche avant puis recul. Choc avant la bascule,
+    # réparation sur l'autre modèle, sans réémettre la commande des feux.
+    for i in range(41):
+        var pas := 0.0 if i == 0 else .5 if i <= 20 else -.5
+        var braquage := .12 if i <= 20 else -.16
+        bus.translate_object_local(Vector3.BACK * pas)
+        bus.actif.rouler(pas, braquage)
+        if i in [6, 24]:
+            for zone in [&"front", &"rear"]:
+                bus.actif.appliquer_degats(zone, .9 if i == 6 else 0.0)
+        camera.look_at(bus.global_position + Vector3.UP)
+        await RenderingServer.frame_post_draw
+        var courant: Node3D = bus.actif
+        if (courant == bus.loin) != (i >= 9 and i < 34):
+            return false
+        var casse := i >= 6 and i < 24
+        if courant._phare.emission_energy_multiplier != (0.0 if casse else 5.0):
+            return false
+        if not is_equal_approx(courant._stop.emission_energy_multiplier, 0.0 if casse else 2.2):
+            return false
+        var angle := mini(i, 40 - i) * .5 / .355
+        for nom: String in courant.ROUES:
+            var direction := braquage if nom.begins_with("roue_avant") else 0.0
+            var attendu := Basis(Vector3.UP, direction) * Basis(Vector3.RIGHT, angle)
+            if not courant.piece(nom).basis.is_equal_approx(attendu):
+                return false
+    print("Trajet minibus OK, 41 positions")
+    return true

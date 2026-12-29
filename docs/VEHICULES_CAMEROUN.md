@@ -176,6 +176,10 @@ Depuis la racine, `python tools/vehicules/car.py --verifier` reconstruit les deu
 
 Sous Godot 4.8 Compatibility sur Intel Iris Xe, les huit déformations à 80 % du seuil de bris ont changé l’image. À 90 % de dégâts, retirer séparément le matériau brisé de chacune des six vitres a changé les pixels dans les douze cas. Les huit remises à zéro ont reproduit exactement la vue intacte. Ce test contrôle le rendu sur véhicule immobile. Il reste à vérifier le déclenchement des dégâts en circulation.
 
+### Feux et roues en mouvement
+
+Avec le mode `--verifier` de `tools/vehicules/car.py`, le minibus parcourt 10 m puis recule de 10 m devant une caméra fixe en position. Le banc contrôle les quatre roues et les intensités des phares et des feux stop tous les 50 cm. Le frein et les feux de nuit restent commandés pendant tout le trajet. Un choc avant et arrière à 12 m éteint les feux avant le passage au modèle éloigné. Une réparation à 17 m les rallume avant le retour au modèle détaillé. Les 41 positions ont réussi sous Godot 4.8 Compatibility. Le déplacement et le braquage sont imposés séparément, sans simulation de collision.
+
 ## Rayures des 125 sans zoom
 
 Avec `python tools/vehicules/familles.py --verifier`, lire les lignes `CHAMP70`. Le banc reprend les 70° de `world.gd` dans `7fac51b`, avec les demi-longueurs expérimentales de 0,52 m sur la moto de route et 0,36 m sur la moto-taxi. Chaque case donne le nombre de pixels modifiés puis le nombre dont au moins un canal RVB varie de 16 niveaux ou plus sur 255. Ce seuil descriptif ne prédit pas la perception du joueur.

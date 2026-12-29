@@ -122,6 +122,9 @@ func appliquer_degats(zone: StringName, niveau: float) -> void:
             maille.set_blend_shape_value(i,niveaux[zone])
     for nom: String in VITRES[zone]:
         (_pieces[nom] as MeshInstance3D).material_override = _vitre if vitre_cassee(zone) else null
+    # Un choc ou une réparation peut survenir sans nouvelle commande des feux.
+    if zone == &"front" or zone == &"rear":
+        regler_feux(_freinage, _nuit)
 
 func vitre_cassee(zone: StringName) -> bool:
     return niveaux[zone]>=seuil_vitre
