@@ -429,3 +429,17 @@ la rotation selon la distance parcourue, les phares de nuit et les stops à l’
 Godot 4.8 a mesuré 12,85 m dans les deux sens, soit 18 m moins le demi-gabarit
 de 2,80 m, les 35 cm du piéton et la marge de 2 m. Le montage est propre
 au banc. La sélection du minibus dans la flotte F2 reste à intégrer.
+
+### Collision physique du minibus en circulation
+
+Le même banc local place un mur à 8 m du centre initial, hors de la liste
+des obstacles anticipés. Le minibus part à 8,5 m/s. Dans chaque sens,
+il revient au départ après le premier choc et conserve ses dégâts pour
+le second. Le modèle proche reçoit le premier choc et le modèle éloigné
+le second. Après chaque contact, le banc contrôle les deux vues.
+
+Godot 4.8 a arrêté le centre à 5,1996 puis 5,1997 m du départ dans les deux
+sens (8 m moins 2,80 m à un centimètre près). Les dégâts avant passent de
+0,62 à 0,99014. Les phares de nuit restent allumés au premier choc,
+s’éteignent au second et se rallument après réparation. L’arrière reste
+intact. Ces valeurs décrivent la simulation du jeu.

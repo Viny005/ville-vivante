@@ -131,9 +131,50 @@ func tester_gabarits() -> bool:
         if not is_equal_approx(minibus.actif._stop.emission_energy_multiplier, 2.2):
             return false
         print("MINIBUS_ARRET_OK ", sens, " ", bus.position.z)
+        if not tester_chocs(trafic, bus, minibus, sens):
+            push_error("Choc du minibus, sens %d" % sens)
+            return false
     trafic.free()
     print("GABARITS_OK")
     return true
+
+func tester_chocs(trafic: Node3D, bus: CharacterBody3D, minibus: Node3D, sens: int) -> bool:
+    # Obstacle absent des listes d'anticipation. Seul move_and_collide arrête le bus.
+    var mur := StaticBody3D.new()
+    var forme := CollisionShape3D.new()
+    var bloc := BoxShape3D.new()
+    bloc.size = Vector3(1, 2, 1)
+    forme.shape = bloc
+    mur.add_child(forme)
+    mur.position = Vector3(0, 1, 8.5 * sens)
+    trafic.add_child(mur)
+    for loin in [false, true]:
+        bus.position = Vector3.ZERO
+        bus.speed = 8.5
+        minibus.afficher_loin(loin)
+        for pas in 90:
+            trafic.tick(1.0 / 60, Vector3.ZERO, [], self, 720)
+            if bus.contact_latched:
+                break
+        if not bus.contact_latched or bus.speed != 0 or absf(bus.position.z * sens - 5.2) > .01:
+            return false
+        var niveau: float = bus.damage.level(&"front")
+        if (niveau >= .72) != loin or niveau <= 0:
+            return false
+        for vue in [loin, not loin]:
+            minibus.afficher_loin(vue)
+            if minibus.actif.niveaux[&"front"] != niveau or minibus.actif.niveaux[&"rear"] != 0:
+                return false
+            if minibus.actif._phare.emission_energy_multiplier != (0.0 if loin else 5.0):
+                return false
+        print("MINIBUS_CHOC_OK ", sens, " ", bus.position.z, " ", niveau)
+    mur.free()
+    bus.repair_damage()
+    for vue in [true, false]:
+        minibus.afficher_loin(vue)
+        if minibus.actif.niveaux[&"front"] != 0 or minibus.actif._phare.emission_energy_multiplier != 5:
+            return false
+    return not bus.contact_latched
 
 func tester() -> void:
     if "local" in OS.get_cmdline_user_args() and not tester_gabarits():

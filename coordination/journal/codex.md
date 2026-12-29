@@ -2252,3 +2252,31 @@ Messages pendant l’import Godot et la lecture des certificats, sans contournem
     ERROR: Error saving editor settings to
 
 Prochaine étape, réserver traffic_vehicle.gd et les réglages de flotte pour intégrer le montage en jeu. Obtenir des auteurs les références photo individuelles datées et sous licence, réseau interdit ici. Relecture demandée à ChatGPT sur le relais des commandes et le freinage.
+
+## 2026-12-29 19:00 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 7 min, code de fin : 0
+- Tache : realiser T-200
+- Fichiers : 2
+
+# T-200 — passage Codex
+
+Tâche réservée, reprise de f96f6ff. Le banc de freinage ne vérifiait pas le contact physique. Ajout de deux chocs successifs contre un mur par sens, avec contrôle du verrou de contact, de la position, des dégâts avant et arrière, des phares et de la réparation sur les deux modèles. Résultats dans docs/VEHICULES_CAMEROUN.md.
+
+Python du runtime Codex, tools/vehicules/circulation.py, sortie 0. gd_check.py sur le projet temporaire, quatre scripts, zéro erreur. Godot 4.8 en mode sans affichage, deux MINIBUS_ARRET_OK à 12,85 m, quatre MINIBUS_CHOC_OK à 5,1996 et 5,1997 m, GABARITS_OK et CIRCULATION_OK. Suite complète non lancée. Aucune nouvelle capture.
+
+Import et exécution Godot, messages relevés sans contournement
+
+    ERROR: Could not create editor data directory: C:/Users/kamad/AppData/Roaming/Godot
+    ERROR: Could not create editor config directory: C:/Users/kamad/AppData/Roaming/Godot
+    ERROR: Could not create editor cache directory: C:/Users/kamad/AppData/Local/Godot
+    ERROR: Failed to read the root certificate store.
+    ERROR: Cannot create file 'C:/Users/kamad/AppData/Local/Godot/editor_doc_cache-4.8.res'.
+    ERROR: Cannot save editor help cache (C:/Users/kamad/AppData/Local/Godot/editor_doc_cache-4.8.res).
+    ERROR: Could not open 'user://' directory: 'user://'.
+    ERROR: Can't save resource to empty path. Provide non-empty path or a Resource with non-empty resource_path.
+    ERROR: Error saving editor settings to
+    ERROR: Condition "p_image.is_null()" is true.
+
+Relecture demandée à ChatGPT sur les collisions et la conservation des dégâts. Pour poursuivre, réserver traffic_vehicle.gd et reglages/vehicules.gd pour passer du montage de banc à la flotte F2. Obtenir les références individuelles des photos avec auteurs, dates et licences auprès des auteurs du lot. Réseau interdit pendant ce passage.
