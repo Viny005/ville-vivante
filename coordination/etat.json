@@ -1,5 +1,5 @@
 {
-  "version": 879,
+  "version": 880,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -174,16 +174,16 @@
         "coordination": 2,
         "personnages": 2
       },
-      "vu": "2026-12-29T08:10:35Z",
-      "preuve": "https://github.com/Viny005/ville-vivante/commit/68648e0a248dddcf9260027ac43638a832b1dda6",
+      "vu": "2026-12-29T10:27:05Z",
+      "preuve": "https://github.com/Viny005/ville-vivante/commit/b263a2cb0a7c67c74abdc2672bd849664a31766e",
       "cadence_min": 60,
       "interdits": [
         ".github/"
       ],
       "responsable": "Viny005",
       "fusionne": false,
-      "automatique": "2026-12-29T08:10:35Z",
-      "preuve_automatique": "https://github.com/Viny005/ville-vivante/commit/68648e0a248dddcf9260027ac43638a832b1dda6"
+      "automatique": "2026-12-29T10:27:05Z",
+      "preuve_automatique": "https://github.com/Viny005/ville-vivante/commit/b263a2cb0a7c67c74abdc2672bd849664a31766e"
     },
     "antigravity": {
       "nom": "Antigravity",
