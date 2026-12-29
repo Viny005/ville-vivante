@@ -48,6 +48,8 @@ func installer(modele: String, peinture: Color, plaque: String) -> bool:
         _pieces[String(noeud.name)] = noeud
         if noeud is MeshInstance3D and noeud.get_blend_shape_count()>0:
             _mailles.append(noeud)
+    if piece("conducteur_loin") != null:
+        piece("conducteur_loin").hide()
     for nom: String in ROUES:
         _roues.append(_pieces[nom])
     _vitre = StandardMaterial3D.new()
@@ -148,6 +150,10 @@ func ouvrir(nom: String, part: float) -> void:
 func asseoir(modele: String) -> bool:
     if not Personnage.disponible(modele):
         return false
+    if piece("conducteur_loin") != null:
+        conducteur = piece("conducteur_loin")
+        conducteur.show()
+        return true
     conducteur = Personnage.new()
     add_child(conducteur)
     if not conducteur.installer(modele):

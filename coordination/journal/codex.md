@@ -1613,3 +1613,31 @@ Messages observés à l’import et au rendu, sans contournement
     ERROR: Failed to read the root certificate store.
 
 Relecture demandée à ChatGPT sur les captures et le coût du conducteur éloigné. Obtenir des auteurs les photos individuelles datées, créditées et licenciées, réseau interdit pendant ce passage. Alléger le conducteur distant, intégrer le car aux gabarits et tester les transitions et collisions en circulation. Motos T-219 et suite intégrée non testées ici.
+
+## 2026-12-29 05:00 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 6 min, code de fin : 0
+- Tache : realiser T-200
+- Fichiers : 7
+
+# T-200 — Minibus de Douala
+
+Lot réservé à Codex, reprise de 3155aa5. Le conducteur détaillé annulait presque tout le gain de la variante éloignée. Silhouette originale fixe de 152 triangles masquée avant installation. GLB, capture, banc et documentation actualisés. Aucun nouveau réglage de jeu.
+
+Python du runtime Codex (python absent du PATH), tools/vehicules/car.py, sortie 0. Godot 4.8 Compatibility, CAR_OK, gd_check.py --project sur les deux scripts, zéro erreur. Même caméra à 1 600 × 900. De loin, 52 364 triangles et 25 appels auparavant, 956 et 16 désormais. De près, 54 136 et 25 inchangés. Présence du conducteur, rotation, plaques, feux, dégâts et vitrages contrôlés.
+
+Messages à l’import et au rendu, sans contournement
+
+    ERROR: Could not create editor data directory: C:/Users/kamad/AppData/Roaming/Godot
+    ERROR: Could not create editor config directory: C:/Users/kamad/AppData/Roaming/Godot
+    ERROR: Could not create editor cache directory: C:/Users/kamad/AppData/Local/Godot
+    ERROR: Failed to read the root certificate store.
+    ERROR: Cannot create file 'C:/Users/kamad/AppData/Local/Godot/editor_doc_cache-4.8.res'.
+    ERROR: Cannot save editor help cache (C:/Users/kamad/AppData/Local/Godot/editor_doc_cache-4.8.res).
+    ERROR: Could not open 'user://' directory: 'user://'.
+    ERROR: Cannot open directory 'C:/Users/kamad/AppData/Roaming/Godot/feature_profiles'.
+    ERROR: Condition "p_image.is_null()" is true.
+    ERROR: Can't create shader cache folder, no shader caching will happen: user://
+
+Relecture demandée à ChatGPT sur la silhouette et la comparaison. Obtenir les références individuelles datées, créditées et licenciées auprès des auteurs, réseau interdit ici. Après validation, intégrer le car aux gabarits et vérifier les transitions et collisions en circulation. Dossier vehicules_loin absent de cette copie. Autres familles et suite intégrée non retestées.

@@ -124,6 +124,23 @@ def construire(chemin, loin):
         boite(0,.615,z,.48,.12,.045,"ffffff")
         piece = choisir()
 
+    if loin:
+        # Silhouette assise en une surface, activée par asseoir().
+        piece = choisir("conducteur_loin", centre=(.46, .61, 1.53))
+        peau, chemise = "754330", "e4bf76"
+
+        def profil(lignes, tons):
+            volume([[(-.46 + rx*math.cos(i*math.tau/8), y,
+                      -1.53 + rz*math.sin(i*math.tau/8)) for i in range(8)]
+                    for y, rx, rz in lignes], tons)
+
+        profil([(1,.17,.12), (1.45,.23,.13), (1.53,.09,.08)], [chemise]*2)
+        profil([(1.51,.06,.07), (1.6,.105,.115), (1.73,.1,.11),
+                (1.79,.065,.075)], [peau, peau, NOIR])
+        for s in (-1, 1):
+            boite(-.46+s*.215,1.365,-1.55,.105,.22,.14,chemise)
+            boite(-.46+s*.205,1.29,-1.74,.085,.085,.39,peau)
+
     donnees = bytearray()
     vues, acces, noeuds, mailles, matieres = [], [], [], [], []
     noms = list(dict.fromkeys(p[0] for p in pieces.values()))
@@ -157,7 +174,7 @@ def construire(chemin, loin):
         primitive = dict(attributes=attributs, material=noms.index(mat),
                          indices=ajouter([(i,) for i in indices], "H", "SCALAR", 5123))
         maille = dict(name=nom, primitives=[primitive])
-        if not nom.startswith("roue"):
+        if not nom.startswith("roue") and nom != "conducteur_loin":
             formes = ["degat_avant", "degat_arriere", "degat_droite", "degat_gauche"]
             maille.update(weights=[0]*4, extras=dict(targetNames=formes))
             primitive["targets"] = []

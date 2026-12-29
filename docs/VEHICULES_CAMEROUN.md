@@ -135,11 +135,11 @@ Premier essai original de minibus à toit haut, sans marque. Longueur de caisse 
 | Variante | Triangles du GLB seul | Triangles visibles avec conducteur | Appels avec conducteur |
 | --- | ---: | ---: | ---: |
 | [Car détaillé](visuels/vehicules-cameroun/car.jpg) | 2 576 | 54 136 | 25 |
-| [Car éloigné](visuels/vehicules-cameroun/car_loin.jpg) | 804 | 52 364 | 25 |
+| [Car éloigné](visuels/vehicules-cameroun/car_loin.jpg) | 956 | 956 | 16 |
 
-Depuis la racine, lancer `python tools/vehicules/car.py` avec GODOT défini. Le script régénère les deux GLB et les deux JPEG dans un projet temporaire. Godot 4.8 Compatibility importe les modèles et utilise `vehicule_realiste.gd` pour installer le même conducteur dans chaque variante. Le banc relève les compteurs visibles après cinq images à 1 600 × 900, à cadrage identique. Le prototype fixe de `829327d` comptait 2 044 et 680 triangles avec un seul appel chacun, sans conducteur. La comparaison avec ce prototype inclut donc un changement de contenu.
+Depuis la racine, lancer `python tools/vehicules/car.py` avec GODOT défini. Le script régénère les deux GLB et les deux JPEG dans un projet temporaire. Godot 4.8 Compatibility importe les modèles et utilise `vehicule_realiste.gd` pour installer le conducteur animé de près et une silhouette générique fixe de loin. Le banc relève les compteurs visibles après cinq images à 1 600 × 900, à cadrage identique. Le prototype fixe de `829327d` comptait 2 044 et 680 triangles avec un seul appel chacun, sans conducteur. La comparaison avec ce prototype inclut donc un changement de contenu.
 
-L’avant pointe vers +Z. Le banc vérifie la rotation d’une roue arrière, les textures des deux plaques et l’allumage des phares et des feux stop. Après chaque capture, il applique 90 % de dégâts sur les quatre côtés, contrôle les déformations de caisse et les matériaux des six vitrages, puis vérifie l’extinction des feux. Les deux variantes restent hors circulation. Le conducteur détaillé domine le coût de la vue éloignée. Prévoir une version allégée et contrôler la transition en ville avant de généraliser ce montage.
+L’avant pointe vers +Z. Le banc vérifie la rotation d’une roue arrière, les textures des deux plaques et l’allumage des phares et des feux stop. Après chaque capture, il applique 90 % de dégâts sur les quatre côtés, contrôle les déformations de caisse et les matériaux des six vitrages, puis vérifie l’extinction des feux. Les deux variantes restent hors circulation. À cadrage identique, la vue éloignée passe de 52 364 triangles et 25 appels (3155aa5) à 956 triangles et 16 appels. Aux 804 triangles du véhicule s’ajoutent les 152 de la silhouette, masquée avant installation. Le banc contrôle sa visibilité et impose un plafond de 1 000 triangles et 16 appels. La transition en ville reste à contrôler.
 
 ## Reste à faire
 

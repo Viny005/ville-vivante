@@ -25,7 +25,17 @@ func tester() -> void:
     for nom: String in ["car", "car_loin"]:
         var scene := preload("res://vehicule_realiste.gd").new()
         root.add_child(scene)
-        if not scene.installer(nom, Color.WHITE, "LT 204 VV") or not scene.asseoir("barthelemy_taximan"):
+        if not scene.installer(nom, Color.WHITE, "LT 204 VV"):
+            quit(1)
+            return
+        var silhouette := scene.piece("conducteur_loin")
+        if nom == "car_loin" and (silhouette == null or silhouette.visible):
+            quit(1)
+            return
+        if not scene.asseoir("barthelemy_taximan") or not scene.conducteur.is_visible_in_tree():
+            quit(1)
+            return
+        if nom == "car_loin" and scene.conducteur != silhouette:
             quit(1)
             return
         scene.rouler(.355, .18)
@@ -42,6 +52,9 @@ func tester() -> void:
         var triangles := root.get_render_info(Viewport.RENDER_INFO_TYPE_VISIBLE, Viewport.RENDER_INFO_PRIMITIVES_IN_FRAME)
         var appels := root.get_render_info(Viewport.RENDER_INFO_TYPE_VISIBLE, Viewport.RENDER_INFO_DRAW_CALLS_IN_FRAME)
         print(nom, " triangles=", triangles, " appels=", appels)
+        if nom == "car_loin" and (triangles > 1000 or appels > 16):
+            quit(1)
+            return
         var image := root.get_texture().get_image()
         if triangles <= 0 or appels <= 0 or (precedent > 0 and triangles >= precedent) or image.save_jpg("res://" + nom + ".jpg", 0.95) != OK:
             quit(1)
