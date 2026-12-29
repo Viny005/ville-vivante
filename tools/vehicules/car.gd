@@ -39,6 +39,36 @@ func verifier_vue(scene, camera: Camera3D, nom: String, avant: bool) -> bool:
     return await pixels() == reference
 
 
+func verifier_chocs(scene, camera: Camera3D, nom: String) -> bool:
+    var vues := {&"front": Vector3.BACK, &"rear": Vector3.FORWARD,
+                 &"left": Vector3.LEFT, &"right": Vector3.RIGHT}
+    for zone: StringName in vues:
+        camera.position = vues[zone] * 10.0 + Vector3.UP * 2.4
+        camera.look_at(Vector3.UP * 1.15)
+        var intact := await pixels()
+        # Isoler la tôle en restant sous le seuil de bris de vitre.
+        scene.appliquer_degats(zone, scene.seuil_vitre * .8)
+        if await pixels() == intact:
+            push_error("%s déformation invisible %s" % [nom, zone])
+            return false
+        scene.appliquer_degats(zone, .9)
+        var brise := await pixels()
+        for piece in scene.VITRES[zone]:
+            var vitre := scene.piece(piece) as MeshInstance3D
+            var materiau := vitre.material_override
+            vitre.material_override = null
+            if await pixels() == brise:
+                push_error("%s bris invisible %s" % [nom, piece])
+                return false
+            vitre.material_override = materiau
+        scene.appliquer_degats(zone, 0)
+        if await pixels() != intact:
+            push_error("%s réparation incomplète %s" % [nom, zone])
+            return false
+        print(nom, " choc vérifié ", zone)
+    return true
+
+
 func tester() -> void:
     var camera := Camera3D.new()
     root.add_child(camera)
@@ -101,6 +131,9 @@ func tester() -> void:
                 push_error(nom + " contrôle visuel incomplet")
                 quit(1)
                 return
+        if not await verifier_chocs(scene, camera, nom):
+            quit(1)
+            return
         camera.transform = cadrage
         var caisse := scene.piece("caisse") as MeshInstance3D
         for zone in scene.FORMES:

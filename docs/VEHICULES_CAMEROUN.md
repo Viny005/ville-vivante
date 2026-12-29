@@ -151,6 +151,12 @@ Comparer les vues arrière du [modèle détaillé](visuels/vehicules-cameroun/ca
 
 Pour chaque variante, le banc fige le conducteur et compare les pixels avant compression JPEG. À l’avant, il éteint les phares, puis les rétablit et efface temporairement le texte de la plaque. Il masque aussi le conducteur seul. À l’arrière, il relâche le frein en gardant les feux de nuit, puis teste l’inscription arrière. Chaque intervention doit modifier l’image et chaque vue restaurée doit retrouver exactement ses pixels initiaux. Ce contrôle détecte une absence d’effet visible sans garantir la lisibilité des caractères en circulation.
 
+### Dégâts visibles du minibus
+
+Depuis la racine, `python tools/vehicules/car.py --verifier` reconstruit les deux modèles dans un projet temporaire sans remplacer les GLB ni les JPEG du dépôt. Le banc place la caméra face à chaque côté, à 10 m horizontalement, pour les deux niveaux de détail. Il compare les pixels après trois images de stabilisation.
+
+Sous Godot 4.8 Compatibility sur Intel Iris Xe, les huit déformations à 80 % du seuil de bris ont changé l’image. À 90 % de dégâts, retirer séparément le matériau brisé de chacune des six vitres a changé les pixels dans les douze cas. Les huit remises à zéro ont reproduit exactement la vue intacte. Ce test contrôle le rendu sur véhicule immobile. Il reste à vérifier le déclenchement des dégâts en circulation.
+
 ## Reste à faire
 
 1. Taxi : la rouille et les éraflures se voient peu en plein soleil.
