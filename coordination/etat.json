@@ -1,5 +1,5 @@
 {
-  "version": 848,
+  "version": 849,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -4468,8 +4468,8 @@
         "codex"
       ],
       "branche": "codex/qualite-integration",
-      "vu": "2026-12-29T00:43:27Z",
-      "reprise": "commit 149b5786d575025e5cff554776b92a3c850fb681, suite dans le journal",
+      "vu": "2026-12-29T01:05:52Z",
+      "reprise": "commit 2c81fd3d020444d8ca77b49c7693c275d2e09adf, suite dans le journal",
       "sha": "bfedfbf1f0b80a9df59ed1e089862ed3ca4a5943",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/59",
       "dernier_porteur": "claude",
@@ -4480,7 +4480,7 @@
         "lien": "https://github.com/Viny005/ville-vivante/commit/305862b7ec942d5fc2d6dd9976559083d6f8ef0c"
       },
       "porteur": "codex",
-      "expire": "2026-12-29T02:13:27Z"
+      "expire": "2026-12-29T02:35:52Z"
     },
     "T-201": {
       "titre": "Musique libre dans le jeu : makossa, bikutsi, afrobeat",
