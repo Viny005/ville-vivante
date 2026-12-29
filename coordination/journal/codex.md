@@ -1671,3 +1671,37 @@ Messages Godot à l’import et au rendu, sans contournement
     ERROR: Error saving editor settings to
 
 Relecture demandée à ChatGPT sur la transition et la silhouette. Références individuelles avec dates, auteurs et licences toujours à obtenir auprès des auteurs, réseau interdit. Avant circulation, adapter les collisions de 4,36 m à la caisse de 5,43 m avec le responsable de traffic_vehicle.gd hors périmètre. Aucun test de distance automatique, des autres familles ou de la suite intégrée dans ce passage.
+
+## 2026-12-29 06:00 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 8 min, code de fin : 0
+- Tache : realiser T-200
+- Fichiers : 4
+
+# T-200 — Distance de caméra du minibus
+
+Lot réservé à Codex, suite de 7169f7b. Le passage précédent forçait le changement de modèle. Le minibus installé suit maintenant la caméra active en reprenant les seuils de la carrosserie de 7fac51b. Le banc contrôle huit positions avec une origine décalée, dans les deux sens. Aucun nouveau réglage.
+
+Premier lancement de tools/vehicules/car.py sous Godot 4.8, contrôle gd_check.py en échec sur car.gd ligne 98, type de la variable attendu indéterminé. Correction par déclaration booléenne.
+
+Messages à l’import Godot, sans contournement des restrictions Windows
+
+    ERROR: Could not create editor data directory: C:/Users/kamad/AppData/Roaming/Godot
+    ERROR: Could not create editor config directory: C:/Users/kamad/AppData/Roaming/Godot
+    ERROR: Could not create editor cache directory: C:/Users/kamad/AppData/Local/Godot
+    ERROR: Failed to read the root certificate store.
+    ERROR: Could not open 'user://' directory: 'user://'.
+    ERROR: Cannot open directory 'C:/Users/kamad/AppData/Roaming/Godot/feature_profiles'.
+    ERROR: Condition "p_image.is_null()" is true.
+    ERROR: Can't save resource to empty path. Provide non-empty path or a Resource with non-empty resource_path.
+    ERROR: Error saving editor settings to
+    ERROR: Cannot create file 'C:/Users/kamad/AppData/Local/Godot/editor_doc_cache-4.8.res'.
+    ERROR: Cannot save editor help cache (C:/Users/kamad/AppData/Local/Godot/editor_doc_cache-4.8.res).
+
+Relecture demandée à ChatGPT sur les seuils et le transfert des équipements. T-200 reste ouverte. Obtenir auprès des auteurs les clichés individuels, dates, auteurs et licences, indisponibles dans les documents locaux. Réseau interdit. Avant circulation, coordonner le gabarit de collision de 5,43 m avec le responsable de traffic_vehicle.gd hors périmètre. Ni circulation, ni autres familles, ni suite intégrée testées ici.
+Second lancement après correction, Python du runtime Codex, Godot 4.8 Compatibility, sortie 0 et CAR_OK. gd_check.py --project sur trois scripts, zéro erreur. Les huit positions et les contrôles de transfert passent. Près 54 136 triangles et 25 appels, loin 956 et 16. Après bascules automatiques 956 puis 54 136 triangles. JPEG proche régénéré. git diff --check, code 0.
+
+Message au rendu
+
+    ERROR: Can't create shader cache folder, no shader caching will happen: user://

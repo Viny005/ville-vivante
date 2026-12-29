@@ -4,6 +4,9 @@ const Vehicule = preload("res://vehicule_realiste.gd")
 var proche := Vehicule.new()
 var loin := Vehicule.new()
 var actif := proche
+## Même hystérésis que FigureVehicule (7fac51b).
+const SEUIL := 13.0
+const MARGE := 1.0
 
 
 func installer(peinture: Color, plaque: String, pilote: String) -> bool:
@@ -13,7 +16,20 @@ func installer(peinture: Color, plaque: String, pilote: String) -> bool:
     loin.process_mode = PROCESS_MODE_DISABLED
     if not proche.installer("car", peinture, plaque) or not loin.installer("car_loin", peinture, plaque):
         return false
-    return proche.asseoir(pilote) and loin.asseoir(pilote)
+    if not proche.asseoir(pilote) or not loin.asseoir(pilote):
+        return false
+    set_process(true)
+    return true
+
+
+func _init() -> void:
+    set_process(false)
+
+
+func _process(_delta: float) -> void:
+    var camera := get_viewport().get_camera_3d()
+    var limite := SEUIL - MARGE if actif == loin else SEUIL
+    afficher_loin(camera != null and global_position.distance_squared_to(camera.global_position) > limite * limite)
 
 
 func afficher_loin(eloigne: bool) -> void:

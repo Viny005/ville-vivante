@@ -86,10 +86,23 @@ func tester() -> void:
     bus.actif.appliquer_degats(&"left", .45)
     bus.actif.regler_feux(true, true)
     var plaque = bus.actif.piece("plaque_avant").get_surface_override_material(0).albedo_texture.get_image().get_data()
+    bus.position = Vector3(3, 0, -4)
     for distant in [true, false]:
         var ancien := bus.actif
         ancien.rouler(.71, .21 if distant else -.13)
-        bus.afficher_loin(distant)
+        var distances := [6.0, 12.5, 13.0, 13.01] if distant else [25.0, 13.0, 12.5, 12.0]
+        for distance in distances:
+            camera.global_position = bus.global_position + Vector3.BACK * distance
+            camera.look_at(bus.global_position + Vector3.UP * 1.15)
+            await RenderingServer.frame_post_draw
+            var attendu: bool = distant if distance == distances.back() else not distant
+            if (bus.actif == bus.loin) != attendu:
+                push_error("Niveau de détail incorrect à %s m" % distance)
+                quit(1)
+                return
+        # Reprendre le cadrage de mesure sans franchir le seuil de retour.
+        camera.position = bus.position + Vector3(6, 3.2, 6) * (2.0 if distant else 1.0)
+        camera.look_at(bus.position + Vector3.UP * 1.15)
         var courant := bus.actif
         if ancien.is_visible_in_tree() or ancien.can_process() or not courant.conducteur.is_visible_in_tree():
             quit(1)
