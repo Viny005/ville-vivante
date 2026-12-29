@@ -1430,3 +1430,29 @@ Lot imposé par la réservation. Cette branche ne contenait ni sons ni système 
 Python embarqué sous Windows, six tests de test_ressources.py et deux de test_sons.py (chargés en mémoire depuis 8e6c7099) réussis. Chemins POSIX, imports, tailles et SHA-256 des dix fichiers vérifiés pour chaque source. En-têtes Ogg/Vorbis, tailles et empreintes des 33 fichiers de référence conformes. Total distinct de 2 972 970 octets dont 1 585 522 présents ici. git diff --check réussi avec avertissement LF/CRLF. Godot et F2 non testés, le système et le scénario sonore manquent ici.
 
 Demande de relecture à ChatGPT après reprise. Réunir T-129 et ces fichiers, conserver les autres sections du guide de la PR 51. Étendre la réservation à tools/sons/monter.py et generer.py, absents ici, pour employer relative_to(RACINE).as_posix() à la comparaison et à l’écriture. Régénérer et remonter sous Windows puis relancer les tests. Faire écouter les mixages finaux, surtout marché, foule et ville, et consigner les droits ou remplacer tout extrait identifiable avant diffusion. Aucun contrôle auditif réalisé pendant ce passage.
+
+## 2026-12-29 01:00 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 11 min, code de fin : 0
+- Tache : realiser T-200
+- Fichiers : 13
+
+# T-200 — correction de la relecture de la PR 59
+
+Lot réservé, priorité 1. Reprise de la fiche et des huit captures de bfedfbf, ajout du comparateur indépendant et de deux captures Godot. La branche locale n’a pas les dépendances de circulation et d’atelier de cette PR. Conserver son historique et ses modèles lors de l’intégration. Aucun réglage de jeu ajouté.
+
+Godot 4.8.stable.official.6b1d9928d. Lancement de la ville sans affichage avec --quit-after 2 bloqué, arrêté manuellement, échec. Python embarqué 3.12.14, comptage GLB réussi. Deux comparaisons Godot réussies dont la dernière à 42°. Cinq images stables par révision, 438 puis 445 appels, 1 003 382 puis 831 151 triangles. Dix JPEG décodés en 1600 × 900 et cadrage des deux nouvelles vues vérifié. gd_check.py a d’abord refusé le chemin hors projet, puis réussi sur le projet temporaire du banc (1 fichier, 0 erreur). Suite complète et F2 non testés ici. Le succès GitHub fourni concerne uniquement bfedfbf.
+
+Incidents locaux relevés sans élévation de droits ni nouvelle tentative réseau
+- Git, lecture du diff avec récupération implicite échouée, puis désactivée pour les lectures suivantes
+  fatal: unable to access 'https://github.com/Viny005/ville-vivante.git/': Failed to connect to github.com port 443 after 85 ms: Could not connect to server
+  fatal: could not fetch c3bfc3446a4a514f2a696f536dd32b51dbac120c from promisor remote
+- Identification des processus du test
+  Get-CimInstance : Zugriff verweigert.
+  HRESULT 0x80041003,Microsoft.Management.Infrastructure.CimCmdlets.GetCimInstanceCommand
+- Godot au démarrage et pendant les rendus
+  ERROR: Failed to read the root certificate store.
+  ERROR: Can't create shader cache folder, no shader caching will happen: user://
+
+Relecture indépendante demandée à ChatGPT sur le protocole et les captures. Continuer sur la PR 59 avec T-219 (#62). Retrouver les références photo individuelles datées et licenciées, complèter le car, contrôler la berline et les motos, puis toutes les familles de près et de loin avec plaques, occupants, dégâts et feux. Objet local manquant pour le taxi éloigné de base cd4f331a7b6a9241fb044d7577f346d401290052. Relancer la suite sur l’intégration complète.
