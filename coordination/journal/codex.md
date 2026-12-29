@@ -1786,3 +1786,26 @@ Messages du moteur sans contournement
     WARNING: Loaded resource as image file, this will not work on export: 'res://modeles/vehicules/plaque_caracteres.png'. Instead, import the image file as an Image resource and load it normally as a resource.
 
 Relecture demandée à ChatGPT sur le test des rayures. Les quatre zones sont activées ensemble pour les pixels. Ni circulation, ni minibus, ni suite intégrée relancés. T-200 reste ouverte. Obtenir des auteurs les URL individuelles, auteurs, dates et licences des photos absentes des fiches locales, sans réseau ici. Coordonner le gabarit du minibus de 5,43 m avec le responsable de traffic_vehicle.gd avant intégration.
+
+## 2026-12-29 08:00 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 10 min, code de fin : 0
+- Tache : realiser T-200
+- Fichiers : 3
+
+# T-200 — Rayures par zone
+
+Lot réservé à Codex. L’activation simultanée des quatre zones masquait les défauts des motos sans déformation. Le banc isole chaque composante à 6 et 25 m et compare les pixels avant impact, après impact et après réparation. Aucun réglage du jeu modifié.
+
+Python 3.12 du runtime Codex (python absent du PATH), tools/vehicules/familles.py --verifier, archive locale 7fac51b. Godot 4.8 Compatibility, Intel Iris Xe. gd_check.py --project sur le projet temporaire sans erreur. Deux essais exploratoires en vue frontale ont échoué. Dix contrôles en échec avec les dimensions de collision puis deux avec 0,16 × 0,72 m (avant de la moto-taxi aux deux distances). La dernière expérience change à la fois la vue avant et la demi-longueur. Elle ne permet pas d’attribuer à l’angle seul une différence entre essais.
+
+Messages de Godot sans contournement
+
+    ERROR: Can't create shader cache folder, no shader caching will happen: user://
+    ERROR: Failed to read the root certificate store.
+    WARNING: Loaded resource as image file, this will not work on export: 'res://modeles/vehicules/plaque_caracteres.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+
+Dernier essai réussi, sortie 0, FAMILLES_OK. 32 vues de voitures, 6/16 vues de motos modifiées avec le gabarit d’origine contre 16/16 avec les demi-dimensions expérimentales de peinture 0,16 × 0,52 m. Les 48 réparations retrouvent les pixels initiaux. 62 étapes et douze JPEG temporaires. Pas de suite intégrée ni de nouvel essai du minibus.
+
+Relecture demandée à ChatGPT. Vérifier la localisation des rayures avant de transférer le réglage aux deux matériaux du jeu sur la branche intégrée. Les scripts de 7fac51b diffèrent de cette branche. Obtenir auprès des auteurs les clichés individuels datés avec URL, auteur et licence, absents des fiches disponibles hors réseau. Coordonner la collision du minibus avant les essais en circulation. T-200 reste ouverte.

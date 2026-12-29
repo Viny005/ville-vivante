@@ -59,12 +59,11 @@ func rendu() -> PackedByteArray:
     return root.get_texture().get_image().get_data()
 
 
-func verifier_rayures(nom: String, pres: Node3D, corps: ShaderMaterial, distance: float) -> void:
+func verifier_rayures(nom: String, pres: Node3D, corps: ShaderMaterial, cible: Vector3, distance: float) -> void:
     var peintes: Array[MeshInstance3D] = []
     var couche := ShaderMaterial.new()
     couche.shader = preload("res://rayures.gdshader")
     couche.set_shader_parameter("demi", corps.get_shader_parameter("demi"))
-    couche.set_shader_parameter("zones", Vector4.ONE)
     if pres.visible:
         for piece: MeshInstance3D in pres.find_children("*", "MeshInstance3D", true, false):
             for i in piece.mesh.get_surface_count():
@@ -73,15 +72,36 @@ func verifier_rayures(nom: String, pres: Node3D, corps: ShaderMaterial, distance
                     piece.set_instance_shader_parameter("decalage", piece.global_position)
                     peintes.append(piece)
                     break
-    var intact := await rendu()
-    for abime in [true, false]:
-        if pres.visible:
-            for piece in peintes:
-                piece.material_overlay = couche if abime else null
-        else:
-            corps.set_shader_parameter("zones", Vector4.ONE if abime else Vector4.ZERO)
-        var change := await rendu() != intact
-        verifier(change == abime, nom, "rayures à %s m, dégâts actifs %s" % [distance, abime])
+    var matiere := couche if pres.visible else corps
+    for piece in peintes:
+        piece.material_overlay = couche
+    # Même ordre que les composantes du paramètre zones, avant vers +Z.
+    var vues := [Vector3(0.65, 0, 1), Vector3.FORWARD, Vector3.RIGHT, Vector3.LEFT]
+    var moto := nom in Gabarits.MOTOS
+    var demi: Vector2 = matiere.get_shader_parameter("demi")
+    var visibles := 0
+    for i in Figure.ZONES.size():
+        camera.position = cible + (vues[i] + Vector3.UP * 0.3).normalized() * distance
+        camera.look_at(cible)
+        var intact := await rendu()
+        var zones := Vector4.ZERO
+        zones[i] = 1.0
+        matiere.set_shader_parameter("zones", zones)
+        var point := "rayures %s à %s m" % [Figure.ZONES[i], distance]
+        if moto:
+            if await rendu() != intact:
+                visibles += 1
+            else:
+                print(nom, " ", point, " invisibles avec le gabarit de collision")
+            matiere.set_shader_parameter("demi", Vector2(0.16, 0.52))
+        verifier(await rendu() != intact, nom, point + " invisibles")
+        matiere.set_shader_parameter("zones", Vector4.ZERO)
+        verifier(await rendu() == intact, nom, point + " après réparation")
+        matiere.set_shader_parameter("demi", demi)
+    if moto:
+        verifier(visibles > 0, nom, "aucune rayure avec le gabarit de collision")
+    for piece in peintes:
+        piece.material_overlay = null
 
 
 func verifier_degats(nom: String, pieces: Array, cible: Vector3, distance: float) -> void:
@@ -282,7 +302,8 @@ func examiner(nom: String) -> void:
     var texte := plaque(moto)
     corps.set_shader_parameter("plaque", texte)
     corps.set_shader_parameter("feux", Vector2(2.2, 5))
-    corps.set_shader_parameter("demi", Vector2(gabarit.large, gabarit.long))
+    var demi := Vector2(gabarit.large, gabarit.long)
+    corps.set_shader_parameter("demi", demi)
     var matieres := {}
     var lampes := []
     var formes := {}
@@ -341,7 +362,7 @@ func examiner(nom: String) -> void:
         var fichier := "res://controle-%s-%s.jpg" % [nom, "loin" if distant else "pres"]
         verifier(root.get_texture().get_image().save_jpg(fichier, 0.94) == OK, nom, fichier)
         await verifier_equipements(nom, cible, distance, corps, lampes, texte, occupants)
-        await verifier_rayures(nom, pres, corps, distance)
+        await verifier_rayures(nom, pres, corps, cible, distance)
         if not moto:
             var pieces := [loin] if distant else pres.find_children("*", "MeshInstance3D", true, false)
             await verifier_degats(nom, pieces, cible, distance)

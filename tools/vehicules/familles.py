@@ -37,7 +37,7 @@ def verifier(projet, copier):
     subprocess.run([sys.executable, ".agent/skills/godot-gdscript/scripts/gd_check.py",
                     "--project", str(projet), str(script), "--no-import"], cwd=RACINE, check=True, timeout=160)
     godot(projet, "--resolution", "1600x900", "--fixed-fps", "60",
-          "--quit-after", "1000", "--script", "res://familles.gd")
+          "--quit-after", "1600", "--script", "res://familles.gd")
     journal = (projet / "banc.log").read_text(encoding="utf8")
     if "SCRIPT ERROR:" in journal or "FAMILLES_OK" not in journal or journal.count("BASCULE ") != 6:
         raise RuntimeError("Contrôle incomplet")
