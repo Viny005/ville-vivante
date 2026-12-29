@@ -386,3 +386,18 @@ variantes. Cette enveloppe prudente évite un changement de taille au passage
 4,36 m laisse dépasser 61 cm à chaque bout. Avant de mettre le car en rue,
 adapter la collision, l’espacement entre véhicules de longueurs différentes,
 la détection des piétons et le contrôle de place libre à la réapparition.
+
+### Choc frontal sur les modèles livrés
+
+Depuis la racine, `python tools/vehicules/car.py --verifier` compare chaque
+GLB du dépôt octet par octet à celui que produit le générateur puis importe
+la copie du dépôt. Avec `--chocs` seul, le même contrôle renouvelle aussi
+les deux captures après réussite du banc. Sans argument, le script régénère
+les modèles et les vues intactes.
+
+[Modèle proche après impact](visuels/vehicules-cameroun/car_choc.jpg) et
+[modèle éloigné après impact](visuels/vehicules-cameroun/car_loin_choc.jpg)
+sont photographiés à cadrage identique dans Godot 4.8 Compatibility,
+à 10 m devant le véhicule et 2,4 m de hauteur, dégâts avant à 0,9.
+Le banc impose chaque modèle pour comparer le pare-brise et la tôle.
+Il vérifie ensuite le retour aux pixels initiaux après réparation.

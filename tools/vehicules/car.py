@@ -199,7 +199,7 @@ def construire(chemin, loin):
                        struct.pack("<I4s", len(donnees), b"BIN\0") + donnees)
 
 
-def produire(projet):
+def produire(projet, verifier=False, chocs=False):
     (projet/"project.godot").write_text("config_version=5\n")
     script = projet/"car.gd"
     shutil.copyfile(ICI/script.name, script)
@@ -212,7 +212,14 @@ def produire(projet):
         (projet/fichier).parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(source/fichier, projet/fichier)
     for nom in ("car", "car_loin"):
-        construire(modeles/(nom+".glb"), nom == "car_loin")
+        cible = modeles / (nom + ".glb")
+        construire(cible, nom == "car_loin")
+        if verifier:
+            genere = cible.read_bytes()
+            shutil.copyfile(source / "modeles/vehicules" / cible.name, cible)
+            if cible.read_bytes() != genere:
+                raise RuntimeError(f"{cible.name} diffère du modèle généré")
+            print(cible.name, "identique au modèle généré", flush=True)
     godot(projet, "--headless", "--import", "--quit-after", "1000")
     subprocess.run([sys.executable, ".agent/skills/godot-gdscript/scripts/gd_check.py",
                     "--project", str(projet), str(script), str(projet/"vehicule_realiste.gd"),
@@ -222,7 +229,10 @@ def produire(projet):
     journal = (projet/"banc.log").read_text(encoding="utf8")
     if "CAR_OK" not in journal or "SCRIPT ERROR:" in journal:
         raise RuntimeError("Rendu incomplet")
-    if "--verifier" in sys.argv:
+    if chocs:
+        for image in ("car_choc.jpg", "car_loin_choc.jpg"):
+            shutil.copyfile(projet/image, RACINE/"docs/visuels/vehicules-cameroun"/image)
+    if verifier:
         return
     for nom in ("car", "car_loin"):
         arriere = nom + "_arriere.jpg"
@@ -235,4 +245,5 @@ def produire(projet):
 
 if __name__ == "__main__":
     with tempfile.TemporaryDirectory(dir=ICI) as tmp:
-        produire(Path(tmp))
+        produire(Path(tmp), "--verifier" in sys.argv or "--chocs" in sys.argv,
+                 "--chocs" in sys.argv)

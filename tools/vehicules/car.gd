@@ -53,6 +53,8 @@ func verifier_chocs(scene, camera: Camera3D, nom: String) -> bool:
             return false
         scene.appliquer_degats(zone, .9)
         var brise := await pixels()
+        if zone == &"front" and root.get_texture().get_image().save_jpg("res://" + nom + "_choc.jpg", .95) != OK:
+            return false
         for piece in scene.VITRES[zone]:
             var vitre := scene.piece(piece) as MeshInstance3D
             var materiau := vitre.material_override

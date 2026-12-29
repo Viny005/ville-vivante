@@ -2164,3 +2164,38 @@ Messages pendant les rendus, sans contournement ni arrêt des mesures
     ERROR: Failed to read the root certificate store.
 
 Relecture demandée à ChatGPT. Prochain pas, obtenir les références photo individuelles datées et sous licence hors de ce passage sans réseau. Inclure traffic_vehicle.gd dans la réservation avant d’adapter les collisions et les espacements pour le minibus encore hors circulation.
+
+## 2026-12-29 17:30 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 7 min, code de fin : 0
+- Tache : realiser T-200
+- Fichiers : 5
+
+# T-200 — Minibus livré et dégâts frontaux
+
+Tâche réservée, point 1 de la relecture PR 59. Le banc car.py en mode --verifier ou --chocs compare les deux GLB du dépôt aux constructions temporaires et importe les copies du dépôt. Le mode --chocs publie localement deux vues après impact uniquement après validation du banc. Aucun réglage de jeu ajouté.
+
+Python embarqué, tools/vehicules/car.py --chocs. Les deux comparaisons binaires réussissent. Suite complète non exécutée.
+
+Messages pendant l’import Godot 4.8, sans contournement
+
+    ERROR: Could not create editor data directory: C:/Users/kamad/AppData/Roaming/Godot
+    ERROR: Could not create editor config directory: C:/Users/kamad/AppData/Roaming/Godot
+    ERROR: Could not create editor cache directory: C:/Users/kamad/AppData/Local/Godot
+    ERROR: Failed to read the root certificate store.
+    ERROR: Cannot create file 'C:/Users/kamad/AppData/Local/Godot/editor_doc_cache-4.8.res'.
+    ERROR: Cannot save editor help cache (C:/Users/kamad/AppData/Local/Godot/editor_doc_cache-4.8.res).
+    ERROR: Could not open 'user://' directory: 'user://'.
+    ERROR: Cannot open directory 'C:/Users/kamad/AppData/Roaming/Godot/feature_profiles'.
+    ERROR: Condition "p_image.is_null()" is true.
+
+Relecture demandée à ChatGPT. Les références photo individuelles datées et sous licence restent à obtenir hors de ce passage sans réseau. Le minibus reste hors circulation en attendant la réservation de traffic_vehicle.gd pour les collisions et l’adaptation des espacements.
+
+Autres messages de l’éditeur et du rendu
+
+    ERROR: Can't save resource to empty path. Provide non-empty path or a Resource with non-empty resource_path.
+    ERROR: Error saving editor settings to
+    ERROR: Can't create shader cache folder, no shader caching will happen: user://
+
+gd_check.py --project sur projet temporaire après import, 3 scripts, 0 erreur. Godot 4.8 Compatibility, CAR_OK, sortie 0. Quatre zones par variante et 41 positions validées. Proche 54 136 triangles et 25 appels, loin 956 triangles et 16 appels. Deux JPEG de choc frontal et procédure dans docs/VEHICULES_CAMEROUN.md.
