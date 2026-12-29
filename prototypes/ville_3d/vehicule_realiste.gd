@@ -147,6 +147,9 @@ func regler_feux(freinage: bool, nuit: bool) -> void:
 func freiner(freinage: bool) -> void:
     regler_feux(freinage,_nuit)
 
+func regler_nuit(nuit: bool) -> void:
+    regler_feux(_freinage,nuit)
+
 ## À la bascule entre deux représentations du même véhicule.
 func reprendre_etat(source: Node3D) -> void:
     seuil_vitre = source.seuil_vitre

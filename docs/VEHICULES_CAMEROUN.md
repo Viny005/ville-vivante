@@ -222,3 +222,15 @@ Les vues de trois quarts à 25 m et 70° montrent une différence sur les quatre
 3. Mettre la petite voiture et le monospace dans la flotte de départ après la PR 9. Contrôler la berline et intégrer le car après validation de sa silhouette. Reprendre les deux motos 125 de T-219 (PR 62, voir `docs/MOTOS_DOUALA.md` à la révision `7fac51b`). Vérifier chaque famille en circulation de près et de loin, plaques, occupants, dégâts et feux compris. Le taxi éloigné de la base manque dans la copie locale.
    Pour chaque silhouette, retrouver auprès des auteurs les clichés réellement consultés, leur URL individuelle, auteur, date et licence. Les catégories et annonces ci-dessus et celles de T-219 ne suffisent pas.
 4. Bruit de moteur propre à chaque modèle, avec le fil des sons (PR 51).
+
+## Freinage en circulation
+
+Depuis la racine, lancer `python tools/vehicules/circulation.py` avec GODOT défini.
+Le banc reprend les deux premières fiches F2 par défaut et avance de 30 pas
+à 60 Hz sur route dégagée. Il vérifie la présence des conducteurs et la rotation
+des roues, puis commande le freinage et alterne nuit, jour et nuit. Les stops
+doivent rester à 2,2. Deux impacts arrière en vue simplifiée éteignent les feux
+endommagés. Au retour en vue détaillée, la réparation rétablit les stops et le
+relâchement du frein ramène les feux de position à 0,6. La plaque simplifiée
+est contrôlée par son texte et sa couche de rendu. Ce test sans affichage
+ne mesure ni la lisibilité à distance ni le coût du rendu.

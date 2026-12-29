@@ -46,7 +46,7 @@ func configurer(visuels: Dictionary) -> void:
 func regler_nuit(nuit: bool) -> void:
     for car in vehicles:
         if car.realiste!=null:
-            car.realiste.regler_feux(false,nuit)
+            car.realiste.regler_nuit(nuit)
 
 ## Réglages F2. La flotte n'est refaite que si sa composition change ; sinon les
 ## véhicules gardent leur position et leurs dégâts.

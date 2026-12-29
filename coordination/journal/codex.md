@@ -1946,3 +1946,30 @@ Messages de l’import et du rendu, sans contournement
     ERROR: Can't create shader cache folder, no shader caching will happen: user://
 
 Relecture demandée à ChatGPT sur la mise à jour des feux. Trajet simulé hors circulation. Coordonner le gabarit de collision dans traffic_vehicle.gd hors réservation, vérifier les familles en circulation et compléter auprès des auteurs les références photographiques individuelles datées et sous licence, indisponibles hors réseau. Suite intégrée non lancée.
+
+## 2026-12-29 13:00 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 8 min, code de fin : 0
+- Tache : realiser T-200
+- Fichiers : 5
+
+# T-200 — Freinage en circulation
+
+Lot réservé, suite de la relecture PR 59 sur les familles en mouvement. La commande de nuit du trafic annulait le freinage des modèles détaillés. Elle conserve désormais son état. Ajout du banc circulation et de son protocole. Aucun réglage ajouté.
+
+Premier essai de circulation.py, échec de l’import Godot temporaire, subprocess.TimeoutExpired (timed out after 160.0 seconds). Messages de l’import, doublons omis
+
+    ERROR: Could not create editor data directory: C:/Users/kamad/AppData/Roaming/Godot
+    ERROR: Could not create editor config directory: C:/Users/kamad/AppData/Roaming/Godot
+    ERROR: Could not create editor cache directory: C:/Users/kamad/AppData/Local/Godot
+    ERROR: Failed to read the root certificate store.
+    ERROR: Cannot create file 'C:/Users/kamad/AppData/Local/Godot/editor_doc_cache-4.8.res'.
+    ERROR: Cannot save editor help cache (C:/Users/kamad/AppData/Local/Godot/editor_doc_cache-4.8.res).
+    ERROR: Could not open 'user://' directory: 'user://'.
+    ERROR: Cannot open directory 'C:/Users/kamad/AppData/Roaming/Godot/feature_profiles'.
+    ERROR: Condition "p_image.is_null()" is true.
+
+Second essai avec les imports déjà présents du projet après comparaison des empreintes sources. Python du runtime Codex, tools/vehicules/circulation.py, sortie 0. gd_check.py --project sur copie temporaire, 3 scripts, 0 erreur. Godot 4.8 sans affichage, CIRCULATION_OK, taxi VV 0001 et berline VV 0002 à 1,1 m/s après 30 pas. Message persistant « ERROR: Failed to read the root certificate store. »
+
+Relecture demandée à ChatGPT. Bascule manuelle et impacts injectés. Suite complète et nouvelles captures non réalisées. Poursuivre les contrôles des autres familles, coordonner le gabarit du minibus hors réservation et obtenir auprès des auteurs les références photo individuelles datées et sous licence. Réseau exclu de ce passage.
