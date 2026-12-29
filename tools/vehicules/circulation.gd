@@ -79,6 +79,9 @@ func tester_gabarits() -> bool:
     essai.reglages.flotte.resize(1)
     essai.setup()
     var corps := essai.vehicles[0]
+    var collision := corps.find_children("*", "CollisionShape3D", false, false)[0] as CollisionShape3D
+    var taille: Vector3 = collision.shape.size
+    var centre := collision.position
     if not corps.apply_impact(Vector3.BACK * -2, .8):
         return false
     if not essai.monter_minibus(0, visuels) or essai.monter_minibus(0, visuels):
@@ -90,6 +93,24 @@ func tester_gabarits() -> bool:
             return false
         if vide.actif.conducteur != null or vide.loin.piece("conducteur_loin").visible:
             return false
+    var degat: float = corps.damage.level(&"rear")
+    for detail in [false, true]:
+        corps.attendre(true)
+        visuels.vehicles = detail
+        essai.configurer(visuels)
+        if collision.shape.size != taille or collision.position != centre or not collision.disabled:
+            return false
+        corps.attendre(false)
+        if vide.visible or not vide.is_queued_for_deletion() or (corps.realiste != null) != detail:
+            return false
+        if corps.damage.level(&"rear") != degat or corps.is_taxi != essai.reglages.flotte[0].taxi:
+            return false
+        if not detail:
+            visuels.vehicles = true
+            if not essai.monter_minibus(0, visuels):
+                return false
+            vide = corps.realiste
+    print("MINIBUS_REHABILLAGE_OK")
     essai.free()
     print("MINIBUS_SANS_CONDUCTEUR_OK")
     var camera := Camera3D.new()

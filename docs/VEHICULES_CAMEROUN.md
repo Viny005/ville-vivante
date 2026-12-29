@@ -461,7 +461,14 @@ Le banc vérifie le refus du montage quand les véhicules détaillés sont
 désactivés, le refus d’un doublon et la conservation des dégâts arrière
 et du seuil de 0,42 sur un aller-retour sans conducteur.
 
-Seul le banc choisit ce montage. Pour le raccorder à F2, prévoir le choix
-du modèle dans la flotte et gérer le réhabillage dans `configurer()`.
-En l’état, cette fonction choisit encore entre taxi et berline et ne
-rétablit pas le gabarit d’une voiture après un changement de modèle.
+Seul le banc choisit ce montage. Pour le raccorder à F2, il reste à
+ajouter le choix du modèle dans la flotte. Pour l’instant, tout appel à
+`configurer()` remplace le minibus par le taxi ou la berline de la fiche.
+Le montage mémorise le centre et la taille de la boîte d’origine avant
+de l’agrandir. Au retour, le trafic restaure ces valeurs et masque le
+minibus dès la demande de suppression, y compris en mode simplifié.
+
+Le contrôle `MINIBUS_REHABILLAGE_OK` teste les deux modes sur un véhicule
+endommagé mis en attente. Il vérifie que la collision reste désactivée
+pendant le changement et que les dégâts arrière et le statut de taxi
+correspondent à ceux attendus.

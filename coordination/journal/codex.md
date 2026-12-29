@@ -2330,3 +2330,25 @@ Messages observés pendant la sauvegarde des préférences de l’éditeur à l�
     While attempting to print an error, another error was printed:
 
 Seul le banc sélectionne le minibus. Suite complète et F2 non testés, aucune nouvelle capture. Prochaine étape, étendre la réservation à traffic_vehicle.gd et reglages/vehicules.gd pour le choix du modèle et le retour au gabarit voiture lors du réhabillage. Obtenir des auteurs les références photo individuelles datées avec auteur et licence, réseau interdit ici. Relecture demandée à ChatGPT sur le montage et les contrôles de conservation des dégâts.
+
+## 2026-12-29 20:30 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 6 min, code de fin : 0
+- Tache : realiser T-200
+- Fichiers : 3
+
+# T-200 — Retour du minibus à la voiture
+
+Lot réservé, suite du montage de a0faf7a. L’habillage vide empêchait le démontage en mode simple et la boîte restait trop grande dans les deux modes. Le trafic mémorise et restaure le volume initial. Le banc teste le changement hors circulation, les dégâts et le statut de taxi.
+
+Python du runtime Codex, tools/vehicules/circulation.py, sortie 0. gd_check.py sur quatre scripts du projet temporaire, zéro erreur. Godot 4.8 sans affichage, MINIBUS_REHABILLAGE_OK, MINIBUS_SANS_CONDUCTEUR_OK, deux arrêts, quatre chocs, GABARITS_OK et CIRCULATION_OK. Git diff --check signale les retours CR des deux scripts déjà en CRLF dans l’index. Contrôle avec cr-at-eol réussi.
+
+Messages observés à l’import et au démarrage, sans contournement ni échec du banc.
+
+    ERROR: Error saving editor settings to
+    While attempting to print an error, another error was printed:
+    ERROR: Condition "p_image.is_null()" is true.
+    ERROR: Failed to read the root certificate store.
+
+Suite complète et F2 non testés, aucune nouvelle capture. Seul le banc sélectionne le minibus. Prévoir la réservation de reglages/vehicules.gd et traffic_vehicle.gd pour le choix persistant du modèle. Obtenir des auteurs les photos individuelles avec URL, auteur, date et licence, réseau interdit ici. Relecture demandée à ChatGPT sur le changement de gabarit et le mode simple.

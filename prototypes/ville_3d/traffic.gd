@@ -55,6 +55,8 @@ func monter_minibus(i: int, visuels: Dictionary) -> bool:
     if not bus.installer(Color(fiche.couleur), fiche.plaque, pilote):
         bus.free()
         return false
+    # Un aspect non vide force aussi habiller() à démonter le bus en mode simple.
+    corps.aspect = {"modele":"car", "boite":boite, "taille":boite.shape.size, "centre":boite.position}
     boite.shape.size = bus.GABARIT.size
     boite.position = bus.GABARIT.get_center()
     corps.realiste = bus
@@ -68,6 +70,12 @@ func monter_minibus(i: int, visuels: Dictionary) -> bool:
 func configurer(visuels: Dictionary) -> void:
     for i in vehicles.size():
         var fiche: Dictionary = reglages.flotte[i]
+        var aspect: Dictionary = vehicles[i].aspect
+        if aspect.has("boite"):
+            var boite: CollisionShape3D = aspect.boite
+            boite.shape.size = aspect.taille
+            boite.position = aspect.centre
+            vehicles[i].realiste.hide()
         vehicles[i].habiller("taxi" if fiche.taxi else "berline",Color(fiche.couleur),fiche.plaque,
             CONDUCTEURS[i%CONDUCTEURS.size()] if visuels.drivers else "",visuels.vehicles)
         if vehicles[i].realiste!=null:
