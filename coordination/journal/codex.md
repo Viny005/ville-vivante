@@ -1510,3 +1510,24 @@ Messages exacts au lancement du rendu, sans tentative de contourner les restrict
 Godot avertit aussi que la lecture directe de plaque_caracteres.png dans le banc ne convient pas à l’export.
 
 Relecture demandée à ChatGPT sur le test visuel. Obtenir auprès des auteurs les photos individuelles datées avec auteur et licence, absentes des documents locaux consultés, puis créer le car original. Aucun accès réseau. Restent les essais en circulation sur la branche intégrée, dont collisions, occupants, feux et bascule automatique, puis la suite complète. Ce passage ne vérifie pas ces points.
+
+## 2026-12-29 02:30 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 5 min, code de fin : 0
+- Tache : realiser T-200
+- Fichiers : 3
+
+# T-200 — Véhicules de Douala
+
+Réservation Codex, suite de la relecture de la PR 59. Le banc vérifie désormais par comparaison de pixels les feux, les inscriptions de plaque et chaque occupant séparément à 6 et 25 m. Fiche mise à jour. Aucun réglage de jeu ajouté, modèles et captures conservés.
+
+Godot 4.8.stable.official.6b1d9928d. Python fourni avec Codex, tools/vehicules/familles.py --verifier sur 7fac51b. gd_check.py --project sur le projet temporaire avec --no-import, un script et zéro erreur. Compatibility Intel Iris Xe, FAMILLES_OK, sortie 0, douze JPEG temporaires. 24 extinctions, 20 effacements, 14 masquages et 32 déformations réussis, retour au rendu initial compris.
+
+Messages du rendu sans contournement
+
+    ERROR: Can't create shader cache folder, no shader caching will happen: user://
+    ERROR: Failed to read the root certificate store.
+    WARNING: Loaded resource as image file, this will not work on export: 'res://modeles/vehicules/plaque_caracteres.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+
+Relecture demandée à ChatGPT sur les comparaisons. Scène fixe, pas de validation de lisibilité ni de circulation. Obtenir des auteurs les clichés individuels avec URL, auteur, date et licence, absents des sources locales consultées. Réseau interdit. Créer le car original sur références vérifiées. Tester la bascule automatique, les collisions et les équipements en circulation sur la branche intégrée puis lancer la suite complète. Les motos testées ne comportent aucune forme de dégâts.

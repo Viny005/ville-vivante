@@ -82,6 +82,40 @@ func verifier_degats(nom: String, pieces: Array, cible: Vector3, distance: float
                 verifier(image == intact, nom, point + " retour à zéro différent")
 
 
+func verifier_equipements(nom: String, cible: Vector3, distance: float, corps: ShaderMaterial,
+        lampes: Array, texte: ImageTexture, occupants: Array) -> void:
+    var originale := texte.get_image()
+    var vierge := originale.duplicate() as Image
+    vierge.fill(Color8(222, 96, 44))
+    vierge.generate_mipmaps()
+    for avant in [true, false]:
+        camera.position = cible + Vector3(0.25, 0.22, 1 if avant else -1).normalized() * distance
+        camera.look_at(cible)
+        var intact := await rendu()
+        var point := "%s à %s m " % ["avant" if avant else "arrière", distance]
+        corps.set_shader_parameter("feux", Vector2(2.2, 0) if avant else Vector2(0, 5))
+        for mat: StandardMaterial3D in lampes:
+            if (mat.resource_name == "feu_rouge") != avant:
+                mat.emission_energy_multiplier = 0
+        verifier(await rendu() != intact, nom, point + "feux sans effet")
+        corps.set_shader_parameter("feux", Vector2(2.2, 5))
+        for mat: StandardMaterial3D in lampes:
+            mat.emission_energy_multiplier = 2.2 if mat.resource_name == "feu_rouge" else 5.0
+        if not avant or nom not in Gabarits.MOTOS:
+            texte.update(vierge)
+            verifier(await rendu() != intact, nom, point + "inscription invisible")
+            texte.update(originale)
+        verifier(await rendu() == intact, nom, point + "équipements non restaurés")
+    camera.position = cible + Vector3(1, 0.15, 0.35).normalized() * distance
+    camera.look_at(cible)
+    var plein := await rendu()
+    for occupant: MeshInstance3D in occupants:
+        occupant.hide()
+        verifier(await rendu() != plein, nom, "occupant invisible à %s m" % distance)
+        occupant.show()
+        verifier(await rendu() == plein, nom, "occupant non restauré")
+
+
 func examiner(nom: String) -> void:
     var moto := nom in Gabarits.MOTOS
     var gabarit := Gabarits.de(Gabarits.genre_du_modele(nom))
@@ -104,6 +138,7 @@ func examiner(nom: String) -> void:
     corps.set_shader_parameter("feux", Vector2(2.2, 5))
     corps.set_shader_parameter("demi", Vector2(gabarit.large, gabarit.long))
     var matieres := {}
+    var lampes := []
     var formes := {}
     for piece: MeshInstance3D in pres.find_children("*", "MeshInstance3D", true, false):
         var mat := piece.get_active_material(0) as StandardMaterial3D
@@ -117,6 +152,8 @@ func examiner(nom: String) -> void:
                 corps.set_shader_parameter("peinture", mat.albedo_color)
                 corps.set_shader_parameter("vernis", mat.albedo_texture)
             "feu_rouge", "ampoule", "reflecteur":
+                if mat not in lampes:
+                    lampes.append(mat)
                 mat.emission_enabled = true
                 mat.emission = Color("#ff2a1c") if mat.resource_name == "feu_rouge" else Color("#fff0cf")
                 mat.emission_energy_multiplier = 2.2 if mat.resource_name == "feu_rouge" else 5.0
@@ -136,8 +173,10 @@ func examiner(nom: String) -> void:
     var poses := ["passant_joel_conduite_moto" if moto else "passant_joel_conduite_voiture"]
     if nom == "moto_taxi_125":
         poses.append("passant_armand_passager_moto")
+    var occupants := []
     for i in poses.size():
         var corps_pose := MeshInstance3D.new()
+        occupants.append(corps_pose)
         corps_pose.mesh = load("res://vehicules_loin/figures/%s.res" % poses[i])
         verifier(corps_pose.mesh != null, nom, poses[i])
         support.add_child(corps_pose)
@@ -155,6 +194,7 @@ func examiner(nom: String) -> void:
             await RenderingServer.frame_post_draw
         var fichier := "res://controle-%s-%s.jpg" % [nom, "loin" if distant else "pres"]
         verifier(root.get_texture().get_image().save_jpg(fichier, 0.94) == OK, nom, fichier)
+        await verifier_equipements(nom, cible, distance, corps, lampes, texte, occupants)
         if not moto:
             var pieces := [loin] if distant else pres.find_children("*", "MeshInstance3D", true, false)
             await verifier_degats(nom, pieces, cible, distance)
