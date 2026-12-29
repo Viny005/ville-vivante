@@ -59,7 +59,8 @@ func rendu() -> PackedByteArray:
     return root.get_texture().get_image().get_data()
 
 
-func localiser_rayures(nom: String, matiere: ShaderMaterial, cible: Vector3, distance: float) -> void:
+func localiser_rayures(nom: String, matiere: ShaderMaterial, cible: Vector3, distance: float) -> Array[int]:
+    var comptes: Array[int] = []
     # L'axe testé est horizontal dans l'image, même en perspective.
     var taille := root.get_texture().get_image().get_size()
     for axe in [Vector3.BACK, Vector3.RIGHT]:
@@ -68,7 +69,7 @@ func localiser_rayures(nom: String, matiere: ShaderMaterial, cible: Vector3, dis
         var intact := (await rendu()).to_int32_array()
         if intact.size() != taille.x * taille.y:
             verifier(false, nom, "format de capture inattendu")
-            return
+            return []
         for signe in [1, -1]:
             var i := (0 if axe == Vector3.BACK else 2) + (0 if signe == 1 else 1)
             var zones := Vector4.ZERO
@@ -85,8 +86,10 @@ func localiser_rayures(nom: String, matiere: ShaderMaterial, cible: Vector3, dis
                     if (p % taille.x >= taille.x * 0.5) != droite:
                         inverses += 1
             var point := "%s à %s m" % [Figure.ZONES[i], distance]
-            print("POSITION ", nom, " ", point, " pixels=", total, " inversés=", inverses)
+            comptes.append(total)
+            print("POSITION ", matiere.get_shader_parameter("demi"), " ", nom, " ", point, " pixels=", total, " inversés=", inverses)
             verifier(total > 0 and inverses == 0, nom, "localisation " + point)
+    return comptes
 
 
 func verifier_rayures(nom: String, pres: Node3D, corps: ShaderMaterial, cible: Vector3, distance: float) -> void:
@@ -131,7 +134,14 @@ func verifier_rayures(nom: String, pres: Node3D, corps: ShaderMaterial, cible: V
     if moto:
         verifier(visibles > 0, nom, "aucune rayure avec le gabarit de collision")
         matiere.set_shader_parameter("demi", Vector2(0.16, 0.52))
-        await localiser_rayures(nom, matiere, cible, distance)
+        var reference := await localiser_rayures(nom, matiere, cible, distance)
+        if nom == "moto_taxi_125":
+            matiere.set_shader_parameter("demi", Vector2(0.16, 0.36))
+            var essai := await localiser_rayures(nom, matiere, cible, distance)
+            if reference.size() == 4 and essai.size() == 4:
+                verifier(essai[0] > reference[0], nom, "rayure avant à %s m" % distance)
+                for i in range(1, 4):
+                    verifier(essai[i] >= reference[i], nom, "recul %s à %s m" % [Figure.ZONES[i], distance])
         matiere.set_shader_parameter("demi", demi)
     for piece in peintes:
         piece.material_overlay = null

@@ -45,6 +45,17 @@ Le banc vérifie aussi les rayures des six modèles, y compris les motos 125. À
 
 Sur les motos, les shaders de cette révision utilisent les demi-dimensions de collision (0,42 × 1,02 m). Seules 6 vues sur 16 changent. Les deux flancs des deux motos et l’avant de la moto-taxi restent inchangés aux deux distances. Le banc signale chaque absence et exige au moins une zone visible par moto et par distance avec ces dimensions. À caméra identique, avec des demi-dimensions expérimentales de peinture de 0,16 × 0,52 m, il exige et obtient 16 changements sur 16 puis 16 restaurations exactes. Le banc contrôle ensuite la position sur les deux motos à 6 et 25 m. Il regarde de profil pour séparer avant et arrière, puis de face pour séparer les flancs. Pour chaque impact isolé, il projette la direction attendue à l’écran et compte les pixels modifiés de chaque côté de la ligne médiane. Les 16 cas présentent au moins un pixel modifié et aucun du côté opposé. Sur la moto-taxi, la rayure avant ne change que cinq pixels de profil à chaque distance en 1 600 × 900, avec cadrage ajusté. Ce contrôle ne garantit donc ni une localisation précise sur la pièce ni une bonne lisibilité en circulation.
 
+Pour la moto-taxi, le banc compare aussi deux demi-longueurs de peinture à demi-largeur constante (0,16 m). Il exige davantage de pixels modifiés à l’avant, sans diminution sur chacune des trois autres zones et sans débordement du côté opposé.
+
+| Distance | Demi-longueur | Avant | Arrière | Droite | Gauche |
+|---|---|---:|---:|---:|---:|
+| 6 m | 0,52 m | 5 | 980 | 15 | 15 |
+| 6 m | 0,36 m | 141 | 1 026 | 15 | 15 |
+| 25 m | 0,52 m | 5 | 970 | 29 | 27 |
+| 25 m | 0,36 m | 131 | 1 038 | 29 | 27 |
+
+Conserver 0,52 m pour la moto de route dans le banc. Lors de l’essai à 0,36 m, le flanc droit est passé de 233 à 109 pixels à 6 m et de 239 à 118 à 25 m. Ces comptages mesurent la surface touchée à cadrage ajusté. Ils ne mesurent pas le contraste.
+
 Les demi-dimensions de peinture restent expérimentales. Sur la branche intégrée, harmoniser le paramètre `demi` dans `vehicule_realiste.gd` et `vehicules_loin/figure_vehicule.gd` sans réduire la collision.
 
 Pendant les 62 étapes du trajet, le banc vérifie séparément les quatre niveaux transmis à la figure par `Figure.degats`, y compris lors des deux chocs simulés et de la réparation des motos.

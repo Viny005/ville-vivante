@@ -1830,3 +1830,26 @@ Messages lors du rendu, sans contournement
     WARNING: Loaded resource as image file, this will not work on export: 'res://modeles/vehicules/plaque_caracteres.png'. Instead, import the image file as an Image resource and load it normally as a resource.
 
 Relecture demandée à ChatGPT sur la localisation et la lisibilité. figure_vehicule.gd absent de cette branche. Reporter les dimensions sur les deux matériaux ensemble à l’intégration et tester en circulation. Coordonner la collision du minibus et obtenir des auteurs les références individuelles datées et sous licence manquantes hors réseau. Ni suite intégrée ni minibus relancés. T-200 reste ouverte.
+
+## 2026-12-29 09:00 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 9 min, code de fin : 0
+- Tache : realiser T-200
+- Fichiers : 2
+
+# T-200 — Rayures avant de la moto-taxi
+
+Lot réservé à Codex. L’impact avant ne changeait que cinq pixels. Le banc compte désormais les pixels par zone et compare deux demi-longueurs pour la moto-taxi. Tableau dans docs/VEHICULES_CAMEROUN.md. Aucun changement de collision ni de réglage en jeu.
+
+Python du runtime Codex, tools/vehicules/familles.py --verifier, archive locale 7fac51b. Premier essai rejeté pour les flancs de la moto de route à 6 et 25 m. Conservation de 0,52 m sur cette moto. Deuxième essai avec 0,36 m sur la moto-taxi seulement, gd_check.py --project sur le projet temporaire, un script et zéro erreur. Godot 4.8 Compatibility affiche FAMILLES_OK, six familles sans erreur de contrôle. À l’avant, 141 et 131 pixels contre 5, sans recul ailleurs. Captures temporaires à cadrage ajusté.
+
+Messages pendant le rendu, sans contournement
+
+    ERROR: Can't create shader cache folder, no shader caching will happen: user://
+    ERROR: Failed to read the root certificate store.
+    WARNING: Loaded resource as image file, this will not work on export: 'res://modeles/vehicules/plaque_caracteres.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+
+Relecture demandée à ChatGPT sur le choix par modèle. Vérifier le contraste en circulation après harmonisation des matériaux proche et éloigné sur la branche intégrée. figure_vehicule.gd manque ici. Coordonner la collision du minibus et obtenir les références individuelles datées et sous licence auprès des auteurs. Pas de suite intégrée ni de nouvel essai du minibus.
+
+Après un code 1 de la commande PowerShell filtrée, nouvelle exécution avec lecture directe du code Python. FAMILLES_OK, sortie 0, douze captures temporaires vérifiées. git diff --check réussi.
