@@ -9,6 +9,7 @@ const MAX_SPEED := 8.5
 const Reglages = preload("res://reglages/vehicules.gd")
 var reglages: Dictionary = Reglages.defaults()
 var vehicles: Array[CharacterBody3D] = []
+var _nuit := false
 ## Un conducteur différent par véhicule, dans l'ordre des identifiants.
 const CONDUCTEURS := ["barthelemy_taximan","tchoumi_affaires","passante_sandrine","passant_armand","barthelemy_taximan","passant_joel"]
 
@@ -64,6 +65,7 @@ func monter_minibus(i: int, visuels: Dictionary) -> bool:
     corps._montrer_simple(false)
     bus.seuil_vitre = visuels.glass_threshold
     corps.refresh_damage()
+    bus.regler_nuit(_nuit)
     return true
 
 ## Modèles détaillés. Plaque, peinture et genre viennent de la flotte réglée.
@@ -81,8 +83,10 @@ func configurer(visuels: Dictionary) -> void:
         if vehicles[i].realiste!=null:
             vehicles[i].realiste.seuil_vitre = visuels.glass_threshold
             vehicles[i].refresh_damage()
+            vehicles[i].realiste.regler_nuit(_nuit)
 
 func regler_nuit(nuit: bool) -> void:
+    _nuit = nuit
     for car in vehicles:
         if car.realiste!=null:
             car.realiste.regler_nuit(nuit)

@@ -77,6 +77,7 @@ func tester_gabarits() -> bool:
     var essai := Trafic.new()
     root.add_child(essai)
     essai.reglages.flotte.resize(1)
+    essai.regler_nuit(true)
     essai.setup()
     var corps := essai.vehicles[0]
     var collision := corps.find_children("*", "CollisionShape3D", false, false)[0] as CollisionShape3D
@@ -89,6 +90,8 @@ func tester_gabarits() -> bool:
     var vide: Node3D = corps.realiste
     for distant in [false, true, false]:
         vide.afficher_loin(distant)
+        if vide.actif._phare.emission_energy_multiplier != 5.0:
+            return false
         if vide.seuil_vitre != .42 or vide.actif.niveaux[&"rear"] != corps.damage.level(&"rear"):
             return false
         if vide.actif.conducteur != null or vide.loin.piece("conducteur_loin").visible:
@@ -98,6 +101,8 @@ func tester_gabarits() -> bool:
         corps.attendre(true)
         visuels.vehicles = detail
         essai.configurer(visuels)
+        if detail and (corps.realiste == null or corps.realiste._phare.emission_energy_multiplier != 5.0):
+            return false
         if collision.shape.size != taille or collision.position != centre or not collision.disabled:
             return false
         corps.attendre(false)
@@ -110,6 +115,10 @@ func tester_gabarits() -> bool:
             if not essai.monter_minibus(0, visuels):
                 return false
             vide = corps.realiste
+    essai.regler_nuit(false)
+    if corps.realiste._phare.emission_energy_multiplier != 0.0:
+        return false
+    print("MINIBUS_NUIT_OK")
     print("MINIBUS_REHABILLAGE_OK")
     essai.free()
     print("MINIBUS_SANS_CONDUCTEUR_OK")

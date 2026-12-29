@@ -472,3 +472,12 @@ Le contrôle `MINIBUS_REHABILLAGE_OK` teste les deux modes sur un véhicule
 endommagé mis en attente. Il vérifie que la collision reste désactivée
 pendant le changement et que les dégâts arrière et le statut de taxi
 correspondent à ceux attendus.
+
+### Changement de modèle de nuit
+
+Le trafic mémorise la dernière commande de nuit et la transmet après la reprise
+des dégâts. Le banc de circulation commande la nuit avant la création de la
+flotte. Sans répéter la commande, il vérifie l’émission des phares à 5 sur
+le minibus proche, éloigné puis proche, et sur la voiture détaillée après
+un passage en mode simple. Le retour au jour ramène l’émission à zéro.
+Godot 4.8 a confirmé ce scénario avec MINIBUS_NUIT_OK.
