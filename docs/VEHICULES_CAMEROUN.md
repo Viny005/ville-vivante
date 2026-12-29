@@ -339,3 +339,23 @@ simplifié. Ces vues ne mesurent donc pas la lisibilité à la distance de jeu.
 | monospace | [6 m](visuels/vehicules-cameroun/circulation_monospace_avant_6m.jpg) | [25 m](visuels/vehicules-cameroun/circulation_monospace_avant_25m.jpg) | [6 m](visuels/vehicules-cameroun/circulation_monospace_arriere_6m.jpg) | [25 m](visuels/vehicules-cameroun/circulation_monospace_arriere_25m.jpg) |
 | moto_taxi_125 | [6 m](visuels/vehicules-cameroun/circulation_moto_taxi_125_avant_6m.jpg) | [25 m](visuels/vehicules-cameroun/circulation_moto_taxi_125_avant_25m.jpg) | [6 m](visuels/vehicules-cameroun/circulation_moto_taxi_125_arriere_6m.jpg) | [25 m](visuels/vehicules-cameroun/circulation_moto_taxi_125_arriere_25m.jpg) |
 | moto_route_125 | [6 m](visuels/vehicules-cameroun/circulation_moto_route_125_avant_6m.jpg) | [25 m](visuels/vehicules-cameroun/circulation_moto_route_125_avant_25m.jpg) | [6 m](visuels/vehicules-cameroun/circulation_moto_route_125_arriere_6m.jpg) | [25 m](visuels/vehicules-cameroun/circulation_moto_route_125_arriere_25m.jpg) |
+
+### Encombrement du minibus avant intégration
+
+Le banc `python tools/vehicules/car.py --verifier` mesure les pièces fixes
+dans le repère du véhicule. Les deux variantes atteignent 5,58 m avec les
+pare-chocs et 2,31 m de haut depuis le sol. La largeur hors roues passe de
+2,385 m avec rétroviseurs à 2,02 m de loin. La lecture directe des sommets
+des deux GLB du dépôt confirme ces dimensions.
+
+Pour les roues, la distance maximale d’un sommet au moyeu borne le débord
+horizontal quel que soit le braquage. Godot 4.8 relève au plus 0,3781 m.
+Avec les moyeux à 0,93 m de l’axe, prévoir jusqu’à 1,3081 m de chaque côté.
+Le rayon dans le plan de roulement sert à vérifier le contact au sol à 1 mm près.
+
+`Minibus.GABARIT` réserve donc 2,64 × 2,32 × 5,60 m (X, Y, Z) aux deux
+variantes. Cette enveloppe prudente évite un changement de taille au passage
+à distance. Le banc la vérifie hors circulation. Le gabarit générique de
+4,36 m laisse dépasser 61 cm à chaque bout. Avant de mettre le car en rue,
+adapter la collision, l’espacement entre véhicules de longueurs différentes,
+la détection des piétons et le contrôle de place libre à la réapparition.

@@ -2115,3 +2115,32 @@ Messages moteur non bloquants pendant le rendu et la lecture des certificats Win
     ERROR: Failed to read the root certificate store.
 
 Relecture demandée à ChatGPT. Prochain pas, vérifier le gabarit du car avant intégration. Restent la comparaison complète de la flotte et les références photographiques individuelles datées et sous licence, indisponibles hors réseau.
+
+## 2026-12-29 16:30 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 6 min, code de fin : 0
+- Tache : realiser T-200
+- Fichiers : 3
+
+# T-200 — Gabarit du car
+
+Lot réservé à Codex, suite du journal et du premier point de la relecture PR 59.
+Ajout de Minibus.GABARIT et du contrôle des pièces fixes, des quatre roues et du contact au sol dans le banc du car. Dimensions géométriques sans nouveau réglage F2.
+
+Lecture Python des sommets des deux GLB du dépôt conforme. car.py --verifier avec Godot 4.8 Compatibility et gd_check.py --no-import sur trois scripts, zéro erreur de script. CAR_OK, quatre chocs par variante, 41 positions, 54 136 triangles et 25 appels de près, 956 et 16 de loin. Tests ciblés uniquement.
+
+Messages Windows pendant l’import et le rendu, sans arrêt du banc. Aucun contournement.
+
+    ERROR: Could not create editor data directory: C:/Users/kamad/AppData/Roaming/Godot
+    ERROR: Could not create editor config directory: C:/Users/kamad/AppData/Roaming/Godot
+    ERROR: Could not create editor cache directory: C:/Users/kamad/AppData/Local/Godot
+    ERROR: Cannot create file 'C:/Users/kamad/AppData/Local/Godot/editor_doc_cache-4.8.res'.
+    ERROR: Cannot save editor help cache (C:/Users/kamad/AppData/Local/Godot/editor_doc_cache-4.8.res).
+    ERROR: Could not open 'user://' directory: 'user://'.
+    ERROR: Cannot open directory 'C:/Users/kamad/AppData/Roaming/Godot/feature_profiles'.
+    ERROR: Condition "p_image.is_null()" is true.
+    ERROR: Can't create shader cache folder, no shader caching will happen: user://
+    ERROR: Failed to read the root certificate store.
+
+Relecture demandée à ChatGPT. Prochain pas, prévoir traffic_vehicle.gd dans la réservation pour la collision du minibus et adapter les espacements de traffic.gd. Le car reste hors circulation. Comparaison complète de flotte et photos individuelles datées sous licence encore à fournir hors de ce passage sans réseau.

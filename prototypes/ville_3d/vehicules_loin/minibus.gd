@@ -7,6 +7,9 @@ var actif := proche
 ## Même hystérésis que FigureVehicule (7fac51b).
 const SEUIL := 13.0
 const MARGE := 1.0
+## Enveloppe locale commune aux deux variantes, roues libres de braquer.
+## Axe longitudinal +Z, origine au sol entre les deux pare-chocs.
+const GABARIT := AABB(Vector3(-1.32, 0, -2.80), Vector3(2.64, 2.32, 5.60))
 
 
 func installer(peinture: Color, plaque: String, pilote: String) -> bool:

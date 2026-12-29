@@ -69,6 +69,38 @@ func verifier_chocs(scene, camera: Camera3D, nom: String) -> bool:
     return true
 
 
+func verifier_gabarit(scene, nom: String) -> bool:
+    const Minibus = preload("res://vehicules_loin/minibus.gd")
+    var limite := Minibus.GABARIT.grow(0.001)
+    var fixe := AABB()
+    var roues := 0
+    for piece: MeshInstance3D in scene.racine.find_children("*", "MeshInstance3D", true, false):
+        if piece.name == &"conducteur_loin":
+            continue
+        var repere: Transform3D = scene.global_transform.affine_inverse() * piece.global_transform
+        if not String(piece.name).begins_with("roue_"):
+            fixe = fixe.merge(repere * piece.get_aabb())
+            continue
+        roues += 1
+        # La distance au moyeu borne toute rotation, même entre deux images.
+        var rayon := 0.0
+        var pneu := 0.0
+        for sommet: Vector3 in piece.mesh.get_faces():
+            rayon = maxf(rayon, (repere.basis * sommet).length())
+            pneu = maxf(pneu, Vector2(sommet.y, sommet.z).length())
+        var demi := Vector3(rayon, pneu, rayon)
+        var balayage := AABB(repere.origin - demi, 2.0 * demi)
+        print(nom, " ", piece.name, " rayon=", rayon, " sol=", balayage.position.y)
+        if not limite.encloses(balayage) or absf(balayage.position.y) > 0.001:
+            push_error(nom + " roue hors gabarit ou sans contact au sol")
+            return false
+    print(nom, " caisse avec accessoires ", fixe)
+    if roues != 4 or not limite.encloses(fixe) or absf(fixe.size.z - 5.58) > 0.002:
+        push_error(nom + " gabarit ou nombre de roues incorrect")
+        return false
+    return true
+
+
 func tester() -> void:
     var camera := Camera3D.new()
     root.add_child(camera)
@@ -90,6 +122,9 @@ func tester() -> void:
         var scene := preload("res://vehicule_realiste.gd").new()
         root.add_child(scene)
         if not scene.installer(nom, Color.WHITE, "LT 204 VV"):
+            quit(1)
+            return
+        if not verifier_gabarit(scene, nom):
             quit(1)
             return
         var silhouette := scene.piece("conducteur_loin")
