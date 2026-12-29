@@ -176,6 +176,19 @@ Depuis la racine, `python tools/vehicules/car.py --verifier` reconstruit les deu
 
 Sous Godot 4.8 Compatibility sur Intel Iris Xe, les huit déformations à 80 % du seuil de bris ont changé l’image. À 90 % de dégâts, retirer séparément le matériau brisé de chacune des six vitres a changé les pixels dans les douze cas. Les huit remises à zéro ont reproduit exactement la vue intacte. Ce test contrôle le rendu sur véhicule immobile. Il reste à vérifier le déclenchement des dégâts en circulation.
 
+## Rayures des 125 sans zoom
+
+Avec `python tools/vehicules/familles.py --verifier`, lire les lignes `CHAMP70`. Le banc reprend les 70° de `world.gd` dans `7fac51b`, avec les demi-longueurs expérimentales de 0,52 m sur la moto de route et 0,36 m sur la moto-taxi. Chaque case donne le nombre de pixels modifiés puis le nombre dont au moins un canal RVB varie de 16 niveaux ou plus sur 255. Ce seuil descriptif ne prédit pas la perception du joueur.
+
+| Modèle et distance | Avant | Arrière | Droite | Gauche |
+| --- | ---: | ---: | ---: | ---: |
+| Route à 6 m | 145 / 93 | 152 / 128 | 23 / 14 | 23 / 12 |
+| Route à 25 m | 9 / 8 | 10 / 9 | 2 / 1 | 2 / 1 |
+| Taxi à 6 m | 14 / 7 | 92 / 77 | 2 / 2 | 2 / 2 |
+| Taxi à 25 m | 0 / 0 | 5 / 5 | 0 / 0 | 0 / 0 |
+
+Godot 4.8 Compatibility, 1 600 × 900, motos immobiles. À champ fixe le test impose la restauration exacte et rejette tout pixel du mauvais côté. Il consigne les absences sans faire échouer le banc. À 25 m, seule la rayure arrière de la moto-taxi modifie l’image dans ces vues. Vérifier la couverture de peinture du modèle éloigné avant de reprendre ces dimensions en jeu.
+
 ## Reste à faire
 
 1. Taxi : la rouille et les éraflures se voient peu en plein soleil.

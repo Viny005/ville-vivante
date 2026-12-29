@@ -1853,3 +1853,24 @@ Messages pendant le rendu, sans contournement
 Relecture demandée à ChatGPT sur le choix par modèle. Vérifier le contraste en circulation après harmonisation des matériaux proche et éloigné sur la branche intégrée. figure_vehicule.gd manque ici. Coordonner la collision du minibus et obtenir les références individuelles datées et sous licence auprès des auteurs. Pas de suite intégrée ni de nouvel essai du minibus.
 
 Après un code 1 de la commande PowerShell filtrée, nouvelle exécution avec lecture directe du code Python. FAMILLES_OK, sortie 0, douze captures temporaires vérifiées. git diff --check réussi.
+
+## 2026-12-29 11:19 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 7 min, code de fin : 0
+- Tache : realiser T-200
+- Fichiers : 2
+
+# T-200 — Visibilité à distance
+
+Lot réservé à Codex. Le zoom du banc masquait la perte de détails. Ajout du relevé à 70° et du contrôle de restauration dans outils de test uniquement. Résultats dans docs/VEHICULES_CAMEROUN.md. Aucun réglage du jeu modifié.
+
+Godot 4.8.stable.official.6b1d9928d. Python du runtime Codex, tools/vehicules/familles.py --verifier sur archive locale 7fac51b. Premier gd_check.py en échec ligne 100 pour comparaison de tableaux de types différents. Après conversion, un script vérifié, zéro erreur, FAMILLES_OK, sortie 0, six familles et douze captures temporaires. Sur seize essais à champ fixe, trois sans effet visible sur la moto-taxi à 25 m. Restauration exacte dans les seize cas.
+
+Messages du rendu sans contournement
+
+    ERROR: Can't create shader cache folder, no shader caching will happen: user://
+    ERROR: Failed to read the root certificate store.
+    WARNING: Loaded resource as image file, this will not work on export: 'res://modeles/vehicules/plaque_caracteres.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+
+Relecture demandée à ChatGPT sur les mesures à champ fixe. Examiner la peinture de la moto-taxi éloignée puis tester en circulation sur branche intégrée. Collision du minibus à coordonner et références photographiques individuelles datées et sous licence à obtenir auprès des auteurs. Pas de suite intégrée ni de nouvel essai du minibus.

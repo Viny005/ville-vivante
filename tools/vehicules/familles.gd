@@ -59,7 +59,8 @@ func rendu() -> PackedByteArray:
     return root.get_texture().get_image().get_data()
 
 
-func localiser_rayures(nom: String, matiere: ShaderMaterial, cible: Vector3, distance: float) -> Array[int]:
+func localiser_rayures(nom: String, matiere: ShaderMaterial, cible: Vector3, distance: float,
+        champ_fixe := false) -> Array[int]:
     var comptes: Array[int] = []
     # L'axe testé est horizontal dans l'image, même en perspective.
     var taille := root.get_texture().get_image().get_size()
@@ -80,15 +81,24 @@ func localiser_rayures(nom: String, matiere: ShaderMaterial, cible: Vector3, dis
             var droite := camera.unproject_position(cible + axe * signe).x > taille.x * 0.5
             var total := 0
             var inverses := 0
+            var contrastes := 0
             for p in intact.size():
                 if intact[p] != impact[p]:
                     total += 1
+                    if champ_fixe:
+                        for bit in [0, 8, 16]:
+                            if absi(((intact[p] >> bit) & 255) - ((impact[p] >> bit) & 255)) >= 16:
+                                contrastes += 1
+                                break
                     if (p % taille.x >= taille.x * 0.5) != droite:
                         inverses += 1
             var point := "%s à %s m" % [Figure.ZONES[i], distance]
             comptes.append(total)
             print("POSITION ", matiere.get_shader_parameter("demi"), " ", nom, " ", point, " pixels=", total, " inversés=", inverses)
-            verifier(total > 0 and inverses == 0, nom, "localisation " + point)
+            if champ_fixe:
+                print("CHAMP70 ", nom, " ", point, " pixels=", total, " contrastés=", contrastes)
+                verifier((await rendu()).to_int32_array() == intact, nom, "restauration à 70° " + point)
+            verifier((champ_fixe or total > 0) and inverses == 0, nom, "localisation " + point)
     return comptes
 
 
@@ -142,6 +152,10 @@ func verifier_rayures(nom: String, pres: Node3D, corps: ShaderMaterial, cible: V
                 verifier(essai[0] > reference[0], nom, "rayure avant à %s m" % distance)
                 for i in range(1, 4):
                     verifier(essai[i] >= reference[i], nom, "recul %s à %s m" % [Figure.ZONES[i], distance])
+        var champ := camera.fov
+        camera.fov = 70.0
+        await localiser_rayures(nom, matiere, cible, distance, true)
+        camera.fov = champ
         matiere.set_shader_parameter("demi", demi)
     for piece in peintes:
         piece.material_overlay = null
