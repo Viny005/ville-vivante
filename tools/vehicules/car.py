@@ -14,7 +14,12 @@ IVOIRE, VERT, NOIR, VITRE = "fff1cb", "09877b", "202331", "36566a"
 
 
 def construire(chemin, loin):
-    points, couleurs, indices = [], [], []
+    pieces = {}
+
+    def choisir(nom="caisse", mat="carrosserie", centre=(0, 0, 0)):
+        return pieces.setdefault(nom, (mat, centre, [], [], [], []))
+
+    piece = choisir()
 
     def anneau(y, x, avant, arriere, coin):
         return [(s * a, y, z) for s, a, z in [
@@ -23,9 +28,14 @@ def construire(chemin, loin):
             (-1, x, avant+coin), (-1, x-coin, avant)]]
 
     def volume(sections, teintes):
-        def face(sommets, teinte):
+        def face(sommets, teinte, cible=None):
+            mat, centre, points, couleurs, indices, uv = cible or piece
             debut = len(points)
-            points.extend(sommets)
+            for x, y, z in sommets:
+                # Demi-tour vers +Z, coordonnées locales autour du moyeu.
+                points.append((-x-centre[0], y-centre[1], -z-centre[2]))
+                if mat.startswith("plaque"):
+                    uv.append((.5 + math.copysign(1, z)*x/.48, .5-(y-.615)/.12))
             couleurs.extend([bytes.fromhex(teinte + "ff")] * len(sommets))
             for i in range(1, len(sommets)-1):
                 indices.extend((debut, debut+i, debut+i+1))
@@ -33,7 +43,21 @@ def construire(chemin, loin):
         face(sections[0], teintes[0])
         for bas, haut, couleur in zip(sections, sections[1:], teintes, strict=False):
             for i in range(len(bas)):
-                face([bas[i-1], haut[i-1], haut[i], bas[i]], couleur)
+                cible = None
+                if couleur == VITRE:
+                    nom = ["parebrise", "parebrise", "porte_avant_d_vitre",
+                           "lunette", "lunette", "lunette", "porte_avant_g_vitre", "parebrise"][i]
+                    cible = choisir(nom, "verre")
+                    if i in (2, 6):
+                        def couper(a, b):
+                            t = (-1.12-a[2])/(b[2]-a[2])
+                            return tuple(u+t*(v-u) for u, v in zip(a, b))
+                        p, q = couper(bas[i-1], bas[i]), couper(haut[i-1], haut[i])
+                        dos = choisir(nom.replace("avant", "arriere"), "verre")
+                        face([bas[i-1], haut[i-1], q, p], couleur, cible if i == 2 else dos)
+                        face([p, q, haut[i], bas[i]], couleur, dos if i == 2 else cible)
+                        continue
+                face([bas[i-1], haut[i-1], haut[i], bas[i]], couleur, cible)
         face(sections[-1][::-1], teintes[-1])
 
     def boite(x, y, z, largeur, hauteur, longueur, couleur):
@@ -47,8 +71,26 @@ def construire(chemin, loin):
         (1.24,1,-2.57,2.71,.14), (2.05,.94,-2.13,2.64,.13),
         (2.23,.92,-2.08,2.61,.14), (2.31,.81,-1.98,2.51,.16)]],
         [NOIR, VERT, "ffb334", IVOIRE, VITRE, IVOIRE, IVOIRE])
+    # Habitacle solidaire de la caisse, visible à travers les deux flancs.
+    boite(0,.71,0,1.87,.08,5.12,NOIR)
+    boite(0,1.13,-2.31,1.86,.27,.39,NOIR)
+    for z in (-1.30, -.28, .76, 1.80):
+        for x in (-.46,.46):
+            boite(x,1.31,z,.69,.78,.13,"394751")
+            if not loin:
+                boite(x,.96,z-.25,.69,.16,.51,"263842")
+                boite(x,1.76,z,.35,.19,.15,NOIR)
+    if not loin:
+        boite(-.46,1.22,-2.05,.08,.08,.29,NOIR)
+        boite(-.46,1.22,-1.92,.38,.04,.05,NOIR)
+        for i in range(16):
+            a = math.tau*i/16
+            boite(-.46+.185*math.cos(a),1.22+.185*math.sin(a),
+                  -1.92-.07*math.sin(a),.075,.075,.05,NOIR)
     for s in (-1, 1):
         for z in (-1.52, 1.72):
+            nom = "roue_" + ("avant" if z < 0 else "arriere") + ("_g" if s < 0 else "_d")
+            piece = choisir(nom, centre=(-s*.93, .355, -z))
             n = 12 if loin else 32
             for rayon, largeur, couleur in [(.355, .26, NOIR), (.21, .27, "bfc6c9"),
                                             (.10, .28, NOIR)]:
@@ -57,10 +99,14 @@ def construire(chemin, loin):
                 volume([[(s*.93+k*largeur/2, .355+rayon*math.cos(i*math.tau/n),
                           z-rayon*math.sin(i*math.tau/n)) for i in range(n)]
                         for k in (-1, 1)], [couleur])
+        piece = choisir()
         for z in (-1.12, .13, 1.38, 2.45):
             boite(s*.94, 1.645, z, .14, .82, .095, NOIR)
+        piece = choisir("phares", "ampoule")
         boite(s*.73,.82,-2.705,.39,.19,.06,"fff8db")
+        piece = choisir("stops", "feu_rouge")
         boite(s*.86,.87,2.717,.16,.43,.045,"d13225")
+        piece = choisir()
         if not loin:
             boite(s*.99,1.53,-2.08,.32,.045,.055,NOIR)
             boite(s*1.14,1.61,-2.08,.105,.25,.17,NOIR)
@@ -73,26 +119,61 @@ def construire(chemin, loin):
             boite(0,y,-2.74,.91,.015,.02,"adb4b7")
     for z in (-2.73,2.73):
         boite(0,.47,z,1.8,.15,.12,NOIR)
-        boite(0,.585,z,.48,.12,.045,"ef7635")
+        nom = "plaque_avant" if z < 0 else "plaque_arriere"
+        piece = choisir(nom, nom)
+        boite(0,.615,z,.48,.12,.045,"ffffff")
+        piece = choisir()
 
-    # Une primitive par version, couleurs de sommets en espace linéaire.
-    rgb = bytes(round(255*(v/255)**2.2) for c in couleurs for v in c)
-    blocs = [b"".join(struct.pack("<3f", *p) for p in points), rgb,
-             struct.pack(f"<{len(indices)}H", *indices)]
-    donnees = b"".join(blocs)
-    doc = dict(asset={"version":"2.0"}, scene=0, scenes=[dict(nodes=[0])],
-               nodes=[dict(mesh=0, name="Car")],
-               meshes=[dict(primitives=[dict(attributes=dict(POSITION=0, COLOR_0=1),
-                                            indices=2, material=0)])],
-               materials=[dict(pbrMetallicRoughness=dict(metallicFactor=0))],
-               buffers=[dict(byteLength=len(donnees))],
-               bufferViews=[dict(buffer=0, byteLength=len(b), byteOffset=sum(map(len, blocs[:i])))
-                            for i,b in enumerate(blocs)],
-               accessors=[dict(bufferView=0, componentType=5126, count=len(points), type="VEC3",
-                               min=list(map(min,zip(*points))), max=list(map(max,zip(*points)))),
-                          dict(bufferView=1, componentType=5121, normalized=True,
-                               count=len(points), type="VEC4"),
-                          dict(bufferView=2, componentType=5123, count=len(indices), type="SCALAR")])
+    donnees = bytearray()
+    vues, acces, noeuds, mailles, matieres = [], [], [], [], []
+    noms = list(dict.fromkeys(p[0] for p in pieces.values()))
+    for nom in noms:
+        mat = dict(name=nom, pbrMetallicRoughness=dict(metallicFactor=0))
+        if nom == "verre":
+            mat.update(alphaMode="BLEND", doubleSided=True)
+            mat["pbrMetallicRoughness"]["baseColorFactor"] = [1, 1, 1, .32]
+        matieres.append(mat)
+
+    def ajouter(valeurs, fmt, type_gl, composante, **options):
+        donnees.extend(bytes(-len(donnees) % 4))
+        debut = len(donnees)
+        for valeur in valeurs:
+            donnees.extend(struct.pack("<"+fmt, *valeur))
+        vues.append(dict(buffer=0, byteLength=len(donnees)-debut, byteOffset=debut))
+        acces.append(dict(bufferView=len(vues)-1, componentType=composante,
+                          count=len(valeurs), type=type_gl, **options))
+        return len(acces)-1
+
+    def positions(points):
+        return ajouter(points, "3f", "VEC3", 5126, min=list(map(min, zip(*points))),
+                       max=list(map(max, zip(*points))))
+
+    for nom, (mat, centre, points, couleurs, indices, uv) in pieces.items():
+        rgb = [[round(255*(v/255)**2.2) for v in c] for c in couleurs]
+        attributs = dict(POSITION=positions(points),
+                         COLOR_0=ajouter(rgb, "4B", "VEC4", 5121, normalized=True))
+        if uv:
+            attributs["TEXCOORD_0"] = ajouter(uv, "2f", "VEC2", 5126)
+        primitive = dict(attributes=attributs, material=noms.index(mat),
+                         indices=ajouter([(i,) for i in indices], "H", "SCALAR", 5123))
+        maille = dict(name=nom, primitives=[primitive])
+        if not nom.startswith("roue"):
+            formes = ["degat_avant", "degat_arriere", "degat_droite", "degat_gauche"]
+            maille.update(weights=[0]*4, extras=dict(targetNames=formes))
+            primitive["targets"] = []
+            for axe, sens in [(2, 1), (2, -1), (0, -1), (0, 1)]:
+                deltas = []
+                for p in points:
+                    delta = [0., 0., 0.]
+                    seuil = 1.95 if axe == 2 else .65
+                    delta[axe] = -sens*.42*max(0., sens*p[axe]-seuil)
+                    deltas.append(delta)
+                primitive["targets"].append(dict(POSITION=positions(deltas)))
+        noeuds.append(dict(name=nom, mesh=len(mailles), translation=centre))
+        mailles.append(maille)
+    doc = dict(asset={"version":"2.0"}, scene=0, scenes=[dict(nodes=list(range(len(noeuds))))],
+               nodes=noeuds, meshes=mailles, materials=matieres,
+               buffers=[dict(byteLength=len(donnees))], bufferViews=vues, accessors=acces)
     meta = json.dumps(doc).encode()
     meta += b" " * (-len(meta)%4)
     donnees += bytes(-len(donnees)%4)
@@ -105,10 +186,19 @@ def produire(projet):
     (projet/"project.godot").write_text("config_version=5\n")
     script = projet/"car.gd"
     shutil.copyfile(ICI/script.name, script)
+    source = RACINE/"prototypes/ville_3d"
+    modeles = projet/"modeles/vehicules"
+    modeles.mkdir(parents=True)
+    for fichier in ["vehicule_realiste.gd", "personnage_realiste.gd", "geste_telephone.gd",
+                    "modeles/personnages/barthelemy_taximan.glb",
+                    "modeles/vehicules/vitre_brisee.png", "modeles/vehicules/plaque_caracteres.png"]:
+        (projet/fichier).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(source/fichier, projet/fichier)
     for nom in ("car", "car_loin"):
-        construire(projet/(nom+".glb"), nom == "car_loin")
+        construire(modeles/(nom+".glb"), nom == "car_loin")
+    godot(projet, "--headless", "--import", "--quit-after", "1000")
     subprocess.run([sys.executable, ".agent/skills/godot-gdscript/scripts/gd_check.py",
-                    "--project", str(projet), str(script), "--no-import"],
+                    "--project", str(projet), str(script), str(projet/"vehicule_realiste.gd"), "--no-import"],
                    cwd=RACINE, check=True, timeout=160)
     godot(projet, "--resolution", "1600x900", "--quit-after", "180", "--script", "res://car.gd")
     if "CAR_OK" not in (projet/"banc.log").read_text(encoding="utf8"):
@@ -116,7 +206,8 @@ def produire(projet):
     for nom in ("car", "car_loin"):
         for ext, dossier in [(".glb", "prototypes/ville_3d/modeles/vehicules"),
                              (".jpg", "docs/visuels/vehicules-cameroun")]:
-            shutil.copyfile(projet/(nom+ext), RACINE/dossier/(nom+ext))
+            origine = modeles if ext == ".glb" else projet
+            shutil.copyfile(origine/(nom+ext), RACINE/dossier/(nom+ext))
 
 
 if __name__ == "__main__":

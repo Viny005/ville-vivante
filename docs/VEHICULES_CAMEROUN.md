@@ -132,14 +132,14 @@ Dans l'affaire Ferrari contre Take-Two (GTA 4), la justice française n'a pas re
 
 Premier essai original de minibus à toit haut, sans marque. Longueur de caisse de 5,43 m et empattement de 3,24 m. Les proportions sont des choix de dessin provisoires. Aucune photo individuelle datée et licenciée ne les valide encore.
 
-| Variante | Triangles visibles | Appels de dessin |
-| --- | ---: | ---: |
-| [Car détaillé](visuels/vehicules-cameroun/car.jpg) | 2 044 | 1 |
-| [Car éloigné](visuels/vehicules-cameroun/car_loin.jpg) | 680 | 1 |
+| Variante | Triangles du GLB seul | Triangles visibles avec conducteur | Appels avec conducteur |
+| --- | ---: | ---: | ---: |
+| [Car détaillé](visuels/vehicules-cameroun/car.jpg) | 2 576 | 54 136 | 25 |
+| [Car éloigné](visuels/vehicules-cameroun/car_loin.jpg) | 804 | 52 364 | 25 |
 
-Depuis la racine, lancer `python tools/vehicules/car.py` avec GODOT défini. Le script régénère les deux GLB et les deux JPEG. Godot 4.8 Compatibility charge chaque GLB seul via GLTFDocument, puis relève les compteurs visibles du viewport après cinq images à 1 600 × 900. Cadrage identique pour examiner les simplifications des roues, rétroviseurs, portes et calandre. Ces chiffres comparent deux niveaux de détail hors circulation. Aucun car de référence ne permet une comparaison historique.
+Depuis la racine, lancer `python tools/vehicules/car.py` avec GODOT défini. Le script régénère les deux GLB et les deux JPEG dans un projet temporaire. Godot 4.8 Compatibility importe les modèles et utilise `vehicule_realiste.gd` pour installer le même conducteur dans chaque variante. Le banc relève les compteurs visibles après cinq images à 1 600 × 900, à cadrage identique. Le prototype fixe de `829327d` comptait 2 044 et 680 triangles avec un seul appel chacun, sans conducteur. La comparaison avec ce prototype inclut donc un changement de contenu.
 
-Les vitres sont opaques, les roues fixes, les plaques et feux simplement colorés. Prévoir les pièces mobiles, les occupants, les matériaux pilotables et les dégâts avant intégration aux gabarits et à la circulation.
+L’avant pointe vers +Z. Le banc vérifie la rotation d’une roue arrière, les textures des deux plaques et l’allumage des phares et des feux stop. Après chaque capture, il applique 90 % de dégâts sur les quatre côtés, contrôle les déformations de caisse et les matériaux des six vitrages, puis vérifie l’extinction des feux. Les deux variantes restent hors circulation. Le conducteur détaillé domine le coût de la vue éloignée. Prévoir une version allégée et contrôler la transition en ville avant de généraliser ce montage.
 
 ## Reste à faire
 

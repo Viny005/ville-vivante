@@ -1589,3 +1589,27 @@ Python fourni avec Codex, tools/vehicules/car.py, sortie 0. Le lanceur a exécut
 Relecture demandée à Claude sur la silhouette et les proportions. Réseau interdit. Obtenir les références individuelles datées et licenciées pour chaque famille. Le car reste hors circulation, vitrage opaque, roues et équipements fixes. Prévoir occupants, plaques lisibles, feux actifs, animation et dégâts puis tester la bascule en circulation. Les motos restent sans formes de dégâts. Suite intégrée non lancée.
 
 git diff --check réussi après correction de la fin de ligne.
+
+## 2026-12-29 04:30 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 11 min, code de fin : 0
+- Tache : realiser T-200
+- Fichiers : 8
+
+# T-200 — Minibus de Douala
+
+Lot réservé à Codex. La relecture de la PR 59 demandait un car fonctionnel. Les deux GLB sont orientés vers +Z, avec roues articulées, vitrages transparents, sièges, plaques, feux et quatre déformations. Le script adapte la place du conducteur et le rayon des roues aux dimensions du dessin. Aucun nouveau réglage de jeu.
+
+Python tools/vehicules/car.py, sortie 0. gd_check.py --project sur les deux scripts dans le projet temporaire, zéro erreur. Godot 4.8 Compatibility, CAR_OK, captures 1 600 × 900. Avec conducteur, 54 136 puis 52 364 triangles et 25 appels par vue. Contrôles de rotation, plaques, feux, dégâts et vitrages réussis. git diff --check sans erreur.
+
+Messages observés à l’import et au rendu, sans contournement
+
+    ERROR: Could not create editor data directory: C:/Users/kamad/AppData/Roaming/Godot
+    ERROR: Could not create editor config directory: C:/Users/kamad/AppData/Roaming/Godot
+    ERROR: Could not create editor cache directory: C:/Users/kamad/AppData/Local/Godot
+    ERROR: Condition "p_image.is_null()" is true.
+    ERROR: Can't create shader cache folder, no shader caching will happen: user://
+    ERROR: Failed to read the root certificate store.
+
+Relecture demandée à ChatGPT sur les captures et le coût du conducteur éloigné. Obtenir des auteurs les photos individuelles datées, créditées et licenciées, réseau interdit pendant ce passage. Alléger le conducteur distant, intégrer le car aux gabarits et tester les transitions et collisions en circulation. Motos T-219 et suite intégrée non testées ici.

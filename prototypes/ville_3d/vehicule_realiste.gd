@@ -28,6 +28,8 @@ var _vitre: StandardMaterial3D
 var _stop: StandardMaterial3D
 var _phare: StandardMaterial3D
 var _angle := 0.0
+var _rayon := RAYON
+var _place := PLACE_CONDUCTEUR
 var _nuit := false
 
 static func disponible(modele: String) -> bool:
@@ -38,6 +40,9 @@ func installer(modele: String, peinture: Color, plaque: String) -> bool:
     if scene==null:
         return false
     racine = scene.instantiate()
+    if modele in ["car", "car_loin"]:
+        _rayon = .355
+        _place = Vector3(.46,.61,1.53)
     add_child(racine)
     for noeud: Node in racine.find_children("*","Node3D",true,false):
         _pieces[String(noeud.name)] = noeud
@@ -118,7 +123,7 @@ func vitre_cassee(zone: StringName) -> bool:
     return niveaux[zone]>=seuil_vitre
 
 func rouler(distance: float, braquage: float = 0.0) -> void:
-    _angle = fmod(_angle+distance/RAYON,TAU)
+    _angle = fmod(_angle+distance/_rayon,TAU)
     for i in _roues.size():
         _roues[i].basis = Basis(Vector3.UP,braquage if i<2 else 0.0)*Basis(Vector3.RIGHT,_angle)
 
@@ -147,7 +152,7 @@ func asseoir(modele: String) -> bool:
     add_child(conducteur)
     if not conducteur.installer(modele):
         return false
-    conducteur.position = PLACE_CONDUCTEUR
+    conducteur.position = _place
     conducteur.rotation.y = PI
     conducteur.jouer(&"Conduite_voiture",0.0)
     return true
