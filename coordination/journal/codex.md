@@ -2309,3 +2309,24 @@ Erreurs pendant l’import et le banc Godot, sans contournement
     ERROR: Error saving editor settings to 
 
 Relecture demandée à ChatGPT sur le conducteur facultatif et la transition à 12,5 m. Prochaine étape, réserver traffic_vehicle.gd et reglages/vehicules.gd pour la sélection du minibus en flotte F2. Les références photo individuelles datées, signées et sous licence restent à obtenir auprès des auteurs du lot, réseau interdit.
+
+## 2026-12-29 20:00 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 7 min, code de fin : 0
+- Tache : realiser T-200
+- Fichiers : 3
+
+# T-200 — Montage du minibus
+
+Lot réservé, suite de la relecture PR 59 sur les occupants et dégâts aux deux distances. Le trafic monte le modèle et sa boîte de collision ensemble. Le banc utilise cette fonction, teste le refus sans rendu détaillé et en double, puis la conservation du seuil de vitre et des dégâts arrière sans conducteur.
+
+Python du runtime Codex, tools/vehicules/circulation.py, sortie 0. gd_check.py sur quatre scripts du projet temporaire, zéro erreur. Godot 4.8 sans affichage, MINIBUS_SANS_CONDUCTEUR_OK, deux arrêts à 12,85 m, quatre chocs à 5,1996 et 5,1997 m, GABARITS_OK et CIRCULATION_OK.
+
+Messages observés pendant la sauvegarde des préférences de l’éditeur à l’import, sans contournement. La sortie conservée est partielle.
+
+    ERROR: Can't save resource to empty path. Provide non-empty path or a Resource with non-empty resource_path.
+    ERROR: Error saving editor settings to
+    While attempting to print an error, another error was printed:
+
+Seul le banc sélectionne le minibus. Suite complète et F2 non testés, aucune nouvelle capture. Prochaine étape, étendre la réservation à traffic_vehicle.gd et reglages/vehicules.gd pour le choix du modèle et le retour au gabarit voiture lors du réhabillage. Obtenir des auteurs les références photo individuelles datées avec auteur et licence, réseau interdit ici. Relecture demandée à ChatGPT sur le montage et les contrôles de conservation des dégâts.

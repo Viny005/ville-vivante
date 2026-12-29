@@ -33,6 +33,37 @@ func setup() -> void:
         rang[v.sens] += 1
         vehicles.append(body)
 
+## À la création de la flotte, avant la recherche de place. Réserver le même
+## volume aux deux distances, même si le véhicule attend hors de la rue.
+func monter_minibus(i: int, visuels: Dictionary) -> bool:
+    if i < 0 or i >= vehicles.size() or not visuels.vehicles:
+        return false
+    var corps := vehicles[i]
+    if corps.realiste != null or not corps.aspect.is_empty():
+        return false
+    var boite: CollisionShape3D
+    for enfant in corps.get_children():
+        if enfant is CollisionShape3D and enfant.shape is BoxShape3D:
+            boite = enfant
+            break
+    if boite == null:
+        return false
+    var fiche: Dictionary = reglages.flotte[i]
+    var pilote: String = CONDUCTEURS[i % CONDUCTEURS.size()] if visuels.drivers else ""
+    var bus := preload("res://vehicules_loin/minibus.gd").new()
+    corps.add_child(bus)
+    if not bus.installer(Color(fiche.couleur), fiche.plaque, pilote):
+        bus.free()
+        return false
+    boite.shape.size = bus.GABARIT.size
+    boite.position = bus.GABARIT.get_center()
+    corps.realiste = bus
+    corps.is_taxi = false
+    corps._montrer_simple(false)
+    bus.seuil_vitre = visuels.glass_threshold
+    corps.refresh_damage()
+    return true
+
 ## Modèles détaillés. Plaque, peinture et genre viennent de la flotte réglée.
 func configurer(visuels: Dictionary) -> void:
     for i in vehicles.size():

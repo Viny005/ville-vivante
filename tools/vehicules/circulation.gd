@@ -70,27 +70,36 @@ func tester_gabarits() -> bool:
     auto.direction = 1
     if not is_equal_approx(trafic.gap_ahead(bus, []), 5.64):
         return false
-    boite.shape.size = volume.size
-    boite.position = volume.get_center()
-    var modele := load("res://vehicules_loin/minibus.gd")
-    var vide: Node3D = modele.new()
-    trafic.add_child(vide)
-    if not vide.installer(Color.WHITE, trafic.reglages.flotte[0].plaque, ""):
+    var visuels := {"vehicles":false, "drivers":false, "glass_threshold":.42}
+    if trafic.monter_minibus(0, visuels) or bus.realiste != null:
         return false
+    visuels.vehicles = true
+    var essai := Trafic.new()
+    root.add_child(essai)
+    essai.reglages.flotte.resize(1)
+    essai.setup()
+    var corps := essai.vehicles[0]
+    if not corps.apply_impact(Vector3.BACK * -2, .8):
+        return false
+    if not essai.monter_minibus(0, visuels) or essai.monter_minibus(0, visuels):
+        return false
+    var vide: Node3D = corps.realiste
     for distant in [false, true, false]:
         vide.afficher_loin(distant)
+        if vide.seuil_vitre != .42 or vide.actif.niveaux[&"rear"] != corps.damage.level(&"rear"):
+            return false
         if vide.actif.conducteur != null or vide.loin.piece("conducteur_loin").visible:
             return false
-    vide.free()
+    essai.free()
     print("MINIBUS_SANS_CONDUCTEUR_OK")
     var camera := Camera3D.new()
     trafic.add_child(camera)
     camera.make_current()
-    var minibus: Node3D = modele.new()
-    bus.add_child(minibus)
-    bus.realiste = minibus
-    bus._montrer_simple(false)
-    if not minibus.installer(Color.WHITE, trafic.reglages.flotte[0].plaque, "barthelemy_taximan"):
+    visuels.drivers = true
+    if not trafic.monter_minibus(0, visuels):
+        return false
+    var minibus: Node3D = bus.realiste
+    if boite.shape.size != volume.size or boite.position != volume.get_center():
         return false
     trafic.regler_nuit(true)
     for sens in [-1, 1]:

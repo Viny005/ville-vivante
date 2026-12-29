@@ -449,3 +449,19 @@ sens (8 m moins 2,80 m à un centimètre près). Les dégâts avant passent de
 0,62 à 0,99014. Les phares de nuit restent allumés au premier choc,
 s’éteignent au second et se rallument après réparation. L’arrière reste
 intact. Ces valeurs décrivent la simulation du jeu.
+
+### Montage du minibus dans le trafic
+
+Le banc local `python tools/vehicules/circulation.py` appelle désormais
+`traffic.monter_minibus(i, visuels)` après `setup()` sur un corps sans
+habillage. Le montage reprend la peinture et la plaque de la flotte,
+le choix des conducteurs et le seuil de bris. Il ajuste la boîte de
+collision avant la recherche de place et réapplique les dégâts du corps.
+Le banc vérifie le refus du montage quand les véhicules détaillés sont
+désactivés, le refus d’un doublon et la conservation des dégâts arrière
+et du seuil de 0,42 sur un aller-retour sans conducteur.
+
+Seul le banc choisit ce montage. Pour le raccorder à F2, prévoir le choix
+du modèle dans la flotte et gérer le réhabillage dans `configurer()`.
+En l’état, cette fonction choisit encore entre taxi et berline et ne
+rétablit pas le gabarit d’une voiture après un changement de modèle.
