@@ -2047,3 +2047,32 @@ Messages exacts au lancement du rendu, sans tentative de contourner les restrict
     ERROR: Failed to read the root certificate store.
 
 Relecture demandée à ChatGPT. Modèles nus de T-219 uniquement. Prochaine étape sur un poste avec imports disponibles, vérifier les transitions en circulation des voitures et des motos avec occupants, plaques, dégâts et feux. Gabarit et intégration du car à valider. Les références photographiques individuelles datées et sous licence restent à obtenir auprès des auteurs. Réseau exclu.
+
+## 2026-12-29 15:00 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 10 min, code de fin : 0
+- Tache : realiser T-200
+- Fichiers : 3
+
+# T-200 — Transitions des voitures de la PR 59
+
+Lot réservé à Codex. La relecture demande une preuve en circulation pour chaque famille. Le banc charge désormais les huit GLB et deux PNG directement dans Godot et reproduit le traitement des animations en boucle. Aucun réglage de jeu ajouté.
+
+Échec de l’import éditeur après 160 s. Messages relevés, sans modification des permissions ni des dossiers système.
+
+    ERROR: Could not create editor data directory: C:/Users/kamad/AppData/Roaming/Godot
+    ERROR: Could not create editor config directory: C:/Users/kamad/AppData/Roaming/Godot
+    ERROR: Could not create editor cache directory: C:/Users/kamad/AppData/Local/Godot
+    ERROR: Failed to read the root certificate store.
+    ERROR: Cannot create file 'C:/Users/kamad/AppData/Local/Godot/editor_doc_cache-4.8.res'.
+    ERROR: Cannot save editor help cache (C:/Users/kamad/AppData/Local/Godot/editor_doc_cache-4.8.res).
+    ERROR: Could not open 'user://' directory: 'user://'.
+    ERROR: Cannot open directory 'C:/Users/kamad/AppData/Roaming/Godot/feature_profiles'.
+    ERROR: Condition "p_image.is_null()" is true.
+
+Le message du magasin de certificats apparaît aussi en mode sans affichage. Premier essai autonome en échec sur les animations avec suffixe -loop. Après correction, --loin échoue sur le taxi à 1,1 m/s. Dans bfedfbf, regler_nuit transmet false au freinage.
+
+Godot 4.8 avec --correctif, CIRCULATION_OK sur les quatre voitures, sept distances chacune, bascule des conducteurs, texture de plaque, roues, dégâts et feux. gd_check.py --no-import via Python du runtime Codex, trois scripts, zéro erreur. Les adaptations concernent la copie temporaire uniquement. Ce test sans affichage ne valide pas la lisibilité des plaques. Procédure et vitesses dans docs/VEHICULES_CAMEROUN.md.
+
+Relecture demandée à ChatGPT. Prochain pas, vérifier les motos en circulation avec leurs occupants puis intégrer le car après validation du gabarit. Les références individuelles datées et sous licence restent à obtenir des auteurs hors de ce passage sans réseau.

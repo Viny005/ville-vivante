@@ -13,7 +13,7 @@ from familles import ICI, RACINE, godot
 from comparer import PR, FLOTTE
 
 
-def verifier(projet, pr59, loin):
+def verifier(projet, pr59, loin, correctif=False):
     source = RACINE / "prototypes/ville_3d"
     (projet / "project.godot").write_text("config_version=5\n")
     shutil.copyfile(ICI / "circulation.gd", projet / "circulation.gd")
@@ -38,6 +38,33 @@ def verifier(projet, pr59, loin):
                         *fichiers], cwd=RACINE, check=True, env=dict(os.environ, GIT_NO_LAZY_FETCH="1"))
         with tarfile.open(archive) as contenu:
             contenu.extractall(projet, filter="data")
+        # Banc autonome sans éditeur. Garder les PNG exacts de la révision.
+        script = projet / "vehicule_realiste.gd"
+        code = script.read_text(encoding="utf8")
+        for constante in ("VITRE_BRISEE", "CARACTERES"):
+            ligne = next(s for s in code.splitlines() if s.startswith(f"const {constante} = preload("))
+            chemin = ligne.split('"')[1]
+            code = code.replace(ligne, f'static var {constante} := ImageTexture.create_from_image('
+                                       f'Image.load_from_file("{chemin}"))')
+        if correctif:
+            # Transposer le freinage local dans la copie de bfedfbf uniquement.
+            trafic = projet / "traffic.gd"
+            for cible, avant, apres in [
+                (script, "var _nuit := false", "var _nuit := false\nvar _freinage := false"),
+                (script, "    _nuit = nuit", "    _freinage = freinage\n    _nuit = nuit"),
+                (script, "        figure.degats(niveaux,FORMES,seuil_vitre)",
+                 "        figure.degats(niveaux,FORMES,seuil_vitre)\n    regler_feux(_freinage,_nuit)"),
+                (trafic, "car.realiste.regler_feux(false,nuit)",
+                 "car.realiste.regler_feux(car.realiste._freinage,nuit)"),
+            ]:
+                texte = code if cible == script else trafic.read_text(encoding="utf8")
+                if texte.count(avant) != 1:
+                    raise ValueError(avant)
+                if cible == script:
+                    code = texte.replace(avant, apres)
+                else:
+                    trafic.write_text(texte.replace(avant, apres), encoding="utf8")
+        script.write_text(code, encoding="utf8")
     else:
         for nom in fichiers:
             (projet / nom).parent.mkdir(parents=True, exist_ok=True)
@@ -53,7 +80,7 @@ def verifier(projet, pr59, loin):
     destination = projet / ".godot/imported"
     destination.mkdir(parents=True)
     importer = False
-    for asset in list((projet / "modeles").rglob("*.*")):
+    for asset in ([] if loin else list((projet / "modeles").rglob("*.*"))):
         meta = source / (str(asset.relative_to(projet)) + ".import")
         fichiers = list(cache.glob(asset.name + "-*"))
         empreinte = hashlib.md5(asset.read_bytes()).hexdigest()
@@ -75,7 +102,7 @@ def verifier(projet, pr59, loin):
     godot(projet, "--headless", "--quit-after", "180", "--fixed-fps", "60",
           "--script", "res://circulation.gd", "--", "loin" if loin else "pr59" if pr59 else "local")
     journal = (projet / "banc.log").read_text(encoding="utf8")
-    if "SCRIPT ERROR:" in journal or "CIRCULATION_OK" not in journal:
+    if "SCRIPT ERROR:" in journal or "Animation not found:" in journal or "CIRCULATION_OK" not in journal:
         raise RuntimeError("Contrôle de circulation incomplet")
 
 
@@ -83,8 +110,9 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     modes = parser.add_mutually_exclusive_group()
     modes.add_argument("--loin", action="store_true", help="Tester le trafic et les figures de bfedfbf")
+    modes.add_argument("--correctif", action="store_true", help="Comme --loin avec le freinage local")
     modes.add_argument("--pr59", action="store_true", help="Tester les quatre GLB de bfedfbf")
     args = parser.parse_args()
     with tempfile.TemporaryDirectory(dir=ICI) as tmp:
-        verifier(Path(tmp), args.pr59, args.loin)
+        verifier(Path(tmp), args.pr59, args.loin or args.correctif, args.correctif)
 

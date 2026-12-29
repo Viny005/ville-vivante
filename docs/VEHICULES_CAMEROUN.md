@@ -257,9 +257,24 @@ de bascule des conducteurs et des carrosseries. À 25 m, le banc contrôle la
 texture de plaque, les feux et la rotation des roues, puis applique deux chocs
 arrière. Au retour, il vérifie les stops avant et après réparation.
 
-Essai du 29 décembre 2026 non validé. Godot 4.8 a dépassé 160 secondes à
-l’import avant le scénario. Ce contrôle sans affichage ne juge pas la
-lisibilité des plaques. Le mode local reste utilisable indépendamment.
+Le 29 décembre 2026, l’import éditeur a dépassé 160 secondes. Le banc
+autonome charge les huit GLB avec GLTFDocument, transforme les animations
+suffixées `-loop` en boucles sans ce suffixe et charge les deux PNG en mémoire
+dans la copie temporaire. Il ne valide ni l’import éditeur ni la lisibilité
+des plaques à l’écran.
+
+Sous Godot 4.8, `--loin` échoue dès le taxi. Dans `bfedfbf`, le changement
+jour/nuit appelle `regler_feux(false,nuit)` et annule le freinage en cours.
+Pour tester la correction, lancer `python tools/vehicules/circulation.py --correctif`.
+Ce mode transpose dans la copie temporaire la mémorisation du freinage
+de la branche locale et le recalcul des feux après dégâts ou réparation.
+La logique de distance reste celle de la PR 59.
+
+Résultat avec correction, `CIRCULATION_OK` pour les quatre voitures aux sept
+distances. Après 30 pas, le taxi et la berline roulent à 1,1 m/s, la citadine
+à 1,045 m/s et le monospace à 0,935 m/s. À 25 m, les deux impacts font
+passer les stops de 2,2 à 0 sans modifier les phares à 5. Au retour à 12 m,
+les stops restent éteints jusqu’à la réparation qui rétablit 2,2.
 
 ### Coût des motos 125 de T-219
 

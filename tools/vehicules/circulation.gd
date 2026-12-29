@@ -1,6 +1,38 @@
 extends SceneTree
 
 const Trafic = preload("res://traffic.gd")
+var scenes: Array[PackedScene] = []
+
+
+func preparer_modeles() -> bool:
+    for dossier in ["res://modeles/vehicules/", "res://modeles/personnages/"]:
+        for fichier in DirAccess.get_files_at(dossier):
+            var chemin: String = dossier + fichier
+            if not fichier.ends_with(".glb") or ResourceLoader.exists(chemin):
+                continue
+            var document := GLTFDocument.new()
+            var etat := GLTFState.new()
+            if document.append_from_file(chemin, etat) != OK:
+                return false
+            var noeud := document.generate_scene(etat)
+            if noeud == null:
+                return false
+            # L'importeur de scènes interprète le suffixe Blender -loop.
+            for lecteur: AnimationPlayer in noeud.find_children("*", "AnimationPlayer", true, false):
+                for bibliotheque: AnimationLibrary in lecteur.get_animation_library_list().map(lecteur.get_animation_library):
+                    for nom in bibliotheque.get_animation_list():
+                        if nom.ends_with("-loop"):
+                            bibliotheque.get_animation(nom).loop_mode = Animation.LOOP_LINEAR
+                            bibliotheque.rename_animation(nom, nom.trim_suffix("-loop"))
+            var scene := PackedScene.new()
+            var resultat := scene.pack(noeud)
+            noeud.free()
+            if resultat != OK:
+                return false
+            scene.take_over_path(chemin)
+            scenes.append(scene)
+            print("GLB en mémoire ", fichier)
+    return true
 
 func _initialize() -> void:
     tester.call_deferred()
@@ -20,6 +52,9 @@ func tester() -> void:
         modeles.append_array(["citadine", "monospace"])
     trafic.reglages.flotte.resize(modeles.size())
     if loin:
+        if not preparer_modeles():
+            quit(1)
+            return
         for i in modeles.size():
             trafic.reglages.flotte[i].modele = "voiture" if i < 2 else modeles[i]
             trafic.reglages.flotte[i].taxi = i == 0
@@ -42,7 +77,7 @@ func tester() -> void:
     for i in modeles.size():
         var voiture := trafic.vehicles[i]
         if voiture.aspect.get("modele") != modeles[i] or not verifier(trafic, voiture):
-            push_error("Échec circulation " + voiture.plate_id)
+            push_error("Échec circulation ", voiture.aspect, " vitesse=", voiture.speed)
             quit(1)
             return
     print("CIRCULATION_OK")
@@ -91,6 +126,7 @@ func verifier_distance(voiture: CharacterBody3D, vue: Node3D) -> bool:
     for distance: int in [6, 15, 25, 22, 21, 13, 12]:
         camera.global_position = figure.global_position + Vector3.UP * distance
         figure.actualiser()
+        print(distance, " m ", figure.entiere, " ", figure.figes, " ", figure._corps.get_shader_parameter("feux"))
         var assemble := distance > 12
         var fige := distance > 21
         if figure.entiere != assemble or vue.racine.visible == assemble:
