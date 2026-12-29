@@ -1550,3 +1550,22 @@ Python absent du PATH, utilisation de celui fourni avec Codex. Premier filtre Po
     WARNING: Loaded resource as image file, this will not work on export: 'res://modeles/vehicules/plaque_caracteres.png'. Instead, import the image file as an Image resource and load it normally as a resource.
 
 Relecture demandée à ChatGPT sur le banc. Réseau interdit, clichés individuels à obtenir des auteurs avec URL, date, auteur et licence. Créer le car sur références vérifiées. Restent les collisions, animations et équipements en circulation sur la branche intégrée puis la suite complète. Les motos testées ne comportent aucune forme de dégâts.
+
+## 2026-12-29 03:30 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 5 min, code de fin : 0
+- Tache : realiser T-200
+- Fichiers : 2
+
+# T-200 — Véhicules de Douala
+
+Lot réservé, suite à la relecture de la PR 59. Le banc familles.gd contrôle désormais les changements de feux et la détresse des six figures, ainsi que deux chocs simulés et la réparation des quatre voitures. Vérification des quatre déformations, des rayures et du vitrage à chaque étape. Protocole ajouté à la fiche. Aucun réglage de jeu ajouté.
+
+Python fourni avec Codex, tools/vehicules/familles.py --verifier, sortie 0. Le lanceur a exécuté gd_check.py --project sur le projet temporaire avec --no-import (1 script, 0 erreur), puis Godot 4.8 Compatibility sur les ressources de 7fac51b, FAMILLES_OK, 62 étapes et 12 JPEG temporaires. git diff --check réussi. Messages exacts au rendu, sans contournement
+
+    ERROR: Can't create shader cache folder, no shader caching will happen: user://
+    ERROR: Failed to read the root certificate store.
+    WARNING: Loaded resource as image file, this will not work on export: 'res://modeles/vehicules/plaque_caracteres.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+
+Relecture demandée à ChatGPT sur le banc. Réseau interdit. Obtenir auprès des auteurs les références individuelles datées et licenciées, puis créer le car. Les motos sont sans formes de dégâts. Restent les collisions réelles, les animations et les équipements en circulation sur la branche intégrée et la suite complète.

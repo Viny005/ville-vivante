@@ -144,6 +144,25 @@ class ModeleEssai extends Node3D:
         pass
 
 
+# Correspondance de vehicule_realiste.gd, côtés vus depuis le conducteur.
+const FORMES := {&"front": &"degat_avant", &"rear": &"degat_arriere",
+                 &"right": &"degat_gauche", &"left": &"degat_droite"}
+
+
+func verifier_etat_figure(nom: String, figure: Figure, zones: Vector4, point: String) -> void:
+    var corps := figure.get_active_material(0) as ShaderMaterial
+    verifier(corps.get_shader_parameter("zones") == zones, nom, "rayures" + point)
+    var bris := Vector4.ZERO
+    var noms := [&"front", &"rear", &"right", &"left"]
+    for i in noms.size():
+        var index := figure.find_blend_shape_by_name(FORMES[noms[i]])
+        verifier(index >= 0 and is_equal_approx(figure.get_blend_shape_value(index), zones[i]),
+                nom, String(noms[i]) + point)
+        bris[i] = 1.0 if zones[i] >= 0.5 else 0.0
+    var verre := figure.get_active_material(1) as ShaderMaterial
+    verifier(verre != null and verre.get_shader_parameter("bris") == bris, nom, "vitrage" + point)
+
+
 func verifier_bascule(nom: String, pres: Node3D, occupants: Array, texte: ImageTexture) -> void:
     var modele := ModeleEssai.new()
     var support := pres.get_parent()
@@ -170,7 +189,24 @@ func verifier_bascule(nom: String, pres: Node3D, occupants: Array, texte: ImageT
     ]
     if not moto:
         trajet.append_array([[17, false, false, true], [17, true, false]])
-    for etape: Array in trajet:
+    var zones := Vector4.ZERO
+    var feux := Vector2(2.2, 5)
+    var detresse := false
+    for numero in trajet.size():
+        var etape: Array = trajet[numero]
+        # Choc de près, second choc de loin, réparation au retour.
+        if numero in [0, 1, 4, 8]:
+            detresse = numero in [1, 4]
+            feux = Vector2(0, 5) if numero == 1 else Vector2(2.2, 0) if numero == 4 else Vector2(2.2, 5)
+            figure.feux(feux.x, feux.y)
+            figure.detresse(detresse)
+            if not moto:
+                match numero:
+                    1: zones = Vector4(0.5, 0, 0.25, 0)
+                    4: zones = Vector4(0.5, 0.375, 0.25, 0.875)
+                    _: zones = Vector4.ZERO
+                figure.degats({&"front": zones.x, &"rear": zones.y, &"right": zones.z, &"left": zones.w},
+                        FORMES, 0.5)
         modele.ouvert = etape.size() == 4
         figure.ouvrir(modele.ouvert)
         modele.position.x += 0.25
@@ -182,8 +218,11 @@ func verifier_bascule(nom: String, pres: Node3D, occupants: Array, texte: ImageT
         verifier(figure.entiere == loin and pres.is_visible_in_tree() != loin, nom, "bascule" + point)
         verifier(figure.visible != modele.ouvert and figure.transform.is_equal_approx(modele.transform * pres.transform),
                 nom, "suivi" + point)
-        verifier(mat.get_shader_parameter("plaque") == texte and mat.get_shader_parameter("feux") == Vector2(2.2, 5),
+        verifier(mat.get_shader_parameter("plaque") == texte and mat.get_shader_parameter("feux") == feux,
                 nom, "équipements" + point)
+        verifier(mat.get_shader_parameter("detresse") == float(detresse), nom, "détresse" + point)
+        if not moto:
+            verifier_etat_figure(nom, figure, zones, point)
         verifier(figure.figes == figes, nom, "pose" + point)
         for i in occupants.size():
             verifier(occupants[i].is_visible_in_tree() != figes, nom, "occupant" + point)

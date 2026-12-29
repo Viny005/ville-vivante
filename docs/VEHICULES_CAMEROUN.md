@@ -45,6 +45,8 @@ Pour tester sans remplacer les douze JPEG, lancer `python tools/vehicules/famill
 
 Le banc applique la plaque fictive VV 0200 et allume les feux. Il utilise les poses fixes du conducteur et du client de la moto-taxi aux deux distances. Les vues ne permettent donc pas de juger les animations, le contact des mains avec le guidon, le passage automatique entre modèles ni le comportement en circulation. Le chargement direct de l’atlas PNG est réservé à cet outil local.
 
+Pendant le trajet, le banc coupe successivement les feux stop puis les phares et active les feux de détresse sur les six figures. Sur les quatre voitures, il injecte des dégâts à 12,5 m puis à 25 m et les efface au retour à 6 m. À chaque étape, il compare les quatre déformations et les paramètres de rayures et de bris de verre aux niveaux demandés. Le seuil de test de 0,5 permet de vérifier le cas exact d’égalité. Les niveaux latéraux distincts permettent de détecter une inversion. Ces vérifications portent sur l’état de la figure éloignée, y compris quand elle ne porte que l’ombre. Elles ne déclenchent pas de collision physique.
+
 ## Fait : le taxi
 
 ![Taxi, avant](visuels/vehicules-cameroun/taxi-akwa-avant.jpg)
