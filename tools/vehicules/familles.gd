@@ -59,6 +59,31 @@ func rendu() -> PackedByteArray:
     return root.get_texture().get_image().get_data()
 
 
+func verifier_rayures(nom: String, pres: Node3D, corps: ShaderMaterial, distance: float) -> void:
+    var peintes: Array[MeshInstance3D] = []
+    var couche := ShaderMaterial.new()
+    couche.shader = preload("res://rayures.gdshader")
+    couche.set_shader_parameter("demi", corps.get_shader_parameter("demi"))
+    couche.set_shader_parameter("zones", Vector4.ONE)
+    if pres.visible:
+        for piece: MeshInstance3D in pres.find_children("*", "MeshInstance3D", true, false):
+            for i in piece.mesh.get_surface_count():
+                var mat := piece.mesh.surface_get_material(i)
+                if mat != null and mat.resource_name in ["peinture", "peinture_moto"]:
+                    piece.set_instance_shader_parameter("decalage", piece.global_position)
+                    peintes.append(piece)
+                    break
+    var intact := await rendu()
+    for abime in [true, false]:
+        if pres.visible:
+            for piece in peintes:
+                piece.material_overlay = couche if abime else null
+        else:
+            corps.set_shader_parameter("zones", Vector4.ONE if abime else Vector4.ZERO)
+        var change := await rendu() != intact
+        verifier(change == abime, nom, "rayures à %s m, dégâts actifs %s" % [distance, abime])
+
+
 func verifier_degats(nom: String, pieces: Array, cible: Vector3, distance: float) -> void:
     var vues := {
         "avant": Vector3(0.6, 0.4, 1),
@@ -152,6 +177,8 @@ const FORMES := {&"front": &"degat_avant", &"rear": &"degat_arriere",
 func verifier_etat_figure(nom: String, figure: Figure, zones: Vector4, point: String) -> void:
     var corps := figure.get_active_material(0) as ShaderMaterial
     verifier(corps.get_shader_parameter("zones") == zones, nom, "rayures" + point)
+    if nom in Gabarits.MOTOS:
+        return
     var bris := Vector4.ZERO
     var noms := [&"front", &"rear", &"right", &"left"]
     for i in noms.size():
@@ -200,13 +227,12 @@ func verifier_bascule(nom: String, pres: Node3D, occupants: Array, texte: ImageT
             feux = Vector2(0, 5) if numero == 1 else Vector2(2.2, 0) if numero == 4 else Vector2(2.2, 5)
             figure.feux(feux.x, feux.y)
             figure.detresse(detresse)
-            if not moto:
-                match numero:
-                    1: zones = Vector4(0.5, 0, 0.25, 0)
-                    4: zones = Vector4(0.5, 0.375, 0.25, 0.875)
-                    _: zones = Vector4.ZERO
-                figure.degats({&"front": zones.x, &"rear": zones.y, &"right": zones.z, &"left": zones.w},
-                        FORMES, 0.5)
+            match numero:
+                1: zones = Vector4(0.5, 0, 0.25, 0)
+                4: zones = Vector4(0.5, 0.375, 0.25, 0.875)
+                _: zones = Vector4.ZERO
+            figure.degats({&"front": zones.x, &"rear": zones.y, &"right": zones.z, &"left": zones.w},
+                    FORMES, 0.5)
         modele.ouvert = etape.size() == 4
         figure.ouvrir(modele.ouvert)
         modele.position.x += 0.25
@@ -221,8 +247,7 @@ func verifier_bascule(nom: String, pres: Node3D, occupants: Array, texte: ImageT
         verifier(mat.get_shader_parameter("plaque") == texte and mat.get_shader_parameter("feux") == feux,
                 nom, "équipements" + point)
         verifier(mat.get_shader_parameter("detresse") == float(detresse), nom, "détresse" + point)
-        if not moto:
-            verifier_etat_figure(nom, figure, zones, point)
+        verifier_etat_figure(nom, figure, zones, point)
         verifier(figure.figes == figes, nom, "pose" + point)
         for i in occupants.size():
             verifier(occupants[i].is_visible_in_tree() != figes, nom, "occupant" + point)
@@ -316,6 +341,7 @@ func examiner(nom: String) -> void:
         var fichier := "res://controle-%s-%s.jpg" % [nom, "loin" if distant else "pres"]
         verifier(root.get_texture().get_image().save_jpg(fichier, 0.94) == OK, nom, fichier)
         await verifier_equipements(nom, cible, distance, corps, lampes, texte, occupants)
+        await verifier_rayures(nom, pres, corps, distance)
         if not moto:
             var pieces := [loin] if distant else pres.find_children("*", "MeshInstance3D", true, false)
             await verifier_degats(nom, pieces, cible, distance)

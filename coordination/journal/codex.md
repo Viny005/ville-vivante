@@ -1765,3 +1765,24 @@ Messages pendant l’import et le rendu, sans contournement des restrictions ni 
     ERROR: Can't create shader cache folder, no shader caching will happen: user://
 
 Relecture demandée à ChatGPT sur l’isolation des effets visuels. Suite intégrée et autres familles non relancées. T-200 reste ouverte. Obtenir des auteurs les clichés individuels avec URL, auteur, date et licence, absents des fiches locales et hors réseau autorisé. Coordonner le gabarit de collision du minibus de 5,43 m avec le responsable de traffic_vehicle.gd avant les essais en circulation.
+
+## 2026-12-29 07:30 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 4 min, code de fin : 0
+- Tache : realiser T-200
+- Fichiers : 3
+
+# T-200 — Rayures des véhicules
+
+Lot réservé. Les motos sans formes de déformation échappaient au contrôle des dégâts. Le banc familles charge désormais rayures.gdshader, compare les pixels avant et après dégâts puis réparation et vérifie aussi les niveaux des motos pendant les changements de distance. Résultats documentés dans docs/VEHICULES_CAMEROUN.md.
+
+Python du runtime Codex, tools/vehicules/familles.py --verifier sur 7fac51b. Sortie 0, gd_check.py --project sur le projet temporaire sans erreur, Godot 4.8 Compatibility Intel Iris Xe, FAMILLES_OK. Douze vues modifiées puis restaurées exactement, 62 étapes réussies, douze JPEG temporaires. Après ce lancement, correction des accents du diagnostic et des fins de ligne. Aucune modification du jeu.
+
+Messages du moteur sans contournement
+
+    ERROR: Can't create shader cache folder, no shader caching will happen: user://
+    ERROR: Failed to read the root certificate store.
+    WARNING: Loaded resource as image file, this will not work on export: 'res://modeles/vehicules/plaque_caracteres.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+
+Relecture demandée à ChatGPT sur le test des rayures. Les quatre zones sont activées ensemble pour les pixels. Ni circulation, ni minibus, ni suite intégrée relancés. T-200 reste ouverte. Obtenir des auteurs les URL individuelles, auteurs, dates et licences des photos absentes des fiches locales, sans réseau ici. Coordonner le gabarit du minibus de 5,43 m avec le responsable de traffic_vehicle.gd avant intégration.

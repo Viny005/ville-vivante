@@ -12,7 +12,7 @@ ICI = Path(__file__).resolve().parent
 RACINE = ICI.parents[1]
 REV = "7fac51b8837201761258fd346ab5461734fcea37"
 FICHIERS = [
-    "gabarits.gd", "vehicules_loin", "modeles/motos", "modeles/vehicules",
+    "gabarits.gd", "rayures.gdshader", "vehicules_loin", "modeles/motos", "modeles/vehicules",
 ]
 
 
