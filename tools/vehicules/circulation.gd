@@ -83,6 +83,9 @@ func tester_gabarits() -> bool:
     var collision := corps.find_children("*", "CollisionShape3D", false, false)[0] as CollisionShape3D
     var taille: Vector3 = collision.shape.size
     var centre := collision.position
+    # Freinage en bout de voie avant le premier habillage, sans recyclage.
+    corps.position.z = essai.EDGE * corps.direction
+    essai.tick(1.0 / 60.0, corps.position, [], null, 0)
     if not corps.apply_impact(Vector3.BACK * -2, .8):
         return false
     if not essai.monter_minibus(0, visuels) or essai.monter_minibus(0, visuels):
@@ -91,6 +94,8 @@ func tester_gabarits() -> bool:
     for distant in [false, true, false]:
         vide.afficher_loin(distant)
         if vide.actif._phare.emission_energy_multiplier != 5.0:
+            return false
+        if not vide.actif._freinage:
             return false
         if vide.seuil_vitre != .42 or vide.actif.niveaux[&"rear"] != corps.damage.level(&"rear"):
             return false
@@ -118,6 +123,14 @@ func tester_gabarits() -> bool:
     essai.regler_nuit(false)
     if corps.realiste._phare.emission_energy_multiplier != 0.0:
         return false
+    corps.repair_damage()
+    if not is_equal_approx(corps.realiste._stop.emission_energy_multiplier, 2.2):
+        return false
+    essai._animer(corps, 0.1, false)
+    essai.configurer(visuels)
+    if not is_equal_approx(corps.realiste._stop.emission_energy_multiplier, .03):
+        return false
+    print("MINIBUS_FREINAGE_OK")
     print("MINIBUS_NUIT_OK")
     print("MINIBUS_REHABILLAGE_OK")
     essai.free()

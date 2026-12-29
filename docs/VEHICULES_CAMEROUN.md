@@ -481,3 +481,13 @@ flotte. Sans répéter la commande, il vérifie l’émission des phares à 5 su
 le minibus proche, éloigné puis proche, et sur la voiture détaillée après
 un passage en mode simple. Le retour au jour ramène l’émission à zéro.
 Godot 4.8 a confirmé ce scénario avec MINIBUS_NUIT_OK.
+
+### Feux stop au changement de modèle
+
+Le trafic mémorise le freinage de chaque corps jusqu’à la prochaine commande
+ou à la recréation de la flotte. Le banc de circulation déclenche un arrêt
+en bout de voie avant le montage du minibus. Sans nouveau pas de simulation,
+il vérifie la commande de près, de loin et de près à nouveau. Après retour
+à la voiture et réparation de l’arrière, les feux stop émettent à 2,2.
+Après relâchement et reconfiguration de jour, ils reviennent à 0,03.
+Godot 4.8 a confirmé ce scénario avec `MINIBUS_FREINAGE_OK`.

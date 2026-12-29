@@ -10,6 +10,7 @@ const Reglages = preload("res://reglages/vehicules.gd")
 var reglages: Dictionary = Reglages.defaults()
 var vehicles: Array[CharacterBody3D] = []
 var _nuit := false
+var _freinage: Dictionary = {}
 ## Un conducteur différent par véhicule, dans l'ordre des identifiants.
 const CONDUCTEURS := ["barthelemy_taximan","tchoumi_affaires","passante_sandrine","passant_armand","barthelemy_taximan","passant_joel"]
 
@@ -18,6 +19,7 @@ func setup() -> void:
         vehicle.queue_free()
         remove_child(vehicle)
     vehicles.clear()
+    _freinage.clear()
     var rang := {"nord":0,"sud":0}
     var par_sens := {"nord":0,"sud":0}
     for v in reglages.flotte:
@@ -66,6 +68,7 @@ func monter_minibus(i: int, visuels: Dictionary) -> bool:
     bus.seuil_vitre = visuels.glass_threshold
     corps.refresh_damage()
     bus.regler_nuit(_nuit)
+    bus.freiner(_freinage.get(corps, false))
     return true
 
 ## Modèles détaillés. Plaque, peinture et genre viennent de la flotte réglée.
@@ -84,6 +87,7 @@ func configurer(visuels: Dictionary) -> void:
             vehicles[i].realiste.seuil_vitre = visuels.glass_threshold
             vehicles[i].refresh_damage()
             vehicles[i].realiste.regler_nuit(_nuit)
+            vehicles[i].realiste.freiner(_freinage.get(vehicles[i], false))
 
 func regler_nuit(nuit: bool) -> void:
     _nuit = nuit
@@ -150,6 +154,11 @@ func gap_ahead(car: CharacterBody3D, people: Array) -> float:
                 gap = minf(gap,ahead-demi.z-.35)
     return maxf(0.0,gap)
 
+## Le corps conserve sa commande même quand seul le modèle simple roule.
+func _animer(car: CharacterBody3D, distance: float, freinage: bool) -> void:
+    _freinage[car] = freinage
+    car.animate(distance, freinage)
+
 func tick(delta: float, player: Vector3, people: Array, conditions, minute: int) -> void:
     # Les distances sont déterminées avant les déplacements, même si les
     # voitures sont ensuite déplacées successivement par le moteur physique.
@@ -167,14 +176,14 @@ func tick(delta: float, player: Vector3, people: Array, conditions, minute: int)
             continue
         if car.damage.speed_factor()==0.0:
             car.speed = 0.0
-            car.animate(0,true)
+            _animer(car, 0, true)
             continue
         if at_end:
             car.speed = 0.0
             var entry := Vector3(car.lane,.035,-EDGE*car.direction)
             if car.position.distance_to(player)>RECYCLE_DISTANCE and entry.distance_to(player)>RECYCLE_DISTANCE and entry_clear(entry,car,people):
                 car.position = entry
-            car.animate(0,true)
+            _animer(car, 0, true)
             continue
         var local: Dictionary = conditions.conditions(conditions.sector(car.position),minute)
         var fiche: Dictionary = reglages.flotte[i]
@@ -210,7 +219,7 @@ func tick(delta: float, player: Vector3, people: Array, conditions, minute: int)
             car.contact_latched = false
         if collision!=null or distance<car.speed*delta-.001:
             car.speed = 0.0
-        car.animate(travelled,car.speed<before-.01 or car.speed<.05)
+        _animer(car, travelled, car.speed<before-.01 or car.speed<.05)
 
 func entry_clear(entry: Vector3, car: CharacterBody3D, people: Array) -> bool:
     var demi := _demi_gabarit(car)
