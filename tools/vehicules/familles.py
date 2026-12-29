@@ -38,7 +38,8 @@ def verifier(projet, copier):
                     "--project", str(projet), str(script), "--no-import"], cwd=RACINE, check=True, timeout=160)
     godot(projet, "--resolution", "1600x900", "--fixed-fps", "60",
           "--quit-after", "1000", "--script", "res://familles.gd")
-    if "FAMILLES_OK" not in (projet / "banc.log").read_text(encoding="utf8"):
+    journal = (projet / "banc.log").read_text(encoding="utf8")
+    if "SCRIPT ERROR:" in journal or "FAMILLES_OK" not in journal or journal.count("BASCULE ") != 6:
         raise RuntimeError("Contrôle incomplet")
     images = list(projet.glob("controle-*.jpg"))
     if len(images) != 12:

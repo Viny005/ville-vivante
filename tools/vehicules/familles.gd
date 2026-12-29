@@ -1,6 +1,7 @@
 extends SceneTree
 
 const Gabarits = preload("res://gabarits.gd")
+const Figure = preload("res://vehicules_loin/figure_vehicule.gd")
 const FAMILLES := ["berline", "taxi", "citadine", "monospace", "moto_route_125", "moto_taxi_125"]
 var camera := Camera3D.new()
 var erreurs := 0
@@ -116,6 +117,87 @@ func verifier_equipements(nom: String, cible: Vector3, distance: float, corps: S
         verifier(await rendu() == plein, nom, "occupant non restauré")
 
 
+# Interface minimale de vehicule_realiste pour exercer la figure du jeu sans importer la ville.
+class ModeleEssai extends Node3D:
+    var racine: Node3D
+    var gabarit: Dictionary
+    var conducteur: Node3D
+    var passager: Node3D
+    var conducteur_nom := "passant_joel"
+    var passager_nom := "passant_armand"
+    var VITRE_BRISEE: Texture2D
+    var _angle := 0.0
+    var _pedalage := 0.0
+    var _descendu := false
+    var ouvert := false
+
+    func deux_roues() -> bool:
+        return gabarit.pose == &"Conduite_moto"
+
+    func est_ouvert() -> bool:
+        return ouvert
+
+    func poser_roues() -> void:
+        pass
+
+    func poser_cycliste() -> void:
+        pass
+
+
+func verifier_bascule(nom: String, pres: Node3D, occupants: Array, texte: ImageTexture) -> void:
+    var modele := ModeleEssai.new()
+    var support := pres.get_parent()
+    support.add_child(modele)
+    modele.gabarit = Gabarits.de(Gabarits.genre_du_modele(nom))
+    modele.racine = pres
+    pres.reparent(modele)
+    modele.conducteur = occupants[0]
+    if occupants.size() > 1:
+        modele.passager = occupants[1]
+    for personne: Node3D in occupants:
+        personne.reparent(modele)
+    var figure := Figure.new()
+    figure.installer(nom, modele)
+    support.add_child(figure)
+    figure.feux(2.2, 5.0)
+    var mat := figure.get_active_material(0) as ShaderMaterial
+    var moto := nom in Gabarits.MOTOS
+    # Aller-retour dans les deux marges, puis ouverture et fermeture à distance.
+    var trajet := [
+        [6, false, false], [12.5, false, false], [17, true, false],
+        [21.5, true, false], [25, true, true], [21.5, true, true],
+        [17, true, false], [12.5, true, false], [6, false, false],
+    ]
+    if not moto:
+        trajet.append_array([[17, false, false, true], [17, true, false]])
+    for etape: Array in trajet:
+        modele.ouvert = etape.size() == 4
+        figure.ouvrir(modele.ouvert)
+        modele.position.x += 0.25
+        camera.position = modele.position + Vector3.BACK * float(etape[0])
+        await RenderingServer.frame_post_draw
+        var point := " à %s m (x=%s)" % [etape[0], modele.position.x]
+        var loin: bool = etape[1]
+        var figes: bool = etape[2] and not moto
+        verifier(figure.entiere == loin and pres.is_visible_in_tree() != loin, nom, "bascule" + point)
+        verifier(figure.visible != modele.ouvert and figure.transform.is_equal_approx(modele.transform * pres.transform),
+                nom, "suivi" + point)
+        verifier(mat.get_shader_parameter("plaque") == texte and mat.get_shader_parameter("feux") == Vector2(2.2, 5),
+                nom, "équipements" + point)
+        verifier(figure.figes == figes, nom, "pose" + point)
+        for i in occupants.size():
+            verifier(occupants[i].is_visible_in_tree() != figes, nom, "occupant" + point)
+            if i < figure.occupants.size():
+                var pose := figure.occupants[i]
+                verifier(pose.mesh != null and pose.is_visible_in_tree() == figes, nom, "doublure" + point)
+                if figes:
+                    verifier(pose.global_transform.is_equal_approx(occupants[i].global_transform), nom, "siège" + point)
+            else:
+                verifier(not figes, nom, "pose absente" + point)
+    figure.retirer()
+    print("BASCULE ", nom, " étapes ", trajet.size())
+
+
 func examiner(nom: String) -> void:
     var moto := nom in Gabarits.MOTOS
     var gabarit := Gabarits.de(Gabarits.genre_du_modele(nom))
@@ -198,6 +280,8 @@ func examiner(nom: String) -> void:
         if not moto:
             var pieces := [loin] if distant else pres.find_children("*", "MeshInstance3D", true, false)
             await verifier_degats(nom, pieces, cible, distance)
+    loin.hide()
+    await verifier_bascule(nom, pres, occupants, texte)
     print(nom, " formes ", formes.size(), "/", loin.get_blend_shape_count(), " erreurs cumulees ", erreurs)
     support.queue_free()
     await process_frame

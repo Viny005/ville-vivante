@@ -1531,3 +1531,22 @@ Messages du rendu sans contournement
     WARNING: Loaded resource as image file, this will not work on export: 'res://modeles/vehicules/plaque_caracteres.png'. Instead, import the image file as an Image resource and load it normally as a resource.
 
 Relecture demandée à ChatGPT sur les comparaisons. Scène fixe, pas de validation de lisibilité ni de circulation. Obtenir des auteurs les clichés individuels avec URL, auteur, date et licence, absents des sources locales consultées. Réseau interdit. Créer le car original sur références vérifiées. Tester la bascule automatique, les collisions et les équipements en circulation sur la branche intégrée puis lancer la suite complète. Les motos testées ne comportent aucune forme de dégâts.
+
+## 2026-12-29 03:00 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 7 min, code de fin : 0
+- Tache : realiser T-200
+- Fichiers : 3
+
+# T-200 — Véhicules de Douala
+
+Lot réservé à Codex, suite de la relecture PR 59. Le banc exerce maintenant le script réel de bascule de 7fac51b avec un support mobile et des poses fixes. Contrôle des marges aller-retour, ouverture simulée, suivi des sièges, feux et plaque. Le lanceur exige six passages et refuse les erreurs de script. Fiche mise à jour. Aucun réglage ajouté.
+
+Python absent du PATH, utilisation de celui fourni avec Codex. Premier filtre PowerShell interrompu (sortie 1 malgré FAMILLES_OK dans le journal). Relance sans filtre de tools/vehicules/familles.py --verifier réussie, sortie 0. gd_check.py --project sur le projet temporaire avec --no-import, 1 script, 0 erreur. Godot 4.8 Compatibility Intel Iris Xe, 62 étapes réussies, FAMILLES_OK, douze JPEG temporaires. Messages moteur pendant le rendu, sans contournement
+
+    ERROR: Can't create shader cache folder, no shader caching will happen: user://
+    ERROR: Failed to read the root certificate store.
+    WARNING: Loaded resource as image file, this will not work on export: 'res://modeles/vehicules/plaque_caracteres.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+
+Relecture demandée à ChatGPT sur le banc. Réseau interdit, clichés individuels à obtenir des auteurs avec URL, date, auteur et licence. Créer le car sur références vérifiées. Restent les collisions, animations et équipements en circulation sur la branche intégrée puis la suite complète. Les motos testées ne comportent aucune forme de dégâts.
