@@ -25,9 +25,20 @@ func installer(peinture: Color, plaque: String, pilote: String) -> bool:
     if not proche.installer("car", peinture, plaque) or not loin.installer("car_loin", peinture, plaque):
         return false
     # traffic.configurer transmet une chaîne vide quand F2 masque les conducteurs.
-    if not pilote.is_empty() and (not proche.asseoir(pilote) or not loin.asseoir(pilote)):
+    if not regler_conducteur(pilote):
         return false
     set_process(true)
+    return true
+
+
+func regler_conducteur(pilote: String) -> bool:
+    var montre := not pilote.is_empty()
+    for vue in [proche, loin]:
+        if montre and vue.conducteur == null and not vue.asseoir(pilote):
+            return false
+        if vue.conducteur != null:
+            vue.conducteur.visible = montre
+            vue.conducteur.process_mode = PROCESS_MODE_INHERIT if montre else PROCESS_MODE_DISABLED
     return true
 
 

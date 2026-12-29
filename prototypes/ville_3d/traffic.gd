@@ -71,18 +71,33 @@ func monter_minibus(i: int, visuels: Dictionary) -> bool:
     bus.freiner(_freinage.get(corps, false))
     return true
 
+## Revenir au modèle de la fiche sans attendre la recréation de la flotte.
+func demonter_minibus(i: int) -> void:
+    var corps := vehicles[i]
+    var aspect: Dictionary = corps.aspect
+    if not aspect.has("boite"):
+        return
+    var boite: CollisionShape3D = aspect.boite
+    boite.shape.size = aspect.taille
+    boite.position = aspect.centre
+    corps.realiste.hide()
+    var fiche: Dictionary = reglages.flotte[i]
+    corps.habiller("taxi" if fiche.taxi else "berline", Color(fiche.couleur), fiche.plaque, "", false)
+
 ## Modèles détaillés. Plaque, peinture et genre viennent de la flotte réglée.
 func configurer(visuels: Dictionary) -> void:
     for i in vehicles.size():
         var fiche: Dictionary = reglages.flotte[i]
-        var aspect: Dictionary = vehicles[i].aspect
-        if aspect.has("boite"):
-            var boite: CollisionShape3D = aspect.boite
-            boite.shape.size = aspect.taille
-            boite.position = aspect.centre
-            vehicles[i].realiste.hide()
-        vehicles[i].habiller("taxi" if fiche.taxi else "berline",Color(fiche.couleur),fiche.plaque,
-            CONDUCTEURS[i%CONDUCTEURS.size()] if visuels.drivers else "",visuels.vehicles)
+        var pilote: String = CONDUCTEURS[i % CONDUCTEURS.size()] if visuels.drivers else ""
+        if vehicles[i].aspect.has("boite"):
+            if not visuels.vehicles:
+                demonter_minibus(i)
+                continue
+            if not vehicles[i].realiste.regler_conducteur(pilote):
+                push_warning("Conducteur indisponible pour le minibus " + fiche.plaque)
+        else:
+            vehicles[i].habiller("taxi" if fiche.taxi else "berline",Color(fiche.couleur),fiche.plaque,
+                pilote,visuels.vehicles)
         if vehicles[i].realiste!=null:
             vehicles[i].realiste.seuil_vitre = visuels.glass_threshold
             vehicles[i].refresh_damage()

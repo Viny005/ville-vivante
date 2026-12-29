@@ -102,9 +102,30 @@ func tester_gabarits() -> bool:
         if vide.actif.conducteur != null or vide.loin.piece("conducteur_loin").visible:
             return false
     var degat: float = corps.damage.level(&"rear")
+    vide.afficher_loin(true)
+    var conducteur: Node3D
+    for montre in [true, false, true, false]:
+        visuels.drivers = montre
+        visuels.glass_threshold = .55 if montre else .42
+        essai.configurer(visuels)
+        if corps.realiste != vide or vide.actif != vide.loin or collision.shape.size != volume.size:
+            return false
+        if conducteur == null:
+            conducteur = vide.proche.conducteur
+        if conducteur == null or conducteur != vide.proche.conducteur:
+            return false
+        for distant in [true, false, true]:
+            vide.afficher_loin(distant)
+            if vide.actif.conducteur.is_visible_in_tree() != montre or vide.seuil_vitre != visuels.glass_threshold:
+                return false
+            if vide.actif.niveaux[&"rear"] != degat or not vide.actif._freinage or not vide.actif._nuit:
+                return false
+    print("MINIBUS_REGLAGES_OK")
     for detail in [false, true]:
         corps.attendre(true)
         visuels.vehicles = detail
+        if detail:
+            essai.demonter_minibus(0)
         essai.configurer(visuels)
         if detail and (corps.realiste == null or corps.realiste._phare.emission_energy_multiplier != 5.0):
             return false

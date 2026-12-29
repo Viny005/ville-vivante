@@ -462,8 +462,13 @@ désactivés, le refus d’un doublon et la conservation des dégâts arrière
 et du seuil de 0,42 sur un aller-retour sans conducteur.
 
 Seul le banc choisit ce montage. Pour le raccorder à F2, il reste à
-ajouter le choix du modèle dans la flotte. Pour l’instant, tout appel à
-`configurer()` remplace le minibus par le taxi ou la berline de la fiche.
+ajouter le choix du modèle dans la flotte. En mode détaillé, `configurer()` conserve le minibus et son gabarit.
+Le passage en mode simple ou `demonter_minibus(i)` restaure la voiture simple.
+Appeler ensuite `configurer()` en mode détaillé pour retrouver sa version détaillée.
+Le banc active puis masque deux fois le conducteur depuis la vue éloignée.
+Il alterne les seuils de bris de 0,55 et 0,42 et vérifie aux deux distances
+la visibilité du conducteur, les dégâts et les commandes de nuit et de freinage.
+Godot 4.8 a validé `MINIBUS_REGLAGES_OK` sans affichage.
 Le montage mémorise le centre et la taille de la boîte d’origine avant
 de l’agrandir. Au retour, le trafic restaure ces valeurs et masque le
 minibus dès la demande de suppression, y compris en mode simplifié.
