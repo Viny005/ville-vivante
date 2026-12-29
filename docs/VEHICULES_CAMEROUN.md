@@ -423,8 +423,14 @@ Avec `python tools/vehicules/circulation.py`, le banc monte les deux GLB livrés
 et leur conducteur sur le premier corps du trafic, avec la boîte du minibus.
 Il démarre à 6 m/s devant un piéton immobile à 18 m. Le piéton sans collision
 permet d’isoler le freinage anticipé. Sur 300 pas de 1/60 s par sens, le banc
-commande la vue éloignée au pas 30 puis la vue proche au pas 240. Il vérifie
-la rotation selon la distance parcourue, les phares de nuit et les stops à l’arrêt.
+place la caméra à 6 m, puis à 25 m au pas 30, à 12,5 m au pas 120 et à 10 m
+au pas 240. Il appelle le traitement de distance à chaque pas et vérifie que
+la vue éloignée reste active à 12,5 m jusqu’au retour à 10 m. Il contrôle
+la visibilité du conducteur, la rotation des roues, les phares et les stops.
+
+Le banc vérifie aussi le cas où le nom du conducteur est vide, convention
+du réglage F2 qui masque les conducteurs. Après un aller-retour entre les
+deux modèles, le siège reste vide et la silhouette éloignée reste cachée.
 
 Godot 4.8 a mesuré 12,85 m dans les deux sens, soit 18 m moins le demi-gabarit
 de 2,80 m, les 35 cm du piéton et la marge de 2 m. Le montage est propre

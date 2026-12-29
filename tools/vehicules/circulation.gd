@@ -72,7 +72,21 @@ func tester_gabarits() -> bool:
         return false
     boite.shape.size = volume.size
     boite.position = volume.get_center()
-    var minibus: Node3D = load("res://vehicules_loin/minibus.gd").new()
+    var modele := load("res://vehicules_loin/minibus.gd")
+    var vide: Node3D = modele.new()
+    trafic.add_child(vide)
+    if not vide.installer(Color.WHITE, trafic.reglages.flotte[0].plaque, ""):
+        return false
+    for distant in [false, true, false]:
+        vide.afficher_loin(distant)
+        if vide.actif.conducteur != null or vide.loin.piece("conducteur_loin").visible:
+            return false
+    vide.free()
+    print("MINIBUS_SANS_CONDUCTEUR_OK")
+    var camera := Camera3D.new()
+    trafic.add_child(camera)
+    camera.make_current()
+    var minibus: Node3D = modele.new()
     bus.add_child(minibus)
     bus.realiste = minibus
     bus._montrer_simple(false)
@@ -118,7 +132,14 @@ func tester_gabarits() -> bool:
         minibus.afficher_loin(false)
         angle = minibus.actif._angle
         for pas in 300:
-            minibus.afficher_loin(pas >= 30 and pas < 240)
+            # La caméra recule puis revient dans la bande d'hystérésis.
+            var distance := 6.0 if pas < 30 else 25.0 if pas < 120 else 12.5 if pas < 240 else 10.0
+            camera.global_position = bus.global_position + Vector3.RIGHT * distance
+            minibus._process(0.0)
+            if (minibus.actif == minibus.loin) != (pas >= 30 and pas < 240):
+                return false
+            if not minibus.actif.conducteur.is_visible_in_tree():
+                return false
             trafic.tick(1.0 / 60, Vector3.ZERO, [pieton], self, 720)
             var avance: float = bus.position.z * sens
             if avance > cible + .001 or not is_equal_approx(minibus.actif._phare.emission_energy_multiplier, 5.0):

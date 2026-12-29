@@ -24,7 +24,8 @@ func installer(peinture: Color, plaque: String, pilote: String) -> bool:
     loin.process_mode = PROCESS_MODE_DISABLED
     if not proche.installer("car", peinture, plaque) or not loin.installer("car_loin", peinture, plaque):
         return false
-    if not proche.asseoir(pilote) or not loin.asseoir(pilote):
+    # traffic.configurer transmet une chaîne vide quand F2 masque les conducteurs.
+    if not pilote.is_empty() and (not proche.asseoir(pilote) or not loin.asseoir(pilote)):
         return false
     set_process(true)
     return true
