@@ -6,9 +6,7 @@ import subprocess
 import sys
 import tempfile
 
-from comparer import BASE, ICI, triangles
-
-MOTOS = "7fac51b8837201761258fd346ab5461734fcea37"
+from comparer import BASE, ICI, MOTOS, triangles
 
 
 def mesurer(projet):

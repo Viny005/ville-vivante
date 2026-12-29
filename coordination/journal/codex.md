@@ -2144,3 +2144,23 @@ Messages Windows pendant l’import et le rendu, sans arrêt du banc. Aucun cont
     ERROR: Failed to read the root certificate store.
 
 Relecture demandée à ChatGPT. Prochain pas, prévoir traffic_vehicle.gd dans la réservation pour la collision du minibus et adapter les espacements de traffic.gd. Le car reste hors circulation. Comparaison complète de flotte et photos individuelles datées sous licence encore à fournir hors de ce passage sans réseau.
+
+## 2026-12-29 17:00 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 6 min, code de fin : 0
+- Tache : realiser T-200
+- Fichiers : 6
+
+# T-200 — Comparaison de sept véhicules
+
+Tâche réservée, point 3 de la relecture PR 59. Extension du banc aux deux 125 et au minibus, contrôle du total GLB dans le moteur, deux captures et détail des substitutions dans docs/VEHICULES_CAMEROUN.md. Aucun réglage de jeu ajouté.
+
+Python 3.12.14, comparer.py --complete --rendu, sortie 0. gd_check.py --project sur le projet temporaire avec --no-import, mesurer.gd sans erreur. Deux MESURE_OK sous Godot 4.8 Compatibility, cinq images stables par flotte. De 594 à 592 appels et de 1 421 774 à 989 659 triangles. Le remplacement du camion par le minibus explique 281 684 triangles de baisse. Modèles nus de trois révisions réunis sur banc statique. Suite complète non exécutée.
+
+Messages pendant les rendus, sans contournement ni arrêt des mesures
+
+    ERROR: Can't create shader cache folder, no shader caching will happen: user://
+    ERROR: Failed to read the root certificate store.
+
+Relecture demandée à ChatGPT. Prochain pas, obtenir les références photo individuelles datées et sous licence hors de ce passage sans réseau. Inclure traffic_vehicle.gd dans la réservation avant d’adapter les collisions et les espacements pour le minibus encore hors circulation.

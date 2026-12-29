@@ -4,6 +4,33 @@ Règle de Merveil (27 décembre 2026) : s'inspirer des vrais véhicules sans les
 
 Les sections « Fait » et les huit vues dans Akwa décrivent la PR 59 au commit `bfedfbf`. La branche de contrôle ne contient pas toute son intégration au jeu.
 
+## Sept véhicules détaillés à caméra fixe
+
+Le 29 décembre 2026, `python tools/vehicules/comparer.py --complete --rendu`
+a produit les deux captures suivantes avec Godot 4.8 Compatibility sur Intel Iris Xe.
+
+| Flotte | Appels visibles | Triangles visibles |
+|---|---:|---:|
+| [Base ece8d4b](visuels/vehicules-cameroun/sept-base.jpg) | 594 | 1 421 774 |
+| [Assemblage des trois révisions](visuels/vehicules-cameroun/sept-assemblage.jpg) | 592 | 989 659 |
+| Écart | −2 | −432 115 |
+
+De gauche à droite, les quatre voitures de la comparaison ci-dessous
+(`bfedfbf`), les 125 taxi et route (`7fac51b`) et le minibus (`94a6769`).
+La base emploie trois berlines après le taxi, deux exemplaires de la moto-taxi
+puis un camion. Les quatre voitures économisent 172 231 triangles et les
+deux motos en ajoutent 21 800. Le passage du camion au minibus explique
+281 684 triangles de moins à lui seul. Ces deux véhicules ont des usages
+différents et le minibus nu compte seulement 2 576 triangles sans conducteur.
+Ce bilan ne prédit donc pas le coût de la circulation en ville.
+
+Les centres sont espacés de 3,2 m sur X. Caméra en (4, 9, 20) vers
+(0, 0,8, 0), champ vertical 42°, 1 600 × 900, 60 Hz fixes, sans ombres.
+Le banc charge directement les GLB détaillés sans occupants ajoutés.
+Les cinq relevés des images 11 à 15 sont identiques pour chaque flotte.
+Le banc rejette tout écart entre primitives visibles et triangles comptés
+par Python. Sans `--rendu`, seul le comptage des GLB est exécuté.
+
 ## Mesure isolée des quatre voitures détaillées
 
 | Révision | Appels de dessin visibles | Triangles visibles |
