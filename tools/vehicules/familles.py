@@ -1,4 +1,5 @@
 """Contrôle hors ligne des véhicules de T-200 et T-219, depuis la racine."""
+import argparse
 import os
 from pathlib import Path
 import shutil
@@ -22,7 +23,7 @@ def godot(projet, *options):
                    check=True, timeout=160)
 
 
-def verifier(projet):
+def verifier(projet, copier):
     archive = projet / "sources.tar"
     subprocess.run(["git", "archive", "-o", str(archive),
                     REV + ":prototypes/ville_3d", *FICHIERS], check=True,
@@ -42,10 +43,14 @@ def verifier(projet):
     images = list(projet.glob("controle-*.jpg"))
     if len(images) != 12:
         raise RuntimeError("Captures manquantes")
-    for image in images:
-        shutil.copyfile(image, RACINE / "docs/visuels/vehicules-cameroun" / image.name)
+    if copier:
+        for image in images:
+            shutil.copyfile(image, RACINE / "docs/visuels/vehicules-cameroun" / image.name)
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--verifier", action="store_true", help="Ne pas remplacer les captures du dépôt")
+    options = parser.parse_args()
     with tempfile.TemporaryDirectory(dir=ICI) as tmp:
-        verifier(Path(tmp))
+        verifier(Path(tmp), not options.verifier)

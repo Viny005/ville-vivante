@@ -52,6 +52,36 @@ func plaque(moto: bool) -> ImageTexture:
     return ImageTexture.create_from_image(image)
 
 
+func rendu() -> PackedByteArray:
+    for i in 3:
+        await RenderingServer.frame_post_draw
+    return root.get_texture().get_image().get_data()
+
+
+func verifier_degats(nom: String, pieces: Array, cible: Vector3, distance: float) -> void:
+    var vues := {
+        "avant": Vector3(0.6, 0.4, 1),
+        "arriere": Vector3(0.6, 0.4, -1),
+        "gauche": Vector3(1, 0.4, 0.3),
+        "droite": Vector3(-1, 0.4, 0.3),
+    }
+    for zone: String in vues:
+        camera.position = cible + vues[zone].normalized() * distance
+        camera.look_at(cible)
+        var intact := await rendu()
+        var point := "%s à %s m" % [zone, distance]
+        for poids in [1.0, 0.0]:
+            for piece: MeshInstance3D in pieces:
+                var index := piece.find_blend_shape_by_name("degat_" + zone)
+                if index >= 0:
+                    piece.set_blend_shape_value(index, poids)
+            var image := await rendu()
+            if poids == 1.0:
+                verifier(image != intact, nom, point + " sans effet visible")
+            else:
+                verifier(image == intact, nom, point + " retour à zéro différent")
+
+
 func examiner(nom: String) -> void:
     var moto := nom in Gabarits.MOTOS
     var gabarit := Gabarits.de(Gabarits.genre_du_modele(nom))
@@ -125,6 +155,9 @@ func examiner(nom: String) -> void:
             await RenderingServer.frame_post_draw
         var fichier := "res://controle-%s-%s.jpg" % [nom, "loin" if distant else "pres"]
         verifier(root.get_texture().get_image().save_jpg(fichier, 0.94) == OK, nom, fichier)
+        if not moto:
+            var pieces := [loin] if distant else pres.find_children("*", "MeshInstance3D", true, false)
+            await verifier_degats(nom, pieces, cible, distance)
     print(nom, " formes ", formes.size(), "/", loin.get_blend_shape_count(), " erreurs cumulees ", erreurs)
     support.queue_free()
     await process_frame

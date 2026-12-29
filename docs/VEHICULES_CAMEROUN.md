@@ -33,7 +33,9 @@ Captures Godot 4.8 de la révision locale `7fac51b` (T-219), qui contient aussi 
 
 Pour reproduire ces vues depuis la racine, lancer `python tools/vehicules/familles.py` avec Python 3.12, GODOT et la révision en local. Le script extrait les ressources dans un projet temporaire, vérifie le GDScript et charge directement les GLB et les figures .res en mode Compatibility. Le champ de vision se resserre à 25 m pour examiner les détails.
 
-Les six modèles possèdent les matières de plaque et de feux de près et les attributs de peinture, plaque, stop et phare de loin. Les quatre voitures conservent les quatre déformations nommées aux deux distances. Les deux motos n’ont aucune forme de déformation. Le contrôle porte sur les données disponibles, sans simuler un choc.
+Les six modèles possèdent les matières de plaque et de feux de près et les attributs de peinture, plaque, stop et phare de loin. Les deux motos n’ont aucune forme de déformation.
+
+Pour tester sans remplacer les douze JPEG, lancer `python tools/vehicules/familles.py --verifier`. Sur les quatre voitures, le banc active séparément chaque déformation (avant, arrière, gauche, droite) à 6 m puis à 25 m. À caméra fixe pour chaque cas, il compare les pixels bruts après trois images de stabilisation par état. Les 32 essais sous Godot 4.8 Compatibility sur Intel Iris Xe ont donné une image différente au poids 1 puis une image identique à l’original au poids 0. Ce contrôle détecte une forme sans effet à l’écran. Il ne vérifie ni la localisation exacte de la déformation ni son déclenchement lors d’une collision.
 
 Le banc applique la plaque fictive VV 0200 et allume les feux. Il utilise les poses fixes du conducteur et du client de la moto-taxi aux deux distances. Les vues ne permettent donc pas de juger les animations, le contact des mains avec le guidon, le passage automatique entre modèles ni le comportement en circulation. Le chargement direct de l’atlas PNG est réservé à cet outil local.
 

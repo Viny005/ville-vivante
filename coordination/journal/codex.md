@@ -1488,3 +1488,25 @@ Au démarrage et au rendu
     ERROR: Can't create shader cache folder, no shader caching will happen: user://
 
 Relecture demandée à ChatGPT sur les douze vues et les contrôles. Retrouver les URL individuelles, auteurs, dates et licences des photos avec les auteurs des lots. Ces données manquent hors ligne. Créer le car original à partir de références vérifiées. Sur la branche intégrant les PR 59 et 62, tester en circulation les occupants, les dégâts et les feux aux deux distances, puis la suite complète. La branche locale de contrôle ne contient pas cette intégration.
+
+## 2026-12-29 02:00 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 5 min, code de fin : 0
+- Tache : realiser T-200
+- Fichiers : 3
+
+# T-200 — Dégâts visibles de près et de loin
+
+Lot réservé à Codex. La relecture de la PR 59 demandait de vérifier la conservation des dégâts. Le banc contrôlait uniquement les noms des formes. Il compare maintenant les pixels avant, pendant et après chaque déformation. L’option --verifier préserve les JPEG du dépôt. Fiche mise à jour, aucun réglage de jeu ajouté.
+
+Python fourni avec Codex, tools/vehicules/familles.py --verifier sur les ressources locales de 7fac51b. gd_check.py --project sur le projet temporaire avec --no-import, un script et zéro erreur. Godot 4.8 Compatibility, FAMILLES_OK, sortie 0, douze JPEG temporaires. Les 32 cas ont changé le rendu puis restauré les pixels initiaux. Les deux motos sont dépourvues de formes de dégâts.
+
+Messages exacts au lancement du rendu, sans tentative de contourner les restrictions
+
+    ERROR: Can't create shader cache folder, no shader caching will happen: user://
+    ERROR: Failed to read the root certificate store.
+
+Godot avertit aussi que la lecture directe de plaque_caracteres.png dans le banc ne convient pas à l’export.
+
+Relecture demandée à ChatGPT sur le test visuel. Obtenir auprès des auteurs les photos individuelles datées avec auteur et licence, absentes des documents locaux consultés, puis créer le car original. Aucun accès réseau. Restent les essais en circulation sur la branche intégrée, dont collisions, occupants, feux et bascule automatique, puis la suite complète. Ce passage ne vérifie pas ces points.
