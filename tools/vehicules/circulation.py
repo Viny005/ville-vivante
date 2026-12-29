@@ -1,10 +1,11 @@
-﻿"""Contrôle du trafic du jeu sur les deux premières fiches F2."""
+"""Banc de circulation local ou sur la PR 59."""
 import argparse
 import hashlib
 import os
 import shutil
 import subprocess
 import sys
+import tarfile
 import tempfile
 from pathlib import Path
 
@@ -12,11 +13,11 @@ from familles import ICI, RACINE, godot
 from comparer import PR, FLOTTE
 
 
-def verifier(projet, pr59):
+def verifier(projet, pr59, loin):
     source = RACINE / "prototypes/ville_3d"
     (projet / "project.godot").write_text("config_version=5\n")
     shutil.copyfile(ICI / "circulation.gd", projet / "circulation.gd")
-    for nom in [
+    fichiers = [
         "traffic.gd", "traffic_vehicle.gd", "vehicle_damage.gd",
         "reglages/vehicules.gd", "reglages_visuels.gd", "vehicule_realiste.gd",
         "personnage_realiste.gd", "geste_telephone.gd",
@@ -24,9 +25,23 @@ def verifier(projet, pr59):
         "modeles/personnages/tchoumi_affaires.glb",
         "modeles/vehicules/taxi.glb", "modeles/vehicules/berline.glb",
         "modeles/vehicules/vitre_brisee.png", "modeles/vehicules/plaque_caracteres.png",
-    ]:
-        (projet / nom).parent.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(source / nom, projet / nom)
+    ]
+    if loin:
+        fichiers.extend([
+            "aleas_route.gd", "gabarits.gd", "regard.gd", "rayures.gdshader",
+            "reglages/modeles_vehicules.gd", "vehicules_loin",
+            "modeles/personnages/passante_sandrine.glb", "modeles/personnages/passant_armand.glb",
+            "modeles/vehicules/citadine.glb", "modeles/vehicules/monospace.glb",
+        ])
+        archive = projet / "sources.tar"
+        subprocess.run(["git", "archive", "-o", str(archive), PR + ":prototypes/ville_3d",
+                        *fichiers], cwd=RACINE, check=True, env=dict(os.environ, GIT_NO_LAZY_FETCH="1"))
+        with tarfile.open(archive) as contenu:
+            contenu.extractall(projet, filter="data")
+    else:
+        for nom in fichiers:
+            (projet / nom).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(source / nom, projet / nom)
     if pr59:
         for modele in FLOTTE:
             nom = f"modeles/vehicules/{modele}.glb"
@@ -37,6 +52,7 @@ def verifier(projet, pr59):
     cache = source / ".godot/imported"
     destination = projet / ".godot/imported"
     destination.mkdir(parents=True)
+    importer = False
     for asset in list((projet / "modeles").rglob("*.*")):
         meta = source / (str(asset.relative_to(projet)) + ".import")
         fichiers = list(cache.glob(asset.name + "-*"))
@@ -45,17 +61,19 @@ def verifier(projet, pr59):
             p.suffix == ".md5" and f'source_md5="{empreinte}"' in p.read_text()
             for p in fichiers
         ):
-            godot(projet, "--headless", "--import", "--quit-after", "1000")
-            break
+            importer = True
+            continue
         shutil.copyfile(meta, asset.with_name(meta.name))
         for fichier in fichiers:
             shutil.copyfile(fichier, destination / fichier.name)
+    if importer:
+        godot(projet, "--headless", "--import", "--quit-after", "1000")
     subprocess.run([sys.executable, ".agent/skills/godot-gdscript/scripts/gd_check.py",
                     "--project", str(projet), "--no-import",
                     *(str(projet / nom) for nom in ("traffic.gd", "vehicule_realiste.gd", "circulation.gd"))],
                    cwd=RACINE, check=True, timeout=160)
     godot(projet, "--headless", "--quit-after", "180", "--fixed-fps", "60",
-          "--script", "res://circulation.gd", "--", *(["pr59"] if pr59 else []))
+          "--script", "res://circulation.gd", "--", "loin" if loin else "pr59" if pr59 else "local")
     journal = (projet / "banc.log").read_text(encoding="utf8")
     if "SCRIPT ERROR:" in journal or "CIRCULATION_OK" not in journal:
         raise RuntimeError("Contrôle de circulation incomplet")
@@ -63,8 +81,10 @@ def verifier(projet, pr59):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--pr59", action="store_true", help="Tester les quatre GLB de bfedfbf")
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument("--loin", action="store_true", help="Tester le trafic et les figures de bfedfbf")
+    modes.add_argument("--pr59", action="store_true", help="Tester les quatre GLB de bfedfbf")
     args = parser.parse_args()
     with tempfile.TemporaryDirectory(dir=ICI) as tmp:
-        verifier(Path(tmp), args.pr59)
+        verifier(Path(tmp), args.pr59, args.loin)
 

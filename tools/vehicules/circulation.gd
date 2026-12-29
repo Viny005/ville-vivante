@@ -15,14 +15,19 @@ func tester() -> void:
     var trafic := Trafic.new()
     root.add_child(trafic)
     var modeles := ["taxi", "berline"]
-    if "pr59" in OS.get_cmdline_user_args():
+    var loin := "loin" in OS.get_cmdline_user_args()
+    if loin or "pr59" in OS.get_cmdline_user_args():
         modeles.append_array(["citadine", "monospace"])
     trafic.reglages.flotte.resize(modeles.size())
+    if loin:
+        for i in modeles.size():
+            trafic.reglages.flotte[i].modele = "voiture" if i < 2 else modeles[i]
+            trafic.reglages.flotte[i].taxi = i == 0
     trafic.setup()
     if trafic.vehicles.size() != modeles.size():
         quit(1)
         return
-    if modeles.size() == 2:
+    if loin or modeles.size() == 2:
         trafic.configurer({"drivers": true, "vehicles": true, "glass_threshold": .55})
     else:
         # La flotte locale ne propose pas encore les deux nouveaux modèles.
@@ -54,6 +59,8 @@ func verifier(trafic: Node3D, voiture: CharacterBody3D) -> bool:
             return false
         if vue._phare.emission_energy_multiplier != (5.0 if nuit else 0.0):
             return false
+    if "loin" in OS.get_cmdline_user_args():
+        return verifier_distance(voiture, vue)
     voiture.montrer_detail(false)
     if vue.visible or voiture.plate_labels.size() != 2:
         return false
@@ -73,3 +80,41 @@ func verifier(trafic: Node3D, voiture: CharacterBody3D) -> bool:
     voiture.animate(0, false)
     print(voiture.aspect.modele, " ", voiture.plate_id, " vitesse=", voiture.speed)
     return is_equal_approx(vue._stop.emission_energy_multiplier, .6)
+
+func verifier_distance(voiture: CharacterBody3D, vue: Node3D) -> bool:
+    var figure: MeshInstance3D = vue.figure
+    if figure == null or figure.mesh.resource_path.get_file() != voiture.aspect.modele + ".res":
+        return false
+    var camera := Camera3D.new()
+    root.add_child(camera)
+    camera.make_current()
+    for distance: int in [6, 15, 25, 22, 21, 13, 12]:
+        camera.global_position = figure.global_position + Vector3.UP * distance
+        figure.actualiser()
+        var assemble := distance > 12
+        var fige := distance > 21
+        if figure.entiere != assemble or vue.racine.visible == assemble:
+            return false
+        if figure.figes != fige or vue.conducteur.is_visible_in_tree() == fige:
+            return false
+        if fige and (not figure.occupants[0].is_visible_in_tree() or figure.occupants[0].mesh == null):
+            return false
+        if distance == 25:
+            var corps: ShaderMaterial = figure._corps
+            if corps.get_shader_parameter("plaque") == null or corps.get_shader_parameter("feux") != Vector2(2.2, 5):
+                return false
+            if not is_equal_approx(corps.get_shader_parameter("angle_roues"), vue._angle):
+                return false
+            for i in 2:
+                voiture.apply_impact(Vector3.FORWARD * 2, 1.0)
+            var niveau: float = voiture.damage.level(&"rear")
+            if niveau < .72 or not is_equal_approx(corps.get_shader_parameter("zones").y, niveau):
+                return false
+            if corps.get_shader_parameter("feux").x != 0:
+                return false
+    camera.queue_free()
+    if vue._stop.emission_energy_multiplier != 0:
+        return false
+    voiture.repair_damage()
+    print("DISTANCE ", voiture.aspect.modele, " vitesse=", voiture.speed)
+    return figure._corps.get_shader_parameter("zones") == Vector4.ZERO and is_equal_approx(vue._stop.emission_energy_multiplier, 2.2)

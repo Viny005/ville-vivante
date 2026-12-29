@@ -2000,3 +2000,31 @@ Messages pendant le lancement et l’import Godot, sans contournement des restri
     ERROR: Condition "p_image.is_null()" is true.
 
 Relecture demandée à ChatGPT. Le banc force les modèles et la bascule locale. Suite complète et nouvelles captures non réalisées. Prochain passage à consacrer à la circulation avec les maillages éloignés de la PR et aux motos de T-219. Restent aussi la validation du gabarit du car et les références individuelles datées et sous licence à obtenir auprès des auteurs. Réseau exclu.
+
+## 2026-12-29 14:00 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 16 min, code de fin : 0
+- Tache : realiser T-200
+- Fichiers : 3
+
+# T-200 — Transitions en circulation
+
+Lot réservé à Codex. La relecture demande les vraies figures éloignées. Ajout du mode --loin à tools/vehicules/circulation.py et circulation.gd avec les scripts et ressources de bfedfbf, quatre fiches, approche et éloignement, occupants, plaque, roues, freinage, dégâts et réparation. Réutilisation de tous les imports locaux dont les empreintes correspondent. Procédure dans docs/VEHICULES_CAMEROUN.md. Aucun réglage de jeu ajouté.
+
+Python du runtime Codex et Godot 4.8. Deux erreurs de typage corrigées. Deux exécutions locales réussies ensuite, dont une après la modification du cache. gd_check.py --project --no-import sur trois scripts, zéro erreur. CIRCULATION_OK, taxi et berline à 1,1 m/s. Mode --loin en échec avant le scénario, premier lancement sans résultat exploitable puis dépassement confirmé avant et après optimisation. Pas de validation des scripts de la PR dans ce projet temporaire. Pas de suite complète ni de nouvelles captures.
+
+Messages au lancement et à l’import Godot, sans contournement des restrictions Windows.
+
+    ERROR: Could not create editor data directory: C:/Users/kamad/AppData/Roaming/Godot
+    ERROR: Could not create editor config directory: C:/Users/kamad/AppData/Roaming/Godot
+    ERROR: Could not create editor cache directory: C:/Users/kamad/AppData/Local/Godot
+    ERROR: Failed to read the root certificate store.
+    ERROR: Cannot create file 'C:/Users/kamad/AppData/Local/Godot/editor_doc_cache-4.8.res'.
+    ERROR: Cannot save editor help cache (C:/Users/kamad/AppData/Local/Godot/editor_doc_cache-4.8.res).
+    ERROR: Could not open 'user://' directory: 'user://'.
+    ERROR: Cannot open directory 'C:/Users/kamad/AppData/Roaming/Godot/feature_profiles'.
+    ERROR: Condition "p_image.is_null()" is true.
+    subprocess.TimeoutExpired: Command '['C:\\Users\\kamad\\AppData\\Local\\Microsoft\\WinGet\\Packages\\GodotEngine.GodotEngine_Microsoft.Winget.Source_8wekyb3d8bbwe\\Godot_v4.8-stable_win64_console.exe', '--path', 'C:\\Users\\kamad\\Dev\\ville-vivante-postes\\codex\\tools\\vehicules\\tmpetcd90wu', '--log-file', 'C:\\Users\\kamad\\Dev\\ville-vivante-postes\\codex\\tools\\vehicules\\tmpetcd90wu\\banc.log', '--audio-driver', 'Dummy', '--rendering-method', 'gl_compatibility', '--headless', '--import', '--quit-after', '1000']' timed out after 160.0 seconds
+
+Relecture demandée à ChatGPT. Reprendre --loin avec les imports disponibles sur un poste préparé, puis les motos de T-219 et le car après validation du gabarit. Restent les références individuelles datées et sous licence à obtenir auprès des auteurs. Réseau exclu.

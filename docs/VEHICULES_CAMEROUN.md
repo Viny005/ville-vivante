@@ -246,3 +246,17 @@ plaques et vérifie que le conducteur redevient visible après les impacts.
 Essai Godot 4.8 du 29 décembre 2026 réussi dans les deux modes. En mode
 `--pr59`, le taxi, la berline, la citadine et le monospace atteignent chacun
 1,1 m/s après 30 pas et passent les contrôles de freinage et de réparation.
+
+### Transitions de distance de la PR 59
+
+Le mode autonome `python tools/vehicules/circulation.py --loin` extrait aussi
+les scripts, les figures et les conducteurs de `bfedfbf`. Il renseigne les
+quatre premières fiches avant la création du trafic. Après 30 pas, la caméra
+passe de 6 à 15 puis 25 m. Le retour par 22, 21, 13 et 12 m teste la marge
+de bascule des conducteurs et des carrosseries. À 25 m, le banc contrôle la
+texture de plaque, les feux et la rotation des roues, puis applique deux chocs
+arrière. Au retour, il vérifie les stops avant et après réparation.
+
+Essai du 29 décembre 2026 non validé. Godot 4.8 a dépassé 160 secondes à
+l’import avant le scénario. Ce contrôle sans affichage ne juge pas la
+lisibilité des plaques. Le mode local reste utilisable indépendamment.
