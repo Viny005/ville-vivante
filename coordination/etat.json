@@ -1,5 +1,5 @@
 {
-  "version": 844,
+  "version": 845,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -4468,8 +4468,8 @@
         "codex"
       ],
       "branche": "codex/qualite-integration",
-      "vu": "2026-12-28T23:59:07Z",
-      "reprise": "cc4d9dd : taxi, citadine, monospace. Reste : caractéristiques par genre, suite complète, PR",
+      "vu": "2026-12-29T00:11:23Z",
+      "reprise": "commit 044eea17030c58e11a8a7b9e2d1c2594e4b50a5c, suite dans le journal",
       "sha": "bfedfbf1f0b80a9df59ed1e089862ed3ca4a5943",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/59",
       "dernier_porteur": "claude",
@@ -4480,7 +4480,7 @@
         "lien": "https://github.com/Viny005/ville-vivante/commit/305862b7ec942d5fc2d6dd9976559083d6f8ef0c"
       },
       "porteur": "codex",
-      "expire": "2026-12-29T01:29:07Z"
+      "expire": "2026-12-29T01:41:23Z"
     },
     "T-201": {
       "titre": "Musique libre dans le jeu : makossa, bikutsi, afrobeat",
