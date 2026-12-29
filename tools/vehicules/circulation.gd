@@ -14,15 +14,29 @@ func conditions(_secteur: int, _minute: int) -> Dictionary:
 func tester() -> void:
     var trafic := Trafic.new()
     root.add_child(trafic)
-    trafic.reglages.flotte.resize(2)
+    var modeles := ["taxi", "berline"]
+    if "pr59" in OS.get_cmdline_user_args():
+        modeles.append_array(["citadine", "monospace"])
+    trafic.reglages.flotte.resize(modeles.size())
     trafic.setup()
-    trafic.configurer({"drivers": true, "vehicles": true, "glass_threshold": .55})
+    if trafic.vehicles.size() != modeles.size():
+        quit(1)
+        return
+    if modeles.size() == 2:
+        trafic.configurer({"drivers": true, "vehicles": true, "glass_threshold": .55})
+    else:
+        # La flotte locale ne propose pas encore les deux nouveaux modèles.
+        for i in modeles.size():
+            var fiche: Dictionary = trafic.reglages.flotte[i]
+            trafic.vehicles[i].habiller(modeles[i], Color(fiche.couleur), fiche.plaque,
+                Trafic.CONDUCTEURS[i % 2], true)
     await physics_frame
     for i in 30:
         trafic.tick(1.0 / 60, Vector3.ZERO, [], self, 720)
         await physics_frame
-    for voiture in trafic.vehicles:
-        if not verifier(trafic, voiture):
+    for i in modeles.size():
+        var voiture := trafic.vehicles[i]
+        if voiture.aspect.get("modele") != modeles[i] or not verifier(trafic, voiture):
             push_error("Échec circulation " + voiture.plate_id)
             quit(1)
             return
@@ -41,6 +55,8 @@ func verifier(trafic: Node3D, voiture: CharacterBody3D) -> bool:
         if vue._phare.emission_energy_multiplier != (5.0 if nuit else 0.0):
             return false
     voiture.montrer_detail(false)
+    if vue.visible or voiture.plate_labels.size() != 2:
+        return false
     for etiquette in voiture.plate_labels:
         if etiquette.text != voiture.plate_id or etiquette.layers == 0:
             return false
@@ -49,7 +65,7 @@ func verifier(trafic: Node3D, voiture: CharacterBody3D) -> bool:
     if voiture.rear_lights[0].visible:
         return false
     voiture.montrer_detail(true)
-    if vue._stop.emission_energy_multiplier != 0.0:
+    if not vue.conducteur.is_visible_in_tree() or vue._stop.emission_energy_multiplier != 0.0:
         return false
     voiture.repair_damage()
     if not is_equal_approx(vue._stop.emission_energy_multiplier, 2.2):

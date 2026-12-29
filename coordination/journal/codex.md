@@ -1973,3 +1973,30 @@ Premier essai de circulation.py, échec de l’import Godot temporaire, subproce
 Second essai avec les imports déjà présents du projet après comparaison des empreintes sources. Python du runtime Codex, tools/vehicules/circulation.py, sortie 0. gd_check.py --project sur copie temporaire, 3 scripts, 0 erreur. Godot 4.8 sans affichage, CIRCULATION_OK, taxi VV 0001 et berline VV 0002 à 1,1 m/s après 30 pas. Message persistant « ERROR: Failed to read the root certificate store. »
 
 Relecture demandée à ChatGPT. Bascule manuelle et impacts injectés. Suite complète et nouvelles captures non réalisées. Poursuivre les contrôles des autres familles, coordonner le gabarit du minibus hors réservation et obtenir auprès des auteurs les références photo individuelles datées et sous licence. Réseau exclu de ce passage.
+
+## 2026-12-29 13:30 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 8 min, code de fin : 0
+- Tache : realiser T-200
+- Fichiers : 3
+
+# T-200 — Circulation des quatre voitures
+
+Lot réservé à Codex. La relecture de la PR 59 demandait de contrôler chaque famille en mouvement. Le mode --pr59 de tools/vehicules/circulation.py extrait les quatre GLB locaux de bfedfbf dans une copie temporaire. Le test vérifie aussi le nombre de véhicules, les modèles, les deux plaques simplifiées et le retour du conducteur en vue détaillée. Procédure dans docs/VEHICULES_CAMEROUN.md. Aucun réglage de jeu ajouté.
+
+Godot --version a donné 4.8.stable.official.6b1d9928d. Python du runtime Codex, circulation.py puis circulation.py --pr59, deux CIRCULATION_OK. Dans chaque projet temporaire, gd_check.py --project --no-import a contrôlé trois scripts, zéro erreur. Les deux voitures locales puis les quatre de la PR atteignent 1,1 m/s après 30 pas. Freinage, impacts arrière et réparation réussis.
+
+Messages pendant le lancement et l’import Godot, sans contournement des restrictions ni nouvelle tentative d’écriture dans ces dossiers.
+
+    ERROR: Failed to read the root certificate store.
+    ERROR: Could not create editor data directory: C:/Users/kamad/AppData/Roaming/Godot
+    ERROR: Could not create editor config directory: C:/Users/kamad/AppData/Roaming/Godot
+    ERROR: Could not create editor cache directory: C:/Users/kamad/AppData/Local/Godot
+    ERROR: Cannot create file 'C:/Users/kamad/AppData/Local/Godot/editor_doc_cache-4.8.res'.
+    ERROR: Cannot save editor help cache (C:/Users/kamad/AppData/Local/Godot/editor_doc_cache-4.8.res).
+    ERROR: Could not open 'user://' directory: 'user://'.
+    ERROR: Cannot open directory 'C:/Users/kamad/AppData/Roaming/Godot/feature_profiles'.
+    ERROR: Condition "p_image.is_null()" is true.
+
+Relecture demandée à ChatGPT. Le banc force les modèles et la bascule locale. Suite complète et nouvelles captures non réalisées. Prochain passage à consacrer à la circulation avec les maillages éloignés de la PR et aux motos de T-219. Restent aussi la validation du gabarit du car et les références individuelles datées et sous licence à obtenir auprès des auteurs. Réseau exclu.

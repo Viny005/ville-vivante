@@ -234,3 +234,15 @@ endommagés. Au retour en vue détaillée, la réparation rétablit les stops et
 relâchement du frein ramène les feux de position à 0,6. La plaque simplifiée
 est contrôlée par son texte et sa couche de rendu. Ce test sans affichage
 ne mesure ni la lisibilité à distance ni le coût du rendu.
+
+Avec `python tools/vehicules/circulation.py --pr59`, le banc extrait les quatre
+GLB de `bfedfbf` depuis Git hors ligne dans un projet temporaire. Il utilise
+les scripts locaux et les quatre premières fiches F2. Il appelle directement
+`habiller` en alternant deux conducteurs. La sélection des modèles par F2 et
+les maillages éloignés de la PR restent à vérifier séparément. La bascule
+manuelle utilise la représentation simplifiée locale. Le test exige deux
+plaques et vérifie que le conducteur redevient visible après les impacts.
+
+Essai Godot 4.8 du 29 décembre 2026 réussi dans les deux modes. En mode
+`--pr59`, le taxi, la berline, la citadine et le monospace atteignent chacun
+1,1 m/s après 30 pas et passent les contrôles de freinage et de réparation.
