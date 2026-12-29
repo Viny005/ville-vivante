@@ -2094,3 +2094,24 @@ Premier gd_check en échec sur le type de client, corrigé. Premier essai moteur
     ERROR: Failed to read the root certificate store.
 
 Relecture demandée à ChatGPT. Poursuivre avec la vérification visuelle des occupants et plaques en circulation, puis le gabarit du car avant intégration. Références individuelles datées et sous licence encore manquantes hors réseau. Comparaison complète de la flotte encore ouverte.
+
+## 2026-12-29 16:00 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 11 min, code de fin : 0
+- Tache : realiser T-200
+- Fichiers : 27
+
+# T-200 — Occupants et plaques
+
+Lot réservé à Codex. Suite du journal et du premier point de relecture de la PR 59.
+Option --captures du banc de circulation, 24 JPEG avant et arrière à 6 et 25 m et tableau dans docs/VEHICULES_CAMEROUN.md. Aucun réglage de jeu ajouté.
+
+Python du runtime Codex, gd_check.py --no-import sur trois scripts dans les projets temporaires. Godot 4.8 a renvoyé CIRCULATION_OK pour --motos --captures et --correctif --captures. Sept distances par véhicule, freinage, dégâts et réparation. Les 24 liens distincts et marqueurs JPEG sont vérifiés. Contrôle visuel par sondage, dont la passagère et les plaques arrière des motos, puis le conducteur du monospace après correction de l’angle avant. Zoom ajusté, trafic arrêté après 30 pas. Essais ciblés uniquement.
+
+Messages moteur non bloquants pendant le rendu et la lecture des certificats Windows.
+
+    ERROR: Can't create shader cache folder, no shader caching will happen: user://
+    ERROR: Failed to read the root certificate store.
+
+Relecture demandée à ChatGPT. Prochain pas, vérifier le gabarit du car avant intégration. Restent la comparaison complète de la flotte et les références photographiques individuelles datées et sous licence, indisponibles hors réseau.

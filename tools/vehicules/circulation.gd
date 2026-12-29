@@ -92,8 +92,49 @@ func tester() -> void:
             push_error("Échec circulation ", voiture.aspect, " vitesse=", voiture.speed)
             quit(1)
             return
+    if "captures" in OS.get_cmdline_user_args():
+        if not await photographier(trafic):
+            quit(1)
+            return
     print("CIRCULATION_OK")
     quit()
+
+func photographier(trafic: Node3D) -> bool:
+    var soleil := DirectionalLight3D.new()
+    root.add_child(soleil)
+    soleil.rotation_degrees = Vector3(-38, 25, 0)
+    var ciel := Environment.new()
+    ciel.background_mode = Environment.BG_COLOR
+    ciel.background_color = Color("#8598a7")
+    ciel.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+    ciel.ambient_light_color = Color.WHITE
+    ciel.ambient_light_energy = .65
+    var camera := Camera3D.new()
+    camera.environment = ciel
+    root.add_child(camera)
+    camera.make_current()
+    for voiture: CharacterBody3D in trafic.vehicles:
+        var figure: MeshInstance3D = voiture.realiste.figure
+        for prise in [6, 25, -6, -25]:
+            var distance := absi(prise)
+            var direction := Vector3(.42, .20, signi(prise)).normalized()
+            # Éviter que le montant du pare-brise masque le conducteur.
+            if not motos and prise > 0:
+                direction = Vector3(.08, .045, 1).normalized()
+            camera.global_position = figure.global_position + voiture.global_basis * direction * distance
+            camera.look_at(figure.global_position + Vector3.UP * .95)
+            camera.fov = rad_to_deg(2 * atan(1.35 / distance))
+            figure.actualiser()
+            await RenderingServer.frame_post_draw
+            await RenderingServer.frame_post_draw
+            if figure.entiere != (distance == 25):
+                return false
+            var face := "avant" if prise > 0 else "arriere"
+            var nom := "circulation_%s_%s_%dm.jpg" % [voiture.aspect.modele, face, distance]
+            print(nom, " ", voiture.plate_id)
+            if root.get_texture().get_image().save_jpg("res://" + nom, .96) != OK:
+                return false
+    return true
 
 func verifier(trafic: Node3D, voiture: CharacterBody3D) -> bool:
     var vue: Node3D = voiture.realiste

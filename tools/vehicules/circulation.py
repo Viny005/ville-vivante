@@ -14,7 +14,7 @@ from comparer import PR, FLOTTE
 from motos import MOTOS
 
 
-def verifier(projet, pr59, loin, correctif=False, motos=False):
+def verifier(projet, pr59, loin, correctif=False, motos=False, captures=False):
     source = RACINE / "prototypes/ville_3d"
     (projet / "project.godot").write_text("config_version=5\n")
     shutil.copyfile(ICI / "circulation.gd", projet / "circulation.gd")
@@ -104,11 +104,18 @@ def verifier(projet, pr59, loin, correctif=False, motos=False):
                     "--project", str(projet), "--no-import",
                     *(str(projet / nom) for nom in ("traffic.gd", "vehicule_realiste.gd", "circulation.gd"))],
                    cwd=RACINE, check=True, timeout=160)
-    godot(projet, "--headless", "--quit-after", "180", "--fixed-fps", "60",
-          "--script", "res://circulation.gd", "--", "motos" if motos else "loin" if loin else "pr59" if pr59 else "local")
+    affichage = ["--resolution", "1280x720"] if captures else ["--headless"]
+    mode = "motos" if motos else "loin" if loin else "pr59" if pr59 else "local"
+    godot(projet, *affichage, "--quit-after", "180", "--fixed-fps", "60",
+          "--script", "res://circulation.gd", "--", mode, *(["captures"] if captures else []))
     journal = (projet / "banc.log").read_text(encoding="utf8")
     if "SCRIPT ERROR:" in journal or "Animation not found:" in journal or "CIRCULATION_OK" not in journal:
         raise RuntimeError("Contrôle de circulation incomplet")
+    if captures:
+        for modele in (["moto_taxi_125", "moto_route_125"] if motos else FLOTTE):
+            for vue in ("avant_6", "avant_25", "arriere_6", "arriere_25"):
+                nom = f"circulation_{modele}_{vue}m.jpg"
+                shutil.copyfile(projet / nom, RACINE / "docs/visuels/vehicules-cameroun" / nom)
 
 
 if __name__ == "__main__":
@@ -118,7 +125,11 @@ if __name__ == "__main__":
     modes.add_argument("--correctif", action="store_true", help="Comme --loin avec le freinage local")
     modes.add_argument("--pr59", action="store_true", help="Tester les quatre GLB de bfedfbf")
     modes.add_argument("--motos", action="store_true", help="Tester les 125 de T-219 avec le freinage local")
+    parser.add_argument("--captures", action="store_true", help="Enregistrer les vues avant et arrière à 6 et 25 m")
     args = parser.parse_args()
+    if args.captures and not (args.motos or args.correctif or args.loin):
+        parser.error("--captures exige --motos, --correctif ou --loin")
     with tempfile.TemporaryDirectory(dir=ICI) as tmp:
-        verifier(Path(tmp), args.pr59, args.loin or args.correctif or args.motos, args.correctif or args.motos, args.motos)
+        verifier(Path(tmp), args.pr59, args.loin or args.correctif or args.motos,
+                 args.correctif or args.motos, args.motos, args.captures)
 

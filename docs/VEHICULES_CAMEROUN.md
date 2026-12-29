@@ -314,3 +314,28 @@ roues. Deux impacts arrière coupent les stops sans éteindre le phare. Au retou
 à 12 m, la réparation efface les dégâts et rétablit les stops à 2,2.
 Résultat sans affichage `CIRCULATION_OK`. La visibilité des nœuds ne garantit
 ni la lisibilité de la plaque ni la bonne posture des occupants à l’écran.
+
+### Occupants et plaques après 30 pas de circulation
+
+Avec GODOT défini, lancer depuis la racine les deux commandes suivantes.
+
+```sh
+python tools/vehicules/circulation.py --motos --captures
+python tools/vehicules/circulation.py --correctif --captures
+```
+
+Godot 4.8, OpenGL Compatibility, 1 280 × 720. Les motos proviennent de
+`7fac51b`, les voitures de `bfedfbf`, avec le correctif de freinage dans
+chaque copie temporaire. Après les impacts et la réparation, le banc arrête
+les pas de trafic et vérifie le changement de modèle à chaque prise.
+Le champ de vision se resserre à 25 m pour examiner les détails du modèle
+simplifié. Ces vues ne mesurent donc pas la lisibilité à la distance de jeu.
+
+| Véhicule | Avant proche | Avant loin | Arrière proche | Arrière loin |
+|---|---|---|---|---|
+| taxi | [6 m](visuels/vehicules-cameroun/circulation_taxi_avant_6m.jpg) | [25 m](visuels/vehicules-cameroun/circulation_taxi_avant_25m.jpg) | [6 m](visuels/vehicules-cameroun/circulation_taxi_arriere_6m.jpg) | [25 m](visuels/vehicules-cameroun/circulation_taxi_arriere_25m.jpg) |
+| berline | [6 m](visuels/vehicules-cameroun/circulation_berline_avant_6m.jpg) | [25 m](visuels/vehicules-cameroun/circulation_berline_avant_25m.jpg) | [6 m](visuels/vehicules-cameroun/circulation_berline_arriere_6m.jpg) | [25 m](visuels/vehicules-cameroun/circulation_berline_arriere_25m.jpg) |
+| citadine | [6 m](visuels/vehicules-cameroun/circulation_citadine_avant_6m.jpg) | [25 m](visuels/vehicules-cameroun/circulation_citadine_avant_25m.jpg) | [6 m](visuels/vehicules-cameroun/circulation_citadine_arriere_6m.jpg) | [25 m](visuels/vehicules-cameroun/circulation_citadine_arriere_25m.jpg) |
+| monospace | [6 m](visuels/vehicules-cameroun/circulation_monospace_avant_6m.jpg) | [25 m](visuels/vehicules-cameroun/circulation_monospace_avant_25m.jpg) | [6 m](visuels/vehicules-cameroun/circulation_monospace_arriere_6m.jpg) | [25 m](visuels/vehicules-cameroun/circulation_monospace_arriere_25m.jpg) |
+| moto_taxi_125 | [6 m](visuels/vehicules-cameroun/circulation_moto_taxi_125_avant_6m.jpg) | [25 m](visuels/vehicules-cameroun/circulation_moto_taxi_125_avant_25m.jpg) | [6 m](visuels/vehicules-cameroun/circulation_moto_taxi_125_arriere_6m.jpg) | [25 m](visuels/vehicules-cameroun/circulation_moto_taxi_125_arriere_25m.jpg) |
+| moto_route_125 | [6 m](visuels/vehicules-cameroun/circulation_moto_route_125_avant_6m.jpg) | [25 m](visuels/vehicules-cameroun/circulation_moto_route_125_avant_25m.jpg) | [6 m](visuels/vehicules-cameroun/circulation_moto_route_125_arriere_6m.jpg) | [25 m](visuels/vehicules-cameroun/circulation_moto_route_125_arriere_25m.jpg) |
