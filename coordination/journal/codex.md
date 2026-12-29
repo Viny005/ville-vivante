@@ -2199,3 +2199,27 @@ Autres messages de l’éditeur et du rendu
     ERROR: Can't create shader cache folder, no shader caching will happen: user://
 
 gd_check.py --project sur projet temporaire après import, 3 scripts, 0 erreur. Godot 4.8 Compatibility, CAR_OK, sortie 0. Quatre zones par variante et 41 positions validées. Proche 54 136 triangles et 25 appels, loin 956 triangles et 16 appels. Deux JPEG de choc frontal et procédure dans docs/VEHICULES_CAMEROUN.md.
+
+## 2026-12-29 18:00 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 6 min, code de fin : 0
+- Tache : realiser T-200
+- Fichiers : 4
+
+# T-200 — Espacement du minibus
+
+Tâche réservée à Codex. L’ancien calcul supposait deux voitures de 4,36 m et surestimait de 62 cm l’espace disponible derrière le minibus.
+
+Le trafic utilise les dimensions des boîtes de collision pour anticiper les véhicules et piétons et contrôler les réapparitions. Les marges des voitures sont conservées. Aucun nouveau réglage F2. Banc local étendu et résultats dans docs/VEHICULES_CAMEROUN.md.
+
+Deux exécutions de tools/vehicules/circulation.py avec le Python embarqué, dont la dernière avec les seuils latéraux. gd_check.py --project sur le projet temporaire, 3 scripts et 0 erreur. Godot 4.8 sans affichage, GABARITS_OK et CIRCULATION_OK, sortie 0. Suite complète non exécutée.
+
+Message exact lors des deux lancements Godot, sans contournement
+
+    ERROR: Failed to read the root certificate store.
+       at: get_system_ca_certificates (platform/windows/os_windows.cpp:2647)
+
+Le banc remplace uniquement la boîte d’un véhicule de test. Pour la suite, réserver traffic_vehicle.gd et les réglages de flotte afin de monter le minibus sur son corps physique puis tester en mouvement. Les références photo individuelles datées et sous licence restent à obtenir auprès des auteurs. Recherche limitée au dépôt, réseau interdit. Aucune nouvelle capture de rendu.
+
+Relecture demandée à ChatGPT sur les marges et les essais dans les deux sens.

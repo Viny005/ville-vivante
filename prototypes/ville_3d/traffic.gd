@@ -71,14 +71,25 @@ func _trouver_place(car: CharacterBody3D, personnes: Array) -> bool:
         car.position.z = wrapf(car.position.z+5.0*car.direction,-EDGE+1.0,EDGE-1.0)
     return false
 
+## Boîte centrée sur la voie, avant local +Z, même lorsque le corps attend.
+func _demi_gabarit(car: CharacterBody3D) -> Vector3:
+    # La boîte est généralement le premier enfant. Éviter de copier la liste
+    # des pièces de carrosserie à chaque comparaison entre véhicules.
+    for i in car.get_child_count():
+        var enfant := car.get_child(i)
+        if enfant is CollisionShape3D and enfant.shape is BoxShape3D:
+            return enfant.shape.size * .5
+    return Vector3(Vehicle.HALF_WIDTH, .71, Vehicle.HALF_LENGTH)
+
 func gap_ahead(car: CharacterBody3D, people: Array) -> float:
+    var demi := _demi_gabarit(car)
     var gap: float = EDGE-car.position.z*car.direction
     for other in vehicles:
         if other==car or other.en_attente or other.direction!=car.direction:
             continue
         var ahead: float = (other.position.z-car.position.z)*car.direction
         if ahead>0:
-            gap = minf(gap,ahead-2.0*Vehicle.HALF_LENGTH)
+            gap = minf(gap,ahead-demi.z-_demi_gabarit(other).z)
     # Passants et protagonistes : anticipation dans un corridor élargi,
     # indépendamment des layers physiques propres à leur simulation sociale.
     for person in people:
@@ -89,11 +100,11 @@ func gap_ahead(car: CharacterBody3D, people: Array) -> float:
         if person is CharacterBody3D:
             predicted += person.velocity*.65
         for point in [pos,predicted]:
-            if absf(point.x-car.global_position.x)>Vehicle.HALF_WIDTH+.54 or absf(point.y-car.global_position.y)>1.8:
+            if absf(point.x-car.global_position.x)>demi.x+.54 or absf(point.y-car.global_position.y)>maxf(1.8,demi.y*2):
                 continue
             var ahead: float = (point.z-car.global_position.z)*car.direction
-            if ahead>=-Vehicle.HALF_LENGTH:
-                gap = minf(gap,ahead-Vehicle.HALF_LENGTH-.35)
+            if ahead>=-demi.z:
+                gap = minf(gap,ahead-demi.z-.35)
     return maxf(0.0,gap)
 
 func tick(delta: float, player: Vector3, people: Array, conditions, minute: int) -> void:
@@ -159,10 +170,16 @@ func tick(delta: float, player: Vector3, people: Array, conditions, minute: int)
         car.animate(travelled,car.speed<before-.01 or car.speed<.05)
 
 func entry_clear(entry: Vector3, car: CharacterBody3D, people: Array) -> bool:
+    var demi := _demi_gabarit(car)
+    # Conserver les marges historiques de la voiture (1,90 m entre axes,
+    # rectangle de demi-côtés 1,60 et 5 m autour du centre pour un piéton).
     for other in vehicles:
-        if other!=car and not other.en_attente and absf(other.position.x-entry.x)<1.9 and absf(other.position.z-entry.z)<Vehicle.HALF_LENGTH*2+MIN_GAP:
+        if other==car or other.en_attente:
+            continue
+        var ensemble := demi + _demi_gabarit(other)
+        if absf(other.position.x-entry.x)<ensemble.x+.06 and absf(other.position.z-entry.z)<ensemble.z+MIN_GAP:
             return false
     for person in people:
-        if is_instance_valid(person) and absf(person.global_position.x-entry.x)<1.6 and absf(person.global_position.z-entry.z)<5.0:
+        if is_instance_valid(person) and absf(person.global_position.x-entry.x)<demi.x+.68 and absf(person.global_position.z-entry.z)<demi.z+2.82:
             return false
     return true

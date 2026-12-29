@@ -383,9 +383,24 @@ Le rayon dans le plan de roulement sert à vérifier le contact au sol à 1 mm p
 `Minibus.GABARIT` réserve donc 2,64 × 2,32 × 5,60 m (X, Y, Z) aux deux
 variantes. Cette enveloppe prudente évite un changement de taille au passage
 à distance. Le banc la vérifie hors circulation. Le gabarit générique de
-4,36 m laisse dépasser 61 cm à chaque bout. Avant de mettre le car en rue,
-adapter la collision, l’espacement entre véhicules de longueurs différentes,
-la détection des piétons et le contrôle de place libre à la réapparition.
+4,36 m laisse dépasser 61 cm à chaque bout. Le corps en circulation doit encore
+recevoir cette boîte lors de la sélection du minibus.
+
+### Espacement du minibus dans le trafic local
+
+Depuis la racine, lancer `python tools/vehicules/circulation.py` sans option.
+Le banc attribue temporairement la boîte de `Minibus.GABARIT` à un des deux
+corps de circulation. Il mesure les écarts sur les deux voies, avec le car
+devant puis derrière. Pour 10 m entre centres, il reste 5,64 m entre deux
+voitures et 5,02 m entre voiture et car. À la réapparition, le banc vérifie
+les deux côtés des seuils de 6,98 m en longueur et 2,30 m en largeur, y
+compris quand la collision du véhicule en attente est désactivée.
+
+Un piéton à 1,75 m de l’axe et 5,50 m devant le centre du car empêche sa
+réapparition et laisse 2,35 m avant la marge piéton. À 2,10 m de l’axe,
+il libère la place. Godot 4.8 a produit `GABARITS_OK` puis `CIRCULATION_OK`.
+Ces essais vérifient les calculs du trafic. Le minibus visible et ses
+collisions en mouvement restent à intégrer dans la flotte.
 
 ### Choc frontal sur les modèles livrés
 

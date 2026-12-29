@@ -71,6 +71,7 @@ def verifier(projet, pr59, loin, correctif=False, motos=False, captures=False):
                     trafic.write_text(texte.replace(avant, apres), encoding="utf8")
         script.write_text(code, encoding="utf8")
     else:
+        fichiers.append("vehicules_loin/minibus.gd")
         for nom in fichiers:
             (projet / nom).parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(source / nom, projet / nom)

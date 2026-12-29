@@ -47,7 +47,69 @@ func sector(_point: Vector3) -> int:
 func conditions(_secteur: int, _minute: int) -> Dictionary:
     return {}
 
+func tester_gabarits() -> bool:
+    var trafic := Trafic.new()
+    root.add_child(trafic)
+    trafic.reglages.flotte.resize(2)
+    trafic.setup()
+    var bus := trafic.vehicles[0]
+    var auto := trafic.vehicles[1]
+    var pieton := Node3D.new()
+    trafic.add_child(pieton)
+    var volume: AABB = load("res://vehicules_loin/minibus.gd").GABARIT
+    var boite: CollisionShape3D
+    for enfant in bus.get_children():
+        if enfant is CollisionShape3D:
+            boite = enfant
+            break
+    if boite == null:
+        return false
+    bus.position = Vector3.ZERO
+    auto.position = Vector3(0, 0, 10)
+    bus.direction = 1
+    auto.direction = 1
+    if not is_equal_approx(trafic.gap_ahead(bus, []), 5.64):
+        return false
+    boite.shape.size = volume.size
+    boite.position = volume.get_center()
+    for sens in [-1, 1]:
+        bus.direction = sens
+        auto.direction = sens
+        for premier in [bus, auto]:
+            var second := auto if premier == bus else bus
+            premier.position = Vector3.ZERO
+            second.position = Vector3(0, 0, 10 * sens)
+            if not is_equal_approx(trafic.gap_ahead(premier, []), 5.02):
+                return false
+            premier.attendre(true)
+            for distance in [6.97, 6.99]:
+                second.position.z = distance * sens
+                if trafic.entry_clear(Vector3.ZERO, premier, []) != (distance > 6.98):
+                    return false
+            for lateral in [2.29, 2.31]:
+                second.position = Vector3(lateral, 0, 0)
+                if trafic.entry_clear(Vector3.ZERO, premier, []) != (lateral > 2.30):
+                    return false
+            premier.attendre(false)
+        bus.position = Vector3.ZERO
+        auto.position = Vector3(0, 0, 20 * sens)
+        pieton.position = Vector3(1.75, 0, 5.5 * sens)
+        if not is_equal_approx(trafic.gap_ahead(bus, [pieton]), 2.35):
+            return false
+        if trafic.entry_clear(Vector3.ZERO, bus, [pieton]):
+            return false
+        pieton.position.x = 2.1
+        if not trafic.entry_clear(Vector3.ZERO, bus, [pieton]):
+            return false
+    trafic.free()
+    print("GABARITS_OK")
+    return true
+
 func tester() -> void:
+    if "local" in OS.get_cmdline_user_args() and not tester_gabarits():
+        push_error("Échec du contrôle des distances du minibus")
+        quit(1)
+        return
     var trafic := Trafic.new()
     root.add_child(trafic)
     var modeles := ["taxi", "berline"]
