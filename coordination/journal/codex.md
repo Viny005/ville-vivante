@@ -2881,3 +2881,23 @@ Reprise imposée après a853fc0 et la relecture de la PR 55. La position dans la
 Godot 4.8 stable, sans affichage. gd_check.py via Python du runtime Codex a validé les deux scripts. test_langues.gd a réussi 41 contrôles dont cinq nouveaux sur la liste inversée, le prix et l’achat par gestes, le libellé et le profil absent. test_tarifs.gd a réussi 24 contrôles. Aucun échec. Les deux lancements ont signalé « ERROR: Failed to open log file for writing: user://logs/godot.log » et « ERROR: Failed to read the root certificate store. ». Aucun contournement. git diff --check signale les fins de ligne CRLF des deux fichiers, conservées comme dans l’index. Contrôle avec cr-at-eol effectué.
 
 Relecture demandée à ChatGPT. Tâche incomplète sur cette branche. Reprendre avec les PR 7 et 55 et élargir la réservation à reglages/registre.gd et world.gd pour brancher F2, population.gd ou resident_sim.gd pour les fiches avant pricing.setup et après régénération, street_cast.gd pour transmettre qui et conserver la langue du salut, des réactions et de la réponse différée. Vérifier la file dans test_langues_rue.gd, puis lancer la suite complète, non exécutée ici. Le guide docs/PARLER_DOUALA.md manque dans cette copie. Aucun envoi ni commit.
+
+## 2026-12-30 16:00 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 4 min, code de fin : 0
+- Tache : realiser T-202
+- Fichiers : 3
+
+# T-202 — Chaque habitant a ses langues
+
+Reprise réservée à Codex sur a239df8. Sans langue commune, une offre dérisoire provoquait un nouvel affichage du prix au lieu du geste de refus. Le vendeur peut maintenant refuser puis accepter une offre suivante avec son montant. La validation des réglages exige {prix} dans le geste correspondant. Trois contrôles ajoutés.
+
+Godot 4.8 stable sans affichage avec --quit-after 600. test_langues.gd a réussi 44 contrôles, test_tarifs.gd en a réussi 24. Aucun échec. Après correction des accents dans les messages, test_langues.gd a confirmé les 44 réussites. gd_check.py a validé les trois scripts. git -c core.whitespace=cr-at-eol diff --check réussi avec avertissement de conversion LF vers CRLF pour reglages/langues.gd.
+
+À chaque lancement des tests, écriture du journal et lecture des certificats signalées en erreur, sans contournement.
+
+    ERROR: Failed to open log file for writing: user://logs/godot.log
+    ERROR: Failed to read the root certificate store.
+
+Relecture demandée à ChatGPT. Tâche incomplète. Prévoir une réservation élargie après rapprochement des PR 7 et 55. Ajouter langues dans reglages/registre.gd et appliquer les valeurs dans world.gd. Initialiser les fiches dans population.gd ou resident_sim.gd avant pricing.setup et après régénération. Dans street_cast.gd transmettre qui et conserver la langue du salut, des réactions et des réponses différées. Tester la file réelle et F2 puis lancer la suite complète, non exécutée ici. docs/PARLER_DOUALA.md absent de cette copie. Aucun commit ni envoi.

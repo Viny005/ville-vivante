@@ -140,7 +140,9 @@ func line(id: String, values: Dictionary = {}, language: String = Tongues.FRENCH
 
 func render_line(id: String, values: Dictionary, language: String, spoken: Dictionary = values) -> Dictionary:
     if language.is_empty():
-        var gesture := str(tongues.settings.gestes_prix).format(values) if values.has("prix") and id != "depart" else str(tongues.settings.gestes_refus)
+        var gesture := str(tongues.settings.gestes_refus)
+        if values.has("prix") and id not in ["depart", "vexe", "refus_vente"]:
+            gesture = str(tongues.settings.gestes_prix).format(values)
         return {"langue":"", "replique":gesture}
     return tongues.render("vente/"+id, str(entry("repliques", id).get("texte", "")), language, spoken, values)
 

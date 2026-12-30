@@ -45,6 +45,9 @@ func settings() -> void:
         total += item.part
     check(is_equal_approx(total, 1.0), "les parts livrées font 100 %")
     var bad := values.duplicate(true)
+    bad.gestes_prix = "Montant sur le téléphone"
+    check(not Settings.coherence(bad).is_empty(), "le geste doit montrer le prix")
+    bad = values.duplicate(true)
     bad.profils[0].francais = "un_peu"
     check(not Settings.coherence(bad).is_empty(), "un profil sans langue bien parlée est refusé")
     bad = values.duplicate(true)
@@ -193,6 +196,14 @@ func haggling() -> void:
     check("tomatoes" in other.replique and "tomates" in other.replique and "tomates" in base.replique, "l'article est nommé dans la langue parlée : %s" % other.replique)
     var gestures := pricing.open_haggle("tomate", 3, "akwa", 600, {"langue":""})
     check(pricing.money(gestures.prix) in gestures.replique and pricing.offer(gestures, gestures.prix).etat == "accepte", "sans langue commune, l'achat reste possible : %s" % gestures.replique)
+
+    var silent := pricing.open_haggle("tomate", 3, "akwa", 600, {"langue":"", "salue":true})
+    pricing.offer(silent, 0)
+    check(silent.langue == "" and silent.etat == "ouvert" and silent.replique == pricing.tongues.settings.gestes_refus,
+        "une offre dérisoire est refusée par geste sans rompre la discussion")
+    pricing.offer(silent, silent.prix)
+    check(silent.etat == "accepte" and silent.langue == "" and pricing.money(silent.prix) in silent.replique,
+        "après le refus, le prix accepté reste visible sans langue commune")
 
 func records() -> void:
     var sim := Sim.new()

@@ -157,6 +157,8 @@ static func _lines(id: String, title: String) -> Dictionary:
 
 ## Chacun parle bien au moins une langue, et un profil au moins est présent.
 static func coherence(values: Dictionary) -> String:
+    if "{prix}" not in str(values.gestes_prix):
+        return "Sans langue commune : gardez {prix} pour afficher le montant."
     var total := 0.0
     for person in values.profils+values.protagonistes:
         if not LANGUES.keys().any(func(language): return person[language] == "bien"):
