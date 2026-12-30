@@ -1,5 +1,5 @@
 {
-  "version": 994,
+  "version": 995,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -3630,7 +3630,7 @@
       "titre": "Demander son chemin",
       "domaine": "habitants",
       "priorite": 2,
-      "etat": "RESERVEE",
+      "etat": "EN_REVUE",
       "fichiers": [
         "prototypes/ville_3d/residents/directions.gd",
         "prototypes/ville_3d/reglages/directions.gd",
@@ -3649,8 +3649,11 @@
       ],
       "porteur": "codex",
       "branche": "codex/qualite-integration",
-      "expire": "2026-12-30T20:12:44Z",
-      "vu": "2026-12-30T18:42:44Z"
+      "vu": "2026-12-30T18:54:04Z",
+      "sha": "21ff5d535e7f678be6587148b3e33ccdacdf4e91",
+      "relecture_depuis": "2026-12-30T18:54:04Z",
+      "preuve": "https://github.com/Viny005/ville-vivante/commit/21ff5d535e7f678be6587148b3e33ccdacdf4e91",
+      "relecteur": "chatgpt"
     },
     "T-181": {
       "titre": "Les habitués du quartier",
