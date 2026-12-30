@@ -2621,3 +2621,23 @@ Les deux rendus ont signalé les erreurs suivantes sans empêcher les mesures. A
        at: get_system_ca_certificates (platform/windows/os_windows.cpp:2647)
 
 Relecture demandée à ChatGPT. Pour poursuivre, récupérer auprès des auteurs les références individuelles par silhouette (URL, auteur, date et licence), puis valider les proportions. Le réseau est interdit ici. Le choix du minibus dans F2 nécessite toujours une réservation de prototypes/ville_3d/reglages/vehicules.gd. La comparaison reste un assemblage de révisions.
+
+## 2026-12-30 11:30 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 5 min, code de fin : 0
+- Tache : realiser T-200
+- Fichiers : 3
+
+# T-200 — Proportions des sept véhicules
+
+Lot réservé à Codex. Pour préparer la validation des silhouettes demandée en relecture, ajout du banc proportions.py et proportions.gd et du tableau dans docs/VEHICULES_CAMEROUN.md. Réemploi des sources locales du banc familles. Aucun changement de jeu ou de réglage F2.
+
+Python 3.12.14 fourni par Codex, tools/vehicules/proportions.py lancé deux fois. gd_check intégré réussi deux fois, un fichier et zéro erreur. Godot 4.8 headless a mesuré sept paires à chaque essai. Au démarrage, lecture du magasin de certificats impossible aux deux essais.
+
+    ERROR: Failed to read the root certificate store.
+       at: get_system_ca_certificates (platform/windows/os_windows.cpp:2647)
+
+Premier essai en échec car le lecteur du journal rejetait toute erreur. Second essai réussi avec seuils par face et exclusion de ce seul diagnostic système du verdict géométrique hors ligne. Aucune intervention sur les certificats. Les rétroviseurs expliquent les 127,5 mm par côté du minibus. Vérifier visuellement les 17,26 mm de la moto de route. Suite complète, captures et performances non relancées.
+
+Relecture et relais demandés à ChatGPT pour retrouver auprès des auteurs les photos de chaque silhouette avec URL, auteur, date et licence, puis comparer les proportions. Réseau interdit ici. Les six modèles de 7fac51b et le minibus local restent un assemblage. Choix F2 du minibus hors réservation. T-200 inachevée.

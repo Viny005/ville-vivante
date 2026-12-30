@@ -580,3 +580,31 @@ partagent désormais une surface avec deux jeux de sommets. Le banc
 `python tools/vehicules/car.py --verifier` retrouve les coûts précédents
 avec conducteur, soit 54 136 triangles et 25 appels de près, 956 triangles
 et 16 appels de loin. Le choix du minibus dans F2 reste à raccorder.
+
+
+### Encombrement au changement de niveau de détail
+
+Depuis la racine, lancer `python tools/vehicules/proportions.py` avec GODOT défini.
+Le banc Godot 4.8 parcourt les sommets au repos dans le repère commun des deux
+modèles de chaque véhicule (révision 7fac51b et minibus local). Il inclut
+les accessoires et les éventuelles doublures intégrées, sans les occupants
+ajoutés en circulation. Les dimensions sont en mètres, arrondies au millimètre.
+
+| Véhicule | Longueur proche | Hauteur proche | Largeur proche | Largeur éloignée | Écart maximal sur une face (mm) |
+|---|---:|---:|---:|---:|---:|
+| Taxi | 4,279 | 1,538 | 2,015 | 2,015 | 0 |
+| Berline | 4,318 | 1,452 | 2,015 | 2,015 | 0,34 |
+| Citadine | 3,532 | 1,522 | 1,944 | 1,944 | 0,70 |
+| Monospace | 4,270 | 1,634 | 2,045 | 2,045 | 0,72 |
+| Moto-taxi 125 | 2,152 | 2,045 | 1,016 | 1,016 | 2,47 |
+| Moto de route 125 | 1,981 | 1,309 | 0,794 | 0,762 | 17,26 |
+| Minibus | 5,580 | 2,310 | 2,385 | 2,130 | 127,50 |
+
+Le banc compare séparément les deux extrémités de chaque axe pour détecter
+aussi un décalage à dimensions constantes. Il accepte 3 mm par face, avec
+deux exceptions latérales calées sur le relevé du 30 décembre, 18 mm pour
+la moto de route et 128 mm pour le minibus. Dans `car.py`, les rétroviseurs
+à 1,14 m de l’axe, larges de 105 mm, sont réservés au modèle proche.
+Leur bord extérieur atteint donc 1,1925 m contre 1,065 m de demi-largeur
+au loin. Ces limites servent à détecter une régression. La fidélité des
+contours intérieurs à cette enveloppe reste à vérifier sur photos datées.
