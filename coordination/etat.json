@@ -1,5 +1,5 @@
 {
-  "version": 1002,
+  "version": 1003,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -856,7 +856,7 @@
       "titre": "Contexte commun des IA",
       "domaine": "documentation",
       "priorite": 2,
-      "etat": "RESERVEE",
+      "etat": "PRETE",
       "fichiers": [
         "AGENTS.md",
         "CLAUDE.md",
@@ -865,19 +865,20 @@
       ],
       "criteres": "Quatre remarques de relecture traitées sur contexte/ia",
       "dependances": [],
-      "generation": 7,
+      "generation": 8,
       "issue": "https://github.com/Viny005/ville-vivante/pull/8",
       "propose_par": "claude",
       "branche": "codex/qualite-integration",
       "vu": "2026-12-30T20:00:25Z",
-      "dernier_porteur": "claude-code",
+      "dernier_porteur": "codex",
       "contributeurs": [
         "claude-code",
         "codex"
       ],
       "reprise": "rien de commence",
       "ecartes": [
-        "claude-code"
+        "claude-code",
+        "codex"
       ],
       "transferts": [
         {
@@ -898,8 +899,7 @@
           "le": "2026-12-27T07:18:18Z"
         }
       ],
-      "porteur": "codex",
-      "expire": "2026-12-30T21:30:25Z"
+      "blocage": "texte des quatre remarques absent et contenus de contexte/ia indisponibles hors ligne"
     },
     "T-101": {
       "titre": "Protocole de mesure des performances",
