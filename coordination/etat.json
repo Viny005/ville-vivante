@@ -1,5 +1,5 @@
 {
-  "version": 985,
+  "version": 986,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -1313,7 +1313,7 @@
       "titre": "Remplacer l'étiquette de marque de la bouteille d'eau",
       "domaine": "rendu",
       "priorite": 2,
-      "etat": "PRETE",
+      "etat": "RESERVEE",
       "fichiers": [
         "prototypes/ville_3d/interface/objets/WaterBottle.glb",
         "prototypes/ville_3d/interface/objets/WaterBottle.glb.import",
@@ -1332,7 +1332,14 @@
       "criteres": "Étiquette originale, aucune marque visible, provenance notée",
       "issue": "https://github.com/Viny005/ville-vivante/pull/20",
       "propose_par": "claude",
-      "generation": 0
+      "generation": 1,
+      "contributeurs": [
+        "codex"
+      ],
+      "porteur": "codex",
+      "branche": "codex/qualite-integration",
+      "expire": "2026-12-30T19:35:29Z",
+      "vu": "2026-12-30T18:05:29Z"
     },
     "T-125": {
       "titre": "Remplacer l'illustration akwa.png de provenance inconnue",
