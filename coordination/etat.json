@@ -1,5 +1,5 @@
 {
-  "version": 1004,
+  "version": 1005,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -1868,7 +1868,7 @@
       "titre": "Mode photo",
       "domaine": "rendu",
       "priorite": 2,
-      "etat": "RESERVEE",
+      "etat": "EN_REVUE",
       "fichiers": [
         "prototypes/ville_3d/mode_photo/"
       ],
@@ -1882,7 +1882,7 @@
         "codex"
       ],
       "branche": "codex/qualite-integration",
-      "vu": "2026-12-30T22:49:38Z",
+      "vu": "2026-12-30T22:58:49Z",
       "reprise": "commit 5a4486350b4e99763a8eff35cee346dec3c17d0f",
       "dernier_porteur": "claude-code",
       "ecartes": [
@@ -1898,7 +1898,10 @@
       ],
       "pour": "antigravity",
       "porteur": "codex",
-      "expire": "2026-12-31T00:19:38Z"
+      "sha": "e64f36147e1dee36e8d75f7d35fb310985a45743",
+      "relecture_depuis": "2026-12-30T22:58:49Z",
+      "preuve": "https://github.com/Viny005/ville-vivante/commit/e64f36147e1dee36e8d75f7d35fb310985a45743",
+      "relecteur": "chatgpt"
     },
     "T-137": {
       "titre": "Événements de quartier",
