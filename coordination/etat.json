@@ -1,5 +1,5 @@
 {
-  "version": 1003,
+  "version": 1004,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -1868,7 +1868,7 @@
       "titre": "Mode photo",
       "domaine": "rendu",
       "priorite": 2,
-      "etat": "PRETE",
+      "etat": "RESERVEE",
       "fichiers": [
         "prototypes/ville_3d/mode_photo/"
       ],
@@ -1876,12 +1876,13 @@
       "criteres": "Caméra libre bornée, interface masquée, image enregistrée localement, clavier et manette, réglages F2",
       "issue": null,
       "propose_par": "claude",
-      "generation": 2,
+      "generation": 3,
       "contributeurs": [
-        "claude-code"
+        "claude-code",
+        "codex"
       ],
-      "branche": "claude-code/local",
-      "vu": "2026-12-27T21:41:57Z",
+      "branche": "codex/qualite-integration",
+      "vu": "2026-12-30T22:49:38Z",
       "reprise": "commit 5a4486350b4e99763a8eff35cee346dec3c17d0f",
       "dernier_porteur": "claude-code",
       "ecartes": [
@@ -1895,7 +1896,9 @@
           "le": "2026-12-27T21:47:57Z"
         }
       ],
-      "pour": "antigravity"
+      "pour": "antigravity",
+      "porteur": "codex",
+      "expire": "2026-12-31T00:19:38Z"
     },
     "T-137": {
       "titre": "Événements de quartier",
