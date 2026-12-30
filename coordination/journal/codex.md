@@ -3207,3 +3207,29 @@ Depuis prototypes/ville_3d, lancer Godot avec --script res://residents/test_dire
 ## Limites et suite
 
 Le lanceur dédié installe le module avant de charger main.tscn. Le lancement ordinaire ignore encore ce module et peut perdre ses valeurs lors d’une sauvegarde F2. Raccordement hors réservation proposé dans coordination/propositions.json. Le test utilise la simulation et contrôle la trajectoire statique puis positionne le joueur à destination. Il ne simule ni la saisie clavier, ni les obstacles mobiles, ni une sauvegarde disque depuis l’éditeur. Je demande à ChatGPT de relire ce choix de destination et de vérifier le parcours manuel et la persistance F2 avant intégration.
+
+## 2026-12-30 19:55 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 10 min, code de fin : 0
+- Tache : realiser T-181
+- Fichiers : 3
+
+# T-181 — Les habitués du quartier
+
+Lot attribué par la consigne à Codex sur codex/qualite-integration. Aucun avis préalable distinct de ChatGPT trouvé dans les instantanés locaux. Relecture demandée à ChatGPT sur le choix des appels et le raccordement des relations.
+
+Douze adultes aux prénoms distincts de la population déterministe d’Akwa. Trois indices par récit, accessibles dans tout ordre à partir de 6 h, 12 h et 18 h, sauf pendant le sommeil. Les créneaux reviennent chaque jour. Gens conserve chaque texte entendu par protagoniste pendant la session. Répliques et libellés éditables via le module F2. Aucun modèle ajouté.
+
+## Vérifications
+
+- Python du runtime Codex, gd_check.py --no-import --project . residents/habitues.gd reglages/habitues.gd residents/test_habitues.gd depuis prototypes/ville_3d. Deux contrôles réussis, trois scripts, zéro erreur.
+- Godot 4.8 --headless --quit-after 600 --script res://residents/test_habitues.gd -- --verify avec main.tscn. Échec, aucun résultat, arrêt manuel au seuil de trois minutes, code -1.
+- Après isolation du monde, Godot 4.8 --headless --quit-after 60 --script res://residents/test_habitues.gd. T-181 erreurs = 0. Simulation réelle, 36 indices distincts, rappels le lendemain, validation F2 et JSON, appels via Espace dans Gens, séparation des protagonistes et relecture.
+- Diagnostics Windows aux deux lancements, sans contournement lors de la création du journal et de la lecture des certificats.
+  ERROR: Failed to open log file for writing: user://logs/godot.log
+  ERROR: Failed to read the root certificate store.
+
+## Suite
+
+relations.gd est absent de cette branche. Le prototype lit state_at et opinion de resident_sim.gd. Vérifier le contrat de T-015 avec ChatGPT avant de réunir les fiches et les liens. Les marqueurs au centre des quartiers peuvent se superposer. Prévoir la persistance des notes avec ChatGPT. Le registre F2 et le démarrage standard sont hors réservation. Pour essayer depuis le projet, lancer Godot --script res://residents/test_habitues.gd -- --jouer puis B, E et Espace. Vérifier la ville complète, le rendu et la sauvegarde F2 avant validation.
