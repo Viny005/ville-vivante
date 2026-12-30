@@ -94,7 +94,10 @@ func configurer(visuels: Dictionary) -> void:
             if not visuels.vehicles:
                 demonter_minibus(i)
                 continue
-            if not vehicles[i].realiste.regler_conducteur(pilote):
+            var bus: Node3D = vehicles[i].realiste
+            for vue in [bus.proche, bus.loin]:
+                vue.regler_identite(Color(fiche.couleur), fiche.plaque)
+            if not bus.regler_conducteur(pilote):
                 push_warning("Conducteur indisponible pour le minibus " + fiche.plaque)
         else:
             vehicles[i].habiller("taxi" if fiche.taxi else "berline",Color(fiche.couleur),fiche.plaque,

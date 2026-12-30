@@ -33,6 +33,9 @@ var _place := PLACE_CONDUCTEUR
 var _nuit := false
 var _freinage := false
 var _braquage := 0.0
+var _vernis: StandardMaterial3D
+var _plaques: Array[StandardMaterial3D] = []
+var _inscription: String
 
 static func disponible(modele: String) -> bool:
     return not modele.is_empty() and ResourceLoader.exists(DOSSIER % modele)
@@ -50,6 +53,9 @@ func installer(modele: String, peinture: Color, plaque: String) -> bool:
         _pieces[String(noeud.name)] = noeud
         if noeud is MeshInstance3D and noeud.get_blend_shape_count()>0:
             _mailles.append(noeud)
+    if _pieces.has("plaques"):
+        _pieces["plaque_avant"] = _pieces["plaques"]
+        _pieces["plaque_arriere"] = _pieces["plaques"]
     if piece("conducteur_loin") != null:
         piece("conducteur_loin").hide()
     for nom: String in ROUES:
@@ -63,19 +69,28 @@ func installer(modele: String, peinture: Color, plaque: String) -> bool:
     _phare = _copie("ampoule",Color("#fff0cf"))
     if modele!="taxi":
         # La texture est un blanc sali : la couleur de carrosserie la teinte.
-        var vernis := _copie("peinture",Color.BLACK)
-        if vernis!=null:
-            vernis.albedo_color = peinture
-            vernis.emission_enabled = false
-    var texture := _texture_plaque(plaque)
-    if texture!=null:
-        for nom in ["plaque_avant","plaque_arriere"]:
-            var matiere := _copie(nom,Color.BLACK)
-            if matiere!=null:
-                matiere.albedo_texture = texture
-                matiere.emission_enabled = false
+        _vernis = _copie("peinture",Color.BLACK)
+        if _vernis!=null:
+            _vernis.emission_enabled = false
+    for nom in ["plaque_avant","plaque_arriere"]:
+        var matiere := _copie(nom,Color.BLACK)
+        if matiere!=null:
+            matiere.emission_enabled = false
+            _plaques.append(matiere)
+    regler_identite(peinture, plaque)
     regler_feux(false,false)
     return true
+
+func regler_identite(peinture: Color, plaque: String) -> void:
+    if _vernis != null:
+        _vernis.albedo_color = peinture
+    if _plaques.is_empty() or (_inscription == plaque and _plaques[0].albedo_texture != null):
+        return
+    var texture := _texture_plaque(plaque)
+    if texture != null:
+        _inscription = plaque
+        for matiere in _plaques:
+            matiere.albedo_texture = texture
 
 ## Copie propre à ce véhicule d'une matière partagée du modèle.
 func _copie(nom: String, lueur: Color) -> StandardMaterial3D:

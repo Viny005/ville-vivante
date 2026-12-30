@@ -123,7 +123,7 @@ func tester() -> void:
     for nom: String in ["car", "car_loin"]:
         var scene := preload("res://vehicule_realiste.gd").new()
         root.add_child(scene)
-        if not scene.installer(nom, Color.WHITE, "LT 204 VV"):
+        if not scene.installer(nom, Color("#09877b"), "LT 204 VV"):
             quit(1)
             return
         if not verifier_gabarit(scene, nom):
@@ -191,7 +191,7 @@ func tester() -> void:
     await process_frame
     var bus := preload("res://vehicules_loin/minibus.gd").new()
     root.add_child(bus)
-    if not bus.installer(Color.WHITE, "LT 204 VV", "barthelemy_taximan"):
+    if not bus.installer(Color("#09877b"), "LT 204 VV", "barthelemy_taximan"):
         quit(1)
         return
     bus.actif.seuil_vitre = .4

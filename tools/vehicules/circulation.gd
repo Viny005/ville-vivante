@@ -103,11 +103,22 @@ func tester_gabarits() -> bool:
             return false
     var degat: float = corps.damage.level(&"rear")
     vide.afficher_loin(true)
+    essai.reglages.flotte[0].plaque = "LT 842 VV"
+    essai.reglages.flotte[0].couleur = "#b34826"
+    var plaque_attendue: PackedByteArray = vide.proche._texture_plaque("LT 842 VV").get_image().get_data()
     var conducteur: Node3D
     for montre in [true, false, true, false]:
         visuels.drivers = montre
         visuels.glass_threshold = .55 if montre else .42
         essai.configurer(visuels)
+        for vue in [vide.proche, vide.loin]:
+            var bande: StandardMaterial3D = vue.piece("bande").get_surface_override_material(0)
+            if bande == null or not bande.albedo_color.is_equal_approx(Color("#b34826")):
+                return false
+            for face in ["plaque_avant", "plaque_arriere"]:
+                var mat: StandardMaterial3D = vue.piece(face).get_surface_override_material(0)
+                if mat.albedo_texture.get_image().get_data() != plaque_attendue:
+                    return false
         if corps.realiste != vide or vide.actif != vide.loin or collision.shape.size != volume.size:
             return false
         if conducteur == null:

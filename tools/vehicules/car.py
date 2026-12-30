@@ -29,6 +29,9 @@ def construire(chemin, loin):
 
     def volume(sections, teintes):
         def face(sommets, teinte, cible=None):
+            if teinte == VERT:
+                cible = choisir("bande", "peinture")
+                teinte = "ffffff"
             mat, centre, points, couleurs, indices, uv = cible or piece
             debut = len(points)
             for x, y, z in sommets:
@@ -119,8 +122,8 @@ def construire(chemin, loin):
             boite(0,y,-2.74,.91,.015,.02,"adb4b7")
     for z in (-2.73,2.73):
         boite(0,.47,z,1.8,.15,.12,NOIR)
-        nom = "plaque_avant" if z < 0 else "plaque_arriere"
-        piece = choisir(nom, nom)
+        # Une surface pour les deux faces.
+        piece = choisir("plaques", "plaque_avant")
         boite(0,.615,z,.48,.12,.045,"ffffff")
         piece = choisir()
 
@@ -146,6 +149,9 @@ def construire(chemin, loin):
     noms = list(dict.fromkeys(p[0] for p in pieces.values()))
     for nom in noms:
         mat = dict(name=nom, pbrMetallicRoughness=dict(metallicFactor=0))
+        if nom == "peinture":
+            mat["pbrMetallicRoughness"]["baseColorFactor"] = [
+                (v/255)**2.2 for v in bytes.fromhex(VERT)] + [1]
         if nom == "verre":
             mat.update(alphaMode="BLEND", doubleSided=True)
             mat["pbrMetallicRoughness"]["baseColorFactor"] = [1, 1, 1, .32]

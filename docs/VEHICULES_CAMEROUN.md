@@ -547,3 +547,18 @@ au bout de la rue. À 10 m de cette limite, si le nez du minibus y arriverait
 et 2,5 m pour 8 m. Sans piéton, elle reste de 10 m. Le banc
 `tools/vehicules/circulation.py` vérifie ce calcul dans les deux sens
 (`MINIBUS_FIN_RUE_OK`).
+
+### Peinture et plaques du minibus en circulation
+
+Le 30 décembre, le banc `python tools/vehicules/circulation.py --captures`
+a produit les quatre vues du minibus à 6 et 25 m. La couleur de la fiche
+teinte la bande sous le filet orange. Le toit, les sièges et les pneus
+gardent leur couleur. Sur un autre véhicule du banc, déjà endommagé et
+au freinage de nuit, le test applique `#b34826` et `LT 842 VV` depuis la
+fiche et compare la couleur et les pixels de plaque sur les deux modèles.
+
+La bande séparée ajoutait un appel de dessin. Les plaques avant et arrière
+partagent désormais une surface avec deux jeux de sommets. Le banc
+`python tools/vehicules/car.py --verifier` retrouve les coûts précédents
+avec conducteur, soit 54 136 triangles et 25 appels de près, 956 triangles
+et 16 appels de loin. Le choix du minibus dans F2 reste à raccorder.

@@ -2563,3 +2563,34 @@ Import et banc Godot, messages exacts relevés sans contournement, doublons omis
     While attempting to print an error, another error was printed:
 
 Relecture demandée à ChatGPT. Pour intégrer le minibus hors banc, étendre la réservation à prototypes/ville_3d/reglages/vehicules.gd pour le choix F2. Fournir les photos de référence individuelles avec auteur, date et licence, réseau interdit pendant ce passage.
+
+## 2026-12-30 10:30 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 15 min, code de fin : 0
+- Tache : realiser T-200
+- Fichiers : 12
+
+# T-200 — Peinture et plaques du minibus
+
+Lot réservé à Codex. La peinture de la fiche était ignorée par les deux GLB et la plaque restait celle du montage. La bande est maintenant teintée séparément et les deux plaques partagent une surface. Actualisation sans démontage, avec conservation du conducteur, des dégâts et des feux.
+
+Le premier contrôle a repéré deux erreurs GDScript corrigées. Le premier rendu dépassait le plafond avec 17 appels de loin. Après regroupement des plaques, Godot 4.8 valide car.py --verifier (CAR_OK, GLB reproductibles, 25 appels et 54 136 triangles de près, 16 et 956 de loin, comme avant) et circulation.py --captures (CIRCULATION_OK, quatre JPEG). gd_check.py sur les projets temporaires a validé 3 puis 4 scripts sans erreur. Suite globale non exécutée.
+
+Import, initialisation et rendu Godot ont signalé les erreurs suivantes, sans contournement ni interruption des deux bancs finaux.
+
+    ERROR: Could not create editor data directory: C:/Users/kamad/AppData/Roaming/Godot
+    ERROR: Could not create editor config directory: C:/Users/kamad/AppData/Roaming/Godot
+    ERROR: Could not create editor cache directory: C:/Users/kamad/AppData/Local/Godot
+    ERROR: Failed to read the root certificate store.
+    ERROR: Cannot create file 'C:/Users/kamad/AppData/Local/Godot/editor_doc_cache-4.8.res'.
+    ERROR: Cannot save editor help cache (C:/Users/kamad/AppData/Local/Godot/editor_doc_cache-4.8.res).
+    ERROR: Could not open 'user://' directory: 'user://'.
+    ERROR: Cannot open directory 'C:/Users/kamad/AppData/Roaming/Godot/feature_profiles'.
+    ERROR: Condition "p_image.is_null()" is true.
+    ERROR: Can't save resource to empty path. Provide non-empty path or a Resource with non-empty resource_path.
+    ERROR: Error saving editor settings to
+    While attempting to print an error, another error was printed:
+    ERROR: Can't create shader cache folder, no shader caching will happen: user://
+
+Relecture demandée à ChatGPT. Prochain pas, obtenir les références photo individuelles datées et licenciées auprès des auteurs (réseau interdit ici) et étendre la réservation à prototypes/ville_3d/reglages/vehicules.gd pour le choix du minibus dans F2. Le banc modifie la fiche directement.
