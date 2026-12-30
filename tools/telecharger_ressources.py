@@ -34,15 +34,21 @@ def ouvrir(url: str) -> bytes:
 
 
 def choisir(fichiers: dict, genre: str, resolution: str) -> list[tuple[str, dict]]:
-    """Retourne [(chemin relatif, description)] pour une ressource."""
+    """Retourne [(chemin relatif, description)] pour une ressource.
+
+    >>> choisir({"Diffuse": {"1k": {"jpg": {"url": "a.jpg"}}}}, "texture", "2k")
+    Traceback (most recent call last):
+    ...
+    ValueError: carte de couleur absente en 2k (Diffuse jpg)
+    """
     if genre == "texture":
         choix = []
         for carte, extension in CARTES.items():
             description = fichiers.get(carte, {}).get(resolution, {}).get(extension)
             if description:
                 choix.append((Path(description["url"]).name, description))
-        if "Diffuse" not in fichiers:
-            raise ValueError("carte de couleur absente")
+            elif carte == "Diffuse":
+                raise ValueError(f"carte de couleur absente en {resolution} (Diffuse {extension})")
         return choix
     if genre == "hdri":
         description = fichiers["hdri"][resolution]["hdr"]
@@ -68,6 +74,15 @@ def conforme(contenu: bytes, description: dict) -> bool:
 
 
 def telecharger(article: dict, sortie: Path, lire=ouvrir) -> dict:
+    """Contrôle toutes les destinations avant de récupérer les fichiers.
+
+    >>> modele = {"url": "a.gltf", "include": {"textures/../a.gltf": {}}}
+    >>> reponse = json.dumps({"gltf": {"2k": {"gltf": modele}}})
+    >>> telecharger({"id": "a", "genre": "modele"}, Path.cwd(), lambda url: reponse)
+    Traceback (most recent call last):
+    ...
+    ValueError: chemin en double : textures/../a.gltf
+    """
     identifiant, genre = article["id"], article["genre"]
     resolution = article.get("resolution", "2k")
     if resolution not in RESOLUTIONS:
@@ -76,9 +91,15 @@ def telecharger(article: dict, sortie: Path, lire=ouvrir) -> dict:
         raise ValueError(f"identifiant refusé : {identifiant}")
     fichiers = json.loads(lire(f"{API}/files/{identifiant}"))
     dossier = sortie / genre / identifiant
-    inscrits = []
+    destinations = {}
     for relatif, description in choisir(fichiers, genre, resolution):
         cible = destination_sure(dossier, relatif)
+        if cible in destinations:
+            raise ValueError(f"chemin en double : {relatif}")
+        destinations[cible] = (relatif, description)
+
+    inscrits = []
+    for cible, (relatif, description) in destinations.items():
         if cible.exists() and conforme(cible.read_bytes(), description):
             contenu = cible.read_bytes()
         else:
@@ -107,13 +128,21 @@ def lire_registre() -> dict:
 def verifier(sortie: Path) -> list[str]:
     """Signale tout fichier manquant, modifié ou non inscrit."""
     problemes, connus = [], set()
+    telecharges = set()
     for ressource in lire_registre()["ressources"]:
         if not ressource.get("licence"):
             problemes.append(f"licence absente : {ressource.get('id')}")
-        base = RACINE if ressource.get("dans_le_depot") else sortie
+        # Un son mixé du dépôt peut créditer plusieurs sources sur des fiches distinctes.
+        dans_depot = ressource.get("dans_le_depot")
+        base = RACINE if dans_depot else sortie
+        destinations = set() if dans_depot else telecharges
         for fichier in ressource.get("fichiers", []):
             chemin = base / fichier["chemin"]
-            connus.add(chemin.resolve())
+            cible = chemin.resolve()
+            if cible in destinations:
+                problemes.append(f"chemin en double : {fichier['chemin']}")
+            destinations.add(cible)
+            connus.add(cible)
             if not chemin.exists():
                 etat = "absent" if ressource.get("dans_le_depot") else "à télécharger"
                 problemes.append(f"{etat} : {fichier['chemin']}")

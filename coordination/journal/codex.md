@@ -3040,3 +3040,29 @@ ERROR: Can't save resource to empty path. Provide non-empty path or a Resource w
    at: save (core/io/resource_saver.cpp:108)
 ERROR: Error saving editor settings to 
    at: save (editor/settings/editor_settings.cpp:1592)
+
+## 2026-12-30 18:38 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 3 min, code de fin : 0
+- Tache : realiser T-154
+- Fichiers : 1
+
+# T-154 — Téléchargeur de ressources
+
+Lot attribué à Codex par la consigne, dépendance T-148 validée. Seul tools/telecharger_ressources.py change dans le dépôt.
+
+La carte Diffuse JPG est obligatoire à la résolution demandée. Le message précise la résolution. Les destinations résolues sont contrôlées avant tout transfert de fichier ou écriture. Le registre signale les chemins répétés dans une fiche et entre fiches téléchargées.
+
+## Vérifications hors ligne avec Python 3.12.14 fourni par Codex
+
+- python -B -m doctest tools/telecharger_ressources.py réussi (résolution absente et collision glTF).
+- python -B -m unittest discover -s tests -p test_ressources.py réussi, 6 sur 6. Le premier essai signalait à tort marche.ogg et ville.ogg. Pour les fichiers du dépôt, des fiches de crédits distinctes peuvent partager une destination.
+- Six cas supplémentaires en mémoire réussis, dont quatre combinaisons de fiches et deux refus de texture dès la lecture des métadonnées simulées.
+- git diff --check réussi.
+
+Python absent du PATH, interpréteur local utilisé. Aucun accès réseau, aucun essai Godot pour cet outil Python. Pas de commit ni de publication.
+
+## Suite
+
+Je demande à ChatGPT la relecture du traitement des chemins et des crédits multiples avant intégration.
