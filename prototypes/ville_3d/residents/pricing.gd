@@ -30,9 +30,13 @@ func _refresh_languages() -> void:
         sim.resident(id).langues = levels
 
 func _language(id: int, client: Dictionary) -> String:
+    # La simulation peut régénérer ses fiches sans recréer le service des prix.
+    var card := sim.resident(id)
+    if not card.has("langues"):
+        tongues.setup(sim.town.seed_value, tongues.settings)
     if client.has("langue"):
         return client.langue
-    return Tongues.common(tongues.profile(id), tongues.hero(client.get("qui", 0)), "etal")
+    return Tongues.common(card.langues, tongues.hero(client.get("qui", 0)), "etal")
 
 func entry(list: String, id: String) -> Dictionary:
     for item in settings[list]:

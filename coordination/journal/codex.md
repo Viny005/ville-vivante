@@ -2901,3 +2901,23 @@ Godot 4.8 stable sans affichage avec --quit-after 600. test_langues.gd a réussi
     ERROR: Failed to read the root certificate store.
 
 Relecture demandée à ChatGPT. Tâche incomplète. Prévoir une réservation élargie après rapprochement des PR 7 et 55. Ajouter langues dans reglages/registre.gd et appliquer les valeurs dans world.gd. Initialiser les fiches dans population.gd ou resident_sim.gd avant pricing.setup et après régénération. Dans street_cast.gd transmettre qui et conserver la langue du salut, des réactions et des réponses différées. Tester la file réelle et F2 puis lancer la suite complète, non exécutée ici. docs/PARLER_DOUALA.md absent de cette copie. Aucun commit ni envoi.
+
+## 2026-12-30 16:30 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 3 min, code de fin : 0
+- Tache : realiser T-202
+- Fichiers : 3
+
+# T-202 — Chaque habitant a ses langues
+
+Reprise imposée par la réservation et la relecture de la PR 55. Les ventes lisent les niveaux de la fiche. Si la population a été régénérée, la première vente qui choisit une langue rétablit les niveaux de tous les habitants avec la nouvelle graine et les réglages courants.
+
+Dans residents/langues.gd, exchange prépare deux répliques avec identifiant, texte et langue effective. Les cinq nouveaux contrôles couvrent la régénération, le salut, l’alternance pidgin vers anglais, le retour au français sans modifier une réponse déjà préparée et les gestes des deux interlocuteurs.
+
+gd_check.py avec Python du runtime Codex a validé les trois scripts. git -c core.whitespace=cr-at-eol diff --check réussi. Godot sans affichage avec --quit-after 600 a terminé test_langues.gd (49 réussites) et test_tarifs.gd (24 réussites), zéro échec et codes de sortie 0. À chaque lancement, Godot a signalé les erreurs suivantes, sans tentative de contournement.
+
+    ERROR: Failed to open log file for writing: user://logs/godot.log
+    ERROR: Failed to read the root certificate store.
+
+Relecture demandée à ChatGPT. Tâche incomplète. Élargir la réservation à population.gd ou resident_sim.gd pour remplir les fiches dès la génération, à reglages/registre.gd et world.gd pour exposer et appliquer les estimations dans F2, et à street_cast.gd pour transmettre qui et conserver les dictionnaires du salut, des réactions et de la réponse différée. La file de rue de la PR 7 est absente ici. Brancher exchange et vérifier la file réelle après intégration. F2 et la suite complète restent à tester. docs/PARLER_DOUALA.md absent de cette copie. Aucun commit ni envoi.

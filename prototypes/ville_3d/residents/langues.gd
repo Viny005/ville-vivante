@@ -83,6 +83,18 @@ func reply_language(language: String, speaker: Dictionary, listener: Dictionary,
                 return other
     return language
 
+## Deux paroles de vie de rue. La seconde peut être mise en attente telle quelle.
+## Une traduction manquante ne change pas la langue commune de l'échange.
+func exchange(scene: Dictionary, speaker: Dictionary, listener: Dictionary, chance: float) -> Array[Dictionary]:
+    var language := common(speaker.langues, listener.langues, "amis")
+    var reply := reply_language(language, listener.langues, speaker.langues, chance)
+    var key := "paroles/"+str(scene.id)
+    var first := render(key+"_1", scene.ligne_1, language, {"prenom":listener.prenom})
+    var second := render(key+"_2", scene.ligne_2, reply, {"prenom":speaker.prenom})
+    first.id = speaker.id
+    second.id = listener.id
+    return [first, second]
+
 func translated(key: String, french: String, language: String) -> String:
     var text := str(_lines.get(key, {}).get(language, ""))
     return french if text.strip_edges().is_empty() else text

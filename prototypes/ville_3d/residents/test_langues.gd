@@ -16,6 +16,7 @@ func _initialize() -> void:
     settings()
     profiles()
     records()
+    exchanges()
     hero_languages()
     shared()
     lines()
@@ -73,6 +74,42 @@ func profiles() -> void:
         item.part = 1.0 if item.id == "pidgin" else 0.0
     again.setup(2712, values)
     check(range(300).all(func(id): return again.profile(id).id == "pidgin"), "une part réglée à zéro fait disparaître le profil")
+
+func exchanges() -> void:
+    var sim := Sim.new()
+    sim.setup(60, 99)
+    var pricing := Pricing.new()
+    pricing.setup(sim)
+    var languages := pricing.tongues
+    var values := Settings.defaults()
+    values.alternance = 1.0
+    for item in values.profils:
+        item.part = 1.0 if item.id == "anglais_pidgin" else 0.0
+    languages.setup(99, values)
+    sim.setup(70, 42)
+    var sale := pricing.open_haggle("tomate", 3, "akwa", 600)
+    var a := sim.resident(3)
+    var b := sim.resident(69)
+    check(languages.seed_value == 42 and b.has("langues") and sale.langue == "pidgin",
+        "la première vente après régénération actualise toutes les fiches")
+    var scene := {"id":"salut", "ligne_1":"Bonjour {prenom} !", "ligne_2":"Ça va ?"}
+    var pair := languages.exchange(scene, a, b, 0.5)
+    check(pair[0].id == 3 and pair[0].langue == "pidgin" and b.prenom in pair[0].replique,
+        "le salut conserve le locuteur et nomme son interlocuteur")
+    var pending := pair[1]
+    check(pending.id == 69 and pending.langue == "anglais", "la réponse conserve sa propre langue")
+    for item in values.paroles:
+        if item.id == "salut_2":
+            item.anglais = " "
+    languages.setup(42, values)
+    pair = languages.exchange(scene, a, b, 0.5)
+    check(pair[1].langue == "francais" and pair[1].replique == scene.ligne_2 and pending.langue == "anglais",
+        "une traduction vide ne modifie pas la réponse déjà préparée")
+    a.langues = person("bien", "non", "non", "non")
+    b.langues = person("non", "bien", "non", "non")
+    pair = languages.exchange(scene, a, b, 0.0)
+    check(pair.all(func(line): return line.langue == "" and line.replique == values.gestes),
+        "sans langue commune, chacun répond par gestes")
 
 func hero_languages() -> void:
     var sim := Sim.new()
