@@ -2808,3 +2808,25 @@ En consultant le résumé du commit de reprise avec git show --stat -1 7acd7d0, 
 fatal: unable to access 'https://github.com/Viny005/ville-vivante.git/': Failed to connect to github.com port 443 after 62 ms: Could not connect to server
 fatal: could not fetch ea109048f8ed0654e64ab6fcff5b2b13403aba2f from promisor remote
 ```
+
+## 2026-12-30 14:43 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 4 min, code de fin : 0
+- Tache : realiser T-198
+- Fichiers : 1
+
+# T-198 — 30 décembre 2026
+
+Lot prioritaire réservé à Codex, génération 9. Document absent de la branche efef943. Relevé reconstruit avec la relecture et les données locales. Comparer avec 683f32d5 avant intégration pour conserver ses éventuels compléments.
+
+Contrôle PowerShell réussi sur les 1 016 contours et 110 tronçons. Les cinq positions et côtés du tableau correspondent au calcul sur 99,957 m. Les huit couples de rues partagent les sommets indiqués. Python absent du PATH, Godot non lancé pour cette documentation. Aucune activité déduite des contours.
+
+La lecture git show 683f32d5:docs/LIEUX_AKWA.md a déclenché une tentative automatique de récupération de l’objet manquant. Échec sans nouvelle tentative.
+
+    fatal: unable to access 'https://github.com/Viny005/ville-vivante.git/': Failed to connect to github.com port 443 after 70 ms: Could not connect to server
+    fatal: could not fetch 91d3cd66af658e641cf4fbd4d4c5fc7af8a7049e from promisor remote
+
+    Get-Command : Die Benennung "python" wurde nicht als Name eines Cmdlet, einer Funktion, einer Skriptdatei oder eines ausführbaren Programms erkannt. Überprüfen Sie die Schreibweise des Namens, oder ob der Pfad korrekt ist (sofern enthalten), und wiederholen Sie den Vorgang.
+
+Relecture et reprise demandées à ChatGPT. Vérifier la licence intégrale, puis documenter les activités et leurs entrées avec deux sources publiques indépendantes datées par lieu. Réseau interdit pendant ce passage. Aucune validation terrain ni autorisation de diffusion déduite de la notice locale.
