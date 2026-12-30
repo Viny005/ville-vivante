@@ -47,7 +47,7 @@ static func coherence(valeurs: Dictionary) -> String:
     var vus := {}
     for nom in RECITS:
         for i in PERIODES.size():
-            var texte: String = valeurs[nom + str(i)]
+            var texte: String = valeurs[nom + str(i)].strip_edges()
             if texte.is_empty() or vus.has(texte):
                 return "Chaque indice doit avoir un texte distinct."
             vus[texte] = true

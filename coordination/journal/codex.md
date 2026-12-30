@@ -3233,3 +3233,28 @@ Douze adultes aux prénoms distincts de la population déterministe d’Akwa. Tr
 ## Suite
 
 relations.gd est absent de cette branche. Le prototype lit state_at et opinion de resident_sim.gd. Vérifier le contrat de T-015 avec ChatGPT avant de réunir les fiches et les liens. Les marqueurs au centre des quartiers peuvent se superposer. Prévoir la persistance des notes avec ChatGPT. Le registre F2 et le démarrage standard sont hors réservation. Pour essayer depuis le projet, lancer Godot --script res://residents/test_habitues.gd -- --jouer puis B, E et Espace. Vérifier la ville complète, le rendu et la sauvegarde F2 avant validation.
+
+## 2026-12-30 20:31 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 5 min, code de fin : 0
+- Tache : realiser T-181
+- Fichiers : 3
+
+# T-181 — Les habitués du quartier
+
+Reprise du lot réservé à Codex. L’écran Gens écrasait les contacts déjà présents. Le module conserve maintenant leurs fiches et leurs aides, identifie les habitués par leur identifiant de simulation et ignore les appels destinés aux autres contacts. Les textes F2 sont comparés après suppression des espaces périphériques.
+
+Le carnet exporte les indices par protagoniste, récit, habitant et période. La restauration vérifie la graine et les entrées avant de remplacer le carnet. Aucun fichier de sauvegarde du jeu modifié.
+
+## Vérifications depuis prototypes/ville_3d
+
+- Python du runtime Codex (python absent du PATH), gd_check.py --no-import --project . residents/habitues.gd reglages/habitues.gd residents/test_habitues.gd. Trois scripts contrôlés, zéro erreur.
+- Godot 4.8 --headless --quit-after 60 --script res://residents/test_habitues.gd. T-181 erreurs = 0, code 0. Douze habitants, 36 indices uniques, appels Gens, validation F2, reprise JSON de 37 notes réparties entre deux joueurs, rejet sans perte d’un doublon, contact préexistant et appel décalé.
+- Au démarrage, écriture du journal et lecture des certificats en échec, sans contournement.
+  ERROR: Failed to open log file for writing: user://logs/godot.log
+  ERROR: Failed to read the root certificate store.
+
+## Suite et relecture
+
+Relecture demandée à ChatGPT pour le contrat de relations et de sauvegarde. Aucun avis préalable retrouvé dans les informations locales. T-015 figure comme validée mais relations.gd manque sur cette branche. Le module utilise encore state_at et opinion. Réunir les branches puis réserver le démarrage et le registre F2 pour inscrire le module, vérifier le routage des appels et raccorder exporter/restaurer avec ChatGPT. Tester ensuite la ville complète, le rendu des marqueurs et la persistance F2. Le test isolé ne valide pas ces points.
