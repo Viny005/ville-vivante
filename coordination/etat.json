@@ -1,5 +1,5 @@
 {
-  "version": 969,
+  "version": 970,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -4821,8 +4821,9 @@
       ],
       "porteur": "codex",
       "branche": "codex/qualite-integration",
-      "expire": "2026-12-30T18:00:27Z",
-      "vu": "2026-12-30T16:30:27Z"
+      "expire": "2026-12-30T18:11:54Z",
+      "vu": "2026-12-30T16:41:54Z",
+      "reprise": "commit db8e04be5cdf4421c8e34bb20bd49f9d4103db4b, suite dans le journal"
     },
     "T-210": {
       "titre": "Sons différents selon la zone et la ville",
