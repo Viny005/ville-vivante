@@ -1,5 +1,5 @@
 {
-  "version": 936,
+  "version": 937,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -4408,7 +4408,7 @@
       "titre": "Véhicules fidèles à ceux qui roulent à Douala",
       "domaine": "vehicules",
       "priorite": 1,
-      "etat": "RESERVEE",
+      "etat": "PRETE",
       "fichiers": [
         "prototypes/ville_3d/modeles/vehicules/",
         "prototypes/ville_3d/vehicule_realiste.gd",
@@ -4427,8 +4427,7 @@
       "criteres": "Demande directe de Merveil. Silhouettes de berline et monospace compacts japonais, motos 125, cars, d'après des photos datées et sous licence notée. Ni logo, ni nom, ni copie d'un modèle existant : dessin original. Plaques, dégâts, occupants, lumières et modèles éloignés conservés. Appels de dessin et triangles comparés avant et après. Vraies captures du moteur. [Essai GitHub Godot 4.8 complet, verifier-ville.sh : réussi sur le commit bfedfbf1f0b80a9df59ed1e089862ed3ca4a5943, 0 échec, PR 59.]",
       "issue": null,
       "propose_par": "claude",
-      "generation": 3,
-      "pour": "claude",
+      "generation": 4,
       "precisions": [
         {
           "par": "claude",
@@ -4469,18 +4468,28 @@
       ],
       "branche": "codex/qualite-integration",
       "vu": "2026-12-30T10:06:36Z",
-      "reprise": "commit dfeb6335d331dff5abfdc8595f6dae4aba313532, suite dans le journal",
+      "reprise": "commit 2e8eebbd8a1486a3e4fe333ec7466e90189b523c",
       "sha": "bfedfbf1f0b80a9df59ed1e089862ed3ca4a5943",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/59",
-      "dernier_porteur": "claude",
+      "dernier_porteur": "codex",
       "revue_passee": {
         "par": "codex",
         "sha": "bfedfbf1f0b80a9df59ed1e089862ed3ca4a5943",
         "accepte": false,
         "lien": "https://github.com/Viny005/ville-vivante/commit/305862b7ec942d5fc2d6dd9976559083d6f8ef0c"
       },
-      "porteur": "codex",
-      "expire": "2026-12-30T11:36:36Z"
+      "ecartes": [
+        "codex"
+      ],
+      "transferts": [
+        {
+          "de": "codex",
+          "vers": "antigravity",
+          "raison": "références photographiques individuelles absentes, recherche en réseau interdite ici, relais à ChatGPT",
+          "le": "2026-12-30T10:35:57Z"
+        }
+      ],
+      "pour": "antigravity"
     },
     "T-201": {
       "titre": "Musique libre dans le jeu : makossa, bikutsi, afrobeat",
