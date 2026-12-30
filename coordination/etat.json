@@ -1,5 +1,5 @@
 {
-  "version": 1007,
+  "version": 1008,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -2157,7 +2157,7 @@
       "titre": "Registre des réglages F2 lu depuis son dossier",
       "domaine": "interface",
       "priorite": 2,
-      "etat": "RESERVEE",
+      "etat": "PRETE",
       "fichiers": [
         "prototypes/ville_3d/reglages/registre.gd"
       ],
@@ -2167,9 +2167,10 @@
       "criteres": "Tous les modules retrouvés sans liste à tenir, suite complète réussie",
       "issue": null,
       "propose_par": "claude-fabrice",
-      "generation": 1,
+      "generation": 2,
       "ecartes": [
-        "claude-fabrice"
+        "claude-fabrice",
+        "codex"
       ],
       "transferts": [
         {
@@ -2183,10 +2184,11 @@
       "contributeurs": [
         "codex"
       ],
-      "porteur": "codex",
       "branche": "codex/qualite-integration",
-      "expire": "2026-12-31T00:30:30Z",
-      "vu": "2026-12-30T23:00:30Z"
+      "vu": "2026-12-30T23:00:30Z",
+      "blocage": "suite arrêtée sur les empreintes WaterBottle, échec à l’ouverture F2 et délais Godot dépassés",
+      "reprise": "commit b31da77a50b664a1d645f9ec7b81a88952681d42",
+      "dernier_porteur": "codex"
     },
     "T-144": {
       "titre": "Lanceur qui trouve seul les tests Godot",
