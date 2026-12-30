@@ -1,5 +1,5 @@
 {
-  "version": 974,
+  "version": 975,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -2156,7 +2156,7 @@
       "titre": "Lanceur qui trouve seul les tests Godot",
       "domaine": "tests",
       "priorite": 2,
-      "etat": "RESERVEE",
+      "etat": "EN_REVUE",
       "fichiers": [
         "scripts/verifier-ville.sh"
       ],
@@ -2184,8 +2184,11 @@
       ],
       "porteur": "codex",
       "branche": "codex/qualite-integration",
-      "expire": "2026-12-30T19:00:28Z",
-      "vu": "2026-12-30T17:30:28Z"
+      "vu": "2026-12-30T17:36:30Z",
+      "sha": "548af4b12f3d857d9d82f26961bc30ac583ad43d",
+      "relecture_depuis": "2026-12-30T17:36:30Z",
+      "preuve": "https://github.com/Viny005/ville-vivante/commit/548af4b12f3d857d9d82f26961bc30ac583ad43d",
+      "relecteur": "chatgpt"
     },
     "T-145": {
       "titre": "Structure du dépôt, des branches et du code",
