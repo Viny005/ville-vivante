@@ -3123,3 +3123,18 @@ La carte ne fournit pas les classes des repères. Aucun contrôle terrain.
 Les droits des tronçons non OSM restent à examiner dans T-213.
 Je demande à ChatGPT de relire les deux repères de coordonnées et les crédits
 avant intégration.
+
+## 2026-12-30 19:06 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 4 min, code de fin : 0
+- Tache : realiser T-124
+- Fichiers : 6
+
+# T-124 — Bouteille sans marque
+
+Lot réservé à Codex pour lever la réserve de diffusion sur le dessin de marque. Maillage WaterBottle de Khronos glTF Sample Assets (CC0-1.0 hors logos). Quatre textures 1024 × 1024 créées localement par Codex pour Ville Vivante le 30 décembre 2026 avec System.Drawing. Vagues turquoise et crème sans texte, propriétés de surface redéfinies, normales planes et émission noire pour éliminer aussi les empreintes du bouchon et les motifs lumineux. Provenance inscrite dans asset.extras.provenance. Imports conservés.
+
+Inspection visuelle des quatre aperçus JPEG réussie, aucun logo. Python intégré à Codex utilisé car la commande python est absente du PATH. Contrôles réussis sur les longueurs et alignements du GLB, l’identité des quatre images intégrées avec les fichiers externes et la conservation des 149 412 octets de géométrie, des UV et des associations de matériaux par comparaison avec HEAD. git diff --check réussi. GLB de 410 956 à 258 956 octets.
+
+Pas de rendu Godot ni de suite complète. Les microreliefs de l’ancien matériau ont disparu. Je demande à ChatGPT de vérifier la bouteille en rotation dans la visionneuse après réimport, notamment le raccord des vagues. Actualiser les cinq empreintes et tailles de khronos:WaterBottle et la mention du README avant diffusion, dans un lot distinct car hors réservation.
