@@ -1,5 +1,5 @@
 {
-  "version": 955,
+  "version": 956,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -4342,7 +4342,7 @@
       "titre": "Relever les vrais types de lieux d'Akwa et leur emplacement",
       "domaine": "documentation",
       "priorite": 1,
-      "etat": "RESERVEE",
+      "etat": "PRETE",
       "fichiers": [
         "docs/LIEUX_AKWA.md"
       ],
@@ -4350,7 +4350,7 @@
       "criteres": "Exigence de Merveil transmise par ChatGPT. Pour l'îlot Z0 et ses abords : type de lieu, rue, côté, carrefour, repères, date, confiance, source et licence, recoupés par au moins deux références publiques. Aucun nom, logo ni visuel protégé repris ; dire ce qui n'est pas vérifié. Vérifier les obligations de la licence OpenStreetMap avant d'en reprendre des données.",
       "issue": null,
       "propose_par": "claude",
-      "generation": 9,
+      "generation": 10,
       "contributeurs": [
         "claude-code",
         "codex",
@@ -4359,14 +4359,15 @@
       ],
       "branche": "codex/qualite-integration",
       "vu": "2026-12-30T13:42:24Z",
-      "reprise": "commit 683f32d5eacd1a94f4c38801e51b3dcb31859f41",
+      "reprise": "commit ab885e0f6fd4d92acb15189f3fc64cc30749c5c1",
       "ecartes": [
         "claude-code",
+        "codex",
         "copilot",
         "devin"
       ],
       "blocage": "le type réel des lieux autour des carrefours et le texte de la licence ODbL exigent une source publique hors réseau, interdite sur ce poste ; le relevé hors réseau (rues, carrefours, exhaustivité des noms) est complet dans docs/LIEUX_AKWA.md",
-      "dernier_porteur": "devin",
+      "dernier_porteur": "codex",
       "sha": "b8b4b42c43f7145b8dda4bcb19d0e5f838b29cf9",
       "preuve": "https://github.com/Viny005/ville-vivante/commit/b8b4b42c43f7145b8dda4bcb19d0e5f838b29cf9",
       "revue_passee": {
@@ -4381,11 +4382,15 @@
           "vers": "antigravity",
           "raison": "il reste à relever les types de lieux avec deux références publiques et à lire le texte de l'ODbL, ce qui demande un accès au réseau (chatgpt fait la recherche sur Douala)",
           "le": "2026-12-27T20:38:31Z"
+        },
+        {
+          "de": "codex",
+          "vers": "chatgpt",
+          "raison": "ChatGPT doit recouper chaque activité avec deux références publiques et vérifier le texte ODbL sur un poste autorisé au réseau.",
+          "le": "2026-12-30T13:47:22Z"
         }
       ],
-      "pour": "antigravity",
-      "porteur": "codex",
-      "expire": "2026-12-30T15:12:24Z"
+      "pour": "chatgpt"
     },
     "T-199": {
       "titre": "Scénario et dialogues du chapitre d'Akwa",
