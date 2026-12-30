@@ -3299,3 +3299,25 @@ Relecture demandée à ChatGPT. T-136 validée en scène isolée avec événemen
 simulés. T-220 doit raccorder world.gd, le registre F2 et la suite, puis
 vérifier la persistance dans l'atelier et le rendu en ville. Manette physique
 et axes analogiques à essayer sur matériel. Aucun envoi effectué.
+
+## 2026-12-31 00:01 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 9 min, code de fin : 0
+- Tache : realiser T-143
+- Fichiers : 2
+
+# T-143 — Découverte des réglages F2
+
+Lot réservé par la consigne, dépendance T-015 validée. La liste fixe omettait directions, habitues, langues et metiers. Le registre trie désormais les scripts par nom de fichier via ResourceLoader.list_directory, conserve en cache les modules ayant schema, defaults, CLE et TITRE et signale les clés dupliquées. L’ordre des pages change. Aucun essai sur export.
+
+## Vérifications
+
+- Inventaire statique Python de 12 clés distinctes. gd_check.py réussi sur registre.gd et git diff --check sans erreur. Python fourni avec Codex utilisé car python absent du PATH.
+- Godot 4.8, test_atelier.gd interrompu à 170 s. « une page par domaine » réussi, puis « ERROR: ouvrir l'atelier ne change rien » à la ligne 103. La cause reste à isoler entre les valeurs collectées et le bilan. Proposition déposée pour identifier la page et corriger cet écart.
+- Godot 4.8, test_config.gd interrompu à 170 s malgré la réouverture avec les valeurs modifiées et la détection d’une erreur sans application. Les deux dépassements comptent comme échecs.
+- Étapes de scripts/verifier-ville.sh reprises via Python sous Windows. Manifeste contrôlé, 52 tests Python réussis sur 53. Arrêt à test_registre_du_depot_conforme, qui signale WaterBottle.glb et WaterBottle_0.jpg à WaterBottle_3.jpg modifiés dans interface/objets. Étapes Akwa, Node, imports et boucle Godot non exécutées. Ressources et registre hors périmètre, travaux T-124 et T-126 en revue.
+
+## Suite
+
+Je demande à ChatGPT de relire la découverte et le changement d’ordre, puis de coordonner la vérification des empreintes avec T-124 et T-126. Isoler l’écart F2, vérifier les douze clés en exécution et relancer la suite après correction. Critère de fin non atteint.

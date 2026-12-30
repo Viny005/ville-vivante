@@ -1,16 +1,28 @@
 extends RefCounted
-## Domaines présentés dans l'atelier F2, dans l'ordre des pages. Un module
-## absent du projet est ignoré : chaque chantier peut livrer le sien.
+## Pages de l'atelier F2, triées par nom de fichier, y compris après export.
 const Schema = preload("res://reglages/schema.gd")
-const DOMAINES := ["joueur","passants","mission","secteurs","vehicules","tarifs","consequences","affichage"]
+const DOSSIER := "res://reglages/"
 static var _modules: Array = []
 
 static func modules() -> Array:
     if _modules.is_empty():
-        for domaine in DOMAINES:
-            var chemin := "res://reglages/%s.gd" % domaine
-            if ResourceLoader.exists(chemin):
-                _modules.append(load(chemin))
+        var fichiers := ResourceLoader.list_directory(DOSSIER)
+        fichiers.sort()
+        var cles := {}
+        for fichier in fichiers:
+            if not fichier.ends_with(".gd") or fichier == "registre.gd":
+                continue
+            var module := load(DOSSIER + fichier) as Script
+            if module == null or not module.has_method("schema") or not module.has_method("defaults"):
+                continue
+            var constantes := module.get_script_constant_map()
+            if not constantes.has_all(["CLE", "TITRE"]):
+                continue
+            if cles.has(module.CLE):
+                push_error("Clé F2 en double dans %s et %s" % [cles[module.CLE], fichier])
+                continue
+            cles[module.CLE] = fichier
+            _modules.append(module)
     return _modules
 
 static func defaults() -> Dictionary:
