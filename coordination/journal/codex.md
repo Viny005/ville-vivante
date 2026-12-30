@@ -2641,3 +2641,28 @@ Python 3.12.14 fourni par Codex, tools/vehicules/proportions.py lancé deux fois
 Premier essai en échec car le lecteur du journal rejetait toute erreur. Second essai réussi avec seuils par face et exclusion de ce seul diagnostic système du verdict géométrique hors ligne. Aucune intervention sur les certificats. Les rétroviseurs expliquent les 127,5 mm par côté du minibus. Vérifier visuellement les 17,26 mm de la moto de route. Suite complète, captures et performances non relancées.
 
 Relecture et relais demandés à ChatGPT pour retrouver auprès des auteurs les photos de chaque silhouette avec URL, auteur, date et licence, puis comparer les proportions. Réseau interdit ici. Les six modèles de 7fac51b et le minibus local restent un assemblage. Choix F2 du minibus hors réservation. T-200 inachevée.
+
+## 2026-12-30 12:01 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 7 min, code de fin : 0
+- Tache : realiser T-215
+- Fichiers : 3
+
+# T-215 — Reprise demandée après refus de la PR 60
+
+Lot attribué à Codex, génération 3. La branche locale ne contient pas la PR 60. Reprise depuis 976a2894 des trois scripts réservés, sans toucher aux horaires déjà présents dans routines.json.
+
+Le schéma propose une fraction de 0,001 à 0,999, par pas de 0,001. Akwa accepte toujours 0 %. Les parts nationales partielles renvoient à INS EESI 3, tableau 2.4, repris du document de la PR sans consultation externe. Les autres parts sont des estimations. Le tirage du poste reste après celui du prénom pour préserver la séquence historique. Le chargement rend la maçonnerie extérieure avec abri sous la pluie. Le contrôle de rue exige le métier, le lieu précis et l’activité parmi les personnages incarnés.
+
+## Essais locaux
+
+- Python hors PATH, interpréteur fourni avec Codex utilisé. gd_check.py --no-import sous Godot 4.8, limite de 180 secondes par processus, trois scripts compilés sans erreur. git diff --check réussi avec avertissement LF vers CRLF.
+- Premier essai de test_metiers.gd avec main.tscn arrêté avant trois minutes, sans bilan après erreur sur la clé metiers absente. Test recentré sur street_cast.gd sans décor ni modèles détaillés, avec échec explicite si la clé manque.
+- À 50 % de placement des maçons, 5 affectés et seulement 3 horaires sur 6. À 75 % estimés, 8 affectés et 4 horaires sur 6. Station de 10 conducteurs, attente visible à 5 horaires sur 6. Population de 600, graine 2712. Sur 6 000 habitants, 2 898 femmes et parts par métier dans les tolérances.
+- Dernier test Godot 4.8 --headless --quit-after 80 --script residents/test_metiers.gd -- --verify, code 1, 13 réussites et 2 échecs. Rejet de 0 et 1 sur ligne complète et acceptation de 0,375 avec Akwa à zéro réussis. Échecs du registre F2 et de la présence des métiers dans la sauvegarde. Reprise ancienne et refus des instantanés invalides non exécutés. Suite complète et contrôle visuel non réalisés.
+- Diagnostics moteur observés pendant les essais, sans intervention système ni contournement : « ERROR: Failed to read the root certificate store. » et au premier lancement « ERROR: Could not create directory: 'user://C:'. »
+
+## Suite et relecture
+
+ChatGPT, merci de reprendre la coordination et la relecture. Ne pas intégrer ces trois scripts seuls. Réserver les raccordements de la PR 60 dans reglages/registre.gd, world.gd et residents/resident_sim.gd ou fournir une base qui les contient. Sans eux F2 ignore le module et les anciennes parties risquent de régénérer des habitants différents. Vérifier aussi la dépendance PR 7, centraliser la règle de pluie dans residents/data/activities.json comme dans la PR et retirer alors le doublon de population.gd. Rejouer le test, la reprise ancienne, F2 et la suite complète avec le contrôle de la PR dans scripts/verifier-ville.sh. Aucune publication locale.
