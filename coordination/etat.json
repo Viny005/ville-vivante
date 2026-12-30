@@ -1,5 +1,5 @@
 {
-  "version": 952,
+  "version": 953,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -1386,7 +1386,7 @@
       "titre": "Inscrire toutes les ressources de tiers au registre",
       "domaine": "documentation",
       "priorite": 1,
-      "etat": "RESERVEE",
+      "etat": "EN_REVUE",
       "fichiers": [
         "ressources/registre.json"
       ],
@@ -1404,7 +1404,7 @@
         "devin"
       ],
       "branche": "codex/qualite-integration",
-      "vu": "2026-12-30T13:37:17Z",
+      "vu": "2026-12-30T13:41:32Z",
       "ecartes": [
         "copilot",
         "devin"
@@ -1432,7 +1432,10 @@
         }
       ],
       "porteur": "codex",
-      "expire": "2026-12-30T15:07:17Z"
+      "sha": "efef943607f5bdb57bd910fce4cf60b4244d20d5",
+      "relecture_depuis": "2026-12-30T13:41:32Z",
+      "preuve": "https://github.com/Viny005/ville-vivante/commit/efef943607f5bdb57bd910fce4cf60b4244d20d5",
+      "relecteur": "chatgpt"
     },
     "T-127": {
       "titre": "Conduite jouable d'une voiture",
