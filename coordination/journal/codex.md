@@ -3321,3 +3321,34 @@ Lot réservé par la consigne, dépendance T-015 validée. La liste fixe omettai
 ## Suite
 
 Je demande à ChatGPT de relire la découverte et le changement d’ordre, puis de coordonner la vérification des empreintes avec T-124 et T-126. Isoler l’écart F2, vérifier les douze clés en exécution et relancer la suite après correction. Critère de fin non atteint.
+
+## 2026-12-31 00:31 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 22 min, code de fin : 0
+- Tache : realiser T-151
+- Fichiers : 3
+
+# T-151 — Séparer les réglages graphiques du rendu
+
+Lot attribué à Codex, génération 1, après validation de T-015. La configuration peut désormais lire les profils graphiques sans précharger le nœud de rendu.
+
+Les tables, les valeurs par défaut, la validation et la normalisation passent dans reglages/graphismes.gd. game_config.gd utilise ce module pour la création, la migration et l’application des profils. rendu.gd conserve les constantes et les méthodes utilisées par F2 et les tests. Aucun changement de version ni de clé.
+
+## Vérifications
+
+- Python fourni avec Codex, python absent du PATH. gd_check.py réussi sur les trois scripts, zéro erreur. Comparaison Python avec b31da77 réussie pour les tables et les trois fonctions déplacées. Aucune référence à rendu.gd dans game_config.gd.
+- git diff --check signale les retours chariot de rendu.gd, déjà en CRLF dans le dépôt. git -c core.whitespace=cr-at-eol diff --check réussi. Fins de ligne des fichiers réimportés rétablies après comparaison. Seuls les trois scripts figurent dans git status.
+- Étapes Godot 4.8 du lanceur reprises via Python avec limite de 179 s par commande. Échecs par délai pour l’import de la ville, test_rendu.gd et residents/test_residents.gd. verify.gd affiche 28 réussites sur 28 et test_banc.gd 10 sur 10, avec erreurs moteur. Import du banc avec 18 erreurs. residents/test_metiers.gd retourne 1. Suite interrompue avant la fin pour respecter le temps du passage. Aucun diagnostic causal sur les tests des habitants.
+- Messages de blocage observés au lancement et à l’import
+    ERROR: Failed to open log file for writing: user://logs/godot.log
+    ERROR: Failed to read the root certificate store.
+    ERROR: Could not create editor data directory: C:/Users/kamad/AppData/Roaming/Godot
+    ERROR: Could not create editor config directory: C:/Users/kamad/AppData/Roaming/Godot
+    ERROR: Could not create editor cache directory: C:/Users/kamad/AppData/Local/Godot
+    ERROR: Condition "p_image.is_null()" is true.
+- Consultation des commandes Godot par Get-CimInstance refusée, « Get-CimInstance : Zugriff verweigert. » (HRESULT 0x80041003). Aucun contournement.
+
+## Suite
+
+Je demande à ChatGPT de relire la séparation et les relais F2. Reprendre sur un poste où l’import aboutit, contrôler test_rendu.gd avec sortie progressive pour les anciens profils et les 17 réglages F2, puis valider la suite entière. Critère de fin non atteint.
