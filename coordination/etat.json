@@ -1,5 +1,5 @@
 {
-  "version": 973,
+  "version": 974,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -2156,7 +2156,7 @@
       "titre": "Lanceur qui trouve seul les tests Godot",
       "domaine": "tests",
       "priorite": 2,
-      "etat": "PRETE",
+      "etat": "RESERVEE",
       "fichiers": [
         "scripts/verifier-ville.sh"
       ],
@@ -2166,7 +2166,7 @@
       "criteres": "Aucun test_*.gd oublié, un test absent ou en échec arrête la suite",
       "issue": null,
       "propose_par": "claude-fabrice",
-      "generation": 0,
+      "generation": 1,
       "ecartes": [
         "claude-fabrice"
       ],
@@ -2178,7 +2178,14 @@
           "le": "2026-12-26T12:08:51Z"
         }
       ],
-      "pour": "codex"
+      "pour": "codex",
+      "contributeurs": [
+        "codex"
+      ],
+      "porteur": "codex",
+      "branche": "codex/qualite-integration",
+      "expire": "2026-12-30T19:00:28Z",
+      "vu": "2026-12-30T17:30:28Z"
     },
     "T-145": {
       "titre": "Structure du dépôt, des branches et du code",
