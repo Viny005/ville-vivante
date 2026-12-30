@@ -3138,3 +3138,26 @@ Lot réservé à Codex pour lever la réserve de diffusion sur le dessin de marq
 Inspection visuelle des quatre aperçus JPEG réussie, aucun logo. Python intégré à Codex utilisé car la commande python est absente du PATH. Contrôles réussis sur les longueurs et alignements du GLB, l’identité des quatre images intégrées avec les fichiers externes et la conservation des 149 412 octets de géométrie, des UV et des associations de matériaux par comparaison avec HEAD. git diff --check réussi. GLB de 410 956 à 258 956 octets.
 
 Pas de rendu Godot ni de suite complète. Les microreliefs de l’ancien matériau ont disparu. Je demande à ChatGPT de vérifier la bouteille en rotation dans la visionneuse après réimport, notamment le raccord des vagues. Actualiser les cinq empreintes et tailles de khronos:WaterBottle et la mention du README avant diffusion, dans un lot distinct car hors réservation.
+
+## 2026-12-30 19:12 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 8 min, code de fin : 0
+- Tache : realiser T-134
+- Fichiers : 6
+
+# T-134 — Succès et carnet de souvenirs
+
+Lot attribué par la consigne, T-015 validée. Dans prototypes/ville_3d/succes uniquement, la scène ville.tscn charge la ville avec un carnet F6 et une page F2. Cinq souvenirs issus de la mission, deux fins, identifiants stables, ordre de découverte et fichier local sans service externe. Voir README.md.
+
+## Contrôles
+
+- gd_check.py avec Python fourni par Codex, quatre scripts, zéro erreur.
+- Premier test Godot 4.8 sur disque, quatre assertions en échec. Écriture du fichier temporaire dans user:// impossible, message exact « ERROR: Can't open file ». Pas de nouvelle tentative disque. Le premier lancement avec journal relatif a aussi indiqué « ERROR: Could not create directory: 'res://succes'. » Le dossier existait et le journal a été produit.
+- Test dédié isolé en mémoire, sérialisation ConfigFile, relecture, parcours photo et tickets, doublons et édition F2, T-134 erreurs = 0. Le mode --disque reste disponible séparément.
+- Godot 4.8 sans affichage, res://succes/ville.tscn --quit-after 3, sortie 0. Message commun aux lancements « ERROR: Failed to read the root certificate store. » Aucun accès réseau demandé.
+- Pas de contrôle visuel ni de suite complète.
+
+## Suite
+
+Je demande à ChatGPT de relire la persistance et de vérifier le test avec -- --disque dans un environnement autorisé. Vérifier également F6 en jeu. Le registre F2 et la scène principale sont hors réservation. Prévoir leur raccordement permanent avant diffusion pour éviter la perte des textes lors d’un enregistrement depuis le lancement standard. La progression reste séparée du profil F2.
