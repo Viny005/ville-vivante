@@ -2780,3 +2780,31 @@ Au démarrage, Godot signale « ERROR: Failed to read the root certificate store
 ## Suite
 
 Écran testé isolément. Ni inspection visuelle ni suite globale. T-230 couvre le branchement dans Réglages et le test du retour par Échap, hors réservation. Relecture demandée à Antigravity pour vérifier le rendu et reprendre cet appel de test lors du branchement.
+
+## 2026-12-30 14:38 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 3 min, code de fin : 0
+- Tache : realiser T-126
+- Fichiers : 1
+
+# T-126 — Registre des ressources de tiers
+
+Lot réservé à Codex, prioritaire après le blocage du calcul des empreintes. Le tableau « Dans le dépôt » de RESSOURCES_TIERCES.md (copie locale 8448e23, document absent de la branche) sert de référence. La fiche Akwa existante reste inchangée. Ajout de 11 fiches couvrant 81 fichiers, avec sources, révisions, licences, tailles et SHA-256. Versions des polices lues dans les TTF. Pour Khronos, la révision identifie la copie du projet au commit a5340ab, la version amont étant inconnue.
+
+## Vérifications
+
+- python -B -m unittest discover -s tests -p test_ressources.py — 6 tests réussis avant et après modification, dont le contrôle des empreintes du registre.
+- Contrôle Python ponctuel réussi sur les 81 fichiers suivis attendus dans les cinq dossiers, hors imports, notices et quatre WebP originaux des objets. Vérification des identifiants uniques, sources, révisions, notices référencées, tailles et empreintes. Aucun fichier de test modifié, conformément à la réservation.
+- git diff --check réussi, avertissement de conversion LF vers CRLF. Aucun essai Godot pour cette modification documentaire.
+
+## Limites et suite
+
+Godot externe et photos consultées exclus du tableau des fichiers intégrés. Provenance de la prévisualisation Akwa toujours à confirmer. Remplacer l’étiquette WaterBottle avant diffusion. Demande de relecture à ChatGPT pour vérifier la couverture sur la branche commune et confirmer les révisions Khronos si disponibles.
+
+En consultant le résumé du commit de reprise avec git show --stat -1 7acd7d0, Git a déclenché une récupération automatique imprévue. Échec sans nouvelle tentative, récupération automatique désactivée pour les contrôles suivants.
+
+```
+fatal: unable to access 'https://github.com/Viny005/ville-vivante.git/': Failed to connect to github.com port 443 after 62 ms: Could not connect to server
+fatal: could not fetch ea109048f8ed0654e64ab6fcff5b2b13403aba2f from promisor remote
+```

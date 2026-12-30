@@ -448,6 +448,592 @@
           "sha256": "71c9944f6b0e1a715da7467876fe0a2f5df085afbd0cc3c625e5e11a6eb3f859"
         }
       ]
+    },
+    {
+      "id": "overture:douala",
+      "genre": "donnees",
+      "usage": "voirie et bâtiments de la carte interactive",
+      "source": "https://docs.overturemaps.org/",
+      "revision": "2026-12-16.0",
+      "auteur": "contributeurs OpenStreetMap, Overture Maps Foundation, Google, Microsoft, TomTom",
+      "licence": "ODbL-1.0",
+      "attribution_requise": true,
+      "attribution": "© OpenStreetMap contributors, Overture Maps Foundation",
+      "licence_url": "https://docs.overturemaps.org/attribution",
+      "modifications": "Projection locale et hauteurs simulées.",
+      "date_acces": "2026-12-30",
+      "dans_le_depot": true,
+      "fichiers": [
+        {
+          "chemin": "prototypes/ville_3d/interface/carte/batiments.bin",
+          "octets": 1619892,
+          "sha256": "7455a27148d426be8dfa799dfdd7b150c80df608a6d569e69a33d65b9cfa2ab4"
+        },
+        {
+          "chemin": "prototypes/ville_3d/interface/carte/carte.json",
+          "octets": 19700,
+          "sha256": "ea451c48958093c6978e97b6f7cfdae3423b4b32e4d0a9afec51cca8b7b0b735"
+        }
+      ]
+    },
+    {
+      "id": "ville-vivante:carte-douala",
+      "genre": "image",
+      "usage": "fonds de carte",
+      "source": "https://docs.overturemaps.org/",
+      "revision": "2026-12-16.0",
+      "auteur": "Ville Vivante, selon overture:douala",
+      "licence": "Projet pour le dessin, ODbL-1.0 pour les données",
+      "attribution_requise": true,
+      "attribution": "© OpenStreetMap contributors, Overture Maps Foundation",
+      "modifications": "Dessin des fonds de carte et encodage WebP.",
+      "date_acces": "2026-12-30",
+      "dans_le_depot": true,
+      "fichiers": [
+        {
+          "chemin": "prototypes/ville_3d/interface/carte/agglomeration.webp",
+          "octets": 1023504,
+          "sha256": "44e1798a0e2b4da85adf2bd3c606ca2130a62068069701eb46d42422251f6ef5"
+        },
+        {
+          "chemin": "prototypes/ville_3d/interface/carte/akwa.webp",
+          "octets": 938110,
+          "sha256": "ab00192f3c2865589ab5f7b28a69ec8f1c9c761fd8ae98f7b9f773a2c7b6c456"
+        },
+        {
+          "chemin": "prototypes/ville_3d/interface/carte/ville.webp",
+          "octets": 1997634,
+          "sha256": "1bf33a90ea578de47b91276fcea5ac80c6b3542805f002847c4f342a1cd0f6aa"
+        }
+      ]
+    },
+    {
+      "id": "makehuman:personnages",
+      "genre": "modele",
+      "usage": "corps, vêtements, accessoires et squelettes",
+      "source": "https://www.npmjs.com/package/ara3d-data/v/1.4.0",
+      "revision": "ara3d-data 1.4.0, anny 0.6.2 (mpfb2)",
+      "auteur": "MakeHuman et contributeurs cités dans prototypes/ville_3d/modeles/LICENCES.md",
+      "licence": "CC0-1.0",
+      "attribution_requise": false,
+      "source_squelette": "https://pypi.org/project/anny/0.6.2/",
+      "modifications": "Assemblage, coiffures, recolorations et animations du projet, export GLB.",
+      "date_acces": "2026-12-30",
+      "dans_le_depot": true,
+      "fichiers": [
+        {
+          "chemin": "prototypes/ville_3d/modeles/personnages/barthelemy_taximan.glb",
+          "octets": 10924128,
+          "sha256": "3eef2e77011f50a6ce5956c81d47fd822a3a931980b95097f6d82f8e7aac7671"
+        },
+        {
+          "chemin": "prototypes/ville_3d/modeles/personnages/eboa_notable.glb",
+          "octets": 10477760,
+          "sha256": "8bf25593f720d36a415c95bd010a2510d1f54a73d572e0750f809376c606adf4"
+        },
+        {
+          "chemin": "prototypes/ville_3d/modeles/personnages/idriss.glb",
+          "octets": 9883688,
+          "sha256": "a7d1878b542b3ffde16a50eb6514da52c97a2e226f3070655eda10657709ef1f"
+        },
+        {
+          "chemin": "prototypes/ville_3d/modeles/personnages/junior_ecolier.glb",
+          "octets": 7717804,
+          "sha256": "a3aa33caaf7e9756092d2c369700a93729d645de84b983fa3b1763bc82c2136a"
+        },
+        {
+          "chemin": "prototypes/ville_3d/modeles/personnages/maya.glb",
+          "octets": 7915772,
+          "sha256": "6a4c590e14cc19d7a6f2758d181edb8e7a5cfd747f0e19ef93ee8d9b525c4994"
+        },
+        {
+          "chemin": "prototypes/ville_3d/modeles/personnages/nadia.glb",
+          "octets": 7097664,
+          "sha256": "6b74b7bd28671c2bb049884691483bf7f645091590a4c5aefc6f30173e4ef3b7"
+        },
+        {
+          "chemin": "prototypes/ville_3d/modeles/personnages/ngo_vendeuse.glb",
+          "octets": 8578360,
+          "sha256": "5596b584552352a2cb7000e9a28538e09b22e92dd6fec18186a910effe9ea6a8"
+        },
+        {
+          "chemin": "prototypes/ville_3d/modeles/personnages/passant_armand.glb",
+          "octets": 10113724,
+          "sha256": "2ee9d302e71d30ac0f32b5694e6c6048a92062efb781e0f1c1cb5f961755a84c"
+        },
+        {
+          "chemin": "prototypes/ville_3d/modeles/personnages/passant_joel.glb",
+          "octets": 7623964,
+          "sha256": "a6c542113bee5123d1676966e3dcfd566bdd1952540077ad56eebc395f0f8c91"
+        },
+        {
+          "chemin": "prototypes/ville_3d/modeles/personnages/passante_claudine.glb",
+          "octets": 8344640,
+          "sha256": "3f7cec7129f39946ba45fa0b19ad45adfb7b2d9cba8627d78fc63a0903867d7c"
+        },
+        {
+          "chemin": "prototypes/ville_3d/modeles/personnages/passante_estelle.glb",
+          "octets": 7245456,
+          "sha256": "1c25f6c19c5f39597456f771baebed44bede3a105ce03e14bed7ade5fd0846ef"
+        },
+        {
+          "chemin": "prototypes/ville_3d/modeles/personnages/passante_nadine.glb",
+          "octets": 8569524,
+          "sha256": "c30341dda0560c5dd2fcbdd29b0fd7fba3fb63b462ecf038093bce5c864b6005"
+        },
+        {
+          "chemin": "prototypes/ville_3d/modeles/personnages/passante_sandrine.glb",
+          "octets": 7893032,
+          "sha256": "025460c2b5cfa0129a5f3d38de45b8ac7eeaef06ff8e90b2bf1492b7375910da"
+        },
+        {
+          "chemin": "prototypes/ville_3d/modeles/personnages/rodrigue_bendskineur.glb",
+          "octets": 7588632,
+          "sha256": "2eb2ea1ad6bd5a97e75369fc9d6afe5c934b5825b37eace16c7e91a5f5851364"
+        },
+        {
+          "chemin": "prototypes/ville_3d/modeles/personnages/tchoumi_affaires.glb",
+          "octets": 7835188,
+          "sha256": "2c86c674c641fcda82f5e9803759969a509ecf3b4bcdc3ab0abaf3fba3b6f596"
+        }
+      ]
+    },
+    {
+      "id": "khronos:Avocado",
+      "genre": "modele",
+      "usage": "Avocado dans la visionneuse",
+      "source": "https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/Avocado",
+      "revision": "copie locale a5340abbe44c5fac1f11c99baf3f90d265ad188e",
+      "auteur": "Khronos glTF Sample Assets",
+      "licence": "CC0-1.0",
+      "attribution_requise": false,
+      "restrictions": "Logos et marques exclus.",
+      "modifications": "Textures réduites à 1024 px.",
+      "date_acces": "2026-12-30",
+      "dans_le_depot": true,
+      "fichiers": [
+        {
+          "chemin": "prototypes/ville_3d/interface/objets/Avocado.glb",
+          "octets": 224480,
+          "sha256": "5465d7b7eaa5c75b34b191bed50a49eea4b54cbfa82d674c6201f515674fa717"
+        },
+        {
+          "chemin": "prototypes/ville_3d/interface/objets/Avocado_0.jpg",
+          "octets": 84006,
+          "sha256": "fec505729fa17fe375ebb1b1313f497ea65b60948b6232c9e23d25fc6e85fa9e"
+        },
+        {
+          "chemin": "prototypes/ville_3d/interface/objets/Avocado_1.jpg",
+          "octets": 21114,
+          "sha256": "5dba801f6d9d0d274fc2264cb9ae26fa6a4478ca02130c135eea25dc56bc59d6"
+        },
+        {
+          "chemin": "prototypes/ville_3d/interface/objets/Avocado_2.jpg",
+          "octets": 94060,
+          "sha256": "f46c652a2a9a3817bbf687745c6d45756e939cade8b07018f5b34e1e0d3d5544"
+        }
+      ]
+    },
+    {
+      "id": "khronos:BarramundiFish",
+      "genre": "modele",
+      "usage": "BarramundiFish dans la visionneuse",
+      "source": "https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/BarramundiFish",
+      "revision": "copie locale a5340abbe44c5fac1f11c99baf3f90d265ad188e",
+      "auteur": "Khronos glTF Sample Assets",
+      "licence": "CC0-1.0",
+      "attribution_requise": false,
+      "restrictions": "Logos et marques exclus.",
+      "modifications": "Textures réduites à 1024 px.",
+      "date_acces": "2026-12-30",
+      "dans_le_depot": true,
+      "fichiers": [
+        {
+          "chemin": "prototypes/ville_3d/interface/objets/BarramundiFish.glb",
+          "octets": 667008,
+          "sha256": "cb2d362afe3b4f783eb207fcbe6921b1c0c5a7dee9e31aa0043f6d0a2bda1ee5"
+        },
+        {
+          "chemin": "prototypes/ville_3d/interface/objets/BarramundiFish_0.jpg",
+          "octets": 190425,
+          "sha256": "b6fed46793e0e1856479b1aea4a607882f9c8580c515713628a0143168a1b2d8"
+        },
+        {
+          "chemin": "prototypes/ville_3d/interface/objets/BarramundiFish_1.jpg",
+          "octets": 202477,
+          "sha256": "5e82262b0d484e707459244cc54fe923230b053e803be8d000ebc422092d12dc"
+        },
+        {
+          "chemin": "prototypes/ville_3d/interface/objets/BarramundiFish_2.jpg",
+          "octets": 144092,
+          "sha256": "e064d8d76225ffa42b81b3ad4c58e943aab0a0577cffe37fc8605cfb85534b52"
+        }
+      ]
+    },
+    {
+      "id": "khronos:BoomBox",
+      "genre": "modele",
+      "usage": "BoomBox dans la visionneuse",
+      "source": "https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/BoomBox",
+      "revision": "copie locale a5340abbe44c5fac1f11c99baf3f90d265ad188e",
+      "auteur": "Khronos glTF Sample Assets",
+      "licence": "CC0-1.0",
+      "attribution_requise": false,
+      "restrictions": "Logos et marques exclus.",
+      "modifications": "Textures réduites à 1024 px.",
+      "date_acces": "2026-12-30",
+      "dans_le_depot": true,
+      "fichiers": [
+        {
+          "chemin": "prototypes/ville_3d/interface/objets/BoomBox.glb",
+          "octets": 544712,
+          "sha256": "f875df0ba856a8255e9f91b469b1b37e831a3b9e1f2465cdfc58500808e0b7b4"
+        },
+        {
+          "chemin": "prototypes/ville_3d/interface/objets/BoomBox_0.jpg",
+          "octets": 109338,
+          "sha256": "71549cc1c057f16c1b9f776e6ad22123f025edfcc20318b87317a5c4353c8372"
+        },
+        {
+          "chemin": "prototypes/ville_3d/interface/objets/BoomBox_1.jpg",
+          "octets": 142130,
+          "sha256": "d3fb46f89edd490cf8efd4ba572bcc45a856cf138c938957c48b41ea7db8b149"
+        },
+        {
+          "chemin": "prototypes/ville_3d/interface/objets/BoomBox_2.jpg",
+          "octets": 63993,
+          "sha256": "eff1431962dd4b3011ba21d24397de27488166573946bf572060e238f0a86a60"
+        },
+        {
+          "chemin": "prototypes/ville_3d/interface/objets/BoomBox_3.jpg",
+          "octets": 19477,
+          "sha256": "3080f6539d95f19a6af6c7148a0cf9f10518c86c17bc93dd91043f4b6c6b614b"
+        }
+      ]
+    },
+    {
+      "id": "khronos:WaterBottle",
+      "genre": "modele",
+      "usage": "WaterBottle dans la visionneuse",
+      "source": "https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/WaterBottle",
+      "revision": "copie locale a5340abbe44c5fac1f11c99baf3f90d265ad188e",
+      "auteur": "Khronos glTF Sample Assets",
+      "licence": "CC0-1.0",
+      "attribution_requise": false,
+      "restrictions": "Logos et marques exclus. Remplacer l’étiquette avant toute diffusion.",
+      "modifications": "Textures réduites à 1024 px.",
+      "date_acces": "2026-12-30",
+      "dans_le_depot": true,
+      "fichiers": [
+        {
+          "chemin": "prototypes/ville_3d/interface/objets/WaterBottle.glb",
+          "octets": 410956,
+          "sha256": "63c217abc8d12d3b43572d2edbc3e9acb3fb50a0501be5392281bac18bb0b53b"
+        },
+        {
+          "chemin": "prototypes/ville_3d/interface/objets/WaterBottle_0.jpg",
+          "octets": 66898,
+          "sha256": "f2f92d8d0f65719c3c8bec1fdc335b0467d077ae75ecf8cfa90a3b628e2ba904"
+        },
+        {
+          "chemin": "prototypes/ville_3d/interface/objets/WaterBottle_1.jpg",
+          "octets": 122828,
+          "sha256": "5bfa74e79aa028aa1338427101f43cb8753dda7e66b30df0a7a054113685f634"
+        },
+        {
+          "chemin": "prototypes/ville_3d/interface/objets/WaterBottle_2.jpg",
+          "octets": 52501,
+          "sha256": "5fe2f202c8f25887a0fdf814b71c1dd4df7b99248c6459d32f32a48e1fbf5c57"
+        },
+        {
+          "chemin": "prototypes/ville_3d/interface/objets/WaterBottle_3.jpg",
+          "octets": 17360,
+          "sha256": "1e3244e324e711bb00b0f6c9f424fd927cafb83cfb60737ddbddce208f9a8ffe"
+        }
+      ]
+    },
+    {
+      "id": "phosphor:icones",
+      "genre": "icone",
+      "usage": "icônes de l’interface",
+      "source": "https://github.com/phosphor-icons/core",
+      "revision": "2.1.1",
+      "auteur": "Phosphor Icons",
+      "licence": "MIT",
+      "attribution_requise": true,
+      "attribution": "Joindre la notice MIT au jeu.",
+      "notice": "prototypes/ville_3d/interface/icones/LICENCE-Phosphor-MIT.txt",
+      "modifications": "Sélection de fichiers SVG.",
+      "date_acces": "2026-12-30",
+      "dans_le_depot": true,
+      "fichiers": [
+        {
+          "chemin": "prototypes/ville_3d/interface/icones/arrow-elbow-up-left.svg",
+          "octets": 247,
+          "sha256": "d406d6a74d60581a217b062ea7435929272a85045533c53bdc0d17d103118034"
+        },
+        {
+          "chemin": "prototypes/ville_3d/interface/icones/arrow-elbow-up-right.svg",
+          "octets": 255,
+          "sha256": "cefef510469a4bf030e159100a0cef7df255345d24e8712a0f612ad0db11190e"
+        },
+        {
+          "chemin": "prototypes/ville_3d/interface/icones/arrow-up.svg",
+          "octets": 255,
+          "sha256": "7308c72b8b81949e048f61a2376aa52b86dc23ef4398c927cf3114f9e6b7336b"
+        },
+        {
+          "chemin": "prototypes/ville_3d/interface/icones/battery-low.svg",
+          "octets": 420,
+          "sha256": "d10f5f13878016df43f0e079558f5eceec106661fe5ad4ef8f93aa6e5147c6df"
+        },
+        {
+          "chemin": "prototypes/ville_3d/interface/icones/broadcast.svg",
+          "octets": 686,
+          "sha256": "d23a533d1a4fdfca19804e0079f691b451d26e259f8626ce6c6c0fa63676a026"
+        },
+        {
+          "chemin": "prototypes/ville_3d/interface/icones/camera.svg",
+          "octets": 328,
+          "sha256": "6e085ca0d3be0201deb7151e3b63950fbd867876ce6f4bf0b983d841a96f635e"
+        },
+        {
+          "chemin": "prototypes/ville_3d/interface/icones/car-profile.svg",
+          "octets": 455,
+          "sha256": "531481fc599396a1124b0b57bbf6b4f5bc06c2b8f15d3ebc77978b59531fe19b"
+        },
+        {
+          "chemin": "prototypes/ville_3d/interface/icones/caret-left.svg",
+          "octets": 199,
+          "sha256": "46828dd6ff205470bb0a4a5b1696f9fbaf1147f6f5a1c574d3b18f160f7b8973"
+        },
+        {
+          "chemin": "prototypes/ville_3d/interface/icones/cell-signal-medium.svg",
+          "octets": 262,
+          "sha256": "5f190c43411dc21063669b75a5e075f1e3ee9b98bcd8bfcfd50b0aa6176262b3"
+        },
+        {
+          "chemin": "prototypes/ville_3d/interface/icones/chat-circle-text.svg",
+          "octets": 309,
+          "sha256": "44f41abe126c8145f351ca24da8cdefac73c6b3f3b75d488b52ea5762045ac9c"
+        },
+        {
+          "chemin": "prototypes/ville_3d/interface/icones/check.svg",
+          "octets": 326,
+          "sha256": "73c5bb680642fc2ef78d4fbd9f38cc49261d8cc631cde8f9952853e22eb3411a"
+        },
+        {
+          "chemin": "prototypes/ville_3d/interface/icones/cloud-rain.svg",
+          "octets": 469,
+          "sha256": "5a058cb6481a111e39c4987a30d6f1ac88643d6f0cf42972b269d7bfdbd2c448"
+        },
+        {
+          "chemin": "prototypes/ville_3d/interface/icones/cloud.svg",
+          "octets": 395,
+          "sha256": "4f784c3afa49a5bf854480ed28f711e4f1386060fb58579c29f0c89d22cdfe45"
+        },
+        {
+          "chemin": "prototypes/ville_3d/interface/icones/crosshair-simple.svg",
+          "octets": 443,
+          "sha256": "3f80846f966e9ccdfe8dec729e350be8d3ed1f9f422303f387ec1147426805e9"
+        },
+        {
+          "chemin": "prototypes/ville_3d/interface/icones/drop.svg",
+          "octets": 427,
+          "sha256": "afb8575e10a6840df3544bbcdb889209700f027ae62cf49481e084cb7edcd28f"
+        },
+        {
+          "chemin": "prototypes/ville_3d/interface/icones/ear.svg",
+          "octets": 673,
+          "sha256": "c95a56ab7bc63a800d0b15b41654b221ec3e930c7af74a1d147abdb550f70e60"
+        },
+        {
+          "chemin": "prototypes/ville_3d/interface/icones/eye.svg",
+          "octets": 455,
+          "sha256": "3632ddb8af53dc3d54bfd27974bb932838e39480be735aee9ff425301c3d9cee"
+        },
+        {
+          "chemin": "prototypes/ville_3d/interface/icones/flag-pennant.svg",
+          "octets": 225,
+          "sha256": "981d3c457ed9bd48e6643a4114be87953ae525fac4afdad6affa6c966c47bca4"
+        },
+        {
+          "chemin": "prototypes/ville_3d/interface/icones/gas-pump.svg",
+          "octets": 446,
+          "sha256": "5c36bd736aac6b6560e3a449af79feed71e9a14f667321e9a9808b74c8f48b46"
+        },
+        {
+          "chemin": "prototypes/ville_3d/interface/icones/gear-six.svg",
+          "octets": 745,
+          "sha256": "0a8a369d2cee67e1e0bb53f3544eca61132b21e2fcad599015d99d856479b7a0"
+        },
+        {
+          "chemin": "prototypes/ville_3d/interface/icones/image.svg",
+          "octets": 398,
+          "sha256": "346196e709565abfb3cd139d0ac3dbbfb86e8d0dc047b45f56dc5b05150d4740"
+        },
+        {
+          "chemin": "prototypes/ville_3d/interface/icones/lightning-slash.svg",
+          "octets": 477,
+          "sha256": "a90eba21a8940a7759ed27c6be8861b946e772b791dae866211cddb84218ecc5"
+        },
+        {
+          "chemin": "prototypes/ville_3d/interface/icones/magnifying-glass.svg",
+          "octets": 323,
+          "sha256": "0fa3ef4fd68d866eae88956175670936c84ef2626e20c04e632bacfa4110ce48"
+        },
+        {
+          "chemin": "prototypes/ville_3d/interface/icones/map-trifold.svg",
+          "octets": 483,
+          "sha256": "635cefb0b27b171095493455add96e557bb725c9b4bb72d04ed8a6f7b8b14e32"
+        },
+        {
+          "chemin": "prototypes/ville_3d/interface/icones/microphone.svg",
+          "octets": 298,
+          "sha256": "f073f67d9fab85e1fd723b6a5bd25a374bfb314bc439f747389e7b76223e7231"
+        },
+        {
+          "chemin": "prototypes/ville_3d/interface/icones/motorcycle.svg",
+          "octets": 688,
+          "sha256": "4f6d14b51167cc824d1f6d5990f8cb5e6c34b09169dcb26eb473e238b7762971"
+        },
+        {
+          "chemin": "prototypes/ville_3d/interface/icones/paper-plane-right.svg",
+          "octets": 374,
+          "sha256": "fbfa8bc5219b83abea19de4dc8fe874f6598e66e3d3e4ea90e987485adaacb74"
+        },
+        {
+          "chemin": "prototypes/ville_3d/interface/icones/phone-disconnect.svg",
+          "octets": 494,
+          "sha256": "6a768426b70cf3eff3960fedf300764687f5de1f0c4dc55342c2ab2804a444b6"
+        },
+        {
+          "chemin": "prototypes/ville_3d/interface/icones/phone.svg",
+          "octets": 443,
+          "sha256": "72aeac172500b8e832d1e5168f06bcece6cdc210117ec7a5008139e30b9d404d"
+        },
+        {
+          "chemin": "prototypes/ville_3d/interface/icones/play.svg",
+          "octets": 308,
+          "sha256": "7144ddc8c2e7c256a68b2341c819c058e373cc1626e872e6f32cd0c314ff2ff2"
+        },
+        {
+          "chemin": "prototypes/ville_3d/interface/icones/siren.svg",
+          "octets": 584,
+          "sha256": "8f6eff5e475ce4c10cb6c092c1654552c22cb731f3d6a3a62c293525813e1edf"
+        },
+        {
+          "chemin": "prototypes/ville_3d/interface/icones/sneaker-move.svg",
+          "octets": 563,
+          "sha256": "936c1653f55b90f32a4e371a45b15cc92c06dd57c97607f33e1543948e748d72"
+        },
+        {
+          "chemin": "prototypes/ville_3d/interface/icones/speaker-high.svg",
+          "octets": 585,
+          "sha256": "72eb2401bae8c7e2b8f6c697fa5545e6cb4a7e0f8848d1bb643003ca73872c2d"
+        },
+        {
+          "chemin": "prototypes/ville_3d/interface/icones/storefront.svg",
+          "octets": 537,
+          "sha256": "14f7c178bcf9971335626f28c91a9960fed5fd55a2e648e260427549f373c5ad"
+        },
+        {
+          "chemin": "prototypes/ville_3d/interface/icones/taxi.svg",
+          "octets": 552,
+          "sha256": "c49a8708503abb9da9b96a0d8d2dbe9709d564748b76846a0ec4f1a8fceed549"
+        },
+        {
+          "chemin": "prototypes/ville_3d/interface/icones/thermometer-hot.svg",
+          "octets": 657,
+          "sha256": "c7b3d14ff33c730f500f4015478447d73bdf445f9a28ff4c029a068ea4f2959b"
+        },
+        {
+          "chemin": "prototypes/ville_3d/interface/icones/umbrella-simple.svg",
+          "octets": 330,
+          "sha256": "f6063cf70e723c4bd24a6c823251f749fa8d511b2106fefd029936193fec3ad2"
+        },
+        {
+          "chemin": "prototypes/ville_3d/interface/icones/users-three.svg",
+          "octets": 664,
+          "sha256": "fdd7ed6d2b83be7a4446c525640f63c2afcc10e5c1226840c32716e8c2d2d6c0"
+        },
+        {
+          "chemin": "prototypes/ville_3d/interface/icones/wallet.svg",
+          "octets": 296,
+          "sha256": "75767041fe69539bc20cd4e7a7c264671c5d83926a0f19f34099c3f7db391d0f"
+        },
+        {
+          "chemin": "prototypes/ville_3d/interface/icones/wrench.svg",
+          "octets": 369,
+          "sha256": "b8351e3c484f0bb7c77d8589059f860dee4e3b6d2373c661c6187056bd52d891"
+        }
+      ]
+    },
+    {
+      "id": "google-fonts:Ojuju",
+      "genre": "police",
+      "usage": "Ojuju dans l’interface",
+      "source": "https://github.com/google/fonts/tree/main/ofl/ojuju",
+      "revision": "Version 1.000",
+      "auteur": "The Ojuju Project Authors",
+      "licence": "OFL-1.1",
+      "attribution_requise": true,
+      "attribution": "Joindre la licence et ne pas vendre la police seule.",
+      "notice": "prototypes/ville_3d/interface/polices/OFL-Ojuju.txt",
+      "modifications": "Aucune modification documentée.",
+      "date_acces": "2026-12-30",
+      "dans_le_depot": true,
+      "fichiers": [
+        {
+          "chemin": "prototypes/ville_3d/interface/polices/Ojuju.ttf",
+          "octets": 221368,
+          "sha256": "6a4eae3adcf726e5a3961fa6843d5cb4fae3b08726c58fc143e9c2ca5c3d5b52"
+        }
+      ]
+    },
+    {
+      "id": "google-fonts:Mynerve",
+      "genre": "police",
+      "usage": "Mynerve dans l’interface",
+      "source": "https://github.com/google/fonts/tree/main/ofl/mynerve",
+      "revision": "Version 1.000; ttfautohint (v1.8.4.7-5d5b)",
+      "auteur": "The Mynerve Project Authors",
+      "licence": "OFL-1.1",
+      "attribution_requise": true,
+      "attribution": "Joindre la licence et ne pas vendre la police seule.",
+      "notice": "prototypes/ville_3d/interface/polices/OFL-Mynerve.txt",
+      "modifications": "Aucune modification documentée.",
+      "date_acces": "2026-12-30",
+      "dans_le_depot": true,
+      "fichiers": [
+        {
+          "chemin": "prototypes/ville_3d/interface/polices/Mynerve.ttf",
+          "octets": 279224,
+          "sha256": "1844706b0020e74f1cc38810266f8c45741bd0d9b7beeb05a584caee11dbc63e"
+        }
+      ]
+    },
+    {
+      "id": "google-fonts:NotoSans",
+      "genre": "police",
+      "usage": "NotoSans dans l’interface",
+      "source": "https://github.com/google/fonts/tree/main/ofl/notosans",
+      "revision": "Version 2.015",
+      "auteur": "The Noto Project Authors",
+      "licence": "OFL-1.1",
+      "attribution_requise": true,
+      "attribution": "Joindre la licence et ne pas vendre la police seule.",
+      "notice": "prototypes/ville_3d/interface/polices/OFL-NotoSans.txt",
+      "modifications": "Aucune modification documentée.",
+      "date_acces": "2026-12-30",
+      "dans_le_depot": true,
+      "fichiers": [
+        {
+          "chemin": "prototypes/ville_3d/interface/polices/NotoSans.ttf",
+          "octets": 2049096,
+          "sha256": "bfb7bb691513f12e734dc346c03a03f784912432d7e3fa8e56efcf906fe86b3d"
+        }
+      ]
     }
   ]
 }
