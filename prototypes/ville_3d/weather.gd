@@ -1,16 +1,23 @@
 extends RefCounted
 ## Météo de jeu déterministe, réglable et indépendante du framerate.
-## Aucun chiffre ici ne décrit les précipitations réelles de Douala.
+## Fréquences mensuelles de Douala dans soleil.gd, intensités de jeu.
 const MODES := ["auto","clear","rain","storm"]
 const TRANSITION := 18
 const DRY_LOOKBACK := 90
 const Soleil = preload("res://soleil.gd")
 
 static func defaults() -> Dictionary:
-    return {"mode":"auto","seed":3817,"episode_minutes":180,"rain_chance":.38,
+    return {"mode":"auto","seed":3818,"episode_minutes":180,"rain_chance":.38,
         "storm_chance":.24,"intensity":.85,"wetness":1.0,"wind":.45,
         "fog":.012,"traffic_factor":.62,"rain_visible":true,"max_drops":450,
-        "puddles":true,"start_day":359,"season":false}
+        "puddles":true,"start_day":359,"season":true}
+
+static func season_label(day: int) -> String:
+    # Mois indexés à partir de janvier = 0. Novembre est une transition.
+    var month := Soleil.mois(day)
+    if month == 10:
+        return "Fin des pluies"
+    return "Saison sèche" if month < 2 or month == 11 else "Saison des pluies"
 
 func target(episode: int, settings: Dictionary) -> float:
     match str(settings.mode):
@@ -22,7 +29,8 @@ func target(episode: int, settings: Dictionary) -> float:
     var rng := RandomNumberGenerator.new()
     rng.seed = int(settings.seed)+episode*65537
     var chance := float(settings.rain_chance)
-    if bool(settings.get("season",false)):
+    # Conserver les deux extrêmes explicites de l'atelier pour les essais.
+    if bool(settings.get("season",false)) and chance > 0.0 and chance < 1.0:
         var period: int = int(settings.episode_minutes)
         chance = Soleil.chance_par_episode(int(settings.start_day)+int(episode*period/1440.0),period)
     if rng.randf()>=chance:
@@ -50,6 +58,12 @@ func sample(minute: int, settings: Dictionary) -> Dictionary:
         wet = maxf(wet,rain_at(minute-offset,settings)*(1.0-float(offset)/DRY_LOOKBACK))
     wet *= float(settings.wetness)
     var label := "Orage" if rain>=.72 else "Pluie" if rain>.04 else "Sol humide" if wet>.08 else "Ciel dégagé"
-    return {"rain":clampf(rain,0,1),"wetness":clampf(wet,0,1),
+    var season := ""
+    if settings.get("season",false):
+        season = season_label(int(settings.start_day) + floori(minute / 1440.0))
+        label = season + " · " + label
+    # Même seuil que ResidentSim.RAIN_LIMIT, y compris en saison sèche.
+    return {"season_label":season,"tenue_pluie":rain >= .35,
+        "rain":clampf(rain,0,1),"wetness":clampf(wet,0,1),
         "cloud":clampf(rain*1.03,0,1),"wind":float(settings.wind)*(0.35+rain*.65),
         "traffic_factor":float(settings.traffic_factor),"label":label}

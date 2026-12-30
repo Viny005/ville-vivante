@@ -2945,3 +2945,31 @@ Quatre nouveaux contrôles dans residents/test_langues.gd utilisent sim.approach
 
 ## Suite nécessaire
 Relecture demandée à ChatGPT. Élargir la réservation avant de reprendre. Remplir les fiches dès la génération dans residents/population.gd ou residents/resident_sim.gd. Ajouter langues dans reglages/registre.gd et appliquer les réglages dans world.gd. Dans residents/street_cast.gd, appeler social_reply avec le protagoniste pour le salut et pour chaque témoin avec son identifiant, transmettre qui à street_reply et conserver les dictionnaires jusqu'à l'affichage. Brancher exchange à la file différée de la PR 7, absente ici. Vérifier en jeu la file et le changement de profil dans F2, puis lancer la suite complète. Ces contrôles restent à faire. docs/PARLER_DOUALA.md absent de cette copie. Aucun commit ni envoi.
+
+## 2026-12-30 17:31 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 10 min, code de fin : 0
+- Tache : realiser T-209
+- Fichiers : 3
+
+# T-209 — Saisons de Douala
+
+Lot prioritaire attribué à Codex pour répondre à la demande de Merveil. Branche codex/qualite-integration, génération 1. Modifications limitées à weather.gd, test_saisons.gd et METEO_ET_ECLAIRAGE.md.
+
+Activation par défaut, saison dans le libellé du HUD, graine initiale 3818 pour montrer une averse en huit jours, extrêmes 0 et 100 % préservés pour les essais. Les choix explicites restent inchangés. Un ancien profil sans case reçoit le nouveau défaut. Pluie et humidité alimentent les routes et les activités existantes. Indicateur tenue_pluie au seuil des activités, sans changement visible des habits à ce stade.
+
+## Vérifications
+
+- Godot 4.8 headless --quit-after 600, test_saisons.gd final, 46 contrôles réussis, zéro échec, sortie 0. Douze mois et trois durées, août/janvier, calendrier, profils, vitesse, étals et signal de tenue.
+- test_weather.gd lancé par erreur sans --verify à deux reprises, donc tentative possible de sauvegarde du profil local. Aucun enregistrement confirmé. Première exécution 19 réussites et 10 échecs. Après changement de graine 20 réussites et 9 échecs, sortie 1, à partir de l’orage F2 et sur les effets associés.
+- test_weather.gd -- --verify selon scripts/verifier-ville.sh, alternance et orage F2 réussis, processus arrêté au délai de 165 s avant bilan, sortie -1, essai en échec. Suite complète non lancée.
+- gd_check.py via Python du runtime Codex, deux fichiers validés. git diff --check sans erreur, avertissement LF vers CRLF pour la documentation.
+- Au lancement de Godot, journal et certificats indisponibles, sans contournement.
+
+    ERROR: Failed to open log file for writing: user://logs/godot.log
+    ERROR: Failed to read the root certificate store.
+
+## Suite et relecture
+
+Relecture demandée à ChatGPT. Comparaison hors ligne avec soleil.gd et les quatre valeurs documentées dans HABITANTS.md. Confirmer les douze valeurs auprès de la source citée quand une vérification externe sera permise. Vérifier la lisibilité du HUD en jeu et terminer le test météo isolé en mode --verify. Coordonner avec T-214 pour appliquer tenue_pluie aux modèles et contrôler le retour à la tenue sèche. Ces fichiers ne sont pas réservés à T-209. Aucun commit ni envoi.

@@ -15,7 +15,23 @@ Le rendu et la simulation :
 
 La météo est réglable dans **F2** : mode automatique, ciel dégagé, pluie, orage (actuellement pluie forte sans éclairs ni tonnerre), graine, durée d'un épisode, probabilités de pluie et d'orage, intensité, humide, vent, brouillard, ralentissement de la circulation, maximum de gouttes et masquage des gouttes/flaques. Ces réglages sont validés, persistés et appliqués sans modifier les noms ni les missions. Le format local v2 migre le profil v1 en conservant les anciens réglages et en ajoutant les valeurs météo par défaut. Le mode ciel dégagé forcé est un réglage de prévisualisation : il sèche immédiatement le sol ; en mode automatique le séchage est progressif.
 
-Les fréquences ne sont pas un relevé météorologique de Douala ; le calendrier saisonnier réel, l'impact sur certaines activités, les abris et intérieurs, les projections d'eau, les inondations, les nuages volumétriques, les reflets planaires et les sons météo originaux sont des extensions à traiter. Les flaques sont des maillages avec surface lisse, pas une simulation hydrologique. Le rendu Compatibility actuel n'est pas photoréaliste. Aucun changement de moteur, achat, asset tiers ou service externe.
+## Saisons de Douala — T-209
+
+Dans **F2 → Météo**, « Pluies selon les saisons de Douala » est cochée par défaut. Le HUD indique la saison et le temps du moment. Le jour de départ suit le calendrier solaire de 365 jours (1 = 1er janvier, 359 = 25 décembre). La graine initiale 3818 montre une averse au cours des huit premiers jours. Les profils enregistrés gardent leur graine, leurs probabilités et leur choix explicite, y compris la case décochée. Les profils sans cette case reçoivent la valeur par défaut.
+
+La série locale de soleil.gd cite [Climats et Voyages, Douala](https://www.climatsetvoyages.com/climat/cameroun/douala), consultation consignée le 25 décembre 2026. [Habitants](HABITANTS.md) confirme janvier, juillet, août et décembre. Contrôle hors ligne du dépôt uniquement, sans nouvelle consultation de la source.
+
+| Mois | Jan | Fév | Mars | Avr | Mai | Juin | Juil | Août | Sept | Oct | Nov | Déc |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Jours de pluie | 5 | 9 | 15 | 18 | 21 | 23 | 27 | 30 | 26 | 24 | 12 | 5 |
+
+Pour le HUD, décembre à février forment la saison sèche, mars à octobre la saison des pluies et novembre la fin des pluies. Ce découpage de jeu simplifie la série mensuelle. La probabilité dépend du mois au début de chaque épisode. Pour une fraction mensuelle de jours pluvieux p et une durée d en minutes, la probabilité par épisode vaut 1 − (1 − p)^(d/1440). Le test vérifie la fréquence théorique des jours avec au moins un tirage pluvieux pour des épisodes de 60, 180 et 360 minutes. Le lissage peut prolonger une averse après minuit. Les intensités et les orages restent des choix de jeu.
+
+En automatique, décocher la case rétablit la probabilité fixe. Les extrêmes 0 % et 100 % restent prioritaires même case cochée. Les modes forcés gardent la saison affichée. La chaussée conserve son humidité après une averse. Dès 0,35 de pluie, les vendeurs couvrent leurs étals et le champ météo tenue_pluie devient vrai. Le branchement aux vêtements visibles relève de T-214. Une éclaircie en août ne déclenche donc aucune demande de tenue de pluie.
+
+Contrôle local avec Godot 4.8 — `godot --headless --path prototypes/ville_3d --quit-after 600 --script test_saisons.gd`. Pour vérifier F2 en scène, lancer `test_weather.gd` avec `-- --verify` après le nom du script.
+
+Les flaques sont des maillages avec surface lisse, pas une simulation hydrologique. Le rendu Compatibility actuel n'est pas photoréaliste. Aucun changement de moteur, achat, asset tiers ou service externe.
 
 ## Export de contrôle graphique
 
