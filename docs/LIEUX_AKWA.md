@@ -79,3 +79,41 @@ Pour valider une activité, consigner deux références publiques indépendantes
 pour la même entrée, avec URL, date d’observation ou de publication, licence
 et indice visible permettant de déterminer la rue, le côté et le carrefour.
 Si seule la position est corroborée, conserver « usage inconnu ».
+
+## Annexe T-212 — retrouver Z0 dans les deux extraits
+
+Depuis la racine, lancer python tools/extraction_lieux.py pour obtenir le JSON
+UTF-8 sur la sortie standard. L’export couvre les deux fichiers entiers.
+Les coordonnées sont en mètres vers l’est (x) et le sud (z).
+
+| Section | Origine WGS84 | Contenu vérifié dans les fichiers |
+|---|---|---|
+| [carte](../prototypes/ville_3d/interface/carte/carte.json) | 9,7000° E, 4,0450° N | 128 divisions et 98 repères de rues |
+| carte.itineraires | même origine | 8 étapes vers Bonapriso et 7 vers Deïdo, dans l’ordre du trajet depuis Akwa |
+| [akwa](../prototypes/banc_rendu/donnees/akwa.json) | 9,6955° E, 4,0490° N | 94 tronçons nommés, 15 noms distincts et 37 sommets communs à plusieurs noms |
+
+Dans la carte, l donne la longueur cumulée en mètres et classe: null
+signale une classe absente. Dans chaque étape,  est la distance en mètres
+depuis le départ. Dans Akwa, chaque tronçon conserve sa classe et tous les
+couples [x, z] de son axe. Les 16 tronçons anonymes sont exclus.
+Les carrefours sont repérés par égalité exacte des sommets. Une intersection
+sans sommet partagé échappe au calcul. La possibilité de tourner reste à vérifier.
+
+### De quel côté de King Akwa se trouve l’ancrage ?
+
+Avec les facteurs de carte.metres_par_degre, le point 9,6975° E, 4,0500° N
+vaut environ (−277,6 m, −552,9 m) dans la carte et (222,1 m, −110,6 m)
+dans Akwa. Sa projection sur le tronçon de l’avenue King Akwa n° 1.401
+se trouve à 59,8 m du carrefour Castelnau (rue n° 1.378) et à 40,2 m
+du carrefour Boué de Lapeyrère (rue n° 1.382).
+
+En regardant vers Boué de Lapeyrère, l’ancrage est à droite, environ 2,5 m
+au sud-est de l’axe. Le relevé ci-dessus compte un centre de contour de ce
+côté et quatre à gauche, au nord-ouest. **Seule la géométrie des extraits
+est vérifiée.** Les accès, les activités et les côtés des entrées restent
+non vérifiés sur place.
+
+Overture Maps 2026-12-16.0, © OpenStreetMap contributors, Overture Maps Foundation.
+[ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) pour le banc Akwa
+et les données OSM de la carte. La [notice de la carte](../prototypes/ville_3d/interface/README.md)
+mentionne aussi des tronçons TomTom dont les droits restent à vérifier.

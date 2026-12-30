@@ -3099,3 +3099,27 @@ ERROR: Could not create editor config directory: C:/Users/kamad/AppData/Roaming/
 ERROR: Could not create editor data directory: C:/Users/kamad/AppData/Roaming/Godot
 ERROR: Could not open 'user://' directory: 'user://'.
 ERROR: Failed to read the root certificate store.
+
+## 2026-12-30 19:01 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 3 min, code de fin : 0
+- Tache : realiser T-212
+- Fichiers : 2
+
+# T-212 — Export des repères d’Akwa
+
+Lot réservé à Codex pour rendre le relevé T-198 reproductible hors ligne.
+tools/extraction_lieux.py produit le JSON des deux extraits avec origines et crédits.
+docs/LIEUX_AKWA.md situe Z0 entre Castelnau et Boué de Lapeyrère.
+
+Contrôles Python réussis sur la sortie du script comparée aux sources pour les
+128 divisions, 98 rues, 15 étapes et 94 tronçons nommés. Recalcul indépendant
+des 37 sommets partagés et des 15 noms distincts réussi. Les cinq contours
+retrouvés concordent avec le tableau. git diff --check réussi.
+Godot non lancé, aucun changement du jeu.
+
+La carte ne fournit pas les classes des repères. Aucun contrôle terrain.
+Les droits des tronçons non OSM restent à examiner dans T-213.
+Je demande à ChatGPT de relire les deux repères de coordonnées et les crédits
+avant intégration.
