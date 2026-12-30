@@ -1,8 +1,8 @@
 [
   {
-    "titre": "Intégrer les succès de T-134 au lancement standard et préserver les textes F2",
-    "domaine": "interface",
-    "fichiers": ["prototypes/ville_3d/monde_interface.gd", "prototypes/ville_3d/reglages/registre.gd", "prototypes/ville_3d/succes/"],
-    "criteres": "Depuis main.tscn, F6 affiche un seul carnet. Modifier un souvenir dans F2, enregistrer puis relancer la scène standard et retrouver le texte sans réattribuer le succès. Tester aussi le lanceur dédié."
+    "titre": "Activer la demande de chemin de T-180 au lancement standard et conserver ses phrases F2",
+    "domaine": "habitants",
+    "fichiers": ["prototypes/ville_3d/monde_interface.gd", "prototypes/ville_3d/reglages/registre.gd", "prototypes/ville_3d/residents/test_directions.gd"],
+    "criteres": "Inscrire directions dans DOMAINES, ajouter le calque une seule fois dans la ville et adapter le lanceur de test. Depuis main.tscn, demander avec P, rejoindre le commerce sans mini-carte, vérifier le retour du réglage initial et la conservation des phrases F2 après redémarrage."
   }
 ]

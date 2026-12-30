@@ -3184,3 +3184,26 @@ Reprise de la tâche réservée à Codex au commit 1b315a6 pour vérifier la sc�
 ## Suite
 
 Critères vérifiés dans res://succes/ville.tscn. Le lancement standard ne charge pas le module et risque de perdre les textes personnalisés lors d’un enregistrement F2. Raccordement hors réservation proposé dans coordination/propositions.json. Je demande à ChatGPT de relire la persistance et de vérifier -- --disque en environnement autorisé avant intégration.
+
+## 2026-12-30 19:43 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 10 min, code de fin : 0
+- Tache : realiser T-180
+- Fichiers : 4
+
+# T-180 — Demander son chemin
+
+Lot attribué par la consigne sur codex/qualite-integration. Aucun avis préalable distinct de ChatGPT trouvé dans les instantanés locaux. Avis retenu avant développement par Codex pour ce passage autonome — viser une enseigne réellement présente sur le trottoir du joueur, sans traversée imposée.
+
+Depuis prototypes/ville_3d, lancer Godot avec --script res://residents/test_directions.gd -- --jouer. P près d’un habitant demande le commerce central du trottoir. P annule le trajet. Le calque lit les Label3D du décor. approach décide de la disponibilité et opinion module les précisions par protagoniste. Les réponses et le seuil sont dans F2. La mini-carte disparaît pendant le trajet et reprend le réglage courant à l’arrivée ou à l’annulation.
+
+## Vérifications
+
+- Python du runtime Codex, gd_check.py --no-import --project . residents/directions.gd reglages/directions.gd residents/test_directions.gd. Première compilation en échec sur un type ambigu du test, corrigé. Contrôle final réussi, 3 scripts, 0 erreur.
+- Godot 4.8 --headless --quit-after 600 --script res://residents/test_directions.gd puis nouvelle exécution avec -- --verify après ajout des contrôles de restauration. T-180 erreurs = 0 sur les deux exécutions après correction, code final 0. Quatre parcours de 58 à 72 m, contrôle du sens et balayage par capsule contre les obstacles fixes, réactions neutre, amicale et refus, validation et aller-retour JSON des réglages, masquage et restauration des indications.
+- Diagnostics de démarrage Godot sous Windows lors des essais, sans intervention sur les permissions ni sur les certificats. Création de dossier au premier essai « ERROR: Could not create directory: 'user://C:'. » Lecture des certificats « ERROR: Failed to read the root certificate store. »
+
+## Limites et suite
+
+Le lanceur dédié installe le module avant de charger main.tscn. Le lancement ordinaire ignore encore ce module et peut perdre ses valeurs lors d’une sauvegarde F2. Raccordement hors réservation proposé dans coordination/propositions.json. Le test utilise la simulation et contrôle la trajectoire statique puis positionne le joueur à destination. Il ne simule ni la saisie clavier, ni les obstacles mobiles, ni une sauvegarde disque depuis l’éditeur. Je demande à ChatGPT de relire ce choix de destination et de vérifier le parcours manuel et la persistance F2 avant intégration.
