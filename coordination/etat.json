@@ -1,5 +1,5 @@
 {
-  "version": 989,
+  "version": 990,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -1824,8 +1824,9 @@
       ],
       "porteur": "codex",
       "branche": "codex/qualite-integration",
-      "expire": "2026-12-30T19:41:25Z",
-      "vu": "2026-12-30T18:11:25Z"
+      "expire": "2026-12-30T19:50:23Z",
+      "vu": "2026-12-30T18:20:23Z",
+      "reprise": "commit 1b315a6657a1ed4106b6a2fb631fecf07dbc0eac, suite dans le journal"
     },
     "T-135": {
       "titre": "Audit d'accessibilité du jeu",
