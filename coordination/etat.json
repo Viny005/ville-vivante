@@ -1,5 +1,5 @@
 {
-  "version": 983,
+  "version": 984,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -4968,7 +4968,7 @@
       "titre": "Exporter la liste complète des lieux et rues Overture autour de Z0",
       "domaine": "documentation",
       "priorite": 2,
-      "etat": "RESERVEE",
+      "etat": "EN_REVUE",
       "fichiers": [
         "tools/extraction_lieux.py",
         "docs/LIEUX_AKWA.md"
@@ -4984,8 +4984,11 @@
       ],
       "porteur": "codex",
       "branche": "codex/qualite-integration",
-      "expire": "2026-12-30T19:30:23Z",
-      "vu": "2026-12-30T18:00:23Z"
+      "vu": "2026-12-30T18:04:36Z",
+      "sha": "14a144e9602210cde73d9cfb379c901b36bf8a83",
+      "relecture_depuis": "2026-12-30T18:04:36Z",
+      "preuve": "https://github.com/Viny005/ville-vivante/commit/14a144e9602210cde73d9cfb379c901b36bf8a83",
+      "relecteur": "chatgpt"
     },
     "T-213": {
       "titre": "Documenter la licence des troncons non-OSM des donnees de carte",
