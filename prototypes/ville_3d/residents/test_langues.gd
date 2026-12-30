@@ -16,6 +16,7 @@ func _initialize() -> void:
     settings()
     profiles()
     records()
+    hero_languages()
     shared()
     lines()
     haggling()
@@ -69,6 +70,34 @@ func profiles() -> void:
         item.part = 1.0 if item.id == "pidgin" else 0.0
     again.setup(2712, values)
     check(range(300).all(func(id): return again.profile(id).id == "pidgin"), "une part réglée à zéro fait disparaître le profil")
+
+func hero_languages() -> void:
+    var sim := Sim.new()
+    sim.setup(60, 99)
+    var pricing := Pricing.new()
+    pricing.setup(sim)
+    var values := Settings.defaults()
+    for item in values.profils:
+        item.part = 1.0 if item.id == "anglais" else 0.0
+    values.protagonistes[0].anglais = "non"
+    values.protagonistes.reverse()
+    for article in values.articles:
+        if article.id == "tomate":
+            article.anglais = "   "
+    pricing.tongues.setup(99, values)
+    var languages := pricing.tongues
+    check(languages.hero(0).id == "maya" and languages.hero(1).id == "idriss" and languages.hero(2).id == "nadia",
+        "les profils suivent les identifiants après inversion de la liste")
+    var state := {"lieu":"akwa/a", "activite":"vendre"}
+    var maya := pricing.street_reply(3, state, 600, {"qui":0})
+    check(maya.langue == "" and pricing.money(maya.prix) in maya.replique, "Maya comprend le prix par gestes")
+    check(pricing.offer(maya, maya.prix).etat == "accepte", "Maya termine son achat par gestes")
+    var nadia := pricing.open_haggle("tomate", 3, "akwa", 600, {"qui":2})
+    check(nadia.langue == "anglais" and nadia.libelle in nadia.replique.split(" (")[0],
+        "Nadia garde l'annonce anglaise avec le nom français si la case article ne contient que des espaces")
+    values.protagonistes.pop_front()
+    languages.setup(99, values)
+    check(pricing.street_reply(3, state, 600, {"qui":2}).langue == "", "sans profil, Nadia passe aux gestes")
 
 func shared() -> void:
     var french := person("bien", "non", "non", "non")

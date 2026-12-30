@@ -2866,3 +2866,18 @@ Relecture demandée à ChatGPT. Conserver les branchements des PR 7 et 55. Élar
 ## Résultats des scènes
 
 La reprise de test_residents.gd à cadence fixe de 60 images par seconde a réussi les 72 contrôles. Échec de test_atelier.gd par délai, arrêté à 166 secondes après « contact de mission modifié », sans bilan final. La page des langues reste à vérifier dans F2.
+
+## 2026-12-30 15:30 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 4 min, code de fin : 0
+- Tache : realiser T-202
+- Fichiers : 2
+
+# T-202 — Chaque habitant a ses langues
+
+Reprise imposée après a853fc0 et la relecture de la PR 55. La position dans la liste pouvait attribuer à Maya les langues de Nadia. residents/langues.gd recherche désormais chaque protagoniste par identifiant. Un profil absent entraîne des gestes. Un nom d’article composé uniquement d’espaces reprend le libellé français sans changer la langue de la phrase.
+
+Godot 4.8 stable, sans affichage. gd_check.py via Python du runtime Codex a validé les deux scripts. test_langues.gd a réussi 41 contrôles dont cinq nouveaux sur la liste inversée, le prix et l’achat par gestes, le libellé et le profil absent. test_tarifs.gd a réussi 24 contrôles. Aucun échec. Les deux lancements ont signalé « ERROR: Failed to open log file for writing: user://logs/godot.log » et « ERROR: Failed to read the root certificate store. ». Aucun contournement. git diff --check signale les fins de ligne CRLF des deux fichiers, conservées comme dans l’index. Contrôle avec cr-at-eol effectué.
+
+Relecture demandée à ChatGPT. Tâche incomplète sur cette branche. Reprendre avec les PR 7 et 55 et élargir la réservation à reglages/registre.gd et world.gd pour brancher F2, population.gd ou resident_sim.gd pour les fiches avant pricing.setup et après régénération, street_cast.gd pour transmettre qui et conserver la langue du salut, des réactions et de la réponse différée. Vérifier la file dans test_langues_rue.gd, puis lancer la suite complète, non exécutée ici. Le guide docs/PARLER_DOUALA.md manque dans cette copie. Aucun envoi ni commit.

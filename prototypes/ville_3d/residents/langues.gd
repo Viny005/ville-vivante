@@ -5,6 +5,7 @@ extends RefCounted
 const Settings = preload("res://reglages/langues.gd")
 const Population = preload("res://residents/population.gd")
 const FRENCH := "francais"
+const HERO_IDS := ["maya", "idriss", "nadia"]
 const LEVELS := {"non":0, "un_peu":1, "bien":2}
 const LISTS := ["aborder", "reactions", "vente", "articles", "recits", "paroles"]
 ## À aisance égale, la situation choisit : du plus au moins attendu.
@@ -45,7 +46,12 @@ func profile(id: int) -> Dictionary:
 
 ## Protagoniste joué : 0 Maya, 1 Idriss, 2 Nadia.
 func hero(who: int) -> Dictionary:
-    return settings.protagonistes[clampi(who, 0, settings.protagonistes.size()-1)]
+    var id: String = HERO_IDS[clampi(who, 0, HERO_IDS.size()-1)]
+    for candidate in settings.protagonistes:
+        if candidate.id == id:
+            return candidate
+    # Profil absent : aucune langue connue, la scène continue par gestes.
+    return {}
 
 static func level(person: Dictionary, language: String) -> int:
     return LEVELS.get(person.get(language, "non"), 0)
@@ -79,7 +85,7 @@ func reply_language(language: String, speaker: Dictionary, listener: Dictionary,
 
 func translated(key: String, french: String, language: String) -> String:
     var text := str(_lines.get(key, {}).get(language, ""))
-    return french if text.is_empty() else text
+    return french if text.strip_edges().is_empty() else text
 
 ## Réplique complète, suivie de sa version française si l'atelier le demande.
 ## values : ce que remplacent les accolades, dans la langue parlée.
@@ -93,7 +99,7 @@ func render(key: String, french: String, language: String, values: Dictionary = 
         return {"langue":"", "replique":settings.gestes}
     var original := _first_upper(french.format(french_values))
     var translation := translated(key, "", language)
-    if language == FRENCH or translation.strip_edges().is_empty() or original.is_empty():
+    if language == FRENCH or translation.is_empty() or original.is_empty():
         return {"langue":FRENCH, "replique":original}
     var words := _first_upper(translation.format(values))
     var shown: bool = settings.traduction == "toutes" or (settings.traduction == "anglais_pidgin" and language != "camfranglais")
