@@ -1,5 +1,5 @@
 {
-  "version": 949,
+  "version": 950,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -1271,7 +1271,7 @@
       "titre": "Écran Crédits et licences dans le jeu",
       "domaine": "interface",
       "priorite": 1,
-      "etat": "RESERVEE",
+      "etat": "EN_REVUE",
       "fichiers": [
         "prototypes/ville_3d/interface/ecrans/credits.gd"
       ],
@@ -1288,7 +1288,7 @@
         "codex"
       ],
       "branche": "codex/qualite-integration",
-      "vu": "2026-12-30T13:06:06Z",
+      "vu": "2026-12-30T13:36:21Z",
       "reprise": "commit cc441ad29541397068df3d6600e8b5d772eea9ab, suite dans le journal",
       "dernier_porteur": "claude-code",
       "ecartes": [
@@ -1304,7 +1304,10 @@
       ],
       "pour": "antigravity",
       "porteur": "codex",
-      "expire": "2026-12-30T14:36:06Z"
+      "sha": "a5340abbe44c5fac1f11c99baf3f90d265ad188e",
+      "relecture_depuis": "2026-12-30T13:36:21Z",
+      "preuve": "https://github.com/Viny005/ville-vivante/commit/a5340abbe44c5fac1f11c99baf3f90d265ad188e",
+      "relecteur": "chatgpt"
     },
     "T-124": {
       "titre": "Remplacer l'étiquette de marque de la bouteille d'eau",
