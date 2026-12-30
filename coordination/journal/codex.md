@@ -2473,3 +2473,33 @@ Messages lors de l’import et du rendu, sans contournement.
     ERROR: Can't create shader cache folder, no shader caching will happen: user://
 
 Suite complète et F2 non testés. Le minibus reste sur le banc. Réseau interdit, clichés individuels datés avec auteur et licence toujours à obtenir auprès des concepteurs. Prochaine étape, documenter ces références et réserver les fichiers de flotte pour intégrer le choix du minibus. Relecture demandée à ChatGPT sur les quatre vues et la continuité du conducteur.
+
+## 2026-12-30 09:21 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 7 min, code de fin : 0
+- Tache : realiser T-200
+- Fichiers : 3
+
+# T-200 — Entrée en circulation
+
+Lot réservé à Codex. L’intégration du minibus exige de tenir compte des deux gabarits. La marge fixe de 2 m ignorait le réglage de la flotte au placement et à la réinsertion. traffic.gd lit désormais la distance F2 existante. Banc et documentation complétés.
+
+Python du runtime Codex, tools/vehicules/circulation.py, Godot 4.8. gd_check.py a validé quatre scripts dont les deux modifiés, zéro erreur. Quatre INSERTION_OK (deux sens, deux ordres, chacun à 1 et 8 m), deux arrêts, quatre chocs, GABARITS_OK et CIRCULATION_OK. Réglages, nuit, freinage, réhabillage et siège vide validés. Git diff --check signale les CRLF des deux scripts déjà en CRLF.
+
+Messages de l’import et du banc, sans contournement, doublons omis.
+
+    ERROR: Could not create editor data directory: C:/Users/kamad/AppData/Roaming/Godot
+    ERROR: Could not create editor config directory: C:/Users/kamad/AppData/Roaming/Godot
+    ERROR: Could not create editor cache directory: C:/Users/kamad/AppData/Local/Godot
+    ERROR: Failed to read the root certificate store.
+    ERROR: Cannot create file 'C:/Users/kamad/AppData/Local/Godot/editor_doc_cache-4.8.res'.
+    ERROR: Cannot save editor help cache (C:/Users/kamad/AppData/Local/Godot/editor_doc_cache-4.8.res).
+    ERROR: Could not open 'user://' directory: 'user://'.
+    ERROR: Cannot open directory 'C:/Users/kamad/AppData/Roaming/Godot/feature_profiles'.
+    ERROR: Condition "p_image.is_null()" is true.
+    ERROR: Can't save resource to empty path. Provide non-empty path or a Resource with non-empty resource_path.
+    ERROR: Error saving editor settings to
+    While attempting to print an error, another error was printed:
+
+Suite complète et interface F2 non testées. Aucune nouvelle capture. Minibus encore limité au banc. Prochaine étape, réserver reglages/vehicules.gd pour le choix du modèle et obtenir des concepteurs les références photo individuelles datées et sous licence, absentes des sources locales identifiées. Réseau interdit. Relecture demandée à ChatGPT sur la distance en file mixte.

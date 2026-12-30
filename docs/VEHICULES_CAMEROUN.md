@@ -515,3 +515,17 @@ prise le modèle actif, la visibilité du conducteur et les émissions des
 phares (5) et des feux stop (2,2). La plaque VV 0001 se lit sur les quatre
 images avec ce zoom. Le champ se resserre à 25 m pour examiner les détails.
 À 6 m, la caméra basse laisse voir seulement le haut du visage du conducteur.
+
+### Entrée en file mixte
+
+Le placement initial, le retour en bout de voie et la sortie d’attente
+utilisent désormais la distance entre véhicules de F2, comme le freinage.
+Avec le minibus et la voiture, les demi-longueurs totalisent 4,98 m.
+La distance minimale entre centres sur la même voie est donc de 5,98 m
+au réglage de 1 m et de 12,98 m au réglage de 8 m. Elle reste de 6,98 m
+par défaut.
+
+Sous Godot 4.8, `python tools/vehicules/circulation.py` a vérifié la sortie
+d’attente dans les deux sens, avec chaque véhicule à tour de rôle en tête.
+Aux deux extrêmes du réglage, le véhicule attend encore 1 cm sous le seuil
+et apparaît à l’entrée 1 cm au-dessus. Le banc modifie la valeur en mémoire.

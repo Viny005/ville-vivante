@@ -238,13 +238,14 @@ func tick(delta: float, player: Vector3, people: Array, conditions, minute: int)
 
 func entry_clear(entry: Vector3, car: CharacterBody3D, people: Array) -> bool:
     var demi := _demi_gabarit(car)
+    var marge := float(reglages.distance_securite)
     # Conserver les marges historiques de la voiture (1,90 m entre axes,
     # rectangle de demi-côtés 1,60 et 5 m autour du centre pour un piéton).
     for other in vehicles:
         if other==car or other.en_attente:
             continue
         var ensemble := demi + _demi_gabarit(other)
-        if absf(other.position.x-entry.x)<ensemble.x+.06 and absf(other.position.z-entry.z)<ensemble.z+MIN_GAP:
+        if absf(other.position.x-entry.x)<ensemble.x+.06 and absf(other.position.z-entry.z)<ensemble.z+marge:
             return false
     for person in people:
         if is_instance_valid(person) and absf(person.global_position.x-entry.x)<demi.x+.68 and absf(person.global_position.z-entry.z)<demi.z+2.82:

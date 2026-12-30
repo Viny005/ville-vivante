@@ -185,6 +185,9 @@ func tester_gabarits() -> bool:
                 if trafic.entry_clear(Vector3.ZERO, premier, []) != (lateral > 2.30):
                     return false
             premier.attendre(false)
+            if not tester_insertion(trafic, premier, second, sens):
+                push_error("Insertion en file mixte, sens %d" % sens)
+                return false
         bus.position = Vector3.ZERO
         auto.position = Vector3(0, 0, 20 * sens)
         pieton.position = Vector3(1.75, 0, 5.5 * sens)
@@ -230,6 +233,25 @@ func tester_gabarits() -> bool:
             return false
     trafic.free()
     print("GABARITS_OK")
+    return true
+
+func tester_insertion(trafic: Node3D, entrant: CharacterBody3D, devant: CharacterBody3D, sens: int) -> bool:
+    var entree := Vector3(entrant.lane, .035, -trafic.EDGE * sens)
+    var initiale: float = trafic.reglages.distance_securite
+    for marge in [1.0, 8.0]:
+        trafic.reglages.distance_securite = marge
+        entrant.attendre(true)
+        # Demi-longueurs du minibus et de la voiture, puis marge entre pare-chocs.
+        for ecart in [-.01, .01]:
+            devant.position = entree + Vector3.BACK * sens * (2.80 + 2.18 + marge + ecart)
+            devant.speed = 0.0
+            trafic.tick(1.0 / 60, Vector3.ZERO, [], self, 720)
+            if entrant.en_attente != (ecart < 0):
+                return false
+        if not entrant.position.is_equal_approx(entree) or not entrant.visible:
+            return false
+    trafic.reglages.distance_securite = initiale
+    print("INSERTION_OK ", sens, " ", entrant.name)
     return true
 
 func tester_chocs(trafic: Node3D, bus: CharacterBody3D, minibus: Node3D, sens: int) -> bool:
