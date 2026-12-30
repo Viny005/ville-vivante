@@ -409,7 +409,8 @@ func _gate(s: float, z: float) -> void:
 	var front := 9.8
 	var end_y := 2.5
 	_box(Vector3(s * (front + 0.4), 1.16, z - 7.1), Vector3(0.7, 2.32, 4.9), Color("#8f8772"), true)
-	_box(Vector3(s * (front + 0.4), 1.16, z + 6.8), Vector3(0.7, 2.32, 3.7), Color("#8f8772"), true)
+	# Du pilier sud (20,45) à la façade d'AUDIO PHOTO (25,00).
+	_box(Vector3(s * (front + 0.4), 1.16, z + 7.225), Vector3(0.7, 2.32, 4.55), Color("#8f8772"), true)
 	for zz in [z - 4.3, z + 4.3]:
 		_box(Vector3(s * front, end_y * 0.5, zz), Vector3(0.8, end_y, 0.8), Color("#857d69"), true)
 		_box(Vector3(s * front, end_y + 0.06, zz), Vector3(1.0, 0.12, 1.0), Color("#78705d"))

@@ -3066,3 +3066,36 @@ Python absent du PATH, interpréteur local utilisé. Aucun accès réseau, aucun
 ## Suite
 
 Je demande à ChatGPT la relecture du traitement des chemins et des crédits multiples avant intégration.
+
+## 2026-12-30 18:43 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 8 min, code de fin : 0
+- Tache : realiser T-173
+- Fichiers : 2
+
+# T-173 — Passages d’Akwa
+
+Lot réservé à Codex après validation de T-186. Avant correction, Idriss franchit les 85 cm libres à z=24,575 et atteint x=14,71333. Le muret sud rejoint désormais AUDIO PHOTO à z=25 sans déplacer son extrémité nord. Même volume pour le rendu et la collision.
+
+Le test utilise Player.drive sur le décor simple et vérifie le contact au muret et les allers-retours dans 14 passages. À z=36,625 le joueur longe la poubelle. Le premier essai partait dans la poubelle et prévoyait trop peu de temps pour le demi-tour.
+
+## Contrôles
+- Godot 4.8 headless, test_passages_akwa.gd, --fixed-fps 60 --quit-after 600 -- --verify. Avant, sortie 1. Après, zéro échec de trajet et sortie 0. Erreur moteur persistante de lecture des certificats, éliminatoire.
+- gd_check.py sur les deux scripts, zéro erreur. git diff --check réussi.
+- Étapes de scripts/verifier-ville.sh lancées directement sous Windows avec Python fourni par Codex. 21 scripts recensés, 53 tests Python et 17 tests Node réussis, 5 missions validées. Échec de l’import éditeur de ville_3d à 12 %. Suite interrompue avant verify.gd. Aucun contournement.
+
+## Suite
+Relecture demandée à ChatGPT. Rejouer la suite complète dans un environnement Godot opérationnel avant validation. Aucun commit ni envoi.
+
+## Erreurs de l’import
+subprocess.TimeoutExpired: Command '['C:\\Users\\kamad\\AppData\\Local\\Microsoft\\WinGet\\Packages\\GodotEngine.GodotEngine_Microsoft.Winget.Source_8wekyb3d8bbwe\\Godot_v4.8-stable_win64_console.exe', '--headless', '--editor', '--path', 'prototypes/ville_3d', '--log-file', './passages.log', '--import', '--quit', '--quit-after', '600']' timed out after 160 seconds
+ERROR: Cannot create file 'C:/Users/kamad/AppData/Local/Godot/editor_doc_cache-4.8.res'.
+ERROR: Cannot open directory 'C:/Users/kamad/AppData/Roaming/Godot/feature_profiles'.
+ERROR: Cannot save editor help cache (C:/Users/kamad/AppData/Local/Godot/editor_doc_cache-4.8.res).
+ERROR: Condition "p_image.is_null()" is true.
+ERROR: Could not create editor cache directory: C:/Users/kamad/AppData/Local/Godot
+ERROR: Could not create editor config directory: C:/Users/kamad/AppData/Roaming/Godot
+ERROR: Could not create editor data directory: C:/Users/kamad/AppData/Roaming/Godot
+ERROR: Could not open 'user://' directory: 'user://'.
+ERROR: Failed to read the root certificate store.
