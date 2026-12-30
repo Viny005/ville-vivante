@@ -3000,3 +3000,43 @@ Tâche prioritaire réservée à Codex pour les saisons réelles de Douala. La b
 ## Suite
 
 Relecture demandée à ChatGPT. Comparaison limitée à la série de Douala sourcée dans soleil.gd et aux quatre mois de HABITANTS.md. Vérifier les douze valeurs sur le relevé original quand le réseau sera autorisé. Après intégration de T-214 (PR 58), vérifier en scène les imperméables des adultes éligibles pendant une averse puis leur retrait, ainsi que la lisibilité du HUD. Les modèles et leur gestion sont hors réservation. Suite complète non exécutée. Aucun commit ni envoi.
+
+## 2026-12-30 18:31 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 5 min, code de fin : 0
+- Tache : realiser T-144
+- Fichiers : 1
+
+# T-144 — Lanceur de tests Godot
+
+Lot réservé par la consigne, dépendance T-015 validée. La liste fixe oubliait cinq scripts sur vingt. Seul scripts/verifier-ville.sh change dans le dépôt.
+
+Le lanceur trie et déduplique les chemins de l’index et les nouveaux fichiers non ignorés. Il vérifie chaque script avant la suite et avant son appel. Il conserve les deux imports et verify.gd, recherche le project.godot parent et exécute les scripts autonomes depuis leur dossier. Tous reçoivent -- --verify.
+
+## Vérifications
+
+- Git Bash 5.2, bash -n et git diff --check réussis. Git annonce une conversion LF vers CRLF lors d’une prochaine réécriture locale.
+- Simulation Bash avec Python, Node et Godot remplacés par des fonctions. Code 0, deux imports, verify.gd et les 20 tests du dépôt chacun une fois. Au premier test, sortie 7 ou SCRIPT ERROR avec sortie 0 donnent chacun un arrêt immédiat du lanceur avec code 1. Chemin absent injecté et inventaire vide donnent chacun le code 1 avant tout appel moteur.
+- Godot 4.8 réel, test_demarche_rue.gd avec -- --verify, --quit-after 120 et délai de 150 s. OK démarches de rue, sortie 0 mais erreurs moteur éliminatoires. Suite complète non exécutée. Aucun contournement.
+
+## Suite
+
+Relecture demandée à ChatGPT. Rejouer la suite complète dans un environnement Godot fonctionnel. Une suppression déjà retirée de l’index ou un fichier absent d’une archive sans Git ne laisse aucune référence à vérifier. Aucun commit ni envoi.
+
+## Journal exact de la commande Godot
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+ERROR: Could not create editor data directory: C:/Users/kamad/AppData/Roaming/Godot
+   at: EditorPaths (editor/file_system/editor_paths.cpp:211)
+ERROR: Could not create editor config directory: C:/Users/kamad/AppData/Roaming/Godot
+   at: EditorPaths (editor/file_system/editor_paths.cpp:226)
+ERROR: Could not create editor cache directory: C:/Users/kamad/AppData/Local/Godot
+   at: EditorPaths (editor/file_system/editor_paths.cpp:247)
+
+OK démarches de rue
+ERROR: Failed to read the root certificate store.
+   at: get_system_ca_certificates (platform/windows/os_windows.cpp:2647)
+ERROR: Can't save resource to empty path. Provide non-empty path or a Resource with non-empty resource_path.
+   at: save (core/io/resource_saver.cpp:108)
+ERROR: Error saving editor settings to 
+   at: save (editor/settings/editor_settings.cpp:1592)

@@ -17,24 +17,48 @@ run_godot() {
     fi
     rm -f "$log"
 }
+# L'index conserve les tests supprimés du disque. Inclure aussi les nouveaux
+# scripts locaux, même avant git add. Hors dépôt, parcourir l'archive.
+manifest=$(mktemp)
+trap 'rm -f "$manifest"' EXIT
+if [[ -e .git ]]; then
+    git ls-files -z --cached --others --exclude-standard -- ':(glob)**/test_*.gd'
+else
+    find . -name .godot -prune -o -type f -name 'test_*.gd' -print0
+fi | LC_ALL=C sort -zu > "$manifest"
+
+require_script() {
+    if [[ ! -f "$1" || ! -s "$1" ]]; then
+        printf 'Script Godot absent ou vide : %s\n' "$1" >&2
+        exit 1
+    fi
+}
+
+[[ -s "$manifest" ]] || { echo 'Aucun test_*.gd trouvé' >&2; exit 1; }
+require_script prototypes/ville_3d/verify.gd
+while IFS= read -r -d '' file; do
+    require_script "$file"
+done < "$manifest"
+
 python -m unittest discover -s tests -v
 python -m tools.akwa
 node --test prototypes/akwa/tests/mission.test.js
 run_godot --headless --editor --path prototypes/ville_3d --import --quit
 run_godot --headless --path prototypes/ville_3d --script verify.gd -- --verify
-run_godot --headless --path prototypes/ville_3d --script test_pedestrians.gd
-run_godot --headless --path prototypes/ville_3d --script test_city_conditions.gd
-run_godot --headless --path prototypes/ville_3d --script test_traffic.gd
-run_godot --headless --path prototypes/ville_3d --script test_incidents.gd
-run_godot --headless --path prototypes/ville_3d --script test_encounters.gd -- --verify
-run_godot --headless --path prototypes/ville_3d --script test_config.gd -- --verify
-run_godot --headless --path prototypes/ville_3d --script test_weather.gd -- --verify
-run_godot --headless --path prototypes/ville_3d --script test_rendu.gd -- --verify
 run_godot --headless --editor --path prototypes/banc_rendu --import --quit
-run_godot --headless --path prototypes/banc_rendu --script test_banc.gd
-run_godot --headless --path prototypes/ville_3d --script test_architecture.gd -- --verify
-run_godot --headless --path prototypes/ville_3d --script test_realisme.gd -- --verify
-run_godot --headless --path prototypes/ville_3d --script residents/test_residents.gd -- --verify
-run_godot --headless --path prototypes/ville_3d --script residents/test_tarifs.gd
-run_godot --headless --path prototypes/ville_3d --script test_atelier.gd -- --verify
-run_godot --headless --path prototypes/ville_3d --script interface/test_interface.gd
+
+while IFS= read -r -d '' file; do
+    file=${file#./}
+    require_script "$file"
+    printf 'Test Godot : %s\n' "$file"
+    # Remonter au projet qui définit res:// ou rester près du script autonome.
+    project=$(dirname "$file")
+    while [[ ! -f "$project/project.godot" ]]; do
+        if [[ "$project" == . ]]; then
+            project=$(dirname "$file")
+            break
+        fi
+        project=$(dirname "$project")
+    done
+    run_godot --headless --path "$project" --script "${file#"$project"/}" -- --verify
+done < "$manifest"
