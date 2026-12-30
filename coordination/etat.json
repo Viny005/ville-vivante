@@ -1,5 +1,5 @@
 {
-  "version": 976,
+  "version": 977,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -2512,7 +2512,7 @@
       "titre": "Téléchargeur : refuser une fiche vide et un chemin en double",
       "domaine": "securite",
       "priorite": 2,
-      "etat": "PRETE",
+      "etat": "RESERVEE",
       "fichiers": [
         "tools/telecharger_ressources.py"
       ],
@@ -2522,7 +2522,7 @@
       "criteres": "Une texture sans carte à la résolution demandée échoue avec un message clair ; deux entrées au même chemin sont refusées ; tests sans réseau",
       "issue": null,
       "propose_par": "claude-fabrice",
-      "generation": 0,
+      "generation": 1,
       "ecartes": [
         "claude-fabrice"
       ],
@@ -2534,7 +2534,14 @@
           "le": "2026-12-26T12:08:51Z"
         }
       ],
-      "pour": "codex"
+      "pour": "codex",
+      "contributeurs": [
+        "codex"
+      ],
+      "porteur": "codex",
+      "branche": "codex/qualite-integration",
+      "expire": "2026-12-30T19:07:22Z",
+      "vu": "2026-12-30T17:37:22Z"
     },
     "T-155": {
       "titre": "Alléger les personnages et les véhicules dans la rue",
