@@ -5,6 +5,7 @@ const MODES := ["auto","clear","rain","storm"]
 const TRANSITION := 18
 const DRY_LOOKBACK := 90
 const Soleil = preload("res://soleil.gd")
+const Residents = preload("res://residents/resident_sim.gd")
 
 static func defaults() -> Dictionary:
     return {"mode":"auto","seed":3818,"episode_minutes":180,"rain_chance":.38,
@@ -62,8 +63,8 @@ func sample(minute: int, settings: Dictionary) -> Dictionary:
     if settings.get("season",false):
         season = season_label(int(settings.start_day) + floori(minute / 1440.0))
         label = season + " · " + label
-    # Même seuil que ResidentSim.RAIN_LIMIT, y compris en saison sèche.
-    return {"season_label":season,"tenue_pluie":rain >= .35,
+    # La tenue suit l'averse comme les activités, même si la route reste humide.
+    return {"season_label":season,"tenue_pluie":rain >= Residents.RAIN_LIMIT,
         "rain":clampf(rain,0,1),"wetness":clampf(wet,0,1),
         "cloud":clampf(rain*1.03,0,1),"wind":float(settings.wind)*(0.35+rain*.65),
         "traffic_factor":float(settings.traffic_factor),"label":label}

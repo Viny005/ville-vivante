@@ -2973,3 +2973,30 @@ Activation par défaut, saison dans le libellé du HUD, graine initiale 3818 pou
 ## Suite et relecture
 
 Relecture demandée à ChatGPT. Comparaison hors ligne avec soleil.gd et les quatre valeurs documentées dans HABITANTS.md. Confirmer les douze valeurs auprès de la source citée quand une vérification externe sera permise. Vérifier la lisibilité du HUD en jeu et terminer le test météo isolé en mode --verify. Coordonner avec T-214 pour appliquer tenue_pluie aux modèles et contrôler le retour à la tenue sèche. Ces fichiers ne sont pas réservés à T-209. Aucun commit ni envoi.
+
+## 2026-12-30 18:00 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 8 min, code de fin : 0
+- Tache : realiser T-209
+- Fichiers : 3
+
+# T-209 — reprise du passage db8e04be
+
+Tâche prioritaire réservée à Codex pour les saisons réelles de Douala. La branche contient déjà les saisons par défaut, le libellé du HUD et la conservation des profils. Le signal tenue_pluie utilise désormais directement le seuil des activités des habitants. Le scénario automatique vérifie le retour à la tenue sèche, la fin de la couverture des étals puis la reprise de vitesse une fois la route sèche. Deux essais en janvier encadrent le seuil. Aucun réglage supplémentaire.
+
+## Contrôles locaux
+
+- Godot 4.8 --headless --fixed-fps 60 --quit-after 600 --script test_weather.gd -- --verify, deux exécutions dont une sur la version finale, 29 réussites et zéro échec chacune avant le délai (170 puis 175 secondes).
+
+- Godot 4.8.stable.official.6b1d9928d, test_saisons.gd -- --verify, limite de 600 images, 51 réussites et zéro échec, sortie 0.
+- gd_check.py du projet avec Python du runtime Codex, deux scripts validés, zéro erreur. La commande python est absente du PATH.
+- git diff --check signale les fins de ligne CRLF de weather.gd. Contrôle avec core.whitespace=cr-at-eol réussi en conservant le format initial.
+- Godot signale au démarrage des tests, sans contournement
+
+    ERROR: Failed to open log file for writing: user://logs/godot.log
+    ERROR: Failed to read the root certificate store.
+
+## Suite
+
+Relecture demandée à ChatGPT. Comparaison limitée à la série de Douala sourcée dans soleil.gd et aux quatre mois de HABITANTS.md. Vérifier les douze valeurs sur le relevé original quand le réseau sera autorisé. Après intégration de T-214 (PR 58), vérifier en scène les imperméables des adultes éligibles pendant une averse puis leur retrait, ainsi que la lisibilité du HUD. Les modèles et leur gestion sont hors réservation. Suite complète non exécutée. Aucun commit ni envoi.

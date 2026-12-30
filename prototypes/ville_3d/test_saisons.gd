@@ -55,7 +55,7 @@ func _init() -> void:
     for seed_value in 100:
         settings.seed = seed_value
         state = model.sample(minute,settings)
-        if state.rain >= Sim.RAIN_LIMIT:
+        if state.rain >= Sim.RAIN_LIMIT and model.target(12,settings) == 0.0:
             break
     var roads := Conditions.new()
     roads.weather = state
@@ -68,6 +68,30 @@ func _init() -> void:
         if sim.state_at(id,minute).activite == "couvrir_marchandise":
             covered += 1
     check(covered > 0,"Étals couverts")
+    # 12e frontière d'épisode, midi du deuxième jour. L'averse de 9 h vient de finir.
+    var noon := 12 * int(settings.episode_minutes)
+    state = model.sample(noon + Weather.TRANSITION,settings)
+    roads.weather = state
+    sim.set_rain(state.rain)
+    check(state.rain == 0 and not state.tenue_pluie and state.wetness > 0 and
+        roads.conditions("commerces",noon + Weather.TRANSITION).weather_speed < 1,
+        "Fin d’averse, tenue sèche avant la chaussée")
+    covered = 0
+    for id in sim.size():
+        if sim.state_at(id,noon + Weather.TRANSITION).activite == "couvrir_marchandise":
+            covered += 1
+    check(covered == 0,"Les vendeurs ne couvrent plus les étals")
+    var dry := noon + Weather.TRANSITION + Weather.DRY_LOOKBACK
+    roads.weather = model.sample(dry,settings)
+    check(roads.weather.wetness == 0 and roads.conditions("commerces",dry).weather_speed == 1,
+        "Chaussée sèche, fin du ralentissement météo")
+    settings.mode = "storm"
+    settings.start_day = 1
+    settings.intensity = Sim.RAIN_LIMIT
+    check(model.sample(minute,settings).tenue_pluie,"Averse au seuil en saison sèche")
+    settings.intensity -= .01
+    check(not model.sample(minute,settings).tenue_pluie,"Pluie sous le seuil")
+    settings.start_day = 213
     settings.mode = "clear"
     state = model.sample(minute,settings)
     check(not state.tenue_pluie and state.wetness == 0 and state.season_label == "Saison des pluies","Éclaircie forcée en août")
