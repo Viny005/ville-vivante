@@ -1,5 +1,5 @@
 {
-  "version": 968,
+  "version": 969,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -4802,7 +4802,7 @@
       "titre": "Vraies saisons de Douala activées par défaut",
       "domaine": "rendu",
       "priorite": 1,
-      "etat": "PRETE",
+      "etat": "RESERVEE",
       "fichiers": [
         "prototypes/ville_3d/weather.gd",
         "prototypes/ville_3d/test_saisons.gd",
@@ -4814,8 +4814,15 @@
       "criteres": "Demande de Merveil : représenter les saisons réelles. Le jeu a déjà une option de pluie saisonnière, désactivée par défaut : vérifier ses valeurs avec des relevés climatiques sourcés pour Douala, l'activer par défaut, montrer la saison au joueur, et l'accorder aux routes, tenues et activités. Ne pas appliquer à Douala le calendrier d'une autre ville. Anciens profils conservés.",
       "issue": null,
       "propose_par": "claude",
-      "generation": 0,
-      "pour": "claude"
+      "generation": 1,
+      "pour": "claude",
+      "contributeurs": [
+        "codex"
+      ],
+      "porteur": "codex",
+      "branche": "codex/qualite-integration",
+      "expire": "2026-12-30T18:00:27Z",
+      "vu": "2026-12-30T16:30:27Z"
     },
     "T-210": {
       "titre": "Sons différents selon la zone et la ville",
