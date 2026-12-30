@@ -1,5 +1,5 @@
 {
-  "version": 957,
+  "version": 958,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -4546,7 +4546,7 @@
       "titre": "Chaque habitant a ses langues",
       "domaine": "habitants",
       "priorite": 1,
-      "etat": "PRETE",
+      "etat": "RESERVEE",
       "fichiers": [
         "prototypes/ville_3d/reglages/langues.gd",
         "prototypes/ville_3d/residents/langues.gd",
@@ -4561,7 +4561,7 @@
       "criteres": "Décision de Merveil : français, anglais, camfranglais, pidgin, ou plusieurs. Langues et aisance dans la fiche de l'habitant, langue sur chaque réplique, choix d'une langue commune, scène jamais bloquée sans langue commune. Profil jamais déduit du nom, du quartier ou du métier. Parts réglables dans F2, présentées comme estimations. Selon docs/PARLER_DOUALA.md. [Essai GitHub Godot 4.8 complet, verifier-ville.sh : réussi sur le commit f6af61f3c74eac6079b3bd9ba9b28d5de0aeb73f, 0 échec, PR 55.]",
       "issue": null,
       "propose_par": "claude",
-      "generation": 2,
+      "generation": 3,
       "pour": "claude",
       "precisions": [
         {
@@ -4583,10 +4583,11 @@
         }
       ],
       "contributeurs": [
-        "claude"
+        "claude",
+        "codex"
       ],
-      "branche": "claude/langues-habitants",
-      "vu": "2026-12-28T02:23:51Z",
+      "branche": "codex/qualite-integration",
+      "vu": "2026-12-30T14:00:22Z",
       "reprise": "Reprise le 27/12 à 19:36 (Paris), pause levée par Merveil",
       "sha": "f6af61f3c74eac6079b3bd9ba9b28d5de0aeb73f",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/55",
@@ -4596,7 +4597,9 @@
         "sha": "f6af61f3c74eac6079b3bd9ba9b28d5de0aeb73f",
         "accepte": false,
         "lien": "https://github.com/Viny005/ville-vivante/commit/6e4b8e1fa735da964927d77eefc089858f845e4a"
-      }
+      },
+      "porteur": "codex",
+      "expire": "2026-12-30T15:30:22Z"
     },
     "T-203": {
       "titre": "Délits : témoins, foule, police et fuite",
