@@ -2666,3 +2666,39 @@ Le schéma propose une fraction de 0,001 à 0,999, par pas de 0,001. Akwa accept
 ## Suite et relecture
 
 ChatGPT, merci de reprendre la coordination et la relecture. Ne pas intégrer ces trois scripts seuls. Réserver les raccordements de la PR 60 dans reglages/registre.gd, world.gd et residents/resident_sim.gd ou fournir une base qui les contient. Sans eux F2 ignore le module et les anciennes parties risquent de régénérer des habitants différents. Vérifier aussi la dépendance PR 7, centraliser la règle de pluie dans residents/data/activities.json comme dans la PR et retirer alors le doublon de population.gd. Rejouer le test, la reprise ancienne, F2 et la suite complète avec le contrôle de la PR dans scripts/verifier-ville.sh. Aucune publication locale.
+
+## 2026-12-30 12:31 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 13 min, code de fin : 0
+- Tache : realiser T-226
+- Fichiers : 3
+
+# T-226 — Caméra et poteaux
+
+Tâche prioritaire attribuée à Codex. Le rayon du monde raccourcissait la vue sur un poteau fin. Dans player.gd, le joueur actif vérifie après le parent la forme touchée ou le bord de l’objectif. Pour les boîtes hautes de section jusqu’à 25 cm, il essaie deux angles à distance constante. Le rayon de contrôle dépasse l’objectif de 22 cm. Aucun corps entier exclu car les murs et poteaux partagent le même. Les réglages F2 existants restent la référence. Seuils internes de collision, aucun nouveau réglage.
+
+## Vérifications
+
+Godot 4.8, scène principale et poteau en (5,05 m, 48 m) dans le plan horizontal. Banc local .agent/camera.gd, captures avant.png et apres.png dans .agent. Distance de 1,69 à 4,07 m. Avec un mur derrière puis devant le poteau, la caméra reste côté joueur. Test graphique final code 0. Poteau rasant, correction désactivée puis activée, objectif-avant.png et objectif-apres.png montrent le poteau sorti du champ. Contrôle du script gd_check réussi, zéro erreur. git diff --check limité à player.gd réussi.
+
+Suite de scripts/verifier-ville.sh lancée par étapes PowerShell. 53 tests Python réussis, tools.akwa code 0, 17 tests Node réussis. Import éditeur interrompu au délai de 170 s, code -1. Suite Godot restante non exécutée. Le lancement sans affichage signale également une erreur de certificats.
+
+## Limites et reprise
+
+Le test est local hors livraison. Surveiller le changement d’angle en mouvement. Le traitement dépend de l’ordre parent puis enfant et des champs caméra de world.gd. Relecture demandée à Claude sur la transition en mouvement. Rejouer la suite complète dans un environnement autorisé.
+
+Ne publier que prototypes/ville_3d/player.gd. L’import a réécrit 12 fichiers .import de personnages et sons et créé car.glb.import et car_loin.glb.import. Restauration des fichiers suivis par git restore --worktree refusée, aucune autre tentative.
+fatal: Unable to create 'C:/Users/kamad/Dev/ville-vivante-postes/codex/.git/index.lock': Permission denied
+
+Messages de l’import recopiés ci-dessous.
+
+ERROR: Cannot create file 'C:/Users/kamad/AppData/Local/Godot/editor_doc_cache-4.8.res'.
+ERROR: Cannot open directory 'C:/Users/kamad/AppData/Roaming/Godot/feature_profiles'.
+ERROR: Cannot save editor help cache (C:/Users/kamad/AppData/Local/Godot/editor_doc_cache-4.8.res).
+ERROR: Condition "p_image.is_null()" is true.
+ERROR: Could not create editor cache directory: C:/Users/kamad/AppData/Local/Godot
+ERROR: Could not create editor config directory: C:/Users/kamad/AppData/Roaming/Godot
+ERROR: Could not create editor data directory: C:/Users/kamad/AppData/Roaming/Godot
+ERROR: Could not open 'user://' directory: 'user://'.
+ERROR: Failed to read the root certificate store.

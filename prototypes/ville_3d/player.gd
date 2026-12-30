@@ -404,6 +404,56 @@ func faire_geste(nom: StringName, duree: float) -> void:
 func apply_incident(grade: int) -> bool:
     return condition.apply_incident(grade)
 
+func _physics_process(_delta: float) -> void:
+    # Le monde parent vient de placer la caméra et de résoudre les murs.
+    if not active:
+        return
+    var world := get_parent()
+    if not world.has_method("update_camera"):
+        return
+    var camera: Camera3D = world.camera
+    if camera == null or not camera.current:
+        return
+    var center := global_position + Vector3.UP * 1.53
+    var offset: Vector3 = Basis.from_euler(Vector3(world.pitch, world.heading, 0)) * world.camera_offset
+    var space := get_world_3d().direct_space_state
+    var ray := PhysicsRayQueryParameters3D.create(center, center + offset, 1, [get_rid()])
+    if camera.global_position.is_equal_approx(ray.to):
+        # Le rayon central peut raser un poteau qui couvre encore l'objectif.
+        var side := Vector3.UP.cross(offset).normalized() * .30
+        var lens := camera.global_position - offset.normalized() * camera.near
+        ray.from = lens - side
+        ray.to = lens + side
+        ray.hit_from_inside = true
+    var hit := space.intersect_ray(ray)
+    if hit.is_empty() or not hit.collider is StaticBody3D:
+        return
+    # La ville regroupe murs et poteaux dans un même corps. Ne jamais
+    # exclure ce corps entier, même pour le second rayon.
+    var body: StaticBody3D = hit.collider
+    var owner_id := body.shape_find_owner(hit.shape)
+    var shape := body.shape_owner_get_owner(owner_id) as CollisionShape3D
+    if shape == null or not shape.shape is BoxShape3D:
+        return
+    var size: Vector3 = shape.shape.size * shape.global_basis.get_scale().abs()
+    if maxf(size.x, size.z) > .25 or size.y < 2.0:
+        return
+    # Essayer les deux côtés en conservant la distance et la hauteur F2.
+    var clearance := Vector2(size.x, size.z).length() * .5 + .22
+    var pole := (shape.global_position - center).slide(Vector3.UP)
+    var angle := asin(clearance / maxf(pole.length(), clearance))
+    var bearing := offset.slide(Vector3.UP).signed_angle_to(pole, Vector3.UP)
+    ray.from = center
+    ray.hit_from_inside = true
+    # Côté stable même lorsque le rayon passe par le milieu du poteau.
+    for turn: float in [bearing + angle, bearing - angle]:
+        var target := center + offset.rotated(Vector3.UP, turn)
+        ray.to = target + (target - center).normalized() * .22
+        if space.intersect_ray(ray).is_empty():
+            camera.global_position = target
+            camera.look_at(center + Vector3.UP * .12, Vector3.UP)
+            return
+
 func drive(input: Vector2, camera_yaw: float, running: bool, delta: float, phone_open: bool) -> void:
     if active:
         var movement := Vector3(input.x,0,input.y).rotated(Vector3.UP,camera_yaw)
