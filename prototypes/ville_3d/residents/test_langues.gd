@@ -16,6 +16,7 @@ func _initialize() -> void:
     settings()
     profiles()
     records()
+    social_replies()
     exchanges()
     hero_languages()
     shared()
@@ -241,6 +242,33 @@ func haggling() -> void:
     pricing.offer(silent, silent.prix)
     check(silent.etat == "accepte" and silent.langue == "" and pricing.money(silent.prix) in silent.replique,
         "après le refus, le prix accepté reste visible sans langue commune")
+
+func social_replies() -> void:
+    var sim := Sim.new()
+    sim.setup(60, 99)
+    var pricing := Pricing.new()
+    pricing.setup(sim)
+    var values := Settings.defaults()
+    for item in values.profils:
+        item.part = 1.0 if item.id == "anglais" else 0.0
+    pricing.tongues.setup(99, values)
+    pricing.tongues.hero(0).merge(person("bien", "non", "non", "non"), true)
+    pricing.tongues.hero(1).merge(person("non", "bien", "non", "non"), true)
+    var raw := sim.approach(3, 600, 1)
+    var spoken := pricing.social_reply(3, raw, 1)
+    var gesture := pricing.social_reply(3, raw, 0)
+    check(spoken.langue == "anglais" and spoken.issue == raw.issue and spoken.id == 3 and not raw.has("langue"),
+        "le salut de la simulation conserve son issue et tient compte du protagoniste")
+    check(gesture.langue == "" and gesture.replique == values.gestes, "salut sans langue commune")
+    for item in values.aborder:
+        item.anglais = ""
+    var fallback := pricing.social_reply(3, raw, 1)
+    check(fallback.langue == "francais" and fallback.replique == raw.replique, "salut original sans traduction")
+    var kind: String = sim.town.social.incidents.keys()[0]
+    var witness := sim.incident(kind, 600, [3], false)[0]
+    var reaction := pricing.social_reply(3, witness)
+    check(reaction.langue == "anglais" and reaction.animation == witness.animation and reaction.delai_s == witness.delai_s and reaction.alerte == witness.alerte,
+        "le témoin réagit dans sa langue en gardant animation, délai et alerte")
 
 func records() -> void:
     var sim := Sim.new()

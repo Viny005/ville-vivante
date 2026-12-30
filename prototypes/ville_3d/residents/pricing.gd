@@ -29,14 +29,39 @@ func _refresh_languages() -> void:
             levels[language] = profile[language]
         sim.resident(id).langues = levels
 
-func _language(id: int, client: Dictionary) -> String:
+func _levels(id: int) -> Dictionary:
     # La simulation peut régénérer ses fiches sans recréer le service des prix.
     var card := sim.resident(id)
     if not card.has("langues"):
         tongues.setup(sim.town.seed_value, tongues.settings)
+    return card.langues
+
+func _language(id: int, client: Dictionary) -> String:
+    var levels := _levels(id)
     if client.has("langue"):
         return client.langue
-    return Tongues.common(card.langues, tongues.hero(client.get("qui", 0)), "etal")
+    return Tongues.common(levels, tongues.hero(client.get("qui", 0)), "etal")
+
+## Résultat brut de sim.approach ou d'un témoin de sim.incident.
+## Garder l'issue, l'animation et le délai sans rejouer la simulation.
+func social_reply(id: int, event: Dictionary, who: int = 0) -> Dictionary:
+    if event.is_empty():
+        return {}
+    var result := event.duplicate()
+    result.id = event.get("id", id)
+    var levels := _levels(result.id)
+    var language := Tongues.common(levels, tongues.hero(who))
+    var group := "aborder"
+    var kind := str(event.get("ton", ""))
+    var lines: Array = sim.town.social.aborder.get(kind, [])
+    if event.has("reaction"):
+        language = Tongues.own(levels)
+        group = "reactions"
+        kind = event.reaction
+        lines = sim.town.social.reactions[kind].repliques
+    var key := "%s/%s_%d" % [group, kind, lines.find(event.replique)]
+    result.merge(tongues.render(key, event.replique, language), true)
+    return result
 
 func entry(list: String, id: String) -> Dictionary:
     for item in settings[list]:

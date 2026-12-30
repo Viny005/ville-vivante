@@ -2921,3 +2921,27 @@ gd_check.py avec Python du runtime Codex a validé les trois scripts. git -c cor
     ERROR: Failed to read the root certificate store.
 
 Relecture demandée à ChatGPT. Tâche incomplète. Élargir la réservation à population.gd ou resident_sim.gd pour remplir les fiches dès la génération, à reglages/registre.gd et world.gd pour exposer et appliquer les estimations dans F2, et à street_cast.gd pour transmettre qui et conserver les dictionnaires du salut, des réactions et de la réponse différée. La file de rue de la PR 7 est absente ici. Brancher exchange et vérifier la file réelle après intégration. F2 et la suite complète restent à tester. docs/PARLER_DOUALA.md absent de cette copie. Aucun commit ni envoi.
+
+## 2026-12-30 17:00 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 4 min, code de fin : 0
+- Tache : realiser T-202
+- Fichiers : 2
+
+# T-202 — Chaque habitant a ses langues
+
+Reprise imposée après refus de la PR 55. La simulation renvoie les saluts et les réactions sans leur clé de traduction. Dans residents/pricing.gd, social_reply retrouve la variante dans les données sociales et rend une copie avec identifiant, texte et langue effective. Le salut tient compte du protagoniste et le témoin utilise sa propre langue. Les fiches régénérées sont actualisées comme pour les ventes.
+
+Quatre nouveaux contrôles dans residents/test_langues.gd utilisent sim.approach et sim.incident. Ils vérifient la langue, les gestes, le retour au français, la conservation de l’issue, de l’animation, du délai et de l’alerte.
+
+## Vérifications locales
+- gd_check.py avec Python du runtime Codex, deux scripts validés. git -c core.whitespace=cr-at-eol diff --check réussi.
+- Godot 4.8 sans affichage avec --quit-after 600, test_langues.gd 53 réussites et test_tarifs.gd 24 réussites, zéro échec, deux sorties 0.
+- À chaque lancement, écriture du journal et lecture des certificats en échec, sans contournement.
+
+    ERROR: Failed to open log file for writing: user://logs/godot.log
+    ERROR: Failed to read the root certificate store.
+
+## Suite nécessaire
+Relecture demandée à ChatGPT. Élargir la réservation avant de reprendre. Remplir les fiches dès la génération dans residents/population.gd ou residents/resident_sim.gd. Ajouter langues dans reglages/registre.gd et appliquer les réglages dans world.gd. Dans residents/street_cast.gd, appeler social_reply avec le protagoniste pour le salut et pour chaque témoin avec son identifiant, transmettre qui à street_reply et conserver les dictionnaires jusqu'à l'affichage. Brancher exchange à la file différée de la PR 7, absente ici. Vérifier en jeu la file et le changement de profil dans F2, puis lancer la suite complète. Ces contrôles restent à faire. docs/PARLER_DOUALA.md absent de cette copie. Aucun commit ni envoi.
