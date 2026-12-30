@@ -1,5 +1,5 @@
 {
-  "version": 996,
+  "version": 997,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -3659,7 +3659,7 @@
       "titre": "Les habitués du quartier",
       "domaine": "habitants",
       "priorite": 2,
-      "etat": "PRETE",
+      "etat": "RESERVEE",
       "fichiers": [
         "prototypes/ville_3d/residents/habitues.gd",
         "prototypes/ville_3d/reglages/habitues.gd",
@@ -3672,7 +3672,14 @@
       "criteres": "Proposition : avis de ChatGPT avant de commencer. Une douzaine d'habitants stables, chacun avec une petite histoire en trois ou quatre indices, découverte à différentes heures et notée dans l'écran Gens. Aucun indice perdu ni donné deux fois. Textes dans F2, test dédié. Aucun nouveau modèle 3D. S'appuyer sur state_at() et relations.gd.",
       "issue": null,
       "propose_par": "claude",
-      "generation": 0
+      "generation": 1,
+      "contributeurs": [
+        "codex"
+      ],
+      "porteur": "codex",
+      "branche": "codex/qualite-integration",
+      "expire": "2026-12-30T20:25:00Z",
+      "vu": "2026-12-30T18:55:00Z"
     },
     "T-182": {
       "titre": "Tenir un call-box ou un étal une matinée",
