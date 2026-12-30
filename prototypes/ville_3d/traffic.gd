@@ -6,6 +6,7 @@ const EDGE := 82.0
 const MIN_GAP := 2.0
 const RECYCLE_DISTANCE := 48.0
 const MAX_SPEED := 8.5
+const RAYON_PIETON := .35
 const Reglages = preload("res://reglages/vehicules.gd")
 var reglages: Dictionary = Reglages.defaults()
 var vehicles: Array[CharacterBody3D] = []
@@ -166,7 +167,7 @@ func gap_ahead(car: CharacterBody3D, people: Array) -> float:
                 continue
             var ahead: float = (point.z-car.global_position.z)*car.direction
             if ahead>=-demi.z:
-                gap = minf(gap,ahead-demi.z-.35)
+                gap = minf(gap,ahead-demi.z-RAYON_PIETON)
     return maxf(0.0,gap)
 
 ## Le corps conserve sa commande même quand seul le modèle simple roule.
@@ -247,7 +248,12 @@ func entry_clear(entry: Vector3, car: CharacterBody3D, people: Array) -> bool:
         var ensemble := demi + _demi_gabarit(other)
         if absf(other.position.x-entry.x)<ensemble.x+.06 and absf(other.position.z-entry.z)<ensemble.z+marge:
             return false
+    # Devant, ne pas entrer dans la distance de freinage déjà réservée au piéton.
+    var avant := demi.z + maxf(2.82, marge + RAYON_PIETON)
     for person in people:
-        if is_instance_valid(person) and absf(person.global_position.x-entry.x)<demi.x+.68 and absf(person.global_position.z-entry.z)<demi.z+2.82:
+        if not is_instance_valid(person) or absf(person.global_position.x-entry.x)>=demi.x+.68:
+            continue
+        var longitudinal: float = (person.global_position.z-entry.z)*car.direction
+        if longitudinal > -demi.z-2.82 and longitudinal < avant:
             return false
     return true

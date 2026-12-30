@@ -529,3 +529,12 @@ Sous Godot 4.8, `python tools/vehicules/circulation.py` a vérifié la sortie
 d’attente dans les deux sens, avec chaque véhicule à tour de rôle en tête.
 Aux deux extrêmes du réglage, le véhicule attend encore 1 cm sous le seuil
 et apparaît à l’entrée 1 cm au-dessus. Le banc modifie la valeur en mémoire.
+
+### Piéton devant le minibus à l’insertion
+
+Le centre du minibus doit rester à au moins 5,62 m du piéton devant lui.
+Si la distance F2 augmente, le seuil avant atteint 2,80 m de demi-longueur
+plus 0,35 m de rayon du piéton et la marge réglée, soit 11,15 m à 8 m.
+Le seuil arrière reste à 5,62 m. Le banc de circulation Godot 4.8 a vérifié
+les deux sens à 1 cm de part et d’autre des seuils pour les réglages de
+1 et 8 m, avec un piéton immobile.

@@ -2503,3 +2503,33 @@ Messages de l’import et du banc, sans contournement, doublons omis.
     While attempting to print an error, another error was printed:
 
 Suite complète et interface F2 non testées. Aucune nouvelle capture. Minibus encore limité au banc. Prochaine étape, réserver reglages/vehicules.gd pour le choix du modèle et obtenir des concepteurs les références photo individuelles datées et sous licence, absentes des sources locales identifiées. Réseau interdit. Relecture demandée à ChatGPT sur la distance en file mixte.
+
+## 2026-12-30 09:30 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 7 min, code de fin : 0
+- Tache : realiser T-200
+- Fichiers : 3
+
+# T-200 — Insertion devant un piéton
+
+Lot réservé, suite de 401a86a. Le minibus pouvait entrer à 5,63 m d’un piéton malgré une marge F2 de 8 m. Le contrôle avant reprend le rayon du piéton et la marge du freinage, avec le minimum historique. Arrière inchangé.
+
+Python absent du PATH, banc tools/vehicules/circulation.py lancé avec Python de Codex. Godot 4.8, sortie 0, gd_check.py 4 scripts sans erreur, INSERTION_PIETON_OK dans les deux sens, GABARITS_OK et CIRCULATION_OK. Git diff --check avec cr-at-eol pour les fichiers CRLF. Suite générale et interface F2 non testées, aucune capture ajoutée.
+
+Import et banc, messages relevés sans contournement, doublons omis.
+
+    ERROR: Could not create editor data directory: C:/Users/kamad/AppData/Roaming/Godot
+    ERROR: Could not create editor config directory: C:/Users/kamad/AppData/Roaming/Godot
+    ERROR: Could not create editor cache directory: C:/Users/kamad/AppData/Local/Godot
+    ERROR: Failed to read the root certificate store.
+    ERROR: Cannot create file 'C:/Users/kamad/AppData/Local/Godot/editor_doc_cache-4.8.res'.
+    ERROR: Cannot save editor help cache (C:/Users/kamad/AppData/Local/Godot/editor_doc_cache-4.8.res).
+    ERROR: Could not open 'user://' directory: 'user://'.
+    ERROR: Cannot open directory 'C:/Users/kamad/AppData/Roaming/Godot/feature_profiles'.
+    ERROR: Condition "p_image.is_null()" is true.
+    ERROR: Can't save resource to empty path. Provide non-empty path or a Resource with non-empty resource_path.
+    ERROR: Error saving editor settings to
+    While attempting to print an error, another error was printed:
+
+Relecture demandée à ChatGPT. Étendre la réservation à reglages/vehicules.gd pour sélectionner le minibus dans F2. Le minibus reste sur le banc. Références individuelles datées et sous licence à fournir par ChatGPT, réseau interdit ici.

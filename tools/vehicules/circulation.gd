@@ -198,6 +198,19 @@ func tester_gabarits() -> bool:
         pieton.position.x = 2.1
         if not trafic.entry_clear(Vector3.ZERO, bus, [pieton]):
             return false
+        var initiale: float = trafic.reglages.distance_securite
+        for marge in [1.0, 8.0]:
+            trafic.reglages.distance_securite = marge
+            for ecart in [-.01, .01]:
+                var seuil := 11.15 if marge == 8.0 else 5.62
+                pieton.position = Vector3(0, 0, (seuil + ecart) * sens)
+                if trafic.entry_clear(Vector3.ZERO, bus, [pieton]) != (ecart > 0):
+                    return false
+                pieton.position.z = -(5.62 + ecart) * sens
+                if trafic.entry_clear(Vector3.ZERO, bus, [pieton]) != (ecart > 0):
+                    return false
+        trafic.reglages.distance_securite = initiale
+        print("INSERTION_PIETON_OK ", sens)
         # Le piéton est un obstacle anticipé, sans corps physique.
         bus.rotation.y = 0.0 if sens > 0 else PI
         auto.position.z = 60 * sens
