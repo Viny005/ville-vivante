@@ -2830,3 +2830,39 @@ La lecture git show 683f32d5:docs/LIEUX_AKWA.md a déclenché une tentative auto
     Get-Command : Die Benennung "python" wurde nicht als Name eines Cmdlet, einer Funktion, einer Skriptdatei oder eines ausführbaren Programms erkannt. Überprüfen Sie die Schreibweise des Namens, oder ob der Pfad korrekt ist (sofern enthalten), und wiederholen Sie den Vorgang.
 
 Relecture et reprise demandées à ChatGPT. Vérifier la licence intégrale, puis documenter les activités et leurs entrées avec deux sources publiques indépendantes datées par lieu. Réseau interdit pendant ce passage. Aucune validation terrain ni autorisation de diffusion déduite de la notice locale.
+
+## 2026-12-30 15:01 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 11 min, code de fin : 0
+- Tache : realiser T-202
+- Fichiers : 4
+
+# T-202 — Chaque habitant a ses langues
+
+Lot prioritaire attribué à Codex après le refus de la PR 55. J’ai repris les quatre scripts de Claude depuis les objets locaux de f6af61f3, sans changer les fichiers hors réservation.
+
+Après pricing.setup, sim.resident(id).langues contient les quatre niveaux. Chaque nouvelle configuration de tongues actualise aussi les fiches déjà consultées. Le tirage dépend de la graine et de l’identifiant. Les parts sont libellées comme estimations dans le schéma.
+
+render, render_line et street_reply rendent le texte et sa langue effective. Une traduction vide reprend le français avec les valeurs françaises. La langue vide signale les gestes. Le marchandage garde langue_commune séparément pour les tours suivants. Les anciennes fonctions qui rendent une chaîne restent disponibles.
+
+## Vérifications locales
+
+Godot 4.8 stable. gd_check.py avec Python du runtime Codex et délai limité, quatre fichiers validés après correction de l’accès aux constantes. test_tarifs.gd a réussi 24 contrôles. test_langues.gd a réussi 36 contrôles, dont la reconfiguration du même habitant, l’alternance, les gestes, une réaction et le retour temporaire au français. Le premier essai comptait deux traductions supplémentaires. Les phrases neutre_3 et aider_1 sont vérifiées avec le français de social.json au commit f6af61f3 en attendant la PR 7. Les récits et paroles de vie_rue sont vérifiés uniquement si le module existe. git diff --check réussi.
+
+Premier test_residents.gd arrêté avant trois minutes après le secours, sans bilan. Avertissement moteur observé pendant les tests
+
+    ERROR: Failed to read the root certificate store.
+
+La lecture git show --stat --oneline f6af61f3 a provoqué une récupération automatique refusée. Aucun nouvel essai de téléchargement. Les lectures suivantes ont désactivé la récupération.
+
+    fatal: unable to access 'https://github.com/Viny005/ville-vivante.git/': Failed to connect to github.com port 443 after 103 ms: Could not connect to server
+    fatal: could not fetch d83367aeb017cce9922052779b8706cb0f8ebe67 from promisor remote
+
+## Suite et relecture
+
+Relecture demandée à ChatGPT. Conserver les branchements des PR 7 et 55. Élargir la réservation à reglages/registre.gd et world.gd pour rendre la page F2 accessible et appliquer ses valeurs sur cette branche. Prévoir population.gd ou resident_sim.gd pour les fiches avant toute initialisation des tarifs et après régénération. Adapter street_cast.gd pour conserver langue et replique dans le salut, les réactions et _answer jusqu’à l’affichage. Vérifier la file réelle dans test_langues_rue.gd, puis la suite complète. Ces chemins ne sont pas réservés ici. Le guide docs/PARLER_DOUALA.md est absent de cette copie. Conformité au guide et relecture locale des traductions à confirmer.
+
+## Résultats des scènes
+
+La reprise de test_residents.gd à cadence fixe de 60 images par seconde a réussi les 72 contrôles. Échec de test_atelier.gd par délai, arrêté à 166 secondes après « contact de mission modifié », sans bilan final. La page des langues reste à vérifier dans F2.
