@@ -1,5 +1,5 @@
 {
-  "version": 982,
+  "version": 983,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -4968,7 +4968,7 @@
       "titre": "Exporter la liste complète des lieux et rues Overture autour de Z0",
       "domaine": "documentation",
       "priorite": 2,
-      "etat": "PRETE",
+      "etat": "RESERVEE",
       "fichiers": [
         "tools/extraction_lieux.py",
         "docs/LIEUX_AKWA.md"
@@ -4977,8 +4977,15 @@
       "criteres": "un script lit prototypes/ville_3d/interface/carte/carte.json et prototypes/banc_rendu/donnees/akwa.json et produit la liste exhaustive des divisions (nom, type, x, z), des rues nommees (nom, classe, position) et des etapes d'itineraires ; docs/LIEUX_AKWA.md annexe les carrefours et cotes reels autour du point d'ancrage 9,6975 E / 4,0500 N, en gardant la distinction verifie/non verifie et l'attribution ODbL",
       "issue": null,
       "propose_par": "devin",
-      "generation": 0,
-      "pour": "codex"
+      "generation": 1,
+      "pour": "codex",
+      "contributeurs": [
+        "codex"
+      ],
+      "porteur": "codex",
+      "branche": "codex/qualite-integration",
+      "expire": "2026-12-30T19:30:23Z",
+      "vu": "2026-12-30T18:00:23Z"
     },
     "T-213": {
       "titre": "Documenter la licence des troncons non-OSM des donnees de carte",
