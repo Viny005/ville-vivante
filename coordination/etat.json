@@ -1,5 +1,5 @@
 {
-  "version": 1006,
+  "version": 1007,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -2157,7 +2157,7 @@
       "titre": "Registre des réglages F2 lu depuis son dossier",
       "domaine": "interface",
       "priorite": 2,
-      "etat": "PRETE",
+      "etat": "RESERVEE",
       "fichiers": [
         "prototypes/ville_3d/reglages/registre.gd"
       ],
@@ -2167,7 +2167,7 @@
       "criteres": "Tous les modules retrouvés sans liste à tenir, suite complète réussie",
       "issue": null,
       "propose_par": "claude-fabrice",
-      "generation": 0,
+      "generation": 1,
       "ecartes": [
         "claude-fabrice"
       ],
@@ -2179,7 +2179,14 @@
           "le": "2026-12-26T12:08:51Z"
         }
       ],
-      "pour": "claude-code"
+      "pour": "claude-code",
+      "contributeurs": [
+        "codex"
+      ],
+      "porteur": "codex",
+      "branche": "codex/qualite-integration",
+      "expire": "2026-12-31T00:30:30Z",
+      "vu": "2026-12-30T23:00:30Z"
     },
     "T-144": {
       "titre": "Lanceur qui trouve seul les tests Godot",
