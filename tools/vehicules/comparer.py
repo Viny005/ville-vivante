@@ -1,4 +1,6 @@
 """Comparaison hors ligne des GLB de T-200. Ajouter --rendu pour Godot 4.8."""
+import argparse
+import hashlib
 import json
 import os
 import shutil
@@ -39,9 +41,11 @@ def triangles(glb):
     return sum(compter(i) for i in doc["scenes"][doc.get("scene", 0)]["nodes"])
 
 
-def comparer(dossier, rendu, complete=False):
+def comparer(dossier, rendu, complete=False, car_local=False):
     (dossier / "project.godot").write_text("config_version=5\n")
     flotte = FLOTTE
+    if car_local:
+        complete = True
     if complete:
         flotte += ("moto_taxi_125", "moto_route_125", "car")
     if rendu:
@@ -62,9 +66,14 @@ def comparer(dossier, rendu, complete=False):
             elif genre == "car":
                 source = CAR
             chemin = f"prototypes/ville_3d/modeles/{famille}/{nom}.glb"
-            glb = subprocess.check_output(
-                ["git", "cat-file", "blob", f"{source}:{chemin}"], cwd=ICI,
-                env=dict(os.environ, GIT_NO_LAZY_FETCH="1"))
+            if car_local and genre == "car" and rev == PR:
+                glb = (ICI.parents[1] / chemin).read_bytes()
+                source = hashlib.sha256(glb).hexdigest()
+                print("Minibus local SHA-256", source, flush=True)
+            else:
+                glb = subprocess.check_output(
+                    ["git", "cat-file", "blob", f"{source}:{chemin}"], cwd=ICI,
+                    env=dict(os.environ, GIT_NO_LAZY_FETCH="1"))
             n = triangles(glb)
             print(source[:7], genre, nom, n, flush=True)
             total += n
@@ -76,6 +85,8 @@ def comparer(dossier, rendu, complete=False):
             nom_vue = f"flotte-{rev[:7]}"
             if complete:
                 nom_vue = "sept-base" if rev == BASE else "sept-assemblage"
+            if car_local:
+                nom_vue += "-car-local"
             resultat = subprocess.run([
                 os.environ["GODOT"], "--path", str(dossier), "--log-file",
                 str(dossier / "godot.log"), "--audio-driver", "Dummy",
@@ -90,5 +101,11 @@ def comparer(dossier, rendu, complete=False):
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--rendu", action="store_true")
+    parser.add_argument("--complete", action="store_true")
+    parser.add_argument("--car-local", action="store_true",
+                        help="Comparer les sept véhicules avec le minibus du dossier de travail")
+    args = parser.parse_args()
     with tempfile.TemporaryDirectory(dir=ICI) as tmp:
-        comparer(Path(tmp), "--rendu" in sys.argv, "--complete" in sys.argv)
+        comparer(Path(tmp), args.rendu, args.complete, args.car_local)

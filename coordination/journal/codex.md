@@ -2594,3 +2594,30 @@ Import, initialisation et rendu Godot ont signalé les erreurs suivantes, sans c
     ERROR: Can't create shader cache folder, no shader caching will happen: user://
 
 Relecture demandée à ChatGPT. Prochain pas, obtenir les références photo individuelles datées et licenciées auprès des auteurs (réseau interdit ici) et étendre la réservation à prototypes/ville_3d/reglages/vehicules.gd pour le choix du minibus dans F2. Le banc modifie la fiche directement.
+
+## 2026-12-30 11:00 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 5 min, code de fin : 0
+- Tache : realiser T-200
+- Fichiers : 4
+
+# T-200 — Contrôle des sept véhicules
+
+Lot réservé à Codex. La comparaison utilisait encore le minibus 94a6769 malgré le changement de GLB de 57a9bd1. Ajout de --car-local, deux captures distinctes et protocole documenté. Aucun réglage de jeu ajouté.
+
+Python fourni par Codex (python absent du PATH). comparer.py --complete a retrouvé 1 421 774 et 989 659 triangles. comparer.py --car-local --rendu a réussi sous Godot 4.8.stable.official.6b1d9928d, gd_check inclus (un fichier, zéro erreur). Cinq relevés identiques par flotte, 594 puis 592 appels et mêmes totaux de triangles. Get-FileHash confirme la base identique et le nouvel assemblage différent. Aucun essai de la suite complète ce passage.
+
+Pendant la recherche de références locales, git log --all --oneline -G 'commons.wikimedia.org/wiki/File:' -- docs a tenté automatiquement de récupérer un objet absent. Aucun nouvel essai de cette recherche.
+
+    fatal: unable to access 'https://github.com/Viny005/ville-vivante.git/': Failed to connect to github.com port 443 after 149 ms: Could not connect to server
+    fatal: could not fetch 41cc3ab4ff0d68a86c99e040a61deeca5641a2da from promisor remote
+
+Les deux rendus ont signalé les erreurs suivantes sans empêcher les mesures. Aucune modification des permissions.
+
+    ERROR: Can't create shader cache folder, no shader caching will happen: user://
+       at: RasterizerGLES3 (drivers/gles3/rasterizer_gles3.cpp:346)
+    ERROR: Failed to read the root certificate store.
+       at: get_system_ca_certificates (platform/windows/os_windows.cpp:2647)
+
+Relecture demandée à ChatGPT. Pour poursuivre, récupérer auprès des auteurs les références individuelles par silhouette (URL, auteur, date et licence), puis valider les proportions. Le réseau est interdit ici. Le choix du minibus dans F2 nécessite toujours une réservation de prototypes/ville_3d/reglages/vehicules.gd. La comparaison reste un assemblage de révisions.

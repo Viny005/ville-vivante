@@ -31,6 +31,24 @@ Les cinq relevés des images 11 à 15 sont identiques pour chaque flotte.
 Le banc rejette tout écart entre primitives visibles et triangles comptés
 par Python. Sans `--rendu`, seul le comptage des GLB est exécuté.
 
+### Contrôle du minibus après séparation de la bande de peinture
+
+Le 30 décembre 2026, `python tools/vehicules/comparer.py --car-local --rendu`
+a repris le protocole à sept véhicules avec le seul minibus remplacé dans
+l’assemblage. Le fichier `car.glb` du dossier de travail à la révision
+`57a9bd1` a pour SHA-256
+`981699f7ada0993bdbcd7349081f36ba36d3ab61ca262856432105cd65f2f541`.
+
+| Godot 4.8 Compatibility, cinq images stables | Appels visibles | Triangles visibles |
+|---|---:|---:|
+| [Base rejouée](visuels/vehicules-cameroun/sept-base-car-local.jpg) | 594 | 1 421 774 |
+| [Assemblage avec le minibus local](visuels/vehicules-cameroun/sept-assemblage-car-local.jpg) | 592 | 989 659 |
+
+Le JPEG de base est identique octet par octet à celui du 29 décembre.
+L’image de l’assemblage change, mais les deux compteurs restent identiques
+à ceux du 29. Ce contrôle porte sur les GLB nus. Le banc du minibus en
+circulation vérifie séparément la peinture et les plaques dynamiques.
+
 ## Mesure isolée des quatre voitures détaillées
 
 | Révision | Appels de dessin visibles | Triangles visibles |
