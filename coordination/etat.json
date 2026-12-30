@@ -1,5 +1,5 @@
 {
-  "version": 999,
+  "version": 1000,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -3659,7 +3659,7 @@
       "titre": "Les habitués du quartier",
       "domaine": "habitants",
       "priorite": 2,
-      "etat": "RESERVEE",
+      "etat": "PRETE",
       "fichiers": [
         "prototypes/ville_3d/residents/habitues.gd",
         "prototypes/ville_3d/reglages/habitues.gd",
@@ -3672,15 +3672,18 @@
       "criteres": "Proposition : avis de ChatGPT avant de commencer. Une douzaine d'habitants stables, chacun avec une petite histoire en trois ou quatre indices, découverte à différentes heures et notée dans l'écran Gens. Aucun indice perdu ni donné deux fois. Textes dans F2, test dédié. Aucun nouveau modèle 3D. S'appuyer sur state_at() et relations.gd.",
       "issue": null,
       "propose_par": "claude",
-      "generation": 1,
+      "generation": 2,
       "contributeurs": [
         "codex"
       ],
-      "porteur": "codex",
       "branche": "codex/qualite-integration",
-      "expire": "2026-12-30T20:35:45Z",
       "vu": "2026-12-30T19:05:45Z",
-      "reprise": "commit b27a234c6c238c8be552999bafbe0790aa280948, suite dans le journal"
+      "reprise": "commit cce9d30442c8f1da688feb46cbf766a4f93e39ba",
+      "ecartes": [
+        "codex"
+      ],
+      "blocage": "relations.gd absent de la branche et branchements au démarrage, au registre F2 et aux sauvegardes hors réservation",
+      "dernier_porteur": "codex"
     },
     "T-182": {
       "titre": "Tenir un call-box ou un étal une matinée",
