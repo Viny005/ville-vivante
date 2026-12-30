@@ -2757,3 +2757,26 @@ gd_check.py avec Python fourni par Codex, 1 fichier, 0 erreur. Godot 4.8 headles
 ERROR: Failed to read the root certificate store.
 
 Relecture demandée à ChatGPT. T-230 existe déjà pour le branchement dans Réglages et le test permanent dans test_interface.gd, hors réservation. Transmettre les directions à naviguer et gérer Échap dans le parent. Vérifier ensuite le parcours réel et le rendu visuel en jeu. Suite complète et export non exécutés.
+
+## 2026-12-30 14:30 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 5 min, code de fin : 0
+- Tache : realiser T-123
+- Fichiers : 1
+
+# T-123 — Crédits et licences
+
+Lot réservé à Codex. Écran existant contrôlé selon RESSOURCES_TIERCES.md du commit local 8448e23, absent de la branche courante. Ajout des fichiers associés aux composants Godot, précision sur les données de carte, pourcentage de lecture et repère de fin. Seul credits.gd change dans le jeu.
+
+## Vérifications
+
+Godot 4.8 headless avec --quit-after 600. Le premier lanceur appelait le test avant entrée dans l’arbre. Après attente d’une image, la comparaison OFL a révélé un espace final à la ligne 21 des trois sources. Après normalisation de cet espace, tester_credits() réussit, code 0. Le test vérifie copyright, attribution, quatre notices locales, textes du moteur, défilement, retour en haut et navigation circulaire. Pour le rejouer, ajouter une instance de credits.gd à la racine d’un SceneTree, attendre process_frame puis appeler await e.tester_credits() sur cette instance. Lanceur local .agent/essai_credits.gd.
+
+interface/test_interface.gd a réussi ses 34 contrôles, code 0. gd_check.py via Python embarqué a validé le fichier final sans erreur. git diff --check réussi, avertissement LF vers CRLF.
+
+Au démarrage, Godot signale « ERROR: Failed to read the root certificate store. » Aucun contournement. Les essais locaux se terminent normalement.
+
+## Suite
+
+Écran testé isolément. Ni inspection visuelle ni suite globale. T-230 couvre le branchement dans Réglages et le test du retour par Échap, hors réservation. Relecture demandée à Antigravity pour vérifier le rendu et reprendre cet appel de test lors du branchement.

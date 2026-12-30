@@ -6,7 +6,7 @@ Copyright (c) 2026 Merveil Kamadjou. Tous droits réservés.
 Carte de Douala
 © OpenStreetMap contributors, Overture Maps Foundation
 Overture Maps 2026-12-16.0 • Google Open Buildings, Microsoft ML Buildings et TomTom
-Données OpenStreetMap sous ODbL 1.0
+Données de la carte sous ODbL 1.0
 https://opendatacommons.org/licenses/odbl/1-0/
 
 Personnages • MakeHuman et ses contributeurs (CC0 1.0)
@@ -20,6 +20,7 @@ var titres := ["Crédits et licences", "Phosphor 2.1.1 • MIT", "Ojuju • OFL 
 var page := 0
 var titre := Label.new()
 var lecture := RichTextLabel.new()
+var progression := Label.new()
 
 func construire() -> void:
     var fond := ColorRect.new()
@@ -40,12 +41,28 @@ func construire() -> void:
     lecture.add_theme_font_override("normal_font", VV.police("texte"))
     lecture.add_theme_font_size_override("normal_font_size", roundi(26 * VV.echelle_texte))
     lecture.add_theme_color_override("default_color", VV.CRAIE)
+    var pied := HBoxContainer.new()
+    colonne.add_child(pied)
     var aide := Label.new()
+    aide.size_flags_horizontal = SIZE_EXPAND_FILL
     aide.text = "← →  Rubrique       ↑ ↓  Défilement       Échap  Retour"
     aide.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
     aide.add_theme_font_size_override("font_size", roundi(22 * VV.echelle_texte))
-    colonne.add_child(aide)
+    pied.add_child(aide)
+    progression.add_theme_font_size_override("font_size", roundi(22 * VV.echelle_texte))
+    progression.add_theme_color_override("font_color", VV.TAXI)
+    pied.add_child(progression)
+    var barre := lecture.get_v_scroll_bar()
+    barre.changed.connect(_progression)
+    barre.value_changed.connect(_progression.unbind(1))
     afficher()
+
+func _progression() -> void:
+    var barre := lecture.get_v_scroll_bar()
+    var fin := barre.max_value - barre.page
+    progression.text = ""
+    if fin > 0:
+        progression.text = "Fin" if barre.value >= fin else "%d %%" % floori(100 * barre.value / fin)
 
 func afficher() -> void:
     titre.text = "%d / %d    %s" % [page + 1, titres.size(), titres[page]]
@@ -59,6 +76,7 @@ func afficher() -> void:
             for composant in Engine.get_copyright_info():
                 blocs.append(composant.name)
                 for partie in composant.parts:
+                    blocs.append("\n".join(partie.files))
                     blocs.append("\n".join(partie.copyright) + "\n" + partie.license)
         else:
             var licences := Engine.get_license_info()
@@ -66,6 +84,48 @@ func afficher() -> void:
                 blocs.append(nom + "\n" + licences[nom])
         lecture.text = "\n\n".join(blocs)
     lecture.get_v_scroll_bar().value = 0
+
+# Test autonome à appeler sur un écran déjà ajouté à l'arbre de scène.
+func tester_credits() -> bool:
+    var sources := ["icones/LICENCE-Phosphor-MIT.txt", "polices/OFL-Ojuju.txt",
+        "polices/OFL-NotoSans.txt", "polices/OFL-Mynerve.txt"]
+    if not ACCUEIL.contains("Copyright (c) 2026 Merveil Kamadjou") or not ACCUEIL.contains(
+            "© OpenStreetMap contributors, Overture Maps Foundation"):
+        return false
+    var barre := lecture.get_v_scroll_bar()
+    for i in 8:
+        await get_tree().process_frame
+        await get_tree().process_frame
+        if page != i or barre.value != 0 or lecture.size.y <= 0 or lecture.text.is_empty():
+            return false
+        if i in range(1, 5):
+            var source := FileAccess.get_file_as_string("res://interface/" + sources[i - 1])
+            if lecture.text != source.replace("\r", "").replace(" \n", "\n").strip_edges():
+                return false
+        elif i == 5 and not lecture.text.contains(Engine.get_license_text()):
+            return false
+        elif i == 6:
+            for composant in Engine.get_copyright_info():
+                if not lecture.text.contains(composant.name):
+                    return false
+        elif i == 7:
+            for texte in Engine.get_license_info().values():
+                if not lecture.text.contains(texte):
+                    return false
+        if barre.max_value > barre.page:
+            while barre.value < barre.max_value - barre.page:
+                var avant := barre.value
+                naviguer(Vector2i.DOWN)
+                if barre.value <= avant:
+                    return false
+            if progression.text != "Fin":
+                return false
+            naviguer(Vector2i.UP)
+            if barre.value >= barre.max_value - barre.page:
+                return false
+        naviguer(Vector2i.RIGHT)
+    naviguer(Vector2i.LEFT)
+    return page == 7
 
 func naviguer(sens: Vector2i) -> void:
     if sens.x != 0:
