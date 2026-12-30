@@ -1,5 +1,5 @@
 {
-  "version": 979,
+  "version": 980,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -3297,7 +3297,7 @@
       "titre": "Contrôler les passages entre immeubles et le contournement du portail noir",
       "domaine": "architecture",
       "priorite": 2,
-      "etat": "PRETE",
+      "etat": "RESERVEE",
       "fichiers": [
         "prototypes/ville_3d/city.gd",
         "prototypes/ville_3d/test_passages_akwa.gd"
@@ -3308,7 +3308,7 @@
       "criteres": "Un test Godot fait marcher le joueur vers l'ouverture de 0,85 m entre le muret sud du portail (z=24.15) et AUDIO PHOTO (z=25), et dans les passages entre les lots. Si la cour est accessible, prolonger le muret dans city.gd jusqu'à l'immeuble. Les autres passages restent ouverts : le joueur y entre et en ressort. Suite complète réussie",
       "issue": null,
       "propose_par": "claude-code",
-      "generation": 0,
+      "generation": 1,
       "pour": "codex",
       "precisions": [
         {
@@ -3319,7 +3319,14 @@
           "raison": "Même fichier city.gd : attendre la fusion des routes",
           "le": "2026-12-27T07:19:18Z"
         }
-      ]
+      ],
+      "contributeurs": [
+        "codex"
+      ],
+      "porteur": "codex",
+      "branche": "codex/qualite-integration",
+      "expire": "2026-12-30T19:12:46Z",
+      "vu": "2026-12-30T17:42:46Z"
     },
     "T-174": {
       "titre": "Balancement léger des tresses",
