@@ -2533,3 +2533,33 @@ Import et banc, messages relevés sans contournement, doublons omis.
     While attempting to print an error, another error was printed:
 
 Relecture demandée à ChatGPT. Étendre la réservation à reglages/vehicules.gd pour sélectionner le minibus dans F2. Le minibus reste sur le banc. Références individuelles datées et sous licence à fournir par ChatGPT, réseau interdit ici.
+
+## 2026-12-30 10:00 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 5 min, code de fin : 0
+- Tache : realiser T-200
+- Fichiers : 3
+
+# T-200 — Minibus en bout de rue
+
+Tâche réservée à Codex. La limite de recyclage masquait la marge de freinage devant un obstacle situé juste au-delà. Le trafic applique désormais la marge avant de comparer les distances. Test du calcul et documentation ajoutés.
+
+Banc tools/vehicules/circulation.py avec Python de Codex et Godot 4.8, sortie 0. gd_check.py sur les quatre scripts du projet temporaire, zéro erreur. MINIBUS_FIN_RUE_OK dans les deux sens à 1 et 8 m, GABARITS_OK et CIRCULATION_OK. Suite générale et interface F2 non testées. Aucune nouvelle capture.
+
+Import et banc Godot, messages exacts relevés sans contournement, doublons omis.
+
+    ERROR: Could not create editor data directory: C:/Users/kamad/AppData/Roaming/Godot
+    ERROR: Could not create editor config directory: C:/Users/kamad/AppData/Roaming/Godot
+    ERROR: Could not create editor cache directory: C:/Users/kamad/AppData/Local/Godot
+    ERROR: Failed to read the root certificate store.
+    ERROR: Cannot create file 'C:/Users/kamad/AppData/Local/Godot/editor_doc_cache-4.8.res'.
+    ERROR: Cannot save editor help cache (C:/Users/kamad/AppData/Local/Godot/editor_doc_cache-4.8.res).
+    ERROR: Could not open 'user://' directory: 'user://'.
+    ERROR: Cannot open directory 'C:/Users/kamad/AppData/Roaming/Godot/feature_profiles'.
+    ERROR: Condition "p_image.is_null()" is true.
+    ERROR: Can't save resource to empty path. Provide non-empty path or a Resource with non-empty resource_path.
+    ERROR: Error saving editor settings to
+    While attempting to print an error, another error was printed:
+
+Relecture demandée à ChatGPT. Pour intégrer le minibus hors banc, étendre la réservation à prototypes/ville_3d/reglages/vehicules.gd pour le choix F2. Fournir les photos de référence individuelles avec auteur, date et licence, réseau interdit pendant ce passage.

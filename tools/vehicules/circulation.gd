@@ -211,6 +211,16 @@ func tester_gabarits() -> bool:
                     return false
         trafic.reglages.distance_securite = initiale
         print("INSERTION_PIETON_OK ", sens)
+        # Le bord du piéton dépasse de 50 cm le nez du bus arrivé à EDGE.
+        bus.position.z = (trafic.EDGE - 10.0) * sens
+        pieton.position.z = (trafic.EDGE + 3.65) * sens
+        for marge in [1.0, 8.0]:
+            if not is_equal_approx(trafic.gap_ahead(bus, [], marge), 10.0):
+                return false
+            if not is_equal_approx(trafic.gap_ahead(bus, [pieton], marge), 10.5 - marge):
+                return false
+        bus.position = Vector3.ZERO
+        print("MINIBUS_FIN_RUE_OK ", sens)
         # Le piéton est un obstacle anticipé, sans corps physique.
         bus.rotation.y = 0.0 if sens > 0 else PI
         auto.position.z = 60 * sens

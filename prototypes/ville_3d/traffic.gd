@@ -144,7 +144,9 @@ func _demi_gabarit(car: CharacterBody3D) -> Vector3:
             return enfant.shape.size * .5
     return Vector3(Vehicle.HALF_WIDTH, .71, Vehicle.HALF_LENGTH)
 
-func gap_ahead(car: CharacterBody3D, people: Array) -> float:
+## Déduire la marge des obstacles avant de comparer avec le bout de rue.
+## Sans marge, renvoyer la distance physique libre.
+func gap_ahead(car: CharacterBody3D, people: Array, marge: float = 0.0) -> float:
     var demi := _demi_gabarit(car)
     var gap: float = EDGE-car.position.z*car.direction
     for other in vehicles:
@@ -152,7 +154,7 @@ func gap_ahead(car: CharacterBody3D, people: Array) -> float:
             continue
         var ahead: float = (other.position.z-car.position.z)*car.direction
         if ahead>0:
-            gap = minf(gap,ahead-demi.z-_demi_gabarit(other).z)
+            gap = minf(gap,ahead-demi.z-_demi_gabarit(other).z-marge)
     # Passants et protagonistes : anticipation dans un corridor élargi,
     # indépendamment des layers physiques propres à leur simulation sociale.
     for person in people:
@@ -167,7 +169,7 @@ func gap_ahead(car: CharacterBody3D, people: Array) -> float:
                 continue
             var ahead: float = (point.z-car.global_position.z)*car.direction
             if ahead>=-demi.z:
-                gap = minf(gap,ahead-demi.z-RAYON_PIETON)
+                gap = minf(gap,ahead-demi.z-RAYON_PIETON-marge)
     return maxf(0.0,gap)
 
 ## Le corps conserve sa commande même quand seul le modèle simple roule.
@@ -180,7 +182,7 @@ func tick(delta: float, player: Vector3, people: Array, conditions, minute: int)
     # voitures sont ensuite déplacées successivement par le moteur physique.
     var gaps: Array[float] = []
     for car in vehicles:
-        gaps.append(gap_ahead(car,people))
+        gaps.append(gap_ahead(car,people,reglages.distance_securite))
     for i in vehicles.size():
         var car := vehicles[i]
         var at_end: bool = car.position.z*car.direction >= EDGE-.12
@@ -206,11 +208,9 @@ func tick(delta: float, player: Vector3, people: Array, conditions, minute: int)
         var limit: float = (fiche.vitesse/3.6)*(reglages.facteur_pointe if local.get("rush",false) else 1.0)*car.damage.speed_factor()*float(local.get("weather_speed",1.0))
         if local.get("road_event",false):
             limit *= reglages.facteur_travaux
-        var gap := gaps[i]
         # Freinage progressif puis immobilisation ; la distance restante est
         # une borne dure même pour un grand delta ou un obstacle soudain.
-        var stop_gap := 0.0 if gap >= EDGE-car.position.z*car.direction-.001 else float(reglages.distance_securite)
-        var allowed := maxf(0.0,gap-stop_gap)
+        var allowed := gaps[i]
         var desired := minf(limit,sqrt(2.0*.7*float(fiche.freinage)*allowed))
         var before: float = car.speed
         car.speed = move_toward(car.speed,desired,delta*(float(fiche.reprise) if desired>car.speed else float(fiche.freinage)))

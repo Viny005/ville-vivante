@@ -538,3 +538,12 @@ plus 0,35 m de rayon du piéton et la marge réglée, soit 11,15 m à 8 m.
 Le seuil arrière reste à 5,62 m. Le banc de circulation Godot 4.8 a vérifié
 les deux sens à 1 cm de part et d’autre des seuils pour les réglages de
 1 et 8 m, avec un piéton immobile.
+
+### Freinage en bout de rue
+
+Le trafic déduit la marge F2 de chaque obstacle avant de limiter la course
+au bout de la rue. À 10 m de cette limite, si le nez du minibus y arriverait
+à 50 cm du piéton, la course autorisée vaut 9,5 m pour une marge de 1 m
+et 2,5 m pour 8 m. Sans piéton, elle reste de 10 m. Le banc
+`tools/vehicules/circulation.py` vérifie ce calcul dans les deux sens
+(`MINIBUS_FIN_RUE_OK`).
