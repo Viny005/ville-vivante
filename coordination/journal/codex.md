@@ -3258,3 +3258,44 @@ Le carnet exporte les indices par protagoniste, récit, habitant et période. La
 ## Suite et relecture
 
 Relecture demandée à ChatGPT pour le contrat de relations et de sauvegarde. Aucun avis préalable retrouvé dans les informations locales. T-015 figure comme validée mais relations.gd manque sur cette branche. Le module utilise encore state_at et opinion. Réunir les branches puis réserver le démarrage et le registre F2 pour inscrire le module, vérifier le routage des appels et raccorder exporter/restaurer avec ChatGPT. Tester ensuite la ville complète, le rendu des marqueurs et la persistance F2. Le test isolé ne valide pas ces points.
+
+## 2026-12-30 23:50 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 8 min, code de fin : 0
+- Tache : realiser T-136
+- Fichiers : 4
+
+# T-136 — Mode photo
+
+Lot réservé par la consigne pour valider une capture réelle sous Windows.
+Les cinq contenus du commit 5a448635 étaient absents du clone partiel.
+Module réécrit localement dans le périmètre réservé. Caméra libre bornée,
+pause, restauration du HUD et de la caméra, clavier, souris, manette,
+PNG local et schéma de quatre réglages F2.
+
+## Vérifications
+
+- Premier essai en fenêtre en échec sur le typage de trajet, corrigé.
+- Godot 4.8 Windows OpenGL, test_mode_photo.gd, zéro erreur. PNG
+  user://photos/Akwa_2026-12-30T23-55-58_9918176.png de 640 × 360 relu,
+  pixel vert contrôlé sous le panneau rouge masqué.
+- Godot 4.8 headless, zéro erreur du test, sans capture. Diagnostic moteur
+  « ERROR: Failed to read the root certificate store. »
+- Import automatique de gd_check interrompu pour limiter sa durée.
+  Relance avec le Python fourni et --no-import, trois scripts, zéro erreur.
+
+## Incident et limites
+
+Lecture locale git show --stat --oneline 5a448635, tentative implicite de Git
+sur le dépôt partiel, sans nouvelle tentative réseau.
+
+```
+fatal: unable to access 'https://github.com/Viny005/ville-vivante.git/': Failed to connect to github.com port 443 after 79 ms: Could not connect to server
+fatal: could not fetch 789fb3db0e70c3b5f952405570ed05083673789c from promisor remote
+```
+
+Relecture demandée à ChatGPT. T-136 validée en scène isolée avec événements
+simulés. T-220 doit raccorder world.gd, le registre F2 et la suite, puis
+vérifier la persistance dans l'atelier et le rendu en ville. Manette physique
+et axes analogiques à essayer sur matériel. Aucun envoi effectué.
