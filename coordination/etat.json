@@ -1,5 +1,5 @@
 {
-  "version": 988,
+  "version": 989,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -1808,7 +1808,7 @@
       "titre": "Succès et carnet de souvenirs",
       "domaine": "interface",
       "priorite": 2,
-      "etat": "PRETE",
+      "etat": "RESERVEE",
       "fichiers": [
         "prototypes/ville_3d/succes/"
       ],
@@ -1818,7 +1818,14 @@
       "criteres": "Liste locale, sans service externe ; jamais accordé deux fois ; textes dans F2 ; test dédié",
       "issue": null,
       "propose_par": "claude",
-      "generation": 0
+      "generation": 1,
+      "contributeurs": [
+        "codex"
+      ],
+      "porteur": "codex",
+      "branche": "codex/qualite-integration",
+      "expire": "2026-12-30T19:41:25Z",
+      "vu": "2026-12-30T18:11:25Z"
     },
     "T-135": {
       "titre": "Audit d'accessibilité du jeu",
