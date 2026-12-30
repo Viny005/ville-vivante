@@ -1,5 +1,5 @@
 {
-  "version": 962,
+  "version": 963,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -4587,8 +4587,8 @@
         "codex"
       ],
       "branche": "codex/qualite-integration",
-      "vu": "2026-12-30T14:35:09Z",
-      "reprise": "commit a239df8b930bab96bab8a4b913c0e7636cd51857, suite dans le journal",
+      "vu": "2026-12-30T15:04:58Z",
+      "reprise": "commit 978099ed28a65bc9e2c395bf35c57192e48e147a, suite dans le journal",
       "sha": "f6af61f3c74eac6079b3bd9ba9b28d5de0aeb73f",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/55",
       "dernier_porteur": "claude",
@@ -4599,7 +4599,7 @@
         "lien": "https://github.com/Viny005/ville-vivante/commit/6e4b8e1fa735da964927d77eefc089858f845e4a"
       },
       "porteur": "codex",
-      "expire": "2026-12-30T16:05:09Z"
+      "expire": "2026-12-30T16:34:58Z"
     },
     "T-203": {
       "titre": "Délits : témoins, foule, police et fuite",
