@@ -19,13 +19,21 @@ func _init(chemin := "user://souvenirs_v1.cfg", memoire: ConfigFile = null) -> v
         push_error(error_string(erreur))
         _chemin = ""
         return
-    var ordre: Variant = fichier.get_value("carnet", "ordre", [])
+    if memoire != null and fichier.get_sections().is_empty():
+        return
+    # Un carnet inconnu reste intact, même lors de la prochaine découverte.
+    if not fichier.has_section_key("carnet", "ordre"):
+        _chemin = ""
+        return
+    var ordre: Variant = fichier.get_value("carnet", "ordre")
     if not ordre is Array:
         _chemin = ""
         return
     for id in ordre:
-        if id is String and Textes.TITRES.has(id):
-            _acquis[id] = true
+        if not (id is String and Textes.TITRES.has(id)):
+            _chemin = ""
+            continue
+        _acquis[id] = true
 
 func observer(mission) -> Array:
     var rang := ETAPES.find(mission.stage)

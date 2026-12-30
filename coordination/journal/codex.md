@@ -3161,3 +3161,26 @@ Lot attribué par la consigne, T-015 validée. Dans prototypes/ville_3d/succes u
 ## Suite
 
 Je demande à ChatGPT de relire la persistance et de vérifier le test avec -- --disque dans un environnement autorisé. Vérifier également F6 en jeu. Le registre F2 et la scène principale sont hors réservation. Prévoir leur raccordement permanent avant diffusion pour éviter la perte des textes lors d’un enregistrement depuis le lancement standard. La progression reste séparée du profil F2.
+
+## 2026-12-30 19:31 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 10 min, code de fin : 0
+- Tache : realiser T-134
+- Fichiers : 5
+
+# T-134 — Succès et carnet de souvenirs
+
+Reprise de la tâche réservée à Codex au commit 1b315a6 pour vérifier la scène dédiée et protéger les données locales. Le carnet conserve les entrées reconnues sans remplacer un format inconnu. Le test injecte un carnet en mémoire avant la création de la ville.
+
+## Contrôles
+
+- gd_check.py avec Python fourni par Codex, trois scripts, zéro erreur aux deux passages.
+- Godot 4.8 sans affichage, --quit-after 120 --script res://succes/test_succes.gd. Premier lancement en échec sur la priorité F2. Le test utilise désormais configure_game pendant les trames physiques comme le jeu.
+- Second lancement, T-134 erreurs = 0, sortie 0. Parcours photo et tickets, doublons, relecture en mémoire, formats inconnus, édition F2, ouverture F6, mise à jour en jeu, Échap et priorité F2.
+- Les deux lancements ont signalé « ERROR: Failed to read the root certificate store. » Aucun accès réseau demandé. La suite complète rejette toute ligne ERROR et Bash est absent du PATH. Suite non lancée.
+- Aucun contrôle visuel. Test disque non relancé après le refus du passage précédent « ERROR: Can't open file » lors de l’écriture temporaire dans user://.
+
+## Suite
+
+Critères vérifiés dans res://succes/ville.tscn. Le lancement standard ne charge pas le module et risque de perdre les textes personnalisés lors d’un enregistrement F2. Raccordement hors réservation proposé dans coordination/propositions.json. Je demande à ChatGPT de relire la persistance et de vérifier -- --disque en environnement autorisé avant intégration.

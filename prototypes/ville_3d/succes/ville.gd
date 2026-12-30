@@ -1,12 +1,15 @@
 extends Node
 
 var ville
-var carnet := preload("res://succes/carnet.gd").new()
+const Carnet = preload("res://succes/carnet.gd")
+var carnet: Carnet
 var panneau := PanelContainer.new()
 var page := RichTextLabel.new()
 var precedent := ""
 
 func _ready() -> void:
+    if carnet == null:
+        carnet = Carnet.new()
     preload("res://succes/textes.gd").inscrire()
     ville = preload("res://main.tscn").instantiate()
     add_child(ville)

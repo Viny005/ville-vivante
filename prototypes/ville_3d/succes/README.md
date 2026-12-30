@@ -11,3 +11,7 @@ Test autonome avec Godot 4.8 depuis le dossier du projet
     godot --headless --quit-after 120 --script res://succes/test_succes.gd
 
 Ajouter « -- --disque » pour vérifier aussi le remplacement du fichier dans un environnement où user:// est accessible. Le test utilise un nom temporaire distinct du carnet du joueur.
+
+Le test ouvre aussi la ville avec un carnet en mémoire. Il vérifie F6, le premier succès pendant la lecture, Échap et la priorité de l’atelier F2. La création de la ville peut prendre quelques minutes.
+
+Si un carnet existant contient une clé de succès inconnue ou une liste de format incompatible, les entrées reconnues restent consultables. Aucun nouveau succès ne sera enregistré avant le chargement d’un carnet compatible. Les doublons comptent une seule fois.
