@@ -418,7 +418,8 @@ func _physics_process(_delta: float) -> void:
     var offset: Vector3 = Basis.from_euler(Vector3(world.pitch, world.heading, 0)) * world.camera_offset
     var space := get_world_3d().direct_space_state
     var ray := PhysicsRayQueryParameters3D.create(center, center + offset, 1, [get_rid()])
-    if camera.global_position.is_equal_approx(ray.to):
+    var grazing := camera.global_position.is_equal_approx(ray.to)
+    if grazing:
         # Le rayon central peut raser un poteau qui couvre encore l'objectif.
         var side := Vector3.UP.cross(offset).normalized() * .30
         var lens := camera.global_position - offset.normalized() * camera.near
@@ -445,7 +446,10 @@ func _physics_process(_delta: float) -> void:
     var bearing := offset.slide(Vector3.UP).signed_angle_to(pole, Vector3.UP)
     ray.from = center
     ray.hit_from_inside = true
-    # Côté stable même lorsque le rayon passe par le milieu du poteau.
+    # Si seul le bord de l'objectif est touché, rester du côté déjà libre.
+    # En cas de choc frontal, garder un côté stable au passage du centre.
+    if grazing and bearing > 0.0:
+        angle = -angle
     for turn: float in [bearing + angle, bearing - angle]:
         var target := center + offset.rotated(Vector3.UP, turn)
         ray.to = target + (target - center).normalized() * .22

@@ -2702,3 +2702,39 @@ ERROR: Could not create editor config directory: C:/Users/kamad/AppData/Roaming/
 ERROR: Could not create editor data directory: C:/Users/kamad/AppData/Roaming/Godot
 ERROR: Could not open 'user://' directory: 'user://'.
 ERROR: Failed to read the root certificate store.
+
+## 2026-12-30 13:00 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 29 min, code de fin : 0
+- Tache : realiser T-226
+- Fichiers : 1
+
+# T-226 — Caméra et poteaux
+
+Tâche prioritaire réservée à Codex, reprise de f6b0602. Lors du passage rasant à gauche, le précédent test acceptait un saut de la caméra de x = 4,91 à 5,45 m de l’autre côté du poteau. Dans player.gd, le signe de l’angle donne désormais la priorité au côté libre lorsque seul le bord de l’objectif est touché. Les contrôles des murs, le second essai, le choix frontal et les paramètres F2 restent inchangés.
+
+## Vérifications locales
+
+Godot 4.8, .agent/camera226.gd, sortie 0 et FINAL true dans check226.log. Poteau en x = 5,05 m. À gauche la caméra passe de 4,91 à 4,662 m, à droite elle reste à 5,451 m. De face, recul de 4,07 m contre 1,69 m avant f6b0602. Les murs à z = 49 et 47,5 m arrêtent la caméra à 47,664 et 47,234 m. Banc local hors livraison. gd_check réussi. git diff --check signale les fins de ligne CRLF du fichier, contrôle réussi avec core.whitespace=cr-at-eol, format d’origine conservé.
+
+Les captures .agent/avant.png, apres.png, objectif-avant.png et objectif-apres.png datent du passage précédent. Nouvelle capture vue226.gd interrompue après 170 s, sans nouvelle image. Messages au lancement graphique et à l’initialisation du rendu dans vue226-engine.log
+
+    ERROR: Can't create shader cache folder, no shader caching will happen: user://
+    ERROR: Failed to read the root certificate store.
+    WARNING: Impossible d'écrire la configuration.
+
+## Suite
+
+Étapes de scripts/verifier-ville.sh sur les caches existants. Imports éditeur non relancés après les restrictions documentées dans le journal. Python 53 réussis, tools.akwa sortie 0, Node 17 réussis. Chaque lancement Godot signale l’erreur de certificats ci-dessus, éliminatoire selon le script. Monde 28, passants 25, conditions 11, circulation 28, incidents 32 et rencontres 45 réussis. Configuration 20 réussis et 3 échecs dans 226-test_config.log
+
+    ERROR: configuration locale enregistrée
+    ERROR: rechargement de tous les paramètres
+    ERROR: remplacement de configuration sans altérer la structure
+
+Météo 29, banc de rendu 10, architecture 21, habitants 72, tarifs 24 et interface 34 réussis. Réalisme interrompu au délai de 165 s sans bilan, compté en échec. Rendu 20 réussis et 1 échec, atelier 58 réussis et 1 échec. Messages respectifs
+
+    ERROR: enregistrement et relecture, champ inconnu écarté
+    ERROR: ajout, suppression et valeurs relus à l'identique
+
+Les 16 scripts Godot ont été lancés. Objectif de 25 minutes dépassé pendant la suite. Journaux locaux .agent/226-*.log. Relecture demandée à ChatGPT sur le changement de côté en mouvement. Reprendre dans un environnement autorisé avec écriture Godot disponible, refaire les captures et la suite complète avec imports.
