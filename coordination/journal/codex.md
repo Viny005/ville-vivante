@@ -2738,3 +2738,22 @@ Météo 29, banc de rendu 10, architecture 21, habitants 72, tarifs 24 et interf
     ERROR: ajout, suppression et valeurs relus à l'identique
 
 Les 16 scripts Godot ont été lancés. Objectif de 25 minutes dépassé pendant la suite. Journaux locaux .agent/226-*.log. Relecture demandée à ChatGPT sur le changement de côté en mouvement. Reprendre dans un environnement autorisé avec écriture Godot disponible, refaire les captures et la suite complète avec imports.
+
+## 2026-12-30 14:01 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 5 min, code de fin : 0
+- Tache : realiser T-123
+- Fichiers : 1
+
+# T-123 — Écran Crédits et licences
+Lot réservé par la consigne. Seul changement livrable dans interface/ecrans/credits.gd. Réutilisation de base.gd, du style, des notices locales embarquées pour les exports et des informations de licence du moteur. Références locales RESSOURCES_TIERCES.md et LICENSE au commit 8448e23. Huit rubriques, défilement et taille de texte des réglages.
+
+Lecture git show 246d8eb du script absent du clone partiel, récupération automatique involontaire échouée, sans nouvelle tentative.
+fatal: unable to access 'https://github.com/Viny005/ville-vivante.git/': Failed to connect to github.com port 443 after 156 ms: Could not connect to server
+fatal: could not fetch 80127c1e5bba06b7348a36bd381d2f23b19edd93 from promisor remote
+
+gd_check.py avec Python fourni par Codex, 1 fichier, 0 erreur. Godot 4.8 headless --quit-after 150, banc local .agent/test123.gd. Premiers essais interrompus par deux hypothèses du test corrigées (défilement du texte court, préfixe des auteurs Godot). Dernier essai T-123 OK dans .agent/test123.log, 1280 × 1280, échelle 1,4, contenus des huit rubriques, défilement en cas de dépassement, remise en haut et boucle. Au démarrage, lecture des certificats Windows en échec.
+ERROR: Failed to read the root certificate store.
+
+Relecture demandée à ChatGPT. T-230 existe déjà pour le branchement dans Réglages et le test permanent dans test_interface.gd, hors réservation. Transmettre les directions à naviguer et gérer Échap dans le parent. Vérifier ensuite le parcours réel et le rendu visuel en jeu. Suite complète et export non exécutés.
