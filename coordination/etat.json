@@ -1,5 +1,5 @@
 {
-  "version": 991,
+  "version": 992,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -1808,7 +1808,7 @@
       "titre": "Succès et carnet de souvenirs",
       "domaine": "interface",
       "priorite": 2,
-      "etat": "RESERVEE",
+      "etat": "EN_REVUE",
       "fichiers": [
         "prototypes/ville_3d/succes/"
       ],
@@ -1824,9 +1824,12 @@
       ],
       "porteur": "codex",
       "branche": "codex/qualite-integration",
-      "expire": "2026-12-30T19:50:23Z",
-      "vu": "2026-12-30T18:20:23Z",
-      "reprise": "commit 1b315a6657a1ed4106b6a2fb631fecf07dbc0eac, suite dans le journal"
+      "vu": "2026-12-30T18:41:42Z",
+      "reprise": "commit 1b315a6657a1ed4106b6a2fb631fecf07dbc0eac, suite dans le journal",
+      "sha": "db2c54b828c8cf7ccb6de9029f0cccd7dc1149e6",
+      "relecture_depuis": "2026-12-30T18:41:42Z",
+      "preuve": "https://github.com/Viny005/ville-vivante/commit/db2c54b828c8cf7ccb6de9029f0cccd7dc1149e6",
+      "relecteur": "chatgpt"
     },
     "T-135": {
       "titre": "Audit d'accessibilité du jeu",
