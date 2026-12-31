@@ -1,0 +1,186 @@
+[
+  {
+    "id": "atelier_exposition",
+    "zone": "Akwa",
+    "title": "Préparer une exposition artisanale",
+    "status": "proposal",
+    "start": "start",
+    "reward_fcfa": 1500,
+    "nodes": {
+      "start": {
+        "kind": "choice",
+        "next": [
+          "a",
+          "b"
+        ],
+        "text": "Préparer une exposition artisanale"
+      },
+      "a": {
+        "kind": "step",
+        "next": [
+          "end",
+          "retry"
+        ],
+        "text": "Réorganiser les stands avec les artisans"
+      },
+      "b": {
+        "kind": "step",
+        "next": [
+          "end",
+          "retry"
+        ],
+        "text": "Trouver un espace de remplacement"
+      },
+      "retry": {
+        "kind": "retry",
+        "next": [
+          "start"
+        ],
+        "text": "Replanifier sans perdre la mission"
+      },
+      "end": {
+        "kind": "success",
+        "next": [],
+        "text": "Clôturer et enregistrer la conséquence"
+      }
+    }
+  },
+  {
+    "id": "repas_voisins",
+    "zone": "Deïdo",
+    "title": "Organiser un repas de quartier",
+    "status": "proposal",
+    "start": "start",
+    "reward_fcfa": 500,
+    "nodes": {
+      "start": {
+        "kind": "choice",
+        "next": [
+          "a",
+          "b"
+        ],
+        "text": "Organiser un repas de quartier"
+      },
+      "a": {
+        "kind": "step",
+        "next": [
+          "end",
+          "retry"
+        ],
+        "text": "Partager les achats avec les voisins"
+      },
+      "b": {
+        "kind": "step",
+        "next": [
+          "end",
+          "retry"
+        ],
+        "text": "Adapter le menu au budget"
+      },
+      "retry": {
+        "kind": "retry",
+        "next": [
+          "start"
+        ],
+        "text": "Replanifier sans perdre la mission"
+      },
+      "end": {
+        "kind": "success",
+        "next": [],
+        "text": "Clôturer et enregistrer la conséquence"
+      }
+    }
+  },
+  {
+    "id": "entretien_proche",
+    "zone": "Bonanjo",
+    "title": "Accompagner un proche à un entretien",
+    "status": "proposal",
+    "start": "start",
+    "reward_fcfa": 0,
+    "nodes": {
+      "start": {
+        "kind": "choice",
+        "next": [
+          "a",
+          "b"
+        ],
+        "text": "Accompagner un proche à un entretien"
+      },
+      "a": {
+        "kind": "step",
+        "next": [
+          "end",
+          "retry"
+        ],
+        "text": "Préparer les réponses avec lui"
+      },
+      "b": {
+        "kind": "step",
+        "next": [
+          "end",
+          "retry"
+        ],
+        "text": "Repérer le trajet et les documents"
+      },
+      "retry": {
+        "kind": "retry",
+        "next": [
+          "start"
+        ],
+        "text": "Replanifier sans perdre la mission"
+      },
+      "end": {
+        "kind": "success",
+        "next": [],
+        "text": "Clôturer et enregistrer la conséquence"
+      }
+    }
+  },
+  {
+    "id": "objet_egare",
+    "zone": "New Bell",
+    "title": "Retrouver un objet égaré",
+    "status": "proposal",
+    "start": "start",
+    "reward_fcfa": 1000,
+    "nodes": {
+      "start": {
+        "kind": "choice",
+        "next": [
+          "a",
+          "b"
+        ],
+        "text": "Retrouver un objet égaré"
+      },
+      "a": {
+        "kind": "step",
+        "next": [
+          "end",
+          "retry"
+        ],
+        "text": "Interroger les commerçants volontaires"
+      },
+      "b": {
+        "kind": "step",
+        "next": [
+          "end",
+          "retry"
+        ],
+        "text": "Reconstituer le trajet avec des indices"
+      },
+      "retry": {
+        "kind": "retry",
+        "next": [
+          "start"
+        ],
+        "text": "Replanifier sans perdre la mission"
+      },
+      "end": {
+        "kind": "success",
+        "next": [],
+        "text": "Clôturer et enregistrer la conséquence"
+      }
+    }
+  }
+]

@@ -1,0 +1,18 @@
+[
+  {"id": "road_damaged", "genre": "texture", "usage": "chaussée dégradée"},
+  {"id": "worn_asphalt", "genre": "texture", "usage": "chaussée des grands axes"},
+  {"id": "red_laterite_soil_stones", "genre": "texture", "usage": "pistes et bas-côtés en latérite"},
+  {"id": "red_dirt_mud_01", "genre": "texture", "usage": "boue de saison des pluies"},
+  {"id": "corrugated_iron_02", "genre": "texture", "usage": "tôles de toiture"},
+  {"id": "rusty_corrugated_iron", "genre": "texture", "usage": "toitures et clôtures anciennes"},
+  {"id": "painted_metal_shutter", "genre": "texture", "usage": "rideaux de boutiques"},
+  {"id": "rusty_metal_shutter", "genre": "texture", "usage": "rideaux de boutiques usés"},
+  {"id": "painted_plaster_wall", "genre": "texture", "usage": "façades peintes"},
+  {"id": "damaged_plaster", "genre": "texture", "usage": "façades dégradées"},
+  {"id": "concrete_block_wall", "genre": "texture", "usage": "murs en parpaings non enduits"},
+  {"id": "cracked_concrete", "genre": "texture", "usage": "trottoirs et dalles"},
+  {"id": "Barrel_01", "genre": "modele", "resolution": "1k", "usage": "fût métallique"},
+  {"id": "Barrel_02", "genre": "modele", "resolution": "1k", "usage": "fût plastique"},
+  {"id": "pachira_aquatica_01", "genre": "modele", "resolution": "1k", "usage": "plante tropicale"},
+  {"id": "abandoned_parking", "genre": "hdri", "usage": "éclairage de contrôle des matériaux, pas le ciel du jeu"}
+]
