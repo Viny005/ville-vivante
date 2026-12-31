@@ -1,5 +1,5 @@
 {
-  "version": 1017,
+  "version": 1018,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -4223,9 +4223,7 @@
         "prototypes/ville_3d/marche/",
         "prototypes/ville_3d/test_marche.gd",
         "docs/MARCHE_AKWA.md",
-        "prototypes/ville_3d/rendu.gd",
         "prototypes/ville_3d/reglages/marche.gd",
-        "prototypes/ville_3d/reglages/affichage.gd",
         "tools/marche/"
       ],
       "dependances": [
@@ -4283,6 +4281,14 @@
           ],
           "raison": "Codex relit hors réseau : résultat de l'essai GitHub recopié",
           "le": "2026-12-28T01:10:19Z"
+        },
+        {
+          "par": "claude",
+          "champs": [
+            "fichiers"
+          ],
+          "raison": "La correction restante ne touche ni rendu.gd ni affichage.gd, déjà modifiés dans la PR 57 ; rendu.gd est réservé à T-151",
+          "le": "2026-12-31T15:41:15Z"
         }
       ],
       "contributeurs": [
