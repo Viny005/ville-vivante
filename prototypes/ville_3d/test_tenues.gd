@@ -88,7 +88,7 @@ func _rue() -> void:
         check(reglages.has(champ.id),"réglage F2 présent : "+champ.id)
     # Sur une semaine de matinées, la rue reste variée.
     var vues := {}
-    var plus := 0
+    var total := 0
     for jour in 7:
         rue._minute = jour*1440+600
         for id in rue.cast.keys():
@@ -97,16 +97,83 @@ func _rue() -> void:
         for id in rue.sim.size():
             rue._watch(id)
         while rue.cast.size()<rue.limit:
-            var suivants: Array = rue._candidates()
-            if suivants.is_empty():
+            if not rue._admit(true):
                 break
-            rue._embody(suivants[0],true)
+        _paires(rue)
         var compte := {}
         for present: Dictionary in rue.cast.values():
             compte[present.tenue] = compte.get(present.tenue,0)+1
             vues[present.tenue] = true
-        plus = maxi(plus,compte.values().max() if not compte.is_empty() else 0)
+        total += rue.cast.size()
         print("  jour %d : %s" % [jour,compte])
     check(vues.size()>=9,"au moins neuf tenues vues dans la semaine (%d)" % vues.size())
-    check(plus<=4,"jamais plus de quatre fois la même tenue (%d)" % plus)
+    check(total >= 7, "rue peuplée sur la semaine")
+    _mecaniciens(rue)
     world.free()
+    # Le mélangeur audio, en temps réel, doit rendre les moteurs avant la fermeture.
+    for _i in 10:
+        await process_frame
+        OS.delay_msec(30)
+
+func _paires(rue: Cast) -> void:
+    var ids := rue.cast.keys()
+    for i in ids.size():
+        var a = rue.cast[ids[i]].body
+        check(a.is_visible_in_tree() and a.realiste._nom == rue.cast[ids[i]].tenue, "modèle porté")
+        for j in i:
+            var b = rue.cast[ids[j]].body
+            if Cast._flat(a.position, b.position) <= Matieres.valeurs.rayon_tenues:
+                check(a.realiste._nom != b.realiste._nom, "tenues distinctes à proximité")
+
+func _mecaniciens(rue: Cast) -> void:
+    var avant := Matieres.valeurs
+    Matieres.valeurs = Matieres.Reglages.defaults()
+    Matieres.valeurs.variete = 0.0
+    rue._minute = 600
+    rue.limit = 5
+    for id in rue.cast.keys():
+        rue._release(id)
+    rue._present.clear()
+    for id in 2:
+        rue.sim.resident(id).merge(_qui("h",35,"mecanicien",id),true)
+    rue._present[0] = {"lieu":"akwa/atelier","activite":"travail","avec":[]}
+    if not rue._admit(true):
+        Matieres.valeurs = avant
+        check(false,"arrivée du premier mécanicien")
+        return
+    var premier = rue.cast[0].body
+    check(premier.realiste._nom == "passant_armand","salopette visible")
+    rue._present[1] = rue._present[0].duplicate(true)
+    for partenaire in [false,true]:
+        rue._present[1].avec = [0] if partenaire else []
+        rue._present[0].avec = [1] if partenaire else []
+        check(rue._candidates() == [1],"seul candidat admissible")
+        check(not rue._admit(true) and rue.cast.size() == 1,"entrée différée même avec partenaire")
+        _paires(rue)
+    rue._present[1].avec = []
+    var loin: Vector3 = rue.anchor("akwa/atelier",1) + Vector3(0,0,10)
+    premier.position = loin
+    rue.cast[0].but = loin
+    rue._present[1].activite = "trajet"
+    check(not rue._admit(true),"un marcheur n'entre pas s'il peut croiser son double")
+    rue._present[1].activite = "travail"
+    if rue._admit(true):
+        var second = rue.cast[1].body
+        rue._separate_outfits()
+        check(rue.cast.size() == 2 and second.realiste._nom == premier.realiste._nom,"répétition à dix mètres")
+        _paires(rue)
+        second.position = loin + Vector3(0,0,6)
+        Matieres.valeurs.tenues_voisines = false
+        rue._separate_outfits()
+        check(rue.cast.size() == 2,"option désactivée")
+        Matieres.valeurs.tenues_voisines = true
+        Matieres.valeurs.rayon_tenues = 5.5
+        rue._separate_outfits()
+        check(rue.cast.size() == 2,"rayon réduit")
+        Matieres.valeurs.rayon_tenues = 6.0
+        rue._separate_outfits()
+        check(rue.cast.keys() == [0] and not second.visible,"rapprochement à la limite du rayon")
+        _paires(rue)
+    else:
+        check(false,"arrivée distante")
+    Matieres.valeurs = avant

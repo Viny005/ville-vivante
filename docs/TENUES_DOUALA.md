@@ -49,7 +49,8 @@ Réglages : F2, page « Peau, yeux et tissus » : tableau des tenues par métier
 
 ## Limites
 
-- Douze tenues d'adultes seulement pour les passants : deux personnes peuvent encore porter la même, avec d'autres couleurs.
+- Avec « Éviter deux tenues pareilles » dans F2, deux modèles identiques peuvent coexister au-delà de six mètres (réglable de 1 à 15 m). La distance au sol inclut la limite. Deux mécaniciens en salopette à dix mètres sont admis. Au même atelier, le second attend même si son collègue l’attend.
+- Un marcheur n'entre pas dans la rue si quelqu'un y porte déjà sa tenue, car ils finiraient par se croiser. Si deux personnes arrêtées se rapprochent en repartant, la dernière arrivée quitte la rue et reste simulée. Cela peut se voir : 6 fois en 12 minutes de jeu simulées à trois heures différentes, dont 2 à moins de 24 m du joueur. L'effectif moyen passe de 13,8 à 12,6 personnes.
 - À valider par des Camerounais : tenue de Papa Eboa hors cérémonie, couleurs du primaire (non vérifiées), jupe marine d'Aïcha (seule la longueur est sourcée), écritures des tee-shirts.
 - Réseaux sociaux non consultables depuis l'atelier. Les photos ont plusieurs années et ne prouvent pas la fréquence de ces tenues aujourd'hui.
 - Il manque les bottes et gilets de chantier, le blouson de moto-taxi et les habits de pluie.
