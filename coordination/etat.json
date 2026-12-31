@@ -1,5 +1,5 @@
 {
-  "version": 1015,
+  "version": 1016,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -705,7 +705,7 @@
       ],
       "pour": "antigravity",
       "porteur": "claude",
-      "relecture_depuis": "2026-12-28T07:05:38Z",
+      "relecture_depuis": "2026-12-31T15:39:24Z",
       "relecteur": "chatgpt"
     },
     "T-006": {
@@ -1309,9 +1309,9 @@
       "pour": "antigravity",
       "porteur": "codex",
       "sha": "a5340abbe44c5fac1f11c99baf3f90d265ad188e",
-      "relecture_depuis": "2026-12-30T13:36:21Z",
+      "relecture_depuis": "2026-12-31T15:39:24Z",
       "preuve": "https://github.com/Viny005/ville-vivante/commit/a5340abbe44c5fac1f11c99baf3f90d265ad188e",
-      "relecteur": "chatgpt"
+      "relecteur": "claude"
     },
     "T-124": {
       "titre": "Remplacer l'étiquette de marque de la bouteille d'eau",
@@ -1344,9 +1344,9 @@
       "branche": "codex/qualite-integration",
       "vu": "2026-12-30T18:10:28Z",
       "sha": "6f00228973b84bde4d375cf84124f233de92ece2",
-      "relecture_depuis": "2026-12-30T18:10:28Z",
+      "relecture_depuis": "2026-12-31T15:39:24Z",
       "preuve": "https://github.com/Viny005/ville-vivante/commit/6f00228973b84bde4d375cf84124f233de92ece2",
-      "relecteur": "chatgpt"
+      "relecteur": "claude"
     },
     "T-125": {
       "titre": "Remplacer l'illustration akwa.png de provenance inconnue",
@@ -1447,9 +1447,9 @@
       ],
       "porteur": "codex",
       "sha": "efef943607f5bdb57bd910fce4cf60b4244d20d5",
-      "relecture_depuis": "2026-12-30T13:41:32Z",
+      "relecture_depuis": "2026-12-31T15:39:24Z",
       "preuve": "https://github.com/Viny005/ville-vivante/commit/efef943607f5bdb57bd910fce4cf60b4244d20d5",
-      "relecteur": "chatgpt"
+      "relecteur": "claude"
     },
     "T-127": {
       "titre": "Conduite jouable d'une voiture",
@@ -1598,7 +1598,7 @@
       "blocage": "objets du commit de reprise manquants, accès Git et Godot refusés, raccordements hors réservation",
       "porteur": "claude",
       "sha": "b011c9459aded93cf3ae563ed36a228f69f89141",
-      "relecture_depuis": "2026-12-28T07:05:38Z",
+      "relecture_depuis": "2026-12-31T15:39:24Z",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/65",
       "relecteur": "chatgpt"
     },
@@ -1831,9 +1831,9 @@
       "vu": "2026-12-30T18:41:42Z",
       "reprise": "commit 1b315a6657a1ed4106b6a2fb631fecf07dbc0eac, suite dans le journal",
       "sha": "db2c54b828c8cf7ccb6de9029f0cccd7dc1149e6",
-      "relecture_depuis": "2026-12-30T18:41:42Z",
+      "relecture_depuis": "2026-12-31T15:39:24Z",
       "preuve": "https://github.com/Viny005/ville-vivante/commit/db2c54b828c8cf7ccb6de9029f0cccd7dc1149e6",
-      "relecteur": "chatgpt"
+      "relecteur": "claude"
     },
     "T-135": {
       "titre": "Audit d'accessibilité du jeu",
@@ -1901,9 +1901,9 @@
       "pour": "antigravity",
       "porteur": "codex",
       "sha": "e64f36147e1dee36e8d75f7d35fb310985a45743",
-      "relecture_depuis": "2026-12-30T22:58:49Z",
+      "relecture_depuis": "2026-12-31T15:39:24Z",
       "preuve": "https://github.com/Viny005/ville-vivante/commit/e64f36147e1dee36e8d75f7d35fb310985a45743",
-      "relecteur": "chatgpt"
+      "relecteur": "claude"
     },
     "T-137": {
       "titre": "Événements de quartier",
@@ -2226,9 +2226,9 @@
       "branche": "codex/qualite-integration",
       "vu": "2026-12-30T17:36:30Z",
       "sha": "548af4b12f3d857d9d82f26961bc30ac583ad43d",
-      "relecture_depuis": "2026-12-30T17:36:30Z",
+      "relecture_depuis": "2026-12-31T15:39:24Z",
       "preuve": "https://github.com/Viny005/ville-vivante/commit/548af4b12f3d857d9d82f26961bc30ac583ad43d",
-      "relecteur": "chatgpt"
+      "relecteur": "claude"
     },
     "T-145": {
       "titre": "Structure du dépôt, des branches et du code",
@@ -2487,8 +2487,9 @@
       ],
       "porteur": "codex",
       "branche": "codex/qualite-integration",
-      "expire": "2026-12-31T01:00:28Z",
-      "vu": "2026-12-30T23:30:28Z"
+      "expire": "2026-12-31T01:23:29Z",
+      "vu": "2026-12-30T23:53:29Z",
+      "a_confirmer": "2026-12-31T15:39:24Z"
     },
     "T-152": {
       "titre": "Façades, boutiques et arbres d'Akwa",
@@ -2589,9 +2590,9 @@
       "branche": "codex/qualite-integration",
       "vu": "2026-12-30T17:41:50Z",
       "sha": "3fcf47735fa1a236522fb8ca759bc5e189cad4ca",
-      "relecture_depuis": "2026-12-30T17:41:50Z",
+      "relecture_depuis": "2026-12-31T15:39:24Z",
       "preuve": "https://github.com/Viny005/ville-vivante/commit/3fcf47735fa1a236522fb8ca759bc5e189cad4ca",
-      "relecteur": "chatgpt"
+      "relecteur": "claude"
     },
     "T-155": {
       "titre": "Alléger les personnages et les véhicules dans la rue",
@@ -3689,9 +3690,9 @@
       "branche": "codex/qualite-integration",
       "vu": "2026-12-30T18:54:04Z",
       "sha": "21ff5d535e7f678be6587148b3e33ccdacdf4e91",
-      "relecture_depuis": "2026-12-30T18:54:04Z",
+      "relecture_depuis": "2026-12-31T15:39:24Z",
       "preuve": "https://github.com/Viny005/ville-vivante/commit/21ff5d535e7f678be6587148b3e33ccdacdf4e91",
-      "relecteur": "chatgpt"
+      "relecteur": "claude"
     },
     "T-181": {
       "titre": "Les habitués du quartier",
@@ -5069,9 +5070,9 @@
       "branche": "codex/qualite-integration",
       "vu": "2026-12-30T18:04:36Z",
       "sha": "14a144e9602210cde73d9cfb379c901b36bf8a83",
-      "relecture_depuis": "2026-12-30T18:04:36Z",
+      "relecture_depuis": "2026-12-31T15:39:24Z",
       "preuve": "https://github.com/Viny005/ville-vivante/commit/14a144e9602210cde73d9cfb379c901b36bf8a83",
-      "relecteur": "chatgpt"
+      "relecteur": "claude"
     },
     "T-213": {
       "titre": "Documenter la licence des troncons non-OSM des donnees de carte",
@@ -5586,6 +5587,36 @@
       "propose_par": "claude-code",
       "generation": 0,
       "pour": "codex"
+    },
+    "T-231": {
+      "titre": "Vérifier la continuité du trajet à pied et en taxi à Akwa",
+      "domaine": "documentation",
+      "priorite": 1,
+      "etat": "PRETE",
+      "fichiers": [
+        "docs/AKWA_CONTINUITE.md"
+      ],
+      "dependances": [],
+      "criteres": "À partir de docs/AKWA_TAXI.md et docs/AKWA_OBSTACLES.md, préparer trois parcours reproductibles incluant annulation, obstacle et reprise à pied. Citer les sources locales, étapes, résultat attendu et inconnues. Hors ligne, sans lancer de tests ni inventer de résultats. Coordination ChatGPT.",
+      "issue": null,
+      "propose_par": "copilot",
+      "generation": 0,
+      "pour": "devin"
+    },
+    "T-232": {
+      "titre": "Préparer les comparaisons visuelles des tenues et motos à Akwa",
+      "domaine": "documentation",
+      "priorite": 1,
+      "etat": "PRETE",
+      "fichiers": [
+        "docs/AKWA_CAPTURES.md"
+      ],
+      "dependances": [],
+      "criteres": "À partir de docs/AKWA_COMMANDES.md et des scènes locales, documenter cadrage, commandes et contrôles pour les tenues par temps sec et pluie, puis la moto avec passager de près et de loin. Indiquer les preuves manquantes. Hors ligne, sans lancer de tests ni inventer de résultats. Coordination ChatGPT.",
+      "issue": null,
+      "propose_par": "copilot",
+      "generation": 0,
+      "pour": "copilot"
     }
   },
   "prs": {
@@ -5630,7 +5661,7 @@
       "transferts": [],
       "titre": "Coordonner les agents : tâches sans doublon, surveillance et tests dans le cloud",
       "branche": "claude/project-thread-ilo0s1",
-      "sha": "7fa022574f21d5aa48a79cd811be8b3c1c16a803",
+      "sha": "255bff0a29091d311a6802447e49384c768a0997",
       "tache": "T-017",
       "auteur": "claude",
       "domaine": "coordination",
@@ -5935,7 +5966,7 @@
       "auteur": "claude",
       "domaine": "rendu",
       "gerant": "chatgpt",
-      "suite": "corriger les remarques"
+      "suite": "relire le dernier commit"
     },
     "52": {
       "ecartes": [],
@@ -5954,7 +5985,7 @@
       "transferts": [],
       "titre": "Tenues portées à Douala : 18 personnages habillés différemment (T-193)",
       "branche": "claude/tenues-douala",
-      "sha": "a9438d6802611905cc776c5c05de0ef73929e1b9",
+      "sha": "3b06cb44ef926c314033d4940159bf1def40c899",
       "tache": "T-193",
       "auteur": "claude",
       "domaine": "habitants",
@@ -6043,7 +6074,7 @@
       "auteur": "claude",
       "domaine": "habitants",
       "gerant": "chatgpt",
-      "suite": "corriger les remarques"
+      "suite": "relire le dernier commit"
     },
     "61": {
       "ecartes": [],
