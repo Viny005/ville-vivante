@@ -27,6 +27,7 @@ run_godot --headless --path prototypes/ville_3d --script test_pedestrians.gd
 run_godot --headless --path prototypes/ville_3d --script test_city_conditions.gd
 run_godot --headless --path prototypes/ville_3d --script test_traffic.gd
 run_godot --headless --path prototypes/ville_3d --script test_incidents.gd
+run_godot --headless --path prototypes/ville_3d --script test_vehicules_loin.gd
 run_godot --headless --path prototypes/ville_3d --script test_encounters.gd -- --verify
 run_godot --headless --path prototypes/ville_3d --script test_config.gd -- --verify
 run_godot --headless --path prototypes/ville_3d --script test_weather.gd -- --verify
