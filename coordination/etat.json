@@ -1,5 +1,5 @@
 {
-  "version": 1028,
+  "version": 1029,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -4011,7 +4011,7 @@
       "titre": "Un chapitre d'Akwa du début à la fin",
       "domaine": "habitants",
       "priorite": 0,
-      "etat": "RESERVEE",
+      "etat": "EN_REVUE",
       "fichiers": [
         "prototypes/ville_3d/chapitre/",
         "prototypes/ville_3d/test_chapitre.gd"
@@ -4081,9 +4081,9 @@
         "codex"
       ],
       "branche": "claude/chapitre-akwa",
-      "vu": "2026-12-31T15:51:18Z",
-      "sha": "16856306ccc755b0a66a3934f5aecd129d9f271e",
-      "preuve": "https://github.com/Viny005/ville-vivante/pull/66",
+      "vu": "2026-12-31T16:03:51Z",
+      "sha": "bc6b95fa3262a25fa66ddbfc4edc541b59665176",
+      "preuve": "https://github.com/Viny005/ville-vivante/commit/bc6b95fa3262a25fa66ddbfc4edc541b59665176",
       "dernier_porteur": "codex",
       "revue_passee": {
         "par": "codex",
@@ -4107,7 +4107,8 @@
       "pour": "antigravity",
       "blocage": "branche sans les sources intégrées des PR 15 et 66, mission_libre.gd hors réservation et transactions en attente de ChatGPT",
       "porteur": "claude",
-      "expire": "2026-12-31T17:21:18Z"
+      "relecture_depuis": "2026-12-31T16:03:51Z",
+      "relecteur": "chatgpt"
     },
     "T-191": {
       "titre": "Prendre un taxi à Akwa",
