@@ -27,7 +27,7 @@ static func defaults() -> Dictionary:
         _metier("serveuse", "Service au bar", .80, 0.0),
         _metier("poisson_braise", "Poisson braisé", .86, .15, "partiel"),
         _metier("pecheur", "Pêche", .05, 0.0),
-        _metier("macon", "Maçonnerie", .03, .50, "partiel"),
+        _metier("macon", "Maçonnerie", .03, .75, "partiel"),
         _metier("etudiant", "Études", .48, 0.0),
         _metier("parent_foyer", "Parent au foyer", .75, 0.0)
     ]}
@@ -38,6 +38,6 @@ static func _metier(id: String, title: String, women: float, akwa: float, status
 static func schema() -> Array:
     return [{"id":"metiers", "titre":"Métiers (appliqués au prochain lancement du jeu)", "type":"liste", "nom":"nom", "champs":[
         {"id":"nom", "titre":"Nom", "type":"texte", "max":60},
-        {"id":"femmes", "titre":"Part de femmes", "type":"pourcent"},
+        {"id":"femmes", "titre":"Part de femmes (0,01 à 0,99 : aucun métier n'est fermé)", "type":"nombre", "min":.01, "max":.99, "pas":.01, "entier":false},
         {"id":"akwa", "titre":"Part placée à Akwa, en plus de ceux qui y travaillent déjà", "type":"pourcent"},
         {"id":"statut", "titre":"Origine de la part de femmes", "type":"choix", "choix":{"partiel":"Relevé national partiel (INS)", "estimation":"Estimation à vérifier"}}]}]

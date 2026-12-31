@@ -31,6 +31,15 @@ func settings() -> void:
     var values := Settings.defaults()
     check(Schema.valider(Settings.schema(), values).is_empty() and Schema.normaliser(Settings.schema(), values, values).recursive_equal(values, 8), "les réglages F2 sont décrits et acceptés")
     check(values.metiers.all(func(item): return item.femmes > 0.0 and item.femmes < 1.0), "aucun métier n'est fermé à personne")
+    var kept := []
+    for share in [0.0, 1.0, .01, .5, .99]:
+        values.metiers[0].femmes = share
+        if Schema.valider(Settings.schema(), values).is_empty():
+            kept.append(share)
+    check(kept == [.01, .5, .99], "F2 refuse 0 et 100 %% de femmes, et accepte le reste %s" % [kept])
+    values.metiers[0].femmes = .5
+    values.metiers[0].akwa = 0.0
+    check(Schema.valider(Settings.schema(), values).is_empty(), "aucune part placée à Akwa reste permis")
     var sim := Sim.new()
     sim.setup(20)
     var ids: Array = values.metiers.map(func(item): return item.id)
@@ -73,10 +82,12 @@ func saves() -> void:
     saved.erase("metiers")
     check(again.restore(saved) and str(again.town.residents) == str(before.town.residents), "un instantané antérieur retrouve ses habitants d'origine")
     var kept := str(again.town.residents)
-    saved.metiers = [{"id":"macon", "femmes":4.0}]
-    check(not again.restore(saved) and str(again.town.residents) == kept, "des métiers invalides sont refusés sans rien changer")
+    for share in [0.0, 1.0, 4.0]:
+        saved.metiers = [{"id":"macon", "femmes":share}]
+        check(not again.restore(saved) and str(again.town.residents) == kept, "une partie avec %s de femmes par métier est refusée sans rien changer" % share)
 
-## La vraie scène, un mardi : qui voit-on sur le trottoir ?
+## La vraie scène, un mardi : qui voit-on au travail sur le trottoir ? Le métier
+## ne suffit pas : un maçon de passage n'est pas un maçon au chantier.
 func street() -> void:
     var world = load("res://main.tscn").instantiate()
     root.add_child(world)
@@ -85,14 +96,16 @@ func street() -> void:
     world.set_physics_process(false)
     var cast = world.residents
     var hours := {"mototaxi":0, "macon":0}
+    var work := {"mototaxi":["attendre_client", "akwa/station_moto/"], "macon":["maconner", "akwa/chantier/"]}
     for hour in range(10, 16):
         for id in cast.cast.keys():
             cast._release(id)
         cast._present.clear()
         cast.setup(cast.sim, cast.standing, DAY+hour*60+20)
         for job in hours:
-            if cast.cast.keys().any(func(id): return cast.sim.resident(id).metier == job):
+            if cast.cast.keys().any(func(id): return cast.sim.resident(id).metier == job \
+                    and cast._present[id].activite == work[job][0] and cast._present[id].lieu.begins_with(work[job][1])):
                 hours[job] += 1
         await physics_frame
-    check(hours.mototaxi >= 4, "des moto-taxis attendent à Akwa entre 10 h et 16 h (%d heures sur 6)" % hours.mototaxi)
-    check(hours.macon >= 4, "des maçons travaillent à Akwa entre 10 h et 16 h (%d heures sur 6)" % hours.macon)
+    check(hours.mototaxi >= 4, "des moto-taxis attendent à Akwa à leur station entre 10 h et 16 h (%d heures sur 6)" % hours.mototaxi)
+    check(hours.macon >= 4, "des maçons montent un mur au chantier d'Akwa entre 10 h et 16 h (%d heures sur 6)" % hours.macon)

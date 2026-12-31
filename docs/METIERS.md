@@ -5,10 +5,10 @@ Réglages : F2, page « Métiers des habitants », ou `prototypes/ville_3d/regla
 ## Ce qui a changé
 
 - Chaque métier a sa part de femmes. Avant, elle était de 50 % partout, y compris sur les chantiers et les motos-taxis.
-- Une part réglable de certains métiers travaille à Akwa, en un même lieu. Avec les 600 habitants livrés, une dizaine de moto-taxis partagent une station et six maçons un chantier.
+- Une part réglable de certains métiers travaille à Akwa, en un même lieu. Avec les 600 habitants livrés, une dizaine de moto-taxis partagent une station et les neuf maçons un chantier.
 - Maçonner se voit maintenant depuis la rue, et la pluie fait s'abriter.
 
-Aucun métier n'est à 0 ni à 100 % : n'importe qui peut exercer chacun.
+F2 refuse 0 et 100 % : aucun métier n'est fermé à personne. La part placée à Akwa, elle, peut être nulle.
 
 ## D'où viennent les parts
 
