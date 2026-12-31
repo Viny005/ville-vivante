@@ -1,5 +1,5 @@
 {
-  "version": 1027,
+  "version": 1028,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -4011,7 +4011,7 @@
       "titre": "Un chapitre d'Akwa du début à la fin",
       "domaine": "habitants",
       "priorite": 0,
-      "etat": "PRETE",
+      "etat": "RESERVEE",
       "fichiers": [
         "prototypes/ville_3d/chapitre/",
         "prototypes/ville_3d/test_chapitre.gd"
@@ -4023,7 +4023,7 @@
       "criteres": "PREMIÈRE VERSION. Trois missions liées, dont « Je suis devant », début du chapitre des « Promesses de la ville » du cahier des charges, sans campagne concurrente. Chaque échange de mission mène à une action et à un changement d'état : rendez-vous, trajet à pied ou en taxi, travail à accepter ou négocier, achat ou solution de rechange, livraison, récompense une seule fois, conséquence visible. Refus, reprise, manque d'argent et interruption traités ; au moins une alternative jouable. Journal, solde et conséquences gardés après redémarrage. Textes modifiables dans F2, montants validés par ChatGPT. Parcours testé depuis une nouvelle partie, sans outil de mise au point. [Essai GitHub Godot 4.8 complet, verifier-ville.sh : réussi sur le commit 16856306ccc755b0a66a3934f5aecd129d9f271e, 0 échec, PR 66.]",
       "issue": null,
       "propose_par": "claude",
-      "generation": 6,
+      "generation": 7,
       "precisions": [
         {
           "par": "claude",
@@ -4080,8 +4080,8 @@
         "claude-code",
         "codex"
       ],
-      "branche": "codex/qualite-integration",
-      "vu": "2026-12-28T13:22:36Z",
+      "branche": "claude/chapitre-akwa",
+      "vu": "2026-12-31T15:51:18Z",
       "sha": "16856306ccc755b0a66a3934f5aecd129d9f271e",
       "preuve": "https://github.com/Viny005/ville-vivante/pull/66",
       "dernier_porteur": "codex",
@@ -4105,7 +4105,9 @@
         }
       ],
       "pour": "antigravity",
-      "blocage": "branche sans les sources intégrées des PR 15 et 66, mission_libre.gd hors réservation et transactions en attente de ChatGPT"
+      "blocage": "branche sans les sources intégrées des PR 15 et 66, mission_libre.gd hors réservation et transactions en attente de ChatGPT",
+      "porteur": "claude",
+      "expire": "2026-12-31T17:21:18Z"
     },
     "T-191": {
       "titre": "Prendre un taxi à Akwa",
