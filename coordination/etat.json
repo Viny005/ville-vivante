@@ -1,5 +1,5 @@
 {
-  "version": 1016,
+  "version": 1017,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -2489,7 +2489,8 @@
       "branche": "codex/qualite-integration",
       "expire": "2026-12-31T01:23:29Z",
       "vu": "2026-12-30T23:53:29Z",
-      "a_confirmer": "2026-12-31T15:39:24Z"
+      "a_confirmer": "2026-12-31T15:39:24Z",
+      "demande_publiee": "2026-12-31T15:39:24Z"
     },
     "T-152": {
       "titre": "Façades, boutiques et arbres d'Akwa",
