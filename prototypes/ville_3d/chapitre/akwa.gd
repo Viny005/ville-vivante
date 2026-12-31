@@ -51,7 +51,7 @@ static func objets() -> Array:
 
 ## Une étape du chapitre se passe toujours auprès de quelqu'un.
 static func _e(id: String, but: String, personne: String, message: String, replique: String, suite: String, plus: Dictionary = {}) -> Dictionary:
-    return {"id":id,"but":but,"message":message,"personne":personne,"trottoir":"est","cote":"facades","z":0.0,"recoit":"","donne":"","replique":replique,"question":"","suite":suite,"choix":[]}.merged(plus,true)
+    return {"id":id,"but":but,"message":message,"personne":personne,"trottoir":"est","cote":"facades","z":0.0,"recoit":"","donne":"","exige":"","replique":replique,"question":"","suite":suite,"choix":[]}.merged(plus,true)
 
 static func _c(id: String, texte: String, resultat: String, suite: String, bonus: int = 0) -> Dictionary:
     return {"id":id,"texte":texte,"resultat":resultat,"suite":suite,"bonus":bonus}
@@ -85,7 +85,7 @@ static func missions() -> Array:
                 _c("groupe","Je trouve une rallonge pour Sylvie","Demande à Isaac, vers la boulangerie. Il en a toujours une.","isaac")]}),
             _e("paul","Faire coudre les costumes par Paul","paul","Le père Paul est assis en face, près de Nadine.","La pédale ne connaît pas le délestage. Donne. Et dis à Béa que sa couture est droite, maintenant.","livrer",{"recoit":"costumes_finis","donne":"costumes_epingles"}),
             _e("isaac","Emprunter la rallonge d'Isaac","isaac","Isaac est en face, entre la boulangerie et les pièces détachées.","Prends, mais ça rentre ce soir. La dernière fois, on m'a rendu ça sans la prise. J'ai wanda.","suivante",{"recoit":"rallonge"}),
-            _e("sylvie","Brancher la machine chez Sylvie","sylvie","Je descends avec la machine. Retrouve-moi chez Sylvie, à la boutique.","Plug it there, near the chargers. Et ma robe de dimanche, c'est pour quand ?","suivante",{"recoit":"costumes_finis","donne":"costumes_epingles"}),
+            _e("sylvie","Brancher la machine chez Sylvie","sylvie","Je descends avec la machine. Retrouve-moi chez Sylvie, à la boutique.","Plug it there, near the chargers. Et ma robe de dimanche, c'est pour quand ?","suivante",{"recoit":"costumes_finis","donne":"costumes_epingles","exige":"rallonge"}),
             _e("rendre","Rendre la rallonge à Isaac","isaac","Isaac attend sa rallonge. Ne le fais pas courir.","Avec la prise ! Voilà quelqu'un. On est ensemble.","suivante",{"donne":"rallonge"}),
             _e("livrer","Porter les costumes à Lise","lise","Lise est devant la tour bleue. Elle répète ce soir.","Deux, et bien droits ! Je wanda. Les six autres, c'est toujours pour vendredi. Dis-le à Béa avant qu'elle respire.","suivante",{"donne":"costumes_finis"}),
             _e("chambre","Parler à la mère Odile","odile","La mère Odile est près du portail. Vas-y, je t'ai déjà annoncée.","Béa m'a parlé de toi. Le monsieur de ce matin propose six mois d'avance. Toi, tu proposes quoi ?","suivante",{"question":"Dis-lui ce que tu peux tenir. Pas plus.","choix":[

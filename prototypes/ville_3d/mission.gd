@@ -16,6 +16,7 @@ var outcome := ""
 var note := ""
 var identifiant := "origine"
 var reportee := false   ## « Plus tard » : le contact attend qu'on le rappelle
+var comptee := false    ## fin déjà payée et annoncée ; une partie reprise ne recompte rien
 var replique := {}      ## {qui, texte} : ce que vient de dire quelqu'un
 
 func _init() -> void:
@@ -128,6 +129,7 @@ static func _etat_lisible(d: Dictionary) -> bool:
 
 func _reprendre(d: Dictionary) -> void:
     stage = d.stage
+    comptee = stage=="completed"
     owner = int(d.owner)
     reward = int(d.reward)
     outcome = d.outcome

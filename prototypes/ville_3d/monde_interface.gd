@@ -21,7 +21,6 @@ var objets_rue: Node3D
 var _manette_id := 0
 var _repit := 0                  ## images à ignorer après un menu, pour ne pas agir avec la même touche
 var _but_perso := ""             ## personne que l'on veut rejoindre, clé de relations.gd
-var _finies := {}                ## missions terminées déjà comptées
 var depenses := [0,0,0]          ## FCFA déjà payés par chaque protagoniste
 var _vu := [null,null,null]      ## position sur la carte au dernier signalement
 var _alertes := [0,0,0]
@@ -165,7 +164,8 @@ func _physics_process(delta: float) -> void:
 func _jouer_manette(delta: float) -> void:
     var m: Dictionary = configuration.data.modules.manette
     if menu_open:
-        ui.incliner(Input.get_vector("walk_left","walk_right","walk_forward","walk_back"),delta)
+        # Les touches de marche passent déjà par ui.traiter : sinon elles compteraient double.
+        ui.incliner(Input.get_vector("walk_left","walk_right","walk_forward","walk_back") if Interface.VV.manette else Vector2.ZERO,delta)
         return
     if Input.is_action_just_pressed("manette_carte") and _repit==0:
         ouvrir_menu("Carte")
@@ -276,9 +276,9 @@ func action_use() -> void:
 
 ## Une mission qui vient de finir rapporte son argent et rapproche les gens aidés.
 func _compter_mission() -> void:
-    if mission.stage!="completed" or _finies.has(mission):
+    if mission.stage!="completed" or mission.comptee:
         return
-    _finies[mission] = true
+    mission.comptee = true
     var fin: Array = chapitre.annonce(mission)
     if not fin.is_empty():
         _annoncer(fin[0],fin[1],true)

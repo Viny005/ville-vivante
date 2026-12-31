@@ -10,12 +10,12 @@ static func defaults() -> Dictionary:
         "appel":"C'est Nadine. J'ai perdu une enveloppe avec mes attestations, sur le trottoir d'en face. Tu peux regarder ?","manque":"Appel manqué de Nadine. Rappelle-la quand tu seras disponible.",
         "recompense":1000,"rayon":2.4,"texte_fin":"Nadine a retrouvé ses attestations.",
         "etapes":[
-            {"id":"chercher","but":"Chercher l'enveloppe","message":"Je suis passée côté est, un peu après le portail noir.","personne":"","trottoir":"est","cote":"chaussee","z":24.0,"recoit":"enveloppe","donne":"","replique":"","question":"","suite":"suivante","choix":[]},
-            {"id":"demander","but":"Demander à Armand","message":"Une enveloppe ? Il y en a peut-être deux. Demande à Armand, il marche souvent par là.","personne":"armand","trottoir":"est","cote":"chaussee","z":30.0,"recoit":"","donne":"","replique":"Une dame cherchait justement ses papiers. Le nom est écrit au dos, non ?","question":"Alors, tu l'as trouvée ?","suite":"suivante","choix":[
+            {"id":"chercher","but":"Chercher l'enveloppe","message":"Je suis passée côté est, un peu après le portail noir.","personne":"","trottoir":"est","cote":"chaussee","z":24.0,"recoit":"enveloppe","donne":"","exige":"","replique":"","question":"","suite":"suivante","choix":[]},
+            {"id":"demander","but":"Demander à Armand","message":"Une enveloppe ? Il y en a peut-être deux. Demande à Armand, il marche souvent par là.","personne":"armand","trottoir":"est","cote":"chaussee","z":30.0,"recoit":"","donne":"","exige":"","replique":"Une dame cherchait justement ses papiers. Le nom est écrit au dos, non ?","question":"Alors, tu l'as trouvée ?","suite":"suivante","choix":[
                 {"id":"lire","texte":"C'est bien ton nom au dos","resultat":"Oui, c'est la mienne ! Je suis devant le snack, côté ouest.","suite":"rendre","bonus":0},
                 {"id":"poste","texte":"Je la dépose à la boutique","resultat":"D'accord, laisse-la à la boutique, Sylvie me connaît.","suite":"deposer","bonus":-500}]},
-            {"id":"rendre","but":"Rendre l'enveloppe à Nadine","message":"Je suis devant le snack, côté ouest.","personne":"nadine","trottoir":"ouest","cote":"facades","z":15.0,"recoit":"","donne":"enveloppe","replique":"Merci ! Sans ces papiers, je refaisais toute la queue.","question":"","suite":"fin","choix":[]},
-            {"id":"deposer","but":"Déposer l'enveloppe chez Sylvie","message":"Laisse-la à la boutique, Sylvie me connaît.","personne":"sylvie","trottoir":"est","cote":"chaussee","z":18.0,"recoit":"","donne":"enveloppe","replique":"Nadine ? Je la lui donne tout à l'heure.","question":"","suite":"fin","choix":[]}]}]}
+            {"id":"rendre","but":"Rendre l'enveloppe à Nadine","message":"Je suis devant le snack, côté ouest.","personne":"nadine","trottoir":"ouest","cote":"facades","z":15.0,"recoit":"","donne":"enveloppe","exige":"","replique":"Merci ! Sans ces papiers, je refaisais toute la queue.","question":"","suite":"fin","choix":[]},
+            {"id":"deposer","but":"Déposer l'enveloppe chez Sylvie","message":"Laisse-la à la boutique, Sylvie me connaît.","personne":"sylvie","trottoir":"est","cote":"chaussee","z":18.0,"recoit":"","donne":"enveloppe","exige":"","replique":"Nadine ? Je la lui donne tout à l'heure.","question":"","suite":"fin","choix":[]}]}]}
 
 static func schema() -> Array:
     return [{"id":"missions","titre":"Missions","type":"liste","nom":"titre","ajout":true,"min_lignes":0,"max_lignes":24,"champs":[
@@ -41,6 +41,7 @@ static func schema() -> Array:
             {"id":"z","titre":"Endroit, position nord-sud (m)","type":"nombre","min":-55.0,"max":55.0,"pas":1,"entier":false,"defaut":0.0},
             {"id":"recoit","titre":"Objet reçu","type":"reference","module":"objets","liste":"objets","options":{"":"Aucun"}},
             {"id":"donne","titre":"Objet à remettre","type":"reference","module":"objets","liste":"objets","options":{"":"Aucun"},"aide":"Doit être dans le sac"},
+            {"id":"exige","titre":"Objet à avoir sur soi, sans le remettre","type":"reference","module":"objets","liste":"objets","options":{"":"Aucun"},"aide":"Par exemple un outil qui sert sur place"},
             {"id":"replique","titre":"Ce que dit la personne","type":"texte","max":200,"vide":true},
             {"id":"suite","titre":"Ensuite, s'il n'y a pas de réponse à choisir","type":"reference","liste":"etapes","nom":"but","options":{"suivante":"Étape suivante de la liste","fin":"Terminer la mission"}},
             {"id":"question","titre":"Message qui accompagne les réponses","type":"texte","max":200,"vide":true,"aide":"Envoyé par la personne qui a appelé"},

@@ -88,9 +88,10 @@ func interact(character: int, position: Vector3) -> bool:
     var e := etape(stage)
     var refaite: bool = e.id in parcours   # retour en arrière : les objets ont déjà changé de main
     if sac!=null and not refaite:
-        if not e.donne.is_empty() and not sac.possede(owner,e.donne):
-            note = "Il te manque : %s." % sac.nom(e.donne)
-            return false
+        for objet in [e.get("exige",""),e.donne]:
+            if not objet.is_empty() and not sac.possede(owner,objet):
+                note = "Il te manque : %s." % sac.nom(objet)
+                return false
         if not e.recoit.is_empty() and not sac.possede(owner,e.recoit) and not sac.recevoir(owner,e.recoit):
             note = "Ton sac est plein. Pose quelque chose d'abord."
             return false
