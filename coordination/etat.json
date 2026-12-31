@@ -1,5 +1,5 @@
 {
-  "version": 1023,
+  "version": 1024,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -4756,7 +4756,7 @@
         "T-184",
         "T-197"
       ],
-      "criteres": "Demande de Merveil : agresser ou voler peut rapporter l'argent de la victime, mais un témoin peut crier, alerter la foule ou appeler la police, et le joueur doit pouvoir s'enfuir. Réaction seulement si quelqu'un voit ou entend. Conséquences 0 à 5 et réputation existantes, retour à la normale toujours possible. Adultes seulement : aucun enfant visé ni impliqué. Violence sobre, réglable dans F2. Montants par ChatGPT. Le joueur peut aussi menacer un passant ou un conducteur pour prendre son véhicule, et menacer un policier. Chacun réagit selon sa personnalité : obéir, fuir, crier, se défendre. Menacer un policier aggrave fortement les recherches. Suite de T-179 (passants qui ont peur d'être cognés) : après un vrai choc, chute et blessure possible, attroupement, entraide, colère de la foule contre le conducteur, témoins qui appellent. Réutiliser les réactions et incidents existants ; réputation, population et police restent distinctes.",
+      "criteres": "Demande de Merveil : agresser ou voler peut rapporter l'argent de la victime, mais un témoin peut crier, alerter la foule ou appeler la police, et le joueur doit pouvoir s'enfuir. Réaction seulement si quelqu'un voit ou entend. Conséquences 0 à 5 et réputation existantes, retour à la normale toujours possible. Adultes seulement : aucun enfant visé ni impliqué. Violence sobre, réglable dans F2. Montants par ChatGPT. Le joueur peut aussi menacer un passant ou un conducteur pour prendre son véhicule, et menacer un policier. Chacun réagit selon sa personnalité : obéir, fuir, crier, se défendre. Menacer un policier aggrave fortement les recherches. Suite de T-179 (passants qui ont peur d'être cognés) : après un vrai choc, chute et blessure possible, attroupement, entraide, colère de la foule contre le conducteur, témoins qui appellent. Réutiliser les réactions et incidents existants ; réputation, population et police restent distinctes. Appel à la police, Merveil le 31/12 : le témoin qui sort son téléphone, l'attente avant l'alerte, la limite de deux appels et l'arrivée de la patrouille existent déjà (resident_sim.gd, street_cast.gd, standing.gd, patrol.gd), ne pas les refaire. Manque : le joueur peut éviter l'alerte pendant l'appel, en calmant la personne ou en s'éloignant assez tôt pour être mal décrit ; les vols et autres délits jouables déclenchent la même chaîne ; vérifier dans la scène que le geste du téléphone se voit et que l'alerte part à la fin de l'appel.",
       "issue": null,
       "propose_par": "claude",
       "generation": 0,
@@ -4777,6 +4777,14 @@
           ],
           "raison": "Demande de Merveil du 31/12 : tout ce qui est lié à la peur d'être cogné",
           "le": "2026-12-31T15:44:18Z"
+        },
+        {
+          "par": "claude",
+          "champs": [
+            "criteres"
+          ],
+          "raison": "Demande de Merveil : les témoins appellent la police",
+          "le": "2026-12-31T15:44:37Z"
         }
       ]
     },
