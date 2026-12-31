@@ -1,5 +1,5 @@
 {
-  "version": 1025,
+  "version": 1026,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -4756,7 +4756,7 @@
         "T-184",
         "T-197"
       ],
-      "criteres": "Demande de Merveil : agresser ou voler peut rapporter l'argent de la victime, mais un témoin peut crier, alerter la foule ou appeler la police, et le joueur doit pouvoir s'enfuir. Réaction seulement si quelqu'un voit ou entend. Conséquences 0 à 5 et réputation existantes, retour à la normale toujours possible. Adultes seulement : aucun enfant visé ni impliqué. Violence sobre, réglable dans F2. Montants par ChatGPT. Le joueur peut aussi menacer un passant ou un conducteur pour prendre son véhicule, et menacer un policier. Chacun réagit selon sa personnalité : obéir, fuir, crier, se défendre. Menacer un policier aggrave fortement les recherches. Suite de T-179 (passants qui ont peur d'être cognés) : après un vrai choc, chute et blessure possible, attroupement, entraide, colère de la foule contre le conducteur, témoins qui appellent. Réutiliser les réactions et incidents existants ; réputation, population et police restent distinctes. Appel à la police, Merveil le 31/12 : le témoin qui sort son téléphone, l'attente avant l'alerte, la limite de deux appels et l'arrivée de la patrouille existent déjà (resident_sim.gd, street_cast.gd, standing.gd, patrol.gd), ne pas les refaire. Manque : le joueur peut éviter l'alerte pendant l'appel, en calmant la personne ou en s'éloignant assez tôt pour être mal décrit ; les vols et autres délits jouables déclenchent la même chaîne ; vérifier dans la scène que le geste du téléphone se voit et que l'alerte part à la fin de l'appel. Précision de Merveil le 31/12 : pour éviter la police, le joueur peut quitter la zone avant son arrivée (avec T-206), ou empêcher le témoin d'appeler. Prévoir la menace : le témoin peut céder, refuser ou s'enfuir selon son courage, et le geste a des suites visibles tout de suite chez lui et chez ceux qui regardent (peur, colère, nouvel appel, réputation). Aller plus loin que la menace n'est pas décidé : ne rien coder avant la réponse de Merveil.",
+      "criteres": "Demande de Merveil : agresser ou voler peut rapporter l'argent de la victime, mais un témoin peut crier, alerter la foule ou appeler la police, et le joueur doit pouvoir s'enfuir. Réaction seulement si quelqu'un voit ou entend. Conséquences 0 à 5 et réputation existantes, retour à la normale toujours possible. Adultes seulement : aucun enfant visé ni impliqué. Violence sobre, réglable dans F2. Montants par ChatGPT. Le joueur peut aussi menacer un passant ou un conducteur pour prendre son véhicule, et menacer un policier. Chacun réagit selon sa personnalité : obéir, fuir, crier, se défendre. Menacer un policier aggrave fortement les recherches. Suite de T-179 (passants qui ont peur d'être cognés) : après un vrai choc, chute et blessure possible, attroupement, entraide, colère de la foule contre le conducteur, témoins qui appellent. Réutiliser les réactions et incidents existants ; réputation, population et police restent distinctes. Appel à la police, Merveil le 31/12 : le témoin qui sort son téléphone, l'attente avant l'alerte, la limite de deux appels et l'arrivée de la patrouille existent déjà (resident_sim.gd, street_cast.gd, standing.gd, patrol.gd), ne pas les refaire. Manque : le joueur peut éviter l'alerte pendant l'appel, en calmant la personne ou en s'éloignant assez tôt pour être mal décrit ; les vols et autres délits jouables déclenchent la même chaîne ; vérifier dans la scène que le geste du téléphone se voit et que l'alerte part à la fin de l'appel. Précision de Merveil le 31/12 : pour éviter la police, le joueur peut quitter la zone avant son arrivée (avec T-206), ou empêcher le témoin d'appeler. Prévoir la menace : le témoin peut céder, refuser ou s'enfuir selon son courage, et le geste a des suites visibles tout de suite chez lui et chez ceux qui regardent (peur, colère, nouvel appel, réputation). Réponse de Merveil le 31/12 : le joueur peut menacer, frapper ou tuer le témoin adulte. Quiconque voit la scène devient témoin à son tour et peut appeler ; sans témoin, pas d'alerte immédiate. Gravité et conséquences croissantes de la menace au meurtre, dans les niveaux 0 à 5 existants ; réputation, population et police distinctes ; retour à la normale toujours possible, long après un meurtre. Aucune mise en scène sanglante. Les mineurs restent hors de ces actions : ni cibles, ni témoins qui appellent (docs/DECISIONS_RECENTES.md).",
       "issue": null,
       "propose_par": "claude",
       "generation": 0,
@@ -4793,6 +4793,14 @@
           ],
           "raison": "Précision de Merveil : éviter l'appel à la police",
           "le": "2026-12-31T15:44:48Z"
+        },
+        {
+          "par": "claude",
+          "champs": [
+            "criteres"
+          ],
+          "raison": "Réponse de Merveil : menacer, frapper ou tuer un témoin, avec d'autres témoins possibles",
+          "le": "2026-12-31T15:46:07Z"
         }
       ]
     },
