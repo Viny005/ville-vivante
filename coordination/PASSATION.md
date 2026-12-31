@@ -4,6 +4,10 @@
 
 Trouver un fichier sans relire le code : `python3 -m tools.carte mot` (`--ref origin/<branche>` pour une autre branche).
 
+## Point d'arrêt, 31 décembre, 17:15 (Paris)
+
+**Claude est de nouveau en pause, à la demande de Merveil (crédits presque finis), jusqu'à son accord.** Corrigées et à relire par ChatGPT : #53 `3b06cb4`, #57 `9a88c93`, #66 `bc6b95f`, #60 `b1c31b7`. Essais GitHub réussis pour #53 et #57 ; résultats de #66 et #60 à lire sur leurs PR. À la reprise : T-179 (passants : vitesses et peur d'être cognés) après l'avis sur #53, #63 après la fusion de #57, T-195 après l'avis sur T-126, puis lumière.
+
 ## Finir Akwa, dans cet ordre
 
 Codex a préparé des corrections pendant la pause, sur `codex/qualite-integration`. Partir d'elles, ne pas les refaire. Une correction écrite par Codex est relue par ChatGPT.
