@@ -1,5 +1,5 @@
 {
-  "version": 1026,
+  "version": 1027,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -4234,7 +4234,7 @@
       "titre": "Enseignes, étals et marché de rue à Akwa",
       "domaine": "architecture",
       "priorite": 0,
-      "etat": "RESERVEE",
+      "etat": "EN_REVUE",
       "fichiers": [
         "prototypes/ville_3d/marche/",
         "prototypes/ville_3d/test_marche.gd",
@@ -4313,10 +4313,10 @@
         "codex"
       ],
       "branche": "claude/project-thread-veh2fq",
-      "vu": "2026-12-31T15:41:19Z",
+      "vu": "2026-12-31T15:51:11Z",
       "reprise": "commit ea86d384750fab8198f7af5ef47b23274c8362da",
-      "sha": "e89ef2020bbe768c8fda1fa43d12a767c9a69bae",
-      "preuve": "https://github.com/Viny005/ville-vivante/pull/57",
+      "sha": "9a88c932ce8a2fba0b52e500e1f29ea4a6bde69c",
+      "preuve": "https://github.com/Viny005/ville-vivante/commit/9a88c932ce8a2fba0b52e500e1f29ea4a6bde69c",
       "dernier_porteur": "codex",
       "revue_passee": {
         "par": "codex",
@@ -4339,7 +4339,8 @@
       "pour": "antigravity",
       "blocage": "T-198 ne confirme aucune activité par côté et import Godot incomplet à 175 s",
       "porteur": "claude",
-      "expire": "2026-12-31T17:11:19Z"
+      "relecture_depuis": "2026-12-31T15:51:11Z",
+      "relecteur": "chatgpt"
     },
     "T-195": {
       "titre": "Remplacer les sons générés par de vrais enregistrements libres",
