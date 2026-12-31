@@ -5008,5 +5008,945 @@
   "tache": "T-ECO",
   "titre": "[codex] Préparer les dépenses de rue sans mutation et tester une panne après rotation de sauvegarde",
   "branche": "codex/qualite-integration"
+ },
+ "255bff0a29091d311a6802447e49384c768a0997": {
+  "date": "2026-12-31T15:39:15Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-193",
+  "titre": "Essai Godot demandé : PR 53 corrigée",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "3b06cb44ef926c314033d4940159bf1def40c899": {
+  "date": "2026-12-31T15:38:40Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-193",
+  "titre": "Tenues : deux voisins ne portent plus la même, distance réglable dans F2",
+  "branche": "claude/tenues-douala"
+ },
+ "77f7a2be06c7422287773e908be9a715fc7cb453": {
+  "date": "2026-12-31T15:37:50Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-179",
+  "titre": "Passation : vitesses de marche différentes, dans T-179",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "0e028f40f982684a6a777f7d8235f27c8fcdbe9a": {
+  "date": "2026-12-31T15:33:47Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "aucune",
+  "titre": "Passation : le lot lumière n'a pas encore de numéro",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "78e2d950d61f1bced1198577d1d960279e7aa3c7": {
+  "date": "2026-12-31T15:30:42Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "aucune",
+  "titre": "Passation : lot lumière d'Akwa ajouté",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "c3998bf9fbd64b76da729b52affb72c477bbecda": {
+  "date": "2026-12-31T15:29:58Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "aucune",
+  "titre": "Reprise : ordre pour finir Akwa et carte du code",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "9e53aa9716906a4151db490c233c2d72c31100ee": {
+  "date": "2026-12-30T23:53:29Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-151",
+  "titre": "[codex] T-151 Séparer les réglages graphiques du nœud de rendu en conservant les accès F2",
+  "branche": "codex/qualite-integration"
+ },
+ "b31da77a50b664a1d645f9ec7b81a88952681d42": {
+  "date": "2026-12-30T23:10:48Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-143",
+  "titre": "[codex] Découvrir automatiquement les modules de réglages F2 dans leur dossier",
+  "branche": "codex/qualite-integration"
+ },
+ "e64f36147e1dee36e8d75f7d35fb310985a45743": {
+  "date": "2026-12-30T22:58:33Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-136",
+  "titre": "[codex] Ajouter le mode photo à caméra bornée, ses réglages F2 et le test de capture PNG",
+  "branche": "codex/qualite-integration"
+ },
+ "cce9d30442c8f1da688feb46cbf766a4f93e39ba": {
+  "date": "2026-12-30T19:36:43Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-181",
+  "titre": "[codex] Préserver les contacts de Gens et restaurer les indices des habitués après export JSON",
+  "branche": "codex/qualite-integration"
+ },
+ "b27a234c6c238c8be552999bafbe0790aa280948": {
+  "date": "2026-12-30T19:05:28Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-181",
+  "titre": "[codex] Ajouter douze habitués d’Akwa et leurs récits à découvrir par téléphone dans Gens",
+  "branche": "codex/qualite-integration"
+ },
+ "21ff5d535e7f678be6587148b3e33ccdacdf4e91": {
+  "date": "2026-12-30T18:53:45Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-180",
+  "titre": "[codex] Permettre de demander son chemin aux habitants d’Akwa avec des repères visibles et des réponses réglables dans F2",
+  "branche": "codex/qualite-integration"
+ },
+ "db2c54b828c8cf7ccb6de9029f0cccd7dc1149e6": {
+  "date": "2026-12-30T18:41:27Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-134",
+  "titre": "[codex] Préserve les carnets de format inconnu et teste les succès en jeu avec F6, Échap et F2",
+  "branche": "codex/qualite-integration"
+ },
+ "1b315a6657a1ed4106b6a2fb631fecf07dbc0eac": {
+  "date": "2026-12-30T18:20:07Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-134",
+  "titre": "[codex] Ajoute cinq succès locaux et un carnet de souvenirs éditable dans F2 à la scène dédiée",
+  "branche": "codex/qualite-integration"
+ },
+ "6f00228973b84bde4d375cf84124f233de92ece2": {
+  "date": "2026-12-30T18:10:13Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-124",
+  "titre": "[codex] T-124 — Remplacer la marque de la bouteille par des vagues originales et documenter leur provenance dans le GLB",
+  "branche": "codex/qualite-integration"
+ },
+ "14a144e9602210cde73d9cfb379c901b36bf8a83": {
+  "date": "2026-12-30T18:04:23Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-212",
+  "titre": "[codex] Exporter les lieux, rues et étapes de Douala et situer les carrefours autour de Z0",
+  "branche": "codex/qualite-integration"
+ },
+ "48ec5907235ae7e74c8e06113b775d830db77a5f": {
+  "date": "2026-12-30T17:52:08Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-173",
+  "titre": "[codex] Ferme le passage sud du portail noir et teste les 14 passages publics d’Akwa",
+  "branche": "codex/qualite-integration"
+ },
+ "3fcf47735fa1a236522fb8ca759bc5e189cad4ca": {
+  "date": "2026-12-30T17:41:38Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-154",
+  "titre": "[codex] Refuser les textures sans carte de couleur à la résolution demandée et les chemins en double",
+  "branche": "codex/qualite-integration"
+ },
+ "548af4b12f3d857d9d82f26961bc30ac583ad43d": {
+  "date": "2026-12-30T17:36:14Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-144",
+  "titre": "[codex] Découvrir automatiquement les tests Godot et arrêter la suite dès qu’un test manque ou échoue",
+  "branche": "codex/qualite-integration"
+ },
+ "262ad334ab5de9c5d0c44bb56b7d3ca53303c2f9": {
+  "date": "2026-12-30T17:08:49Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-209",
+  "titre": "[codex] Partager le seuil de pluie des habitants et vérifier la reprise après une averse à Douala",
+  "branche": "codex/qualite-integration"
+ },
+ "db8e04be5cdf4421c8e34bb20bd49f9d4103db4b": {
+  "date": "2026-12-30T16:41:41Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-209",
+  "titre": "[codex] Activer les saisons de Douala par défaut et vérifier leur effet sur les routes et les activités",
+  "branche": "codex/qualite-integration"
+ },
+ "285b18048e2a7a9309bee55e85872b2e8e0b62fb": {
+  "date": "2026-12-30T16:04:29Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-202",
+  "titre": "[codex] T-202 — Conserver la langue et les données des saluts et réactions de la simulation",
+  "branche": "codex/qualite-integration"
+ },
+ "69c08a3c3a283da0b2f277f15375fe6e8ea9ab0c": {
+  "date": "2026-12-30T15:34:10Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-202",
+  "titre": "[codex] Conserver la langue de chaque tour de parole et actualiser les fiches à la première vente après régénération",
+  "branche": "codex/qualite-integration"
+ },
+ "978099ed28a65bc9e2c395bf35c57192e48e147a": {
+  "date": "2026-12-30T15:04:46Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-202",
+  "titre": "[codex] T-202 — Distinguer le refus par geste du prix annoncé et préserver le montant affiché",
+  "branche": "codex/qualite-integration"
+ },
+ "a239df8b930bab96bab8a4b913c0e7636cd51857": {
+  "date": "2026-12-30T14:34:55Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-202",
+  "titre": "[codex] Conserver les langues des protagonistes après réordonnancement et traiter les traductions blanches comme vides",
+  "branche": "codex/qualite-integration"
+ },
+ "a853fc0afaf9fdfc952dc238333309ad8e1c1a76": {
+  "date": "2026-12-30T14:11:48Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-202",
+  "titre": "[codex] T-202 — Synchroniser les langues des fiches et conserver la langue effective des répliques de vente",
+  "branche": "codex/qualite-integration"
+ },
+ "ab885e0f6fd4d92acb15189f3fc64cc30749c5c1": {
+  "date": "2026-12-30T13:47:11Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-198",
+  "titre": "[codex] T-198 — Repérer cinq bâtiments des deux côtés de King Akwa et vérifier huit carrefours de Z0",
+  "branche": "codex/qualite-integration"
+ },
+ "efef943607f5bdb57bd910fce4cf60b4244d20d5": {
+  "date": "2026-12-30T13:41:20Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-126",
+  "titre": "[codex] T-126 — Inscrire les ressources de la carte, des personnages et de l’interface avec leurs empreintes SHA-256",
+  "branche": "codex/qualite-integration"
+ },
+ "a5340abbe44c5fac1f11c99baf3f90d265ad188e": {
+  "date": "2026-12-30T13:36:08Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-123",
+  "titre": "[codex] Compléter les crédits Godot et tester la lecture des huit rubriques",
+  "branche": "codex/qualite-integration"
+ },
+ "cc441ad29541397068df3d6600e8b5d772eea9ab": {
+  "date": "2026-12-30T13:05:50Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-123",
+  "titre": "[codex] Ajouter les crédits et licences consultables au clavier en huit rubriques",
+  "branche": "codex/qualite-integration"
+ },
+ "5ef062800f12e195a9e9bde943676c23b8848df0": {
+  "date": "2026-12-30T12:29:30Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-226",
+  "titre": "[codex] Garder la caméra du côté libre quand elle frôle un poteau",
+  "branche": "codex/qualite-integration"
+ },
+ "f6b060276093f5a7c8552a61b4897ea4ca7e3571": {
+  "date": "2026-12-30T11:44:20Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-226",
+  "titre": "[codex] Décaler la caméra autour des poteaux fins en vérifiant les murs",
+  "branche": "codex/qualite-integration"
+ },
+ "96c32c14411189faaeb9d2d972b4e5c2801c8b08": {
+  "date": "2026-12-30T11:08:12Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-215",
+  "titre": "[codex] Encadrer les parts par métier et vérifier les moto-taxis et les maçons à leur poste à Akwa",
+  "branche": "codex/qualite-integration"
+ },
+ "2e8eebbd8a1486a3e4fe333ec7466e90189b523c": {
+  "date": "2026-12-30T10:35:45Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-200",
+  "titre": "[codex] Contrôler dans Godot les dimensions des sept véhicules de près et de loin",
+  "branche": "codex/qualite-integration"
+ },
+ "dfeb6335d331dff5abfdc8595f6dae4aba313532": {
+  "date": "2026-12-30T10:06:24Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-200",
+  "titre": "[codex] Comparer les sept véhicules avec le minibus local après séparation de la peinture",
+  "branche": "codex/qualite-integration"
+ },
+ "57a9bd18df688948b8bfac0980f07c0ef4bb0d7e": {
+  "date": "2026-12-30T09:45:33Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-200",
+  "titre": "[codex] Actualiser la peinture et les plaques du minibus aux deux distances sans appel de dessin supplémentaire",
+  "branche": "codex/qualite-integration"
+ },
+ "8c5e9f017ea03fbf4e961cbc1395e781ab0a4dad": {
+  "date": "2026-12-30T09:06:25Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-200",
+  "titre": "[codex] Respecter la distance de sécurité du minibus en bout de rue dans les deux sens",
+  "branche": "codex/qualite-integration"
+ },
+ "ba1590ad93e3dfc413dfc9719e82395876765a81": {
+  "date": "2026-12-30T08:37:40Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-200",
+  "titre": "[codex] Respecter la marge de freinage devant un piéton à l’entrée en circulation",
+  "branche": "codex/qualite-integration"
+ },
+ "401a86a79af7a078b45f6cd0a789d4815d934809": {
+  "date": "2026-12-30T08:29:00Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-200",
+  "titre": "[codex] Respecter la distance F2 à l’entrée en circulation et tester la file minibus-voiture",
+  "branche": "codex/qualite-integration"
+ },
+ "1cd94f8bdb6cac6ee02328d4e0f8f89229c23320": {
+  "date": "2026-12-29T22:37:37Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-200",
+  "titre": "[codex] T-200 Vérifier le minibus en circulation et capturer ses deux niveaux de détail dans Godot",
+  "branche": "codex/qualite-integration"
+ },
+ "e2018bf24a549d28f551aa357cf05c2088904a65": {
+  "date": "2026-12-29T22:06:43Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-200",
+  "titre": "[codex] T-200 Conserver le minibus lors du réglage du conducteur et du seuil de bris",
+  "branche": "codex/qualite-integration"
+ },
+ "65425d0f50f32079aeb0780e78c8e80a019d7d29": {
+  "date": "2026-12-29T21:54:41Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-200",
+  "titre": "[codex] T-200 Conserver le freinage au montage du minibus et au retour à la voiture",
+  "branche": "codex/qualite-integration"
+ },
+ "f3446f3715472226bac09fd4ddc5d620c7922a4d": {
+  "date": "2026-12-29T20:08:34Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-200",
+  "titre": "[codex] Conserver les phares de nuit lors du montage du minibus et du retour à la voiture",
+  "branche": "codex/qualite-integration"
+ },
+ "f9ae4113846cbacb9f1a19c6e630c2c09c4734cf": {
+  "date": "2026-12-29T19:36:36Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-200",
+  "titre": "[codex] T-200 Restaurer le gabarit de la voiture après le démontage du minibus en mode simple ou détaillé",
+  "branche": "codex/qualite-integration"
+ },
+ "a0faf7a6943e1c948a32a026c2366d5a2bc27167": {
+  "date": "2026-12-29T19:07:47Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-200",
+  "titre": "[codex] T-200 Monter le minibus avec son gabarit et les dégâts du véhicule dans le trafic",
+  "branche": "codex/qualite-integration"
+ },
+ "6be709907c93f53f7e1ab2dace21bda8c36dd61d": {
+  "date": "2026-12-29T18:36:30Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-200",
+  "titre": "[codex] Permettre de masquer le conducteur du minibus et tester les changements de distance en circulation",
+  "branche": "codex/qualite-integration"
+ },
+ "c7aabbf0fa5f460f9af173272d6b0886e5ee6b5a": {
+  "date": "2026-12-29T18:07:29Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-200",
+  "titre": "[codex] T-200 Vérifier les collisions du minibus et la réparation de ses phares dans les deux sens",
+  "branche": "codex/qualite-integration"
+ },
+ "f96f6ff553fde307459f964e2abf252ecc0d5187": {
+  "date": "2026-12-29T17:36:11Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-200",
+  "titre": "[codex] T-200 Tester le freinage du minibus en circulation dans les deux sens",
+  "branche": "codex/qualite-integration"
+ },
+ "c9bfaaac90a1affb901a77715594f4f8bacd8f80": {
+  "date": "2026-12-29T17:06:48Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-200",
+  "titre": "[codex] T-200 Adapter les distances du trafic aux gabarits des voitures et du minibus",
+  "branche": "codex/qualite-integration"
+ },
+ "91e04cb23617a9c480bb1436b329db658692d860": {
+  "date": "2026-12-29T16:38:18Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-200",
+  "titre": "[codex] Vérifier les deux GLB du minibus de Douala et capturer les dégâts frontaux dans Godot",
+  "branche": "codex/qualite-integration"
+ },
+ "2e7f3bc14c68759b7cd76492c6df488dda109926": {
+  "date": "2026-12-29T16:07:24Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-200",
+  "titre": "[codex] Comparer les sept véhicules détaillés de Douala à la flotte de référence dans Godot",
+  "branche": "codex/qualite-integration"
+ },
+ "94a67694f17d35a03879258f609eccd6b2fb6b01": {
+  "date": "2026-12-29T15:37:28Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-200",
+  "titre": "[codex] Vérifier le gabarit du minibus proche et éloigné avec ses roues braquées",
+  "branche": "codex/qualite-integration"
+ },
+ "ffd6f094d75010589f4874b3a375d511c92c6f14": {
+  "date": "2026-12-29T15:12:01Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-200",
+  "titre": "[codex] Documenter les occupants et plaques de six véhicules avec 24 captures Godot en circulation",
+  "branche": "codex/qualite-integration"
+ },
+ "f9f9338a51b29e4256e4144188188f74587979a7": {
+  "date": "2026-12-29T14:36:42Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-200",
+  "titre": "[codex] Vérifier en circulation les occupants et les feux des deux motos 125 à sept distances",
+  "branche": "codex/qualite-integration"
+ },
+ "973c863d5ec8ab79b68d4195bb709d54bd7fe55a": {
+  "date": "2026-12-29T14:10:32Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-200",
+  "titre": "[codex] Tester les transitions de distance des voitures de la PR 59 avec et sans correction du freinage",
+  "branche": "codex/qualite-integration"
+ },
+ "cb20a0eb41108583dc6969c429d787c5390d17c8": {
+  "date": "2026-12-29T13:58:53Z",
+  "personne": "",
+  "verifie": false,
+  "agent": "",
+  "deduit": false,
+  "tache": "",
+  "titre": "[ChatGPT] Initialiser la file Copilot et proposer deux contrôles hors ligne pour Akwa",
+  "branche": "copilot/local"
+ },
+ "feb52a0ab7576121ec54796ac4f08f715d6b3540": {
+  "date": "2026-12-29T13:37:20Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-200",
+  "titre": "[codex] T-200 Comparer le coût des deux motos 125 de près et de loin avec six captures Godot",
+  "branche": "codex/qualite-integration"
+ },
+ "608cce8de1c8e9ee39a5b70310eb53190ce97036": {
+  "date": "2026-12-29T13:17:02Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-200",
+  "titre": "[codex] T-200 — Tester les transitions de distance des quatre voitures de la PR 59 en circulation",
+  "branche": "codex/qualite-integration"
+ },
+ "8b1e1d746e8842b3f242fbdc336b5e6ef13bc30e": {
+  "date": "2026-12-29T12:38:42Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-200",
+  "titre": "[codex] T-200 Tester en circulation les quatre voitures de la PR 59 avec Godot 4.8",
+  "branche": "codex/qualite-integration"
+ },
+ "1910b8c795c9c8b10e0195712d52d6dcf11288fd": {
+  "date": "2026-12-29T12:08:50Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-200",
+  "titre": "[codex] T-200 Préserver les feux stop au changement jour/nuit et tester le taxi et la berline en circulation",
+  "branche": "codex/qualite-integration"
+ },
+ "11718ced5a7cac4d9ddf60a7e0a8d98a87b7fccc": {
+  "date": "2026-12-29T11:37:12Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-200",
+  "titre": "[codex] Actualiser les feux dès un choc ou une réparation et tester le minibus en mouvement",
+  "branche": "codex/qualite-integration"
+ },
+ "4d9ea409ef2f774930e8e3564df1099b64628666": {
+  "date": "2026-12-29T11:09:36Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-200",
+  "titre": "[codex] T-200 Vérifier les rayures des deux flancs de la moto-taxi de trois quarts à 25 m",
+  "branche": "codex/qualite-integration"
+ },
+ "f008ebf49b5267218565159c5e1e1b73618db98c": {
+  "date": "2026-12-29T10:47:14Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-200",
+  "titre": "[codex] T-200 Mesurer la peinture visible et tester l’usure de la moto-taxi éloignée",
+  "branche": "codex/qualite-integration"
+ },
+ "b263a2cb0a7c67c74abdc2672bd849664a31766e": {
+  "date": "2026-12-29T10:26:36Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-200",
+  "titre": "[codex] Mesurer le contraste des rayures des motos 125 à 6 et 25 mètres sans zoom",
+  "branche": "codex/qualite-integration"
+ },
+ "68648e0a248dddcf9260027ac43638a832b1dda6": {
+  "date": "2026-12-29T08:10:02Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-200",
+  "titre": "[codex] T-200 Comparer la surface des rayures de la moto-taxi à 6 et 25 mètres",
+  "branche": "codex/qualite-integration"
+ },
+ "39ff5eef991e46d7702934ec3b7a7e53b950034a": {
+  "date": "2026-12-29T07:37:04Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-200",
+  "titre": "[codex] T-200 Vérifier le côté des rayures sur les deux motos 125 de près et de loin",
+  "branche": "codex/qualite-integration"
+ },
+ "766c9a62c82640d4068cae5912f7632d03eccc3d": {
+  "date": "2026-12-29T07:10:37Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-200",
+  "titre": "[codex] T-200 Vérifier les rayures par zone et comparer deux gabarits de peinture sur les motos 125",
+  "branche": "codex/qualite-integration"
+ },
+ "68ca8dd0e2dc8d7ce422b90d616b72965877f623": {
+  "date": "2026-12-29T06:35:22Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-200",
+  "titre": "[codex] T-200 Vérifier les rayures et la réparation de quatre voitures et deux motos 125 de près et de loin",
+  "branche": "codex/qualite-integration"
+ },
+ "576bce1c2772b328708a09b8e6838f964d61aff4": {
+  "date": "2026-12-29T06:07:52Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-200",
+  "titre": "[codex] T-200 Vérifier à l’écran les déformations et chaque vitre brisée des deux versions du minibus",
+  "branche": "codex/qualite-integration"
+ },
+ "0f55652f45c535cb03617081078b29d53c0d9e02": {
+  "date": "2026-12-29T05:37:10Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-200",
+  "titre": "[codex] Vérifier à l’écran les équipements du minibus et ajouter les deux vues arrière",
+  "branche": "codex/qualite-integration"
+ },
+ "c241f9add39c8d61bbe62b77d82b367f8297fb4e": {
+  "date": "2026-12-29T05:09:15Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-200",
+  "titre": "[codex] Adapter le niveau de détail du minibus à la distance de la caméra (T-200)",
+  "branche": "codex/qualite-integration"
+ },
+ "7169f7b1d946c44514baf409571f3ae1b218f655": {
+  "date": "2026-12-29T04:37:40Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-200",
+  "titre": "[codex] Conserver l",
+  "branche": "codex/qualite-integration"
+ },
+ "db13ccbfbd5529d5c98c17a770b1d36d9f89f22d": {
+  "date": "2026-12-29T04:07:11Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-200",
+  "titre": "[codex] Allège le conducteur du minibus éloigné et contrôle son coût de rendu (T-200)",
+  "branche": "codex/qualite-integration"
+ },
+ "3155aa5ec9b84450e53b40274ac94d1dfe9fc697": {
+  "date": "2026-12-29T03:42:14Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-200",
+  "titre": "[codex] Équiper et tester le minibus de Douala aux deux niveaux de détail (T-200)",
+  "branche": "codex/qualite-integration"
+ },
+ "829327dd601997eda572462247d90247bc750bc9": {
+  "date": "2026-12-29T03:05:16Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-200",
+  "titre": "[codex] Ajouter deux maillages originaux de minibus et mesurer leur rendu dans Godot 4.8 (T-200)",
+  "branche": "codex/qualite-integration"
+ },
+ "3f342fb629e79084eb5d6bc8997526900e083f72": {
+  "date": "2026-12-29T02:35:40Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-200",
+  "titre": "[codex] Tester les dégâts, les vitres et les feux pendant les changements de distance des véhicules",
+  "branche": "codex/qualite-integration"
+ },
+ "86757b766fd57a0f7601b3b032a25ec2b08fca66": {
+  "date": "2026-12-29T02:08:13Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-200",
+  "titre": "[codex] Tester la bascule automatique des six véhicules et de leurs occupants dans Godot",
+  "branche": "codex/qualite-integration"
+ },
+ "9817b513310c974f9da507dade3998d02e1daa34": {
+  "date": "2026-12-29T01:35:37Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-200",
+  "titre": "[codex] Vérifier dans Godot la visibilité des feux, des inscriptions de plaque et des occupants à deux distances",
+  "branche": "codex/qualite-integration"
+ },
+ "2c81fd3d020444d8ca77b49c7693c275d2e09adf": {
+  "date": "2026-12-29T01:05:40Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-200",
+  "titre": "[codex] Vérifier dans Godot les dégâts réversibles des quatre voitures de près et de loin",
+  "branche": "codex/qualite-integration"
+ },
+ "149b5786d575025e5cff554776b92a3c850fb681": {
+  "date": "2026-12-29T00:43:07Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-200",
+  "titre": "[codex] Contrôler six véhicules de Douala de près et de loin avec douze captures Godot",
+  "branche": "codex/qualite-integration"
+ },
+ "044eea17030c58e11a8a7b9e2d1c2594e4b50a5c": {
+  "date": "2026-12-29T00:11:05Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-200",
+  "titre": "[codex] Mesurer les appels de dessin et les triangles des voitures de T-200 avant et après la PR 59",
+  "branche": "codex/qualite-integration"
+ },
+ "906a9dca84bfc59f58c521a96205dc26af4d6021": {
+  "date": "2026-12-28T19:19:49Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-195",
+  "titre": "[codex] Préparer dix ambiances enregistrées, leurs crédits et le décompte des Ogg de T-195",
+  "branche": "codex/qualite-integration"
+ },
+ "ef59b987a68788c2b947d8444f84333abd5c45d7": {
+  "date": "2026-12-28T18:23:48Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-184",
+  "titre": "[codex] Préciser le retour au calme et refuser les identifiants fractionnaires des souvenirs",
+  "branche": "codex/qualite-integration"
+ },
+ "23dd6975f1593f5d471122bb965a52de66051799": {
+  "date": "2026-12-28T17:24:23Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-223",
+  "titre": "[codex] Regrouper les cubes du sol d’Akwa et mesurer les appels visibles et les ombres sur vingt vues",
+  "branche": "codex/qualite-integration"
+ },
+ "a0039d713200362696237abfedd121b4858e7701": {
+  "date": "2026-12-28T16:24:58Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-223",
+  "titre": "[codex] Comparer les ombres du sol et des arbres d’Akwa sur vingt vues avec témoin",
+  "branche": "codex/qualite-integration"
+ },
+ "73ee796207560721fd91d0375128bc6f0fc5c757": {
+  "date": "2026-12-28T15:30:32Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-223",
+  "titre": "[codex] Mesurer le décor d'Akwa et comparer les ombres sur deux trottoirs",
+  "branche": "codex/qualite-integration"
+ },
+ "c412614d1a9430e1b635acb478050b40ecc3ef1e": {
+  "date": "2026-12-28T14:21:49Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-190",
+  "titre": "[codex] T-190 — Tester la reprise avant la couture et après la remise de la clé dans deux relances de Godot",
+  "branche": "codex/qualite-integration"
+ },
+ "c5960b017bbaac678bb7672bf8fcb7078937d940": {
+  "date": "2026-12-28T13:22:24Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-190",
+  "titre": "[codex] T-190 — Préparer et tester le contrôle de la rallonge chez Sylvie sur la PR 66",
+  "branche": "codex/qualite-integration"
+ },
+ "3dd8485708854bb4da58a9c103864efefb5cf959": {
+  "date": "2026-12-28T12:25:32Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-133",
+  "titre": "[codex] T-133 — Ajouter les conseils de départ passables et rejouables, leur schéma F2 et leur test isolé",
+  "branche": "codex/qualite-integration"
+ },
+ "c5dc1b9e18ab14bc42696d85ee8b123fc8ddcfa5": {
+  "date": "2026-12-28T11:19:21Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-224",
+  "titre": "[codex] Documenter la reprise de T-224 et les huit fichiers à vérifier avec Bépanda",
+  "branche": "codex/qualite-integration"
+ },
+ "ea86d384750fab8198f7af5ef47b23274c8362da": {
+  "date": "2026-12-28T11:06:40Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-194",
+  "titre": "[codex] Préparer pour la PR 57 le refus des chevalets superposés dans F2 et les tests associés (T-194)",
+  "branche": "codex/qualite-integration"
+ },
+ "516b21e443751c2bfddaae2fe58c761409b74a4d": {
+  "date": "2026-12-28T08:41:06Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "aucune",
+  "titre": "Passation : pause confirmée jusqu'au 3 janvier, avis de Codex à jour",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "cb217f03b96950449026e5ad10fc81ba85f58a5d": {
+  "date": "2026-12-28T08:22:55Z",
+  "personne": "",
+  "verifie": false,
+  "agent": "",
+  "deduit": false,
+  "tache": "",
+  "titre": "Deïdo : contrôler les captures et rapports des cinq lots par version",
+  "branche": "chatgpt/deido-controles-visuels"
+ },
+ "40419bf586109234efd6944324a5c4f66b8b6d23": {
+  "date": "2026-12-28T08:21:13Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-193",
+  "titre": "[codex] Préparer pour la PR 53 le contrôle des tenues voisines à l’arrivée et en déplacement (T-193)",
+  "branche": "codex/qualite-integration"
  }
 }
