@@ -1,8 +1,26 @@
 # Passation des travaux de Claude
 
-État du 28 décembre 2026, 09:45 (Paris). **Claude et Claude Code sont en pause jusqu'au dimanche 3 janvier 2027 à 02:00 (Berlin), confirmée par Merveil.** Les commits exacts, les relecteurs et les essais sont dans `coordination/etat.json`, seul registre. Cette page donne l'ordre et ce qui reste à faire.
+État du 31 décembre 2026, 16:35 (Paris). **La pause de Claude est levée par Merveil.** Claude (cloud) reprend en mode économe : un lot à la fois, seulement ce qui finit Akwa. L'ordinateur de Merveil est éteint, donc Codex, Claude Code, Antigravity, Copilot et Devin sont arrêtés. Claude Code reste noté en pause. Les commits exacts sont dans `coordination/etat.json`, seul registre.
 
-**Tout le travail de Claude est poussé.** Aucun lot n'est abandonné : chacun a une PR, un commit et un essai Godot 4.8 complet réussi, sauf indication contraire.
+Trouver un fichier sans relire le code : `python3 -m tools.carte mot` (`--ref origin/<branche>` pour une autre branche).
+
+## Finir Akwa, dans cet ordre
+
+Codex a préparé des corrections pendant la pause, sur `codex/qualite-integration`. Partir d'elles, ne pas les refaire. Une correction écrite par Codex est relue par ChatGPT.
+
+| Ordre | Travail | Point de départ | Qui |
+|---:|---|---|---|
+| 1 | Fusionner #48, #26, #33, #49, puis #19, #32, #38, #42, #43, #44, #45, #46, #15, #47 | contrôles réunis pour #48, #26, #33, #49, #19 | ChatGPT, une à la fois |
+| 2 | T-193 tenues (#53) | `tools/modeles/T-193.patch`, `40419bf` : s'applique sans conflit | Claude |
+| 3 | T-194 marché (#57) | `tools/marche/T-194.patch`, `ea86d38` : s'applique sans conflit | Claude |
+| 4 | T-190 chapitre (#66) : Sylvie ne coud pas sans rallonge | `c5960b0`, `c412614` | Claude ; montants ChatGPT |
+| 5 | T-ECO, puis T-189 argent et sauvegarde dans le jeu | `b0c1a69` | ChatGPT |
+| 6 | T-208 maquis (#63), T-215 métiers (#60), T-195 sons (#51), T-210 sons par zone (#61) | `96c32c1` pour T-215, `906a9dc` pour T-195 | Claude |
+| 7 | T-200 véhicules (#59), T-202 langues (#55) | `2e8eebb`, `285b180` | Claude |
+| 8 | T-133 premiers pas, T-226 caméra, T-188 écran de départ, T-127 conduite, T-191 taxi | `3dd8485`, `5ef0628` | Claude |
+| 9 | T-176 fluidité, T-104 manette, T-192 essai complet | ordinateur de Merveil | à son retour |
+
+Le reste (carnet, mode photo, habitués, Bépanda) attend la fin d'Akwa.
 
 ## Relectures de Codex reçues depuis
 
