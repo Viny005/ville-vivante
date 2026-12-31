@@ -3,6 +3,11 @@ extends Node3D
 
 const Person = preload("res://player.gd")
 const Errand = preload("res://mission.gd")
+const Missions = preload("res://missions.gd")
+const Chapitre = preload("res://chapitre/suite.gd")
+var chapitre = Chapitre.new()
+const Inventaire = preload("res://inventaire.gd")
+const Relations = preload("res://relations.gd")
 const FootTraffic = preload("res://pedestrians.gd")
 const Conditions = preload("res://city_conditions.gd")
 const Traffic = preload("res://traffic.gd")
@@ -35,6 +40,7 @@ const ResidentSim = preload("res://residents/resident_sim.gd")
 const Standing = preload("res://residents/standing.gd")
 const ConsequenceSettings = preload("res://reglages/consequences.gd")
 const LifeSettings = preload("res://reglages/vie_rue.gd")
+const Matieres = preload("res://apparence/matieres.gd")
 const PatrolSettings = preload("res://reglages/patrouilles.gd")
 const Patrol = preload("res://residents/patrol.gd")
 const PriceSettings = preload("res://reglages/tarifs.gd")
@@ -52,7 +58,10 @@ var social_label: Label
 var social_reply := ""
 var social_time := 0.0
 var player_index := 0
-var mission = Errand.new()
+var missions = Missions.new()          ## toutes les missions ; « mission » est celle du téléphone
+var mission = missions.liste[0]
+var inventaire = Inventaire.new()
+var relations = Relations.new()
 var camera: Camera3D
 var heading := 0.0
 var pitch := -0.18
@@ -153,6 +162,7 @@ func apply_visuals() -> void:
         characters[i].habiller(visuals.protagonists[i] if visuals.people else "")
     pedestrians.habiller(visuals.people)
     residents.habiller(visuals.people)
+    patrol.habiller(visuals.people)
     traffic.configurer(visuals)
 
 ## Au-delà de la distance choisie, revenir aux silhouettes simples. La marge
@@ -168,12 +178,13 @@ func update_detail() -> void:
 
 const PORTEE_REGARD := 3.6
 
-## Chaque personne proche regarde la plus proche des autres : le protagoniste
+## Chaque personne regarde son interlocuteur, sinon la plus proche des autres : le protagoniste
 ## croise ainsi le regard des passants. Aucune décision sociale n'en dépend.
 func croiser_regards() -> void:
     var presents: Array = []
-    for body in characters+pedestrians.people+residents.people:
-        if body.realiste!=null and body.realiste.visible and body.visible:
+    var portee_utile: float = configuration.data.visuals.distance
+    for body in everyone():
+        if body.realiste!=null and body.realiste.visible and body.visible and body.global_position.distance_to(actor().global_position)<portee_utile:
             presents.append(body)
     for body in presents:
         var proche: Node3D = null
@@ -183,6 +194,8 @@ func croiser_regards() -> void:
             if autre!=body and ecart<portee:
                 portee = ecart
                 proche = autre
+        if is_instance_valid(body.interlocuteur) and body.interlocuteur in presents and body.global_position.distance_to(body.interlocuteur.global_position)<PORTEE_REGARD:
+            proche = body.interlocuteur
         body.realiste.regarder(proche.realiste.hauteur_yeux() if proche!=null else null)
 
 func setup_inputs() -> void:
@@ -190,7 +203,7 @@ func setup_inputs() -> void:
         "walk_forward":[KEY_W,KEY_Z,KEY_UP], "walk_back":[KEY_S,KEY_DOWN],
         "walk_left":[KEY_A,KEY_Q,KEY_LEFT], "walk_right":[KEY_D,KEY_RIGHT],
         "run":[KEY_SHIFT], "phone":[KEY_TAB], "interact":[KEY_E],
-        "later":[KEY_R], "greet":[KEY_G], "encounter_accept":[KEY_H], "encounter_decline":[KEY_N], "choice_one":[KEY_1], "choice_two":[KEY_2],
+        "later":[KEY_R], "greet":[KEY_G], "encounter_accept":[KEY_H], "encounter_decline":[KEY_N], "choice_one":[KEY_1], "choice_two":[KEY_2], "choice_three":[KEY_3],
         "switch_person":[KEY_C], "configure_game":[KEY_F2], "look_left":[KEY_J], "look_right":[KEY_L],
         "orbit_up":[KEY_I], "orbit_down":[KEY_K]
     }
@@ -342,6 +355,8 @@ func read_actions() -> void:
         mission.choose(player_index,1)
     if phone_open and Input.is_action_just_pressed("choice_two"):
         mission.choose(player_index,2)
+    if phone_open and Input.is_action_just_pressed("choice_three"):
+        mission.choose(player_index,3)
 
 func _physics_process(delta: float) -> void:
     if characters.is_empty():
@@ -358,7 +373,7 @@ func _physics_process(delta: float) -> void:
         pitch = clampf(pitch+Input.get_axis("orbit_down","orbit_up")*delta,-.88,.18)
         movement = Input.get_vector("walk_left","walk_right","walk_forward","walk_back")
     for body in characters:
-        body.drive(movement,heading,Input.is_action_pressed("run"),delta,phone_open)
+        body.drive(movement,heading,Input.is_action_pressed("run") and inventaire.peut_courir(player_index),delta,phone_open)
     update_detail()
     pedestrians.tick(delta)
     # Le secteur des commerces représente Akwa dans la simulation des habitants.
@@ -379,10 +394,19 @@ func _physics_process(delta: float) -> void:
     time_elapsed += delta
     update_daylight()
     update_rain(delta)
+    var chaud := chaleur()
+    for body in everyone():
+        body.transpirer(delta,chaud,weather_state.rain)
     if not test_mode:
         update_encounters()
     update_camera(delta)
     update_hud()
+
+## Chaleur ressentie à Douala, de .35 la nuit à 1 vers 14 h par ciel dégagé.
+func chaleur() -> float:
+    var heure := float(game_minute()%1440)/60.0
+    var jour := maxf(0.0,cos((heure-14.0)/8.0*PI*.5)) if absf(heure-14.0)<8.0 else 0.0
+    return .35+.65*jour*(1.0-.6*float(weather_state.get("cloud",0.0)))
 
 func update_daylight() -> void:
     var minute := game_minute()
@@ -603,7 +627,8 @@ func configure_residents() -> void:
         item.configure(rules)
     residents.pricing.setup(residents.sim,modules.get(PriceSettings.CLE,PriceSettings.defaults()))
     residents.sim.configure_life(modules.get(LifeSettings.CLE,LifeSettings.defaults()))
-    patrol.settings = modules.get(PatrolSettings.CLE,PatrolSettings.defaults())
+    patrol.regler(modules.get(PatrolSettings.CLE,PatrolSettings.defaults()))
+    Matieres.regler(modules.get(Matieres.Reglages.CLE,Matieres.Reglages.defaults()),get_tree())
     residents.minutes_per_second = 1440.0/(configuration.data.day_minutes*60.0)
 
 ## Transmet à chaque système ses réglages F2, au lancement et à l'enregistrement.
@@ -611,7 +636,12 @@ func apply_modules() -> void:
     var m: Dictionary = configuration.data.modules
     conditions.regler(m.secteurs)
     pedestrians.regler(m.passants)
-    mission.regler(m.mission)
+    inventaire.regler(m.objets)
+    relations.regler(m.relations)
+    chapitre.regler(m.chapitre)
+    missions.regler(m.mission,chapitre.proposer(m.missions))
+    if not missions.liste.has(mission):
+        mission = missions.liste[0]
     traffic.regler(m.vehicules,everyone())
     for body in characters:
         body.marche = m.joueur.marche
@@ -685,7 +715,7 @@ func update_hud() -> void:
         status_label.text += "  •  "+actor().condition.status_text()
     phone_panel.visible = phone_open
     balance_label.text = str(mission.reward if mission.owner==player_index else 0)+" FCFA"
-    var visible_goal: bool = mission.owner==player_index and Errand.TARGETS.has(mission.stage)
+    var visible_goal: bool = mission.owner==player_index and mission.target_position().is_finite()
     marker.visible = visible_goal
     if visible_goal:
         marker.position = mission.target_position()+Vector3(0,.18,0)

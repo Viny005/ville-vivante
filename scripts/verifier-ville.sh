@@ -40,4 +40,7 @@ run_godot --headless --path prototypes/ville_3d --script residents/test_resident
 run_godot --headless --path prototypes/ville_3d --script residents/test_tarifs.gd
 run_godot --headless --path prototypes/ville_3d --script residents/test_rue.gd -- --verify
 run_godot --headless --path prototypes/ville_3d --script test_atelier.gd -- --verify
+run_godot --headless --path prototypes/ville_3d --script test_atelier_missions.gd -- --verify
+run_godot --headless --fixed-fps 60 --path prototypes/ville_3d --script test_chapitre.gd -- --verify
+run_godot --headless --fixed-fps 60 --path prototypes/ville_3d --script test_chapitre_marche.gd -- --verify
 run_godot --headless --path prototypes/ville_3d --script interface/test_interface.gd

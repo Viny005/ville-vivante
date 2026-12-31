@@ -3,6 +3,7 @@ extends Control
 const VV = preload("../style.gd")
 const MiniCarte = preload("mini_carte.gd")
 var etat
+var telephone            ## telephone.gd, posé par interface.gd : il cache la droite de l'écran
 var mini
 var temps := 0.0
 
@@ -57,10 +58,46 @@ func _draw() -> void:
         VV.texte(self,Vector2(d-64,b-46),an.detail,"texte",24,VV.CRAIE,2,true)
     var st: Dictionary = etat.lire("sous_titre")
     if not st.is_empty() and etat.lire("reglages").sous_titres!=2:
-        var large := 980.0
-        VV.voile(self,Vector2(d*.5,b-112),Vector2(560,110),.6)
-        VV.texte(self,Vector2(d*.5,b-138),st.qui,"gras",27,VV.TAXI,1,true)
-        VV.paragraphe(self,Vector2(d*.5-large*.5,b-100),st.texte,"texte",31,large,VV.CRAIE,1,true)
+        var z := zone_sous_titre()
+        var milieu := z.get_center().x
+        VV.voile(self,Vector2(milieu,z.position.y+z.size.y*.5+18),Vector2(z.size.x*.5+70,z.size.y*.5+48),.6)
+        VV.texte(self,Vector2(milieu,z.position.y+24*VV.echelle_texte),st.qui,"gras",27,VV.TAXI,1,true)
+        VV.paragraphe(self,Vector2(z.position.x,z.position.y+62*VV.echelle_texte),st.texte,"texte",31,z.size.x,VV.CRAIE,1,true)
+
+## Bord gauche de l'argent ou de l'annonce affichés en bas à droite.
+func _bord_message() -> float:
+    var bord := size.x-64
+    var v: Dictionary = etat.lire("variation")
+    var an: Dictionary = etat.lire("annonce")
+    var lignes := []
+    if not v.is_empty():
+        lignes = [[VV.montant(v.montant,true),"enseigne",46],["%s. Reste %s en poche" % [v.motif,VV.montant(etat.lire("argent").poche)],"texte",24]]
+    elif not an.is_empty():
+        lignes = [[an.titre,"enseigne",42],[an.detail,"texte",24]]
+    for l in lignes:
+        bord = minf(bord,size.x-64-VV.largeur(l[0],l[1],l[2])-40)
+    return bord
+
+## Place du sous-titre : au milieu tant que rien ne gêne, sinon entre la mini-carte
+## et ce qui occupe la droite. Une phrase plus longue monte, elle ne descend pas.
+## Si un message ne laisse pas assez de largeur, le sous-titre passe au-dessus.
+func zone_sous_titre() -> Rect2:
+    var e := VV.echelle_texte
+    var gauche := 464.0 if etat.lire("indications") else 64.0
+    var droite := size.x-64
+    var bas := size.y-40
+    if telephone!=null and (telephone.ouvert or telephone.sortie>0.0):
+        droite = size.x-580
+    var message := _bord_message()
+    if message-gauche>=560:
+        droite = minf(droite,message)
+    elif message<droite:
+        bas = size.y-150*e
+    var large := minf(980.0,droite-gauche)
+    var milieu := clampf(size.x*.5,gauche+large*.5,droite-large*.5)
+    var haut: float = VV.police("texte").get_multiline_string_size(String(etat.lire("sous_titre").get("texte","")),HORIZONTAL_ALIGNMENT_CENTER,large,VV.taille(31)).y
+    var total := 38*e+maxf(haut,84*e)
+    return Rect2(milieu-large*.5,bas-total,large,total)
 
 ## Police et population ne partagent ni couleur, ni signe : gyrophare bleu d'un
 ## côté, oreille rouge de l'autre. Rien ne s'affiche au niveau 0. Les deux se
