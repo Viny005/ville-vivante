@@ -7,11 +7,14 @@ static var _modules: Array = []
 
 static func modules() -> Array:
     if _modules.is_empty():
-        for domaine in DOMAINES:
+        for domaine in DOMAINES+QUARTIERS:
             var chemin := "res://reglages/%s.gd" % domaine
             if ResourceLoader.exists(chemin):
                 _modules.append(load(chemin))
     return _modules
+
+## Un fichier de réglages par quartier livré en scène séparée.
+const QUARTIERS := ["bepanda"]
 
 static func defaults() -> Dictionary:
     var res := {}
