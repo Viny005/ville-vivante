@@ -1,5 +1,5 @@
 {
-  "version": 1011,
+  "version": 1012,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -737,16 +737,16 @@
       "titre": "Économie, transactions, sauvegardes",
       "domaine": "economie",
       "priorite": 0,
-      "etat": "PRETE",
+      "etat": "RESERVEE",
       "fichiers": [
         "prototypes/economie_prive/",
         "tools/save_store.py"
       ],
       "criteres": "Tests Godot et Python réussis, branchement à la rue décrit",
       "dependances": [],
-      "generation": 11,
-      "vu": "2026-12-28T07:15:28Z",
-      "branche": "codex/qualite-integration",
+      "generation": 12,
+      "vu": "2026-12-31T15:28:45Z",
+      "branche": "chatgpt/economie",
       "reprise": "commit b0c1a696424edbd7e0f1e39b13bfa654d0cb6222",
       "dernier_porteur": "codex",
       "precisions": [
@@ -777,7 +777,9 @@
         }
       ],
       "pour": "chatgpt",
-      "blocage": "reprise f00958a incomplète localement et exécutable GODOT introuvable"
+      "blocage": "reprise f00958a incomplète localement et exécutable GODOT introuvable",
+      "porteur": "chatgpt",
+      "expire": "2026-12-31T16:58:45Z"
     },
     "T-017": {
       "titre": "Ordonnanceur, surveillance et outils gratuits",
