@@ -1,5 +1,5 @@
 {
-  "version": 1020,
+  "version": 1021,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -3631,7 +3631,7 @@
         "T-177",
         "T-193"
       ],
-      "criteres": "Pas adapté à l'âge et à la charge, trois démarches distinctes, départs et arrêts. Glissement du pied posé sous 2 cm. Aucun os ajouté. Demande de Merveil du 31/12 : les gens ne marchent pas tous à la même vitesse. Aujourd'hui street_cast.gd donne la même allure à tous (pace .34, .85 pour s'abriter ou courir). Donner à chaque habitant une allure stable selon son âge et sa personne, plus lente s'il porte une charge ou flâne, plus rapide s'il est pressé, en retard ou sous la pluie ; deux amis qui marchent ensemble gardent le même pas ; les passants et la patrouille varient aussi. L'animation suit déjà la vitesse réelle (personnage_realiste.gd, suivre) : le vérifier aux deux extrêmes. Écart et vitesses minimale et maximale réglables dans F2, à zéro on retrouve l'allure actuelle. Test : au moins cinq allures distinctes parmi dix passants. Deuxième partie, demande de Merveil du 31/12 : les passants ont peur d'être cognés, avec tout ce qui va avec. Aujourd'hui ils ne réagissent qu'après une bousculade ou un accident, jamais avant. À ajouter : anticiper un véhicule qui arrive trop vite ou trop près, et le joueur qui leur fonce dessus à pied ; regarder le danger, sursauter, puis s'écarter du bon côté (vers le trottoir ou l'espace libre, jamais vers la chaussée ni dans un mur) ; hésiter avant de traverser ; protester ou crier dans sa langue avec les répliques existantes ; se relever ou se frotter après un petit choc ; ceux d'à côté se retournent ; reprendre son chemin ensuite. Réaction selon l'âge, le courage et le calme déjà présents (resident_sim.gd) et selon la charge. Les conséquences restent dans le système actuel (bousculade, accident), frayeur seule sans sanction lourde ; une réaction n'est pas répétée en boucle. Réglable dans F2 : distance, sensibilité, volume des cris, activé ou non. Tests : véhicule rapide, véhicule lent qui ne fait pas peur, joueur qui court, joueur qui marche, passage étroit.",
+      "criteres": "Pas adapté à l'âge et à la charge, trois démarches distinctes, départs et arrêts. Glissement du pied posé sous 2 cm. Aucun os ajouté. Demande de Merveil du 31/12 : les gens ne marchent pas tous à la même vitesse. Aujourd'hui street_cast.gd donne la même allure à tous (pace .34, .85 pour s'abriter ou courir). Donner à chaque habitant une allure stable selon son âge et sa personne, plus lente s'il porte une charge ou flâne, plus rapide s'il est pressé, en retard ou sous la pluie ; deux amis qui marchent ensemble gardent le même pas ; les passants et la patrouille varient aussi. L'animation suit déjà la vitesse réelle (personnage_realiste.gd, suivre) : le vérifier aux deux extrêmes. Écart et vitesses minimale et maximale réglables dans F2, à zéro on retrouve l'allure actuelle. Test : au moins cinq allures distinctes parmi dix passants. Deuxième partie, demande de Merveil du 31/12 : les passants ont peur d'être cognés, avec tout ce qui va avec. Aujourd'hui ils ne réagissent qu'après une bousculade ou un accident, jamais avant. À ajouter : anticiper un véhicule qui arrive trop vite ou trop près, et le joueur qui leur fonce dessus à pied ; regarder le danger, sursauter, puis s'écarter du bon côté (vers le trottoir ou l'espace libre, jamais vers la chaussée ni dans un mur) ; hésiter avant de traverser ; protester ou crier dans sa langue avec les répliques existantes ; se relever ou se frotter après un petit choc ; ceux d'à côté se retournent ; reprendre son chemin ensuite. Réaction selon l'âge, le courage et le calme déjà présents (resident_sim.gd) et selon la charge. Les conséquences restent dans le système actuel (bousculade, accident), frayeur seule sans sanction lourde ; une réaction n'est pas répétée en boucle. Réglable dans F2 : distance, sensibilité, volume des cris, activé ou non. Tests : véhicule rapide, véhicule lent qui ne fait pas peur, joueur qui court, joueur qui marche, passage étroit. Le véhicule qui menace un passant klaxonne et freine, sans changer les règles de circulation. Colère de la foule, attroupement et entraide : T-203. Souvenir de l'incident : T-205.",
       "issue": null,
       "propose_par": "claude",
       "generation": 0,
@@ -3671,6 +3671,14 @@
           ],
           "raison": "Demande de Merveil : les passants ont peur d'être cognés",
           "le": "2026-12-31T15:44:01Z"
+        },
+        {
+          "par": "claude",
+          "champs": [
+            "criteres"
+          ],
+          "raison": "Demande de Merveil du 31/12 : tout ce qui est lié à la peur d'être cogné",
+          "le": "2026-12-31T15:44:15Z"
         }
       ]
     },
