@@ -26,6 +26,9 @@ var clock_anchor_elapsed := 0.0
 var encounters = Encounters.new()
 var encounter_speaker: CharacterBody3D
 var city: Node3D
+var quartier := "akwa"   ## identifiant du quartier dans la simulation des habitants
+## Secteur dont les coupures touchent les habitants : les commerces représentent Akwa.
+var secteur_courant := "commerces"
 var sun: DirectionalLight3D
 var sky_material: ProceduralSkyMaterial
 var scene_environment: Environment
@@ -361,11 +364,10 @@ func _physics_process(delta: float) -> void:
         body.drive(movement,heading,Input.is_action_pressed("run"),delta,phone_open)
     update_detail()
     pedestrians.tick(delta)
-    # Le secteur des commerces représente Akwa dans la simulation des habitants.
-    residents.sim.set_power("akwa",conditions.conditions("commerces",game_minute()).power)
+    residents.sim.set_power(quartier,conditions.conditions(secteur_courant,game_minute()).power)
     residents.sim.set_rain(weather_state.get("rain",0.0))
     for item in standings:
-        item.tick(game_minute(),"akwa")
+        item.tick(game_minute(),quartier)
     residents.tick(delta,game_minute(),actor())
     var clock := game_minute()%1440
     var dark: bool = (clock>=1140 or clock<360) and not city.lit_at(actor().global_position)
@@ -704,8 +706,8 @@ func update_hud() -> void:
         alerts.append("Coupure électrique")
     if not local.water:
         alerts.append("Eau indisponible")
-    if standing.population.level("akwa")>0:
-        alerts.append("Population : "+str(standing.population.info("akwa").nom))
+    if standing.population.level(quartier)>0:
+        alerts.append("Population : "+str(standing.population.info(quartier).nom))
     if standing.police.level>0:
         alerts.append("Police %d/5 : %s" % [standing.police.level,standing.police.info().nom])
     district_label.text = " · ".join(alerts)

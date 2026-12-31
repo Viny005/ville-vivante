@@ -1,0 +1,6 @@
+bepanda.json : base dérivée d'Overture Maps 2026-12-16.0 (rues, emprises, canaux).
+Licence : Open Database License (ODbL) 1.0, https://opendatacommons.org/licenses/odbl/1-0/
+Attribution obligatoire dans les crédits du jeu :
+© OpenStreetMap contributors, Overture Maps Foundation
+Emprises des bâtiments : OpenStreetMap, Google Open Buildings, Microsoft ML Buildings.
+Toute base dérivée publiée doit rester sous ODbL. Le reste du jeu n'est pas concerné.
