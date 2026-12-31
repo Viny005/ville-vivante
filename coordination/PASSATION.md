@@ -12,6 +12,7 @@ Codex a préparé des corrections pendant la pause, sur `codex/qualite-integrati
 |---:|---|---|---|
 | 1 | Fusionner #48, #26, #33, #49, puis #19, #32, #38, #42, #43, #44, #45, #46, #15, #47 | contrôles réunis pour #48, #26, #33, #49, #19 | ChatGPT, une à la fois |
 | 2 | T-193 tenues (#53) | `tools/modeles/T-193.patch`, `40419bf` : s'applique sans conflit | Claude |
+| 2 bis | T-179 gestes et marche (#56), avec des vitesses de marche différentes selon les personnes (Merveil, 31/12) | #56, puis critères du registre ; même fichier que T-193 | Claude |
 | 3 | T-194 marché (#57) | `tools/marche/T-194.patch`, `ea86d38` : s'applique sans conflit | Claude |
 | 4 | T-190 chapitre (#66) : Sylvie ne coud pas sans rallonge | `c5960b0`, `c412614` | Claude ; montants ChatGPT |
 | 4 bis | Lumière (numéro à créer) : ombres de contact préparées dans Blender, rue éclairée la nuit en qualité basse | Forward+ et FSR2 déjà en place, coupés en grande partie en qualité basse | Claude |
