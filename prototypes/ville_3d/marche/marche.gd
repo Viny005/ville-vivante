@@ -171,11 +171,11 @@ func _afficher(p: Dictionary) -> void:
 		maille.transform = Transform3D(Basis(Vector3.UP,-cote*PI*.5),Vector3(cote*x,1.55,p.z))
 	else:
 		# Chevalet tourné vers les passants des deux sens, près de la façade.
-		maille.transform = Transform3D(Basis(Vector3.UP,-cote*.22),Vector3(cote*8.7,SOL,p.z))
+		maille.transform = Transform3D(Basis(Vector3.UP,-cote*Reglages.ANGLE_CHEVALET),Vector3(cote*8.7,SOL,p.z))
 		var corps := StaticBody3D.new()
 		var forme := CollisionShape3D.new()
 		forme.shape = BoxShape3D.new()
-		forme.shape.size = Vector3(.8,.9,.4)
+		forme.shape.size = Reglages.TAILLE_CHEVALET
 		forme.position.y = .45
 		corps.add_child(forme)
 		maille.add_child(corps)

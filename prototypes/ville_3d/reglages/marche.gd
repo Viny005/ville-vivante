@@ -1,6 +1,6 @@
 extends RefCounted
 ## Marché de rue d'Akwa, affiché dans la page « Affichage » de l'atelier F2.
-## Commerces fictifs. Emplacements provisoires, à revoir avec docs/LIEUX_AKWA.md.
+## Commerces fictifs. Emplacements fictifs : le relevé docs/LIEUX_AKWA.md ne confirme aucune activité.
 const GENRES := {"charrette_fruits":"Charrette de fruits","table_fruits":"Table de fruits et parasol","telephonie":"Accessoires de téléphone",
 	"kiosque_monisawa":"Kiosque MoniSawa","bache_vivres":"Vivres sur bâche","paniers_tomates":"Paniers de tomates",
 	"arachides":"Arachides","friperie":"Friperie et pagnes","livres_occasion":"Livres d'occasion",
@@ -16,6 +16,9 @@ const EMPRISES := {"charrette_fruits":[-.83,1.56],"table_fruits":[-1.36,.78],"te
 	"beignets":[-1.095,1.055],"braise_plantain":[-.93,1.17]}
 ## Vide à garder entre deux étals.
 const ECART := .3
+## Collision commune au rendu et au contrôle F2.
+const TAILLE_CHEVALET := Vector3(.8,.9,.4)
+const ANGLE_CHEVALET := .22
 ## Ces étals restent en place, fermés, en dehors des horaires.
 const FIXES := ["kiosque_monisawa"]
 ## Mobilier déjà présent : [position le long de la rue, demi-largeur].
@@ -101,7 +104,26 @@ static func coherence(v: Dictionary) -> String:
 			var ensemble: bool = a.ouverture<e.fermeture and e.ouverture<a.fermeture
 			if se_touchent(a,e) and (ensemble or a.genre in FIXES or e.genre in FIXES):
 				return "%s et %s se gênent : éloigne l'un des deux étals." % [a.nom,e.nom]
-	for p in v.marche_panneaux:
+	var panneaux: Array = v.marche_panneaux
+	for i in panneaux.size():
+		var p: Dictionary = panneaux[i]
+		if p.pose=="chevalet":
+			for j in i:
+				var autre: Dictionary = panneaux[j]
+				if autre.pose!="chevalet" or autre.cote!=p.cote:
+					continue
+				# Deux boîtes parallèles, décalées uniquement le long de la rue.
+				var dz := absf(p.z-autre.z)
+				if dz*cos(ANGLE_CHEVALET)<TAILLE_CHEVALET.z and dz*sin(ANGLE_CHEVALET)<TAILLE_CHEVALET.x:
+					return "Éloigne les chevalets « %s » et « %s »." % [PANNEAUX[autre.modele],PANNEAUX[p.modele]]
+			# Un chevalet reste en place jour et nuit : ni dans un étal, ni dans un arbre ou un banc.
+			var demi: float = (TAILLE_CHEVALET.x*sin(ANGLE_CHEVALET)+TAILLE_CHEVALET.z*cos(ANGLE_CHEVALET))*.5
+			for e: Dictionary in etals:
+				if e.cote==p.cote and e.place=="facade" and emprise(e)[0]<p.z+demi and p.z-demi<emprise(e)[1]:
+					return "Le chevalet « %s » gêne %s : décale l'un des deux." % [PANNEAUX[p.modele],e.nom]
+			for o: Array in OBSTACLES.facade:
+				if absf(p.z-o[0])<o[1]+demi:
+					return "Chevalet « %s » : place déjà prise par un arbre, un banc ou un poteau." % PANNEAUX[p.modele]
 		if p.modele=="defense" and p.pose=="chevalet":
 			return "L'enseigne « Défense d'uriner » se fixe au mur."
 		if p.modele in ["beignets","poisson"] and p.pose=="mural":

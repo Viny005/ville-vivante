@@ -79,11 +79,20 @@ func tester() -> void:
 	for faux: Array in [["place d'un arbre",func(p): p.marche_etals[4].z = -2.0],
 			["vendeurs l'un dans l'autre",func(p): p.marche_etals[0].z = 16.6; p.marche_etals[3].z = 14.0],
 			["place d'un kiosque fermé",func(p): p.marche_etals[2].z = p.marche_etals[0].z; p.marche_etals[2].ouverture = 1140],["deux étals superposés",func(p): p.marche_etals[1].z = p.marche_etals[0].z+1.0],
+			["chevalets superposés",func(p): p.marche_panneaux[2].cote = "droite"; p.marche_panneaux[2].z = .6],
+			["chevalets inclinés à 40 cm",func(p): p.marche_panneaux[2].cote = "droite"; p.marche_panneaux[2].z = 1.0],
+			["chevalet dans un étal",func(p): p.marche_panneaux[0].z = 7.2],["chevalet dans un arbre",func(p): p.marche_panneaux[0].z = -2.0],
 			["départ avant installation",func(p): p.marche_etals[0].fermeture = 60],["interdiction sur chevalet",func(p): p.marche_panneaux[5].pose = "chevalet"]]:
 		var p := Affichage.defaults()
 		faux[1].call(p)
 		check(not Affichage.coherence(p).is_empty(),"refusé : "+faux[0])
 
+	var voisins := Affichage.defaults()
+	voisins.marche_panneaux[2].z = .6
+	check(Affichage.coherence(voisins).is_empty(),"chevalets en face sur deux trottoirs")
+	voisins.marche_panneaux[2].cote = "droite"
+	voisins.marche_panneaux[2].z = 1.1
+	check(Affichage.coherence(voisins).is_empty(),"chevalets séparés de 50 cm")
 	var monde = load("res://main.tscn").instantiate()
 	root.add_child(monde)
 	await process_frame

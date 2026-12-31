@@ -1,7 +1,7 @@
 # Marché de rue d'Akwa (T-194)
 
 La rue d'Akwa a maintenant des étals, des vendeuses, des vendeurs et des enseignes peintes.
-**Tous les commerces, noms et emplacements sont fictifs.** Le relevé des vrais types de lieux (T-198) manque encore : les emplacements se changent dans F2.
+**Tous les commerces, noms et emplacements sont fictifs.** Les emplacements se changent dans F2.
 
 ![Le marché dans le jeu](visuels/marche-akwa.jpg)
 
@@ -30,7 +30,7 @@ La rue d'Akwa a maintenant des étals, des vendeuses, des vendeurs et des enseig
 
 ## Réglages F2
 
-Page « Affichage et marché de rue » : marché, vendeurs et lampes à activer ; étals et enseignes à ajouter, déplacer ou supprimer (marchandise, côté, façade ou chaussée, position, horaires). L'atelier refuse une place déjà prise par un arbre, un banc ou un poteau, et deux étals qui se touchent, vendeur compris. Deux étals peuvent partager une place à des heures différentes, sauf avec un kiosque, qui reste en place une fois fermé.
+Page « Affichage et marché de rue » : marché, vendeurs et lampes à activer ; étals et enseignes à ajouter, déplacer ou supprimer (marchandise, côté, façade ou chaussée, position, horaires). L'atelier refuse une place déjà prise par un arbre, un banc ou un poteau, et deux étals qui se touchent, vendeur compris. Un chevalet ne peut être posé ni dans un étal de façade, ni dans un arbre, un banc ou un poteau, ni à moins de 50 cm d'un autre chevalet du même trottoir. Deux étals peuvent partager une place à des heures différentes, sauf avec un kiosque, qui reste en place une fois fermé.
 
 Le texte des enseignes peintes fait partie de l'image : il se change dans `tools/marche/atlas.py`, pas dans F2.
 
@@ -41,6 +41,19 @@ Le texte des enseignes peintes fait partie de l'image : il se change dans `tools
 - `tools/marche/atlas.py`, puis `tools/marche/etals.py` (`pip install bpy`) : matières, enseignes et modèles, créés par calcul. Aucune photo, aucune marque. Polices Ojuju et Mynerve (OFL), déjà dans le jeu.
 - `marche/assembler_vendeurs.gd` : figures lointaines. **À relancer si un personnage change de tenue (T-193).**
 - `marche/capturer.gd` : captures et appels de dessin. `test_marche.gd` : contrôles.
+
+## Comparaison avec le relevé des lieux (T-198)
+
+Source : `docs/LIEUX_AKWA.md`, branche `codex/qualite-integration`, commit `ab885e0`, pas encore validé. Il repère cinq bâtiments sur l'avenue King Akwa, entre les rues Castelnau et Boué de Lapeyrère, et ne confirme **aucune activité à une adresse**. La rue du jeu est fictive : on ne sait pas quel côté du jeu serait le nord-ouest ou le sud-est.
+
+| Étals du jeu | Côté et place dans F2 | Ce que dit le relevé | Statut |
+| --- | --- | --- | --- |
+| Fruits (2), arachides, téléphonie, kiosque | Droite, chaussée | Rien sur la vente au bord de la chaussée | Fictif |
+| Vivres, tomates, friperie, arachides, beignets, livres | Droite, façades | Bâtiments sans usage connu | Fictif |
+| Fruits (2), téléphonie, kiosque | Gauche, chaussée | Rien sur la vente au bord de la chaussée | Fictif |
+| Plantains braisés, friperie, vivres, tomates | Gauche, façades | Bâtiments sans usage connu | Fictif |
+
+Soit 19 étals, plus six enseignes, fictives aussi. Aucun n'a été déplacé, car rien dans le relevé ne le justifie. Les photos citées plus bas documentent l'aspect des étals, pas leur adresse.
 
 ## Implantation
 
