@@ -1,5 +1,5 @@
 {
-  "version": 1030,
+  "version": 1031,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -5187,7 +5187,7 @@
       "titre": "Métiers visibles à Akwa : moto-taxis, maçons",
       "domaine": "habitants",
       "priorite": 1,
-      "etat": "RESERVEE",
+      "etat": "EN_REVUE",
       "fichiers": [
         "prototypes/ville_3d/residents/data/routines.json",
         "prototypes/ville_3d/residents/test_metiers.gd",
@@ -5207,7 +5207,7 @@
         "codex"
       ],
       "branche": "claude/metiers-akwa",
-      "vu": "2026-12-31T16:04:27Z",
+      "vu": "2026-12-31T16:11:33Z",
       "precisions": [
         {
           "par": "claude",
@@ -5226,8 +5226,8 @@
           "le": "2026-12-27T21:07:59Z"
         }
       ],
-      "sha": "976a2894debf8b8b797490435e092e9d6db86c66",
-      "preuve": "https://github.com/Viny005/ville-vivante/pull/60",
+      "sha": "b1c31b7e9c21b862e57163a91cb77fef0428c0ca",
+      "preuve": "https://github.com/Viny005/ville-vivante/commit/b1c31b7e9c21b862e57163a91cb77fef0428c0ca",
       "reprise": "commit 96c32c14411189faaeb9d2d972b4e5c2801c8b08",
       "dernier_porteur": "codex",
       "revue_passee": {
@@ -5241,7 +5241,8 @@
       ],
       "blocage": "raccordements F2 et sauvegarde de la PR 60 absents de la branche et hors réservation T-215",
       "porteur": "claude",
-      "expire": "2026-12-31T17:34:27Z"
+      "relecture_depuis": "2026-12-31T16:11:33Z",
+      "relecteur": "chatgpt"
     },
     "T-216": {
       "titre": "Conducteurs habillés sur les motos de la circulation",
