@@ -1,5 +1,5 @@
 {
-  "version": 1013,
+  "version": 1014,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -3611,7 +3611,7 @@
     "T-179": {
       "titre": "Marche plus naturelle",
       "domaine": "personnages",
-      "priorite": 2,
+      "priorite": 1,
       "etat": "PRETE",
       "fichiers": [
         "prototypes/ville_3d/personnage_realiste.gd",
@@ -3621,13 +3621,15 @@
         "prototypes/ville_3d/residents/street_props.gd",
         "prototypes/ville_3d/residents/test_rue.gd",
         "prototypes/ville_3d/test_gestes.gd",
-        "tools/modeles/"
+        "tools/modeles/",
+        "prototypes/ville_3d/pedestrians.gd",
+        "prototypes/ville_3d/reglages/passants.gd"
       ],
       "dependances": [
         "T-177",
         "T-193"
       ],
-      "criteres": "Pas adapté à l'âge et à la charge, trois démarches distinctes, départs et arrêts. Glissement du pied posé sous 2 cm. Aucun os ajouté.",
+      "criteres": "Pas adapté à l'âge et à la charge, trois démarches distinctes, départs et arrêts. Glissement du pied posé sous 2 cm. Aucun os ajouté. Demande de Merveil du 31/12 : les gens ne marchent pas tous à la même vitesse. Aujourd'hui street_cast.gd donne la même allure à tous (pace .34, .85 pour s'abriter ou courir). Donner à chaque habitant une allure stable selon son âge et sa personne, plus lente s'il porte une charge ou flâne, plus rapide s'il est pressé, en retard ou sous la pluie ; deux amis qui marchent ensemble gardent le même pas ; les passants et la patrouille varient aussi. L'animation suit déjà la vitesse réelle (personnage_realiste.gd, suivre) : le vérifier aux deux extrêmes. Écart et vitesses minimale et maximale réglables dans F2, à zéro on retrouve l'allure actuelle. Test : au moins cinq allures distinctes parmi dix passants.",
       "issue": null,
       "propose_par": "claude",
       "generation": 0,
@@ -3649,6 +3651,16 @@
           ],
           "raison": "Chemins exacts de la PR 56",
           "le": "2026-12-27T19:18:30Z"
+        },
+        {
+          "par": "claude",
+          "champs": [
+            "criteres",
+            "fichiers",
+            "priorite"
+          ],
+          "raison": "Demande de Merveil : vitesses de marche différentes",
+          "le": "2026-12-31T15:37:47Z"
         }
       ]
     },
