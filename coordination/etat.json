@@ -1,5 +1,5 @@
 {
-  "version": 1022,
+  "version": 1023,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -4812,7 +4812,7 @@
       "dependances": [
         "T-184"
       ],
-      "criteres": "La mémoire (vu, entendu en deux relais, oubli progressif, par protagoniste) existe déjà. À faire : l'habitant le montre, dit qu'il reconnaît le joueur et cite le fait dont il se souvient, dans sa langue. Pour ses proches, un on-dit plus vague. Réglable dans F2.",
+      "criteres": "La mémoire (vu, entendu en deux relais, oubli progressif, par protagoniste) existe déjà. À faire : l'habitant le montre, dit qu'il reconnaît le joueur et cite le fait dont il se souvient, dans sa langue. Pour ses proches, un on-dit plus vague. Réglable dans F2. Suite de T-179 : une personne cognée ou effrayée s'en souvient, se méfie du joueur ou de son véhicule, puis oublie avec le temps ou après des excuses.",
       "issue": null,
       "propose_par": "claude",
       "generation": 0,
@@ -4825,6 +4825,14 @@
           ],
           "raison": "Précision du fil des habitants : la mémoire existe, il manque ce qui se voit",
           "le": "2026-12-27T18:39:32Z"
+        },
+        {
+          "par": "claude",
+          "champs": [
+            "criteres"
+          ],
+          "raison": "Demande de Merveil du 31/12 : tout ce qui est lié à la peur d'être cogné",
+          "le": "2026-12-31T15:44:21Z"
         }
       ]
     },
