@@ -14,6 +14,7 @@ Codex a préparé des corrections pendant la pause, sur `codex/qualite-integrati
 | 2 | T-193 tenues (#53) | `tools/modeles/T-193.patch`, `40419bf` : s'applique sans conflit | Claude |
 | 3 | T-194 marché (#57) | `tools/marche/T-194.patch`, `ea86d38` : s'applique sans conflit | Claude |
 | 4 | T-190 chapitre (#66) : Sylvie ne coud pas sans rallonge | `c5960b0`, `c412614` | Claude ; montants ChatGPT |
+| 4 bis | T-230 lumière : ombres de contact préparées dans Blender, rue éclairée la nuit en qualité basse | rien de commencé | Claude |
 | 5 | T-ECO, puis T-189 argent et sauvegarde dans le jeu | `b0c1a69` | ChatGPT |
 | 6 | T-208 maquis (#63), T-215 métiers (#60), T-195 sons (#51), T-210 sons par zone (#61) | `96c32c1` pour T-215, `906a9dc` pour T-195 | Claude |
 | 7 | T-200 véhicules (#59), T-202 langues (#55) | `2e8eebb`, `285b180` | Claude |
