@@ -1,5 +1,5 @@
 {
-  "version": 1014,
+  "version": 1015,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -4130,7 +4130,7 @@
       "titre": "Tenues portées à Douala, différentes d'une personne à l'autre",
       "domaine": "habitants",
       "priorite": 0,
-      "etat": "RESERVEE",
+      "etat": "EN_REVUE",
       "fichiers": [
         "prototypes/ville_3d/apparence/",
         "prototypes/ville_3d/modeles/vetements/",
@@ -4157,7 +4157,7 @@
         "codex"
       ],
       "branche": "claude/tenues-douala",
-      "vu": "2026-12-31T15:30:01Z",
+      "vu": "2026-12-31T15:39:03Z",
       "precisions": [
         {
           "par": "claude",
@@ -4185,8 +4185,8 @@
         }
       ],
       "reprise": "commit 40419bf586109234efd6944324a5c4f66b8b6d23",
-      "sha": "a9438d6802611905cc776c5c05de0ef73929e1b9",
-      "preuve": "https://github.com/Viny005/ville-vivante/pull/53",
+      "sha": "3b06cb44ef926c314033d4940159bf1def40c899",
+      "preuve": "https://github.com/Viny005/ville-vivante/commit/3b06cb44ef926c314033d4940159bf1def40c899",
       "dernier_porteur": "codex",
       "revue_passee": {
         "par": "codex",
@@ -4209,7 +4209,8 @@
       "pour": "antigravity",
       "blocage": "correctif à appliquer sur la PR 53 avec Godot 4.8 accessible, accès local refusé",
       "porteur": "claude",
-      "expire": "2026-12-31T17:00:01Z"
+      "relecture_depuis": "2026-12-31T15:39:03Z",
+      "relecteur": "chatgpt"
     },
     "T-194": {
       "titre": "Enseignes, étals et marché de rue à Akwa",
