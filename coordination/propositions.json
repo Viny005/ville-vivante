@@ -1,0 +1,9 @@
+[
+  {
+    "titre": "Alléger les personnages et les véhicules dans la rue",
+    "domaine": "personnages",
+    "fichiers": ["prototypes/ville_3d/personnage_realiste.gd", "prototypes/ville_3d/vehicule_realiste.gd", "prototypes/ville_3d/apparence/", "prototypes/ville_3d/modeles/", "tools/modeles/"],
+    "criteres": "Réunir les matières de chaque modèle et simplifier les modèles éloignés sans perte visible de près. Mesure avant et après avec mesurer_fluidite.gd --postes (pull request 30). Repère : habitants 1500, passants 1036, circulation 970, protagonistes 483 appels de dessin. Après la fusion des pull requests 5, 7, 19, 32 et 30.",
+    "pour": "claude"
+  }
+]
