@@ -1,5 +1,5 @@
 {
-  "version": 1045,
+  "version": 1046,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -3149,7 +3149,7 @@
       "titre": "Joindre le texte du dernier refus à la consigne du porteur",
       "domaine": "coordination",
       "priorite": 2,
-      "etat": "RESERVEE",
+      "etat": "PRETE",
       "fichiers": [
         "coordination/ORDONNANCEUR.md"
       ],
@@ -3157,15 +3157,19 @@
       "criteres": "Quand une tâche refusée est relancée, la consigne du porteur contient le texte complet de la dernière relecture ; chaque verdict est enregistré avec le commit relu, et un commit déjà refusé n'est pas redonné à relire. Vérifier avec T-131 : le refus de 0ffde67 (publication 3b4dca3) apparaît dans sa fiche et ses sept corrections dans la prochaine consigne. Lister les fichiers de l'ordonnanceur à modifier avant de commencer",
       "issue": null,
       "propose_par": "claude-code",
-      "generation": 1,
+      "generation": 2,
       "pour": "claude",
       "contributeurs": [
         "codex"
       ],
-      "porteur": "codex",
       "branche": "codex/qualite-integration",
-      "expire": "2027-01-01T19:03:45Z",
-      "vu": "2027-01-01T17:33:45Z"
+      "vu": "2027-01-01T17:33:45Z",
+      "ecartes": [
+        "codex"
+      ],
+      "blocage": "seuls les changements du manuel sont réservés, le code de l’ordonnanceur, le générateur et le texte du refus manquent sur cette branche",
+      "reprise": "commit aec64dcf303da3602414aa5129c778cffcefd851",
+      "dernier_porteur": "codex"
     },
     "T-169": {
       "titre": "Accessibilité : contraste des paragraphes, mise en page à l'échelle, carnet et persistance des réglages",
