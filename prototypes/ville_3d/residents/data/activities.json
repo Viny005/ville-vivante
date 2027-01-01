@@ -37,7 +37,7 @@
     "servir": {"nom": "sert en salle", "animation": "serve_tray", "pose": "porter", "dehors": false, "dispo": 1, "courant": true},
     "pecher": {"nom": "est sur le fleuve", "animation": "cast_net", "pose": "travail", "dehors": false, "dispo": 0},
     "reparer_filets": {"nom": "répare ses filets", "animation": "sit_mend_net", "pose": "assis", "dehors": false, "dispo": 2},
-    "maconner": {"nom": "monte un mur", "animation": "lay_bricks", "pose": "travail", "dehors": false, "dispo": 1},
+    "maconner": {"nom": "monte un mur", "animation": "lay_bricks", "pose": "travail", "dehors": true, "dispo": 1, "pluie": "abriter"},
     "etudier": {"nom": "est en cours", "animation": "sit_write", "pose": "assis", "dehors": false, "dispo": 0},
     "en_classe": {"nom": "est en classe", "animation": "sit_write", "pose": "assis", "dehors": false, "dispo": 0},
     "recreation": {"nom": "est en récréation", "animation": "child_play", "pose": "aucune", "dehors": false, "dispo": 0},

@@ -38,6 +38,7 @@ run_godot --headless --path prototypes/banc_rendu --script test_banc.gd
 run_godot --headless --path prototypes/ville_3d --script test_architecture.gd -- --verify
 run_godot --headless --path prototypes/ville_3d --script test_realisme.gd -- --verify
 run_godot --headless --path prototypes/ville_3d --script residents/test_residents.gd -- --verify
+run_godot --headless --path prototypes/ville_3d --script residents/test_metiers.gd -- --verify
 run_godot --headless --path prototypes/ville_3d --script residents/test_tarifs.gd
 run_godot --headless --path prototypes/ville_3d --script residents/test_rue.gd -- --verify
 run_godot --headless --path prototypes/ville_3d --script test_atelier.gd -- --verify
