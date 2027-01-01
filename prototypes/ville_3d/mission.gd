@@ -14,6 +14,9 @@ var owner := -1
 var reward := 0
 var outcome := ""
 var note := ""
+var identifiant := "origine"
+var reportee := false   ## « Plus tard » : le contact attend qu'on le rappelle
+var replique := {}      ## {qui, texte} : ce que vient de dire quelqu'un
 
 func _init() -> void:
     regler(textes)
@@ -35,6 +38,7 @@ func accept(character: int) -> bool:
     if stage != "incoming":
         return false
     owner = character
+    reportee = false
     stage = "tour"
     note = lieux.tour.texte
     return true
@@ -43,6 +47,7 @@ func later() -> bool:
     if stage != "incoming":
         return false
     note = textes.manque
+    reportee = true
     return true
 
 func target_position() -> Vector3:
@@ -88,6 +93,40 @@ func finish(result: String) -> void:
     outcome = result
     reward = int(textes.recompense)
     note = str(textes.fin_tickets if result == "tickets" else textes.fin_photo)+(" + "+montant(reward) if reward>0 else "")
+
+func reponses() -> Array:
+    return [textes.choix_1,textes.choix_2] if stage=="choice" else []
+
+## Pour le carnet : [[ce qu'il faut faire, déjà fait]].
+func etapes() -> Array:
+    var rang: int = 9 if stage=="completed" else ["tour","portail","choice","boutique"].find(stage)
+    var res := [[lieux.tour.but,rang>0],[lieux.portail.but,rang>1],["Choisir quoi proposer",rang>2]]
+    if stage=="boutique" or outcome=="tickets":
+        res.append([lieux.boutique.but,rang>3])
+    return res
+
+## Point de branchement pour la sauvegarde : tout l'état, sans les textes.
+func snapshot() -> Dictionary:
+    return {"id":identifiant,"stage":stage,"owner":owner,"reward":reward,"outcome":outcome,"note":note,"reportee":reportee}
+
+func restore(d: Dictionary) -> bool:
+    if not d.get("stage") in ["incoming","tour","portail","choice","boutique","completed"] or not _etat_lisible(d):
+        return false
+    _reprendre(d)
+    return true
+
+static func _etat_lisible(d: Dictionary) -> bool:
+    var nombre := func(v): return (v is int or v is float) and is_finite(float(v))
+    return nombre.call(d.get("owner")) and int(d.owner)>=-1 and int(d.owner)<=2 and nombre.call(d.get("reward")) and int(d.reward)>=0 \
+        and d.get("outcome") is String and d.get("note") is String and d.get("reportee") is bool and (d.stage=="incoming")==(int(d.owner)<0)
+
+func _reprendre(d: Dictionary) -> void:
+    stage = d.stage
+    owner = int(d.owner)
+    reward = int(d.reward)
+    outcome = d.outcome
+    note = d.note
+    reportee = d.reportee
 
 static func montant(valeur: int) -> String:
     var chiffres := str(valeur)
