@@ -1,22 +1,13 @@
-# T-231 — Relecture de Codex
+# T-231 — Seconde relecture de Codex
 
-Verdict **refuse** pour le commit `cf71d93db993d206a6c805035fb83f2ead50eb62` de Devin.
+Verdict **accepte** pour le commit `12f32001f91802923985bf03c64c1f217d4f3d55` de Devin, limité à `docs/AKWA_CONTINUITE.md`.
 
-## P3 ne permet pas de terminer la mission
+Le blocage de P3 est levé. Le joueur range le téléphone après acceptation, valide la tour avec `E` avant le détour et vérifie que le marqueur passe au portail. Au portail, `E` ouvre le choix, puis `Tab`, `1`, `Tab` sélectionnent la boutique et rangent le téléphone. Cette séquence respecte `mission.gd:53-81` et `world.gd:242-247,260-286` dans `prototypes/ville_3d/`.
 
-Dans `docs/AKWA_CONTINUITE.md` (lignes 155–159), le joueur rejoint la tour puis repart sans presser `E`. La mission reste à `tour`. Au portail, la tour est hors de portée et `E` ne peut donc pas ouvrir le choix. Voir `prototypes/ville_3d/mission.gd:53-81` et les positions dans `docs/AKWA_OBSTACLES.md:39`.
+P1 décrit le report, la façade et la reprise de mission. P2 sépare la consultation du devis de la fermeture de la carte et situe la grille fermée. Le passage sud reste à confirmer (`docs/AKWA_OBSTACLES.md:27,39,44`). La section 9 distingue désormais le devis calculé par `ride()` à l’ouverture de la carte de la course joueur encore absente (`monde_interface.gd:36-38,215`, `docs/AKWA_TAXI.md:20,33`).
 
-Même après cette correction, le téléphone reste ouvert après acceptation. Le `Tab` de l’étape 4 le fermerait avant `1`, qui exige un téléphone ouvert (`world.gd:242-247,260-284`).
+## Précision non bloquante
 
-Pour rendre P3 reproductible, préciser cette séquence avec les réglages par défaut.
+En P2, étape 6, remplacer « Après `Échap`/`Tab` » par « Ranger le téléphone avec `Tab` ». La carte est déjà fermée depuis l’étape 3. Un nouvel `Échap` changerait la capture de la souris (`world.gd:249-262`). Le protocole commun et l’étape 3 donnent déjà la bonne commande, et le téléphone ne bloque pas la marche.
 
-1. Après acceptation, ranger le téléphone avec `Tab`.
-2. Presser `E` à moins de 2,4 m de la tour et vérifier que le marqueur passe au portail avant le détour par la vitrine.
-3. Au portail, presser `E`, puis `Tab`, `1`. Vérifier que la boutique devient la cible et ranger le téléphone avec `Tab` avant l’interruption.
-
-## Autres corrections
-
-- **P2, lignes 130–131.** Garder `Échap` pour la seule étape 3. La carte est déjà fermée au second appui, qui peut modifier la capture de la souris (`monde_interface.gd:29-41`, `world.gd:249-258`).
-- **Section 9, ligne 194.** La carte appelle bien `ride()` via `_trajet()` (`monde_interface.gd:36-38,215`, `docs/AKWA_TAXI.md:20`). Distinguer ce devis de `hail_taxi()`, sans appelant en jeu, et de la course joueur encore absente.
-
-Le document cite ses sources, précise les inconnues et laisse les observations vierges. Relecture statique hors ligne du diff et de la copie fournie. Aucun test lancé.
+Relecture statique hors ligne du diff et de la copie fournie. Les trois parcours citent leurs sources, attentes et inconnues. La grille reste vierge. Aucun test lancé, aucune validation en jeu de VV-03.

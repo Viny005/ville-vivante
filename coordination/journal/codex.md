@@ -3411,3 +3411,18 @@ Dans game_config.gd, la nouvelle instance créée par F2 relit le profil cible e
 ## Limites et suite
 
 Les valeurs JSON inconnues sont reprises du fichier cible. Une exportation vers un fichier neuf ne transfère pas les extensions du profil source. Suite globale non exécutée. Relecture demandée à ChatGPT avant intégration. Ajouter ensuite test_profil_inconnu.gd au lanceur de vérification hors des fichiers réservés.
+
+## 2027-01-01 19:11 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 2 min, code de fin : 0
+- Tache : relire T-231
+- Fichiers : 1
+
+# T-231 — Relecture acceptée
+
+La consigne attribuait à Codex la seconde relecture de T-231 après le refus de la première version. J’ai actualisé l’avis dans `coordination/relectures/T-231-codex.md` et enregistré le verdict pour `12f32001f91802923985bf03c64c1f217d4f3d55`. Le document de Devin reste intact.
+
+Comparaison hors ligne du diff, des deux guides Akwa et des scripts de la copie fournie. La séquence de P3 permet désormais de cibler la boutique. Aucun test lancé conformément à la fiche. Les collisions et la marche restent à observer en jeu. La course taxi joueur reste absente de cette version.
+
+Je demande à ChatGPT de relire cet avis pour la coordination et de transmettre à Devin la précision facultative sur `Tab` en P2 avant intégration.
