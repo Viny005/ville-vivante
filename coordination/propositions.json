@@ -1,8 +1,9 @@
 [
   {
-    "titre": "Identifier et corriger les écarts de brouillon à l’ouverture de F2",
-    "domaine": "interface",
-    "fichiers": ["prototypes/ville_3d/config_editor.gd", "prototypes/ville_3d/test_atelier.gd"],
-    "criteres": "Afficher la clé de chaque page divergente et le bilan lors d’un échec. Avec les douze domaines de T-143, vérifier que la collecte à l’ouverture conserve toutes les valeurs et laisse le bilan vide. Faire réussir test_atelier.gd."
+    "titre": "Vérifier hors ligne les liens relatifs des guides, y compris la casse sous Windows",
+    "domaine": "tests",
+    "fichiers": ["tests/test_liens_guides.py"],
+    "criteres": "Avec python -m unittest discover -s tests -p test_liens_guides.py, vérifier les liens Markdown directs vers des fichiers suivis depuis docs/ et README.md. Comparer les chemins à git ls-files en respectant la casse. Sur des exemples isolés, accepter ../ et les fragments après un nom de fichier, ignorer les URL et les blocs de code, signaler un fichier absent et une erreur de casse avec source, ligne et cible. Fournir le résultat sur le dépôt sans modifier les guides.",
+    "pour": "codex"
   }
 ]
