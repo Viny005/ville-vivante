@@ -42,3 +42,4 @@ run_godot --headless --path prototypes/ville_3d --script residents/test_tarifs.g
 run_godot --headless --path prototypes/ville_3d --script residents/test_rue.gd -- --verify
 run_godot --headless --path prototypes/ville_3d --script test_atelier.gd -- --verify
 run_godot --headless --path prototypes/ville_3d --script interface/test_interface.gd
+run_godot --headless --fixed-fps 60 --path prototypes/ville_3d --script animaux/test_animaux.gd

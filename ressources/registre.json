@@ -380,6 +380,82 @@
           "sha256": "6fe58b986107431fb81106cd9d88ef7388126ddfee4f21b8038511509126ad53"
         }
       ]
+    },
+    {
+      "id": "ville-vivante:animal-chien",
+      "genre": "modele",
+      "usage": "chien de rue : corps, squelette et gestes",
+      "source": "prototypes/ville_3d/animaux/fabrique/fabriquer.py",
+      "auteur": "projet Ville Vivante",
+      "licence": "projet, voir LICENSE",
+      "attribution_requise": false,
+      "modifications": "création originale par calcul, sans modèle, photo ni mouvement repris",
+      "date_acces": "2026-12-27",
+      "dans_le_depot": true,
+      "fichiers": [
+        {
+          "chemin": "prototypes/ville_3d/animaux/modeles/chien.scn",
+          "octets": 1933210,
+          "sha256": "2808cc902148ad3f182336688fb88ccd1a12d88588460db7668beca9f8bb07b3"
+        }
+      ]
+    },
+    {
+      "id": "ville-vivante:animal-chevre",
+      "genre": "modele",
+      "usage": "chèvre naine : corps, squelette et gestes",
+      "source": "prototypes/ville_3d/animaux/fabrique/fabriquer.py",
+      "auteur": "projet Ville Vivante",
+      "licence": "projet, voir LICENSE",
+      "attribution_requise": false,
+      "modifications": "création originale par calcul, sans modèle, photo ni mouvement repris",
+      "date_acces": "2026-12-27",
+      "dans_le_depot": true,
+      "fichiers": [
+        {
+          "chemin": "prototypes/ville_3d/animaux/modeles/chevre.scn",
+          "octets": 1833109,
+          "sha256": "0f8b7ef4a71f7f4e0e9b20e8faaef97189277cb54cbf1662f22c8ae13c38f999"
+        }
+      ]
+    },
+    {
+      "id": "ville-vivante:animal-poule",
+      "genre": "modele",
+      "usage": "poule : corps, squelette et gestes",
+      "source": "prototypes/ville_3d/animaux/fabrique/fabriquer.py",
+      "auteur": "projet Ville Vivante",
+      "licence": "projet, voir LICENSE",
+      "attribution_requise": false,
+      "modifications": "création originale par calcul, sans modèle, photo ni mouvement repris",
+      "date_acces": "2026-12-27",
+      "dans_le_depot": true,
+      "fichiers": [
+        {
+          "chemin": "prototypes/ville_3d/animaux/modeles/poule.scn",
+          "octets": 1136471,
+          "sha256": "c8be59292fac73c6f906e3694c6ac0544546c7dd28e354381a7abf3bdc5d668f"
+        }
+      ]
+    },
+    {
+      "id": "ville-vivante:animal-milan",
+      "genre": "modele",
+      "usage": "milan noir : corps, squelette et gestes",
+      "source": "prototypes/ville_3d/animaux/fabrique/fabriquer.py",
+      "auteur": "projet Ville Vivante",
+      "licence": "projet, voir LICENSE",
+      "attribution_requise": false,
+      "modifications": "création originale par calcul, sans modèle, photo ni mouvement repris",
+      "date_acces": "2026-12-27",
+      "dans_le_depot": true,
+      "fichiers": [
+        {
+          "chemin": "prototypes/ville_3d/animaux/modeles/milan.scn",
+          "octets": 606838,
+          "sha256": "4259c14744abd4428fa8c2c70afb5a0b14c1ed666fadb853387b596cf4257643"
+        }
+      ]
     }
   ]
 }
