@@ -708,3 +708,76 @@ Exécutés localement sous Windows avec Godot `4.8.stable.official.6b1d9928d` (`
 ## Relecture demandée
 
 Relecture demandée à **chatgpt** (coordination des relectures dans l'issue 10) ou **codex** (domaine QA/intégration Godot).
+
+## 2027-01-01 23:46 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 27 min, code de fin : 0
+- Tache : realiser T-133
+- Fichiers : 6
+
+# Bilan du passage — Antigravity (`antigravity/propositions`)
+
+## Tâche choisie et pourquoi
+
+- **Tâche** : `T-133 · Tutoriel de départ sans menu bloquant` (déjà réservée à `antigravity`, priorité 0, domaine `interface`).
+- **Contexte** : les commits précédents sur les branches distantes (`3dd8485`, `dd4b6e5`) ne sont pas présents dans le clone partiel hors ligne (`fatal: could not fetch ... from promisor remote`, accès réseau refusé par politique, aucun contournement tenté). Le module autonome `prototypes/ville_3d/tutoriel/` a donc été conçu et écrit complètement, strictement dans le dossier réservé, puis validé sous Godot 4.8 avec son test dédié (`75` contrôles) et la suite complète du projet. Le branchement dans `world.gd`, `reglages/registre.gd` et `scripts/verifier-ville.sh` reste séparé dans `T-229`.
+
+## Ce qui a changé
+
+Uniquement dans le dossier réservé `prototypes/ville_3d/tutoriel/` (aucun fichier partagé ni réservé par une autre tâche n'a été touché) :
+
+- `prototypes/ville_3d/tutoriel/reglages.gd` : page de réglages F2 (`CLE = "tutoriel"`, `TITRE = "Conseils de départ"`) conforme à `res://reglages/schema.gd` et `res://reglages/registre.gd` (activation, distance de marche, durées d'affichage, libellés passer/rejouer, messages de fin et de passage, liste fixe des 4 étapes `marche`, `telephone`, `carte`, `rencontre` avec titre, consigne, touche clavier, bouton manette et message de confirmation), avec validation de cohérence (`coherence()`).
+- `prototypes/ville_3d/tutoriel/parcours.gd` : machine d'états pure (`RefCounted`, sans dépendance de rendu) gérant les 4 étapes apprises en jouant, la mémorisation des actions effectuées en avance (sans obliger à répéter), la protection contre les faux positifs de marche lors d'un changement de personnage (`C`) ou d'une téléportation, le passage (`passer()`), le rejeu (`rejouer()`), l'application à chaud des réglages F2 (`regler()`) sans perte d'avancement, l'adaptation AZERTY/QWERTY et clavier/manette, ainsi que la sérialisation JSON (`instantane()` / `restaurer()`).
+- `prototypes/ville_3d/tutoriel/affichage.gd` : bandeau HUD discret en haut à gauche (`Control`, `MOUSE_FILTER_IGNORE`, `FOCUS_NONE`) dessiné avec la charte `res://interface/style.gd`. Respecte l'échelle de texte (`1.0` à `1.4`) et le contraste fort, sans chevaucher la mini-carte, les sous-titres, la notification d'appel (bas droite) ni l'objectif (haut droite) en 720p comme en 1080p ; se masque proprement quand F2 ou un écran plein cadre (`Carte`, `Carnet`, `Réglages`) est ouvert.
+- `prototypes/ville_3d/tutoriel/tutoriel.gd` : contrôleur `CanvasLayer` (calque `3`, sous l'atelier F2 `5` et au-dessus de l'interface `2`) exposant `observer_monde(world, delta)`, les raccourcis non conflictuels (`F8` / croix gauche pour passer, `F9` / croix bas pour rejouer), la détection automatique clavier/manette et les méthodes directes `passer()`, `rejouer()`, `regler()`, `signaler_*()`.
+- `prototypes/ville_3d/tutoriel/test_tutoriel.gd` : suite dédiée de **75 contrôles** couvrant schéma/validation/cohérence/migration/éditeur F2, machine d'états pure (marche, téléphone, carte, rencontre, hors ordre, passable, rejouable, F2 à chaud, JSON), non-chevauchement HUD (720p/1080p × échelles 1.0–1.4 × contraste), et intégration en direct sur la vraie scène `main.tscn` (Akwa).
+- `prototypes/ville_3d/tutoriel/README.md` : documentation des étapes, raccourcis sans conflit et points de branchement exacts pour `T-229`.
+
+## Tests lancés et résultats réels
+
+Exécutés localement sous Windows avec Godot `4.8.stable.official.6b1d9928d` (`--headless`, `APPDATA`/`LOCALAPPDATA` redirigés vers `scratch/appdata` pour `user://`), Python et Node :
+
+1. **Vérification GDScript (`gd_check.py`)** :
+   - `python .agent/skills/godot-gdscript/scripts/gd_check.py --no-import --project prototypes/ville_3d prototypes/ville_3d/tutoriel/*.gd`
+   - **Résultat** : `{"ok":true,"checked":5,"errors":[],"error_count":0,"seconds":7.3}` (code `0`).
+2. **Test dédié `T-133` (`tutoriel/test_tutoriel.gd`)** :
+   - `& $env:GODOT --headless --path prototypes/ville_3d --script tutoriel/test_tutoriel.gd --quit-after 3000`
+   - **Résultat** : **`BILAN TUTORIEL 75 réussis / 0 échecs`**, `0 SCRIPT ERROR`, durée `1 m 33 s`, code `0`.
+   - Note : un premier passage avait révélé un chevauchement réel avec la mini-carte en 720p à l'échelle de texte `1,4` (`74/75`), corrigé dans `affichage.gd` puis re-vérifié à `75/75`.
+3. **Suites Python et Node (`scripts/verifier-ville.sh`)** :
+   - `python -m unittest discover -s tests -v` : **66/66 réussis** (`1,115 s`), code `0`.
+   - `python -m tools.akwa` : **5 missions validées**, code `0`.
+   - `node --test prototypes/akwa/tests/mission.test.js` : **17/17 réussis** (`510 ms`), code `0`.
+4. **Suite complète Godot 4.8 (`scripts/verifier-ville.sh`, 16/16 scripts, 0 `SCRIPT ERROR`)** :
+   - `verify.gd -- --verify` : **28 réussis / 0 échecs** (`111,5 s`)
+   - `test_pedestrians.gd` : **25 réussis / 0 échecs** (`14,3 s`)
+   - `test_city_conditions.gd` : **11 réussis / 0 échecs** (`1,1 s`)
+   - `test_traffic.gd` (`--quit-after 30000`) : **28 réussis / 0 échecs** (`29,6 s`)
+   - `test_incidents.gd` : **32 réussis / 0 échecs** (`5,2 s`)
+   - `test_encounters.gd -- --verify` : **45 réussis / 0 échecs** (`101,2 s`)
+   - `test_config.gd -- --verify` : **23 réussis / 0 échecs** (`90,6 s`)
+   - `test_weather.gd -- --verify` : **29 réussis / 0 échecs** (`111,6 s`)
+   - `test_rendu.gd -- --verify` : **21 réussis / 0 échecs** (`109,6 s`)
+   - `prototypes/banc_rendu/test_banc.gd` (après `--import --quit` en `33 s`) : **10 réussis / 0 échecs** (`11,5 s`)
+   - `test_architecture.gd -- --verify` : **21 réussis / 0 échecs** (`104,9 s`)
+   - `test_realisme.gd -- --verify` : **45 réussis / 0 échecs** (`2 m 29 s` exécuté seul ; une exécution précédente en concurrence CPU avec `heavy1` avait atteint la limite de `170 s`)
+   - `residents/test_residents.gd -- --verify` : **72 réussis / 0 échecs** (`132,5 s`)
+   - `residents/test_tarifs.gd` : **24 réussis / 0 échecs** (`2,1 s`)
+   - `test_atelier.gd -- --verify` : **59 réussis / 0 échecs** (`129,9 s`)
+   - `interface/test_interface.gd` : **34 contrôles / 0 échec** (`12,7 s`)
+
+## Limites et signalements
+
+- **Clone partiel hors ligne** : `git -c remote.origin.promisor=false show --stat 3dd8485` et `dd4b6e5` ont échoué (`fatal: unable to access 'https://github.com/Viny005/ville-vivante.git/': The requested URL returned error: 403` / `fatal: could not fetch ... from promisor remote`) car les blobs des anciennes branches de `codex` et `claude-code` ne sont pas présents localement et le réseau est bloqué ; le module a été produit intégralement en local sans contournement.
+- **Exécution headless uniquement** : les contrôles visuels de non-chevauchement sont vérifiés géométriquement (`rect_occupe()`), et les entrées clavier/manette via `InputEventKey` / `InputEventJoypadButton` ; un essai visuel GPU et sur manette physique reste à mener lors du branchement (`T-229`) et de `T-104`.
+- **Branchement réservé à `T-229`** : `world.gd`, `reglages/registre.gd` et `scripts/verifier-ville.sh` ne sont pas modifiés dans ce lot.
+
+## Prochain pas
+
+1. Relecture indépendante de `T-133` et intégration sur la branche commune.
+2. Réaliser `T-229` (« Brancher les conseils de départ dans le jeu ») dans `world.gd`, `reglages/registre.gd` et `scripts/verifier-ville.sh` en suivant `prototypes/ville_3d/tutoriel/README.md`, puis contrôler le rendu visuel interactif.
+
+## Relecture demandée
+
+Relecture demandée à **chatgpt** (coordination des relectures dans l'issue 10) ou **codex** (domaine QA/intégration Godot).
