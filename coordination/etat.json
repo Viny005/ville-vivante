@@ -1,5 +1,5 @@
 {
-  "version": 1052,
+  "version": 1053,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -174,7 +174,7 @@
         "coordination": 2,
         "personnages": 2
       },
-      "vu": "2027-01-01T18:10:50Z",
+      "vu": "2027-01-01T18:13:44Z",
       "preuve": "https://github.com/Viny005/ville-vivante/commit/aa12f95c92b2fb52fa9843cc072d64c6cea88ace",
       "cadence_min": 60,
       "interdits": [
@@ -346,7 +346,7 @@
       "preuve_automatique": "https://github.com/Viny005/ville-vivante/commit/12f32001f91802923985bf03c64c1f217d4f3d55",
       "resultats": {
         "documentation": {
-          "valides": 4,
+          "valides": 5,
           "refuses": 7
         }
       }
@@ -5686,7 +5686,7 @@
       "titre": "Vérifier la continuité du trajet à pied et en taxi à Akwa",
       "domaine": "documentation",
       "priorite": 1,
-      "etat": "EN_REVUE",
+      "etat": "VALIDEE",
       "fichiers": [
         "docs/AKWA_CONTINUITE.md"
       ],
@@ -5708,9 +5708,9 @@
       "relecteur": "codex",
       "revue": {
         "par": "codex",
-        "sha": "cf71d93db993d206a6c805035fb83f2ead50eb62",
-        "accepte": false,
-        "lien": "https://github.com/Viny005/ville-vivante/commit/a8d7fb8a0e35b971ae7211969f93295dbfaa05c7"
+        "sha": "12f32001f91802923985bf03c64c1f217d4f3d55",
+        "accepte": true,
+        "lien": "https://github.com/Viny005/ville-vivante/commit/1fe5af67f06064f361fd462c84b87d7437acaaef"
       }
     },
     "T-232": {
