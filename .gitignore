@@ -9,3 +9,6 @@ __pycache__/
 # Ressources tierces téléchargées : reproductibles par tools/telecharger_ressources.py
 /prototypes/banc_rendu/tiers/
 prototypes/ville_3d/interface/decor/
+
+# Jeu fabriqué par scripts/construire-windows.sh
+/sortie-windows/
