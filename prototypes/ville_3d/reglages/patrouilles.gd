@@ -6,7 +6,7 @@ const TITRE := "Patrouilles"
 
 static func defaults() -> Dictionary:
     return {
-        "visibles":3, "ronde_intervalle":40, "ronde_duree":18, "vue":18, "angle":120, "nuit":.55, "pluie":.4,
+        "equipe":"mixte", "visibles":3, "ronde_intervalle":40, "ronde_duree":18, "vue":18, "angle":120, "nuit":.55, "pluie":.4,
         "reconnaitre":3.0, "controle":7, "apaise":2, "repit":60, "poursuite":12,
         "phrases":[
             _p("calme", "Bonjour. Tout va bien par ici ?"),
@@ -24,6 +24,7 @@ static func _p(id: String, words: String) -> Dictionary:
 
 static func schema() -> Array:
     return [
+        {"id":"equipe", "titre":"Agents en patrouille", "type":"choix", "choix":{"mixte":"Femmes et hommes", "femmes":"Femmes", "hommes":"Hommes"}},
         _n("visibles", "Agents visibles au plus", 0, 6), _n("ronde_intervalle", "Une ronde toutes les (minutes de jeu)", 5, 1440),
         _n("ronde_duree", "Durée d'une ronde (minutes de jeu)", 1, 1440), _n("vue", "Distance de vue (mètres)", 3, 60),
         _n("angle", "Angle de vue (degrés)", 30, 360),
