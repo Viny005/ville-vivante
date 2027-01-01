@@ -1,5 +1,5 @@
 {
-  "version": 1058,
+  "version": 1059,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -1455,7 +1455,7 @@
       "titre": "Conduite jouable d'une voiture",
       "domaine": "vehicules",
       "priorite": 0,
-      "etat": "RESERVEE",
+      "etat": "EN_REVUE",
       "fichiers": [
         "prototypes/ville_3d/conduite/"
       ],
@@ -1483,7 +1483,7 @@
         "codex"
       ],
       "branche": "antigravity/propositions",
-      "vu": "2027-01-01T20:51:31Z",
+      "vu": "2027-01-01T21:12:34Z",
       "dernier_porteur": "antigravity",
       "reprise": "rien de commence",
       "ecartes": [
@@ -1501,7 +1501,10 @@
       "pour": "antigravity",
       "blocage": "dossier conduite absent, verrou Git refusé et sources de 1986c5f4 indisponibles hors ligne",
       "porteur": "antigravity",
-      "expire": "2027-01-01T22:21:31Z"
+      "sha": "0ace0669028cad9240db7b0a995e2f0e0190fdd5",
+      "relecture_depuis": "2027-01-01T21:12:34Z",
+      "preuve": "https://github.com/Viny005/ville-vivante/commit/0ace0669028cad9240db7b0a995e2f0e0190fdd5",
+      "relecteur": "chatgpt"
     },
     "T-128": {
       "titre": "Un premier commerce avec intérieur accessible",
