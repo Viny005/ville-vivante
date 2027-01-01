@@ -1,5 +1,5 @@
 {
-  "version": 1034,
+  "version": 1035,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -5682,7 +5682,7 @@
       "titre": "Préparer les comparaisons visuelles des tenues et motos à Akwa",
       "domaine": "documentation",
       "priorite": 1,
-      "etat": "PRETE",
+      "etat": "RESERVEE",
       "fichiers": [
         "docs/AKWA_CAPTURES.md"
       ],
@@ -5690,8 +5690,15 @@
       "criteres": "À partir de docs/AKWA_COMMANDES.md et des scènes locales, documenter cadrage, commandes et contrôles pour les tenues par temps sec et pluie, puis la moto avec passager de près et de loin. Indiquer les preuves manquantes. Hors ligne, sans lancer de tests ni inventer de résultats. Coordination ChatGPT.",
       "issue": null,
       "propose_par": "copilot",
-      "generation": 0,
-      "pour": "copilot"
+      "generation": 1,
+      "pour": "copilot",
+      "contributeurs": [
+        "copilot"
+      ],
+      "porteur": "copilot",
+      "branche": "copilot/local",
+      "expire": "2027-01-01T18:43:44Z",
+      "vu": "2027-01-01T17:13:44Z"
     }
   },
   "prs": {
