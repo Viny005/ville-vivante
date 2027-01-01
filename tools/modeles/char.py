@@ -17,7 +17,8 @@ def groups():
     return _groups
 def hexrgb(h): return np.array([int(h[i:i+2], 16)/255 for i in (1, 3, 5)])
 def tint(src, dst, col=(1, 1, 1), gamma=1., sat=1., size=None, seed=0):
-    im = Image.open(src); al = im.getchannel('A') if im.mode in ('RGBA', 'LA') else None
+    im = Image.open(src); im = im.convert('RGBA') if im.mode == 'P' and 'transparency' in im.info else im   # sinon la découpe des poils est perdue
+    al = im.getchannel('A') if im.mode in ('RGBA', 'LA') else None
     if size: im = im.resize((size, size), Image.LANCZOS); al = al.resize((size, size)) if al else None
     a = np.asarray(im.convert('RGB')).astype(np.float32)/255
     l = a.mean(2, keepdims=True); a = l+(a-l)*sat
@@ -140,6 +141,7 @@ def build(d):
     P0 = {}
     for k, (m, a) in fitp.items(): P0[k] = mh.fit(m, a, c)
     if shoe: ground = min(ground, P0[shoe[0]][0][:, 1].min())
+    if d.get('sandales'): ground -= .17      # épaisseur de la semelle
     sh = np.array([0, ground, 0]); c = c-sh; P0 = {k: (p-sh, r, ww) for k, (p, r, ww) in P0.items()}
     # squelette
     ad = bpy.data.armatures.new(n+'_squelette'); arm = bpy.data.objects.new(n, ad); bpy.context.collection.objects.link(arm)
@@ -158,9 +160,25 @@ def build(d):
     bpy.ops.object.mode_set(mode='OBJECT')
     # corps
     s = d['peau']; jpg = tint(TEX+f"skin_{s['base']}{'_bare' if s.get('bare') else ''}.jpg", OUT+n+'_peau', s.get('teinte', (1, 1, 1)), s.get('gamma', 1), s.get('sat', 1))
+    if d.get('barbe'):
+        import hair, poils; poils.fond(jpg, hair.beard(), .66*(1-.6*d['barbe'].get('gris', 0)))
+    import poils as _p
+    pb = P0[d['sourcils']][0]; ds = np.zeros(len(c)); iv = np.nonzero(np.abs(c[:13380]-pb.mean(0)).max(1) < 1.2)[0]; ds[iv] = np.exp(-(np.linalg.norm(c[iv, None]-pb[None], axis=2).min(1)/.055)**2)
+    _p.fond(jpg, ds, .42*(1-.7*(d.get('poil', (0,))[0] > 1)))   # base des sourcils
     nm, orm = skin_maps(jpg, n, d['macro'][1])
     keep = np.zeros(19158, bool); keep[:13380] = True
     for k in d['pieces']: keep[fitp[k][1]['deleteVerts']] = False
+    KV = {}
+    if d.get('coupes') or d.get('sandales') or d.get('jupe'):      # habits recoupés : manches courtes, short, haut seul
+        import vetements as V
+        hj = V.hauteurs(c, d['jupe']) if 'jupe' in d else None
+        for k, q in d.get('coupes', {}).items():
+            q = dict(q); q['genou'] = c[G['joint-l-knee']].mean(0)[1]+q['genou'] if 'genou' in q else None; r = P0[k]
+            KV[k], np_ = V.couper(k, r[0], fitp[k][1], c, q.get('sans_bas', False), q['genou'], q.get('manche'), hj[0]-.3 if hj and k.startswith('outfit') else None, q.get('cheville')); P0[k] = (np_, r[1], r[2])
+            vis = V.peau_visible(c, q['genou'], q.get('manche'), q.get('sans_bas', False), cheville=None if q.get('couvert') else q.get('cheville')); keep[:13380] |= vis
+        if d.get('sandales'): keep[:13380] |= V.peau_visible(c, pieds=True)
+        if any('tunic' in k for k in d['pieces']): keep[:13380] |= V.encolure(c)
+        keep[:13380] &= ~V.cache(c, hj, bool(d.get('foulard') or d.get('kaba')))
     sz = np.full(len(mh._b['faceVerts'])//4, 4)
     ob = {}
     ob['corps'], used = mesh(n+'_corps', c, sz, mh._b['faceVerts'], mh._b['faceUVs'], mh._b['uvs'], keep, mat(n+'_peau', jpg, .5, nm, orm, sss=.12, nstr=.7, spec=.42))
@@ -185,7 +203,7 @@ def build(d):
         MAT[k] = f
     for k, (m, a) in fitp.items():
         p, r, ww = P0[k]
-        kv = np.ones(len(p), bool)
+        kv = KV.get(k, np.ones(len(p), bool))
         if k == d.get('cheveux') and d.get('coupe'): kv = d['coupe'](p)
         o, us = mesh(n+'_'+k.split('_', 1)[1], p, a['faceSizes'], a['faceVerts'], a['faceUVs'], a['uvs'], kv, MAT[k]())
         ob[k] = o

@@ -182,7 +182,7 @@ func load_file(path: String = FILE) -> bool:
     if not FileAccess.file_exists(path):
         return true
     var stream := FileAccess.open(path,FileAccess.READ)
-    if stream==null or stream.get_length()>256000:
+    if stream==null or stream.get_length()>2000000:
         last_error = "Fichier de configuration inaccessible ou trop volumineux."
         return false
     var candidate: Variant = JSON.parse_string(stream.get_as_text())

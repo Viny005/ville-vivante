@@ -7,6 +7,8 @@ const Standing = preload("res://residents/standing.gd")
 const Pricing = preload("res://residents/pricing.gd")
 const Simulation = preload("res://residents/resident_sim.gd")
 const Props = preload("res://residents/street_props.gd")
+const Matieres = preload("res://apparence/matieres.gd")
+const GardeRobe = preload("res://apparence/garde_robe.gd")
 const EDGE := 79.0
 const WALK_X := 6.35            # bande libre du trottoir
 const STAND_X := 7.55
@@ -37,8 +39,12 @@ const POSES := {
 ## Même pose, avec une animation du modèle détaillé. Les autres restent au repos.
 const GESTES := {"telephone":&"Telephone_main_droite", "discuter":&"Conversation",
     "assis":&"Assis", "vendre":&"Negociation"}
-const FEMMES := ["passante_estelle", "passante_sandrine", "passante_claudine", "passante_nadine"]
-const HOMMES := ["passant_joel", "passant_armand", "rodrigue_bendskineur", "barthelemy_taximan"]
+## Gestes propres à une activité, tant que rien ne l'interrompt (apparence/gestuelle.gd).
+const METIERS := {"vendre":&"Vendre", "vendre_nourriture":&"Vendre", "braiser":&"Braiser",
+    "ranger_etal":&"Ranger", "couvrir_marchandise":&"Ranger", "ouvrir_boutique":&"Attendre",
+    "balayer_cour":&"Balayer", "menage":&"Balayer", "reparer":&"Reparer", "garder":&"Garder",
+    "tenir_boutique":&"Attendre", "attendre_client":&"Attendre", "attendre_eclaircie":&"Attendre",
+    "abriter":&"Attendre", "patienter_coupure":&"Attendre"}
 
 var detaille := false
 var sim: Simulation
@@ -104,7 +110,12 @@ func _candidates() -> Array:
     ids.sort_custom(func(a, b): return Simulation.Population.roll(a, 31, hour) < Simulation.Population.roll(b, 31, hour))
     # Celui qu'un habitant déjà visible attend passe avant les autres.
     var expected := ids.filter(func(id): return _mate(id) >= 0)
-    return expected+ids.filter(func(id): return not id in expected)
+    var others := ids.filter(func(id): return not id in expected)
+    if Matieres.valeurs.tenues_voisines:
+        # D'abord une tenue que personne ne porte encore dans la rue.
+        var pareils := others.filter(_meme_tenue)
+        others = others.filter(func(id): return not id in pareils)+pareils
+    return expected+others
 
 ## Partenaire du moment, s'il est incarné et au même endroit ; -1 sinon.
 func _mate(id: int) -> int:
@@ -114,6 +125,13 @@ func _mate(id: int) -> int:
         if cast.has(other) and _present.has(other) and _present[other].lieu == _present[id].lieu:
             return other
     return -1
+
+## Avec qui cette personne parle : l'ami croisé en chemin, sinon le partenaire du lieu.
+func _interlocuteur(id: int) -> Node3D:
+    var autre: int = _mate(id) if cast[id].reste == 0.0 else cast[id].ami if cast[id].reaction == "discuter" else -1
+    if not cast.has(autre) or _flat(cast[autre].body.position, cast[id].body.position) >= 2.2:
+        return null
+    return cast[autre].body
 
 ## Un lieu garde toujours le même emplacement sur l'axe d'essai. À remplacer
 ## par les vrais points d'ancrage de la carte (Marker3D nommés par lieu).
@@ -125,7 +143,8 @@ func anchor(place: String, id: int) -> Vector3:
 ## Emplacement personnel : on ne se tient pas dans quelqu'un d'autre.
 func _spot(place: String, id: int) -> Vector3:
     var mate := _mate(id)
-    var base: Vector3 = anchor(place, id) if mate < 0 else cast[mate].but+Vector3(0, 0, 1.05)
+    # Un partenaire encore à son lieu précédent n'indique pas où se retrouver.
+    var base: Vector3 = anchor(place, id) if mate < 0 or cast[mate].lieu != place else cast[mate].but+Vector3(0, 0, 1.05)
     return _free_place(base, id)
 
 ## Sous l'auvent le plus proche, en évitant poteaux, bancs et arbres.
@@ -179,25 +198,31 @@ func _embody(id: int, already_there: bool, player_position := Vector3.INF) -> vo
     body.collision_layer = 0
     body.active = true
     people.append(body)
-    if detaille:
-        body.habiller(modele_pour(r))
-    cast[id] = {"body":body, "but":goal, "lieu":_present[id].lieu, "sens":-signf(start.z) if start.z != 0.0 else 1.0, "part":false, "reaction":"", "reste":0.0, "vers":Vector3.INF, "repos":0.0, "bloque":0.0, "abri":Vector3.INF, "parapluie":null, "etal":null}
-
-## Les filles et les plus de 13 ans gardent la silhouette simple : le seul modèle
-## d'enfant est un écolier, et un modèle d'adulte ne représente jamais un mineur.
-static func modele_pour(r: Dictionary) -> String:
+    body.graine = id+1
     if r.mineur:
-        return "junior_ecolier" if r.corps == "h" and int(r.age) <= 13 else ""
-    if r.corps == "f":
-        return "ngo_vendeuse" if int(r.age) >= 45 else FEMMES[int(r.id)%FEMMES.size()]
-    if int(r.age) >= 60:
-        return "eboa_notable"
-    return "tchoumi_affaires" if int(r.niveau) >= 3 else HOMMES[int(r.id)%HOMMES.size()]
+        body.stature = clampf(lerpf(.80, 1.0, (float(r.age)-6.0)/5.0), .80, 1.0)
+    var tenue := _tenue(id)
+    if detaille:
+        body.habiller(tenue)
+    cast[id] = {"body":body, "tenue":tenue, "but":goal, "lieu":_present[id].lieu, "sens":-signf(start.z) if start.z != 0.0 else 1.0, "part":false, "reaction":"", "reste":0.0, "vers":Vector3.INF, "repos":0.0, "bloque":0.0, "abri":Vector3.INF, "parapluie":null, "etal":null, "ami":-1}
+
+## Tenue stable d'une personne ; voir apparence/garde_robe.gd.
+static func modele_pour(r: Dictionary, dimanche: bool = false) -> String:
+    var valeurs: Dictionary = Matieres.valeurs
+    return GardeRobe.choisir(r, valeurs.tenues, dimanche, valeurs.part_dimanche)
+
+func _tenue(id: int) -> String:
+    return modele_pour(sim.resident(id), Simulation.day_kind(floori(_minute/float(Simulation.DAY))) == "dimanche")
+
+## Quelqu'un porte déjà cette tenue dans la rue.
+func _meme_tenue(id: int) -> bool:
+    var tenue := _tenue(id)
+    return cast.values().any(func(present): return present.tenue == tenue)
 
 func habiller(oui: bool) -> void:
     detaille = oui
     for id in cast:
-        cast[id].body.habiller(modele_pour(sim.resident(id)) if oui else "")
+        cast[id].body.habiller(cast[id].tenue if oui else "")
 
 func _release(id: int) -> void:
     var body: CharacterBody3D = cast[id].body
@@ -257,6 +282,7 @@ func greet(at: Vector3) -> String:
 
 func _react(id: int, pose: String, seconds: float, toward: Vector3 = Vector3.INF) -> void:
     cast[id].reaction = pose
+    cast[id].ami = -1
     cast[id].reste = seconds
     cast[id].vers = toward
 
@@ -370,6 +396,8 @@ func _drive(id: int, delta: float, player_position: Vector3) -> void:
         if absf(body.position.z-end_z) < 1.0 and not actor.part:
             actor.sens = -actor.sens   # le joueur regarde : faire demi-tour
     var step := _step(body.position, goal)
+    body.a_l_abri = _umbrella_open(id) or (sheltering and _flat(body.position, goal) < 1.0)
+    body.interlocuteur = _interlocuteur(id) if step == Vector2.ZERO else null
     # Un passant bloqué longe l'obstacle par la bande libre au lieu de pousser.
     if step != Vector2.ZERO and body.velocity.length() < .15:
         actor.bloque += delta
@@ -387,7 +415,10 @@ func _drive(id: int, delta: float, player_position: Vector3) -> void:
         elif pose == "discuter":
             pose = "attendre"
     # Avant drive(), qui transmet le geste au modèle détaillé.
-    body.geste_continu = GESTES.get(pose, &"") if step == Vector2.ZERO else &""
+    var geste: StringName = GESTES.get(pose, &"")
+    if actor.reste == 0.0 and _present.has(id) and pose == _present[id].pose:
+        geste = METIERS.get(_present[id].activite, geste)
+    body.geste_continu = geste if step == Vector2.ZERO else &""
     body.drive(step*pace, 0.0, false, delta, false)
     if step == Vector2.ZERO:
         if mate >= 0:
@@ -409,12 +440,16 @@ static func _right_hand(body: CharacterBody3D) -> Vector3:
         return body.realiste.telephone.get_parent().global_position
     return body.right_forearm.global_transform*Vector3(0, -.29, 0)
 
+## Le parapluie affiché est aussi celui qui protège de la pluie, quelle que soit l'activité.
+func _umbrella_open(id: int) -> bool:
+    return _present.get(id, {}).get("parapluie", false) and cast[id].reste == 0.0
+
 ## Parapluie à la main, étal devant le vendeur et bâche sous la pluie.
 func _show_props(id: int, still: bool) -> void:
     var actor: Dictionary = cast[id]
     var body: CharacterBody3D = actor.body
     var state: Dictionary = _present.get(id, {})
-    var open: bool = state.get("parapluie", false) and actor.reste == 0.0
+    var open := _umbrella_open(id)
     if open and actor.parapluie == null:
         actor.parapluie = Props.umbrella(id)
         body.add_child(actor.parapluie)
@@ -441,6 +476,14 @@ func _show_props(id: int, still: bool) -> void:
         actor.etal = Props.stall(id)
         body.add_child(actor.etal)
         actor.etal.position.x = -signf(body.position.x)*.62
+    # Fût devant le mécanicien, du côté de la chaussée comme les étals.
+    var repairing: bool = still and body.geste_continu == &"Reparer"
+    if repairing and actor.get("etabli") == null:
+        actor.etabli = Props.workbench()
+        body.add_child(actor.etabli)
+        actor.etabli.position.x = -signf(body.position.x)*.56
+    if actor.get("etabli") != null:
+        actor.etabli.visible = repairing
     if actor.etal != null:
         actor.etal.visible = selling
         actor.etal.get_node("Bache").visible = state.get("activite", "") == "couvrir_marchandise"
@@ -463,7 +506,8 @@ func _talk(delta: float) -> void:
     if not _answer.is_empty():
         _answer.reste -= delta
         if _answer.reste <= 0.0:
-            if cast.has(_answer.id):
+            # Le joueur a pu s'éloigner depuis la première phrase.
+            if cast.has(_answer.id) and _flat(cast[_answer.id].body.global_position, _listener) <= HEARING:
                 _say(_answer.id, _answer.texte)
             _answer = {}
     for key in _pairs.keys():
@@ -491,6 +535,8 @@ func _talk(delta: float) -> void:
                 if Simulation.Population.roll(a, b, _minute, 81) < float(sim.life.amis_saluent):
                     _react(a, "discuter", float(sim.life.amis_duree), cast[b].body.global_position)
                     _react(b, "discuter", float(sim.life.amis_duree), cast[a].body.global_position)
+                    cast[a].ami = b
+                    cast[b].ami = a
                     _speak(a, b, "salut")
 
 ## Le joueur n'entend que les échanges proches, un à la fois.
