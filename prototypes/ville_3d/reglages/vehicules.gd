@@ -38,7 +38,7 @@ static func schema() -> Array:
         {"id":"chutes_pluie","titre":"Chutes d'un deux-roues par jour de forte pluie","type":"nombre","min":0.0,"max":200.0,"pas":1.0,"entier":false},
         {"id":"seuil_chute","titre":"Force du choc qui fait tomber un deux-roues","type":"pourcent"},
         {"id":"flotte","titre":"Véhicules en circulation","type":"liste","nom":"plaque","ajout":true,"min_lignes":1,"max_lignes":16,"champs":[
-            {"id":"plaque","titre":"Plaque fictive","type":"texte","max":10,"majuscules":true,"defaut":"VV 0000","aide":"Lettres sans accent, chiffres et espaces"},
+            {"id":"plaque","titre":"Plaque fictive","type":"texte","max":10,"majuscules":true,"espaces_simples":true,"defaut":"VV 0000","aide":"Lettres sans accent, chiffres et espaces"},
             {"id":"modele","titre":"Genre de véhicule","type":"choix","choix":Gabarits.titres(),"defaut":Gabarits.DEFAUT},
             {"id":"couleur","titre":"Peinture","type":"couleur","defaut":"#8a8f8c","aide":"Le taxi détaillé reste jaune"},
             {"id":"taxi","titre":"Taxi","type":"bool","aide":"Seulement pour une voiture"},
@@ -68,7 +68,7 @@ static func reprendre(visuels: Variant) -> Dictionary:
             continue
         var ancienne: Dictionary = voitures[i]
         if Visuels.plaque_valide(ancienne.get("plate")):
-            fiche.plaque = ancienne.plate.strip_edges().to_upper()
+            fiche.plaque = " ".join(ancienne.plate.to_upper().split(" ",false))
         if ancienne.get("color") is String and Color.html_is_valid(ancienne.color):
             fiche.couleur = "#"+Color(ancienne.color).to_html(false)
         if Visuels.VEHICULES.has(ancienne.get("model")):
