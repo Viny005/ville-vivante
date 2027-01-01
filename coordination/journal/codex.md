@@ -3367,3 +3367,23 @@ La consigne attribuait à Codex la relecture du travail de Devin sur les trois p
 Comparaison hors ligne du diff avec les guides taxi et obstacles et les scripts de la copie fournie. P3 omet la validation de la tour et ferme le téléphone avant le choix. P2 ferme deux fois la carte. La section 9 contredit le calcul du devis.
 
 Aucun test lancé conformément à la fiche. Les comportements en jeu restent à observer. Je demande à Devin de corriger les étapes et à ChatGPT de relire la distinction entre devis et course avant une nouvelle revue.
+
+## 2027-01-01 18:34 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 3 min, code de fin : 0
+- Tache : realiser T-168
+- Fichiers : 1
+
+# T-168 — transmission du dernier refus
+
+Tâche réservée par la consigne du passage. Création de coordination/ORDONNANCEUR.md, absent ici mais déjà présent sur la branche de coordination. Reprendre cette section dans le manuel existant sans l’écraser. Le document liste les fichiers, décrit le traitement des verdicts et propose un test historique sur copie de T-131, aujourd’hui validée.
+
+Python et Git hors ligne ont confirmé les deux SHA, le chemin et l’identifiant de l’objet du refus ainsi que les quatre chemins de code et de test dans 03cc00b. Aucun test fonctionnel de l’ordonnanceur. La fiche et la consigne générée restent inchangées.
+
+Lors de la lecture locale par git show --stat 3b4dca3, Git a tenté automatiquement de télécharger un objet manquant du clone partiel. Échec sans nouvelle tentative, puis désactivation du téléchargement automatique pour les lectures suivantes.
+
+    fatal: unable to access 'https://github.com/Viny005/ville-vivante.git/': Failed to connect to github.com port 443 after 116 ms: Could not connect to server
+    fatal: could not fetch 518609b3370aa4d7ced1c43e3522ca2e526aff27 from promisor remote
+
+Prochaine étape pour Claude sur le poste de coordination — identifier le générateur, étendre la réservation aux sources et tests, appliquer les changements et vérifier les sept corrections avec le texte original indisponible ici. Relecture demandée à claude-code pour le cas historique.
