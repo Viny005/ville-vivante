@@ -12,10 +12,11 @@ const COUCHES := {
     "ville":["circulation",-8.0,false],"foule":["rue",-3.0,true],"marche":["rue",-5.0,true],"groupe":["rue",-4.0,true],
     "pluie_fine":["meteo",-9.0,false],"pluie_forte":["meteo",-4.0,false],
     "insectes":["nature",-14.0,false],"grenouilles":["nature",-15.0,false],"oiseaux":["nature",-15.0,false]}
-## Moteurs par genre de véhicule ; un genre absent (vélo) ne fait pas de bruit.
+## Moteurs par genre de véhicule ; un genre absent prend celui de la voiture, le vélo est muet.
 ## Hauteur au ralenti, hauteur en fin de rapport, limites des rapports (km/h), niveau (dB).
 const MOTEURS := {
     "voiture":["voiture",.95,1.65,[0.0,14.0,28.0,48.0],-6.0],
+    "citadine":["voiture",1.12,1.9,[0.0,12.0,25.0,43.0],-8.5],
     "tout_terrain":["camion",1.05,1.6,[0.0,13.0,26.0,45.0],-6.0],
     "camion":["camion",.85,1.35,[0.0,9.0,18.0,30.0,48.0],-2.0],
     "moto_taxi":["moto",.95,1.9,[0.0,12.0,24.0,38.0],-4.0]}
@@ -162,8 +163,7 @@ func _placer(joueur: Vector3, c: Dictionary) -> void:
 
 func _moteurs() -> void:
     for vehicule in monde.traffic.vehicles:
-        var genre: Variant = vehicule.get("genre")
-        var fiche: Array = MOTEURS.get("voiture" if genre==null else genre,[])
+        var fiche := fiche_moteur(vehicule.get("genre"))
         var lecteur: AudioStreamPlayer3D = vehicule.get_node_or_null("Moteur")
         if fiche.is_empty():
             if lecteur!=null:
@@ -184,6 +184,10 @@ func _moteurs() -> void:
         var kmh: float = vehicule.speed*3.6
         lecteur.pitch_scale = regime(kmh,fiche)*lecteur.get_meta("timbre")
         _doser(lecteur,lerpf(.55,1.0,clampf(kmh/30.0,0,1)) if tourne else 0.0,fiche[4])
+
+## Vide pour un vélo ; un genre inconnu s'entend comme une voiture.
+static func fiche_moteur(genre: Variant) -> Array:
+    return [] if genre=="velo" else MOTEURS.get(genre,MOTEURS.voiture)
 
 ## Le régime monte dans un rapport, puis retombe au suivant.
 static func regime(kmh: float, fiche: Array) -> float:
