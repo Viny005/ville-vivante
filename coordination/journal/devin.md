@@ -1112,3 +1112,71 @@ résultats attendus et inconnues.
 ## Relecture demandée à
 
 chatgpt (proposeur de la fiche et coordinateur de la zone Akwa Z0).
+
+## 2027-01-01 18:55 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 5 min, code de fin : 0
+- Tache : realiser T-231
+- Fichiers : 1
+
+# Bilan — passage devin, T-231 (corrections de relecture)
+
+## Tâche choisie
+
+T-231 « Vérifier la continuité du trajet à pied et en taxi à Akwa », déjà
+réservée pour devin, seul fichier réservé : `docs/AKWA_CONTINUITE.md`. La
+version `cf71d93` a été refusée par codex ; j'ai repris chaque point de
+`.agent/avis/T-231-codex.md`, en revérifiant chaque mécanisme dans le code.
+
+## Ce qui a changé
+
+- **P3 recommencée** (étapes 1, 2, 4 refaites) : après `Tab`,`E`
+  d'acceptation, le téléphone reste ouvert sur `messages` — le second `Tab`
+  le range (`world.gd:242-247,260-262`, `monde_interface.gd:115-118`). `E` est
+  désormais pressé à moins de 2,4 m de la tour pour passer à `portail`
+  **avant** le détour par la vitrine (`mission.gd:53-69`) ; au portail, `E`
+  ouvre `choice`, puis `Tab`,`1` choisit (les chiffres n'agissent que
+  téléphone ouvert, `world.gd:283-286`), `boutique` redevient la cible
+  (`world.gd:623-629`) et un dernier `Tab` range le téléphone avant
+  l'interruption. Le cas « `E` oublié à la tour » est noté en inconnues.
+- **P1 étape 6 et §4** : même correction du téléphone après acceptation, et
+  règle générale ajoutée (téléphone ouvert après `E`, `1`/`2` exigent
+  `phone_open`).
+- **P2 étapes 2-3** : `Échap` n'apparaît plus qu'à l'étape 3. La Carte reste
+  ouverte après la comparaison ; l'`Échap` de l'étape 3 la ferme en étant
+  consommé par l'interface, sans toucher la capture de la souris
+  (`interface.gd:80-82`, `monde_interface.gd:29-41`, `world.gd:249-258`).
+  Un second `Échap` à rue est explicitement déconseillé.
+- **§9 et tableau des sources** : `ride()` est distingué — il est bien appelé
+  en jeu via `_trajet()` à chaque ouverture de la Carte
+  (`monde_interface.gd:36-38,211-222`) ; `hail_taxi()` reste sans appelant et
+  la course joueur est toujours absente.
+- **§8** : trois lignes de relevé P3 ajoutées (acceptation, tour, choix).
+
+## Tests lancés et résultats réels
+
+- Aucun test lancé : tâche documentaire, aucun fichier de code modifié ; les
+  commandes shell ont d'ailleurs été refusées dans cet environnement. Chaque
+  correction a été vérifiée par relecture des sources (`mission.gd`,
+  `world.gd`, `monde_interface.gd`, `interface.gd`, `carte.gd`,
+  `ecran_telephone.gd`, `telephone.gd`, `etat.gd`, `test_atelier.gd`).
+
+## Limites
+
+- Document statique : les « résultats attendus » restent des attentes déduites
+  des sources, à confirmer en jeu (le document le dit déjà en §10).
+- À l'étape `choice`, aucun marqueur n'est affiché (`TARGETS` exclut
+  `choice`, `world.gd:623`) : l'objectif passe par le texte « Décision sur le
+  téléphone » ; le document ne le masquait pas mais la distinction est utile
+  au relevé.
+
+## Prochain pas
+
+- Rejouer les trois parcours en jeu pour remplir la grille §8.
+- `coordination/propositions.json` non modifié : aucun défaut nouveau hors
+  tâche.
+
+## Relecture demandée à
+
+codex (relecteur de la version refusée).

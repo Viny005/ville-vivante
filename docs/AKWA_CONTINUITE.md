@@ -33,7 +33,7 @@ constat d'exécution. À rejouer en jeu pour transformer ces attentes en mesures
 | `prototypes/ville_3d/interface/composants/telephone.gd` + `ecran_telephone.gd` | Téléphone 3D, page `appel` avec `E`/`R`, page `taxi` = maquette sans navigation ni action. |
 | `prototypes/ville_3d/interface/ecrans/carte.gd` + `monde_interface.gd::_trajet()` | Carte des trajets : moyens calculés par `ride()`, sélection `Z/S`, aucune commande `y_aller`. |
 | `prototypes/ville_3d/interface/composants/affichage.gd` | Bandeau taxi prêt (`_taxi()`), jamais alimenté : `etat.taxi` reste `{}`. |
-| `prototypes/ville_3d/residents/pricing.gd` + `reglages/tarifs.gd` | `ride()` (devis) et `hail_taxi()` (réponse pure) ; répliques de refus ; aucun appelant en jeu. |
+| `prototypes/ville_3d/residents/pricing.gd` + `reglages/tarifs.gd` | `ride()` (devis, appelé par `monde_interface._trajet()`) et `hail_taxi()` (réponse pure, sans appelant) ; répliques de refus. |
 | `docs/VIE_URBAINE.md`, `docs/TARIFS_ET_NEGOCIATION.md`, `docs/DECISIONS_RECENTES.md` | Attentes de conception : trajets taxi, prix annoncé, interruption possible, taxis commandables. |
 
 ## 3. Faits de la branche à ne pas confondre avec le scénario
@@ -78,6 +78,11 @@ constat d'exécution. À rejouer en jeu pour transformer ces attentes en mesures
   (`world.gd:242-247`, `monde_interface.gd:115-118`). Pour **plus tard** :
   `Tab` puis `R` (`world.gd:279-282`, `mission.gd:42-46`). `R` referme aussi
   le téléphone ; `mission.later()` n'est appelé que si l'appel est entrant.
+- `E` d'acceptation ne referme **pas** le téléphone : il reste ouvert sur la
+  page `messages` (`world.gd:242-247`, `monde_interface.gd:115-118`) ; `Tab`
+  le range (`world.gd:260-262`). À l'étape `choice`, les choix `1`/`2` n'ont
+  d'effet que téléphone ouvert (`world.gd:283-286`) : penser à `Tab` avant
+  d'appuyer sur un chiffre, puis `Tab` pour ranger.
 - Après acceptation, le marqueur `world.marker` suit l'étape active et
   l'objectif affiche la distance (`world.gd:623-629`,
   `monde_interface.gd:145-155`). La validation d'un repère se fait par `E` à
@@ -106,7 +111,7 @@ la reprise de la mission, et qu'une façade fait bien obstacle.
 | 3 | Marche libre | Aller vers `(x≈-6,7 ; z=-30)` en traversant la chaussée | Traversée possible par un passage libre ; véhicules `x=±2,15` et passages piétons visuels `z=-47`/`z=64` sans feu dédié (`docs/AKWA_OBSTACLES.md`, accès rue) ; aucune validation de mission possible (`mission.gd:53-55`) |
 | 4 | `E` hors mission | À moins de ~2,4 m de la tour vitrée, presser `E` | Rien : `mission.interact()` exige `character==owner` et `TARGETS` ne contient pas `incoming` (`mission.gd:53-55`) |
 | 5 | Obstacle | Tenter d'entrer dans la façade `TOUR BLEUE`/`BOULANGERIE` vers `x≈-9,55` | Arrêt à la boîte de bâtiment, pas de traversée (`docs/AKWA_OBSTACLES.md`, seuils vérifiés ; `city.gd:345-358` cité là-bas). Contournement possible par le passage `z≈-22 à -18,5` (3,5 m) si besoin (`docs/AKWA_OBSTACLES.md`, passages) |
-| 6 | Reprise | Revenir près du départ, `Tab` puis `E` ; marcher à `tour`, `E` ; marcher à `portail`, `E` | `mission.accept()` passe à `tour` puis `portail` puis `choice` (`mission.gd:34-40,60-69`) ; le marqueur suit l'étape (`world.gd:623-629`) ; aucune téléportation ni perte d'étape |
+| 6 | Reprise | Revenir près du départ, `Tab` puis `E` puis `Tab` pour ranger ; marcher à `tour`, `E` ; marcher à `portail`, `E` | `mission.accept()` passe à `tour` puis `portail` puis `choice` (`mission.gd:34-40,60-69`) ; le marqueur suit l'étape (`world.gd:623-629`) ; aucune téléportation ni perte d'étape |
 
 **Résultat attendu global** : l'annulation par `R` n'empêche ni de marcher ni
 de reprendre ; la façade bloque ; les interactions de mission ne se déclenchent
@@ -127,8 +132,8 @@ et de reprise pour une future implémentation.
 | # | Étape | Action | Résultat attendu (source) |
 |---|---|---|---|
 | 1 | Point de hélage | Marcher sur le trottoir droit face à la chaussée, par ex. `(x=6,5 ; z=20)` entre `PAPETERIE` et le portail | Position licite sur la bande `x≈6..7,5` (`docs/AKWA_OBSTACLES.md`) ; on peut tourner la caméra vers la route sans entrer dans un lot |
-| 2 | Comparer | `M` puis `Z`/`S` pour changer de moyen, `Échap` pour fermer | La Carte affiche les moyens calculés par `ride()` pour Akwa→Bonapriso (`monde_interface.gd:211-222`, `carte.gd:79-90`) ; `Z/S` change la sélection (`carte.gd:33-35`) ; `Espace`/`Entrée` n'a aucun effet de réservation car `commandes=["demarche"]` (`etat.gd:26`, `monde_interface.gd:68-70`, `carte.gd:13,22-23`) |
-| 3 | Annulation du choix | `Échap` | `ui.fermer()` puis `menu_open=false` (`interface.gd:60-66,80-82`, `monde_interface.gd:29-41`) ; position conservée hors déplacement ; aucun débit (`poche` ne change que par `_demande`/`depenses`, `monde_interface.gd:63-65,68-81`) |
+| 2 | Comparer | `M` pour ouvrir la Carte, `Z`/`S` pour changer de moyen ; laisser la Carte ouverte | La Carte affiche les moyens calculés par `ride()` pour Akwa→Bonapriso, appelée via `_trajet()` à l'ouverture (`monde_interface.gd:36-38,211-222`, `carte.gd:79-90`) ; `Z/S` change la sélection (`carte.gd:33-35`) ; `Espace`/`Entrée` n'a aucun effet de réservation car `commandes=["demarche"]` (`etat.gd:26`, `monde_interface.gd:68-70`, `carte.gd:13,22-23`) ; `menu_open` bloque le déplacement jusqu'à fermeture (`monde_interface.gd:29-41`) |
+| 3 | Annulation du choix | `Échap`, une seule fois | `ui.fermer()` puis `menu_open=false` (`interface.gd:60-66,80-82`, `monde_interface.gd:29-34`) ; l'écran étant encore ouvert, la touche est consommée par l'interface et ne touche pas la capture de la souris (`world.gd:249-258` ne la voit pas) ; aucun débit (`poche` ne change que par `_demande`/`depenses`, `monde_interface.gd:63-65,68-81`). Ne plus presser `Échap` une fois rue : sans écran ouvert, il alternerait la capture de la souris (`world.gd:253-257`) |
 | 4 | Obstacle | Marcher vers le portail et tenter de franchir la grille vers `x≈9,8`, `z≈11,6..19,4` | Blocage par grille/murets (`docs/AKWA_OBSTACLES.md`, seuils portail ; `city.gd:408-423` cité là-bas). L'ouverture sud de 0,85 m (`z≈24,15..25`) est un cas à part, résultat inconnu tant qu'il n'est pas testé |
 | 5 | Tentative de course | Sur le trottoir, `E` hors repère ; `Tab` ; chercher une page taxi | `E` ne fait rien hors mission (`mission.gd:53-55`) ; `Tab` n'ouvre que `appel`/`messages` (`monde_interface.gd:115-118`) ; la page `taxi` est une maquette sans navigation (`ecran_telephone.gd:185-203`) ; aucun bandeau `etat.taxi`, aucun taxi ne s'arrête, aucun prix débité (`docs/AKWA_TAXI.md`) |
 | 6 | Reprise à pied | Après `Échap`/`Tab`, reprendre la marche vers un repère ou le départ | Contrôles normaux ; aucune position « en taxi » ; étape de mission intacte |
@@ -152,10 +157,10 @@ de taxi.
 
 | # | Étape | Action | Résultat attendu (source) |
 |---|---|---|---|
-| 1 | Départ, report puis acceptation | `Tab`,`R` (« Plus tard »), puis `Tab`,`E` | `mission.later()` puis `mission.accept()` → étape `tour` (`mission.gd:34-46`) ; marqueur visible (`world.gd:623-629`) ; la marche reste possible entre les deux |
-| 2 | Aller à la tour | Marcher de `(6,5 ; 0)` vers `(-6,7 ; -30)`, traverser la chaussée | Traversée par un passage libre ; véhicules `x=±2,15` comme obstacles mobiles (`docs/AKWA_OBSTACLES.md`, seuils véhicules ; `traffic_vehicle.gd` cité là-bas) ; pas de feu piéton, la circulation freine devant les personnes (`docs/AKWA_OBSTACLES.md`, accès rue) |
+| 1 | Départ, report puis acceptation | `Tab`,`R` (« Plus tard »), puis `Tab`,`E`, puis `Tab` pour ranger | `mission.later()` puis `mission.accept()` → étape `tour` (`mission.gd:34-46`) ; après `E` le téléphone reste ouvert sur `messages` (`world.gd:242-247`, `monde_interface.gd:115-118`) et le second `Tab` le range (`world.gd:260-262`) ; marqueur visible (`world.gd:623-629`) ; la marche reste possible entre les deux |
+| 2 | Tour | Marcher de `(6,5 ; 0)` vers `(-6,7 ; -30)`, traverser la chaussée, presser `E` à moins de 2,4 m de la tour | Traversée par un passage libre ; véhicules `x=±2,15` comme obstacles mobiles (`docs/AKWA_OBSTACLES.md`, seuils véhicules ; `traffic_vehicle.gd` cité là-bas) ; `E` à portée → étape `portail` (`mission.gd:60-63`) : le marqueur doit passer à `portail` AVANT tout détour, sinon la tour devient hors de portée (`mission.gd:53-59`) ; pas de feu piéton, la circulation freine devant les personnes (`docs/AKWA_OBSTACLES.md`, accès rue) |
 | 3 | Obstacle fixe | Sur le côté droit, longer `PAPETERIE`/`AUDIO PHOTO` et tenter d'entrer dans une vitrine ou une enseigne | Pas d'entrée : vitrines/enseignes sans collision propre, arrêt à la façade `|x|=9,55` (`docs/AKWA_OBSTACLES.md`, non-obstacles et lots commerces) |
-| 4 | Retour et portail | Revenir vers `portail` `(6,7 ; 12)`, `E` ; `Tab` puis `1` pour choisir, puis aller à `boutique` `(6,7 ; -18)` | Étapes `portail → choice → boutique` (`mission.gd:60-81`) ; l'étape `boutique` n'est atteinte qu'après le choix `1`, et reste un repère de trottoir, pas un intérieur (`docs/AKWA_OBSTACLES.md`, accès commerce) |
+| 4 | Portail et choix | Revenir vers `portail` `(6,7 ; 12)`, `E` ; `Tab` puis `1`, puis `Tab` pour ranger | `E` à portée → `choice` (`mission.gd:64-66`) ; `Tab` ouvre la page `messages` avec les deux réponses (`monde_interface.gd:114-118`) ; `1` n'agit que téléphone ouvert (`world.gd:283-286`) → `boutique` (`mission.gd:75-77`), le marqueur revient alors sur la boutique (`world.gd:623-629`) ; l'étape `boutique` reste un repère de trottoir, pas un intérieur (`docs/AKWA_OBSTACLES.md`, accès commerce) |
 | 5 | Interruption | En chemin, ouvrir `M` ou `Tab`, comparer ou lire, puis `Échap`/`Tab` pour refermer sans choisir | Fermeture sans effet sur position ni étape ; le monde continue pendant le téléphone (`interface/composants/telephone.gd:2`, `world.gd:262`) ; `menu_open` ne vaut que pour les écrans plein cadre (`monde_interface.gd:29-41`) |
 | 6 | Reprise à pied | Continuer vers le repère actif et valider `E` si à portée | Distance restante cohérente, pas de retour au départ ; récompense seulement à la fin (`mission.gd:84-90`, `monde_interface.gd:191-194`) |
 
@@ -166,7 +171,10 @@ choix, écrans).
 **Inconnues propres au parcours** : densité de trafic au moment du test,
 comportement de la caméra dans les passages étroits (`z≈24,15..25` ou
 `z≈35..37`), gêne visuelle éventuelle de passants/résidents (couche 0, pas de
-collision mais présence sur le trottoir, `docs/AKWA_OBSTACLES.md`).
+collision mais présence sur le trottoir, `docs/AKWA_OBSTACLES.md`). Oublier
+`E` à la tour laisse la mission à `tour` : le portail ne peut alors pas
+ouvrir le choix, la tour étant hors de portée (`mission.gd:53-69`) — cas à
+surveiller lors du relevé.
 
 ## 8. Grille de relevé à remplir en jeu
 
@@ -180,8 +188,11 @@ collision mais présence sur le trottoir, `docs/AKWA_OBSTACLES.md`).
 | P2 | `Échap` | retour rue, pas de débit | | | |
 | P2 | portail | grille bloquée ; ouverture 0,85 m | | | |
 | P2 | héler | aucun service taxi | | | |
+| P3 | acceptation | `tour`, téléphone rangé par `Tab` | | | |
+| P3 | tour | `E` à 2,4 m → `portail`, marqueur suit | | | |
 | P3 | véhicules | attente/traversée sans collision | | | |
 | P3 | vitrine | pas d'entrée | | | |
+| P3 | choix | `Tab`,`1`,`Tab` → `boutique` | | | |
 | P3 | interruption | écran fermé, étape intacte | | | |
 | P3 | fin | `E` à portée, pas de téléportation | | | |
 
@@ -191,11 +202,14 @@ constatés.
 
 ## 9. Inconnues transversales
 
-- **Taxi joueur absent** : `ride()` et `hail_taxi()` ne sont pas appelés par le
-  jeu ; `etat.taxi`, `vehicule` et `gps` restent vides ; la page `taxi` est une
-  maquette ; `y_aller` n'existe que dans les exemples
-  (`docs/AKWA_TAXI.md`, `interface/exemples.gd:52`). Les parcours P2 vérifie
-  donc une absence et des attentes, pas un trajet réel.
+- **Taxi joueur absent** : `ride()` est appelé en jeu — `_trajet()` l'invoque
+  à chaque ouverture de la Carte (`monde_interface.gd:36-38,211-222`,
+  `docs/AKWA_TAXI.md`) pour calculer les devis affichés ; `hail_taxi()` reste
+  une fonction pure sans aucun appelant et la course joueur n'existe pas :
+  `etat.taxi`, `vehicule` et `gps` restent vides, la page `taxi` est une
+  maquette et `y_aller` n'existe que dans les exemples
+  (`interface/exemples.gd:52`). Les parcours P2 vérifient donc une absence et
+  des attentes, pas un trajet réel.
 - **Annulation taxi future** : aucune transition d'annulation n'existe ; le
   bandeau `_taxi()` affiche des touches `Q D Z S E R` qui recouvrent déjà
   déplacement, interaction et « plus tard » (`affichage.gd:163`,
