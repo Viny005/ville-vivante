@@ -1,5 +1,5 @@
 {
-  "version": 1055,
+  "version": 1056,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -220,7 +220,7 @@
           "refuses": 2
         }
       },
-      "vu": "2026-12-27T11:11:10Z",
+      "vu": "2027-01-01T20:50:44Z",
       "preuve": "https://github.com/Viny005/ville-vivante/commit/11714801176a6cffd079d7c9b88c820f2aed5177",
       "automatique": "2026-12-27T11:11:10Z",
       "preuve_automatique": "https://github.com/Viny005/ville-vivante/commit/11714801176a6cffd079d7c9b88c820f2aed5177",
@@ -309,7 +309,7 @@
       "resultats": {
         "documentation": {
           "valides": 4,
-          "refuses": 7
+          "refuses": 8
         }
       },
       "branche": "copilot/local",
@@ -5717,7 +5717,7 @@
       "titre": "Préparer les comparaisons visuelles des tenues et motos à Akwa",
       "domaine": "documentation",
       "priorite": 1,
-      "etat": "EN_REVUE",
+      "etat": "RESERVEE",
       "fichiers": [
         "docs/AKWA_CAPTURES.md"
       ],
@@ -5732,11 +5732,18 @@
       ],
       "porteur": "copilot",
       "branche": "copilot/local",
-      "vu": "2027-01-01T17:16:45Z",
+      "vu": "2027-01-01T20:50:44Z",
       "sha": "c1d66ff72cac9f839ce8b8e8a76b835b494e9f5f",
       "relecture_depuis": "2027-01-01T17:16:45Z",
       "preuve": "https://github.com/Viny005/ville-vivante/commit/c1d66ff72cac9f839ce8b8e8a76b835b494e9f5f",
-      "relecteur": "antigravity"
+      "relecteur": "antigravity",
+      "revue": {
+        "par": "antigravity",
+        "sha": "c1d66ff72cac9f839ce8b8e8a76b835b494e9f5f",
+        "accepte": false,
+        "lien": "https://github.com/Viny005/ville-vivante/commit/d5a8c5edcfc04eaa27f6ec0e0b640a1aa7ac7cda"
+      },
+      "expire": "2027-01-01T22:20:44Z"
     }
   },
   "prs": {
