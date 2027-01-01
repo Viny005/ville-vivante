@@ -586,3 +586,52 @@ Exécutés dans la copie `.agent/relecture-20261227-114504/` au commit `c48301c1
 ## Relecture demandée
 
 Ce passage étant lui-même une relecture (`T-121`), aucune relecture n'est demandée ; le retour est destiné au porteur (`claude`) et au responsable de fusion (`chatgpt`).
+
+## 2027-01-01 21:45 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 5 min, code de fin : 0
+- Tache : relire T-232
+- Fichiers : 1
+
+# Bilan du passage — Antigravity (`antigravity/propositions`)
+
+## Tâche choisie et pourquoi
+
+- **Mission imposée par la consigne** : relecture indépendante de la tâche `T-232` (« Préparer les comparaisons visuelles des tenues et motos à Akwa », branche `copilot/local`, commit `c1d66ff72cac9f839ce8b8e8a76b835b494e9f5f`, porteur `copilot`).
+- **Critères vérifiés** : *« À partir de docs/AKWA_COMMANDES.md et des scènes locales, documenter cadrage, commandes et contrôles pour les tenues par temps sec et pluie, puis la moto avec passager de près et de loin. Indiquer les preuves manquantes. Hors ligne, sans lancer de tests ni inventer de résultats. Coordination ChatGPT. »*
+
+## Ce qui a changé
+
+Aucun fichier de code ni aucun fichier réservé par un autre agent n'a été modifié. Seuls les fichiers de relecture et de fin de passage ont été produits :
+
+- `coordination/relectures/T-232-antigravity.md` : relecture complète de `docs/AKWA_CAPTURES.md` au commit `c1d66ff72cac9f839ce8b8e8a76b835b494e9f5f`, validant le respect du périmètre, de la discipline hors ligne et de l'honnêteté sur les absences (passager, conduite jouable, tissu humide), et documentant **4 points bloquants vérifiés** dans le code et les captures locales de la branche :
+  1. **Protocole pluie inapplicable (`P3`, F2, horloge)** : `P3` (`rain` terminée, sol humide) ne peut pas se produire avec les modes forcés `rain`/`storm`/`clear` (`weather.gd:33-53`, `docs/METEO_ET_ECLAIRAGE.md:17`), F2 Météo n'a pas de réglage « ciel couvert » (`config_editor.gd:510-523`), et `world.gd` ne permet pas de figer ou régler l'heure depuis F2.
+  2. **Contradiction sur les preuves visuelles locales** : `jeu-maya-rue.jpg` est rangé en section « temps sec » et la section 3 affirme qu'il n'existe aucune capture de tenue détaillée sous gouttes, alors que l'inspection directe de `jeu-maya-rue.jpg`, `jeu-passants.jpg` et `jeu-visages.jpg` montre `Commerces · Lun 11:42 · Pluie` avec gouttes visibles.
+  3. **Cadrage hors limites et commandes manquantes/mélangées** : le « Plan contexte » `6 à 10 m` dépasse la limite F2 `camera_distance` (`1,5 à 8,0 m`, `reglages/joueur.gd:12`) ; réunir les 3 protagonistes dans `main.tscn` (`world.gd:104`) exige `C` (absent du tableau), tout comme `Échap` et les réglages caméra F2 ; les contrôles propres à `galerie.tscn` (`Molette`, max `12,0 m`) et à `main.tscn` (`F2`, `J/L`, `I/K`) sont mélangés.
+  4. **Inversion logique et inapplicabilité sur la moto de loin** : l'étape 4 demande d'éviter que le modèle passe « sous » 40 m (l'inverse de `world.gd:149`), et attribue à `galerie.tscn` une comparaison avec des silhouettes simples au-delà de la distance F2 alors que `galerie.gd` plafonne à `12,0 m` sans LOD, que `moto_taxi.glb` n'est pas instancié dans `main.tscn`/`traffic.gd`, et qu'aucune silhouette simple de moto n'existe dans `traffic_vehicle.gd`.
+- `.agent/verdict.txt` : `refuse`.
+- `.agent/commit.txt` : ligne de commit en français.
+- `.agent/bilan.md` : présent bilan.
+
+## Tests lancés et résultats réels
+
+Exécutés dans la copie `.agent/relecture-20270101-214503/` au commit `c1d66ff72cac9f839ce8b8e8a76b835b494e9f5f` (hors ligne) :
+
+1. **Suite complète Python** (`python -m unittest discover -s tests -v`) : **53/53 réussis** en `1,085 s`, code retour `0`.
+2. **Audit statique complet** : lecture comparative de `docs/AKWA_CAPTURES.md` face aux scripts Godot (`galerie.gd`, `world.gd`, `monde_interface.gd`, `player.gd`, `personnage_realiste.gd`, `weather.gd`, `rendu.gd`, `rain_visual.gd`, `reglages_visuels.gd`, `reglages/joueur.gd`, `config_editor.gd`, `game_config.gd`, `traffic.gd`, `traffic_vehicle.gd`, `vehicule_realiste.gd`, `city.gd`, `project.godot`, `banc_rendu/banc.gd`, `banc_rendu/capture.gd`) et aux guides locaux (`AKWA_COMMANDES.md`, `METEO_ET_ECLAIRAGE.md`, `PERSONNAGES_ET_VEHICULES.md`).
+3. **Inspection visuelle directe des 5 captures locales pertinentes** : `docs/visuels/personnages-vehicules/galerie-maya-telephone.jpg`, `jeu-maya-rue.jpg`, `galerie-moto.jpg`, `jeu-passants.jpg`, `jeu-visages.jpg`.
+4. **Contrôle Git** (`git -c remote.origin.promisor=false show --name-status --format=fuller c1d66ff72cac9f839ce8b8e8a76b835b494e9f5f`) : périmètre, adresse `noreply` et trailers vérifiés.
+
+## Limites
+
+- La suite Godot 4.8 n'a pas été relancée car le commit relu ne modifie aucun script, scène ou ressource Godot (documentation uniquement).
+- Le dépôt `.agent/relecture-20270101-214503/` est un clone partiel (`promisor remote`) sans réseau ; seuls les objets locaux présents à `c1d66ff` ont été inspectés (suffisant pour auditer l'intégralité du livrable et de sa base locale `8a3f97a`).
+
+## Prochain pas
+
+- Corriger les quatre points bloquants dans `docs/AKWA_CAPTURES.md` sur `copilot/local` (procédure `P3` en mode `auto`, reclassement des captures pluie existantes, bornes caméra `1,5–8,0 m` / `0,7–12,0 m` + séparation des contrôles `galerie.tscn` vs `main.tscn` + touches `C`/`Échap`, inversion 40 m et signalement de l'absence de la moto dans `main.tscn`/`traffic.gd`), puis soumettre un nouveau commit à relecture.
+
+## Relecture demandée
+
+Ce passage étant lui-même une relecture (`T-232`), aucune relecture n'est demandée ; le retour est destiné au porteur de `T-232` (`copilot`) et à la coordination (`chatgpt`).
