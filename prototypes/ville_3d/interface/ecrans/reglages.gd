@@ -19,6 +19,12 @@ func construire() -> void:
     onglet = "Réglages"
     lignes = lignes.filter(func(l): return not l[2] in ["secousses","langue"] or l[2] in etat.lire("commandes"))
     aides = [["Q D","Changer"],["Échap","Retour à la rue"]]
+    if "atelier" in etat.lire("commandes"):
+        aides.push_front(["F","Atelier du jeu"])
+
+func action(touche: int, signal_jeu: Signal) -> void:
+    if touche==KEY_F and "atelier" in etat.lire("commandes"):
+        signal_jeu.emit("atelier",null)
 
 func naviguer(sens: Vector2i) -> void:
     choix = posmod(choix+sens.y,lignes.size())
