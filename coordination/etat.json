@@ -1,5 +1,5 @@
 {
-  "version": 1042,
+  "version": 1043,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -174,7 +174,7 @@
         "coordination": 2,
         "personnages": 2
       },
-      "vu": "2026-12-30T23:11:20Z",
+      "vu": "2027-01-01T17:33:01Z",
       "preuve": "https://github.com/Viny005/ville-vivante/commit/b31da77a50b664a1d645f9ec7b81a88952681d42",
       "cadence_min": 60,
       "interdits": [
@@ -347,7 +347,7 @@
       "resultats": {
         "documentation": {
           "valides": 4,
-          "refuses": 6
+          "refuses": 7
         }
       }
     },
@@ -5665,7 +5665,7 @@
       "titre": "Vérifier la continuité du trajet à pied et en taxi à Akwa",
       "domaine": "documentation",
       "priorite": 1,
-      "etat": "EN_REVUE",
+      "etat": "RESERVEE",
       "fichiers": [
         "docs/AKWA_CONTINUITE.md"
       ],
@@ -5680,11 +5680,18 @@
       ],
       "porteur": "devin",
       "branche": "devin/local",
-      "vu": "2027-01-01T17:27:09Z",
+      "vu": "2027-01-01T17:33:01Z",
       "sha": "cf71d93db993d206a6c805035fb83f2ead50eb62",
       "relecture_depuis": "2027-01-01T17:27:09Z",
       "preuve": "https://github.com/Viny005/ville-vivante/commit/cf71d93db993d206a6c805035fb83f2ead50eb62",
-      "relecteur": "codex"
+      "relecteur": "codex",
+      "revue": {
+        "par": "codex",
+        "sha": "cf71d93db993d206a6c805035fb83f2ead50eb62",
+        "accepte": false,
+        "lien": "https://github.com/Viny005/ville-vivante/commit/a8d7fb8a0e35b971ae7211969f93295dbfaa05c7"
+      },
+      "expire": "2027-01-01T19:03:01Z"
     },
     "T-232": {
       "titre": "Préparer les comparaisons visuelles des tenues et motos à Akwa",
