@@ -170,6 +170,14 @@ func rain_in_street() -> void:
     cast._embody(walker, true)
     cast._drive(walker, 1.0/60.0, world.actor().global_position)
     check(cast.cast[walker].parapluie != null and cast.cast[walker].parapluie.visible, "le parapluie est ouvert")
+    var dry: bool = cast.cast[walker].body.a_l_abri
+    cast._present[walker].merge({"activite":"courses", "pose":"discuter"}, true)
+    cast._drive(walker, 1.0/60.0, world.actor().global_position)
+    check(dry and cast.cast[walker].parapluie.visible and cast.cast[walker].body.a_l_abri, "sous son parapluie, on reste sec en faisant ses courses")
+    cast._present[walker].parapluie = false
+    cast._drive(walker, 1.0/60.0, world.actor().global_position)
+    check(not cast.cast[walker].parapluie.visible and not cast.cast[walker].body.a_l_abri, "le parapluie fermé, la pluie mouille")
+    cast._present[walker] = cast.sim.state_at(walker, DAY+7*60+20)
     await umbrella_hand(walker)
     cast._release(walker)
     cast.sim.set_rain(0.0)
@@ -245,12 +253,19 @@ func friends_in_street() -> void:
     check(cast.cast[pair[0]].reaction == "discuter" and cast.cast[pair[1]].reste > 0.0, "deux proches s'arrêtent en se croisant")
     var first: String = cast.last_line
     cast.last_line = ""
+    var reply: Dictionary = cast._answer.duplicate()
     cast._talk(4.0)
     check(cast.sim.resident(pair[1]).prenom in first and cast.last_line.begins_with(cast.sim.resident(pair[1]).prenom), "l'échange s'entend : « %s » puis « %s »" % [first, cast.last_line])
     cast.cast[pair[0]].reste = 0.0
     cast.cast[pair[1]].reste = 0.0
     cast._talk(.02)
     check(cast.cast[pair[0]].reste == 0.0, "ils ne recommencent pas aussitôt")
+    cast.last_line = ""
+    cast._answer = reply.merged({"reste":0.0}, true)
+    cast._listener = b.global_position+Vector3(0, 0, cast.HEARING+1.0)
+    cast._talk(.02)
+    check(cast.last_line == "" and cast._answer.is_empty(), "la réponse ne s'entend plus si le joueur s'est éloigné")
+    cast._listener = player.global_position
     # Ensemble à une table : côte à côte et face à face.
     for i in 2:
         var state: Dictionary = cast._present[pair[i]]
@@ -331,6 +346,41 @@ func bring_agent(gap: float) -> Dictionary:
     agent.vu = 0.0
     return agent
 
+## Équipe choisie dans F2 : agents qui arrivent, puis changement en cours de ronde.
+func teams(patrol, player) -> void:
+    var normal: Dictionary = patrol.settings
+    var team := func(name: String) -> void:
+        var changed := normal.duplicate(true)
+        changed.equipe = name
+        patrol.regler(changed)
+    var models := func() -> Array:
+        return patrol.people.map(func(b): return b.modele)
+    for pair in [["femmes", ["patrouille_femme"]], ["hommes", ["patrouille_homme"]], ["mixte", ["patrouille_femme", "patrouille_homme"]]]:
+        while patrol.agents.size() > 1:
+            patrol._leave(patrol.agents[-1])
+        team.call(pair[0])
+        patrol._enter(player.position)
+        patrol._enter(player.position)
+        var seen: Array = models.call()
+        check(seen.slice(1).all(func(m): return m in pair[1]) and pair[1].all(func(m): return m in seen), "équipe « %s » respectée à l'arrivée" % pair[0])
+    team.call("femmes")
+    check(models.call().size() == 3 and models.call().all(func(m): return m == "patrouille_femme"), "équipe changée dans F2 : les agents déjà dans la rue suivent")
+    # À effectif constant, le retour à l'équipe mixte montre les deux tenues sans déplacer personne.
+    for only in ["femmes", "hommes"]:
+        team.call(only)
+        var bodies: Array = patrol.people.duplicate()
+        var before: Array = bodies.map(func(b): return b.position)
+        var states: Array = patrol.agents.map(func(a): return [a.etat, a.poste])
+        team.call("mixte")
+        var mixed: Array = models.call()
+        check(mixed.size() == 3 and "patrouille_femme" in mixed and "patrouille_homme" in mixed, "« %s » puis « mixte » : les deux tenues reviennent dans la ronde" % only)
+        check(patrol.people == bodies and bodies.map(func(b): return b.position) == before and patrol.agents.map(func(a): return [a.etat, a.poste]) == states, "mêmes agents, mêmes postes après le changement d'équipe")
+        team.call("mixte")
+        check(models.call() == mixed, "le même réglage appliqué deux fois garde les tenues")
+    while patrol.agents.size() > 1:
+        patrol._leave(patrol.agents[-1])
+    patrol.regler(normal)
+
 func patrols() -> void:
     var patrol = world.patrol
     var me = world.standing
@@ -345,6 +395,13 @@ func patrols() -> void:
     check(patrol.wanted(me, minute) == 1 and patrol.wanted(me, minute+30) == 0, "la ronde passe, puis s'en va")
     await patrol_for(1.0, minute)
     check(patrol.agents.size() == 1 and absf(patrol.agents[0].body.position.z-player.position.z) > 24.0, "l'agent arrive de loin")
+    var tenue: Node3D = patrol.agents[0].body.realiste
+    check(tenue != null and not tenue.squelette.find_children("*insigne*", "MeshInstance3D", true, false).is_empty(), "l'agent porte l'uniforme et l'insigne")
+    check(ResourceLoader.has_cached(patrol.Realiste.DOSSIER % "patrouille_femme") and ResourceLoader.has_cached(patrol.Realiste.DOSSIER % "patrouille_homme"), "les deux modèles d'agents sont en mémoire avant leur arrivée")
+    teams(patrol, player)
+    world.patrol.habiller(false)
+    check(patrol.agents[0].body.realiste == null and patrol.agents[0].body.hips.visible, "silhouette simple si les modèles détaillés sont coupés")
+    world.patrol.habiller(true)
     var agent := bring_agent(9.0)
     check(patrol.sees(agent.body, player, 0.0, false) and not patrol.sees(agent.body, player, 1.0, true), "la nuit et la pluie aident à passer inaperçu")
     agent.body.direction = PI
@@ -353,6 +410,7 @@ func patrols() -> void:
     var calm: int = me.police.last_change
     await patrol_for(7.0, minute)
     check(agent.etat == "controle" and patrol.last_line.contains("Contrôle"), "reconnu, le joueur est contrôlé")
+    check(agent.body.geste_continu == &"Conversation", "l'agent parle pendant le contrôle")
     check(me.police.last_change > calm and me.police.level == 2, "être reconnu suspend le retour au calme")
     await patrol_for(8.0, minute+7)
     check(me.police.level == 1 and agent.etat == "ronde", "accepter le contrôle fait descendre d'un niveau")
