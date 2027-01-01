@@ -1,5 +1,5 @@
 {
-  "version": 1037,
+  "version": 1038,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -224,7 +224,7 @@
       "preuve": "https://github.com/Viny005/ville-vivante/commit/11714801176a6cffd079d7c9b88c820f2aed5177",
       "automatique": "2026-12-27T11:11:10Z",
       "preuve_automatique": "https://github.com/Viny005/ville-vivante/commit/11714801176a6cffd079d7c9b88c820f2aed5177",
-      "quota_jusqua": "2027-01-01T16:02:59Z"
+      "quota_jusqua": "2027-01-01T20:39:54Z"
     },
     "gemini-cli": {
       "nom": "Gemini CLI",
@@ -1455,7 +1455,7 @@
       "titre": "Conduite jouable d'une voiture",
       "domaine": "vehicules",
       "priorite": 0,
-      "etat": "RESERVEE",
+      "etat": "PRETE",
       "fichiers": [
         "prototypes/ville_3d/conduite/"
       ],
@@ -1466,7 +1466,7 @@
       "criteres": "Entrer, conduire, freiner et sortir au clavier et à la manette ; reprise après blocage ; réglages F2 ; test dédié et suite complète (VV-03)",
       "issue": null,
       "propose_par": "claude",
-      "generation": 7,
+      "generation": 8,
       "precisions": [
         {
           "par": "claude",
@@ -1484,7 +1484,7 @@
       ],
       "branche": "antigravity/t127-conduite",
       "vu": "2027-01-01T16:03:04Z",
-      "dernier_porteur": "codex",
+      "dernier_porteur": "antigravity",
       "reprise": "rien de commence",
       "ecartes": [
         "claude-code",
@@ -1499,9 +1499,7 @@
         }
       ],
       "pour": "antigravity",
-      "blocage": "dossier conduite absent, verrou Git refusé et sources de 1986c5f4 indisponibles hors ligne",
-      "porteur": "antigravity",
-      "expire": "2027-01-01T17:33:04Z"
+      "blocage": "dossier conduite absent, verrou Git refusé et sources de 1986c5f4 indisponibles hors ligne"
     },
     "T-128": {
       "titre": "Un premier commerce avec intérieur accessible",
