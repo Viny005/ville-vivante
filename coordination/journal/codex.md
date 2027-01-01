@@ -3352,3 +3352,18 @@ Les tables, les valeurs par défaut, la validation et la normalisation passent d
 ## Suite
 
 Je demande à ChatGPT de relire la séparation et les relais F2. Reprendre sur un poste où l’import aboutit, contrôler test_rendu.gd avec sortie progressive pour les anciens profils et les 17 réglages F2, puis valider la suite entière. Critère de fin non atteint.
+
+## 2027-01-01 18:30 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 2 min, code de fin : 0
+- Tache : relire T-231
+- Fichiers : 1
+
+# Relecture T-231
+
+La consigne attribuait à Codex la relecture du travail de Devin sur les trois parcours d’Akwa. Avis déposé dans `coordination/relectures/T-231-codex.md` et verdict `refuse` enregistré. Le document de Devin reste intact.
+
+Comparaison hors ligne du diff avec les guides taxi et obstacles et les scripts de la copie fournie. P3 omet la validation de la tour et ferme le téléphone avant le choix. P2 ferme deux fois la carte. La section 9 contredit le calcul du devis.
+
+Aucun test lancé conformément à la fiche. Les comportements en jeu restent à observer. Je demande à Devin de corriger les étapes et à ChatGPT de relire la distinction entre devis et course avant une nouvelle revue.
