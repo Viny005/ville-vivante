@@ -5,6 +5,7 @@ extends Node3D
 const Person = preload("res://player.gd")
 const Standing = preload("res://residents/standing.gd")
 const Pricing = preload("res://residents/pricing.gd")
+const Tongues = preload("res://residents/langues.gd")
 const Simulation = preload("res://residents/resident_sim.gd")
 const Props = preload("res://residents/street_props.gd")
 const EDGE := 79.0
@@ -241,19 +242,39 @@ func greet(at: Vector3) -> String:
         standing.resolve("excuses", 0, district, _minute)
         _react(id, "discuter", 3.0, at)
         last_social_outcome = "accepted"
-        return str(body.identity)+" : C'est bon, ça arrive. Fais seulement attention."
+        var words := "C'est bon, ça arrive. Fais seulement attention."
+        var shared_language := _language_with_player(id)
+        return str(body.identity)+" : "+(str(pricing.tongues.settings.gestes) if shared_language.is_empty() else pricing.tongues.say("aborder/excuses", words, shared_language))
     var answer := sim.approach(id, _minute, who)
+    var language := _language_with_player(id, "amis" if answer.ton == "ami" else "etal" if answer.ton in ["vendre", "attendre"] else "")
+    answer.replique = _spoken(answer.parole, language, answer.issue in ["declined", "ignored"])
     if answer.issue != "declined" and answer.ton in ["vendre", "attendre", "pluie", "neutre"]:
         var effects := standing.effects(district)
-        var words := pricing.street_line(id, sim.state_at(id, _minute), _minute, {"opinion":sim.opinion(id, floori(_minute/1440.0), who), "hausse":effects.hausse_prix, "salue":true})
+        var words := pricing.street_line(id, sim.state_at(id, _minute), _minute, {"opinion":sim.opinion(id, floori(_minute/1440.0), who), "hausse":effects.hausse_prix, "salue":true, "langue":language})
         if not words.is_empty():
-            answer.replique = words if effects.commerces else pricing.line("refus_vente")
+            answer.replique = words if effects.commerces else pricing.line("refus_vente", {}, language)
     last_social_outcome = answer.issue
     if answer.issue in ["accepted", "joined"]:
         var shared: bool = answer.issue == "joined" and _present.has(id) and _present[id].activite in LEISURE
         sim.befriend(id, "moment_partage" if shared else "conversation", floori(_minute/1440.0), who)
         _react(id, "discuter", 4.0, at)
     return str(answer.prenom)+" : "+str(answer.replique)
+
+## Langue partagée avec le protagoniste joué, "" s'il n'y en a aucune.
+func _language_with_player(id: int, place: String = "") -> String:
+    return Tongues.common(pricing.tongues.profile(id), pricing.tongues.hero(who), place)
+
+## Sans langue commune, on se salue par gestes : la rencontre continue.
+func _spoken(line: Dictionary, language: String, refused: bool) -> String:
+    var tongues := pricing.tongues
+    if language.is_empty():
+        return str(tongues.settings.gestes_refus if refused else tongues.settings.gestes)
+    var values: Dictionary = line.valeurs.duplicate()
+    if values.has("lieu"):
+        values.lieu = tongues.translated("recits/"+values.lieu_cle, values.lieu, language)
+        if language in ["anglais", "pidgin"]:
+            values.heure = str(values.heure).replace(" h 30", ":30").replace(" h", ":00")
+    return tongues.say(line.cle, line.texte, language, values, line.valeurs)
 
 func _react(id: int, pose: String, seconds: float, toward: Vector3 = Vector3.INF) -> void:
     cast[id].reaction = pose
@@ -285,7 +306,7 @@ func incident(kind: String, at: Vector3, by_player: bool, victim: int = -1) -> A
         if item.alerte and by_player:
             calls.append({"temoin":item.id, "delai":ceili(float(item.delai_s)*minutes_per_second)})
         if last_line.is_empty() and not str(item.replique).is_empty():
-            _say(item.id, item.replique)
+            _say(item.id, pricing.tongues.say(item.cle, item.replique, Tongues.own(pricing.tongues.profile(item.id))))
     if by_player and not reactions.is_empty():
         standing.incident(kind, district, _minute, calls)
     return reactions
@@ -498,11 +519,16 @@ func _speak(a: int, b: int, topic: String) -> void:
     if _talk_wait > 0.0 or not last_line.is_empty() or _flat(cast[a].body.global_position, _listener) > HEARING:
         return
     var words := _exchange(topic)
-    if words.is_empty():
-        return
+    var tongues := pricing.tongues
+    var first := tongues.profile(a)
+    var second := tongues.profile(b)
+    var language := Tongues.common(first, second, "amis")
+    if words.is_empty() or language.is_empty():
+        return   # sans langue commune, les gestes suffisent
     _talk_wait = float(sim.life.paroles_attente)
-    _say(a, str(words.ligne_1).replace("{prenom}", sim.resident(b).prenom))
-    _answer = {"id":b, "texte":str(words.ligne_2).replace("{prenom}", sim.resident(a).prenom), "reste":3.5}
+    _say(a, tongues.say("paroles/"+topic+"_1", words.ligne_1, language, {"prenom":sim.resident(b).prenom}))
+    var back := tongues.reply_language(language, second, first, Simulation.Population.roll(a, b, _minute, 92))
+    _answer = {"id":b, "texte":tongues.say("paroles/"+topic+"_2", words.ligne_2, back, {"prenom":sim.resident(a).prenom}), "reste":3.5}
 
 func _step(from: Vector3, goal: Vector3) -> Vector2:
     var gap := Vector2(goal.x-from.x, goal.z-from.z)

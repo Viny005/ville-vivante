@@ -3,6 +3,7 @@ extends RefCounted
 ## reglages/tarifs.gd, modifiable dans l'atelier F2. Montants en FCFA entiers.
 const Settings = preload("res://reglages/tarifs.gd")
 const Simulation = preload("res://residents/resident_sim.gd")
+const Tongues = preload("res://residents/langues.gd")
 const DAY := 1440
 const ACTIVITY_ITEMS := {"vendre_nourriture":["beignet", "plat_rue"], "vendre":["tomate", "plantain", "maquereau", "poulet"],
     "braiser":["poisson_braise"], "coiffer":["tresses", "coupe_homme"], "coudre":["couture"], "reparer":["crevaison"],
@@ -10,6 +11,7 @@ const ACTIVITY_ITEMS := {"vendre_nourriture":["beignet", "plat_rue"], "vendre":[
 
 var settings: Dictionary = Settings.defaults()
 var sim: Simulation
+var tongues := Tongues.new()
 
 func setup(simulation: Simulation, values: Dictionary = {}) -> void:
     sim = simulation
@@ -116,17 +118,19 @@ func fair_price(item_id: String, district: String, minute: int, seller: int = -1
         amount *= 1.0-float(settings.fin_de_journee)
     return rounded(amount*float(settings.niveau_general))
 
-func line(id: String, values: Dictionary = {}) -> String:
-    var text := str(entry("repliques", id).get("texte", ""))
-    for key in values:
-        text = text.replace("{%s}" % key, str(values[key]))
-    return text.left(1).to_upper()+text.substr(1)
+## langue : celle de la conversation, "" quand on ne se comprend que par gestes.
+func line(id: String, values: Dictionary = {}, language: String = Tongues.FRENCH, spoken: Dictionary = values) -> String:
+    if language.is_empty():
+        return str(tongues.settings.gestes_prix).format(values) if values.has("prix") and id != "depart" else str(tongues.settings.gestes_refus)
+    return tongues.say("vente/"+id, str(entry("repliques", id).get("texte", "")), language, spoken, values)
 
 func address(opinion: float, wealthy: bool, woman: bool) -> String:
-    var id := "client_ami" if opinion >= 10.0 else "client_aise" if wealthy else "cliente_jeune" if woman else "client_jeune"
-    return str(entry("adresses", id).get("texte", ""))
+    return str(entry("adresses", _address_id(opinion, wealthy, woman)).get("texte", ""))
 
-## Ouvre un marchandage. client : {"opinion", "hausse", "aise", "femme", "salue"}.
+func _address_id(opinion: float, wealthy: bool, woman: bool) -> String:
+    return "client_ami" if opinion >= 10.0 else "client_aise" if wealthy else "cliente_jeune" if woman else "client_jeune"
+
+## Ouvre un marchandage. client : {"opinion", "hausse", "aise", "femme", "salue", "langue"}.
 ## hausse = standing.effects().hausse_prix.
 func open_haggle(item_id: String, seller: int, district: String, minute: int, client: Dictionary = {}) -> Dictionary:
     var item := entry("articles", item_id)
@@ -142,7 +146,8 @@ func open_haggle(item_id: String, seller: int, district: String, minute: int, cl
         fair *= 1.0-float(settings.politesse)
     var hard := 1.0-float(r.traits.patience)
     var talk := {"article":item_id, "vendeur":seller, "etat":"ouvert", "tours":0, "humeur":2+roundi(3.0*float(r.traits.patience))+(1 if client.get("salue", false) else 0),
-        "juste":rounded(fair), "adresse":address(opinion, client.get("aise", false), client.get("femme", false)), "libelle":"%s, %s" % [str(item.nom).to_lower(), item.unite]}
+        "juste":rounded(fair), "adresse":address(opinion, client.get("aise", false), client.get("femme", false)), "libelle":"%s, %s" % [str(item.nom).to_lower(), item.unite],
+        "langue":client.get("langue", Tongues.FRENCH), "adresse_id":_address_id(opinion, client.get("aise", false), client.get("femme", false))}
     if not item.negociable:
         talk.prix = rounded(fair)
         talk.plancher = talk.prix
@@ -196,7 +201,9 @@ func walk_away(talk: Dictionary) -> Dictionary:
     return _say(talk, "rappel")
 
 func _say(talk: Dictionary, id: String) -> Dictionary:
-    talk.replique = line(id, {"adresse":talk.adresse, "article":talk.libelle, "prix":money(int(talk.prix))})
+    var price := money(int(talk.prix))
+    talk.replique = line(id, {"adresse":talk.adresse, "article":talk.libelle, "prix":price}, talk.langue,
+        {"adresse":tongues.translated("vente/"+talk.adresse_id, talk.adresse, talk.langue), "article":tongues.translated("articles/"+talk.article, talk.libelle, talk.langue), "prix":price})
     return talk
 
 ## Ce qu'un habitant rencontré dans la rue annonce, ou "" s'il ne vend rien.
@@ -208,7 +215,7 @@ func street_line(id: int, state: Dictionary, minute: int, client: Dictionary = {
         places.sort_custom(func(a, b): return sim.distance_km(district, a) < sim.distance_km(district, b))
         var goal: String = places[int(Simulation.Population.roll(id, floori(minute/30.0), 44)*5.0)]
         var trip := ride("moto", district, goal, minute, float(client.get("opinion", 0.0)))
-        return line("moto_pluie" if sim.rain > .35 else "moto", {"article":str(sim.town.routines.quartiers[goal].nom), "prix":money(trip.prix)})
+        return line("moto_pluie" if sim.rain > .35 else "moto", {"article":str(sim.town.routines.quartiers[goal].nom), "prix":money(trip.prix)}, client.get("langue", Tongues.FRENCH))
     if ACTIVITY_ITEMS.has(state.activite):
         var goods: Array = ACTIVITY_ITEMS[state.activite]
         return str(open_haggle(goods[int(Simulation.Population.roll(id, floori(minute/60.0), 45)*goods.size())], id, district, minute, client).replique)
