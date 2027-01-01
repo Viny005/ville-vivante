@@ -14,9 +14,15 @@ var puddles: Array[MeshInstance3D] = []
 var puddle_material: StandardMaterial3D
 var wetness := 0.0
 const Architecture = preload("res://architecture/architecture.gd")
+const Routes = preload("res://routes/chaussee.gd")
 ## Renseigné par world.gd depuis la configuration F2, avant build().
 var decor: Dictionary = {}
 var architecture: Node3D
+## Chaussée et trottoirs détaillés. Les anciens volumes restent construits : ils
+## reviennent quand le rendu réaliste est coupé dans F2.
+var routes: Node3D
+var anciennes_routes: Array[Node3D] = []
+var _pose_route := false
 
 const ROAD := Color("#3d4244")
 const PAVEMENT := Color("#b5ada0")
@@ -48,6 +54,11 @@ func build() -> void:
 	_background()
 	_finish_batches()
 	_build_puddles()
+	if not "--export-geometry" in OS.get_cmdline_user_args():
+		routes = Routes.new()
+		add_child(routes)
+		routes.construire()
+		routes.hide()
 
 
 func _solid(at: Vector3, size: Vector3, basis := Basis.IDENTITY) -> void:
@@ -101,9 +112,9 @@ func _material(color: Color, surface: String) -> StandardMaterial3D:
 
 func _instance(at: Vector3, size: Vector3, color: Color, basis: Basis, mesh_kind: String) -> void:
 	var surface := _surface(color,size,mesh_kind)
-	var key := mesh_kind + ":" + color.to_html() + ":" + surface
+	var key := mesh_kind + ":" + color.to_html() + ":" + surface + (":route" if _pose_route else "")
 	if not _batches.has(key):
-		_batches[key] = {"color": color, "kind": mesh_kind, "surface":surface, "transforms": []}
+		_batches[key] = {"color": color, "kind": mesh_kind, "surface":surface, "route":_pose_route, "transforms": []}
 	var scaled_basis := basis.scaled_local(size)
 	_batches[key]["transforms"].append(Transform3D(scaled_basis, at))
 
@@ -142,6 +153,8 @@ func _finish_batches() -> void:
 		var draw := MultiMeshInstance3D.new()
 		draw.multimesh = multi
 		add_child(draw)
+		if batch["route"]:
+			anciennes_routes.append(draw)
 	if not "--export-geometry" in OS.get_cmdline_user_args():
 		_batches.clear()
 
@@ -150,6 +163,7 @@ func _road() -> void:
 	# La chaussée correspond à y=0. Les détails du trottoir sont volontairement
 	# presque affleurants, sans petite marche bloquant un CharacterBody3D.
 	_box(Vector3(0, -0.5, 0), Vector3(70, 1, 180), Color("#b4ad99"), true)
+	_pose_route = true
 	_box(Vector3(0, 0.012, 0), Vector3(9, 0.023, 174), ROAD)
 	for side in [-1, 1]:
 		var s := float(side)
@@ -182,6 +196,7 @@ func _road() -> void:
 			_box(Vector3(float(i) * 0.93, 0.03, z), Vector3(0.56, 0.013, 2.4), WHITE_LINE)
 	for z in [-85.0, 85.0]:
 		_box(Vector3(0, 0.011, z), Vector3(58.0, 0.025, 8.0), ROAD)
+	_pose_route = false
 	# Limite physique basse du décor expérimental. Les routes seront ouvertes
 	# au fur et à mesure de la construction des îlots adjacents.
 	_solid(Vector3(0, 2.4, -89.6), Vector3(70, 4.8, 0.8))
@@ -485,7 +500,21 @@ func _lamp(s: float, z: float) -> void:
 	street_lights.append(light)
 
 
+## Réglages F2 et qualité graphique, relus à chaque minute de jeu.
+func regler_routes(etats: Array) -> void:
+	if routes == null:
+		return
+	var rendu: Node = get_parent().get("rendu")
+	var realiste: bool = rendu != null and rendu.actif
+	routes.visible = realiste
+	for ancienne in anciennes_routes:
+		ancienne.visible = not realiste
+	if realiste:
+		routes.regler(etats, int(rendu.reglages.qualite) >= 1)
+
+
 func update_street_lighting(night: bool, conditions, minute: int) -> void:
+	regler_routes(conditions.chaussees)
 	for light in street_lights:
 		var local: Dictionary = conditions.conditions(conditions.sector(light.position),minute)
 		light.visible = night and bool(local.get("power",false))

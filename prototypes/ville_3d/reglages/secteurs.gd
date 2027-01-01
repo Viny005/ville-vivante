@@ -1,8 +1,9 @@
 extends RefCounted
-## Horaires, affluence et coupures par secteur. Valeurs de jeu, pas des
+## Horaires, affluence, coupures et état des routes par secteur. Valeurs de jeu, pas des
 ## statistiques de Douala.
 const CLE := "secteurs"
-const TITRE := "Horaires, affluence et coupures"
+const Routes = preload("res://reglages/routes.gd")
+const TITRE := "Horaires, affluence, coupures et routes"
 const NOMS := {"bureaux":"Bureaux","commerces":"Commerces","cour":"Habitat"}
 
 static func defaults() -> Dictionary:
@@ -13,7 +14,8 @@ static func defaults() -> Dictionary:
         {"id":"cour","nom":"Habitat","ouverture":360,"fermeture":1260,"calme":.22,"pointe":.62}],
         "coupures":[
         {"id":"delestage_midi","titre":"Délestage de midi","secteur":"commerces","genre":"power","jour":0,"debut":720,"duree":35,"chaque_semaine":false},
-        {"id":"eau_habitat","titre":"Coupure d'eau","secteur":"cour","genre":"water","jour":0,"debut":780,"duree":90,"chaque_semaine":false}]}
+        {"id":"eau_habitat","titre":"Coupure d'eau","secteur":"cour","genre":"water","jour":0,"debut":780,"duree":90,"chaque_semaine":false}],
+        "routes":Routes.defaults()}
 
 static func schema() -> Array:
     return [
@@ -35,7 +37,8 @@ static func schema() -> Array:
             {"id":"jour","titre":"Jour depuis le début","type":"nombre","min":0,"max":365,"pas":1,"aide":"0 = premier lundi"},
             {"id":"debut","titre":"Heure","type":"heure","defaut":720},
             {"id":"duree","titre":"Durée (minutes du jeu)","type":"nombre","min":1,"max":2880,"pas":5,"defaut":60},
-            {"id":"chaque_semaine","titre":"Revient chaque semaine","type":"bool"}]}
+            {"id":"chaque_semaine","titre":"Revient chaque semaine","type":"bool"}]},
+        {"id":"routes","titre":Routes.TITRE,"type":"liste","nom":"nom","champs":Routes.champs()}
     ]
 
 static func coherence(v: Dictionary) -> String:
