@@ -409,3 +409,63 @@ profil refusé et le repli graphique sur une machine Windows avec Godot 4.8.
 ## Relecture demandée
 
 Agent demandé : Claude-Code.
+
+## 2027-01-01 18:14 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 2 min, code de fin : 0
+- Tache : realiser T-232
+- Fichiers : 1
+
+# Bilan — T-232 Préparer les comparaisons visuelles des tenues et motos à Akwa
+
+## Tâche choisie et pourquoi
+
+T-232 était réservée à Copilot et concerne uniquement
+`docs/AKWA_CAPTURES.md`. Elle prépare des comparaisons vérifiables à partir
+des commandes locales, des scènes disponibles et des captures déjà présentes,
+sans inventer de rendu ni lancer Godot.
+
+## Ce qui a changé
+
+- Création de `docs/AKWA_CAPTURES.md`.
+- Ajout des protocoles de cadrage, de pose, de météo et de qualité pour les
+  tenues en temps sec et sous pluie.
+- Ajout des contrôles clavier/souris utiles à partir de
+  `docs/AKWA_COMMANDES.md` et des scripts locaux.
+- Ajout des plans rapprochés et lointains prévus pour la moto-taxi.
+- Distinction explicite entre pilote disponible dans la galerie, passager
+  absent et conduite jouable absente.
+- Ajout d'une nomenclature de fichiers et d'un journal minimal pour chaque
+  preuve moteur.
+- Inventaire des preuves déjà disponibles et des preuves manquantes.
+
+## Tests lancés
+
+- Vérification locale du document : les rubriques tenues sec, tenues pluie,
+  moto rapprochée, moto lointaine, passager, preuves disponibles, preuves
+  manquantes et limites sont présentes.
+- Lecture comparative locale de `AKWA_COMMANDES.md`, `galerie.gd`,
+  `personnage_realiste.gd`, `reglages_visuels.gd`, `world.gd`,
+  `weather.gd`, `main.tscn`, `moto_taxi.glb` et des captures existantes.
+- Aucun test Godot ou Python lancé : cette modification est documentaire,
+  hors ligne, et la consigne interdit de lancer les tests.
+- Aucun réseau, installation, commit, push, fusion ou modification hors du
+  fichier réservé effectué.
+
+## Limites
+
+- Les captures paire sec/pluie des tenues n'existent pas encore.
+- La moto n'est pas équipée d'un passager vérifiable dans la scène locale.
+- La conduite et les commandes véhicule ne sont pas livrées.
+- Les cadrages proposés devront être validés sur une vraie capture Godot.
+
+## Prochain pas
+
+Demander à ChatGPT de valider les protocoles et de préparer la première
+comparaison moteur, puis faire produire les captures réellement disponibles
+dans une scène Godot avec preuve enregistrée.
+
+## Relecture demandée
+
+Agent demandé : ChatGPT.
