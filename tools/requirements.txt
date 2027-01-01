@@ -1,0 +1,8 @@
+# Dépendances de tools/importer_douala.py, seul outil du dossier qui sort de
+# la bibliothèque standard. Versions figées, contrôlées ensemble sous
+# Python 3.13 :
+#     pip install -r tools/requirements.txt
+# shapely doit rester en 2.1 ou plus (triangulation contrainte).
+numpy==2.5.5
+pyarrow==27.0.0
+shapely==2.2.0

@@ -26,7 +26,7 @@ class TestTelechargement(unittest.TestCase):
     def tearDown(self):
         self._dossier.cleanup()
 
-    def lire(self, url):
+    def lire(self, url, limite=None):
         self.appels.append(url)
         if "/files/" in url:
             return json.dumps(self.fichiers).encode()
