@@ -70,6 +70,58 @@ static func _tarp(id: int) -> ArrayMesh:
     builder.generate_normals()
     return builder.commit()
 
+## Réunit des pièces colorées en un seul maillage : un appel d'affichage au lieu de quinze.
+static func _fuse(root: Node3D) -> MeshInstance3D:
+    var builder := SurfaceTool.new()
+    builder.begin(Mesh.PRIMITIVE_TRIANGLES)
+    for piece: MeshInstance3D in root.get_children():
+        var arrays: Array = piece.mesh.surface_get_arrays(0)
+        var tints := PackedColorArray()
+        tints.resize(arrays[Mesh.ARRAY_VERTEX].size())
+        tints.fill((piece.material_override as StandardMaterial3D).albedo_color)
+        arrays[Mesh.ARRAY_COLOR] = tints
+        var tinted := ArrayMesh.new()
+        tinted.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+        builder.append_from(tinted, 0, piece.transform)
+    root.free()
+    var whole := MeshInstance3D.new()
+    var paint := StandardMaterial3D.new()
+    paint.vertex_color_use_as_albedo = true
+    paint.vertex_color_is_srgb = true
+    paint.roughness = .7
+    whole.mesh = builder.commit()
+    whole.material_override = paint
+    return whole
+
+## Fût retourné qui sert d'établi, avec un moteur de moto et deux clés.
+static func workbench() -> Node3D:
+    var root := Node3D.new()
+    var drum := CylinderMesh.new()
+    drum.top_radius = .27
+    drum.bottom_radius = .27
+    drum.height = .80
+    drum.radial_segments = 24
+    _mesh(root, drum, Vector3(0, .40, 0), Color("#3f5a63"))
+    for y in [.02, .28, .53, .79]:
+        var ring := TorusMesh.new()
+        ring.inner_radius = .262
+        ring.outer_radius = .282
+        ring.rings = 24
+        ring.ring_segments = 6
+        _mesh(root, ring, Vector3(0, y, 0), Color("#5b3f30"))
+    var metal := Color("#6d7072")
+    var crankcase := CylinderMesh.new()
+    crankcase.top_radius = .085
+    crankcase.bottom_radius = .085
+    crankcase.height = .16
+    _mesh(root, crankcase, Vector3(0, .89, .04), metal).rotation.z = PI*.5
+    _mesh(root, _box(Vector3(.15, .11, .20)), Vector3(0, .865, -.03), metal)
+    for i in 6:
+        _mesh(root, _box(Vector3(.125-.006*i, .007, .115)), Vector3(0, .955+i*.016, .05), Color("#4a4c4e"))
+    for i in 2:
+        _mesh(root, _box(Vector3(.018, .008, .17)), Vector3(.17-.33*i, .805, .06), Color("#8d9194")).rotation.y = .5-i
+    return _fuse(root)
+
 ## Table basse et marchandise ; la bâche les couvre sous la pluie.
 static func stall(id: int) -> Node3D:
     var root := Node3D.new()

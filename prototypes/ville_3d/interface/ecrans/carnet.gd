@@ -96,7 +96,10 @@ func naviguer(sens: Vector2i) -> void:
 ## Le jeu décide : l'interface dit seulement quelle démarche ou quelle mission est choisie.
 func demander(signal_jeu: Signal) -> void:
     if page.vue!="situation":
-        signal_jeu.emit("Carnet",page.choix)
+        if page.vue=="missions" and page.choix<page.missions.size() and page.missions[page.choix].has("id"):
+            signal_jeu.emit("suivre",page.missions[page.choix].id)
+        else:
+            signal_jeu.emit("Carnet",page.choix)
         return
     var liste: Array = etat.lire("demarches")
     if page.choix<liste.size() and liste[page.choix].possible:

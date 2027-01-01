@@ -94,6 +94,72 @@ static func modele(fichier: String, echelle: float) -> Node3D:
     pivot.add_child(n)
     return pivot
 
+## Objet de l'inventaire par sa forme (reglages/objets.gd). 1 unité = 10 cm.
+## « hote » reçoit la page imprimée d'un ticket, « image » l'écran du téléphone.
+static func objet(forme: String, hote: Node, image: Texture2D = null) -> Node3D:
+    match forme:
+        "telephone": return telephone(image)
+        "carnet": return carnet_ferme()
+        "cles": return cles()
+        "torche": return torche()
+        "batterie": return batterie()
+        "monnaie": return monnaie()
+        "tickets": return tickets(hote)
+        "enveloppe": return enveloppe()
+        "bouteille":
+            var b := modele("WaterBottle",7.2)
+            b.get_child(0).rotation_degrees = Vector3(90,0,0)
+            b.get_child(0).position.y = .4
+            return _pivot(b)
+        "poisson":
+            var p := modele("BarramundiFish",3.3)
+            p.get_child(0).rotation_degrees = Vector3(0,0,90)
+            p.get_child(0).position.y = .25
+            return _pivot(p)
+        "radio":
+            var r := modele("BoomBox",50)
+            r.get_child(0).rotation_degrees = Vector3(-90,180,0)
+            r.get_child(0).position.y = .47
+            return _pivot(r)
+        "avocats":
+            var n := Node3D.new()
+            for k in 2:
+                var a := modele("Avocado",15)
+                a.get_child(0).rotation_degrees = Vector3([-90,-80][k],0,[20,-40][k])
+                a.position = Vector3([0.0,.62][k],.2,[0.0,.34][k])
+                n.add_child(a)
+            return n
+    return colis()
+
+static func _pivot(n: Node3D) -> Node3D:
+    var p := Node3D.new()
+    p.add_child(n)
+    return p
+
+static func enveloppe() -> Node3D:
+    var n := Node3D.new()
+    var kraft := matiere(Color("#b98f5c"),.92)
+    var corps := plaque(2.3,1.6,.05,.02,.008,kraft,kraft)
+    corps.position.y = .03
+    n.add_child(corps)
+    var rabat := plaque(2.28,.5,.012,.02,.003,matiere(Color("#a67d4c"),.92),kraft)
+    rabat.position = Vector3(0,.06,-.54)
+    n.add_child(rabat)
+    var etiquette := plaque(1.0,.5,.004,.01,.001,matiere(Color("#e9e6d8"),.9),matiere(Color("#e9e6d8"),.9))
+    etiquette.position = Vector3(-.35,.058,.25)
+    n.add_child(etiquette)
+    return n
+
+static func colis() -> Node3D:
+    var n := Node3D.new()
+    var carton := BoxMesh.new()
+    carton.size = Vector3(3.2,2.0,2.3)
+    piece(n,carton,Vector3(0,1.0,0),matiere(Color("#a5814f"),.94))
+    var ruban := BoxMesh.new()
+    ruban.size = Vector3(.5,2.01,2.31)
+    piece(n,ruban,Vector3(0,1.005,0),matiere(Color("#c9b083"),.35))
+    return n
+
 static func telephone(image: Texture2D) -> Node3D:
     var n := Node3D.new()
     n.add_child(plaque(.74,1.58,.085,.085,.03,matiere(Color("#050606"),.12),matiere(Color("#23282b"),.36,.55)))

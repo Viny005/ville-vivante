@@ -8,8 +8,12 @@ var condition = Condition.new()
 const Realiste = preload("res://personnage_realiste.gd")
 var realiste: Node3D
 var modele := ""
+var stature := 1.0   ## enfants plus jeunes que leur modèle
+var graine := 0   ## distingue deux habitants qui partagent un modèle
 ## Geste continu à l'arrêt (« Conversation » pour un groupe), puis geste bref.
 var geste_continu := &"Repos"
+var a_l_abri := false   ## sous un parapluie ou un auvent : la pluie ne mouille pas
+var interlocuteur: Node3D   ## personne avec qui celle-ci parle, sinon null
 var _geste_bref := &""
 var porte_charge := false   ## bassine sur la tête, modèle détaillé seulement
 var _geste_reste := 0.0
@@ -387,16 +391,27 @@ func habiller(nom: String) -> bool:
         essai.queue_free()
         return false
     realiste = essai
+    if graine>0:
+        realiste.stature = stature
+        realiste.varier(graine)
     realiste.rotation.y = figure.rotation.y
     hips.visible = false
     return true
 
 func montrer_detail(proche: bool) -> void:
+    # La figure éloignée coûte une pièce ; la silhouette simple, une trentaine.
+    if realiste!=null and realiste.allegee:
+        proche = true
     if realiste==null or realiste.visible==proche:
         return
     realiste.visible = proche
     realiste.process_mode = Node.PROCESS_MODE_INHERIT if proche else Node.PROCESS_MODE_DISABLED
     hips.visible = not proche
+
+## Chaleur et pluie du moment, de 0 à 1. Affichage seulement.
+func transpirer(delta: float, chaleur: float, pluie: float) -> void:
+    if realiste!=null and realiste.visible:
+        realiste.transpirer(delta,Vector2(velocity.x,velocity.z).length(),chaleur,0.0 if a_l_abri else pluie)
 
 func faire_geste(nom: StringName, duree: float) -> void:
     _geste_bref = nom
@@ -457,5 +472,6 @@ func drive(input: Vector2, camera_yaw: float, running: bool, delta: float, phone
     if realiste!=null and realiste.visible:
         realiste.rotation.y = figure.rotation.y
         realiste.porter(porte_charge)
+        realiste.partenaire = interlocuteur.realiste if is_instance_valid(interlocuteur) else null
         realiste.suivre(pace,_geste_bref if _geste_reste>0.0 else geste_continu,
             not condition.can_run(),condition.state()==Condition.State.NEEDS_HELP,using_phone)
