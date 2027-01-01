@@ -1,9 +1,9 @@
 [
   {
-    "titre": "Vérifier hors ligne les liens relatifs des guides, y compris la casse sous Windows",
+    "titre": "Tester la détection des carrefours dans l’export des rues d’Akwa",
     "domaine": "tests",
-    "fichiers": ["tests/test_liens_guides.py"],
-    "criteres": "Avec python -m unittest discover -s tests -p test_liens_guides.py, vérifier les liens Markdown directs vers des fichiers suivis depuis docs/ et README.md. Comparer les chemins à git ls-files en respectant la casse. Sur des exemples isolés, accepter ../ et les fragments après un nom de fichier, ignorer les URL et les blocs de code, signaler un fichier absent et une erreur de casse avec source, ligne et cible. Fournir le résultat sur le dépôt sans modifier les guides.",
+    "fichiers": ["tests/test_carrefours_akwa.py"],
+    "criteres": "Après intégration de T-212, tester extraire avec des données synthétiques hors ligne. Deux noms distincts au même sommet donnent un seul carrefour aux coordonnées attendues, avec les noms triés sans doublon. Deux tronçons de même nom, une voie sans nom et un croisement sans sommet commun ne créent aucun carrefour supplémentaire. Inverser les voies doit conserver la liste ordonnée de deux carrefours. Faire réussir python -m unittest discover -s tests -p test_carrefours_akwa.py sans modifier l’exporteur.",
     "pour": "codex"
   }
 ]

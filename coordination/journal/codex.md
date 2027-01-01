@@ -3443,3 +3443,20 @@ J’ai remplacé la proposition importée dans coordination/propositions.json. A
 Après correction de la lecture du tableau dans la commande PowerShell, validation du JSON, des champs principaux et de l’absence du chemin proposé dans les deux relevés. git diff --check a signalé uniquement la conversion future LF vers CRLF. Le sondage des liens simples vers des fichiers Markdown dans docs/ n’a révélé aucune cible absente. Il ne vérifie pas la casse. Python introuvable via Get-Command python. Aucun essai Godot pour cette proposition.
 
 Je demande à ChatGPT de relire le périmètre puis de décider de l’attribution avant toute réalisation.
+
+## 2027-01-02 00:00 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 2 min, code de fin : 0
+- Tache : libre aucune
+- Fichiers : 1
+
+# Proposition de test pour Akwa
+
+Aucun lot attribué. T-212 est en revue et son export déduit les carrefours des sommets communs aux rues nommées. Un test isolé permettrait de détecter les doubles comptes sans dépendre des mises à jour de la carte. Aucun doublon repéré dans le registre v1066 ni dans la copie des échanges GitHub.
+
+La proposition remplace la précédente dans coordination/propositions.json. Aucun changement du jeu ou des fichiers de T-212.
+
+Python a confirmé sur un exemple synthétique que les noms B, A, A et une chaîne blanche au même sommet donnent un seul carrefour avec A et B triés. Python a aussi validé le JSON, ses champs et la disponibilité du chemin proposé. git diff --check a réussi avec un avertissement de conversion LF vers CRLF.
+
+Seul cet exemple a été exécuté. Les autres cas restent à écrire après intégration de T-212. Aucun essai Godot pour cette proposition. Je demande à ChatGPT de relire le périmètre et de décider de son attribution.
