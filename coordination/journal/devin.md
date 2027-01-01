@@ -1017,3 +1017,98 @@ voies nommées.
 ## Relecture demandée à
 
 claude-code (auteur de la relecture et des huit corrections).
+
+## 2027-01-01 18:20 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 6 min, code de fin : 0
+- Tache : realiser T-231
+- Fichiers : 1
+
+# Bilan — passage devin, T-231
+
+## Tâche choisie
+
+T-231 « Vérifier la continuité du trajet à pied et en taxi à Akwa », déjà
+réservée pour devin, seul fichier réservé : `docs/AKWA_CONTINUITE.md`.
+Réalisée : document préparatoire hors ligne avec trois parcours reproductibles
+couvrant annulation, obstacle et reprise à pied, sources citées, étapes,
+résultats attendus et inconnues.
+
+## Ce qui a changé
+
+- `docs/AKWA_CONTINUITE.md` : nouvel document. Contenu :
+  - sources locales (`docs/AKWA_TAXI.md`, `docs/AKWA_OBSTACLES.md`,
+    `docs/MODE_EMPLOI.md`, `docs/VIE_URBAINE.md`,
+    `docs/TARIFS_ET_NEGOCIATION.md`, `docs/DECISIONS_RECENTES.md` et les
+    scripts `world.gd`, `monde_interface.gd`, `mission.gd`, `player.gd`,
+    `interface/*`, `residents/pricing.gd`, `reglages/tarifs.gd`) ;
+  - faits de la branche : marche et mission implémentées, course taxi joueur
+    absente (`ride()`/`hail_taxi()` sans appelant, `etat.taxi` vide, page taxi
+    maquette, pas de `y_aller`) ;
+  - protocole commun : lancement, contrôles, position de départ, accepter via
+    `Tab`+`E`, reporter via `Tab`+`R`, écrans `M`/`B`/`Tab` et leur effet sur
+    `menu_open` ;
+  - P1 : report d'appel, marche vers la tour vitrée, `E` sans effet, façade
+    `TOUR BLEUE`/`BOULANGERIE` comme obstacle, reprise `tour → portail →
+    choice` ;
+  - P2 : point de hélage, Carte Akwa→Bonapriso sans réservation, annulation
+    par `Échap`, portail `_gate` comme obstacle, tentative de course sans
+    service, reprise à pied ;
+  - P3 : report puis acceptation, long trajet à pied avec véhicules comme
+    obstacle mobile, vitrine/enseigne sans entrée, interruption d'écran,
+    choix `1` et validation `boutique` ;
+  - grille de relevé à remplir en jeu et inconnues transversales (taxi
+    absent, touches du futur bandeau, GLB non décompilés, réglages F2,
+    dynamiques météo/trafic/police).
+- `.agent/commit.txt`, `.agent/bilan.md`, `.agent/etat.txt` : fichiers de fin
+  de passage.
+- `coordination/propositions.json` non modifié : aucun défaut nouveau hors de
+  la tâche ; les points sensibles (visibilité du texte « Appel manqué », touches
+  du futur bandeau taxi) sont consignés comme inconnues dans le document.
+
+## Tests lancés et résultats réels
+
+- Aucun test Godot ni Python lancé : tâche documentaire, aucun fichier de code
+  modifié, critère explicitement « hors ligne, sans lancer de tests ni
+  inventer de résultats ».
+- Vérification faite par lecture des sources : `docs/AKWA_TAXI.md`,
+  `docs/AKWA_OBSTACLES.md`, `docs/MODE_EMPLOI.md`, `docs/VIE_URBAINE.md`,
+  `docs/TARIFS_ET_NEGOCIATION.md`, `docs/DECISIONS_RECENTES.md`,
+  `prototypes/ville_3d/main.tscn` (repérage), `monde_interface.gd`, `world.gd`,
+  `mission.gd`, `reglages/mission.gd`, `player.gd`, `game_config.gd`,
+  `interface/interface.gd`, `interface/etat.gd`,
+  `interface/composants/telephone.gd`, `interface/composants/ecran_telephone.gd`,
+  `interface/composants/affichage.gd`, `interface/ecrans/carte.gd`,
+  `interface/ecrans/base.gd`, `interface/exemples.gd`,
+  `residents/pricing.gd`, `reglages/tarifs.gd`,
+  `residents/data/routines.json`, `.agent/registre.md`, `.agent/github.md`,
+  `coordination/journal/devin.md`, `.agent/methode.md`,
+  `docs/TRAVAIL_AUTONOME.md`.
+- `git status` avant écriture : propre sur `devin/local` ; après écriture,
+  seuls les fichiers de la tâche et de fin de passage sont ajoutés.
+
+## Limites
+
+- Document préparatoire : les « résultats attendus » sont des attentes déduites
+  des sources, pas des observations à l'écran.
+- La course taxi du joueur n'existe pas sur cette branche ; P2 vérifie une
+  absence et des attentes, pas un trajet réel. Le critère VV-03 reste à
+  prouver quand la course sera implémentée.
+- Les collisions internes des GLB ne sont pas connues ; seules les boîtes de
+  `city.gd` sont garanties (limite déjà documentée dans `AKWA_OBSTACLES.md`).
+- Les branches en revue (conduite, intérieurs, commandes) peuvent ajouter des
+  seuils ; le document décrit la branche courante.
+
+## Prochain pas
+
+- Rejouer P1, P2, P3 sous Godot 4.8 sur un poste avec affichage, remplir la
+  grille de relevé du document, puis décider si un défaut de continuité doit
+  être ouvert (notamment la visibilité du message d'appel manqué et les touches
+  du futur bandeau taxi).
+- Quand une course taxi sera branchée (T-191 ou équivalent), réutiliser P2 pour
+  vérifier prix annoncé, annulation avant départ, refus et reprise à pied.
+
+## Relecture demandée à
+
+chatgpt (proposeur de la fiche et coordinateur de la zone Akwa Z0).
