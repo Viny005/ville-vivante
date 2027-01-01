@@ -35,6 +35,7 @@ const ResidentSim = preload("res://residents/resident_sim.gd")
 const Standing = preload("res://residents/standing.gd")
 const ConsequenceSettings = preload("res://reglages/consequences.gd")
 const LifeSettings = preload("res://reglages/vie_rue.gd")
+const Matieres = preload("res://apparence/matieres.gd")
 const PatrolSettings = preload("res://reglages/patrouilles.gd")
 const Patrol = preload("res://residents/patrol.gd")
 const PriceSettings = preload("res://reglages/tarifs.gd")
@@ -153,6 +154,7 @@ func apply_visuals() -> void:
         characters[i].habiller(visuals.protagonists[i] if visuals.people else "")
     pedestrians.habiller(visuals.people)
     residents.habiller(visuals.people)
+    patrol.habiller(visuals.people)
     traffic.configurer(visuals)
 
 ## Au-delà de la distance choisie, revenir aux silhouettes simples. La marge
@@ -168,11 +170,11 @@ func update_detail() -> void:
 
 const PORTEE_REGARD := 3.6
 
-## Chaque personne proche regarde la plus proche des autres : le protagoniste
+## Chaque personne regarde son interlocuteur, sinon la plus proche des autres : le protagoniste
 ## croise ainsi le regard des passants. Aucune décision sociale n'en dépend.
 func croiser_regards() -> void:
     var presents: Array = []
-    for body in characters+pedestrians.people+residents.people:
+    for body in everyone():
         if body.realiste!=null and body.realiste.visible and body.visible:
             presents.append(body)
     for body in presents:
@@ -183,6 +185,8 @@ func croiser_regards() -> void:
             if autre!=body and ecart<portee:
                 portee = ecart
                 proche = autre
+        if is_instance_valid(body.interlocuteur) and body.interlocuteur in presents and body.global_position.distance_to(body.interlocuteur.global_position)<PORTEE_REGARD:
+            proche = body.interlocuteur
         body.realiste.regarder(proche.realiste.hauteur_yeux() if proche!=null else null)
 
 func setup_inputs() -> void:
@@ -379,10 +383,19 @@ func _physics_process(delta: float) -> void:
     time_elapsed += delta
     update_daylight()
     update_rain(delta)
+    var chaud := chaleur()
+    for body in everyone():
+        body.transpirer(delta,chaud,weather_state.rain)
     if not test_mode:
         update_encounters()
     update_camera(delta)
     update_hud()
+
+## Chaleur ressentie à Douala, de .35 la nuit à 1 vers 14 h par ciel dégagé.
+func chaleur() -> float:
+    var heure := float(game_minute()%1440)/60.0
+    var jour := maxf(0.0,cos((heure-14.0)/8.0*PI*.5)) if absf(heure-14.0)<8.0 else 0.0
+    return .35+.65*jour*(1.0-.6*float(weather_state.get("cloud",0.0)))
 
 func update_daylight() -> void:
     var minute := game_minute()
@@ -603,7 +616,8 @@ func configure_residents() -> void:
         item.configure(rules)
     residents.pricing.setup(residents.sim,modules.get(PriceSettings.CLE,PriceSettings.defaults()))
     residents.sim.configure_life(modules.get(LifeSettings.CLE,LifeSettings.defaults()))
-    patrol.settings = modules.get(PatrolSettings.CLE,PatrolSettings.defaults())
+    patrol.regler(modules.get(PatrolSettings.CLE,PatrolSettings.defaults()))
+    Matieres.regler(modules.get(Matieres.Reglages.CLE,Matieres.Reglages.defaults()),get_tree())
     residents.minutes_per_second = 1440.0/(configuration.data.day_minutes*60.0)
 
 ## Transmet à chaque système ses réglages F2, au lancement et à l'enregistrement.

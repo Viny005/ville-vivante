@@ -81,6 +81,8 @@ func _poser(conversation: Dictionary) -> void:
     var pose: StringName = POSES[_fiche("conversations",conversation.id).pose]
     conversation.a.geste_continu = pose
     conversation.b.geste_continu = pose
+    conversation.a.interlocuteur = conversation.b
+    conversation.b.interlocuteur = conversation.a
 
 func _person(id: String, spawn: Vector3) -> CharacterBody3D:
     var fiche := _fiche("personnes",id)
