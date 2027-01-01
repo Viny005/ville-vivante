@@ -635,3 +635,76 @@ Exécutés dans la copie `.agent/relecture-20270101-214503/` au commit `c1d66ff7
 ## Relecture demandée
 
 Ce passage étant lui-même une relecture (`T-232`), aucune relecture n'est demandée ; le retour est destiné au porteur de `T-232` (`copilot`) et à la coordination (`chatgpt`).
+
+## 2027-01-01 21:52 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 20 min, code de fin : duree maximale atteinte
+- Tache : realiser T-127
+- Fichiers : 6
+
+# Bilan du passage — Antigravity (`antigravity/propositions`)
+
+## Tâche choisie et pourquoi
+
+- **Tâche** : `T-127 · Conduite jouable d'une voiture` (déjà réservée à `antigravity`, priorité 0, domaine `vehicules`, exigence `VV-03`).
+- **Contexte** : les blobs précédents de `origin/claude-code/local` n'étant pas présents dans le clone partiel hors ligne (sans accès réseau et sans contournement), le module autonome `prototypes/ville_3d/conduite/` a été entièrement réalisé de zéro, strictement dans le dossier réservé, et vérifié sous Godot 4.8 avec son test dédié ainsi que la suite complète.
+
+## Ce qui a changé
+
+Uniquement dans le dossier réservé `prototypes/ville_3d/conduite/` (aucun fichier partagé tel que `world.gd`, `reglages/registre.gd` ou `scripts/verifier-ville.sh` n'a été touché ; leur branchement appartient à `T-228`) :
+
+- `prototypes/ville_3d/conduite/reglages.gd` : page de réglages F2 (`CLE = "conduite"`, `TITRE = "Conduite de voiture"`) conforme à `res://reglages/schema.gd` et `res://reglages/registre.gd` (voiture de quartier, plaque fictive validée via `reglages_visuels.gd`, peinture, habillage taxi, vitesses max avant/arrière, accélération, freinage, frein à main, angle et réactivité de braquage, adhérence sous la pluie, portées/vitesses d'entrée et sortie, délais et option auto de reprise après blocage, zone morte manette, paramètres de caméra et solidité carrosserie), avec fonction `coherence()`.
+- `prototypes/ville_3d/conduite/regles.gd` : cœur de règles pur et déterministe (`RefCounted`, sans rendu) gérant les actions `InputMap` clavier (AZERTY/QWERTY/flèches : `F`, `Z/W/Haut`, `S/Bas`, `Q/A/Gauche`, `D/Droite`, `Espace`, `Retour arrière`/`V`, `J/L/I/K`) et manette (`JOY_BUTTON_Y`, gâchettes `RT`/`LT`, stick gauche, `JOY_BUTTON_B`/`RB`, `JOY_BUTTON_BACK`/clic stick gauche, stick droit), le filtrage de zone morte analogique, l'éligibilité entrée/sortie, la dynamique longitudinale/virage/marche arrière/adhérence pluie/dégâts, la détection de retournement ou blocage prolongé, les candidats de sortie et de déblocage et le calcul de la caméra troisième personne.
+- `prototypes/ville_3d/conduite/voiture.gd` : `CharacterBody3D` jouable (avant `+Z`, gauche conducteur `+X`) compatible avec `vehicle_damage.gd` et `vehicule_realiste.gd` (modèle 3D détaillé berline/taxi avec conducteur assis, portière animée, roues avant braquées, feux stop/phares, LOD vers silhouette simple avec feux de recul), collisions physiques sans traverser les murs, verrou anti-accumulation de dégâts (`contact_latched`), sortie sécurisée par requête physique capsule + sol, reprise physique après retournement/blocage avec recherche d'espace libre + repli au dernier point sûr, et sérialisation `instantane()` / `restaurer()`.
+- `prototypes/ville_3d/conduite/conduite.gd` : contrôleur prêt pour `T-228` (voiture de quartier autorisée, entrée/sortie masquant et désactivant proprement le personnage pendant la conduite puis le replaçant au sol à la sortie, application à chaud des réglages F2 via `regler()`, reprise manuelle/automatique, caméra conduite anti-collision, `indice_hud()` et `indicateurs_hud()`).
+- `prototypes/ville_3d/conduite/test_conduite.gd` : suite dédiée de **72 contrôles** couvrant réglages F2, règles pures, conduite complète au clavier (`InputEventKey`) et à la manette (`InputEventJoypadButton` / `InputEventJoypadMotion` + zone morte), sortie côté passager quand le côté conducteur est bloqué par un mur, collisions/dégâts/JSON, reprise manuelle clavier & manette + reprise automatique après blocage contre un mur, modèle 3D détaillé et roulage sur la vraie rue d'Akwa (`city.gd`).
+- `prototypes/ville_3d/conduite/README.md` : documentation des commandes, réglages F2, règles de reprise après blocage et points de branchement pour `T-228`.
+- Fichiers `.gd.uid` associés générés par Godot 4.8 dans `prototypes/ville_3d/conduite/`.
+
+## Tests lancés et résultats réels
+
+Exécutés localement sous Windows avec Godot `4.8.stable.official.6b1d9928d` (`--headless`, `APPDATA`/`LOCALAPPDATA` redirigés vers `scratch/` pour `user://`), Python et Node :
+
+1. **Compilation GDScript (`gd_check.py`)** :
+   - `python .agent/skills/godot-gdscript/scripts/gd_check.py --no-import --project prototypes/ville_3d prototypes/ville_3d/conduite/*.gd`
+   - **Résultat** : `{"ok":true,"checked":5,"errors":[],"error_count":0,"seconds":2.6}` (code `0`).
+2. **Test dédié `T-127` (`conduite/test_conduite.gd`)** :
+   - `& $env:GODOT --headless --path prototypes/ville_3d --script conduite/test_conduite.gd --quit-after 3000`
+   - **Résultat** : **`BILAN CONDUITE 72 réussis / 0 échecs`**, `0 SCRIPT ERROR`, durée `25 s`, code `0`.
+3. **Suites Python et Node (`scripts/verifier-ville.sh`)** :
+   - `python -m unittest discover -s tests -v` : **66/66 réussis** (`0,963 s`), code `0`.
+   - `python -m tools.akwa` : **5 missions validées**, code `0`.
+   - `node --test prototypes/akwa/tests/mission.test.js` : **17/17 réussis** (`575 ms`), code `0`.
+4. **Suite complète Godot 4.8 (`scripts/verifier-ville.sh`, 16/16 scripts, 0 `SCRIPT ERROR`)** :
+   - `verify.gd -- --verify` : **28 réussis / 0 échecs**
+   - `test_pedestrians.gd` : **25 réussis / 0 échecs**
+   - `test_city_conditions.gd` : **11 réussis / 0 échecs**
+   - `test_traffic.gd` (`--quit-after 30000`) : **28 réussis / 0 échecs**
+   - `test_incidents.gd` : **32 réussis / 0 échecs**
+   - `test_encounters.gd -- --verify` : **45 réussis / 0 échecs**
+   - `test_config.gd -- --verify` : **23 réussis / 0 échecs**
+   - `test_weather.gd -- --verify` : **29 réussis / 0 échecs**
+   - `test_rendu.gd -- --verify` : **21 réussis / 0 échecs**
+   - `prototypes/banc_rendu/test_banc.gd` (après `--import --quit` sur `banc_rendu`) : **10 réussis / 0 échecs**
+   - `test_architecture.gd -- --verify` : **21 réussis / 0 échecs**
+   - `test_realisme.gd -- --verify` : **45 réussis / 0 échecs**
+   - `residents/test_residents.gd -- --verify` : **72 réussis / 0 échecs**
+   - `residents/test_tarifs.gd` : **24 réussis / 0 échecs**
+   - `test_atelier.gd -- --verify` : **59 réussis / 0 échecs**
+   - `interface/test_interface.gd` : **34 contrôles / 0 échec**
+
+## Limites et signalements
+
+- **Exécution headless uniquement** : les commandes clavier et manette sont vérifiées par événements réels `InputEventKey`, `InputEventJoypadButton` et `InputEventJoypadMotion` dans `InputMap`, sans test sur manette physique ni mesure GPU interactive (à vérifier lors de `T-104` / `T-228`).
+- **Branchement différé à `T-228`** : `world.gd`, `reglages/registre.gd` et `scripts/verifier-ville.sh` ne sont pas modifiés ici afin de respecter strictement le périmètre réservé de `T-127` (`prototypes/ville_3d/conduite/`).
+- **Signalement bac à sable** : l'outil d'aide `python .agent/skills/godot-core/scripts/api_lookup.py` a retourné `PermissionError: [Errno 13] Permission denied: 'C:\\Users\\kamad\\Dev\\ville-vivante-postes\\_plugins\\cache-godot\\4.8.stable.official.6b1d9928d\\api_index.json'` (cache hors dossier bloqué par le bac à sable), sans contournement et sans impact sur la réalisation ni les tests Godot.
+
+## Prochain pas
+
+1. Relecture indépendante de `T-127` et intégration sur la branche commune.
+2. Réaliser `T-228` (« Brancher la conduite de voiture dans le jeu ») dans `world.gd`, `reglages/registre.gd` et `scripts/verifier-ville.sh` en suivant le guide `prototypes/ville_3d/conduite/README.md`, puis valider le ressenti en jeu sur vraie manette Windows (`T-104`).
+
+## Relecture demandée
+
+Relecture demandée à **chatgpt** (coordination des relectures dans l'issue 10) ou **codex** (domaine QA/intégration Godot).
