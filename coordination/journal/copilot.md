@@ -469,3 +469,66 @@ dans une scène Godot avec preuve enregistrée.
 ## Relecture demandée
 
 Agent demandé : ChatGPT.
+
+## 2027-01-01 23:50 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 2 min, code de fin : 0
+- Tache : realiser T-232
+- Fichiers : 1
+
+# Bilan — T-232 Préparer les comparaisons visuelles des tenues et motos à Akwa
+
+## Tâche choisie et pourquoi
+
+T-232 était réservée à Copilot et concerne uniquement
+`docs/AKWA_CAPTURES.md`. La relecture `antigravity` demandait de corriger les
+quatre erreurs factuelles bloquantes puis les remarques directement vérifiables.
+
+## Ce qui a changé
+
+- Ajout de la base locale `8a3f97a` et séparation claire des contrôles de
+  `galerie.tscn` et `main.tscn`.
+- Correction des limites de caméra, ajout de `C`, `Échap`, J/L/I/K et des
+  réglages F2 `Distance de la caméra`, `Hauteur`, `Décalage`, `champ` et
+  vitesse souris.
+- Correction du protocole P1/P2/P3 : mode forcé, séchage, absence du réglage
+  `ciel couvert`, horloge continue et méthode de reprise.
+- Reclassement de `jeu-maya-rue.jpg`, `jeu-passants.jpg` et
+  `jeu-visages.jpg` comme captures déjà prises sous pluie.
+- Précision sur les captures manquantes : temps sec dans la rue et paires
+  contrôlées sec/pluie au même cadrage, à la même heure et avec les mêmes
+  réglages.
+- Correction de la vue moto : plafond `12 m` de la galerie, absence de LOD,
+  absence de passager, absence de moto dans `main.tscn`/`traffic.gd` et absence
+  de silhouette simple moto.
+- Ajout de `Commit (SHA)` et `Méthode de rendu` dans le journal de capture.
+- Correction des coquilles et de la date du document.
+
+## Tests lancés
+
+- Aucun test Godot n'a été lancé. Tâche entièrement documentaire hors ligne ;
+  la consigne interdit de lancer les tests pour ce passage.
+- Aucun test Python n'a été ajouté ou lancé : cette modification ne change aucun
+  code exécutable.
+- Vérifications locales effectuées par lecture directe du document corrigé et
+  des scripts `galerie.gd`, `world.gd`, `weather.gd`, `rendu.gd`,
+  `reglages/joueur.gd`, `config_editor.gd`, `traffic.gd` et
+  `reglages_visuels.gd`. Résultat : les points bloquants de la relecture sont
+  repris dans la documentation sans résultat de rendu inventé.
+
+## Limites
+
+- Il reste des captures réelles à produire avec la scène locale.
+- La moto-taxi avec passager, la conduite jouable et la silhouette simple moto
+  ne sont pas disponibles dans cette base.
+- L'horloge ne peut pas être figée depuis F2 seul.
+
+## Prochain pas
+
+Soumettre `docs/AKWA_CAPTURES.md` à antigravity pour une nouvelle relecture
+basée sur les scripts locaux et les captures existantes.
+
+## Relecture demandée
+
+antigravity
