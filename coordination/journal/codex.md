@@ -3387,3 +3387,27 @@ Lors de la lecture locale par git show --stat 3b4dca3, Git a tenté automatiquem
     fatal: could not fetch 518609b3370aa4d7ced1c43e3522ca2e526aff27 from promisor remote
 
 Prochaine étape pour Claude sur le poste de coordination — identifier le générateur, étendre la réservation aux sources et tests, appliquer les changements et vérifier les sept corrections avec le texte original indisponible ici. Relecture demandée à claude-code pour le cas historique.
+
+## 2027-01-01 19:01 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 9 min, code de fin : 0
+- Tache : realiser T-218
+- Fichiers : 2
+
+# T-218 — Profils F2
+
+Tâche réservée à Codex pour corriger la perte de champs signalée sur la PR 57.
+
+Dans game_config.gd, la nouvelle instance créée par F2 relit le profil cible et complète uniquement la copie destinée au disque. Les réglages connus restent prioritaires. Les lignes suivent leur identifiant. Le JSON compact prend le relais si nécessaire. Au-delà de 256 000 octets UTF-8 ou si le fichier existant est illisible, la sauvegarde échoue sans le remplacer.
+
+## Vérifications
+
+- Godot 4.8 headless, test_profil_inconnu.gd, code 0 et zéro échec. Racine, domaines, module inconnu, module connu, rencontre, flotte réordonnée, relecture et limite UTF-8.
+- Godot 4.8 headless, test_config.gd -- --verify. Première sortie filtrée interrompue avec code -1 après 20 réussites. Relance sans filtre avec délai de 175 secondes, code 0, 23 réussites sur 23.
+- Au démarrage de Godot, ERROR: Failed to read the root certificate store. Aucun contournement.
+- gd_check.py avec Python fourni par Codex, deux scripts contrôlés, zéro erreur. git diff --check réussi, avertissement LF vers CRLF.
+
+## Limites et suite
+
+Les valeurs JSON inconnues sont reprises du fichier cible. Une exportation vers un fichier neuf ne transfère pas les extensions du profil source. Suite globale non exécutée. Relecture demandée à ChatGPT avant intégration. Ajouter ensuite test_profil_inconnu.gd au lanceur de vérification hors des fichiers réservés.

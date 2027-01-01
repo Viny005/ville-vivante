@@ -10,6 +10,7 @@ const Visuels = preload("res://reglages_visuels.gd")
 const Registre = preload("res://reglages/registre.gd")
 const Vehicules = preload("res://reglages/vehicules.gd")
 const VERSION := 3
+const MAX_BYTES := 256000
 const FILE := "user://ville_vivante_config.json"
 ## Enseignes fictives de la rue, dans l'ordre des lots. Chacune est modifiable.
 const DEFAULT_SIGNS := ["IMMEUBLE K.", "SNACK DU COIN", "SERVICES", "TÉLÉPHONIE", "PAPETERIE", "AUDIO PHOTO", "ATELIER BÉA", "LIBRAIRIE", "CAFÉ", "PRESSING", "BUREAUX", "TOUR BLEUE", "BOULANGERIE", "PIÈCES ET SERVICES", "CHEZ LOUISE", "OPTICIEN", "ALIMENTATION"]
@@ -153,7 +154,7 @@ func apply(candidate: Dictionary) -> bool:
     if not last_error.is_empty():
         return false
     var normalized := defaults()
-    # N'enregistrer que les champs du schéma, pas de champs arbitraires.
+    # Seuls les champs du schéma entrent dans la configuration active.
     normalized.names = candidate.names.map(func(value): return value.strip_edges())
     for key in ["day_minutes","probe_gap","global_gap","speaker_gap"]:
         normalized[key] = int(candidate[key])
@@ -181,25 +182,61 @@ func apply(candidate: Dictionary) -> bool:
 func load_file(path: String = FILE) -> bool:
     if not FileAccess.file_exists(path):
         return true
+    var candidate: Variant = _read_profile(path)
+    return candidate != null and apply(candidate)
+
+func _read_profile(path: String) -> Variant:
     var stream := FileAccess.open(path,FileAccess.READ)
-    if stream==null or stream.get_length()>256000:
+    if stream==null or stream.get_length()>MAX_BYTES:
         last_error = "Fichier de configuration inaccessible ou trop volumineux."
-        return false
+        return null
     var candidate: Variant = JSON.parse_string(stream.get_as_text())
     stream.close()
     if not (candidate is Dictionary):
         last_error = "Fichier de configuration illisible."
-        return false
-    return apply(candidate)
+        return null
+    return candidate
+
+# Les rencontres et les lignes des modules peuvent changer de place.
+# Ne jamais recréer une ligne supprimée ni transférer ses options à une autre.
+func _keep_unknown(output: Variant, previous: Variant) -> void:
+    if output is Dictionary and previous is Dictionary:
+        for key in previous:
+            if not output.has(key):
+                output[key] = previous[key]
+            else:
+                _keep_unknown(output[key], previous[key])
+    elif output is Array and previous is Array:
+        var by_id := {}
+        for row in previous:
+            if row is Dictionary and row.get("id") is String:
+                by_id[row.id] = row
+        for row in output:
+            if row is Dictionary and by_id.has(row.get("id")):
+                _keep_unknown(row, by_id[row.id])
 
 func save_file(path: String = FILE) -> bool:
+    # F2 enregistre depuis une nouvelle instance. Le profil cible est la
+    # seule source des options inconnues, même après réinitialisation de F2.
+    var output := data.duplicate(true)
+    if FileAccess.file_exists(path):
+        var previous: Variant = _read_profile(path)
+        if previous == null:
+            return false
+        _keep_unknown(output, previous)
+    var content := JSON.stringify(output,"  ")
+    if content.to_utf8_buffer().size() > MAX_BYTES:
+        content = JSON.stringify(output)
+        if content.to_utf8_buffer().size() > MAX_BYTES:
+            last_error = "Configuration trop volumineuse ; ancien fichier conservé."
+            return false
     # Ne pas effacer l'ancien fichier si l'écriture ou le remplacement échoue.
     var temporary := path+".tmp"
     var stream := FileAccess.open(temporary,FileAccess.WRITE)
     if stream==null:
         last_error = "Impossible d'écrire la configuration."
         return false
-    stream.store_string(JSON.stringify(data,"  "))
+    stream.store_string(content)
     stream.flush()
     var error := stream.get_error()
     stream.close()
