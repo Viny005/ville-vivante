@@ -2,7 +2,7 @@
 
 Module GDScript dans `prototypes/ville_3d/residents/`, relié à la scène d'Akwa. Il répond à VV-04, VV-05, VV-06, VV-09, VV-11 et VV-14. Ce guide s'adresse à la personne ou à l'assistant qui poursuit l'intégration.
 
-**État réel.** La logique est testée dans Godot 4.8 sans affichage. Les corps visibles sont ceux de `player.gd`, habillés des modèles détaillés. Seules les poses « téléphone » et « discuter » ont leur animation. Les autres animations et la sauvegarde depuis la scène ne sont pas livrées. Les agents de patrouille gardent une silhouette simple : il n'existe pas encore de modèle détaillé pour eux.
+**État réel.** La logique est testée dans Godot 4.8 sans affichage. Les corps visibles sont ceux de `player.gd`, habillés des modèles détaillés. Seules les poses « téléphone » et « discuter » ont leur animation. Les autres animations et la sauvegarde depuis la scène ne sont pas livrées. Les agents de patrouille portent la tenue fictive de la « Garde urbaine » (`docs/PERSONNAGES_ET_VEHICULES.md`).
 
 ## Fichiers
 
@@ -110,7 +110,7 @@ Maya, Idriss et Nadia (indices 0, 1, 2) ont chacun leurs souvenirs chez les habi
 
 ## Corps et animations
 
-1. `street_cast.gd` choisit le modèle dans `modele_pour()` selon `corps`, `age`, `niveau`. Un mineur n'a jamais un modèle d'adulte : seul l'écolier de 13 ans ou moins a un modèle, les autres gardent la silhouette simple.
+1. `street_cast.gd` choisit le modèle dans `modele_pour()` selon `corps`, `age`, `niveau`. Un mineur n'a jamais un modèle d'adulte : enfants et adolescents, filles et garçons, ont leurs propres modèles, à une taille réduite pour les plus jeunes.
 2. Ajouter une animation : l'inscrire dans `GESTES` de `street_cast.gd`, qui relie une pose à une animation du modèle. `data/activities.json` et `data/social.json` donnent la liste des noms attendus.
 3. Garder `drive()`, `condition`, `figure` et `identity`, utilisés par la circulation et le HUD.
 4. Remplacer `anchor()` par des `Marker3D` nommés d'après le lieu, puis `_step()` par un `NavigationAgent3D` quand la carte aura un maillage de navigation.

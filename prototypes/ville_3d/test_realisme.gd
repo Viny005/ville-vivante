@@ -28,7 +28,7 @@ func frames(count: int) -> void:
         await physics_frame
 
 func run() -> void:
-    for modele: String in Visuels.ADULTES.keys()+["junior_ecolier"]:
+    for modele: String in Visuels.ADULTES.keys()+Visuels.AGENTS.keys()+Visuels.HABITANTS.keys():
         var essai: Node3D = Personnage.new()
         root.add_child(essai)
         var complet: bool = Personnage.disponible(modele) and essai.installer(modele)
@@ -37,6 +37,10 @@ func run() -> void:
                 complet = complet and essai.lecteur.has_animation(nom)
             complet = complet and essai._visages.size()>=3 and essai.squelette.find_bone("hand_r")>=0 and essai.bras_telephone._poses.size()>=15
         check(complet,"modèle humain complet : "+modele)
+        if modele in Visuels.AGENTS:
+            var pieces := ["insigne","cocarde","matricule","ecusson_l","ecusson_r","casquette","ceinturon"].filter(func(nom):
+                return essai.squelette.find_children("*_"+{"casquette":"calotte"}.get(nom,nom)+"*","MeshInstance3D",true,false).is_empty())
+            check(pieces.is_empty(),"uniforme et insigne fictifs complets : "+modele)
         essai.free()
     test_vehicules()
     test_reglages()
@@ -160,6 +164,151 @@ func test_monde() -> void:
     var voiture = world.traffic.vehicles[1]
     check(is_equal_approx(world.traffic.reglages.flotte[1].vitesse,36.0) and voiture.plate_labels[0].text=="VV 777","vitesse et plaque modifiées depuis l'atelier")
     check(voiture.realiste!=null and world.traffic.vehicles.size()==world.traffic.reglages.flotte.size(),"nouvelle flotte habillée avec les modèles détaillés")
+    # Matières détaillées : posées sur chaque personnage, dosées et coupées depuis F2.
+    var Matieres = preload("res://apparence/matieres.gd")
+    var apparence: Dictionary = Matieres.Reglages.defaults()
+    var portees := func(corps: Node3D) -> Dictionary:
+        var vues := {}
+        for maille: MeshInstance3D in corps.find_children("*","MeshInstance3D",true,false):
+            for i in maille.get_surface_override_material_count():
+                var m := maille.get_surface_override_material(i) as ShaderMaterial
+                if m!=null:
+                    vues[m.shader] = m
+        return vues
+    maya = world.characters[0]
+    maya.habiller("maya")
+    var vues: Dictionary = portees.call(maya.realiste)
+    check([Matieres.PEAU,Matieres.OEIL,Matieres.CHEVEUX,Matieres.TISSU].all(func(s): return vues.has(s)),"peau, yeux, sourcils et tissu détaillés")
+    var Cast = preload("res://residents/street_cast.gd")
+    var qui := func(corps: String, age: int) -> String: return Cast.modele_pour({"id":1,"corps":corps,"age":age,"niveau":1,"mineur":age<18})
+    check([qui.call("f",10),qui.call("h",10),qui.call("f",16),qui.call("h",16),qui.call("f",70)]==["mireille_ecoliere","junior_ecolier","lyceenne_aicha","lyceen_boris","mami_rose"],"un modèle de son âge pour chaque habitant")
+    var jumeaux: Array = []
+    for i in 3:
+        var p: Node3D = preload("res://personnage_realiste.gd").new()
+        world.add_child(p)
+        p.installer("lyceen_boris" if i==2 else "passant_joel")
+        p.varier(5+i)
+        jumeaux.append(p)
+    var vu := func(p: Node3D, quoi: StringName) -> float: return p.squelette.find_children("*","MeshInstance3D",true,false)[0].get_instance_shader_parameter(quoi)
+    check(vu.call(jumeaux[0],&"virage")!=vu.call(jumeaux[1],&"virage") and jumeaux[0].scale!=jumeaux[1].scale,"deux habitants du même modèle se distinguent")
+    check([vu.call(jumeaux[2],&"virage"),vu.call(jumeaux[2],&"passe"),vu.call(jumeaux[2],&"clarte")]==[0.0,0.0,1.0],"l'uniforme scolaire garde ses couleurs")
+    check([13,14].map(func(a): return qui.call("f",a))==["mireille_ecoliere","lyceenne_aicha"] and [61,62].map(func(a): return qui.call("f",a))==["ngo_vendeuse","mami_rose"],"âges limites entre deux modèles")
+    # Par le vrai chemin : deux habitants incarnés dans la rue, puis un enfant.
+    var rue = world.residents
+    rue.habiller(true)
+    var choisis: Array = []
+    var petit := -1
+    for id in rue.sim.size():
+        var r: Dictionary = rue.sim.resident(id)
+        if not r.mineur and choisis.size()<2 and (choisis.is_empty() or Cast.modele_pour(r)==Cast.modele_pour(rue.sim.resident(choisis[0]))):
+            choisis.append(id)
+        elif r.mineur and int(r.age)<=8 and petit<0:
+            petit = id
+    var corps: Array = []
+    for id in choisis+[petit]:
+        if not rue.cast.has(id):
+            var etat: Dictionary = rue.sim.state_at(id,world.game_minute())
+            etat.merge({"id":id,"activite":"trajet","pose":"aucune","dehors":true,"lieu":"akwa/rue/1","avec":[],"raison":""},true)
+            rue._present[id] = etat
+            rue._embody(id,true)
+        corps.append(rue.cast[id].body)
+    check(vu.call(corps[0].realiste,&"virage")!=vu.call(corps[1].realiste,&"virage") and vu.call(corps[0].realiste,&"carnation")!=vu.call(corps[1].realiste,&"carnation") and corps[0].realiste.scale!=corps[1].realiste.scale,"deux habitants de la rue, même modèle, apparences différentes")
+    check(corps[2].realiste.scale.y<.95,"un jeune enfant est plus petit que le modèle de son âge")
+    var cadences: Array = []
+    for echelle in [1.0,.8]:
+        jumeaux[0].scale = Vector3.ONE*echelle
+        jumeaux[0].suivre(1.05,&"",false,false,false)
+        cadences.append(jumeaux[0].lecteur.speed_scale)
+    check(is_equal_approx(cadences[1],cadences[0]/.8),"une personne plus petite fait des pas plus rapides")
+    jumeaux[0].varier(5)
+    var pareils: Dictionary = Matieres.Reglages.defaults()
+    pareils.variete = 0.0
+    Matieres.regler(pareils,world.get_tree())
+    check(vu.call(corps[0].realiste,&"virage")==0.0 and vu.call(corps[0].realiste,&"carnation")==1.0 and corps[0].realiste.scale.is_equal_approx(Vector3.ONE*corps[0].stature),"différences coupées aussitôt depuis les réglages")
+    Matieres.regler(Matieres.Reglages.defaults(),world.get_tree())
+    check(vu.call(corps[0].realiste,&"virage")!=0.0,"différences remises aussitôt")
+    # Deux amis qui se croisent se parlent l'un à l'autre, et pas au passant voisin.
+    corps[1].position = corps[0].position+Vector3(0,0,1.4)
+    for i in 2:
+        rue._react(choisis[i],"discuter",9.0,corps[1-i].global_position)
+        rue.cast[choisis[i]].ami = choisis[1-i]
+    for _k in 2:
+        for i in 2:
+            corps[i].montrer_detail(true)
+            rue._drive(choisis[i],1.0/60.0,Vector3.INF)
+    check(corps[0].interlocuteur==corps[1] and corps[0].realiste.partenaire==corps[1].realiste and corps[0].realiste.a_la_parole()!=corps[1].realiste.a_la_parole(),"deux amis croisés dans la rue se répondent")
+    var bouches: Array = [jumeaux[0],jumeaux[1]]
+    bouches[1].position = Vector3(1.2,0,0)
+    var instants := range(0,44).map(func(i): return i*.5)   # 22 s, soit quatre tours
+    var parole := func() -> Array: return instants.map(func(t): return [bouches[0].a_la_parole(t),bouches[1].a_la_parole(t)])
+    for i in 2:
+        bouches[i].partenaire = bouches[1-i]
+        bouches[i].suivre(0.0,&"Conversation",false,false,false)
+        # Un tiers plus proche attire le regard : les rôles n'en dépendent pas.
+        bouches[i].regarder(Vector3(.3+i,1.6,.4))
+    var roles: Array = parole.call()
+    check(roles.all(func(r): return r[0]!=r[1]) and [true,false] in roles and [false,true] in roles,"chacun parle à son tour, même quand un tiers est plus proche")
+    for i in 2:
+        bouches[i].suivre(0.0,&"Conversation",false,false,false)
+    var muet: Node3D = bouches[0] if not bouches[0].a_la_parole() else bouches[1]
+    check(muet._demande==&"Repos" and muet._ecoute>0.0 and bouches.filter(func(b): return b._demande==&"Conversation").size()==1,"celui qui écoute repose ses mains et réagit")
+    bouches[1].suivre(0.0,&"Repos",false,false,false)
+    check(parole.call().all(func(r): return r[0]),"face à quelqu'un qui ne converse pas, la personne garde la parole")
+    bouches[0].suivre(0.0,&"Repos",false,false,true)
+    bouches[0].regarder(Vector3(9,1,9))
+    check(bouches[0].regard.cible.distance_to(bouches[0].global_position)<2.0,"téléphone en main, le regard descend vers l'écran")
+    bouches[0].suivre(0.0,&"Repos",false,true,true)
+    bouches[0].regarder(Vector3(9,1,9))
+    check(bouches[0].regard.cible==Vector3(9,1,9),"en attente de secours, le regard quitte l'écran")
+    for p in jumeaux:
+        p.free()
+    var barbu: Node3D = preload("res://personnage_realiste.gd").new()
+    world.add_child(barbu)
+    barbu.installer("idriss")
+    var bornes := func() -> Array:
+        var pres := barbu.find_children("*_barbe","MeshInstance3D",true,false)
+        var loin := barbu.find_children("*_barbe_loin","MeshInstance3D",true,false)
+        return [pres[0].visibility_range_end,loin[0].visibility_range_begin] if pres.size()==1 and loin.size()==1 else []
+    check(bornes.call()==[8.0,8.0],"de loin, une barbe allégée remplace la barbe complète")
+    apparence.distance_details = 12.0
+    Matieres.regler(apparence,world.get_tree())
+    check(bornes.call()==[12.0,12.0],"distance des détails réglable dans F2")
+    barbu.free()
+    apparence.grain_peau = 1.5
+    Matieres.regler(apparence,world.get_tree())
+    check(is_equal_approx(vues[Matieres.PEAU].get_shader_parameter("grain"),1.5),"grain de peau réglable")
+    # Chaque matière reçoit ses images et chaque réglage arrive par le vrai chemin de F2.
+    var images := {Matieres.PEAU:["couleur","relief","orm","pores"],Matieres.OEIL:["couleur"],Matieres.CHEVEUX:["couleur"],Matieres.TISSU:["couleur","relief","trame"]}
+    for shader: Shader in images:
+        check(images[shader].all(func(i): return vues[shader].get_shader_parameter(i) is Texture2D),"%s : toutes les images transmises" % shader.resource_path.get_file())
+    var cornee: ShaderMaterial = vues[Matieres.OEIL].next_pass
+    check(cornee!=null and cornee.shader==Matieres.CORNEE and cornee.get_shader_parameter("couleur") is Texture2D,"cornée posée sur l'œil")
+    var f2 := func(voulu: Dictionary) -> void:
+        var profil: Dictionary = world.configuration.data.duplicate(true)
+        profil.visuals.people = true
+        profil.modules.apparence.merge(voulu,true)
+        world.apply_configuration(profil)
+    var lus := func() -> Array:
+        return [vues[Matieres.PEAU].get_shader_parameter("grain"),vues[Matieres.PEAU].get_shader_parameter("brillance"),vues[Matieres.OEIL].get_shader_parameter("eclat"),
+            cornee.get_shader_parameter("eclat"),vues[Matieres.CHEVEUX].get_shader_parameter("eclat"),vues[Matieres.TISSU].get_shader_parameter("grain")]
+    f2.call({"grain_peau":.3,"brillance_peau":.4,"eclat_yeux":.5,"eclat_cheveux":.6,"grain_tissu":.7,"distance_details":17.0})
+    var attendus := [.3,.4,.5,.5,.6,.7]
+    check(range(6).all(func(i): return is_equal_approx(lus.call()[i],attendus[i])),"les cinq dosages de F2 arrivent aux matières, cornée comprise")
+    for piece in ["_teeth_base","_tongue01","_eyelashes"]:
+        var mailles: Array = maya.realiste.find_children("*"+piece+"*","MeshInstance3D",true,false)
+        check(not mailles.is_empty() and mailles.all(func(m): return is_equal_approx(m.visibility_range_end,17.0)),"%s : invisible au-delà de la distance choisie dans F2" % piece)
+    f2.call({"actif":false})
+    check(portees.call(maya.realiste).is_empty(),"matières détaillées coupées depuis F2")
+    f2.call(Matieres.Reglages.defaults())
+    check(portees.call(maya.realiste).size()==vues.size(),"matières détaillées remises depuis F2")
+    var afro := StandardMaterial3D.new()
+    afro.resource_name = "essai_afro_cheveux"
+    check(Matieres._pour(afro)==null,"les coques des cheveux crépus gardent leur matière d'origine")
+    apparence.actif = false
+    Matieres.regler(apparence,world.get_tree())
+    check(portees.call(maya.realiste).is_empty(),"matières d'origine rendues quand l'option est coupée")
+    Matieres.regler(Matieres.Reglages.defaults(),world.get_tree())
+    check(portees.call(maya.realiste).size()==vues.size(),"matières détaillées remises")
     # « Conducteurs visibles » : le client de la moto-taxi suit l'option, dans les deux sens.
     var visuels: Dictionary = world.configuration.data.visuals.duplicate(true)
     var moto = world.traffic.vehicles.filter(func(v): return v.genre=="moto_taxi" and v.direction>0)[0]

@@ -3,6 +3,7 @@ extends Node3D
 ## Une ronde passe, puis s'en va : le joueur peut toujours se faire oublier.
 ## Être reconnu suspend le retour au calme sans jamais l'annuler.
 const Person = preload("res://player.gd")
+const Realiste = preload("res://personnage_realiste.gd")
 const Settings = preload("res://reglages/patrouilles.gd")
 const Standing = preload("res://residents/standing.gd")
 const EDGE := 79.0
@@ -13,6 +14,9 @@ const TALK := 2.6               # distance d'un contrôle
 const GREET_DISTANCE := 2.2     # même portée que les passants et les habitants
 const ESCAPE := 8.0
 const LOST_SECONDS := 5.0
+## Tenue fictive de la « Garde urbaine », voir docs/PERSONNAGES_ET_VEHICULES.md.
+const MODELES := ["patrouille_femme", "patrouille_homme"]
+const EQUIPES := {"mixte":MODELES, "femmes":["patrouille_femme"], "hommes":["patrouille_homme"]}
 
 var settings: Dictionary = Settings.defaults()
 var agents: Array[Dictionary] = []   # {"body","sens","vu","etat","reste","perdu","poste"}
@@ -23,6 +27,11 @@ var _line_left := 0.0
 var _minute := -1
 var _respite := {}                   # protagoniste -> minute de fin du répit
 var _spawn_wait := 0.0
+var detaille := true
+var _arrives := 0
+## Modèles gardés en mémoire : sans cela, chaque ronde qui arrive dans une rue
+## sans agent recharge 11 Mo en plein jeu et fige l'image.
+var _modeles: Array[PackedScene] = []
 
 func in_round(minute: int) -> bool:
     return posmod(minute, int(settings.ronde_intervalle)) < int(settings.ronde_duree)
@@ -110,8 +119,8 @@ func _assign_post(fixed: bool) -> void:
 
 func _enter(player_at: Vector3) -> void:
     var body: CharacterBody3D = Person.new()
-    # Tenue sombre fictive, sans insigne ni nom de service réel.
-    body.configure("Agent", Color("#1f2b3d"), Color("#1a222e"), Color("#5d3928"))
+    # Silhouette simple, montrée au loin ; le modèle détaillé porte la même tenue fictive.
+    body.configure("Agent", Color("#416468"), Color("#2b2f36"), Color("#5d3928"))
     add_child(body)
     var side := 1.0 if agents.size()%2 == 0 else -1.0
     var from := -EDGE if player_at.z > 0.0 else EDGE
@@ -130,14 +139,57 @@ func _enter(player_at: Vector3) -> void:
     peak.mesh = brim
     peak.position = Vector3(0, -.03, -.115)
     var paint := StandardMaterial3D.new()
-    paint.albedo_color = Color("#151d29")
+    paint.albedo_color = Color("#273f46")
     cap.material_override = paint
     peak.material_override = paint
     cap.add_child(peak)
     cap.position = Vector3(0, .205, .004)
     body.head.add_child(cap)
+    body.set_meta("tenue", _tenue_suivante())
+    if detaille:
+        body.habiller(body.get_meta("tenue"))
     people.append(body)
     agents.append({"body":body, "sens":-signf(from), "vu":0.0, "etat":"ronde", "reste":0.0, "perdu":0.0, "poste":false, "bloque":0.0})
+
+func _tenues() -> Array:
+    return EQUIPES.get(settings.get("equipe", "mixte"), MODELES)
+
+func _tenue_suivante() -> String:
+    var tenues := _tenues()
+    _arrives += 1
+    return tenues[(_arrives-1)%tenues.size()]
+
+## Réglages F2. Les agents déjà dans la rue suivent aussi l'équipe choisie, à leur
+## poste : une ronde d'au moins deux agents montre toutes les tenues de l'équipe.
+func regler(nouveaux: Dictionary) -> void:
+    settings = nouveaux
+    var tenues := _tenues()
+    for body in people:
+        if not body.get_meta("tenue") in tenues:
+            _changer(body, _tenue_suivante())
+    var portees := people.map(func(b): return b.get_meta("tenue"))
+    for tenue: String in tenues:
+        if tenue in portees or people.size() < tenues.size():
+            continue
+        # Une tenue manque : la donner à un agent sur deux.
+        for i in range(1, people.size(), 2):
+            _changer(people[i], tenue)
+
+func _changer(body: CharacterBody3D, tenue: String) -> void:
+    body.set_meta("tenue", tenue)
+    if detaille:
+        body.habiller(tenue)
+
+func habiller(oui: bool) -> void:
+    detaille = oui
+    if not oui:
+        _modeles.clear()
+    elif _modeles.is_empty():
+        for nom: String in MODELES:
+            if Realiste.disponible(nom):
+                _modeles.append(load(Realiste.DOSSIER % nom))
+    for body in people:
+        body.habiller(body.get_meta("tenue") if oui else "")
 
 func _leave(agent: Dictionary) -> void:
     people.erase(agent.body)
@@ -234,6 +286,7 @@ func _drive(agent: Dictionary, delta: float, player: CharacterBody3D, standing: 
     if agent.bloque > .8:
         step = Vector2(_side(body)*WALK_X-body.position.x, signf(step.y)).limit_length(1.0)
     body.drive(step*pace, 0.0, agent.etat == "poursuite", delta, false)
+    body.geste_continu = &"Conversation" if step == Vector2.ZERO and agent.etat == "controle" else &"Repos"
     if step == Vector2.ZERO:
         if agent.etat != "ronde":
             body.direction = atan2(-(at.x-body.position.x), -(at.z-body.position.z))
