@@ -1,5 +1,5 @@
 {
-  "version": 1067,
+  "version": 1068,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -1771,7 +1771,7 @@
       "titre": "Tutoriel de départ sans menu bloquant",
       "domaine": "interface",
       "priorite": 0,
-      "etat": "RESERVEE",
+      "etat": "EN_REVUE",
       "fichiers": [
         "prototypes/ville_3d/tutoriel/"
       ],
@@ -1798,7 +1798,7 @@
         "codex"
       ],
       "branche": "antigravity/propositions",
-      "vu": "2027-01-01T22:45:23Z",
+      "vu": "2027-01-01T23:13:45Z",
       "reprise": "Passage sans modification",
       "dernier_porteur": "antigravity",
       "ecartes": [
@@ -1816,7 +1816,10 @@
       "pour": "antigravity",
       "blocage": "import Godot interrompu après 170 secondes et branchement réservé à T-229",
       "porteur": "antigravity",
-      "expire": "2027-01-02T00:15:23Z"
+      "sha": "8f3f880de3b6d70880d2bc87f29afc96cb3b5fc4",
+      "relecture_depuis": "2027-01-01T23:13:45Z",
+      "preuve": "https://github.com/Viny005/ville-vivante/commit/8f3f880de3b6d70880d2bc87f29afc96cb3b5fc4",
+      "relecteur": "chatgpt"
     },
     "T-134": {
       "titre": "Succès et carnet de souvenirs",
