@@ -110,7 +110,7 @@ def make(arm,fem=0):
     gait(r,'Marche_1m05',1.05,1.14,.62,.055,.011,2,19,14,4,.022,fem=fem)
     gait(r,'Marche_1m40',1.40,1.02,.61,.06,.015,3,25,17,5,.03,fem=fem)
     gait(r,'Trot_3m20',3.2,.74,.37,.20,.030,8,34,75,8,.055,fem=fem*.4,toe=30)
-    gait(r,'Course_5m60',5.6,.62,.26,.34,.036,13,52,88,11,.07,fem=fem*.3,toe=34)
+    gait(r,'Course_5m60',5.6,.62,.26,.34,.036,13,36,82,11,.07,fem=fem*.3,toe=34)
     gait(r,'Marche_blesse',.55,1.35,.70,.03,.010,8,8,20,2,.035,limp=1)
     # Charge portée sur la tête : buste droit, tête immobile, une main la tient
     ht=r.H('head').z

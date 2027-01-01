@@ -2,7 +2,7 @@
 
 Module GDScript dans `prototypes/ville_3d/residents/`, relié à la scène d'Akwa. Il répond à VV-04, VV-05, VV-06, VV-09, VV-11 et VV-14. Ce guide s'adresse à la personne ou à l'assistant qui poursuit l'intégration.
 
-**État réel.** La logique est testée dans Godot 4.8 sans affichage. Les corps visibles sont ceux de `player.gd`, habillés des modèles détaillés. Seules les poses « téléphone » et « discuter » ont leur animation. Les autres animations et la sauvegarde depuis la scène ne sont pas livrées. Les agents de patrouille gardent une silhouette simple : il n'existe pas encore de modèle détaillé pour eux.
+**État réel.** La logique est testée dans Godot 4.8 sans affichage. Les corps visibles sont ceux de `player.gd`, habillés des modèles détaillés. Seules les poses « téléphone » et « discuter » ont leur animation. Les autres animations et la sauvegarde depuis la scène ne sont pas livrées. Les agents de patrouille portent la tenue fictive de la « Garde urbaine » (`docs/PERSONNAGES_ET_VEHICULES.md`).
 
 ## Fichiers
 
