@@ -1,5 +1,5 @@
 {
-  "version": 1039,
+  "version": 1040,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -2458,7 +2458,7 @@
       "titre": "Séparer les réglages graphiques du nœud de rendu",
       "domaine": "rendu",
       "priorite": 2,
-      "etat": "RESERVEE",
+      "etat": "PRETE",
       "fichiers": [
         "prototypes/ville_3d/reglages/graphismes.gd",
         "prototypes/ville_3d/game_config.gd",
@@ -2470,9 +2470,10 @@
       "criteres": "game_config.gd ne charge plus rendu.gd, réglages F2 inchangés, anciens profils relus, suite Godot 4.8 réussie",
       "issue": null,
       "propose_par": "claude-fabrice",
-      "generation": 1,
+      "generation": 2,
       "ecartes": [
-        "claude-fabrice"
+        "claude-fabrice",
+        "codex"
       ],
       "transferts": [
         {
@@ -2486,12 +2487,11 @@
       "contributeurs": [
         "codex"
       ],
-      "porteur": "codex",
       "branche": "codex/qualite-integration",
-      "expire": "2026-12-31T01:23:29Z",
       "vu": "2026-12-30T23:53:29Z",
-      "a_confirmer": "2026-12-31T15:39:24Z",
-      "demande_publiee": "2026-12-31T15:39:24Z"
+      "blocage": "echec de relecture du profil et delai Godot de 175 s en mode --verify",
+      "reprise": "rien de commence",
+      "dernier_porteur": "codex"
     },
     "T-152": {
       "titre": "Façades, boutiques et arbres d'Akwa",
