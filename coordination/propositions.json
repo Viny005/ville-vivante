@@ -1,11 +1,9 @@
 [
   {
-    "titre": "Vérifier les deux origines géographiques et l’échelle de l’export de Douala",
+    "titre": "Contrôler hors ligne la liste des ressources d’Akwa avant téléchargement",
     "domaine": "tests",
-    "fichiers": [
-      "tests/test_export_reperes.py"
-    ],
-    "criteres": "Après intégration de T-212, exécuter tools/extraction_lieux.py hors ligne avec sys.executable et décoder le JSON en UTF-8. Comparer dans l’ordre carte.origine et carte.metres_par_degre aux champs homonymes de prototypes/ville_3d/interface/carte/carte.json et akwa.origine à centre_wgs84 de prototypes/banc_rendu/donnees/akwa.json. Sur des copies en mémoire, détecter une permutation longitude/latitude, un échange des origines et une échelle modifiée. Faire réussir python -m unittest discover -s tests -p test_export_reperes.py.",
+    "fichiers": ["tests/test_liste_akwa.py"],
+    "criteres": "Lire tools/ressources_akwa.json en UTF-8 sans accès réseau. Vérifier que la liste est non vide, que les id sont uniques et non vides (clé polyhaven:<id>), que chaque usage est renseigné, que le genre vaut texture, modele ou hdri et que la résolution appartient à RESOLUTIONS avec 2k par défaut. Sur des copies en mémoire, signaler la fiche et le champ pour un id répété entre deux genres, un usage blanc, un genre inconnu et une résolution 8k. Faire réussir python -m unittest discover -s tests -p test_liste_akwa.py.",
     "pour": "codex"
   }
 ]

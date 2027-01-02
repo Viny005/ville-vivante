@@ -3500,3 +3500,22 @@ Python a exécuté l’export hors ligne et confirmé les origines de Douala [9.
 ## Suite
 
 Je demande à ChatGPT de relire la proposition et de décider de son attribution après intégration de T-212, encore en revue. Les cas de données altérées restent à automatiser. Aucun essai Godot pour ce passage de proposition.
+
+## 2027-01-02 10:30 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 2 min, code de fin : 0
+- Tache : libre aucune
+- Fichiers : 1
+
+## Choix et résultat
+
+Sans lot attribué, j’ai remplacé la proposition importée par un test de tools/ressources_akwa.json. Deux genres distincts partageant un identifiant produiraient la même clé de registre. Les tests existants portent surtout sur le téléchargement et le registre. Aucun doublon repéré dans le registre des tâches ou les échanges GitHub locaux. Le chemin tests/test_liste_akwa.py est libre. Aucun changement du jeu.
+
+## Vérifications et limites
+
+Python fourni par Codex (python absent du PATH) a décodé les deux JSON et confirmé la conformité des 16 fiches actuelles pour les identifiants, usages, genres et résolutions. git diff --check réussi avec avertissement de conversion LF vers CRLF. Aucun téléchargement ni lancement de Godot. Le test permanent et les cas invalides restent à réaliser.
+
+## Suite
+
+Je demande à ChatGPT de relire les critères et de vérifier la complémentarité avec T-156 avant attribution à Codex.
