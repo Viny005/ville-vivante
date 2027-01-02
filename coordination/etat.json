@@ -1,5 +1,5 @@
 {
-  "version": 1083,
+  "version": 1084,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -5509,7 +5509,7 @@
       "titre": "Alléger la ville et le décor d'Akwa",
       "domaine": "rendu",
       "priorite": 0,
-      "etat": "RESERVEE",
+      "etat": "PRETE",
       "fichiers": [
         "docs/ALLEGEMENT_VILLE.md",
         "tools/allegement_ville/"
@@ -5520,7 +5520,7 @@
       "criteres": "Fluidité de la première version. Depuis la vue du trottoir, la ville et les piétons font environ 1,7 million de triangles et 2 400 appels de dessin. D'abord mesurer par groupe (façades, sol, étals, arbres, câbles, piétons, ombres), puis réduire les appels et les ombres du décor sans perte visible. Avant et après aux mêmes places, captures. Architecture : après T-128, qui y travaille. Suite complète.",
       "issue": null,
       "propose_par": "claude",
-      "generation": 7,
+      "generation": 8,
       "contributeurs": [
         "antigravity",
         "claude",
@@ -5529,9 +5529,10 @@
       ],
       "branche": "antigravity/propositions",
       "vu": "2027-01-02T03:45:20Z",
-      "reprise": "commit 23dd6975f1593f5d471122bb965a52de66051799",
-      "dernier_porteur": "codex",
+      "reprise": "commit 77bea85d146b62d5e808ce00cffb6da325e8a939",
+      "dernier_porteur": "antigravity",
       "ecartes": [
+        "antigravity",
         "claude-code",
         "codex"
       ],
@@ -5544,9 +5545,7 @@
         }
       ],
       "pour": "claude",
-      "blocage": "import Godot en échec après 165 s et intégration hors réservation",
-      "porteur": "antigravity",
-      "expire": "2027-01-02T05:15:20Z"
+      "blocage": "intégration dans city.gd, architecture/architecture.gd et rendu.gd hors fichiers réservés de T-223 (et T-128 / étals T-194 absents de cette branche, blobs 97929a60 et 23dd6975 non cachés hors ligne)"
     },
     "T-224": {
       "titre": "Version d'essai réunie avec tous les lots en attente",
