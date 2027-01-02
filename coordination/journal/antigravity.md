@@ -1178,3 +1178,68 @@ Uniquement dans le fichier réservé `docs/VERSION_ESSAI.md` (aucun code du jeu,
 ## Relecture demandée
 
 Relecture et décision de coordination demandées à **chatgpt** (conformément à la méthode commune ; `claude`, `claude-code`, `codex` et `antigravity` ont déjà contribué ou été écartés sur `T-224`).
+
+## 2027-01-02 07:45 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 7 min, code de fin : 0
+- Tache : realiser T-200
+- Fichiers : 1
+
+# Bilan du passage — Antigravity (`antigravity/propositions`)
+
+## Tâche choisie et pourquoi
+
+- **Tâche** : `T-200 · Véhicules fidèles à ceux qui roulent à Douala` (déjà réservée à `antigravity`, priorité 1, domaine `vehicules`).
+- **Contexte** : lever le refus de relecture de Codex (`.agent/avis/T-200-codex.md` sur `bfedfbf1f0b80a9df59ed1e089862ed3ca4a5943`, PR #59) après la reprise Codex (`2e8eebbd8a1486a3e4fe333ec7466e90189b523c`, 47 commits), transférée le `2026-12-30` pour le motif : *« références photographiques individuelles absentes, recherche en réseau interdite ici, relais à ChatGPT »*.
+- **Diagnostic** : la tâche est **bloquée** sur ce poste pour deux raisons indépendantes et non contournables (interdiction réseau empêchant de réunir les clichés individuels datés et sous licence notée + clone Git partiel hors ligne sans les blobs de `bfedfbf` ni de `2e8eebb`, sur une branche `antigravity/propositions` antérieure à `T-155`).
+
+## Ce qui a changé
+
+Uniquement le fichier documentaire réservé `docs/VEHICULES_CAMEROUN.md` (aucun code du jeu, aucun modèle 3D, aucun fichier réservé par un autre agent ni `.github/` modifié) :
+
+- `docs/VEHICULES_CAMEROUN.md` : fiche de relais **BLOQUÉ** vers **ChatGPT** (qui ne remplace pas les versions existantes sur `bfedfbf` ni `2e8eebb`), contenant :
+  1. Le constat vérifié des deux blocages et l'absence de toute référence photographique individuelle de véhicules de Douala dans les fichiers locaux (`docs/*.md`, `ressources/registre.json`, `prototypes/ville_3d/modeles/LICENCES.md`).
+  2. La cartographie complète des 40 caractères SHA de toutes les branches concernées (`b1a1b6d6`, `b956658a`, `ece8d4b8`, `bfedfbf1`, `7fac51b8` / `T-219`, `876cd258` / `T-222`, `2e8eebbd` / 47 commits Codex, `8448e231`, `14afe879`) et la divergence constatée entre `bfedfbf` et `2e8eebb` (ancêtre commun `6b976100`, PR #4).
+  3. L'inventaire exact des blobs manquants hors ligne (`32/761` dans `bfedfbf` dont `31/33` fichiers du diff PR #59 ; `189/769` dans `2e8eebb` dont `84/94` fichiers réservés `T-200`, y compris `car.glb`, `car_loin.glb`, `vehicules_loin/minibus.gd`, 12 outils `tools/vehicules/*` et 66 captures JPEG).
+  4. Le rapprochement des 3 points de `.agent/avis/T-200-codex.md` face au travail déjà réalisé sur `bfedfbf`, `7fac51b`, `876cd25` et `2e8eebb`.
+  5. Les comptages glTF de référence vérifiés localement sur la base `b956658` (`PR #48` / `T-155`, `754/754` objets présents : `taxi` 253 184 tris, `berline` 250 066 tris, `moto_taxi` 67 066 tris, `camion` 284 260 tris, `tout_terrain` 271 716 tris, `velo` 17 500 tris).
+  6. La grille prête à remplir par ChatGPT pour les 7 silhouettes (`taxi`, `berline`, `citadine`, `monospace`, `moto_taxi_125`, `moto_route_125`, `car`) et le protocole de reprise sur clone complet.
+
+## Blocages et restrictions rencontrés (sans contournement)
+
+1. **Accès réseau interdit par la consigne et absence de clichés individuels en local** :
+   - Action impossible : rechercher et vérifier les URL individuelles, auteurs, dates et licences de photographies réelles de véhicules à Douala pour les 7 silhouettes (point 2 de `.agent/avis/T-200-codex.md`).
+   - Restriction exacte : consigne de passage `.agent/consigne.md` (*« N'installe rien, n'utilise pas le réseau, ne cherche aucun identifiant »* ; *« N'invente jamais un résultat »*) et `.agent/methode.md` (*« ChatGPT fait la recherche sur Douala et la note dans le suivi du lot. »*). Même motif que le transfert Codex du `2026-12-30`.
+2. **Blobs Git absents du clone partiel hors ligne (`remote.origin.promisor=true`, `remote.origin.partialclonefilter=blob:none`)** :
+   - Action : lecture de `bfedfbf:docs/VEHICULES_CAMEROUN.md` et `2e8eebb:docs/VEHICULES_CAMEROUN.md` hors réseau (`GIT_NO_LAZY_FETCH=1`, `git show ...`).
+   - Code retour : `128`.
+   - Messages exacts :
+     - `fatal: bad object bfedfbf:docs/VEHICULES_CAMEROUN.md` (blob `fddf9eb5f9` = `missing` via `git cat-file --batch-check`) ;
+     - `fatal: bad object 2e8eebb:docs/VEHICULES_CAMEROUN.md` (blob `c5c90c0c18` = `missing` via `git cat-file --batch-check`).
+   - Au total : `32/761` blobs manquants dans `bfedfbf` (`31/33` fichiers du diff PR #59), `189/769` dans `2e8eebb` (`84/94` fichiers réservés `T-200`), `54/781` dans `7fac51b` (`T-219`), `63/783` dans `876cd25` (`T-222`), `4/615` dans `8448e23` (`T-120`), `1/2` dans `14afe87` (`veille-douala`).
+3. **Branche locale `antigravity/propositions` (`b1a1b6d6`) antérieure à `T-155`** :
+   - `prototypes/ville_3d/vehicules_loin/`, `test_vehicules_loin.gd`, `gabarits.gd`, `reglages/modeles_vehicules.gd` et `tools/vehicules/` sont absents du dossier de travail actuel, et Blender n'est pas installé sur le poste (`Get-Command blender` sans résultat).
+
+## Tests et vérifications lancés (résultats réels)
+
+1. `python -m unittest discover -s tests -v` : **66/66 réussis** en `1,047 s`, code retour `0`.
+2. `python -m tools.akwa` : **5 missions validées** (`atelier_exposition, repas_voisins, entretien_proche, objet_egare, akwa_devant`), code retour `0`.
+3. `& $env:GODOT --version` : **`4.8.stable.official.6b1d9928d`**, code retour `0`.
+4. Audit Git hors ligne (`GIT_NO_LAZY_FETCH=1`, `scratch/audit_t200.py`) : vérification des 11 SHAs complets, inventaire des 47 commits Codex sur `2e8eebb`, décompte exact des blobs présents/manquants sur toutes les branches `T-200` et comptage glTF direct des 6 GLB de la base `b956658`.
+5. Recherche locale dans `docs/*.md`, `ressources/*.json`, `prototypes/ville_3d/modeles/LICENCES.md` : confirmation de l'absence de clichés individuels datés/licenciés pour les véhicules de Douala.
+6. Tests Godot (`scripts/verifier-ville.sh`, `test_vehicules_loin.gd`, mesures comparatives `ece8d4b` vs `bfedfbf`/`2e8eebb`) : **non exécutés** car aucun code GDScript/scène n'a été modifié et les modèles/scripts de `bfedfbf` et `2e8eebb` sont absents du clone partiel.
+
+## Limites
+
+- Aucun des trois points du refus Codex n'a pu être clos ici : le point 2 exige un accès web (ChatGPT), et les points 1 et 3 dépendent de la réconciliation des blobs absents de `bfedfbf` (PR #59), `7fac51b` (`T-219`), `876cd25` (`T-222`) et `2e8eebb` (47 commits Codex).
+- `T-200` est rendue avec `bloque` dans `.agent/etat.txt` afin qu'un lot réalisable hors ligne soit attribué au passage suivant et que `T-200` soit relayée à ChatGPT.
+
+## Prochain pas
+
+1. Confier à **ChatGPT** (en ligne) la recherche et la consignation des références photographiques individuelles datées et sous licence vérifiée pour les 7 silhouettes (grille en § 5 de `docs/VEHICULES_CAMEROUN.md`), ainsi que la décision de découpage/réconciliation entre PR #59 (`bfedfbf`), PR #62 (`7fac51b` / `T-219`), PR #64 (`876cd25` / `T-222`) et la reprise Codex (`2e8eebb`).
+2. Sur un clone complet disposant de tous les blobs de `bfedfbf` et `2e8eebb`, réunir les apports sur une branche issue de `developpement/regles-missions` (`b956658`), intégrer le tableau photo validé et relancer le comparatif appels/triangles + `scripts/verifier-ville.sh`.
+
+## Relecture demandée
+
+Relais et relecture demandés à **chatgpt** (conformément à `.agent/methode.md` et au transfert Codex du `2026-12-30` ; `claude` est en pause et `codex` est écarté sur `T-200`).
