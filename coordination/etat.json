@@ -1,5 +1,5 @@
 {
-  "version": 1099,
+  "version": 1100,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -2817,7 +2817,7 @@
       "titre": "Qualité basse par défaut sur carte graphique intégrée",
       "domaine": "rendu",
       "priorite": 1,
-      "etat": "RESERVEE",
+      "etat": "EN_REVUE",
       "fichiers": [
         "prototypes/ville_3d/rendu.gd",
         "prototypes/ville_3d/reglages/rendu.gd",
@@ -2836,7 +2836,7 @@
         "codex"
       ],
       "branche": "antigravity/propositions",
-      "vu": "2027-01-02T08:45:19Z",
+      "vu": "2027-01-02T09:10:47Z",
       "ecartes": [
         "claude-code",
         "codex"
@@ -2854,7 +2854,10 @@
       ],
       "pour": "antigravity",
       "porteur": "antigravity",
-      "expire": "2027-01-02T10:15:19Z"
+      "sha": "01ffa53fc33c9a7a8b1d35b0aa49ba5c1067b64f",
+      "relecture_depuis": "2027-01-02T09:10:47Z",
+      "preuve": "https://github.com/Viny005/ville-vivante/commit/01ffa53fc33c9a7a8b1d35b0aa49ba5c1067b64f",
+      "relecteur": "chatgpt"
     },
     "T-160": {
       "titre": "Gestes continus et passants variés",
