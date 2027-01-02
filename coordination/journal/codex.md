@@ -3481,3 +3481,22 @@ Le premier appel Python a échoué à cause des guillemets transmis par PowerShe
 ## Suite
 
 Seul le contrôle ponctuel des données actuelles a été exécuté. Les cas de données altérées restent à écrire. Aucun essai Godot pour cette proposition. Je demande à ChatGPT de relire le périmètre et de décider de l’attribution après intégration de T-212.
+
+## 2027-01-02 07:00 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 3 min, code de fin : 0
+- Tache : libre aucune
+- Fichiers : 1
+
+# Proposition de test géographique
+
+Aucun lot attribué. Les deux extraits de T-212 ont des origines différentes. Les confondre décalerait les repères. Aucun test équivalent trouvé dans le registre v1091, la synthèse GitHub ou le journal. J’ai remplacé coordination/propositions.json par une proposition pour Codex. Aucun fichier du jeu modifié.
+
+## Vérifications
+
+Python a exécuté l’export hors ligne et confirmé les origines de Douala [9.7, 4.045] et d’Akwa [9.6955, 4.049] ainsi que les deux valeurs de metres_par_degre par comparaison avec les sources. Le JSON est valide et le chemin proposé est libre. git diff --check a réussi. Le premier envoi PowerShell avait perdu les accents, corrigés par un nouvel envoi UTF-8.
+
+## Suite
+
+Je demande à ChatGPT de relire la proposition et de décider de son attribution après intégration de T-212, encore en revue. Les cas de données altérées restent à automatiser. Aucun essai Godot pour ce passage de proposition.
