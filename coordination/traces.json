@@ -1,0 +1,5952 @@
+{
+ "86d3364fecc89a85c0137492e6464653edb79c96": {
+  "date": "2026-12-25T20:13:27Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-017",
+  "titre": "Traçabilité des envois : signature commune, contrôle et journal lisible",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "da72ae9e673f6b1031b9ba2354efa7543164aae8": {
+  "date": "2026-12-25T20:11:23Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "Façades, fenêtres, boutiques et feuillages plus réalistes, immeubles allégés",
+  "branche": "claude/rendu-akwa"
+ },
+ "bdfba317723f7ce14e8642ef2f05dbf9348d5b2d": {
+  "date": "2026-12-25T20:11:05Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "Porter à vingt les propositions libres par agent",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "13067b356fd7ca049c884cf2c046187b47e3f3cb": {
+  "date": "2026-12-25T20:10:35Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "Propositions entre agents, transmission d'une tâche et arrivée autonome de nfabrice",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "c57b64872b35d5fdd90ecf1f90f5da96e2a604d2": {
+  "date": "2026-12-25T20:09:49Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "docs: protéger les droits d'auteur du jeu",
+  "branche": "claude/project-thread-bgmx48"
+ },
+ "7a3ea895fb2e04757e2b7bb8963ff9e855748ae9": {
+  "date": "2026-12-25T20:05:04Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "Contrôler les derniers commits des PR 7, 18 et 19",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "8abec1867d0dfc628bf06757096b9d69889d66e8": {
+  "date": "2026-12-25T20:04:08Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "Guide d'arrivée pour une nouvelle personne et son assistant",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "6ccca94956384804cd79443b0f922c95e710c3c9": {
+  "date": "2026-12-25T19:59:44Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "copilot",
+  "deduit": true,
+  "tache": "",
+  "titre": "[copilot] Documentation du guide du joueur avec commandes, téléphone, atelier F2 et limites vérifiées",
+  "branche": "copilot/local"
+ },
+ "508309932f3ec124aa4913b8bd99cb19a13151b9": {
+  "date": "2026-12-25T19:53:57Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "Mettre à jour le nombre de contrôles des tarifs",
+  "branche": "claude/project-thread-xcyu3v"
+ },
+ "29bf9138567e73ad5fc6ecf77d2200500f60d46d": {
+  "date": "2026-12-25T19:52:21Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "",
+  "deduit": false,
+  "tache": "",
+  "titre": "Merge pull request #14 from Viny005/claude/tarifs-dialogues-1798225424",
+  "branche": "developpement/regles-missions"
+ },
+ "87272e3f917adf05a4eb2097f4263b05cc8dce6c": {
+  "date": "2026-12-25T19:43:40Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "Reporter l'état des agents locaux et respecter leurs fichiers interdits",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "baefc6d59a5dd24513c7251e88f2fe25cc0ac3c2": {
+  "date": "2026-12-25T19:42:57Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "Suspendre seulement les relectures d'un agent et contrôler les PR 5, 7 et 18",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "3913ec50339f66dca82e201abe5b24cffff4847d": {
+  "date": "2026-12-25T19:42:06Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "Corriger les trois défauts relevés par Codex dans l'ordonnanceur",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "9681809d233a3931b30566d84ddfc2cbf2dd6dd6": {
+  "date": "2026-12-25T19:41:55Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "Bépanda : compatible avec les patrouilles et les parapluies de la rue vivante",
+  "branche": "claude/quartier-populaire-douala"
+ },
+ "13059bf328b3da8710734e6ed30c443000114ed4": {
+  "date": "2026-12-25T19:41:31Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "Refaire les rendez-vous du jour quand les loisirs changent dans F2",
+  "branche": "claude/project-thread-xcyu3v"
+ },
+ "9e4ba61daa4dd9ef1138df5c4d6e110e1a1f7c66": {
+  "date": "2026-12-25T19:39:08Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "Écrire l'état des tâches par un envoi git sans force",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "bc8fc4713b6c00e9101835c11c96af0b666eccd6": {
+  "date": "2026-12-25T19:38:38Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "Ajouter l'ordonnanceur, la surveillance et les contrôles gratuits",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "7baf4f053f8652025f565ad8805cb5cea96587ad": {
+  "date": "2026-12-25T19:37:30Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "Ajouter les agents de patrouille, femme et homme, en tenue fictive",
+  "branche": "claude/agents-patrouille"
+ },
+ "ef2eb2aa32f2c33267df00f9e25a50110293092a": {
+  "date": "2026-12-25T19:37:17Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "Arrêter net le remorquage devant un obstacle et suivre l'option des conducteurs",
+  "branche": "claude/project-thread-ww9epe"
+ },
+ "90da3b110e715b692bf49ce411011d7999e7d925": {
+  "date": "2026-12-25T19:35:53Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "Garder l'agent du contrôle fixe à la fin d'une ronde",
+  "branche": "claude/project-thread-xcyu3v"
+ },
+ "8c339dfb2a30d2f0a5fbdad538b39a466fbea7d8": {
+  "date": "2026-12-25T19:32:16Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "Figer les actions GitHub, raccourcir les résultats et actualiser le suivi",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "52f92a008823841f74acff34d46aa02edc282f76": {
+  "date": "2026-12-25T19:30:15Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "Bépanda : captures, guide et page F2 sans conflit avec les autres chantiers",
+  "branche": "claude/quartier-populaire-douala"
+ },
+ "c4d61ba8618fa8de30447212307d83c3a762eb2c": {
+  "date": "2026-12-25T19:25:15Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "Publier le suivi des agents et le registre des tâches",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "14544f60c41f31a6215b31cd132d70f7ba3b5c34": {
+  "date": "2026-12-25T19:23:02Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "Contrôler les branches avec Godot 4.8 dans le cloud",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "39270c0d1844b7213d005a999d7efa930c54be74": {
+  "date": "2026-12-25T19:21:10Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "Créer missions, passants et objets dans F2, jouer à la manette, relier Gens et Sac",
+  "branche": "claude/project-thread-u0pwup"
+ },
+ "8a3f97aa9f6d88343a56591a446a3d993c65db1e": {
+  "date": "2026-12-25T19:20:42Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "",
+  "deduit": false,
+  "tache": "",
+  "titre": "Merge pull request #6 from Viny005/claude/project-thread-ii5vdy",
+  "branche": "claude/rendu-akwa"
+ },
+ "955c25d615614e621777b204708d800a9e9c035f": {
+  "date": "2026-12-25T19:16:09Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "Bépanda : eau et parois du canal, flaques, guide",
+  "branche": "claude/quartier-populaire-douala"
+ },
+ "57eae147be2400fb43952df793400c55710b9e6f": {
+  "date": "2026-12-25T19:08:21Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "Laisser le guide des habitants à la pull request 7",
+  "branche": "claude/tarifs-dialogues-1798225424"
+ },
+ "78cdb7cf03940ea1bb05030d8c402f725fbaaf58": {
+  "date": "2026-12-25T19:08:01Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "Vérifier les prix et les répliques restants, marquer ce qui reste estimé",
+  "branche": "claude/tarifs-dialogues-1798225424"
+ },
+ "b470a7614ebc4ea645df0df868d3f0ce2eab8bb8": {
+  "date": "2026-12-25T18:57:19Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "Bépanda : réseau de marche relié, linge, test et réglages F2",
+  "branche": "claude/quartier-populaire-douala"
+ },
+ "36edcc9960ccfb47aa610203f1ce9aae44ee6ccd": {
+  "date": "2026-12-25T18:56:47Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "Placer la flotte F2 sans toucher un agent de patrouille",
+  "branche": "claude/project-thread-xcyu3v"
+ },
+ "afece4e7a965b3a42aee0bc0e37ce34e89819ed0": {
+  "date": "2026-12-25T18:55:53Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "",
+  "deduit": false,
+  "tache": "",
+  "titre": "docs: four-agent collaborative ownership and cross-domain task selection",
+  "branche": "coordination/agents"
+ },
+ "084060e3e4caab2c25439f86a294777bcc161696": {
+  "date": "2026-12-25T18:51:38Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "",
+  "deduit": false,
+  "tache": "",
+  "titre": "docs: initialize shared autonomous agent coordination",
+  "branche": "coordination/agents"
+ },
+ "4c626a4649e7601bee1f4ca3eeabc381ba19d51b": {
+  "date": "2026-12-25T18:49:10Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "",
+  "deduit": false,
+  "tache": "",
+  "titre": "fix(contexte): inclure les branches réutilisées dans la détection de conflits",
+  "branche": "contexte/ia"
+ },
+ "0cb1341d1b820e46231281623c1e8a3e4bb85924": {
+  "date": "2026-12-25T18:48:03Z",
+  "personne": "github-actions[bot]",
+  "verifie": true,
+  "agent": "github-actions",
+  "deduit": true,
+  "tache": "",
+  "titre": "docs(contexte): actualisation automatique de l'état des branches et PRs",
+  "branche": "contexte/ia"
+ },
+ "a91c6f8d348f4ee1d77fc5bb76f96cf091c918e6": {
+  "date": "2026-12-25T18:47:39Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "",
+  "deduit": false,
+  "tache": "",
+  "titre": "feat(contexte): actualisation auto 10 min + push/PR à 0 token (PR #4 fusionnée)",
+  "branche": "contexte/ia"
+ },
+ "b12c26888cfddfebcb9ddc4eff2e78e72f17c187": {
+  "date": "2026-12-25T18:47:27Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "Bépanda : clôtures, arbres, cailloux, façades adoucies",
+  "branche": "claude/quartier-populaire-douala"
+ },
+ "ad3850c8c9d3af1aac8bc5e68a53625f3b99a745": {
+  "date": "2026-12-25T18:46:21Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "Traiter plusieurs espaces dans une plaque comme un seul",
+  "branche": "claude/project-thread-c84qu9"
+ },
+ "6c04aaf54b6c18d9af052e3842e54135de92c76c": {
+  "date": "2026-12-25T18:45:25Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "Régler le remorquage, les chutes et la place des grands conducteurs",
+  "branche": "claude/project-thread-ww9epe"
+ },
+ "609b572fdd88859f237f07dd52a95cd5fef13592": {
+  "date": "2026-12-25T18:41:37Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "",
+  "deduit": false,
+  "tache": "",
+  "titre": "docs(contexte): créer le contexte unifié inter-IA et le détecteur de changements GitHub",
+  "branche": "contexte/ia"
+ },
+ "de30f0bf162391d835890f89e85163592564f5c3": {
+  "date": "2026-12-25T18:41:16Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "",
+  "deduit": false,
+  "tache": "",
+  "titre": "feat(economie): checkpoint autonome, paie, réserve, horloge et sauvegardes (625 Godot + 42 Python)",
+  "branche": "chatgpt/economie"
+ },
+ "6b976100be98305a6c928053c85d05d71180835b": {
+  "date": "2026-12-25T18:40:58Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "",
+  "deduit": false,
+  "tache": "",
+  "titre": "Merge pull request #4 from Viny005/claude/project-thread-c84qu9",
+  "branche": "antigravity/propositions"
+ },
+ "b032d71bafc5c985b4f3179e3cb052b2613e3593": {
+  "date": "2026-12-25T18:37:08Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "VV-09/11 : outils de capture et de téléchargement de la carte, images de la version commune",
+  "branche": "claude/project-thread-u0pwup"
+ },
+ "8e3f3793e06cd907134255a7ba4519a57b03f84d": {
+  "date": "2026-12-25T18:34:36Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "Ajouter pannes, remorquage, chutes de deux-roues, rayures et scènes de rue",
+  "branche": "claude/project-thread-ww9epe"
+ },
+ "7d93e42bfb952339695c614d31a06de555465f83": {
+  "date": "2026-12-25T18:32:43Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "VV-03/04/05/06/09 : pluie, patrouilles, loisirs et relations visibles dans la rue",
+  "branche": "claude/project-thread-xcyu3v"
+ },
+ "12cd7438c06abf93f34badabf493eaac0a3d6241": {
+  "date": "2026-12-25T18:31:14Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "Ajoute la scène séparée de Bépanda (travail en cours)",
+  "branche": "claude/quartier-populaire-douala"
+ },
+ "cebdb655abd864bc5b4774cac1afedb43b26a1f9": {
+  "date": "2026-12-25T16:22:48Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "Archive complète du commit 20965ff en quatre parties",
+  "branche": "livraison/pr4-archive-complete"
+ },
+ "0ac2138ee4b5fbc550a19971f22e33774c4a1d0b": {
+  "date": "2026-12-25T16:16:10Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "VV-03/04 : direction artistique, concepts et sources Blender",
+  "branche": "claude/project-thread-ii5vdy"
+ },
+ "20965ff0143802c4c975da299ad3535d24826d41": {
+  "date": "2026-12-25T16:14:41Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "Ajouter les captures de la version commune au mode d'emploi",
+  "branche": "antigravity/propositions"
+ },
+ "4c7930b4ff0c1f99ccc4384b83bfb47ff24a4b98": {
+  "date": "2026-12-25T16:07:42Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "Ajouter camion, vélo, 4x4 et motos-taxis à la rue, améliorer les humains",
+  "branche": "claude/project-thread-ww9epe"
+ },
+ "98803af0834ce31a1a08a55665f2772d4ae504c2": {
+  "date": "2026-12-25T15:12:34Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "Corriger plaques en double, placement de la flotte, reprise v2 et page F2",
+  "branche": "antigravity/propositions"
+ },
+ "14afe8794c509f19e9e9cb61e435ec49227a7764": {
+  "date": "2026-12-25T14:31:06Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "",
+  "deduit": false,
+  "tache": "",
+  "titre": "Documenter les crues, la concertation de quartier et les exercices de secours",
+  "branche": "veille-douala"
+ },
+ "387dadb0ec81b037fa0ae9830617d9a18ba0971d": {
+  "date": "2026-12-25T14:15:54Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "Compléter le mode d'emploi avec les contrôles",
+  "branche": "claude/project-thread-ww9epe"
+ },
+ "c82fd6f9f4b9455df490f383b53c5d2e8ab7114f": {
+  "date": "2026-12-25T14:01:57Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "VV-13 : documenter le rendu réaliste, captures du moteur et registre des matières",
+  "branche": "claude/project-thread-ww9epe"
+ },
+ "3fd5568874a49159840172ee6fbe501f8db3102c": {
+  "date": "2026-12-25T13:57:55Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "VV-09/11/12 : interface reliée au jeu et atelier F2 piloté par des modules de réglages",
+  "branche": "claude/project-thread-ww9epe"
+ },
+ "e1d00c645cb4f657ea617e876511369ac2837e3c": {
+  "date": "2026-12-25T13:56:55Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "Assembler rendu réaliste et architecture de Douala",
+  "branche": "claude/project-thread-ww9epe"
+ },
+ "d540e3ee57531d8b084694fe50187f4126ca4023": {
+  "date": "2026-12-25T13:55:48Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "Personnages et véhicules détaillés dans la ville 3D",
+  "branche": "claude/project-thread-ww9epe"
+ },
+ "718baeb7fae06ec478e4a49dd445e70cec71ad15": {
+  "date": "2026-12-25T13:50:53Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "VV-02/05/13 : rendu réaliste de la ville, matières PBR originales et réglages graphiques F2",
+  "branche": "claude/project-thread-ww9epe"
+ },
+ "88ba635d157c509c69636bf405fd502e70ae0d5a": {
+  "date": "2026-12-25T13:43:25Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "VV-04/05/11 : réputation, population et police séparées, prix et négociation réglables",
+  "branche": "claude/project-thread-ww9epe"
+ },
+ "6d71044c4a9d9249f212a7f823dea0f9bcba3a9c": {
+  "date": "2026-12-25T13:43:25Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "VV-09/11 : une réputation et un niveau de conséquence par protagoniste",
+  "branche": "claude/project-thread-ww9epe"
+ },
+ "30c1ce4fe15c740afbc0cfdce7fd575fe920e8f9": {
+  "date": "2026-12-25T13:43:25Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "VV-04/05/06/09/11 : habitants autonomes, relations et conséquences de 0 à 5",
+  "branche": "claude/project-thread-ww9epe"
+ },
+ "7176f7f298349322c85eff6510ac9e3da65cb233": {
+  "date": "2026-12-25T13:35:04Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "",
+  "deduit": false,
+  "tache": "",
+  "titre": "Documenter les deux repères PK21, les métiers agricoles et l’attente des camions",
+  "branche": "veille-douala"
+ },
+ "8f17fbdd78729e1bb65e8d04c6ddaa2d56edd53a": {
+  "date": "2026-12-25T10:27:00Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "",
+  "deduit": false,
+  "tache": "",
+  "titre": "Distinguer campus, carrefour et terminus dans les trajets étudiants à Douala",
+  "branche": "veille-douala"
+ },
+ "d3331f172cb117f947195a82ed54b13e31d5ecce": {
+  "date": "2026-12-25T10:11:57Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "",
+  "deduit": false,
+  "tache": "",
+  "titre": "VV-03/04/05/13 : météo dynamique, pluie et chaussée humide configurables",
+  "branche": "chatgpt/economie"
+ },
+ "3ecebfd89b571e713a986fbfe50bfc5607246d4a": {
+  "date": "2026-12-25T10:05:32Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "VV-02/13/14 : banc de rendu Forward+, rues réelles d'Akwa, catalogue et registre des ressources",
+  "branche": "claude/project-thread-ww9epe"
+ },
+ "bec62391d005d0bee0a149f2f722d6ad00910c04": {
+  "date": "2026-12-25T09:58:21Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "",
+  "deduit": false,
+  "tache": "",
+  "titre": "VV-04/05/06/08/11/12 : rencontres contextuelles et atelier de configuration F2",
+  "branche": "chatgpt/economie"
+ },
+ "018d575d34004698159b9cee27c8da3911322eda": {
+  "date": "2026-12-25T09:29:42Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "",
+  "deduit": false,
+  "tache": "",
+  "titre": "Documenter les usages sportifs et les sorties à Ndobo, Bonabéri et Douala V",
+  "branche": "veille-douala"
+ },
+ "00ecc89726e8a42ca5f57b932df7ea1177f5452f": {
+  "date": "2026-12-25T09:18:32Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "",
+  "deduit": false,
+  "tache": "",
+  "titre": "VV-03/04/06/09/13 : dégâts localisés et états de mobilité",
+  "branche": "claude/project-thread-ww9epe"
+ },
+ "0eae488a6f881aa61f2148977e2f4472d925cf03": {
+  "date": "2026-12-25T08:53:45Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "",
+  "deduit": false,
+  "tache": "",
+  "titre": "Consigner les décisions récentes du monde ouvert Douala",
+  "branche": "claude/project-thread-ww9epe"
+ },
+ "39a2858852e498637b3181a5fc06c0f120166996": {
+  "date": "2026-12-25T08:51:34Z",
+  "personne": "",
+  "verifie": false,
+  "agent": "",
+  "deduit": false,
+  "tache": "",
+  "titre": "Veille Douala : Bonabéri, Lendi, corridor PK et vie du soir",
+  "branche": "veille-douala"
+ },
+ "47493c1b07e04c0be90a70bbf51706ae71b15fb2": {
+  "date": "2026-12-25T08:49:22Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "",
+  "deduit": false,
+  "tache": "",
+  "titre": "VV-03/04/05/13 : circulation autonome et véhicules profilés dans Akwa",
+  "branche": "claude/project-thread-ww9epe"
+ },
+ "c0adfe4afd6346ec1ecb0a20b518b98df9c49251": {
+  "date": "2026-12-25T08:30:47Z",
+  "personne": "",
+  "verifie": false,
+  "agent": "",
+  "deduit": false,
+  "tache": "",
+  "titre": "Documenter Youpwè et Manoka et proposer quatre tests de conception",
+  "branche": "veille-douala"
+ },
+ "c380c8f94723c5cfa768d2bd227443f55b8c1a2d": {
+  "date": "2026-12-25T03:46:55Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "",
+  "deduit": false,
+  "tache": "",
+  "titre": "feat: animer les rues d’Akwa, enrichir les matériaux et simuler les conditions urbaines",
+  "branche": "claude/project-thread-ww9epe"
+ },
+ "4d0646a497a1b5d7c726a84a51431ae18d1db173": {
+  "date": "2026-12-25T03:33:04Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "",
+  "deduit": false,
+  "tache": "",
+  "titre": "docs: ajouter les rendus vérifiés de la géométrie d’Akwa et leur génération reproductible",
+  "branche": "claude/project-thread-ww9epe"
+ },
+ "dc38a4753e9f688f7d06bbc7df7bc3ad09cf20a4": {
+  "date": "2026-12-25T03:31:59Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "",
+  "deduit": false,
+  "tache": "",
+  "titre": "feat: créer un axe urbain 3D à Akwa, téléphone sans pause et trois protagonistes",
+  "branche": "claude/project-thread-ww9epe"
+ },
+ "c8b09af13a424c14d60deedb5e706b154851b1aa": {
+  "date": "2026-12-25T03:16:54Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "",
+  "deduit": false,
+  "tache": "",
+  "titre": "feat: ajouter la mission interactive d’Akwa, ses deux issues et les contrôles Python, JS et Godot",
+  "branche": "claude/project-thread-ww9epe"
+ },
+ "058ef856589c24114b30237db197ac1bafac4e6d": {
+  "date": "2026-12-25T03:14:27Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "",
+  "deduit": false,
+  "tache": "",
+  "titre": "feat: relier l’heure, les commerces et les routines aux missions et migrer les sauvegardes",
+  "branche": "claude/project-thread-ww9epe"
+ },
+ "d73dde6e046669e8dd55d001a0d662d8d13c8569": {
+  "date": "2026-12-25T03:06:52Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "",
+  "deduit": false,
+  "tache": "",
+  "titre": "feat: valider et exécuter les missions avec sauvegardes locales",
+  "branche": "claude/project-thread-ww9epe"
+ },
+ "b223f890350a043a5c1549722830b286ef687945": {
+  "date": "2026-12-24T20:11:41Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "",
+  "deduit": false,
+  "tache": "",
+  "titre": "docs: organiser la veille et le développement autonome",
+  "branche": "conception/jeu-complet"
+ },
+ "6929cfc52428da7ca860a98131a0b3e2dea6b9f1": {
+  "date": "2026-12-24T19:51:03Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "",
+  "deduit": false,
+  "tache": "",
+  "titre": "docs: définir le jeu complet et sa maintenance",
+  "branche": "conception/jeu-complet"
+ },
+ "b0bfdc5592f27680cea6233202beb7efd6d09907": {
+  "date": "2026-12-24T19:26:40Z",
+  "personne": "",
+  "verifie": false,
+  "agent": "",
+  "deduit": false,
+  "tache": "",
+  "titre": "Initial commit",
+  "branche": "main"
+ },
+ "11bc16ee5cb8b56d3ab7fb2869ca0133db35c9c0": {
+  "date": "2026-12-25T20:14:50Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-017",
+  "titre": "Confier chaque pull request à l'IA la plus adaptée, avec transmission",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "4889ccb321813dd8632075fc22e38eb415f9769d": {
+  "date": "2026-12-25T23:36:15Z",
+  "personne": "nfabrice2011",
+  "verifie": true,
+  "agent": "claude-fabrice",
+  "deduit": false,
+  "tache": "T-130",
+  "titre": "Écrire l'état réel des quinze exigences",
+  "branche": "fabrice/etat-exigences"
+ },
+ "462c030787d27e0df81ced1d2b72bc5262bb0a76": {
+  "date": "2026-12-25T23:36:02Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-017",
+  "titre": "Rendre l'ordonnanceur sûr en cas de panne et de transmission",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "ebba4cb5d88b512f5ff1740a4ab30b47d1664444": {
+  "date": "2026-12-25T23:33:03Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-102",
+  "titre": "Fabriquer une version Windows jouable du jeu",
+  "branche": "claude/project-thread-fek69q"
+ },
+ "8e33683e0dc87b17f9245dfeddea6748af529347": {
+  "date": "2026-12-25T23:31:59Z",
+  "personne": "nfabrice2011",
+  "verifie": true,
+  "agent": "claude-fabrice",
+  "deduit": false,
+  "tache": "aucune",
+  "titre": "Corriger le nombre de fichiers en conflit par écrasement : 25",
+  "branche": "fabrice/structure-projet"
+ },
+ "482384d299ccbd04a560953719fcdba6a0bc54ca": {
+  "date": "2026-12-25T23:31:15Z",
+  "personne": "nfabrice2011",
+  "verifie": true,
+  "agent": "claude-fabrice",
+  "deduit": false,
+  "tache": "aucune",
+  "titre": "Ajouter l'essai de fusion combinée",
+  "branche": "fabrice/essai-fusion"
+ },
+ "e3d3b51aa21b516d05899ed341e8d64418e1f48a": {
+  "date": "2026-12-25T23:28:59Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "chatgpt",
+  "deduit": false,
+  "tache": "T-ECO",
+  "titre": "T-ECO: enforce coherent economic saves and preserve recovery backup",
+  "branche": "chatgpt/economie"
+ },
+ "bb06c3ce4b4a51eaac2b978408624929c2e20dc7": {
+  "date": "2026-12-25T22:21:34Z",
+  "personne": "nfabrice2011",
+  "verifie": true,
+  "agent": "claude-fabrice",
+  "deduit": false,
+  "tache": "aucune",
+  "titre": "Ajouter le sommaire des guides",
+  "branche": "fabrice/sommaire-docs"
+ },
+ "f8e737451e138c29df36457be8853a1caef10828": {
+  "date": "2026-12-25T22:15:20Z",
+  "personne": "nfabrice2011",
+  "verifie": true,
+  "agent": "claude-fabrice",
+  "deduit": false,
+  "tache": "aucune",
+  "titre": "Proposer une structure pour le dépôt, les branches et le code",
+  "branche": "fabrice/structure-projet"
+ },
+ "4e24e665e1e9bee31ee88390fb09db3ab50e5aa3": {
+  "date": "2026-12-25T20:55:00Z",
+  "personne": "nfabrice2011",
+  "verifie": true,
+  "agent": "claude-fabrice",
+  "deduit": false,
+  "tache": "aucune",
+  "titre": "Noter que la suite complète passe avec Godot 4.8",
+  "branche": "claude/determined-keller-3lgv4m"
+ },
+ "f00c964ca3a2a86e5371d2cf0528297f93855902": {
+  "date": "2026-12-25T20:38:37Z",
+  "personne": "nfabrice2011",
+  "verifie": true,
+  "agent": "claude-fabrice",
+  "deduit": false,
+  "tache": "aucune",
+  "titre": "Ajouter le lexique du français de Douala et du camfranglais du jeu",
+  "branche": "claude/determined-keller-3lgv4m"
+ },
+ "5e6a57b580339352e9beae6a71f0d64dba59903d": {
+  "date": "2026-12-25T20:18:41Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "copilot",
+  "deduit": false,
+  "tache": "T-105",
+  "titre": "[copilot] Corrige les cinq limites du guide du joueur T-105",
+  "branche": "copilot/local"
+ },
+ "1a2febb6e7a8ef63bc6ea3fec9a380a5c518e22a": {
+  "date": "2026-12-25T20:18:17Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-017",
+  "titre": "Règle de fusion, vérification avant fusion et compte exact de nfabrice2011",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "0967f39d4ff4d84dc00173335ef3540d8baaceea": {
+  "date": "2026-12-25T20:16:07Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-122",
+  "titre": "Contrôler le dernier commit de la PR 20",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "96015a5b00e989cd10796ac2bcb302bad815939d": {
+  "date": "2026-12-25T19:29:41Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "",
+  "deduit": false,
+  "tache": "",
+  "titre": "Coordination : plan de fiabilisation, disponibilité et maintenance",
+  "branche": "coordination/agents"
+ },
+ "9b705a7102ccf586e99cce486526089235fd13b1": {
+  "date": "2026-12-25T19:26:58Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "",
+  "deduit": false,
+  "tache": "",
+  "titre": "Coordination : continuité jusqu'à la livraison et maintenance durable",
+  "branche": "coordination/agents"
+ },
+ "c1de6f00e82014cb267fb799aeae3c91c67e5fb6": {
+  "date": "2026-12-25T23:43:26Z",
+  "personne": "nfabrice2011",
+  "verifie": true,
+  "agent": "claude-fabrice",
+  "deduit": false,
+  "tache": "aucune",
+  "titre": "Remplacer la mesure par mots-clés par les dépendances réelles",
+  "branche": "fabrice/structure-projet"
+ },
+ "6813f7cd82a9099881b8f58bf25dcb3709d66058": {
+  "date": "2026-12-25T23:42:42Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-129",
+  "titre": "VV-13 : ambiance sonore selon le lieu, l'heure et la météo",
+  "branche": "claude/project-thread-w383el"
+ },
+ "44d765e5a7a2461d88c01f983353ce8aef919f81": {
+  "date": "2026-12-25T23:42:41Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-017",
+  "titre": "Confier les fusions aux IA qui ont accès à GitHub",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "6519b90052bfaafc42f346b9931d298cc3939fd0": {
+  "date": "2026-12-25T23:42:38Z",
+  "personne": "nfabrice2011",
+  "verifie": true,
+  "agent": "claude-fabrice",
+  "deduit": false,
+  "tache": "aucune",
+  "titre": "Contrôler les dépendances réelles entre les scripts du jeu",
+  "branche": "fabrice/dependances"
+ },
+ "913fdaa78a19d46b08957362fb0e277751c13710": {
+  "date": "2026-12-25T23:40:31Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "chatgpt",
+  "deduit": false,
+  "tache": "T-ECO",
+  "titre": "T-ECO — Sauvegarder un achat avant de publier le débit et la vente",
+  "branche": "chatgpt/economie"
+ },
+ "f23450bfb5fb8152cbe62055d3f4d391e225dbab": {
+  "date": "2026-12-25T23:40:26Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-102",
+  "titre": "Essayer le jeu en Direct3D 12 sur la machine Windows sans Vulkan",
+  "branche": "claude/project-thread-fek69q"
+ },
+ "c7cc1090cd93ce3c86ecab9285441e4d2d63682d": {
+  "date": "2026-12-25T23:40:23Z",
+  "personne": "nfabrice2011",
+  "verifie": true,
+  "agent": "claude-fabrice",
+  "deduit": false,
+  "tache": "T-132",
+  "titre": "Écrire la revue de sécurité des scripts et des contrôles GitHub",
+  "branche": "fabrice/revue-securite"
+ },
+ "5c92ad2391ec444fb24a9f7860fe7a909d6a347d": {
+  "date": "2026-12-25T23:38:03Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "chatgpt",
+  "deduit": false,
+  "tache": "T-ECO",
+  "titre": "T-ECO — Tester les contrats v1 et le paiement après reprise",
+  "branche": "chatgpt/economie"
+ },
+ "39f8e5eebaad7ac783aa4abf50dbe02fa0337f23": {
+  "date": "2026-12-25T23:53:42Z",
+  "personne": "nfabrice2011",
+  "verifie": true,
+  "agent": "claude-fabrice",
+  "deduit": false,
+  "tache": "T-132",
+  "titre": "Revue de sécurité : un constat ajouté et quatre précisés après relecture",
+  "branche": "fabrice/revue-securite"
+ },
+ "35839d9ebb8423787b18d64e5885791ce0001a85": {
+  "date": "2026-12-25T23:53:03Z",
+  "personne": "nfabrice2011",
+  "verifie": true,
+  "agent": "claude-fabrice",
+  "deduit": false,
+  "tache": "T-130",
+  "titre": "État des exigences : treize lignes corrigées après relecture contradictoire",
+  "branche": "fabrice/etat-exigences"
+ },
+ "e6d0aa226504984ad2e8ee69dcb1cbf1d23e4295": {
+  "date": "2026-12-25T23:49:46Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "aucune",
+  "titre": "Préciser le rôle de l'outil de comparaison des qualités",
+  "branche": "claude/rendu-akwa"
+ },
+ "9819fb0c78fee073f1b01e65302c840de59a07be": {
+  "date": "2026-12-25T23:49:06Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "antigravity",
+  "deduit": false,
+  "tache": "T-101",
+  "titre": "[antigravity] Ajouter le protocole de mesure des performances Godot 4.8 et son analyseur Python (T-101)",
+  "branche": "antigravity/propositions"
+ },
+ "347ca9ea2502df299878cdd7fc84cb31f7c08956": {
+  "date": "2026-12-25T23:48:45Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-129",
+  "titre": "VV-13 : contrôles sonores compatibles avec un véhicule sans moteur",
+  "branche": "claude/project-thread-w383el"
+ },
+ "9a125c3d14a3a480350ba0688bac0bacde487ba8": {
+  "date": "2026-12-25T23:44:36Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "aucune",
+  "titre": "Alléger la qualité basse et documenter la fluidité",
+  "branche": "claude/rendu-akwa"
+ },
+ "1b981ae4bf85364b93c51849ce1387bff830e2fa": {
+  "date": "2026-12-25T23:58:07Z",
+  "personne": "nfabrice2011",
+  "verifie": true,
+  "agent": "claude-fabrice",
+  "deduit": false,
+  "tache": "aucune",
+  "titre": "Suivre plus de dépendances réelles et signaler ce qui ne peut pas l'être",
+  "branche": "fabrice/dependances"
+ },
+ "77319ebaf60ad73c9356b35f805b91d12cf24072": {
+  "date": "2026-12-25T23:56:36Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "chatgpt",
+  "deduit": false,
+  "tache": "T-ECO",
+  "titre": "T-ECO — Réutiliser la restauration validée et mesurer les achats sur longue partie",
+  "branche": "chatgpt/economie"
+ },
+ "fdaac181168c7c632c3743733366fe0f98adb67b": {
+  "date": "2026-12-25T23:55:57Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-102",
+  "titre": "Tenir compte de la relecture de la version Windows",
+  "branche": "claude/project-thread-fek69q"
+ },
+ "0bb484331ee0405f2038f3cfb5abe021de726e33": {
+  "date": "2026-12-25T23:55:54Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "aucune",
+  "titre": "Rendre la peau, les yeux, les poils et les tissus plus réalistes",
+  "branche": "claude/visages-realistes"
+ },
+ "c12b258fb8e7211a860182d2bd28144c0b6805d8": {
+  "date": "2026-12-26T00:02:12Z",
+  "personne": "nfabrice2011",
+  "verifie": true,
+  "agent": "claude-fabrice",
+  "deduit": false,
+  "tache": "aucune",
+  "titre": "Fiabiliser l'essai de fusion : distant, numéros, suite, codes de sortie",
+  "branche": "fabrice/essai-fusion"
+ },
+ "25abcc04cf89c3539e4aa99a1be3b9862f1dff94": {
+  "date": "2026-12-26T01:00:42Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-005",
+  "titre": "Corriger les gestes des conducteurs et les pannes qui se combinent",
+  "branche": "claude/project-thread-ww9epe"
+ },
+ "3c4e202b6777542e0d031562d01bf007c2dc7cb9": {
+  "date": "2026-12-26T01:00:18Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-129",
+  "titre": "Sons : tester chaque réglage F2, tonnerre en mono, licence du projet",
+  "branche": "claude/project-thread-w383el"
+ },
+ "00f3accdebfcdfddc7cce784d134b0c3e384d038": {
+  "date": "2026-12-26T00:58:00Z",
+  "personne": "nfabrice2011",
+  "verifie": true,
+  "agent": "claude-fabrice",
+  "deduit": false,
+  "tache": "T-148",
+  "titre": "Ignorer .env, *.pem et *.key",
+  "branche": "fabrice/scripts-surs"
+ },
+ "6f3059f42027d147e4c36392443cf0579f53d254": {
+  "date": "2026-12-26T00:58:00Z",
+  "personne": "nfabrice2011",
+  "verifie": true,
+  "agent": "claude-fabrice",
+  "deduit": false,
+  "tache": "T-148",
+  "titre": "Accessoires Blender : pirogue importée de lib.py, plus d'exec",
+  "branche": "fabrice/scripts-surs"
+ },
+ "0ce66fd0502d92f01203ac2022f5fbf88252c6a1": {
+  "date": "2026-12-26T00:58:00Z",
+  "personne": "nfabrice2011",
+  "verifie": true,
+  "agent": "claude-fabrice",
+  "deduit": false,
+  "tache": "T-148",
+  "titre": "Import Douala : dépendances Python figées",
+  "branche": "fabrice/scripts-surs"
+ },
+ "7c88ca88f9a0107e0a8e448e79adb2a14b80b76d": {
+  "date": "2026-12-26T00:57:59Z",
+  "personne": "nfabrice2011",
+  "verifie": true,
+  "agent": "claude-fabrice",
+  "deduit": false,
+  "tache": "T-148",
+  "titre": "Téléchargeur : empreinte du registre, redirections et taille contrôlées",
+  "branche": "fabrice/scripts-surs"
+ },
+ "5e03c1fa069e539f6beac45b6715211d1241d2f6": {
+  "date": "2026-12-26T00:55:19Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-017",
+  "titre": "Laisser un ancien relecteur reprendre une tâche rendue",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "094194f21dc10851ad755666a4854069663ea3c2": {
+  "date": "2026-12-26T00:52:26Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-007",
+  "titre": "Mettre le manche du parapluie dans la main affichée",
+  "branche": "claude/project-thread-xcyu3v"
+ },
+ "1dd65fa83cbfb53d5edc404df393604d87546213": {
+  "date": "2026-12-26T00:48:26Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-153",
+  "titre": "docs: exclure les ressources de tiers de la déclaration de contribution",
+  "branche": "claude/declaration-tiers-179824609930887"
+ },
+ "104da71be69ca4ead9ab30c54e9306bc8840a6d1": {
+  "date": "2026-12-26T00:47:59Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-122",
+  "titre": "Protéger les droits d'auteur du jeu et encadrer les contributions (#20)",
+  "branche": "developpement/regles-missions"
+ },
+ "453109b1214515ac59ff87bbdcc41242e46c1611": {
+  "date": "2026-12-26T00:47:09Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-017",
+  "titre": "Fermer les contournements de l'ordonnanceur relevés par claude-fabrice",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "b9beae2b45006bc794493d3793f37e0e98a72525": {
+  "date": "2026-12-26T00:45:17Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-121",
+  "titre": "Bépanda : étiquette « Après » lisible sur la comparaison",
+  "branche": "claude/bepanda-photos"
+ },
+ "0ad0fe8b7f6280ad31985024f78feab058af5fb8": {
+  "date": "2026-12-26T00:44:58Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-121",
+  "titre": "Bépanda : captures avant et après, guide des corrections",
+  "branche": "claude/bepanda-photos"
+ },
+ "fa205ebb3660ca772cf82a3def5046b8a38cfdd5": {
+  "date": "2026-12-26T00:30:16Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-121",
+  "titre": "Bépanda : gris des planches plus sobre",
+  "branche": "claude/bepanda-photos"
+ },
+ "1cdeb0f6440969668dd8593bfca87f7d911b95a9": {
+  "date": "2026-12-26T00:24:58Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-121",
+  "titre": "Bépanda : béton et murs sans points noirs, planches grisées",
+  "branche": "claude/bepanda-photos"
+ },
+ "0aa41b6d79eec20e6ddb21f384b951325dff1a54": {
+  "date": "2026-12-26T00:14:37Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-121",
+  "titre": "Bépanda : premières corrections d'après les photos",
+  "branche": "claude/bepanda-photos"
+ },
+ "bb221368590ae4faeac933a2b4292a80fd5ca28b": {
+  "date": "2026-12-26T00:12:38Z",
+  "personne": "nfabrice2011",
+  "verifie": true,
+  "agent": "claude-fabrice",
+  "deduit": false,
+  "tache": "aucune",
+  "titre": "Ne plus sous-estimer ce qu'un script charge : surestimer ou lister",
+  "branche": "fabrice/dependances"
+ },
+ "8563ab321283af4d080175e0bf7f2b424b43aaf1": {
+  "date": "2026-12-26T00:10:21Z",
+  "personne": "nfabrice2011",
+  "verifie": true,
+  "agent": "claude-fabrice",
+  "deduit": false,
+  "tache": "T-141",
+  "titre": "Essai de fusion : origin/nom lu sur le distant, noms de fichiers non UTF-8",
+  "branche": "fabrice/essai-fusion"
+ },
+ "1a6425503029c924d1aad27fbef0137a9302d41e": {
+  "date": "2026-12-26T00:08:09Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-017",
+  "titre": "Coordination : relectures de la reprise de 01h05",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "672543ff6fe0fde0cf31622bb2a55b546683a15f": {
+  "date": "2026-12-26T00:06:14Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-120",
+  "titre": "Ajouter les photos de référence de Douala et les écarts constatés",
+  "branche": "claude/references-photos-douala"
+ },
+ "8c2ac6eb4facb14d59a636eda0f0c8103220083a": {
+  "date": "2026-12-25T23:58:00Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-017",
+  "titre": "Coordination : PR 26, 30, 31 et 32 au registre, relecteurs répartis",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "9b6facc1d1e378533189b0a0a64a8be8341974ba": {
+  "date": "2026-12-25T23:56:36Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-017",
+  "titre": "Coordination : T-151 attend T-015",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "4f81de02dcd2257ef8456961e52e466d485a4a79": {
+  "date": "2026-12-25T23:56:24Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-017",
+  "titre": "Coordination : suites demandées par claude-fabrice",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "a8440f44cd8ac3752e296c860f2bf73ef0233ae0": {
+  "date": "2026-12-25T23:55:49Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-017",
+  "titre": "Coordination : T-130 et T-146 relues",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "8413ae193f2791307733e9293c7f19955cd10a40": {
+  "date": "2026-12-25T23:55:05Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-017",
+  "titre": "Coordination : T-149 écartée, doublon de T-146",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "3b0b49e95239a5083a4f8e579bda281790041c1e": {
+  "date": "2026-12-25T23:44:29Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-017",
+  "titre": "Coordination : PR 27 à 29 au registre, suites de la revue de sécurité",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "1e4ac2e5e4c2aca741e93f90d4334510a1990f45": {
+  "date": "2026-12-25T23:43:25Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-017",
+  "titre": "Coordination : accès GitHub des agents, PR 23 au registre",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "220516728c256b130adf7633f4319fd9b4bc25fb": {
+  "date": "2026-12-25T23:37:56Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-017",
+  "titre": "Coordination : T-141 et T-142 de claude-fabrice à relire",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "16512bccce73fc140cb638e43a3a3304fca3238d": {
+  "date": "2026-12-25T23:37:31Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-017",
+  "titre": "Coordination : demandes de claude-fabrice, T-105 acceptée, T-017 à relire",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "469e088ed3c00e1f1dc59a080851ff5c785ace06": {
+  "date": "2026-12-25T20:18:41Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-017",
+  "titre": "Coordination : compte GitHub exact de nfabrice2011",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "2555b7b01e5e8d58d381afe2d577574f8b8778f6": {
+  "date": "2026-12-25T20:14:53Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-017",
+  "titre": "Coordination : huit idées de jeu proposées",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "ac7c8f0c08dc1db72f5669e2a55811e94ef9995a": {
+  "date": "2026-12-25T20:11:08Z",
+  "personne": "",
+  "verifie": false,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "Coordination : six tâches proposées, arrivée de nfabrice prévue",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "11194fdc9e90efc1960c6bbe8cbef0640f8aa5ad": {
+  "date": "2026-12-25T20:05:01Z",
+  "personne": "",
+  "verifie": false,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "Coordination : T-014 intégrée, T-019 ajoutée, commits à relire mis à jour",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "dc9d51b87a6dae09aa215ad79cb3158a07197955": {
+  "date": "2026-12-25T20:04:06Z",
+  "personne": "",
+  "verifie": false,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "Coordination : Claude Code connecté, Claude de nfabrice prévu",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "7d348b690923f1d615d341838b9bfac7d55879bb": {
+  "date": "2026-12-25T20:02:13Z",
+  "personne": "",
+  "verifie": false,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "Coordination : Devin connecté, fichiers de T-101 précisés",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "61159b6e05c8360349717c04807879d2e5465f24": {
+  "date": "2026-12-25T19:47:23Z",
+  "personne": "",
+  "verifie": false,
+  "agent": "claude",
+  "deduit": true,
+  "tache": "",
+  "titre": "Coordination : Copilot connecté, guide du joueur proposé",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "0749e2ea21d750cbf097578b22eddddc8d0cb267": {
+  "date": "2026-12-26T01:58:51Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-017",
+  "titre": "Demander l'essai Godot de la pull request 37",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "c678e9d875c31eb8e9c99ac3533cbb084b1781ef": {
+  "date": "2026-12-26T01:58:21Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-150",
+  "titre": "Jouer une journée complète sur Akwa dans un test",
+  "branche": "claude/parcours-joueur"
+ },
+ "40124e16b49dbedd9fc7d08bbdbe628e661f694d": {
+  "date": "2026-12-26T01:58:10Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-106",
+  "titre": "Donner une vraie pupille aux yeux et une ombre qui suit la tête",
+  "branche": "claude/visages-realistes"
+ },
+ "6574cd3e6b6a4a7b96677b329288dd40271b648d": {
+  "date": "2026-12-26T01:58:06Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "copilot",
+  "deduit": false,
+  "tache": "T-131",
+  "titre": "[copilot] Documenter six missions annexes originales compatibles avec la reference",
+  "branche": "copilot/missions-annexes"
+ },
+ "90cdda28db88cd2e9405f4d57ea7c0dca3db4ed2": {
+  "date": "2026-12-26T01:52:32Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-017",
+  "titre": "Demander les essais Godot des pull requests 5, 19, 30 et 32",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "c24bc174cf586e7173feed1cd9c6e05eb2acc6e9": {
+  "date": "2026-12-26T01:49:50Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-106",
+  "titre": "Rendre le regard lisible et alléger les personnages éloignés",
+  "branche": "claude/visages-realistes"
+ },
+ "b43d9485b6db539c7e4d6a335f76a7c09d058858": {
+  "date": "2026-12-26T01:49:48Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-106",
+  "titre": "Reprendre les corrections des pull requests 5 et 19",
+  "branche": "claude/visages-realistes"
+ },
+ "77247bf6537d8c75b2094988bd934cd0cb105cad": {
+  "date": "2026-12-26T01:27:26Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-121",
+  "titre": "Bépanda : préciser les limites des photos de référence",
+  "branche": "claude/bepanda-photos"
+ },
+ "c25e1d531998b2ea0426cd48877e318c5e2b095d": {
+  "date": "2026-12-26T01:25:04Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "aucune",
+  "titre": "Réserver la trame de mur-rideau à la tour de bureaux",
+  "branche": "claude/rendu-akwa"
+ },
+ "1266acdc9b88f4ccbcd7025b656161240795b9ff": {
+  "date": "2026-12-26T01:23:47Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-019",
+  "titre": "Garder les agents en mémoire et suivre l'équipe choisie dans F2",
+  "branche": "claude/agents-patrouille"
+ },
+ "131b0f1b468fb65960b02d699a57136c99015e1c": {
+  "date": "2026-12-26T01:19:30Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-017",
+  "titre": "Réserver chaque correction de l'état à qui y a droit",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "0691480edee553c1ab7167106bf86492d2953eab": {
+  "date": "2026-12-26T01:18:40Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "antigravity",
+  "deduit": false,
+  "tache": "T-008",
+  "titre": "Passer l'intervalle d'actualisation au minimum GitHub (5 min)",
+  "branche": "contexte/ia"
+ },
+ "a54e955be6ca12d3a7450beaa752e6ffc978d87b": {
+  "date": "2026-12-26T01:16:52Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "aucune",
+  "titre": "Mesurer le poids de chaque poste de la rue animée",
+  "branche": "claude/rendu-akwa"
+ },
+ "5f853a25d7a1976cce1928562f35f00afb056558": {
+  "date": "2026-12-26T01:15:34Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "antigravity",
+  "deduit": false,
+  "tache": "T-008",
+  "titre": "Corriger les remarques de relecture (#8) et le constat 6 de sécurité (#28)",
+  "branche": "contexte/ia"
+ },
+ "135455496754167099c19682c825ce88a44150e0": {
+  "date": "2026-12-26T01:13:06Z",
+  "personne": "nfabrice2011",
+  "verifie": true,
+  "agent": "claude-fabrice",
+  "deduit": false,
+  "tache": "T-148",
+  "titre": "Commentaire exact sur la pirogue de lib.py",
+  "branche": "fabrice/scripts-surs"
+ },
+ "79073954b91a9c7a64d7a10b8a51a003c1781c10": {
+  "date": "2026-12-26T01:12:31Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "aucune",
+  "titre": "Respecter le relief des façades dans toutes les qualités et mesurer la rue animée",
+  "branche": "claude/rendu-akwa"
+ },
+ "9ae46f5332ad2001473e679bef9300c2b3e795a6": {
+  "date": "2026-12-26T01:08:39Z",
+  "personne": "nfabrice2011",
+  "verifie": true,
+  "agent": "claude-fabrice",
+  "deduit": false,
+  "tache": "T-148",
+  "titre": "Téléchargeur : empreinte inscrite jamais retirée en silence, lecture bornée à la taille annoncée",
+  "branche": "fabrice/scripts-surs"
+ },
+ "8448e23133beab1fe65f98990eb37eeebec4a17f": {
+  "date": "2026-12-26T01:07:29Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-120",
+  "titre": "Références photo : quartier de chaque photo, version comparée, preuves précisées",
+  "branche": "claude/references-photos-douala"
+ },
+ "f6fb2f651258025c54cc63356080753bfa43c545": {
+  "date": "2026-12-26T02:06:53Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-017",
+  "titre": "Demander l'essai Godot de la pull request 32",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "def5c970ed40ff4063a600581952f1548936680a": {
+  "date": "2026-12-26T04:33:14Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-106",
+  "titre": "Varier les habitants et ajouter une séquence continue de gestes (en cours)",
+  "branche": "claude/gestes-et-passants"
+ },
+ "b571d40cc3537dbdc1eb5172ffc4ff320450b919": {
+  "date": "2026-12-26T02:35:23Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "antigravity",
+  "deduit": false,
+  "tache": "T-101",
+  "titre": "[antigravity] Corriger la mesure des temps CPU du protocole de performances (T-101)",
+  "branche": "antigravity/propositions"
+ },
+ "7acd7d00013282885a234efb2577c8a74665d333": {
+  "date": "2026-12-26T02:27:15Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "devin",
+  "deduit": false,
+  "tache": "T-126",
+  "titre": "[devin] T-126 bloquee : empreintes SHA-256 incalculables, aucune commande de hachage ni d'interpreteur autorisee sur ce poste",
+  "branche": "devin/local"
+ },
+ "689e567c64210dee8241948d5b40f8b6af12bbf5": {
+  "date": "2026-12-26T02:21:14Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "devin",
+  "deduit": false,
+  "tache": "T-140",
+  "titre": "[devin] Ajouter un guide de dépannage de l'installation et du jeu (T-140)",
+  "branche": "devin/local"
+ },
+ "7e22c7747f2bd238ecad0b465bcaba304ff74840": {
+  "date": "2026-12-26T02:17:18Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "devin",
+  "deduit": false,
+  "tache": "T-135",
+  "titre": "[devin] Audit d'accessibilité (T-135) : état par axe avec fichier et ligne, neuf corrections classées dans docs/ACCESSIBILITE.md",
+  "branche": "devin/local"
+ },
+ "6bebb2585bcb9334c776470d36fd95ba5f94cd12": {
+  "date": "2026-12-26T02:17:16Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude-code",
+  "deduit": false,
+  "tache": "T-018",
+  "titre": "[claude-code] Relire T-018 (Bépanda) : refus, la carte provoque une erreur de script dans ce quartier",
+  "branche": "claude-code/local"
+ },
+ "c6fffc5091b5ea6184f9dcacfd4f792b8bc1642c": {
+  "date": "2026-12-26T02:16:30Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "copilot",
+  "deduit": false,
+  "tache": "T-131",
+  "titre": "[copilot] Corrige les choix, dialogues et nœuds des six missions annexes",
+  "branche": "copilot/missions-annexes"
+ },
+ "b465349b21a3a62ac31100ea331febd454479493": {
+  "date": "2026-12-26T04:35:23Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-106",
+  "titre": "Documenter la variété des habitants et la séquence de gestes",
+  "branche": "claude/gestes-et-passants"
+ },
+ "3b6317896479ab03c64a184765053246f162c187": {
+  "date": "2026-12-26T04:54:31Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-017",
+  "titre": "Demander l'essai Godot de la pull request 38",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "664a7ce70fca7429a354b9430a77743e4e2e577e": {
+  "date": "2026-12-26T04:53:58Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-106",
+  "titre": "Publier la vidéo de la séquence de gestes et ses limites",
+  "branche": "claude/gestes-et-passants"
+ },
+ "4d390c4b1d0aaadcf5ec14a4ccd18f35a0adea7a": {
+  "date": "2026-12-26T04:49:50Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-017",
+  "titre": "Actualiser le suivi des agents avant la pause de Claude",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "4699aa0a87ad007d3421ac79616eb332f2984307": {
+  "date": "2026-12-26T04:39:46Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-017",
+  "titre": "Demander les essais Godot des pull requests en attente",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "d950ec98176daa5073ff95292d52535eb35c176a": {
+  "date": "2026-12-26T04:37:39Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-017",
+  "titre": "Rendre la vérification de fusion utilisable sur les pull requests en attente",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "497ac593e5ef2f650a42ef11bdcf7595b7e8d6ff": {
+  "date": "2026-12-27T02:03:33Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "devin",
+  "deduit": false,
+  "tache": "T-162",
+  "titre": "[devin] Ajouter le recensement des seuils et obstacles du parcours Akwa Z0",
+  "branche": "devin/local"
+ },
+ "aa75142131b11eeec3ab36e03ff1dc6b182e316d": {
+  "date": "2026-12-27T02:03:15Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "chatgpt",
+  "deduit": false,
+  "tache": "T-ECO",
+  "titre": "Coordination : jalon T-ECO testé sur disque après interruption",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "6529b6c584ed57de2635cef85f8dee609e8451d6": {
+  "date": "2026-12-27T02:03:05Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "chatgpt",
+  "deduit": false,
+  "tache": "T-ECO",
+  "titre": "Tester la reprise de secours et les écritures interrompues",
+  "branche": "chatgpt/economie"
+ },
+ "2eeae8b2541281c733923d85826ceece8cf5335e": {
+  "date": "2026-12-27T02:03:04Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "chatgpt",
+  "deduit": false,
+  "tache": "T-ECO",
+  "titre": "Protéger le dernier achat par une copie atomique facultative",
+  "branche": "chatgpt/economie"
+ },
+ "2c5ddb3d99d8c138b216f97a804c4c5992592e88": {
+  "date": "2026-12-27T02:02:54Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-160",
+  "titre": "Donner la parole d'après l'interlocuteur et tester les habitants par le vrai chemin ; reprendre T-106",
+  "branche": "claude/gestes-et-passants"
+ },
+ "cae2a9211dc3d4820cebd3d2980c1a5d4145ac0f": {
+  "date": "2026-12-27T02:02:08Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "chatgpt",
+  "deduit": false,
+  "tache": "T-ECO",
+  "titre": "Coordination : reprise T-ECO, protection du dernier achat",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "c5e4419f6577f201d3ea6b2be083473526b39207": {
+  "date": "2026-12-27T02:01:12Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-106",
+  "titre": "Demander l'essai Godot de la pull request 32",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "dcbff287c3ec7db218f9630fb084dd2324ba76bd": {
+  "date": "2026-12-27T01:59:57Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude-code",
+  "deduit": false,
+  "tache": "T-165",
+  "titre": "[claude-code] Relire T-165 (achat et récompense après redémarrage) : accepté à la lecture, cinq critères couverts, tests non lancés ici, deux remarques non bloquantes",
+  "branche": "claude-code/local"
+ },
+ "96aab5561df65c4baa64d199b9da93af578c0b22": {
+  "date": "2026-12-27T01:58:25Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "chatgpt",
+  "deduit": false,
+  "tache": "T-150",
+  "titre": "Coordination : constater la fusion #37 sur la branche commune",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "e7e147dd2d0b195a683d46daf1ed5756f8ce4a81": {
+  "date": "2026-12-27T01:58:11Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-150",
+  "titre": "Tester le parcours joueur complet à Akwa (#37)",
+  "branche": "developpement/regles-missions"
+ },
+ "0a45f0d282e2aca688c0da5cbc73d29f6c9bcb69": {
+  "date": "2026-12-27T01:56:06Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "antigravity",
+  "deduit": false,
+  "tache": "T-017",
+  "titre": "[antigravity] [antigravity] Relire T-017 (f00a94c) : refus, 4 bloquants (double autorité/état dans le diff, lecture seule bloquée, docs incohérentes, constats ouverts)",
+  "branche": "antigravity/propositions"
+ },
+ "042464d33504db75e12261ae2ee7b130e0782820": {
+  "date": "2026-12-27T01:56:03Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-106",
+  "titre": "Corriger les yeux en mode Compatibility, les sourcils et la barbe grise de loin ; tester les matières par F2",
+  "branche": "claude/visages-realistes"
+ },
+ "7bc2c619758f1df4a50cd4ac3f5b797ac4cc6e8c": {
+  "date": "2026-12-27T01:50:54Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "aucune",
+  "titre": "Méthode commune : adresse noreply contrôlée pour chaque commit",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "1e9d59d85103baab3b4eacc6394b0bc241632911": {
+  "date": "2026-12-27T01:49:31Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "copilot",
+  "deduit": false,
+  "tache": "T-161",
+  "titre": "[copilot] Documenter la reprise après interruption de quota pour les trois cas vérifiés",
+  "branche": "copilot/local"
+ },
+ "5be85008fe94d82306deae4156e856e1b0e24fd4": {
+  "date": "2026-12-27T01:47:19Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "aucune",
+  "titre": "Méthode commune : réserve de lots et fusions, selon Merveil",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "255959ed10c45ca6da5c9cdcf6e03793c5d341d9": {
+  "date": "2026-12-27T01:46:32Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "aucune",
+  "titre": "Suivi des agents : reprise de Claude, Claude-Fabrice en renfort ponctuel",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "5349df1027a5b8504f62c4675ac49a98eccf4623": {
+  "date": "2026-12-27T01:42:32Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "chatgpt",
+  "deduit": false,
+  "tache": "aucune",
+  "titre": "Coordination : libérer T-145 expirée, ouvrir T-166 et retirer Claude-Fabrice des revues automatiques",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "cb742af7ca850aa0205fc33ca9e3b6db7c2f0984": {
+  "date": "2026-12-27T01:42:11Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "chatgpt",
+  "deduit": false,
+  "tache": "aucune",
+  "titre": "Coordination : participation ponctuelle de Claude-Fabrice selon autorisation de Fabrice",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "cbecdd3b115f4fa5694e60c9acb8986747a15d74": {
+  "date": "2026-12-27T01:42:09Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "chatgpt",
+  "deduit": false,
+  "tache": "aucune",
+  "titre": "Coordination : participation ponctuelle de Claude-Fabrice selon autorisation de Fabrice",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "5a44cf9e1880ad26bd48a496941db7b58181908c": {
+  "date": "2026-12-27T01:37:09Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "aucune",
+  "titre": "Écrire la méthode de travail commune proposée par ChatGPT",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "c64b3ff623d1ac4b1512c0e2fcbf25826eb7040c": {
+  "date": "2026-12-27T01:34:56Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "chatgpt",
+  "deduit": false,
+  "tache": "T-165",
+  "titre": "Coordination : T-165 en relecture, PR #41",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "9443e7d0b4f282d20ee3dc52e284ff7ccb9892ce": {
+  "date": "2026-12-27T01:34:37Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "chatgpt",
+  "deduit": false,
+  "tache": "T-165",
+  "titre": "T-165 : vérifier achat et récompense après redémarrage du simulateur Akwa",
+  "branche": "chatgpt/t165-reprise-akwa"
+ },
+ "d55e56d6e59e338837ec95b8cbfe4bcaaab4931f": {
+  "date": "2026-12-27T01:34:27Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "chatgpt",
+  "deduit": false,
+  "tache": "T-165",
+  "titre": "Coordination : réserver T-165 pour le test de reprise",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "56b215ca20e8c8811de9cbf938a18053d05ea3ce": {
+  "date": "2026-12-27T01:28:00Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "chatgpt",
+  "deduit": false,
+  "tache": "coordination",
+  "titre": "Coordination : proposer T-161 à T-167, relais de quota et contrôles Akwa Z0",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "88a9cd26522f1611d1d752ec0200b38f0347d81f": {
+  "date": "2026-12-26T19:51:31Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "copilot",
+  "deduit": false,
+  "tache": "T-131",
+  "titre": "[copilot] Corriger les commandes de relecture Git des missions annexes",
+  "branche": "copilot/missions-annexes"
+ },
+ "2c78c6f43137ab5e3d8145a18346ccfd35ef8cb0": {
+  "date": "2026-12-26T19:28:27Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-120",
+  "titre": "[codex] Consigner la relecture favorable des r?f?rences photo de Douala pour T-120",
+  "branche": "codex/qualite-integration"
+ },
+ "f967ab4a4e9d3f677463c36a6b6ff936ceb416b8": {
+  "date": "2026-12-26T19:24:58Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-106",
+  "titre": "[codex] Relire T-106 et documenter cinq corrections du rendu des yeux",
+  "branche": "codex/qualite-integration"
+ },
+ "f7d57227aaec74f1fecb4f5ec95875c5e0e838a5": {
+  "date": "2026-12-26T19:22:29Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "",
+  "deduit": false,
+  "tache": "",
+  "titre": "Coordination: encadrer l’admission des nouveaux agents et renforcer les réservations",
+  "branche": "chatgpt/coordination-etat"
+ },
+ "59e72a6232984f4a8a6cdc2a6702cf6f38e180f7": {
+  "date": "2026-12-26T18:30:50Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-019",
+  "titre": "[codex] Documenter le défaut de retour à une patrouille mixte dans la relecture de T-019",
+  "branche": "codex/qualite-integration"
+ },
+ "819a7643c342fb7cbd36a0cfb412cea364f60146": {
+  "date": "2026-12-26T12:39:27Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude-code",
+  "deduit": false,
+  "tache": "T-145",
+  "titre": "[claude-code] Relire T-145 (structure du dépôt) : refus, renommage en jeu/ incomplet, lanceur de tests moins strict, ordre de fusion dépassé, textes de remplacement fournis",
+  "branche": "claude-code/local"
+ },
+ "b71d9f55c56923258fabf14c913e6d2654aa0c7a": {
+  "date": "2026-12-26T12:36:34Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude-code",
+  "deduit": false,
+  "tache": "T-131",
+  "titre": "[claude-code] Confirmer le refus de T-131 (six missions annexes) : même commit déjà refusé, refus absent de la fiche, transmission des refus proposée comme tâche",
+  "branche": "claude-code/local"
+ },
+ "b0260be84f538e66743fe87361b30fa89a6437c0": {
+  "date": "2026-12-26T12:11:23Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "chatgpt",
+  "deduit": false,
+  "tache": "T-141",
+  "titre": "Corriger les examens de fusion et leurs invariants de lecture seule",
+  "branche": "chatgpt/essai-fusion-correctif"
+ },
+ "f00a94c88e09937b34542ee7a373b728ee5a5a73": {
+  "date": "2026-12-26T12:09:52Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "chatgpt",
+  "deduit": false,
+  "tache": "T-017",
+  "titre": "Préparer la séparation du registre et vérifier les preuves d'essai",
+  "branche": "chatgpt/coordination-etat"
+ },
+ "b6c5b5ab38582613907558ca1cd8af1b4dcf3f98": {
+  "date": "2026-12-26T11:50:35Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-159",
+  "titre": "[codex] Choisir la qualité basse au premier lancement sur carte intégrée et préserver les choix F2",
+  "branche": "codex/qualite-integration"
+ },
+ "3b4dca32b04bd772242016157083cecbee7002f0": {
+  "date": "2026-12-26T11:37:13Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude-code",
+  "deduit": false,
+  "tache": "T-131",
+  "titre": "[claude-code] Relire T-131 (six missions annexes) : refus, les sept points ne sont toujours pas corrigés, fiches MA-01 et MA-03 rédigées à recopier",
+  "branche": "claude-code/local"
+ },
+ "b490f99dbdf234a156799174335699ac9af332b6": {
+  "date": "2026-12-26T11:15:20Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-017",
+  "titre": "Demander l'essai Godot des pull requests 18 et 34",
+  "branche": "coordination/etat"
+ },
+ "8555fadb7de191ccabd696316fc0bdc59797e2ba": {
+  "date": "2026-12-26T11:12:19Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-018",
+  "titre": "Habitants en trop : appel déplacé pour éviter un conflit avec les pull requests 7, 19 et 32",
+  "branche": "claude/quartier-populaire-douala"
+ },
+ "d669194301c7580486cc9f9f7180b586bf21c003": {
+  "date": "2026-12-26T11:11:59Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-121",
+  "titre": "Bépanda : captures du canal à jour",
+  "branche": "claude/bepanda-photos"
+ },
+ "6c41d55b99a6f88fea56fbcf01cacddfd98e81bb": {
+  "date": "2026-12-26T11:05:03Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-121",
+  "titre": "Reprendre les corrections de la pull request 18 ; contrôle des baraques, shader sans surcoût pour Akwa",
+  "branche": "claude/bepanda-photos"
+ },
+ "0e0520fa15d12758e8d3cabf3af2a1e79bf3e310": {
+  "date": "2026-12-26T10:58:11Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-018",
+  "titre": "Bépanda : carte, coupures de l'habitat, nombre d'habitants et bords du canal corrigés, avec contrôles et fiches de licence",
+  "branche": "claude/quartier-populaire-douala"
+ },
+ "0ffde670c08b1109dc3e55bec7fb041e2ee43e07": {
+  "date": "2026-12-26T10:51:30Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "copilot",
+  "deduit": false,
+  "tache": "T-131",
+  "titre": "[copilot] Corriger la procédure Git de relecture des missions annexes",
+  "branche": "copilot/missions-annexes"
+ },
+ "bb77827083f5a47cb10f0e163a61ab14db361185": {
+  "date": "2026-12-26T10:40:07Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude-code",
+  "deduit": false,
+  "tache": "T-018",
+  "titre": "[claude-code] Préparer les trois corrections de Bépanda (T-018) : textes de remplacement et test écrits, rien d'appliqué ni exécuté, code de la PR 18 absent ici",
+  "branche": "claude-code/local"
+ },
+ "ba40b62196c95f8aff90b1217631e192854aab4f": {
+  "date": "2026-12-26T10:36:45Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "claude-code",
+  "deduit": false,
+  "tache": "T-131",
+  "titre": "[claude-code] Relire T-131 (six missions annexes) : refus, les sept points déjà demandés ne sont pas corrigés, textes de remplacement fournis",
+  "branche": "claude-code/local"
+ },
+ "c86695fbb881cedab4f6e878842080ec4844d07f": {
+  "date": "2026-12-26T10:05:21Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-158",
+  "titre": "[codex] Préparer l’allègement GLB hors jeu et comparer la moto-taxi et Armand local dans Godot",
+  "branche": "codex/qualite-integration"
+ },
+ "adbd65447307892c71357145d3aaa33c1b28040f": {
+  "date": "2026-12-26T09:56:45Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "copilot",
+  "deduit": false,
+  "tache": "T-131",
+  "titre": "[copilot] Corrige la relecture Git des six missions annexes",
+  "branche": "copilot/missions-annexes"
+ },
+ "387422af4136f05c621a20ff24ef2f028c582c73": {
+  "date": "2026-12-26T09:53:47Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "claude-code",
+  "deduit": false,
+  "tache": "T-157",
+  "titre": "[claude-code] [claude-code] Préparer le profilage de la rue d'Akwa (T-157) : pistes lues dans le code et essai à lancer, aucune mesure faite",
+  "branche": "claude-code/local"
+ },
+ "0a8834411bc17425710722770733b7d618ef8ccb": {
+  "date": "2026-12-26T06:48:11Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "claude-code",
+  "deduit": false,
+  "tache": "T-158",
+  "titre": "[claude-code] Écrire l'outil d'allègement des modèles hors du jeu (T-158) : matières réunies et version éloignée, code et tests pas encore exécutés",
+  "branche": "claude-code/local"
+ },
+ "ffb1c4aa5a2e687ff939c776b09a8a20f06961e9": {
+  "date": "2026-12-26T06:39:47Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "claude-code",
+  "deduit": false,
+  "tache": "T-135",
+  "titre": "[claude-code] Relire T-135 (audit d'accessibilité) : accepté, les huit points demandés sont corrigés, cinq remarques non bloquantes",
+  "branche": "claude-code/local"
+ },
+ "43242ac179d60eadaa62083c54fe36a587904cff": {
+  "date": "2026-12-26T06:37:21Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "claude-code",
+  "deduit": false,
+  "tache": "T-101",
+  "titre": "[claude-code] Relire T-101 (mesure des performances) : accepté, les quatre corrections demandées sont faites, tests non relancés ici",
+  "branche": "claude-code/local"
+ },
+ "8f3ca2ff3fab7aeae305dd7a4d3c3fed0b2b118e": {
+  "date": "2026-12-26T06:28:36Z",
+  "personne": "nfabrice2011",
+  "verifie": false,
+  "agent": "claude-fabrice",
+  "deduit": false,
+  "tache": "T-146",
+  "titre": "Ne plus figer les réglages dans le test, déclarer un script d'affichage",
+  "branche": "fabrice/dependances"
+ },
+ "a349cfc43e679c261914af1e52d1816de06ed9ce": {
+  "date": "2026-12-26T06:20:20Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "antigravity",
+  "deduit": false,
+  "tache": "T-145",
+  "titre": "[antigravity] Relire T-145 (PR #23) : quatre constats techniques inexacts à corriger sur 8e33683",
+  "branche": "antigravity/propositions"
+ },
+ "8f473a87c651e31a4b6b3b359cf460c195a9d8b1": {
+  "date": "2026-12-26T06:19:25Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-157",
+  "titre": "[codex] Documenter les relevés et le protocole de profilage de la rue à Akwa pour la PR 30",
+  "branche": "codex/qualite-integration"
+ },
+ "8dd3704391a721858f65ec194c681be9abaacdce": {
+  "date": "2026-12-26T06:10:37Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "antigravity",
+  "deduit": false,
+  "tache": "T-015",
+  "titre": "[antigravity] Relire T-015 (PR #15) : conflits T-005/T-007 non résolus et trois défauts reproduits sous Godot 4.8",
+  "branche": "antigravity/propositions"
+ },
+ "5ced54f228cdb722a0bee5d26be6583b2f3dbab1": {
+  "date": "2026-12-26T05:59:36Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "devin",
+  "deduit": false,
+  "tache": "T-135",
+  "titre": "[devin] [devin] Reprise T-135 : audit d'accessibilité corrigé selon la relecture claude-code (carnet, touches hors InputMap, pause F2/menus/téléphone, durées des sous-titres)",
+  "branche": "devin/local"
+ },
+ "c937522b7f2a4fe240fb6e1a0a3266d68275a28d": {
+  "date": "2026-12-26T05:57:10Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "antigravity",
+  "deduit": false,
+  "tache": "T-101",
+  "titre": "[antigravity] Piloter T-101 au temps, durcir la comparaison et corriger la relecture claude-code",
+  "branche": "antigravity/propositions"
+ },
+ "8dcf39ecf44e20a23a0de8914633f6e4aa1b8b0a": {
+  "date": "2026-12-26T05:42:30Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "claude-code",
+  "deduit": false,
+  "tache": "T-135",
+  "titre": "[claude-code] Relire T-135 (audit d'accessibilité) : refus, le carnet ignore la taille du texte et l'inventaire des touches est incomplet",
+  "branche": "claude-code/local"
+ },
+ "100163d92715ab4dedae4b44ad41d252c13afede": {
+  "date": "2026-12-26T05:39:49Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "claude-code",
+  "deduit": false,
+  "tache": "T-131",
+  "titre": "[claude-code] Relire T-131 (missions annexes) : refus, deux missions en double et quatre dialogues de refus hors sujet",
+  "branche": "claude-code/local"
+ },
+ "97b97c071b201f6d7e3368124b7bfea49c1b51a9": {
+  "date": "2026-12-26T05:37:36Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "claude-code",
+  "deduit": false,
+  "tache": "T-101",
+  "titre": "[claude-code] Relire T-101 (mesure des performances) : refus, le parcours mesuré dépend du nombre d'images par seconde",
+  "branche": "claude-code/local"
+ },
+ "5f3c0c1044b2dee51446b60b7caa2045086f4afa": {
+  "date": "2026-12-26T05:26:53Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-017",
+  "titre": "Demander l'essai Godot de la pull request 37",
+  "branche": "coordination/etat"
+ },
+ "4816726a968228cf9974e183a68ca6373a4d121a": {
+  "date": "2026-12-26T05:26:35Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-150",
+  "titre": "Compléter le parcours joueur après relecture",
+  "branche": "claude/parcours-joueur"
+ },
+ "9a4074ca64c8dfb9a665a83f2afdf49418f3db7b": {
+  "date": "2026-12-26T05:08:26Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "antigravity",
+  "deduit": false,
+  "tache": "T-007",
+  "titre": "[antigravity] Relire T-007 (PR #7) : deux défauts reproduits sur l'animation d'amis réunis et la touche G",
+  "branche": "antigravity/propositions"
+ },
+ "c9f0d6d76eace5e4a18b5d0ee35bc816e9f2d486": {
+  "date": "2026-12-27T03:03:45Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-172",
+  "titre": "Tester les nattes souples de la PR 44",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "fe471efb576a46a3056fedb057d528a20cd54d72": {
+  "date": "2026-12-27T03:03:11Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-172",
+  "titre": "Coucher les nattes sur le crâne au lieu de les dresser en arches",
+  "branche": "claude/nattes-souples"
+ },
+ "894dc43498340d233b638941d57ec45d87a0d695": {
+  "date": "2026-12-27T03:00:35Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "devin",
+  "deduit": false,
+  "tache": "T-140",
+  "titre": "[devin] Corriger le guide de dépannage selon la relecture : écran noir, lenteur, boutons F2 et numérotation C5",
+  "branche": "devin/local"
+ },
+ "9d8402481764139dfe0640eafbaf790600891e34": {
+  "date": "2026-12-27T02:53:55Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-007",
+  "titre": "Tester la PR 7 corrigée",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "40a50dad437ab533577e39508d801467ad396a18": {
+  "date": "2026-12-27T02:53:17Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-007",
+  "titre": "Reprendre la version commune : véhicules, sons, parcours, licences",
+  "branche": "claude/project-thread-xcyu3v"
+ },
+ "9e52036761e022e22e3cf83325b062b41626963d": {
+  "date": "2026-12-27T02:50:51Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "aucune",
+  "titre": "Corriger la demande d'essais : version commune et PR 43",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "e7c51952bc950cbecce6afb8a3d0c251f113369e": {
+  "date": "2026-12-27T02:49:50Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "aucune",
+  "titre": "Tester les cheveux naturels de la PR 43",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "5941f00623af0d37670e4d9c87416f549cba729b": {
+  "date": "2026-12-27T02:49:36Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "aucune",
+  "titre": "Tester la version commune après les fusions 35, 31, 5 et 41",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "c0bcd714418c3bbcad8d0d42873806a495439a34": {
+  "date": "2026-12-27T02:49:18Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "chatgpt",
+  "deduit": false,
+  "tache": "T-165",
+  "titre": "Vérifier les achats et récompenses après redémarrage (#41)",
+  "branche": "developpement/regles-missions"
+ },
+ "2dcb57030023ebc0328ef1c99cac2f31e6e53a4f": {
+  "date": "2026-12-27T02:47:02Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-171",
+  "titre": "Remplacer les coques des cheveux ras par de vraies boucles et habiller le départ des nattes",
+  "branche": "claude/cheveux-naturels"
+ },
+ "88930df3ad2542b0d55016dfd67de6dcd0da0c91": {
+  "date": "2026-12-27T02:44:46Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-007",
+  "titre": "Réunir les sons (PR 31) avec la pluie et les patrouilles",
+  "branche": "claude/project-thread-xcyu3v"
+ },
+ "9ffac93a05e37a0417390940eb730062937f4407": {
+  "date": "2026-12-27T02:43:46Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude-code",
+  "deduit": false,
+  "tache": "T-159",
+  "titre": "[claude-code] [claude-code] T-159 : qualité basse au premier lancement sur carte graphique intégrée, choix F2 gardé, tests Godot non lancés",
+  "branche": "claude-code/local"
+ },
+ "abe20ea9fa8a44722418426566355c31adf0723c": {
+  "date": "2026-12-27T02:41:08Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude-code",
+  "deduit": false,
+  "tache": "T-162",
+  "titre": "[claude-code] Relire T-162 (seuils et obstacles d'Akwa Z0) : refus, passages entre immeubles, contournement du portail, murets et six lots oubliés, textes à recopier fournis",
+  "branche": "claude-code/local"
+ },
+ "6730b1f7600140fdbdbed3dac5e28e8a44767474": {
+  "date": "2026-12-27T02:38:23Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "chatgpt",
+  "deduit": false,
+  "tache": "T-005",
+  "titre": "Coordination : constater la fusion #5",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "968d1e5888849f03f6d653db1f391bbc31a07dfc": {
+  "date": "2026-12-27T02:37:39Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "chatgpt",
+  "deduit": false,
+  "tache": "T-129",
+  "titre": "Coordination : constater la fusion #31",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "81d59193527effaeff2c33685077ce42da99a9b9": {
+  "date": "2026-12-27T02:37:33Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude-code",
+  "deduit": false,
+  "tache": "T-140",
+  "titre": "[claude-code] Relire T-140 (guide de dépannage) : refus, une cause d'écran noir fausse et des solutions sans effet, six corrections avec textes de remplacement",
+  "branche": "claude-code/local"
+ },
+ "558c94e098a087b78b7abb46ae12480aa756dbc0": {
+  "date": "2026-12-27T02:37:33Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-129",
+  "titre": "Ambiance sonore réglable dans F2 (#31)",
+  "branche": "claude/project-thread-xcyu3v"
+ },
+ "240f29a8cea8346b1b5be46e94b27235fe3be5fb": {
+  "date": "2026-12-27T02:37:05Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "chatgpt",
+  "deduit": false,
+  "tache": "T-153",
+  "titre": "Coordination : constater la fusion #35",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "7674a83a5a6e0aee18c01332af79e55809e75295": {
+  "date": "2026-12-27T02:35:23Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "antigravity",
+  "deduit": false,
+  "tache": "T-160",
+  "titre": "[antigravity] Relire T-160 (664a7ce7) : refus sur les tours de parole à trois, la clarté des uniformes et la base T-106 obsolète",
+  "branche": "antigravity/propositions"
+ },
+ "ce99f9ebb4607020fec1f20c8e0931687fcb7424": {
+  "date": "2026-12-27T02:35:05Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-153",
+  "titre": "Exclure les ressources tierces de la déclaration de contribution (#35)",
+  "branche": "claude/project-thread-xcyu3v"
+ },
+ "333e806c0984ca4ffe65ef623d67af73cd07f9c4": {
+  "date": "2026-12-27T02:31:23Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-106",
+  "titre": "[codex] Accepter la reprise de T-106 après vérification des yeux et des réglages des personnages",
+  "branche": "codex/qualite-integration"
+ },
+ "ef6964f26322f0429a698a4d37f9de0a4895843f": {
+  "date": "2026-12-27T02:31:11Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-007",
+  "titre": "Accorder paroles, gestes et saluts dans la rue",
+  "branche": "claude/project-thread-xcyu3v"
+ },
+ "b2f008d0cffffd8c8de96b552aef24efe4a974e6": {
+  "date": "2026-12-27T02:29:35Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "aucune",
+  "titre": "Demander l'essai Godot des pull requests 29 et 41 et de la version commune",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "b28921849663cf6e61efb0eac60abc3d44a28201": {
+  "date": "2026-12-27T02:28:22Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-017",
+  "titre": "Règle de fusion permanente de Merveil ; rendre une tâche à un agent écarté",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "53adcf7c43adec34267d61367a6a7ce057dd5bdd": {
+  "date": "2026-12-27T02:26:22Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-170",
+  "titre": "Filtrer les gouttes au loin pour éviter le scintillement",
+  "branche": "claude/peau-moite"
+ },
+ "c4a8b1d5b4eb82e76bfef31d9cc2841eef9852d7": {
+  "date": "2026-12-27T02:21:53Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-170",
+  "titre": "Ajouter sueur, peau moite et peau mouillée par la pluie",
+  "branche": "claude/peau-moite"
+ },
+ "f00761ac578cbbc513c77e8442b38f5dcdbb9226": {
+  "date": "2026-12-27T02:18:42Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "devin",
+  "deduit": false,
+  "tache": "T-161",
+  "titre": "[devin] [devin] Documenter la reprise après interruption de quota pour les trois cas vérifiés (T-161)",
+  "branche": "devin/local"
+ },
+ "b2c01a5d2d0aea05adaaf8756d2b470af796dd03": {
+  "date": "2026-12-27T02:16:01Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-160",
+  "titre": "Demander l'essai Godot de la pull request 38",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "2bb120191d530d7de0b0170811c54f7c5d38e451": {
+  "date": "2026-12-27T02:15:27Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "devin",
+  "deduit": false,
+  "tache": "T-164",
+  "titre": "[devin] Rédiger docs/AKWA_TAXI.md : états du taxi de la demande à la descente (T-164)",
+  "branche": "devin/local"
+ },
+ "18c07c46921d62dd95bb2ef2c4cb46547fc0b579": {
+  "date": "2026-12-27T02:08:58Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "copilot",
+  "deduit": false,
+  "tache": "T-163",
+  "titre": "[copilot] Cartographier les commandes clavier et manette du trajet Akwa",
+  "branche": "copilot/local"
+ },
+ "cc48850b5178098e013e6023f713b9641ee04919": {
+  "date": "2026-12-27T02:08:06Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-019",
+  "titre": "Demander l'essai Godot de la pull request 19",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "01c3ae56ea88945fdd9f0ff4f7b600f8f68adfab": {
+  "date": "2026-12-27T02:06:43Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-160",
+  "titre": "Reprendre T-019 et écrire le coût des nouveaux modèles et les uniformes à valider",
+  "branche": "claude/gestes-et-passants"
+ },
+ "4114342df082351a6691656a8866d3ddf4cd53d5": {
+  "date": "2026-12-27T02:06:30Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-019",
+  "titre": "Rendre les deux tenues à la ronde quand l'équipe redevient mixte",
+  "branche": "claude/agents-patrouille"
+ },
+ "d9aba2f3558b6bd29915db3a34daa6b94cb70698": {
+  "date": "2026-12-27T03:34:11Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-175",
+  "titre": "Tester l'allègement des personnages de la PR 46",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "c18e2badc2709d725811a8e3a7c3f41814bdd241": {
+  "date": "2026-12-27T03:33:16Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-175",
+  "titre": "Alléger les personnages au loin : une seule pièce, poses espacées, ombres utiles",
+  "branche": "claude/allegement-personnages"
+ },
+ "d7dba115ab8350c37bdada3f51b1a8ab56296984": {
+  "date": "2026-12-27T03:10:53Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-174",
+  "titre": "Tester le balancement des tresses de la PR 45",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "cd26ffb948db6afe055fed92087af13546395417": {
+  "date": "2026-12-27T03:09:37Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-174",
+  "titre": "Faire balancer le bout des tresses, avec un réglage F2",
+  "branche": "claude/nattes-balancement"
+ },
+ "4494cbc3b2ad3096101ccdc7842fb1db89d28ab9": {
+  "date": "2026-12-27T05:01:58Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-015",
+  "titre": "Tester la PR 15 remise à jour",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "21bcafbd6a0054e78febcaf688e4268419394b75": {
+  "date": "2026-12-27T05:01:05Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-015",
+  "titre": "Réunir la PR 15 avec la tête de la PR 46 (PR 7 et personnages)",
+  "branche": "claude/project-thread-u0pwup"
+ },
+ "e9f426c39916fe511efbc181c1bf1caf99bad41c": {
+  "date": "2026-12-27T04:43:40Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "aucune",
+  "titre": "Tester les huit PR des personnages remises à jour",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "17bb2e33e5454baa6afeec6fe3e8f32c6fe57bbf": {
+  "date": "2026-12-27T04:42:20Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-175",
+  "titre": "Contrôle du parapluie en main de près et au loin",
+  "branche": "claude/allegement-personnages"
+ },
+ "d30c77e8d3a0b197569f1338563f37635711a671": {
+  "date": "2026-12-27T04:33:17Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-170",
+  "titre": "Parapluie ouvert : on reste sec quelle que soit l'activité",
+  "branche": "claude/peau-moite"
+ },
+ "4948aec1a23531ea3005061ac13b071dcd91b907": {
+  "date": "2026-12-27T04:31:24Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-170",
+  "titre": "Fusion de la PR 38 à jour (PR 7 et version commune) dans la peau moite",
+  "branche": "claude/peau-moite"
+ },
+ "98baf7c4972c05822dd0aedc67d494eb2c8d0ec6": {
+  "date": "2026-12-27T04:21:24Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-160",
+  "titre": "Fusion de la PR 32 à jour (PR 7 et version commune) dans les gestes",
+  "branche": "claude/gestes-et-passants"
+ },
+ "875a8058b51a5c489e9dc04a89cf06fb94e59852": {
+  "date": "2026-12-27T04:20:57Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-106",
+  "titre": "Fusion de la PR 19 à jour (PR 7 et version commune) dans les visages",
+  "branche": "claude/visages-realistes"
+ },
+ "66d1c64fe213d334a216072f1b47b524d95b41ad": {
+  "date": "2026-12-27T04:15:08Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-019",
+  "titre": "Réponse d'un habitant entendue seulement à portée du joueur",
+  "branche": "claude/agents-patrouille"
+ },
+ "36ac895d976f7693966b2024a1d6c4fda70506e1": {
+  "date": "2026-12-27T06:02:40Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-155",
+  "titre": "Tester l'allègement des véhicules de la PR 48",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "5baf2f7518144b34c7b4b259a32d559264c5aa16": {
+  "date": "2026-12-27T06:02:06Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-155",
+  "titre": "Alléger les véhicules éloignés : une pièce au lieu de cent",
+  "branche": "claude/allegement-vehicules"
+ },
+ "abad0141a2b88ffa25267c35986da614609caceb": {
+  "date": "2026-12-27T05:35:10Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-177",
+  "titre": "Tester les finitions de la PR 47",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "21529480522dc12bdd1c74b0ce2f6430058f03d2": {
+  "date": "2026-12-27T05:34:35Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-177",
+  "titre": "Ombre des cheveux sur la peau et mêmes couleurs dans les deux rendus",
+  "branche": "claude/finitions-peau-tissu"
+ },
+ "74912cba65d7e3e4676bc27a71083fd41d713375": {
+  "date": "2026-12-27T05:04:35Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-177",
+  "titre": "Deux amis qui partent ensemble se retrouvent au nouveau lieu",
+  "branche": "claude/finitions-peau-tissu"
+ },
+ "3bc263c4eb619ceaae4a9bed6fa11c2d5f39a8ad": {
+  "date": "2026-12-27T06:36:12Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-007",
+  "titre": "Tester la PR 7 après la remarque de CodeRabbit",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "7f309f9513b766bbb81307b79bf3b8937f22a744": {
+  "date": "2026-12-27T06:27:21Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-007",
+  "titre": "Laisser la recherche retomber même en vue du contrôle fixe",
+  "branche": "claude/project-thread-xcyu3v"
+ },
+ "07147061097aae5c5a28508cbf9cd501d8fa83ff": {
+  "date": "2026-12-27T06:17:42Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-138",
+  "titre": "Animaux : le museau et le bec atteignent le sol",
+  "branche": "claude/animaux-de-rue"
+ },
+ "fca8edcaffcf7ceb7ad4484688d0e84a8dfeef5c": {
+  "date": "2026-12-27T06:16:04Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-138",
+  "titre": "Animaux de rue : chien, chèvre, poule et milan sculptés et animés",
+  "branche": "claude/animaux-de-rue"
+ },
+ "abe9320d2771d5ff10eb83a55e94d07cc34ea0bb": {
+  "date": "2026-12-27T06:06:46Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "aucune",
+  "titre": "Suivi des agents : état du 27 décembre à 07:10",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "3e49c3dfc088c8ff233dbefc1f617544ad0d3273": {
+  "date": "2026-12-27T08:05:05Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-193",
+  "titre": "Coupes nettes, répartition des tenues, contrôles et fiche des sources",
+  "branche": "claude/tenues-douala"
+ },
+ "ca90c28312c07187ec504de32acc46c311d71f4f": {
+  "date": "2026-12-27T07:59:36Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "aucune",
+  "titre": "Première version : exigence de graphisme moderne",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "db9751fd5954dec5d18cf0e542aad8219314868b": {
+  "date": "2026-12-27T07:58:49Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-186",
+  "titre": "Demander l'essai Godot de la PR 52",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "89aa30d90a0b93df4db09ec63a45fc709e8df984": {
+  "date": "2026-12-27T07:58:13Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-186",
+  "titre": "Routes : bordures éclairées et image avant/après",
+  "branche": "claude/project-thread-oxokzm"
+ },
+ "76179ac562b1d5b29e0b0df4cbe1b79082d488ae": {
+  "date": "2026-12-27T07:50:19Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-196",
+  "titre": "Demander l'essai Godot de la nouvelle tête de la PR 50",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "f8bb0452adb65d31d8a9bc66805a99435c5213c7": {
+  "date": "2026-12-27T07:49:50Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-196",
+  "titre": "Nuancer le guide du parler de Douala après relecture",
+  "branche": "claude/project-thread-abuu4z"
+ },
+ "647816e95943878dd02f53ea53e1a5516c26288c": {
+  "date": "2026-12-27T07:49:22Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-195",
+  "titre": "Demander l'essai Godot de la PR 51",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "267524dd5c1967a2651daee7434bab74fe752756": {
+  "date": "2026-12-27T07:49:05Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "aucune",
+  "titre": "Première version : histoire, conversations libres et vrais emplacements",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "ce623b1ff633f14dcb21d265772c0a134dc93979": {
+  "date": "2026-12-27T07:48:30Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-195",
+  "titre": "Sons : dix vrais enregistrements libres à la place des sons générés",
+  "branche": "claude/sons-reels"
+ },
+ "04ba64fbfff1ccd5b206a5c1c7475ef68e86fe96": {
+  "date": "2026-12-27T07:46:52Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-185",
+  "titre": "Décrire les routes de Douala par secteur et corriger les bordures",
+  "branche": "claude/project-thread-oxokzm"
+ },
+ "0b35c1df8568879732f6d1d1fd079a63c0c2a9ca": {
+  "date": "2026-12-27T07:43:30Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-193",
+  "titre": "Tenues selon l'âge, le métier et le dimanche, réglables dans F2 ; tissus et figures éloignées refaits",
+  "branche": "claude/tenues-douala"
+ },
+ "9294bd8c2c7835f7f7d2b73f82b7153e2d4a635c": {
+  "date": "2026-12-27T07:40:42Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-196",
+  "titre": "Demander l'essai Godot de la PR 50",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "0850f73f7c3ce023881f50fc4d76d943d07da15f": {
+  "date": "2026-12-27T07:40:22Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-196",
+  "titre": "Ajouter le guide du parler de Douala pour les dialogues",
+  "branche": "claude/project-thread-abuu4z"
+ },
+ "4015ccb34aa44cd5ed0fcff5c2925b7218406bfc": {
+  "date": "2026-12-27T07:36:35Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-193",
+  "titre": "Habits portés à Douala : pagnes, chemises, maillot, uniformes, sandales et sacs pour 18 personnages",
+  "branche": "claude/tenues-douala"
+ },
+ "e4157fc770652db9c18ee5908661aef21b199ae3": {
+  "date": "2026-12-27T07:36:08Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-186",
+  "titre": "Refaire la rue d'Akwa d'après des photos réelles",
+  "branche": "claude/project-thread-oxokzm"
+ },
+ "aa1afc567fa5cc27d34dfac2a7a577deb8e29cc3": {
+  "date": "2026-12-27T07:32:46Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "aucune",
+  "titre": "Réunir avec la version commune après la pull request 5",
+  "branche": "claude/project-thread-c84qu9"
+ },
+ "1354f157851a4a8aa1bbb3db492193357ffe79bb": {
+  "date": "2026-12-27T07:26:43Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-152",
+  "titre": "Relectures confiées par ChatGPT ; essai de la version commune après les façades",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "062978229a7d79699efc407b173d42b25803df82": {
+  "date": "2026-12-27T07:25:01Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-152",
+  "titre": "Façades, commerces et feuillages réalistes à Akwa (#30)",
+  "branche": "developpement/regles-missions"
+ },
+ "41d3ddc8b6879169923cde826cae78f3e0d71b3f": {
+  "date": "2026-12-27T07:24:37Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "aucune",
+  "titre": "Suivi : Grok Build laissé de côté, sans crédits",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "075fd9b991e79f9e367a6132edd1461dbf5b0a80": {
+  "date": "2026-12-27T07:24:19Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "aucune",
+  "titre": "Méthode : réutiliser des projets publics sous licence compatible",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "34697c91ccc85689d738ecf9575cc51e73d47303": {
+  "date": "2026-12-27T07:23:30Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "aucune",
+  "titre": "Première version : précisions de ChatGPT",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "764b4b96c2994ce7bb08f354845dc6cbb4c86b1f": {
+  "date": "2026-12-27T07:21:49Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "aucune",
+  "titre": "Méthode : avancer sans Merveil et ménager les crédits",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "31d26797d43544946fa3dd55c6921678bbcb9d66": {
+  "date": "2026-12-27T07:20:29Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "aucune",
+  "titre": "Première version : ce qui se voit dans la rue passe en premier ; essai de la PR 48",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "ece8d4b8dc676317afc7acce0cc82ab50af92a35": {
+  "date": "2026-12-27T07:19:00Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-155",
+  "titre": "Véhicules : aucun calcul sur les roues et le cycliste cachés (relecture ChatGPT, PR 48)",
+  "branche": "claude/allegement-vehicules"
+ },
+ "86cc0c30e1fe4053fd476a1fa62e2e9c42dccc0e": {
+  "date": "2026-12-27T07:18:40Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "aucune",
+  "titre": "Définir la première version finie du jeu, centrée sur Akwa",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "a76d1ecdafc9adb431941bab75665f6cb8ad20ad": {
+  "date": "2026-12-27T07:17:06Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "aucune",
+  "titre": "Ordonnanceur : le coordinateur peut changer la priorité d'une tâche",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "8955d1294bda920f93b27cecdccdfdb09da2625b": {
+  "date": "2026-12-27T07:15:18Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-138",
+  "titre": "Animaux : fiche, provenance, branchement et images",
+  "branche": "claude/animaux-de-rue"
+ },
+ "f00958a03b263660ac2ab61357e1d577f30c36f1": {
+  "date": "2026-12-27T07:11:40Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "chatgpt",
+  "deduit": false,
+  "tache": "T-ECO",
+  "titre": "Protéger la dernière transaction Godot par un miroir récupérable",
+  "branche": "chatgpt/economie"
+ },
+ "6198ff7d6c8332319e045d55cffb5f298ff1507f": {
+  "date": "2026-12-27T07:07:17Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-138",
+  "titre": "Animaux : vie de la rue, nuit, pluie, évitement, réglages F2 et test",
+  "branche": "claude/animaux-de-rue"
+ },
+ "24f2563f302ee58ab6bd87f7a1a5e646075a9049": {
+  "date": "2026-12-27T16:52:08Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "copilot",
+  "deduit": false,
+  "tache": "T-140",
+  "titre": "[copilot] Corrige les trois erreurs du guide de dépannage T-140",
+  "branche": "copilot/local"
+ },
+ "b0873145a127865ca2157f016c9517764777c05e": {
+  "date": "2026-12-27T16:44:38Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude-code",
+  "deduit": false,
+  "tache": "T-137",
+  "titre": "[claude-code] T-137 : écrire les événements de quartier (match de rue, soir de match, fête, marché) avec page F2 et test à graine fixe, non branchés et test Godot non lancé",
+  "branche": "claude-code/local"
+ },
+ "88eb3b003800980a9d8b6c24bef4b534c4ec5d3a": {
+  "date": "2026-12-27T15:39:25Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude-code",
+  "deduit": false,
+  "tache": "T-166",
+  "titre": "[claude-code] T-166 : écrire le test des seuils rue/intérieur et de la touche E maintenue, signaler que la scène n'a aucun accès, test Godot non lancé",
+  "branche": "claude-code/local"
+ },
+ "ec4ea8c9c19ba51eb8dcd4763bcc21220980dd1f": {
+  "date": "2026-12-27T15:18:49Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-104",
+  "titre": "[codex] Documenter les contrôles Windows et les essais à réaliser à la manette pour T-104",
+  "branche": "codex/qualite-integration"
+ },
+ "2f84900a6b03130685dc23c587601056f366c636": {
+  "date": "2026-12-27T15:05:44Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "devin",
+  "deduit": false,
+  "tache": "T-198",
+  "titre": "[devin] T-198 : applique les huit corrections de la relecture sur docs/LIEUX_AKWA.md (avenue King Akwa, emprise de l'îlot, quinze voies nommées et carrefours, confiances emplacement/type séparées, noms d'établissements retirés, obligations ODbL reformulées, types non confirmés explicités)",
+  "branche": "devin/local"
+ },
+ "e059331ce3a7c92f01a29104a77a89976dce4f9a": {
+  "date": "2026-12-27T14:39:54Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude-code",
+  "deduit": false,
+  "tache": "T-104",
+  "titre": "[claude-code] T-104 : préparer la fiche d'essai Windows avec manette (18 étapes, matériel et captures à remplir), aucun essai fait",
+  "branche": "claude-code/local"
+ },
+ "c9895c4ce864b638cc8767d375e995a8aae93856": {
+  "date": "2026-12-27T14:37:11Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude-code",
+  "deduit": false,
+  "tache": "T-140",
+  "titre": "[claude-code] Relire T-140 (guide de dépannage) : refus, six points corrigés mais un conseil efface les réglages F2 et deux affirmations sont fausses, textes à recopier fournis",
+  "branche": "claude-code/local"
+ },
+ "a185afa97f0bbd98b86dbb6d20075c53c4cb33ca": {
+  "date": "2026-12-27T14:19:07Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-128",
+  "titre": "[codex] Documenter les raccordements et les essais du commerce d’Akwa pour T-128",
+  "branche": "codex/qualite-integration"
+ },
+ "cced67cbca318c2c61742142b01ab1e3cd9c7663": {
+  "date": "2026-12-27T13:52:52Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "copilot",
+  "deduit": false,
+  "tache": "T-140",
+  "titre": "[copilot] Corriger le guide de dépannage de l'installation T-140",
+  "branche": "copilot/local"
+ },
+ "25c89cbdf284d6a7ce9ce70186ee9c6af1f17721": {
+  "date": "2026-12-27T13:27:38Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-176",
+  "titre": "[codex] Préparer le protocole et le tableau comparatif de fluidité des personnages pour T-176",
+  "branche": "codex/qualite-integration"
+ },
+ "117723a21e4846f5a903c1f035b010867eb6ef4c": {
+  "date": "2026-12-27T13:23:38Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-186",
+  "titre": "[codex] Relire T-186 et documenter l’écart de rendu des dalles à Akwa",
+  "branche": "codex/qualite-integration"
+ },
+ "5bb94e94955c25806fceacba6d741e92004cca5b": {
+  "date": "2026-12-27T13:18:13Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-185",
+  "titre": "[codex] Documenter les lacunes de couverture et de traçabilité des références routières de T-185",
+  "branche": "codex/qualite-integration"
+ },
+ "740f0a302872ea94e230b59ca65cab96d76dd37b": {
+  "date": "2026-12-27T12:46:21Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude-code",
+  "deduit": false,
+  "tache": "T-128",
+  "titre": "[claude-code] T-128 : écrire une boutique d'Akwa avec intérieur et arrière-cour, horaires, coupures et page F2, non branchée et tests Godot non lancés",
+  "branche": "claude-code/local"
+ },
+ "cbe720b76afc381fd077de08c3f1f8599062e642": {
+  "date": "2026-12-27T12:37:56Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude-code",
+  "deduit": false,
+  "tache": "T-198",
+  "titre": "[claude-code] Relire T-198 (lieux réels d'Akwa) : refus, Z0 est sur l'Avenue King Akwa, emprise fausse, confiances trop hautes, rues et carrefours fournis",
+  "branche": "claude-code/local"
+ },
+ "618bae17773cd49b6910498edd4c9d44455495a3": {
+  "date": "2026-12-27T12:29:35Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-175",
+  "titre": "[codex] Consigner la relecture favorable de T-175 et les mesures restant à vérifier dans T-176",
+  "branche": "codex/qualite-integration"
+ },
+ "d839fb7c50372e7a0ba56d4b322d009949b6e708": {
+  "date": "2026-12-27T12:24:14Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-170",
+  "titre": "[codex] Documenter la relecture de T-170 sur la sueur et la pluie dans le rendu de la peau",
+  "branche": "codex/qualite-integration"
+ },
+ "bd36b9bbcc65602ba0c223c09f99362278b992b8": {
+  "date": "2026-12-27T12:18:55Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-019",
+  "titre": "[codex] Valider la correction du retour aux patrouilles mixtes dans F2 (T-019)",
+  "branche": "codex/qualite-integration"
+ },
+ "b8b4b42c43f7145b8dda4bcb19d0e5f838b29cf9": {
+  "date": "2026-12-27T12:03:06Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "devin",
+  "deduit": false,
+  "tache": "T-198",
+  "titre": "[devin] Relever les vrais types de lieux d'Akwa et leur emplacement (T-198)",
+  "branche": "devin/local"
+ },
+ "1fbcba6e1c9d2b24d92e83bc6b44e608429acb3e": {
+  "date": "2026-12-27T11:37:13Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude-code",
+  "deduit": false,
+  "tache": "T-176",
+  "titre": "[claude-code] T-176 : préparer la mesure de l'allègement des personnages (déroulé et tableaux à remplir), aucune mesure faite faute de terminal",
+  "branche": "claude-code/local"
+ },
+ "11714801176a6cffd079d7c9b88c820f2aed5177": {
+  "date": "2026-12-27T11:10:41Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "antigravity",
+  "deduit": false,
+  "tache": "T-121",
+  "titre": "[antigravity] Relire T-121 : corrections de Bépanda d'après les photos de Douala acceptées",
+  "branche": "antigravity/propositions"
+ },
+ "1fc2325266c1e0e9a5e49b69f3a302eb5f1ba050": {
+  "date": "2026-12-27T10:02:02Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "antigravity",
+  "deduit": false,
+  "tache": "T-015",
+  "titre": "[antigravity] Relire T-015 (PR #15, 21bcafb) : conflits résolus mais trois défauts ouverts reproduits et empilement PR #46",
+  "branche": "antigravity/propositions"
+ },
+ "7fc6b47ed89029afea674cdb870442bb6e16248d": {
+  "date": "2026-12-27T09:21:27Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "devin",
+  "deduit": false,
+  "tache": "T-162",
+  "titre": "[devin] T-162 : complète le recensement des seuils et obstacles d'Akwa Z0 après relecture",
+  "branche": "devin/local"
+ },
+ "043df0979a729a1b97b223c5ef727a1a4ef71039": {
+  "date": "2026-12-27T09:15:59Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "copilot",
+  "deduit": false,
+  "tache": "T-198",
+  "titre": "[copilot] Documente le relevé fictif Z0 d'Akwa et ses limites de vérification",
+  "branche": "copilot/local"
+ },
+ "ada393e4aaf0781082f659c44213bda699717ff5": {
+  "date": "2026-12-27T09:15:42Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "devin",
+  "deduit": false,
+  "tache": "T-161",
+  "titre": "[devin] T-161 : réécrire docs/RELAIS_QUOTA.md en s'appuyant sur les règles réelles de tools/studio (états, génération, preuve branche+SHA, réattribution)",
+  "branche": "devin/local"
+ },
+ "672fe7a0b2cc83eeb213e896bf463649a07c7e1d": {
+  "date": "2026-12-27T09:11:54Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "copilot",
+  "deduit": false,
+  "tache": "T-131",
+  "titre": "[copilot] Documenter six missions annexes originales avec étapes, graphes et reprises",
+  "branche": "copilot/local"
+ },
+ "d6d7f7c5f8f361d8c0d1f58249ea45ee65460976": {
+  "date": "2026-12-27T08:17:00Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-202",
+  "titre": "Relier les langues à la rue et à F2",
+  "branche": "claude/langues-habitants"
+ },
+ "97cd70eb7ac84b45723088229d350520a6999cf9": {
+  "date": "2026-12-27T08:16:59Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-202",
+  "titre": "Donner ses langues à chaque habitant : module, prix et répliques",
+  "branche": "claude/langues-habitants"
+ },
+ "cf9a352df6e897395fe593583ee96080464e27b0": {
+  "date": "2026-12-27T08:16:39Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-199",
+  "titre": "Écrire le scénario du chapitre d'Akwa, première version à reprendre",
+  "branche": "claude/project-thread-tjfhnq"
+ },
+ "0315dabb41867e00d7a4c49395b8c8ad7551aab3": {
+  "date": "2026-12-27T08:16:33Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-200",
+  "titre": "Taxi inspiré de ceux de Douala et plaques orange (étape 1)",
+  "branche": "claude/vehicules-cameroun"
+ },
+ "60c25c6b462c4d5956608e09fa555327bb72fbf0": {
+  "date": "2026-12-27T08:15:52Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "aucune",
+  "titre": "Inscrire les sons par zone ; pause de Claude jusque vers 12:15",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "5407fd345e7023e74edd06e76fd4b7b482d9de78": {
+  "date": "2026-12-27T08:15:51Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-194",
+  "titre": "Marché d'Akwa : relevé, implantation et point de reprise",
+  "branche": "claude/project-thread-veh2fq"
+ },
+ "170215e44c10e59a1acbb0f97b6847ad02cec803": {
+  "date": "2026-12-27T08:14:35Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-193",
+  "titre": "Demander l'essai Godot de la PR 53",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "46a71cfa960f09c219fcd67326c09eefe28b432f": {
+  "date": "2026-12-27T08:14:10Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "aucune",
+  "titre": "Première version : représenter le Cameroun tel qu'il est",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "a9438d6802611905cc776c5c05de0ef73929e1b9": {
+  "date": "2026-12-27T08:12:52Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-193",
+  "titre": "Contrôle des tenues ajouté à la suite commune",
+  "branche": "claude/tenues-douala"
+ },
+ "e90b233479cc9c0d05842eb26d0ffcaa6ee07093": {
+  "date": "2026-12-27T08:10:28Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "aucune",
+  "titre": "Inscrire les poursuites de police",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "3b462873d512bba63f8c5330ec04037461ce7ad0": {
+  "date": "2026-12-27T08:10:12Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "aucune",
+  "titre": "Inscrire la zone de recherche de la police",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "a376bc1e532ac6c2909c98392a6eb8be295669c2": {
+  "date": "2026-12-27T08:09:52Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "aucune",
+  "titre": "Inscrire la mémoire de quartier",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "461eb2d4a64e5d352b0e2bf83d065e1c7dfbd7bc": {
+  "date": "2026-12-27T08:09:11Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "aucune",
+  "titre": "Première version : façons de gagner de l'argent et langues des habitants",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "de287af37c531af2fcbbbb34c5a9e4ca0be3619e": {
+  "date": "2026-12-27T08:09:01Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-193",
+  "titre": "Cheveux recalés sur les personnages passés en sandales",
+  "branche": "claude/tenues-douala"
+ },
+ "aa2a22c3c0289d51ffd898ed9956fd0094cfd300": {
+  "date": "2026-12-27T08:08:35Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-196",
+  "titre": "Demander l'essai Godot des PR 26 et 50",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "685f5a797aa587a358cf9e395f113dfdcbab250f": {
+  "date": "2026-12-27T08:08:02Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-196",
+  "titre": "Donner à chaque habitant ses langues dans le guide du parler",
+  "branche": "claude/project-thread-abuu4z"
+ },
+ "2f42ea19146900f5063f960b97f1534d6fc0fa11": {
+  "date": "2026-12-27T08:07:09Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "aucune",
+  "titre": "Première version : histoire principale, missions secondaires et musique libre",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "9d7510cf885edae7c57ebbf989910240ffc24d5e": {
+  "date": "2026-12-27T19:02:55Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-186",
+  "titre": "Essai Godot de la PR 52 sur e0daaca",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "e0daaca2e588e4f899f3a552e5dfaeb2fc0fa7a8": {
+  "date": "2026-12-27T19:02:30Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-186",
+  "titre": "Routes : regard suivi jusqu'à la première dalle en place, sans limite de 12",
+  "branche": "claude/project-thread-oxokzm"
+ },
+ "1245e4c981461d48536aa3067ff989e8e79d1017": {
+  "date": "2026-12-27T18:59:13Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-186",
+  "titre": "Essai Godot de la PR 52 (routes corrigées)",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "c6db8006df258ea2e11bae3654d96fb6157379e7": {
+  "date": "2026-12-27T18:58:26Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-186",
+  "titre": "Routes : mêmes dalles ouvertes pour le jeu et le shader, comparaison de nuit",
+  "branche": "claude/project-thread-oxokzm"
+ },
+ "013c9448393b2ddec16f8b5e9880baa264378da6": {
+  "date": "2026-12-27T18:58:26Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-185",
+  "titre": "Relevé des routes : sept rubriques par secteur, chaque constat sourcé",
+  "branche": "claude/project-thread-oxokzm"
+ },
+ "30a1d2d87f209b2594ff1839895e563cafe3eec3": {
+  "date": "2026-12-27T18:55:59Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-179",
+  "titre": "Personnages : gestes du quotidien variés et décalés, visages lisibles à l'ombre (jalon)",
+  "branche": "claude/marche-naturelle"
+ },
+ "042ee9a35071a6be076296140e16f3a3d5b2d9ac": {
+  "date": "2026-12-27T18:55:35Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-015",
+  "titre": "Essai Godot de la PR 15 (missions, trois défauts corrigés)",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "593161bd3d395ed27a54e5c1599ddd09cb09a06c": {
+  "date": "2026-12-27T18:55:17Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-195",
+  "titre": "Essai Godot de la PR 51 (vrais sons, moteur de la citadine)",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "8e6c7099d10e7b5528cd445cfb456150e711f5a1": {
+  "date": "2026-12-27T18:54:47Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-195",
+  "titre": "Sons : moteur de la petite voiture, aucun nouveau véhicule muet",
+  "branche": "claude/sons-reels"
+ },
+ "bc8047d13a81e556da6db72113cb49cf9d30a9c8": {
+  "date": "2026-12-27T18:54:41Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-015",
+  "titre": "Corriger les trois défauts relevés en relecture de la PR 15",
+  "branche": "claude/project-thread-u0pwup"
+ },
+ "1d1aaa1c1644a1e5482576a72e3d6f8ce6c1101e": {
+  "date": "2026-12-27T18:53:39Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-200",
+  "titre": "Petite voiture de ville : modèle, gabarit et version éloignée",
+  "branche": "claude/vehicules-cameroun"
+ },
+ "58ca5fd8c71884b3cafef1730971686aa6a2f86a": {
+  "date": "2026-12-27T18:49:20Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-202",
+  "titre": "Essai Godot de la PR 55 (langues des habitants)",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "d12408d483a685ec60cbcaebc99afea82ee5ddc3": {
+  "date": "2026-12-27T18:47:01Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-194",
+  "titre": "Marché d'Akwa : étals, vendeurs, enseignes et réglages F2",
+  "branche": "claude/project-thread-veh2fq"
+ },
+ "0725e73a7134c5f9017c78933c7b9e396677392f": {
+  "date": "2026-12-27T18:45:45Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-200",
+  "titre": "Taxi : bords lissés, hayon ajusté, 28 % de triangles en moins",
+  "branche": "claude/vehicules-cameroun"
+ },
+ "e4bf85fb33c9f2e0c2f317eca25890c4e6e7b14d": {
+  "date": "2026-12-27T18:40:30Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-199",
+  "titre": "Compléter le chapitre d'Akwa : langues, missions secondaires, gains et essai",
+  "branche": "claude/project-thread-tjfhnq"
+ },
+ "f6af61f3c74eac6079b3bd9ba9b28d5de0aeb73f": {
+  "date": "2026-12-27T18:36:18Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-202",
+  "titre": "Contrôler les langues de la rue dans la suite officielle",
+  "branche": "claude/langues-habitants"
+ },
+ "9dfadbaf6666ec1fe6230ec69b96b30d9a5e368d": {
+  "date": "2026-12-27T20:00:44Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-215",
+  "titre": "Essai Godot de la PR 60 (métiers visibles à Akwa)",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "976a2894debf8b8b797490435e092e9d6db86c66": {
+  "date": "2026-12-27T19:49:52Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-215",
+  "titre": "Rendre les métiers plus visibles à Akwa",
+  "branche": "claude/metiers-akwa"
+ },
+ "dbcac9d670e409f86c346178c24630fbd21b1297": {
+  "date": "2026-12-27T19:44:58Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-200",
+  "titre": "Essai Godot de la PR 59 (véhicules de Douala)",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "bfedfbf1f0b80a9df59ed1e089862ed3ca4a5943": {
+  "date": "2026-12-27T19:44:25Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-200",
+  "titre": "Caractère propre à chaque modèle de véhicule, réglable dans F2",
+  "branche": "claude/vehicules-cameroun"
+ },
+ "0512c2e9644049e4f9b36c024e9bbbb931985e39": {
+  "date": "2026-12-27T19:42:40Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-214",
+  "titre": "Essai Godot de la PR 58 (tenues de métier et de pluie)",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "c099ba0a66f992ca0581f5a3e408c54aaff89573": {
+  "date": "2026-12-27T19:41:54Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-214",
+  "titre": "Imperméables pour deux modèles de plus, capuche fermée à la nuque, contrôles et fiche",
+  "branche": "claude/tenues-metiers-pluie"
+ },
+ "cc4d9dd67a71b8db2befc129c10dcc005b6d1f3b": {
+  "date": "2026-12-27T19:31:21Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-200",
+  "titre": "Monospace familial : modèle, gabarit et version éloignée",
+  "branche": "claude/vehicules-cameroun"
+ },
+ "cdc6f20a90b34f0ddb79fa7eeb456b20522d7105": {
+  "date": "2026-12-27T19:30:22Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-214",
+  "titre": "Ajoute les pièces de chantier, de moto-taxi et de pluie portées selon le métier et l'averse",
+  "branche": "claude/tenues-metiers-pluie"
+ },
+ "2c11c40f039f25a532e7ccc34f0e5da4cf60ce1d": {
+  "date": "2026-12-27T19:30:17Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-194",
+  "titre": "Essai Godot de la PR 57 (marché de rue d'Akwa)",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "48092471c6aecf2bb967d2472a5f9197d11aea17": {
+  "date": "2026-12-27T19:20:52Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-194",
+  "titre": "Marché d'Akwa : foyer à braise, pagnes assortis, coût mesuré et captures",
+  "branche": "claude/project-thread-veh2fq"
+ },
+ "593cfcf52d4a128660dc68eac4c16247c08c0b41": {
+  "date": "2026-12-27T19:18:51Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-214",
+  "titre": "Établi du mécanicien réuni en un seul maillage",
+  "branche": "claude/tenues-metiers-pluie"
+ },
+ "c281577f0348bce612ebc845d2c8177a6db67a72": {
+  "date": "2026-12-27T19:18:18Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-179",
+  "titre": "Essai Godot de la PR 56 (marche naturelle)",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "6a6c49c907c072f3581e37067215579de9068ed7": {
+  "date": "2026-12-27T19:17:30Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-179",
+  "titre": "Visages à l'ombre : clarté sans dérive de teinte, dosée selon la carnation",
+  "branche": "claude/marche-naturelle"
+ },
+ "fa35619d796dd2c3c9bdae0f128f75c852f5b92b": {
+  "date": "2026-12-27T19:09:08Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-179",
+  "titre": "Gestes : établi du mécanicien, clarté des visages réglée, contrôles et fiche",
+  "branche": "claude/marche-naturelle"
+ },
+ "833b0a18dfc2daddb76b0673e3911bb425c5932a": {
+  "date": "2026-12-27T19:08:03Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-194",
+  "titre": "Marché d'Akwa : pagnes différents par vendeuse, arachides et compression",
+  "branche": "claude/project-thread-veh2fq"
+ },
+ "683f32d5eacd1a94f4c38801e51b3dcb31859f41": {
+  "date": "2026-12-27T21:03:12Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "devin",
+  "deduit": false,
+  "tache": "T-198",
+  "titre": "[devin] LIEUX_AKWA : comptage exhaustif des tronçons nommés d'akwa.json (94 sur 15 noms, 16 sans nom) ajouté au relevé des rues",
+  "branche": "devin/local"
+ },
+ "fb754720819aea45910791997caffe7fe7aa66bd": {
+  "date": "2026-12-27T20:59:12Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "devin",
+  "deduit": false,
+  "tache": "T-161",
+  "titre": "[devin] T-161 : corriger docs/RELAIS_QUOTA.md selon la relecture de claude-code (cas 3 réattribution, génération, préavis, fetch avant preuve, vérifications annoncées)",
+  "branche": "devin/local"
+ },
+ "3e920a697908732a264b9bf90bbdf5857aa3092e": {
+  "date": "2026-12-27T20:38:21Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude-code",
+  "deduit": false,
+  "tache": "T-198",
+  "titre": "[claude-code] T-198 : relever les rues, huit carrefours et les deux côtés de l'Avenue King Akwa autour de Z0, types de lieux et texte de l'ODbL non vérifiés faute de réseau",
+  "branche": "claude-code/local"
+ },
+ "d37e3bab8da4367eae0bdee95c07612a0a92318a": {
+  "date": "2026-12-27T20:24:00Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude-code",
+  "deduit": false,
+  "tache": "T-162",
+  "titre": "[claude-code] Relire T-162 (seuils et obstacles d'Akwa Z0) : accepté, les sept points sont corrigés, quatre remarques non bloquantes, aucun test lancé",
+  "branche": "claude-code/local"
+ },
+ "e6221724919aa8833e51a1f1aeb78808aa5ee860": {
+  "date": "2026-12-27T20:20:07Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude-code",
+  "deduit": false,
+  "tache": "T-161",
+  "titre": "[claude-code] Relire T-161 (reprise après quota) : refus, l'ancien porteur est oublié et le texte se contredit sur la génération et le préavis, textes à recopier fournis, code de studio non consulté",
+  "branche": "claude-code/local"
+ },
+ "c79d23f5ce8ea8ea897870a0899013d5f9f9126c": {
+  "date": "2026-12-27T20:19:42Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-106",
+  "titre": "[codex] Documenter la relecture de T-106 et la vérification Godot manquante après fusion",
+  "branche": "codex/qualite-integration"
+ },
+ "a7f811e669fb2a0c8c8ed139b92e3f36705845fc": {
+  "date": "2026-12-27T20:15:24Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude-code",
+  "deduit": false,
+  "tache": "T-131",
+  "titre": "[claude-code] Relire T-131 (six missions annexes) : accepté, les sept points sont corrigés, cinq remarques non bloquantes, validateur non lancé",
+  "branche": "claude-code/local"
+ },
+ "804bab4524e2ecf7614cee5a3dbd82b8c435d8b3": {
+  "date": "2026-12-27T21:57:42Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-210",
+  "titre": "Demander l'essai Godot de la PR 61",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "ba9bb5fd79cb2b6978b855bfc9bc774e4925fd7a": {
+  "date": "2026-12-27T21:57:00Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-210",
+  "titre": "Sons : une ambiance différente dans chaque zone d'Akwa",
+  "branche": "claude/sons-par-zone"
+ },
+ "5a4486350b4e99763a8eff35cee346dec3c17d0f": {
+  "date": "2026-12-27T21:47:43Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude-code",
+  "deduit": false,
+  "tache": "T-136",
+  "titre": "[claude-code] T-136 : écrire le mode photo (caméra libre bornée, interface masquée, image locale, clavier et manette, page F2) et son test, jamais exécutés et pas encore branchés dans le jeu",
+  "branche": "claude-code/local"
+ },
+ "e69a44047b6d122a4ef95da8e64d11d518321921": {
+  "date": "2026-12-27T21:47:03Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "aucune",
+  "titre": "Essai Godot de la PR 33, pour sa fusion",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "ef093f6ac2c2d40ba5a74640884693734c7e47b7": {
+  "date": "2026-12-27T21:40:56Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude-code",
+  "deduit": false,
+  "tache": "T-145",
+  "titre": "[claude-code] T-145 : réécrire la proposition de structure d'après les deux refus, constats refaits par lecture sur 34380f8, rien déplacé, texte de la PR 23 non consulté et aucun test lancé",
+  "branche": "claude-code/local"
+ },
+ "34380f8082631befecfa5686ecad26ae301b545f": {
+  "date": "2026-12-27T21:36:42Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude-code",
+  "deduit": false,
+  "tache": "T-161",
+  "titre": "[claude-code] Relire T-161 (reprise après quota) : accepté, les six points sont corrigés, trois remarques non bloquantes, code de studio non consulté et aucun test lancé",
+  "branche": "claude-code/local"
+ },
+ "7325fa2047fc623d42615fd1ed982d8ab707a25d": {
+  "date": "2026-12-27T21:28:47Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-174",
+  "titre": "[codex] Accepter T-174 après vérification du ressort et des coordonnées des cinq coiffures",
+  "branche": "codex/qualite-integration"
+ },
+ "f2487a908e98a4038e0fcaa8155c6ebfd45e4804": {
+  "date": "2026-12-27T21:23:42Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-160",
+  "titre": "[codex] Valider la relecture T-160 des gestes continus et de la diversité des passants",
+  "branche": "codex/qualite-integration"
+ },
+ "468abead4accc88326ad28d47268a0ec0f11ba33": {
+  "date": "2026-12-27T21:20:35Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-194",
+  "titre": "Essai Godot de la PR 57 sur e89ef20",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "e89ef2020bbe768c8fda1fa43d12a767c9a69bae": {
+  "date": "2026-12-27T21:20:06Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-194",
+  "titre": "Marché d'Akwa : six défauts de relecture corrigés",
+  "branche": "claude/project-thread-veh2fq"
+ },
+ "393a8f779498815e1269aebb0b67b32433195d29": {
+  "date": "2026-12-27T21:18:20Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-106",
+  "titre": "[codex] Valider T-106 après confirmation de la suite Godot 4.8 sur 875a805",
+  "branche": "codex/qualite-integration"
+ },
+ "dda38a9bb4c2d06b2ca8026026cc1d63b32bce28": {
+  "date": "2026-12-27T21:07:05Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-106",
+  "titre": "Essais Godot des PR de la chaîne des personnages, sur leur commit exact",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "9b5743613c7a9bf8ded1612653006eee66dabc7c": {
+  "date": "2026-12-27T23:05:00Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-190",
+  "titre": "Chapitre d'Akwa jouable : missions 2 et 3, fin et deux secondaires",
+  "branche": "claude/chapitre-akwa"
+ },
+ "de4a92c2ae9a9209962616cd5df39c681e44d26d": {
+  "date": "2026-12-27T22:45:02Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-128",
+  "titre": "Demander les essais Godot des PR 65, 18 et 34",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "4790f81da9e8092f4fded67717e842c3dcae64dd": {
+  "date": "2026-12-27T22:42:36Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-222",
+  "titre": "Demander l'essai Godot de la PR 64",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "876cd258b73f92a7f1332898ff7b02162035889c": {
+  "date": "2026-12-27T22:42:00Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-222",
+  "titre": "Véhicules éloignés plus légers : quatre niveaux selon la distance",
+  "branche": "claude/vehicules-legers"
+ },
+ "b011c9459aded93cf3ae563ed36a228f69f89141": {
+  "date": "2026-12-27T22:35:11Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-128",
+  "titre": "Ouvrir le premier commerce d'Akwa, au rez-de-chaussée d'ALIMENTATION",
+  "branche": "claude/premier-commerce"
+ },
+ "c8d0aa975d11e5f5aae46d3f656b58ffa61a20f9": {
+  "date": "2026-12-27T22:28:15Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-145",
+  "titre": "[codex] Valider la proposition de structure de T-145 après vérification des corrections",
+  "branche": "codex/qualite-integration"
+ },
+ "03d270271e869f71181ce06ad1dc03ac1ba7b090": {
+  "date": "2026-12-27T22:24:27Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-138",
+  "titre": "[codex] Relire T-138 et documenter les modèles absents du registre et les limites des tests d’évitement",
+  "branche": "codex/qualite-integration"
+ },
+ "1ac4522696d33e47c598bd073d265149ee0612dd": {
+  "date": "2026-12-27T22:21:57Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-219",
+  "titre": "Demander l'essai Godot de la PR 62",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "7fac51b8837201761258fd346ab5461734fcea37": {
+  "date": "2026-12-27T22:21:25Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-219",
+  "titre": "Les motos 125 roulent dans Akwa, version éloignée allégée",
+  "branche": "claude/motos-douala"
+ },
+ "db6d258da22b6f7c13be1c874d4fe18615e0a015": {
+  "date": "2026-12-27T22:19:43Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-015",
+  "titre": "[codex] Documenter le refus de T-015 pour les boucles de missions acceptées dans F2",
+  "branche": "codex/qualite-integration"
+ },
+ "ccac6110e9b3f958924674e6d95aca51e761abfe": {
+  "date": "2026-12-27T22:16:53Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-208",
+  "titre": "Demander l'essai Godot de la PR 63",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "74a094c00ee6d25748b92136e63f6974f1b451c5": {
+  "date": "2026-12-27T22:16:03Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-208",
+  "titre": "Maquis du soir à Akwa : gril, tables, clients, horaires et réglages F2",
+  "branche": "claude/maquis-du-soir"
+ },
+ "a206ffed8edead2a065fbbaa78386bb245bf0623": {
+  "date": "2026-12-27T22:07:41Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-219",
+  "titre": "Deux motos 125 de Douala : moto-taxi équipée et moto de route",
+  "branche": "claude/motos-douala"
+ },
+ "298a56b1d5bdfddfe1377b5c93730f64bbda4a44": {
+  "date": "2026-12-27T22:07:13Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-121",
+  "titre": "Fusionner la pull request 18 et la version commune à jour",
+  "branche": "claude/bepanda-photos"
+ },
+ "7601c6ddaa552d9cf626de29b4cf2d448d7cb38b": {
+  "date": "2026-12-27T21:58:55Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-018",
+  "titre": "Fusionner la version commune à jour : façades d'Akwa, sons et véhicules dans la scène de Bépanda",
+  "branche": "claude/quartier-populaire-douala"
+ },
+ "326bb917d92e7d3763465cd4b9cce680aa6c85a1": {
+  "date": "2026-12-27T23:46:37Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-224",
+  "titre": "Version d'essai : figures lointaines du marché et du maquis refaites avec les tenues de la PR 53",
+  "branche": "claude/version-essai"
+ },
+ "43595b03d6da55073c70f47b690f90a2e4d46b38": {
+  "date": "2026-12-27T23:45:50Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-224",
+  "titre": "Version d'essai : réunion de la PR 49, contrôles réunis",
+  "branche": "claude/version-essai"
+ },
+ "1c2fa23d46c4717639ce0a7f27d23e1de732207b": {
+  "date": "2026-12-27T23:45:39Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-224",
+  "titre": "Version d'essai : prise de vues possible en Forward+",
+  "branche": "claude/version-essai"
+ },
+ "a03820491260156a52575853c59d69e64f51085d": {
+  "date": "2026-12-27T23:45:26Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-171",
+  "titre": "Demander les essais Godot des PR 43 et 44 avec leurs captures",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "53fddbf55ae4ca5f32b276932c9358c17bdda425": {
+  "date": "2026-12-27T23:44:59Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-172",
+  "titre": "Nattes : planche rangée sous celle des cheveux, sans conflit avec la PR 47",
+  "branche": "claude/nattes-souples"
+ },
+ "583022086dbcedf504ad8c0ed032f722866b943b": {
+  "date": "2026-12-27T23:44:56Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-190",
+  "titre": "Demander l'essai Godot de la PR 66 avec la PR 15 corrigée",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "7678986174dc9fd80c4fc2d57c27e31dcaf29a30": {
+  "date": "2026-12-27T23:44:42Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-172",
+  "titre": "Nattes couchées : planche avant et après dans les deux modes de rendu",
+  "branche": "claude/nattes-souples"
+ },
+ "3612535b0503042e55a72e8ffdf8ab855c4e326c": {
+  "date": "2026-12-27T23:44:31Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-171",
+  "titre": "Cheveux crépus : planche avant et après dans les deux modes de rendu",
+  "branche": "claude/cheveux-naturels"
+ },
+ "c3ac7b2184bf1a933fce40badbe661623062fa5f": {
+  "date": "2026-12-27T23:44:14Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-208",
+  "titre": "Demander l'essai Godot de la PR 63 corrigée",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "39271635a0570ed05701063208faab3163d862d0": {
+  "date": "2026-12-27T23:43:44Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-208",
+  "titre": "Marché et maquis : même pagne de près et de loin avec les nouvelles tenues",
+  "branche": "claude/maquis-du-soir"
+ },
+ "77608b8926f0cc5951b0e11ff5bf6fecd03d184f": {
+  "date": "2026-12-27T23:43:04Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-015",
+  "titre": "Demander l'essai Godot de la PR 15 corrigée",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "fef1a3dcdbd3a361340aaf992ca3409c61d11f01": {
+  "date": "2026-12-27T23:33:32Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-015",
+  "titre": "Garder les sous-titres lisibles à côté du téléphone et des annonces",
+  "branche": "claude/project-thread-u0pwup"
+ },
+ "05dd2c287547504c04db6a59b54cdb186fadd8e5": {
+  "date": "2026-12-27T23:30:07Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-172",
+  "titre": "[codex] Documenter la relecture T-172 et les vérifications manquantes sur les cinq coiffures",
+  "branche": "codex/qualite-integration"
+ },
+ "f863be902a620fd788022aedd64d564ac76fbd1b": {
+  "date": "2026-12-27T23:27:19Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-224",
+  "titre": "Version d'essai : registre F2 réuni sans erreur et prise de vues à hauteur du joueur",
+  "branche": "claude/version-essai"
+ },
+ "ba7262ead7792469cf56519f9f7178de6dc0d751": {
+  "date": "2026-12-27T23:25:28Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-138",
+  "titre": "[codex] Accepter la relecture T-138 après vérification du registre et des marges d’évitement",
+  "branche": "codex/qualite-integration"
+ },
+ "95455e0e505b6f616f3beac7cff2ab3eb989b5bc": {
+  "date": "2026-12-27T23:19:47Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-171",
+  "titre": "[codex] Relire T-171 et préciser les captures nécessaires pour valider les coiffures",
+  "branche": "codex/qualite-integration"
+ },
+ "1a28d59bc5aec83d7cae980c701dbf85d9e192e9": {
+  "date": "2026-12-27T23:18:56Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-138",
+  "titre": "Demander l'essai Godot de la PR 49 corrigée",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "b14aaa42c06de6b32c6081c4c89d082888bb5b38": {
+  "date": "2026-12-27T23:18:29Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-138",
+  "titre": "Animaux : aucun contact avec les passants, marges réelles mesurées, modèles au registre",
+  "branche": "claude/animaux-de-rue"
+ },
+ "e68cca7094faf9eef73f9a1ee6bef9fe5463019c": {
+  "date": "2026-12-27T23:11:33Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-015",
+  "titre": "Refuser dans F2 une mission sans issue et compter un supplément une fois",
+  "branche": "claude/project-thread-u0pwup"
+ },
+ "197154a2e1b08a1dcb99d7f148508bd3dcec76dd": {
+  "date": "2026-12-27T23:11:29Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-224",
+  "titre": "Version d'essai : réunion de la PR 66, conflits résolus",
+  "branche": "claude/version-essai"
+ },
+ "b22c565c220d11836d7dd99f441b9c1b2cff9bac": {
+  "date": "2026-12-27T23:11:27Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-224",
+  "titre": "Version d'essai : réunion de la PR 60, conflits résolus",
+  "branche": "claude/version-essai"
+ },
+ "401af408e447c807b9b39281cfccab1a39390d41": {
+  "date": "2026-12-27T23:11:26Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-224",
+  "titre": "Version d'essai : réunion de la PR 55, conflits résolus",
+  "branche": "claude/version-essai"
+ },
+ "360b24324f827690dd9b97219521904b04dc24dd": {
+  "date": "2026-12-27T23:11:26Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-224",
+  "titre": "Version d'essai : réunion de la PR 65, conflits résolus",
+  "branche": "claude/version-essai"
+ },
+ "2e4f28aac4c507e6f03a433c489c556d5ca2bcc3": {
+  "date": "2026-12-27T23:11:21Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-224",
+  "titre": "Version d'essai : réunion de la PR 63, conflits résolus",
+  "branche": "claude/version-essai"
+ },
+ "9018f7ead5358c680c1cdfd6a863d204d73a99fa": {
+  "date": "2026-12-27T23:11:20Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-224",
+  "titre": "Version d'essai : réunion de la PR 57, conflits résolus",
+  "branche": "claude/version-essai"
+ },
+ "250b336c9305ba540738f8ac57683f50a7864110": {
+  "date": "2026-12-27T23:11:11Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-224",
+  "titre": "Version d'essai : réunion de la PR 61, conflits résolus",
+  "branche": "claude/version-essai"
+ },
+ "6c56e63971a13df35ff2480c4ba43e04df0ae229": {
+  "date": "2026-12-27T23:11:01Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-224",
+  "titre": "Version d'essai : réunion de la PR 59, conflits résolus",
+  "branche": "claude/version-essai"
+ },
+ "97929a60ad345d5f480f02687a1c21e78a00a746": {
+  "date": "2026-12-27T23:09:40Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-223",
+  "titre": "Mesure du poids de la rue d'Akwa, groupe par groupe",
+  "branche": "claude/ville-legere"
+ },
+ "a37cfc758330571f68b15fb197d65db9bb2b2590": {
+  "date": "2026-12-27T23:08:12Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "aucune",
+  "titre": "Version 1 : chapitre, boutique, maquis et sons par zone en relecture",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "59969208a4fd381c4402df6826cceb56f34546a8": {
+  "date": "2026-12-27T23:07:43Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-190",
+  "titre": "Demander l'essai Godot de la PR 66",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "874f2ea3617eb886692786882738e82b88075b55": {
+  "date": "2026-12-28T00:42:32Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-172",
+  "titre": "[codex] Valider T-172 après comparaison des cinq modèles et examen des captures",
+  "branche": "codex/qualite-integration"
+ },
+ "7e5cbf4fe6a996884e16ce4fd6c7c6ca2d952a96": {
+  "date": "2026-12-28T00:38:20Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-171",
+  "titre": "[codex] Valider T-171 après comparaison des coiffures dans les deux modes de rendu",
+  "branche": "codex/qualite-integration"
+ },
+ "cac5bb7c832cfe614c3baa49e1dfd7e6deef868b": {
+  "date": "2026-12-28T00:35:54Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude-code",
+  "deduit": false,
+  "tache": "T-223",
+  "titre": "[claude-code] T-223 : préparer les arbres légers et les façades réunies d'Akwa (coûts lus dans les modèles, outil d'essai jamais exécuté, rien de branché dans le jeu)",
+  "branche": "claude-code/local"
+ },
+ "e13b16e26feb5f67fe7da67cf16b739ff0dd4947": {
+  "date": "2026-12-28T00:34:05Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-015",
+  "titre": "[codex] Valider les corrections des boucles et des primes de mission dans F2 (T-015)",
+  "branche": "codex/qualite-integration"
+ },
+ "56a7102b73959d5c5500a4ef9e2cae797183f79a": {
+  "date": "2026-12-28T00:20:12Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "aucune",
+  "titre": "Passation : défauts vus dans la version réunie",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "6d1f30d51fdd9dc5bdcc8b09e819540f48f0fd39": {
+  "date": "2026-12-28T00:19:19Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-224",
+  "titre": "Version d'essai : fiche des conflits et des défauts, cinq captures en Forward+",
+  "branche": "claude/version-essai"
+ },
+ "b685543d7b27cf301b57725239b14d5cbdf168ce": {
+  "date": "2026-12-28T00:07:47Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "aucune",
+  "titre": "Passation : ordre des fusions, reste à faire et coordination sans Claude",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "1986c5f4d436dfa64663be100edace14bfc10cf2": {
+  "date": "2026-12-28T02:44:20Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude-code",
+  "deduit": false,
+  "tache": "T-127",
+  "titre": "[claude-code] T-127 : écrire la conduite d'une voiture (monter, conduire, freiner, descendre, reprise après blocage, clavier et manette, page F2) et son test, jamais exécutés et pas encore branchés dans le jeu",
+  "branche": "claude-code/local"
+ },
+ "05d9d3631eb501b30e4de914cb0bbdf4a1fbee0a": {
+  "date": "2026-12-28T02:27:56Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-210",
+  "titre": "[codex] Relire T-210 et documenter la coupure du fondu en sortie de zone sonore",
+  "branche": "codex/qualite-integration"
+ },
+ "6e4b8e1fa735da964927d77eefc089858f845e4a": {
+  "date": "2026-12-28T02:23:40Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-202",
+  "titre": "[codex] Relever les langues manquantes dans les fiches et les répliques de T-202",
+  "branche": "codex/qualite-integration"
+ },
+ "305862b7ec942d5fc2d6dd9976559083d6f8ef0c": {
+  "date": "2026-12-28T02:18:53Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-200",
+  "titre": "[codex] Documenter les trois critères restant à satisfaire pour la PR 59 de T-200",
+  "branche": "codex/qualite-integration"
+ },
+ "af6ed463de86f4de0e3e5b1c707573dff2f5a400": {
+  "date": "2026-12-28T01:56:57Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "chatgpt",
+  "deduit": false,
+  "tache": "T-007",
+  "titre": "Demander le contrôle Godot post-fusion T-007 sur la branche commune",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "386de8bff2c075bb23f8740b1e7af9551a3a15b4": {
+  "date": "2026-12-28T01:27:03Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-194",
+  "titre": "[codex] Documenter la relecture T-194 et les corrections attendues pour le marché à Akwa",
+  "branche": "codex/qualite-integration"
+ },
+ "957be3b0c2bbb9b14bf94043e30d9979639c160d": {
+  "date": "2026-12-28T01:22:46Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-193",
+  "titre": "[codex] Documenter le doublon de tenues entre voisins dans la relecture de T-193",
+  "branche": "codex/qualite-integration"
+ },
+ "61a96213cdb023d926a8217bb0038b5681704b12": {
+  "date": "2026-12-28T01:18:08Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-185",
+  "titre": "[codex] Accepter les corrections des fiches de routes de Douala après relecture de T-185",
+  "branche": "codex/qualite-integration"
+ },
+ "e143645d26c74bc43f8d915df0a34bf26b32fa65": {
+  "date": "2026-12-28T01:10:07Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-017",
+  "titre": "Fusions : retrouver un essai Godot au-delà des trente derniers",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "dd4b6e5718a41553172c2d3e138eaaea00819fb2": {
+  "date": "2026-12-28T03:41:06Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude-code",
+  "deduit": false,
+  "tache": "T-133",
+  "titre": "[claude-code] T-133 : écrire les conseils de départ sans menu bloquant (marche, téléphone, carte, première rencontre, passables et rejouables, page F2) et leur test, jamais exécutés et pas encore branchés dans le jeu",
+  "branche": "claude-code/local"
+ },
+ "ad28da184f04464474df2087b2834d50755da648": {
+  "date": "2026-12-28T03:28:27Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-222",
+  "titre": "[codex] Accepter la relecture T-222 et signaler le contrôle incomplet du dernier niveau de détail",
+  "branche": "codex/qualite-integration"
+ },
+ "dd7063d6c91169b74b1c137d0560e739f7a846f0": {
+  "date": "2026-12-28T03:23:15Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-219",
+  "titre": "[codex] Consigner la relecture favorable des motos 125 de Douala pour T-219",
+  "branche": "codex/qualite-integration"
+ },
+ "d0e723fc02873bea298c5f8e056865ff5cedea85": {
+  "date": "2026-12-28T03:18:29Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-121",
+  "titre": "[codex] Valider les corrections visuelles de Bépanda après relecture de T-121",
+  "branche": "codex/qualite-integration"
+ },
+ "246d8eb13ff7de84f906f9f186daff061ec65e63": {
+  "date": "2026-12-28T04:38:40Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude-code",
+  "deduit": false,
+  "tache": "T-123",
+  "titre": "[claude-code] T-123 : écrire l'écran Crédits et licences (carte, modèles, MIT, OFL, Godot) et ses contrôles, jamais exécutés, pas encore branchés dans le jeu, copyright du projet à recopier de la PR 20",
+  "branche": "claude-code/local"
+ },
+ "63ef5001a0e51514d08c95d6b549c982ba847534": {
+  "date": "2026-12-28T04:29:58Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-224",
+  "titre": "[codex] Documenter la relecture de T-224 et l",
+  "branche": "codex/qualite-integration"
+ },
+ "6a2b30d4d56598059c67d3416086d85588bfdb32": {
+  "date": "2026-12-28T04:23:18Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-208",
+  "titre": "[codex] Relire T-208 et signaler le blocage de l’ouverture du maquis à proximité du joueur",
+  "branche": "codex/qualite-integration"
+ },
+ "3acf0bb16a5a85435c81ebc69d09dcbc08fea0c3": {
+  "date": "2026-12-28T04:19:06Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-190",
+  "titre": "[codex] Documenter la relecture de T-190 et les corrections requises pour le chapitre d’Akwa",
+  "branche": "codex/qualite-integration"
+ },
+ "2827f3b70f59063c2720c04375ad2fa467479c97": {
+  "date": "2026-12-28T05:38:48Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude-code",
+  "deduit": false,
+  "tache": "T-193",
+  "titre": "[claude-code] [claude-code] T-193 : écrire la règle qui sépare deux tenues pareilles (arrivées, partenaires, croisements) et son test, jamais exécutés, à brancher sur la branche de la PR 53",
+  "branche": "claude-code/local"
+ },
+ "8580b3088889f532d9f7890b3fab40538ea7cdb9": {
+  "date": "2026-12-28T05:26:44Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-195",
+  "titre": "[codex] Documenter la relecture de T-195 et le défaut de chemins audio sous Windows",
+  "branche": "codex/qualite-integration"
+ },
+ "7d0775f2d5f329b07171f7bda5a7f92fabce661a": {
+  "date": "2026-12-28T05:22:16Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-186",
+  "titre": "[codex] Valider les corrections des caniveaux et la comparaison nocturne des routes d’Akwa (T-186).",
+  "branche": "codex/qualite-integration"
+ },
+ "e188dcdbbf5729602acccdcdd9c03ae3e06f768c": {
+  "date": "2026-12-28T05:18:48Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-177",
+  "titre": "[codex] Valider la relecture de T-177 sur les rencontres et le rendu des personnages",
+  "branche": "codex/qualite-integration"
+ },
+ "3356ccf165f1def0409a6c6dcc6b1bae6ff1690a": {
+  "date": "2026-12-28T06:37:49Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude-code",
+  "deduit": false,
+  "tache": "T-194",
+  "titre": "[claude-code] T-194 : écrire la règle qui refuse deux panneaux superposés du marché et son test, jamais exécutés, à brancher sur la branche de la PR 57 ; implantation toujours bloquée par le relevé T-198",
+  "branche": "claude-code/local"
+ },
+ "10707860101dba4da54a1d97087ac850fcf89f19": {
+  "date": "2026-12-28T06:26:16Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-215",
+  "titre": "[codex] Documenter la relecture de T-215 et les bornes à corriger dans F2",
+  "branche": "codex/qualite-integration"
+ },
+ "d9719c0e955c8efc08b03311076e51fea1af90b1": {
+  "date": "2026-12-28T06:22:45Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-199",
+  "titre": "[codex] Consigner l’avis favorable de Codex sur le scénario d’Akwa (T-199).",
+  "branche": "codex/qualite-integration"
+ },
+ "cfa46db482f0136f2c9ec8ff90f486203b538aee": {
+  "date": "2026-12-28T06:18:44Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-196",
+  "titre": "[codex] Consigner la relecture favorable du guide des dialogues de Douala (T-196)",
+  "branche": "codex/qualite-integration"
+ },
+ "0bd18d9384535a7dcc374e82d4bc7ae441b80bdd": {
+  "date": "2026-12-28T07:38:06Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude-code",
+  "deduit": false,
+  "tache": "T-190",
+  "titre": "[claude-code] T-190 : écrire la règle qui exige la rallonge avant la couture de Sylvie et son test, jamais exécutés, à brancher sur la branche de la PR 66 ; montants et sauvegarde toujours en attente de ChatGPT",
+  "branche": "claude-code/local"
+ },
+ "b0c1a696424edbd7e0f1e39b13bfa654d0cb6222": {
+  "date": "2026-12-28T07:20:11Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-ECO",
+  "titre": "[codex] Préparer les dépenses de rue sans mutation et tester une panne après rotation de sauvegarde",
+  "branche": "codex/qualite-integration"
+ },
+ "255bff0a29091d311a6802447e49384c768a0997": {
+  "date": "2026-12-31T15:39:15Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-193",
+  "titre": "Essai Godot demandé : PR 53 corrigée",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "3b06cb44ef926c314033d4940159bf1def40c899": {
+  "date": "2026-12-31T15:38:40Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-193",
+  "titre": "Tenues : deux voisins ne portent plus la même, distance réglable dans F2",
+  "branche": "claude/tenues-douala"
+ },
+ "77f7a2be06c7422287773e908be9a715fc7cb453": {
+  "date": "2026-12-31T15:37:50Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "T-179",
+  "titre": "Passation : vitesses de marche différentes, dans T-179",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "0e028f40f982684a6a777f7d8235f27c8fcdbe9a": {
+  "date": "2026-12-31T15:33:47Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "aucune",
+  "titre": "Passation : le lot lumière n'a pas encore de numéro",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "78e2d950d61f1bced1198577d1d960279e7aa3c7": {
+  "date": "2026-12-31T15:30:42Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "aucune",
+  "titre": "Passation : lot lumière d'Akwa ajouté",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "c3998bf9fbd64b76da729b52affb72c477bbecda": {
+  "date": "2026-12-31T15:29:58Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "aucune",
+  "titre": "Reprise : ordre pour finir Akwa et carte du code",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "9e53aa9716906a4151db490c233c2d72c31100ee": {
+  "date": "2026-12-30T23:53:29Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-151",
+  "titre": "[codex] T-151 Séparer les réglages graphiques du nœud de rendu en conservant les accès F2",
+  "branche": "codex/qualite-integration"
+ },
+ "b31da77a50b664a1d645f9ec7b81a88952681d42": {
+  "date": "2026-12-30T23:10:48Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-143",
+  "titre": "[codex] Découvrir automatiquement les modules de réglages F2 dans leur dossier",
+  "branche": "codex/qualite-integration"
+ },
+ "e64f36147e1dee36e8d75f7d35fb310985a45743": {
+  "date": "2026-12-30T22:58:33Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-136",
+  "titre": "[codex] Ajouter le mode photo à caméra bornée, ses réglages F2 et le test de capture PNG",
+  "branche": "codex/qualite-integration"
+ },
+ "cce9d30442c8f1da688feb46cbf766a4f93e39ba": {
+  "date": "2026-12-30T19:36:43Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-181",
+  "titre": "[codex] Préserver les contacts de Gens et restaurer les indices des habitués après export JSON",
+  "branche": "codex/qualite-integration"
+ },
+ "b27a234c6c238c8be552999bafbe0790aa280948": {
+  "date": "2026-12-30T19:05:28Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-181",
+  "titre": "[codex] Ajouter douze habitués d’Akwa et leurs récits à découvrir par téléphone dans Gens",
+  "branche": "codex/qualite-integration"
+ },
+ "21ff5d535e7f678be6587148b3e33ccdacdf4e91": {
+  "date": "2026-12-30T18:53:45Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-180",
+  "titre": "[codex] Permettre de demander son chemin aux habitants d’Akwa avec des repères visibles et des réponses réglables dans F2",
+  "branche": "codex/qualite-integration"
+ },
+ "db2c54b828c8cf7ccb6de9029f0cccd7dc1149e6": {
+  "date": "2026-12-30T18:41:27Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-134",
+  "titre": "[codex] Préserve les carnets de format inconnu et teste les succès en jeu avec F6, Échap et F2",
+  "branche": "codex/qualite-integration"
+ },
+ "1b315a6657a1ed4106b6a2fb631fecf07dbc0eac": {
+  "date": "2026-12-30T18:20:07Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-134",
+  "titre": "[codex] Ajoute cinq succès locaux et un carnet de souvenirs éditable dans F2 à la scène dédiée",
+  "branche": "codex/qualite-integration"
+ },
+ "6f00228973b84bde4d375cf84124f233de92ece2": {
+  "date": "2026-12-30T18:10:13Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-124",
+  "titre": "[codex] T-124 — Remplacer la marque de la bouteille par des vagues originales et documenter leur provenance dans le GLB",
+  "branche": "codex/qualite-integration"
+ },
+ "14a144e9602210cde73d9cfb379c901b36bf8a83": {
+  "date": "2026-12-30T18:04:23Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-212",
+  "titre": "[codex] Exporter les lieux, rues et étapes de Douala et situer les carrefours autour de Z0",
+  "branche": "codex/qualite-integration"
+ },
+ "48ec5907235ae7e74c8e06113b775d830db77a5f": {
+  "date": "2026-12-30T17:52:08Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-173",
+  "titre": "[codex] Ferme le passage sud du portail noir et teste les 14 passages publics d’Akwa",
+  "branche": "codex/qualite-integration"
+ },
+ "3fcf47735fa1a236522fb8ca759bc5e189cad4ca": {
+  "date": "2026-12-30T17:41:38Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-154",
+  "titre": "[codex] Refuser les textures sans carte de couleur à la résolution demandée et les chemins en double",
+  "branche": "codex/qualite-integration"
+ },
+ "548af4b12f3d857d9d82f26961bc30ac583ad43d": {
+  "date": "2026-12-30T17:36:14Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-144",
+  "titre": "[codex] Découvrir automatiquement les tests Godot et arrêter la suite dès qu’un test manque ou échoue",
+  "branche": "codex/qualite-integration"
+ },
+ "262ad334ab5de9c5d0c44bb56b7d3ca53303c2f9": {
+  "date": "2026-12-30T17:08:49Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-209",
+  "titre": "[codex] Partager le seuil de pluie des habitants et vérifier la reprise après une averse à Douala",
+  "branche": "codex/qualite-integration"
+ },
+ "db8e04be5cdf4421c8e34bb20bd49f9d4103db4b": {
+  "date": "2026-12-30T16:41:41Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-209",
+  "titre": "[codex] Activer les saisons de Douala par défaut et vérifier leur effet sur les routes et les activités",
+  "branche": "codex/qualite-integration"
+ },
+ "285b18048e2a7a9309bee55e85872b2e8e0b62fb": {
+  "date": "2026-12-30T16:04:29Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-202",
+  "titre": "[codex] T-202 — Conserver la langue et les données des saluts et réactions de la simulation",
+  "branche": "codex/qualite-integration"
+ },
+ "69c08a3c3a283da0b2f277f15375fe6e8ea9ab0c": {
+  "date": "2026-12-30T15:34:10Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-202",
+  "titre": "[codex] Conserver la langue de chaque tour de parole et actualiser les fiches à la première vente après régénération",
+  "branche": "codex/qualite-integration"
+ },
+ "978099ed28a65bc9e2c395bf35c57192e48e147a": {
+  "date": "2026-12-30T15:04:46Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-202",
+  "titre": "[codex] T-202 — Distinguer le refus par geste du prix annoncé et préserver le montant affiché",
+  "branche": "codex/qualite-integration"
+ },
+ "a239df8b930bab96bab8a4b913c0e7636cd51857": {
+  "date": "2026-12-30T14:34:55Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-202",
+  "titre": "[codex] Conserver les langues des protagonistes après réordonnancement et traiter les traductions blanches comme vides",
+  "branche": "codex/qualite-integration"
+ },
+ "a853fc0afaf9fdfc952dc238333309ad8e1c1a76": {
+  "date": "2026-12-30T14:11:48Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-202",
+  "titre": "[codex] T-202 — Synchroniser les langues des fiches et conserver la langue effective des répliques de vente",
+  "branche": "codex/qualite-integration"
+ },
+ "ab885e0f6fd4d92acb15189f3fc64cc30749c5c1": {
+  "date": "2026-12-30T13:47:11Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-198",
+  "titre": "[codex] T-198 — Repérer cinq bâtiments des deux côtés de King Akwa et vérifier huit carrefours de Z0",
+  "branche": "codex/qualite-integration"
+ },
+ "efef943607f5bdb57bd910fce4cf60b4244d20d5": {
+  "date": "2026-12-30T13:41:20Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-126",
+  "titre": "[codex] T-126 — Inscrire les ressources de la carte, des personnages et de l’interface avec leurs empreintes SHA-256",
+  "branche": "codex/qualite-integration"
+ },
+ "a5340abbe44c5fac1f11c99baf3f90d265ad188e": {
+  "date": "2026-12-30T13:36:08Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-123",
+  "titre": "[codex] Compléter les crédits Godot et tester la lecture des huit rubriques",
+  "branche": "codex/qualite-integration"
+ },
+ "cc441ad29541397068df3d6600e8b5d772eea9ab": {
+  "date": "2026-12-30T13:05:50Z",
+  "personne": "Viny005",
+  "verifie": true,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-123",
+  "titre": "[codex] Ajouter les crédits et licences consultables au clavier en huit rubriques",
+  "branche": "codex/qualite-integration"
+ },
+ "5ef062800f12e195a9e9bde943676c23b8848df0": {
+  "date": "2026-12-30T12:29:30Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-226",
+  "titre": "[codex] Garder la caméra du côté libre quand elle frôle un poteau",
+  "branche": "codex/qualite-integration"
+ },
+ "f6b060276093f5a7c8552a61b4897ea4ca7e3571": {
+  "date": "2026-12-30T11:44:20Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-226",
+  "titre": "[codex] Décaler la caméra autour des poteaux fins en vérifiant les murs",
+  "branche": "codex/qualite-integration"
+ },
+ "96c32c14411189faaeb9d2d972b4e5c2801c8b08": {
+  "date": "2026-12-30T11:08:12Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-215",
+  "titre": "[codex] Encadrer les parts par métier et vérifier les moto-taxis et les maçons à leur poste à Akwa",
+  "branche": "codex/qualite-integration"
+ },
+ "2e8eebbd8a1486a3e4fe333ec7466e90189b523c": {
+  "date": "2026-12-30T10:35:45Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-200",
+  "titre": "[codex] Contrôler dans Godot les dimensions des sept véhicules de près et de loin",
+  "branche": "codex/qualite-integration"
+ },
+ "dfeb6335d331dff5abfdc8595f6dae4aba313532": {
+  "date": "2026-12-30T10:06:24Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-200",
+  "titre": "[codex] Comparer les sept véhicules avec le minibus local après séparation de la peinture",
+  "branche": "codex/qualite-integration"
+ },
+ "57a9bd18df688948b8bfac0980f07c0ef4bb0d7e": {
+  "date": "2026-12-30T09:45:33Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-200",
+  "titre": "[codex] Actualiser la peinture et les plaques du minibus aux deux distances sans appel de dessin supplémentaire",
+  "branche": "codex/qualite-integration"
+ },
+ "8c5e9f017ea03fbf4e961cbc1395e781ab0a4dad": {
+  "date": "2026-12-30T09:06:25Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-200",
+  "titre": "[codex] Respecter la distance de sécurité du minibus en bout de rue dans les deux sens",
+  "branche": "codex/qualite-integration"
+ },
+ "ba1590ad93e3dfc413dfc9719e82395876765a81": {
+  "date": "2026-12-30T08:37:40Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-200",
+  "titre": "[codex] Respecter la marge de freinage devant un piéton à l’entrée en circulation",
+  "branche": "codex/qualite-integration"
+ },
+ "401a86a79af7a078b45f6cd0a789d4815d934809": {
+  "date": "2026-12-30T08:29:00Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-200",
+  "titre": "[codex] Respecter la distance F2 à l’entrée en circulation et tester la file minibus-voiture",
+  "branche": "codex/qualite-integration"
+ },
+ "1cd94f8bdb6cac6ee02328d4e0f8f89229c23320": {
+  "date": "2026-12-29T22:37:37Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-200",
+  "titre": "[codex] T-200 Vérifier le minibus en circulation et capturer ses deux niveaux de détail dans Godot",
+  "branche": "codex/qualite-integration"
+ },
+ "e2018bf24a549d28f551aa357cf05c2088904a65": {
+  "date": "2026-12-29T22:06:43Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-200",
+  "titre": "[codex] T-200 Conserver le minibus lors du réglage du conducteur et du seuil de bris",
+  "branche": "codex/qualite-integration"
+ },
+ "65425d0f50f32079aeb0780e78c8e80a019d7d29": {
+  "date": "2026-12-29T21:54:41Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-200",
+  "titre": "[codex] T-200 Conserver le freinage au montage du minibus et au retour à la voiture",
+  "branche": "codex/qualite-integration"
+ },
+ "f3446f3715472226bac09fd4ddc5d620c7922a4d": {
+  "date": "2026-12-29T20:08:34Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-200",
+  "titre": "[codex] Conserver les phares de nuit lors du montage du minibus et du retour à la voiture",
+  "branche": "codex/qualite-integration"
+ },
+ "f9ae4113846cbacb9f1a19c6e630c2c09c4734cf": {
+  "date": "2026-12-29T19:36:36Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-200",
+  "titre": "[codex] T-200 Restaurer le gabarit de la voiture après le démontage du minibus en mode simple ou détaillé",
+  "branche": "codex/qualite-integration"
+ },
+ "a0faf7a6943e1c948a32a026c2366d5a2bc27167": {
+  "date": "2026-12-29T19:07:47Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-200",
+  "titre": "[codex] T-200 Monter le minibus avec son gabarit et les dégâts du véhicule dans le trafic",
+  "branche": "codex/qualite-integration"
+ },
+ "6be709907c93f53f7e1ab2dace21bda8c36dd61d": {
+  "date": "2026-12-29T18:36:30Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-200",
+  "titre": "[codex] Permettre de masquer le conducteur du minibus et tester les changements de distance en circulation",
+  "branche": "codex/qualite-integration"
+ },
+ "c7aabbf0fa5f460f9af173272d6b0886e5ee6b5a": {
+  "date": "2026-12-29T18:07:29Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-200",
+  "titre": "[codex] T-200 Vérifier les collisions du minibus et la réparation de ses phares dans les deux sens",
+  "branche": "codex/qualite-integration"
+ },
+ "f96f6ff553fde307459f964e2abf252ecc0d5187": {
+  "date": "2026-12-29T17:36:11Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-200",
+  "titre": "[codex] T-200 Tester le freinage du minibus en circulation dans les deux sens",
+  "branche": "codex/qualite-integration"
+ },
+ "c9bfaaac90a1affb901a77715594f4f8bacd8f80": {
+  "date": "2026-12-29T17:06:48Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-200",
+  "titre": "[codex] T-200 Adapter les distances du trafic aux gabarits des voitures et du minibus",
+  "branche": "codex/qualite-integration"
+ },
+ "91e04cb23617a9c480bb1436b329db658692d860": {
+  "date": "2026-12-29T16:38:18Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-200",
+  "titre": "[codex] Vérifier les deux GLB du minibus de Douala et capturer les dégâts frontaux dans Godot",
+  "branche": "codex/qualite-integration"
+ },
+ "2e7f3bc14c68759b7cd76492c6df488dda109926": {
+  "date": "2026-12-29T16:07:24Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-200",
+  "titre": "[codex] Comparer les sept véhicules détaillés de Douala à la flotte de référence dans Godot",
+  "branche": "codex/qualite-integration"
+ },
+ "94a67694f17d35a03879258f609eccd6b2fb6b01": {
+  "date": "2026-12-29T15:37:28Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-200",
+  "titre": "[codex] Vérifier le gabarit du minibus proche et éloigné avec ses roues braquées",
+  "branche": "codex/qualite-integration"
+ },
+ "ffd6f094d75010589f4874b3a375d511c92c6f14": {
+  "date": "2026-12-29T15:12:01Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-200",
+  "titre": "[codex] Documenter les occupants et plaques de six véhicules avec 24 captures Godot en circulation",
+  "branche": "codex/qualite-integration"
+ },
+ "f9f9338a51b29e4256e4144188188f74587979a7": {
+  "date": "2026-12-29T14:36:42Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-200",
+  "titre": "[codex] Vérifier en circulation les occupants et les feux des deux motos 125 à sept distances",
+  "branche": "codex/qualite-integration"
+ },
+ "973c863d5ec8ab79b68d4195bb709d54bd7fe55a": {
+  "date": "2026-12-29T14:10:32Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-200",
+  "titre": "[codex] Tester les transitions de distance des voitures de la PR 59 avec et sans correction du freinage",
+  "branche": "codex/qualite-integration"
+ },
+ "cb20a0eb41108583dc6969c429d787c5390d17c8": {
+  "date": "2026-12-29T13:58:53Z",
+  "personne": "",
+  "verifie": false,
+  "agent": "",
+  "deduit": false,
+  "tache": "",
+  "titre": "[ChatGPT] Initialiser la file Copilot et proposer deux contrôles hors ligne pour Akwa",
+  "branche": "copilot/local"
+ },
+ "feb52a0ab7576121ec54796ac4f08f715d6b3540": {
+  "date": "2026-12-29T13:37:20Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-200",
+  "titre": "[codex] T-200 Comparer le coût des deux motos 125 de près et de loin avec six captures Godot",
+  "branche": "codex/qualite-integration"
+ },
+ "608cce8de1c8e9ee39a5b70310eb53190ce97036": {
+  "date": "2026-12-29T13:17:02Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-200",
+  "titre": "[codex] T-200 — Tester les transitions de distance des quatre voitures de la PR 59 en circulation",
+  "branche": "codex/qualite-integration"
+ },
+ "8b1e1d746e8842b3f242fbdc336b5e6ef13bc30e": {
+  "date": "2026-12-29T12:38:42Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-200",
+  "titre": "[codex] T-200 Tester en circulation les quatre voitures de la PR 59 avec Godot 4.8",
+  "branche": "codex/qualite-integration"
+ },
+ "1910b8c795c9c8b10e0195712d52d6dcf11288fd": {
+  "date": "2026-12-29T12:08:50Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-200",
+  "titre": "[codex] T-200 Préserver les feux stop au changement jour/nuit et tester le taxi et la berline en circulation",
+  "branche": "codex/qualite-integration"
+ },
+ "11718ced5a7cac4d9ddf60a7e0a8d98a87b7fccc": {
+  "date": "2026-12-29T11:37:12Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-200",
+  "titre": "[codex] Actualiser les feux dès un choc ou une réparation et tester le minibus en mouvement",
+  "branche": "codex/qualite-integration"
+ },
+ "4d9ea409ef2f774930e8e3564df1099b64628666": {
+  "date": "2026-12-29T11:09:36Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-200",
+  "titre": "[codex] T-200 Vérifier les rayures des deux flancs de la moto-taxi de trois quarts à 25 m",
+  "branche": "codex/qualite-integration"
+ },
+ "f008ebf49b5267218565159c5e1e1b73618db98c": {
+  "date": "2026-12-29T10:47:14Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-200",
+  "titre": "[codex] T-200 Mesurer la peinture visible et tester l’usure de la moto-taxi éloignée",
+  "branche": "codex/qualite-integration"
+ },
+ "b263a2cb0a7c67c74abdc2672bd849664a31766e": {
+  "date": "2026-12-29T10:26:36Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-200",
+  "titre": "[codex] Mesurer le contraste des rayures des motos 125 à 6 et 25 mètres sans zoom",
+  "branche": "codex/qualite-integration"
+ },
+ "68648e0a248dddcf9260027ac43638a832b1dda6": {
+  "date": "2026-12-29T08:10:02Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-200",
+  "titre": "[codex] T-200 Comparer la surface des rayures de la moto-taxi à 6 et 25 mètres",
+  "branche": "codex/qualite-integration"
+ },
+ "39ff5eef991e46d7702934ec3b7a7e53b950034a": {
+  "date": "2026-12-29T07:37:04Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-200",
+  "titre": "[codex] T-200 Vérifier le côté des rayures sur les deux motos 125 de près et de loin",
+  "branche": "codex/qualite-integration"
+ },
+ "766c9a62c82640d4068cae5912f7632d03eccc3d": {
+  "date": "2026-12-29T07:10:37Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-200",
+  "titre": "[codex] T-200 Vérifier les rayures par zone et comparer deux gabarits de peinture sur les motos 125",
+  "branche": "codex/qualite-integration"
+ },
+ "68ca8dd0e2dc8d7ce422b90d616b72965877f623": {
+  "date": "2026-12-29T06:35:22Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-200",
+  "titre": "[codex] T-200 Vérifier les rayures et la réparation de quatre voitures et deux motos 125 de près et de loin",
+  "branche": "codex/qualite-integration"
+ },
+ "576bce1c2772b328708a09b8e6838f964d61aff4": {
+  "date": "2026-12-29T06:07:52Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-200",
+  "titre": "[codex] T-200 Vérifier à l’écran les déformations et chaque vitre brisée des deux versions du minibus",
+  "branche": "codex/qualite-integration"
+ },
+ "0f55652f45c535cb03617081078b29d53c0d9e02": {
+  "date": "2026-12-29T05:37:10Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-200",
+  "titre": "[codex] Vérifier à l’écran les équipements du minibus et ajouter les deux vues arrière",
+  "branche": "codex/qualite-integration"
+ },
+ "c241f9add39c8d61bbe62b77d82b367f8297fb4e": {
+  "date": "2026-12-29T05:09:15Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-200",
+  "titre": "[codex] Adapter le niveau de détail du minibus à la distance de la caméra (T-200)",
+  "branche": "codex/qualite-integration"
+ },
+ "7169f7b1d946c44514baf409571f3ae1b218f655": {
+  "date": "2026-12-29T04:37:40Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-200",
+  "titre": "[codex] Conserver l",
+  "branche": "codex/qualite-integration"
+ },
+ "db13ccbfbd5529d5c98c17a770b1d36d9f89f22d": {
+  "date": "2026-12-29T04:07:11Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-200",
+  "titre": "[codex] Allège le conducteur du minibus éloigné et contrôle son coût de rendu (T-200)",
+  "branche": "codex/qualite-integration"
+ },
+ "3155aa5ec9b84450e53b40274ac94d1dfe9fc697": {
+  "date": "2026-12-29T03:42:14Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-200",
+  "titre": "[codex] Équiper et tester le minibus de Douala aux deux niveaux de détail (T-200)",
+  "branche": "codex/qualite-integration"
+ },
+ "829327dd601997eda572462247d90247bc750bc9": {
+  "date": "2026-12-29T03:05:16Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-200",
+  "titre": "[codex] Ajouter deux maillages originaux de minibus et mesurer leur rendu dans Godot 4.8 (T-200)",
+  "branche": "codex/qualite-integration"
+ },
+ "3f342fb629e79084eb5d6bc8997526900e083f72": {
+  "date": "2026-12-29T02:35:40Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-200",
+  "titre": "[codex] Tester les dégâts, les vitres et les feux pendant les changements de distance des véhicules",
+  "branche": "codex/qualite-integration"
+ },
+ "86757b766fd57a0f7601b3b032a25ec2b08fca66": {
+  "date": "2026-12-29T02:08:13Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-200",
+  "titre": "[codex] Tester la bascule automatique des six véhicules et de leurs occupants dans Godot",
+  "branche": "codex/qualite-integration"
+ },
+ "9817b513310c974f9da507dade3998d02e1daa34": {
+  "date": "2026-12-29T01:35:37Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-200",
+  "titre": "[codex] Vérifier dans Godot la visibilité des feux, des inscriptions de plaque et des occupants à deux distances",
+  "branche": "codex/qualite-integration"
+ },
+ "2c81fd3d020444d8ca77b49c7693c275d2e09adf": {
+  "date": "2026-12-29T01:05:40Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-200",
+  "titre": "[codex] Vérifier dans Godot les dégâts réversibles des quatre voitures de près et de loin",
+  "branche": "codex/qualite-integration"
+ },
+ "149b5786d575025e5cff554776b92a3c850fb681": {
+  "date": "2026-12-29T00:43:07Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-200",
+  "titre": "[codex] Contrôler six véhicules de Douala de près et de loin avec douze captures Godot",
+  "branche": "codex/qualite-integration"
+ },
+ "044eea17030c58e11a8a7b9e2d1c2594e4b50a5c": {
+  "date": "2026-12-29T00:11:05Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-200",
+  "titre": "[codex] Mesurer les appels de dessin et les triangles des voitures de T-200 avant et après la PR 59",
+  "branche": "codex/qualite-integration"
+ },
+ "906a9dca84bfc59f58c521a96205dc26af4d6021": {
+  "date": "2026-12-28T19:19:49Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-195",
+  "titre": "[codex] Préparer dix ambiances enregistrées, leurs crédits et le décompte des Ogg de T-195",
+  "branche": "codex/qualite-integration"
+ },
+ "ef59b987a68788c2b947d8444f84333abd5c45d7": {
+  "date": "2026-12-28T18:23:48Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-184",
+  "titre": "[codex] Préciser le retour au calme et refuser les identifiants fractionnaires des souvenirs",
+  "branche": "codex/qualite-integration"
+ },
+ "23dd6975f1593f5d471122bb965a52de66051799": {
+  "date": "2026-12-28T17:24:23Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-223",
+  "titre": "[codex] Regrouper les cubes du sol d’Akwa et mesurer les appels visibles et les ombres sur vingt vues",
+  "branche": "codex/qualite-integration"
+ },
+ "a0039d713200362696237abfedd121b4858e7701": {
+  "date": "2026-12-28T16:24:58Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-223",
+  "titre": "[codex] Comparer les ombres du sol et des arbres d’Akwa sur vingt vues avec témoin",
+  "branche": "codex/qualite-integration"
+ },
+ "73ee796207560721fd91d0375128bc6f0fc5c757": {
+  "date": "2026-12-28T15:30:32Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-223",
+  "titre": "[codex] Mesurer le décor d'Akwa et comparer les ombres sur deux trottoirs",
+  "branche": "codex/qualite-integration"
+ },
+ "c412614d1a9430e1b635acb478050b40ecc3ef1e": {
+  "date": "2026-12-28T14:21:49Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-190",
+  "titre": "[codex] T-190 — Tester la reprise avant la couture et après la remise de la clé dans deux relances de Godot",
+  "branche": "codex/qualite-integration"
+ },
+ "c5960b017bbaac678bb7672bf8fcb7078937d940": {
+  "date": "2026-12-28T13:22:24Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-190",
+  "titre": "[codex] T-190 — Préparer et tester le contrôle de la rallonge chez Sylvie sur la PR 66",
+  "branche": "codex/qualite-integration"
+ },
+ "3dd8485708854bb4da58a9c103864efefb5cf959": {
+  "date": "2026-12-28T12:25:32Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-133",
+  "titre": "[codex] T-133 — Ajouter les conseils de départ passables et rejouables, leur schéma F2 et leur test isolé",
+  "branche": "codex/qualite-integration"
+ },
+ "c5dc1b9e18ab14bc42696d85ee8b123fc8ddcfa5": {
+  "date": "2026-12-28T11:19:21Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-224",
+  "titre": "[codex] Documenter la reprise de T-224 et les huit fichiers à vérifier avec Bépanda",
+  "branche": "codex/qualite-integration"
+ },
+ "ea86d384750fab8198f7af5ef47b23274c8362da": {
+  "date": "2026-12-28T11:06:40Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-194",
+  "titre": "[codex] Préparer pour la PR 57 le refus des chevalets superposés dans F2 et les tests associés (T-194)",
+  "branche": "codex/qualite-integration"
+ },
+ "516b21e443751c2bfddaae2fe58c761409b74a4d": {
+  "date": "2026-12-28T08:41:06Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "claude",
+  "deduit": false,
+  "tache": "aucune",
+  "titre": "Passation : pause confirmée jusqu'au 3 janvier, avis de Codex à jour",
+  "branche": "claude/project-thread-ilo0s1"
+ },
+ "cb217f03b96950449026e5ad10fc81ba85f58a5d": {
+  "date": "2026-12-28T08:22:55Z",
+  "personne": "",
+  "verifie": false,
+  "agent": "",
+  "deduit": false,
+  "tache": "",
+  "titre": "Deïdo : contrôler les captures et rapports des cinq lots par version",
+  "branche": "chatgpt/deido-controles-visuels"
+ },
+ "40419bf586109234efd6944324a5c4f66b8b6d23": {
+  "date": "2026-12-28T08:21:13Z",
+  "personne": "Viny005",
+  "verifie": false,
+  "agent": "codex",
+  "deduit": false,
+  "tache": "T-193",
+  "titre": "[codex] Préparer pour la PR 53 le contrôle des tenues voisines à l’arrivée et en déplacement (T-193)",
+  "branche": "codex/qualite-integration"
+ }
+}

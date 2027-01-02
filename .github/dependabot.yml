@@ -1,0 +1,9 @@
+# Lu depuis la branche par défaut. Propose des mises à jour, n'en fusionne aucune.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    target-branch: developpement/regles-missions
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 2
