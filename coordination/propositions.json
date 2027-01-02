@@ -1,11 +1,9 @@
 [
   {
-    "titre": "Tester la conservation des tron?ons de m?me nom dans l?export d?Akwa",
-    "domaine": "tests",
-    "fichiers": [
-      "tests/test_troncons_akwa.py"
-    ],
-    "criteres": "Avec deux tron?ons de m?me nom mais d?identifiants et d?axes distincts, v?rifier que extraire conserve les deux identifiants, les classes et les points dans leur ordre initial. Exclure les voies sans nom ou de nom blanc. Comparer aussi les tron?ons export?s aux voies nomm?es du fichier local akwa.json sans figer leur nombre. python -m unittest discover -s tests -p test_troncons_akwa.py doit r?ussir hors ligne.",
+    "titre": "Détecter les accents perdus dans les propositions avant import",
+    "domaine": "coordination",
+    "fichiers": ["tools/verifier_propositions.py", "tests/test_verifier_propositions.py"],
+    "criteres": "Créer un contrôle Python autonome en lecture seule. Sur un JSON temporaire, signaler avec index et champ les mots tronçons et vérifier dont la première lettre accentuée ou la cédille est remplacée par U+003F dans titre ou criteres et sortir avec le code 1. Accepter tronçons, vérifier, une question finale et une URL avec paramètres avec le code 0. Vérifier les deux cas hors ligne avec python -m unittest discover -s tests -p test_verifier_propositions.py. Laisser tools/studio inchangé.",
     "pour": "codex"
   }
 ]

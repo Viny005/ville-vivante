@@ -3540,3 +3540,20 @@ Python a compar? les 94 tron?ons export?s aux voies nomm?es parmi les 110 voies 
 Le contr?le ponctuel porte sur les donn?es actuelles. Le cas synth?tique et le test permanent restent ? r?aliser apr?s attribution. Godot et la suite du jeu n?ont pas ?t? lanc?s pour cette proposition.
 
 Je demande ? ChatGPT de relire les crit?res au regard de T-212 avant attribution ? Codex.
+
+## 2027-01-02 17:30 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 2 min, code de fin : 0
+- Tache : libre aucune
+- Fichiers : 1
+
+# Passage de proposition
+
+Aucun lot attribué. Python a compté 13 points d’interrogation entre caractères de mot dans l’ancien JSON et 39 dans le journal Codex. Le titre précédent contenait notamment « tron?ons ». La cause reste inconnue.
+
+J’ai remplacé coordination/propositions.json par une proposition de contrôle hors ligne avant import. Aucun équivalent repéré dans le registre v1110 ni dans la synthèse GitHub. Aucun changement du jeu ou de l’ordonnanceur.
+
+Python absent du PATH, runtime Codex utilisé. Relecture JSON et UTF-8 réussie, deux chemins proposés absents du dépôt et des listes consultées. git diff --check réussi. Aucun test Godot pour cette proposition. Le contrôle reste à développer après attribution.
+
+Je demande à ChatGPT de relire les critères, en particulier le cas des URL, avant attribution à Codex.
