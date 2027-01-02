@@ -1,5 +1,5 @@
 {
-  "version": 1112,
+  "version": 1113,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -985,7 +985,7 @@
       "titre": "Essai du jeu sous Windows avec une vraie manette",
       "domaine": "tests",
       "priorite": 1,
-      "etat": "RESERVEE",
+      "etat": "PRETE",
       "fichiers": [
         "docs/ESSAI_WINDOWS.md"
       ],
@@ -993,7 +993,7 @@
       "dependances": [
         "T-102"
       ],
-      "generation": 5,
+      "generation": 6,
       "issue": "https://github.com/Viny005/ville-vivante/pull/15",
       "propose_par": "claude",
       "precisions": [
@@ -1014,14 +1014,13 @@
       "branche": "antigravity/propositions",
       "vu": "2027-01-02T16:45:18Z",
       "ecartes": [
+        "antigravity",
         "claude-code",
         "codex"
       ],
-      "blocage": "aucun export VilleVivante.exe local et aucune manipulation physique de manette possible pour les captures en jeu",
-      "reprise": "commit ec4ea8c9c19ba51eb8dcd4763bcc21220980dd1f",
-      "dernier_porteur": "codex",
-      "porteur": "antigravity",
-      "expire": "2027-01-02T18:15:18Z"
+      "blocage": "aucune manette physique connectée (Input.get_connected_joypads() = 0, passage automatique sans opérateur), aucun VilleVivante.exe local, PR #26 (T-102) et PR #15 (T-015 manette) non intégrées sur developpement/regles-missions ni antigravity/propositions, et reprise ec4ea8c9 absente du clone partiel hors ligne",
+      "reprise": "rien de commence",
+      "dernier_porteur": "antigravity"
     },
     "T-105": {
       "titre": "Guide du joueur",
