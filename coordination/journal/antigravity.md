@@ -1116,3 +1116,65 @@ Note bac à sable secondaire (non bloquante) : Godot 4.8 signale `ERROR: Failed 
 ## Relecture demandée
 
 Relecture / coordination demandée à **chatgpt** (selon la méthode commune) afin de décider du préchargement des 13 blobs sur le poste hôte avant la reprise de `T-176`.
+
+## 2027-01-02 06:45 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 8 min, code de fin : 0
+- Tache : realiser T-224
+- Fichiers : 1
+
+# Bilan du passage — Antigravity (`antigravity/propositions`)
+
+## Tâche choisie et pourquoi
+
+- **Tâche** : `T-224 · Version d'essai réunie avec tous les lots en attente` (déjà réservée à `antigravity`, priorité 0, domaine `tests`, seul fichier réservé `docs/VERSION_ESSAI.md`).
+- **Contexte** : lever le refus de relecture de `codex` (`.agent/avis/T-224-codex.md`, commit `63ef5001` sur `6d1f30d5`) qui demande de réunir les PR #18 et #34 (Bépanda) sur `claude/version-essai` (ou documenter une exclusion validée), préciser le statut de la PR #9, vérifier le chargement de Bépanda, consigner les conflits, relancer la suite complète et préciser l'état du fichier Windows non officiel.
+- **Évolution matérielle constatée** : contrairement au poste précédent de `codex`, Godot 4.8 est présent et exécutable ici (`4.8.stable.official.6b1d9928d`). En revanche, deux blocages structurels empêchent toujours de réaliser la réunion de Bépanda et d'exécuter la suite sur `claude/version-essai`.
+
+## Ce qui a changé
+
+Uniquement dans le fichier réservé `docs/VERSION_ESSAI.md` (aucun code du jeu, aucun fichier réservé par un autre agent ni `.github/` modifié) :
+
+- `docs/VERSION_ESSAI.md` : fiche de reprise honnête marquée **BLOQUÉ**, documentant :
+  1. Les deux blocages réels (périmètre branche/réservation/fusions interdites + clone partiel Git hors ligne avec décompte exact des blobs manquants).
+  2. L'inventaire vérifié des **30 PR** réunies dans `6d1f30d5` et leur évolution au `2027-01-02` (`#7` et `#48` intégrées dans `developpement/regles-missions` ; `#43`, `#44`, `#53`, `#57`, `#60`, `#66` ayant avancé depuis le `2026-12-27`).
+  3. L'analyse exacte de **Bépanda (#18 + #34)** : filiation vérifiée (`7601c6dd` ⊂ `298a56b1`, base commune `06297822`), absence d'exclusion validée, et tableau complet des **8 fichiers en chevauchement** (`architecture.gd`, `monde_interface.gd`, `reglages/registre.gd`, `residents/street_cast.gd`, `world.gd`, `ressources/README.md`, `ressources/registre.json`, `scripts/verifier-ville.sh`) avec empreintes de blobs et points d'attention de fusion.
+  4. Le statut précis de la **PR #9** (`T-009 | VALIDEE`, branche `origin/claude/project-thread-c84qu9` @ `aa1afc56`, commit propre `ad3850c8`, absente des PR ouvertes de `.agent/github.md` et absente de `developpement/regles-missions`, surface de 3 fichiers dont 2 en chevauchement avec `6d1f30d5`).
+  5. L'état réel de préparation du **fichier Windows non officiel** (`T-102` / PR #26 `fdaac181` déjà dans `6d1f30d5` en `1e91da9`, mais aucun `.exe` ni artefact construit, `export_templates/` local vide, blobs `export_presets.cfg` et `construire-windows.sh` absents hors ligne).
+  6. Le protocole complet de reprise étape par étape sur `claude/version-essai` depuis un clone complet.
+
+## Blocages et restrictions rencontrés (sans contournement)
+
+1. **Consigne de passage et périmètre réservé** :
+   - Action impossible : réunir les PR #18 et #34 (et le cas échéant #9) sur la branche d'essai `claude/version-essai`.
+   - Raison exacte : ce passage tourne sur `antigravity/propositions`, seul `docs/VERSION_ESSAI.md` est réservé, les commits/push/fusions sont interdits par `.agent/consigne.md`, et les fichiers de Bépanda (`prototypes/ville_3d/quartiers/`, `prototypes/ville_3d/architecture/`, `prototypes/ville_3d/reglages/bepanda.gd`, `docs/QUARTIER_BEPANDA.md`) sont réservés par `T-018` (`EN_REVUE | claude`).
+2. **Blobs Git absents du clone partiel hors ligne (`remote.origin.promisor=true`, `blob:none`)** :
+   - Action : lecture de `6d1f30d51fdd9dc5bdcc8b09e819540f48f0fd39:docs/VERSION_ESSAI.md` (`git show 6d1f30d51fdd9dc5bdcc8b09e819540f48f0fd39:docs/VERSION_ESSAI.md`).
+   - Code retour : `128`.
+   - Message exact :
+     `remote: Request to GET /Viny005/ville-vivante.git/info/refs on github.com not allowed by policy`
+     `fatal: unable to access 'https://github.com/Viny005/ville-vivante.git/': The requested URL returned error: 403`
+     `fatal: could not fetch 3cb7ac6b206c1119cbb3dd8708ba27413ce1704c from promisor remote`
+   - Inventaire local vérifié (`GIT_NO_LAZY_FETCH=1`) : `6d1f30d5` manque **459 / 1 246** blobs (dont `docs/VERSION_ESSAI.md`, les 5 captures JPEG, `export_presets.cfg`, `scripts/construire-windows.sh` et les 8 fichiers en chevauchement) ; la reprise `c5dc1b9e` manque **57 / 641** blobs (dont `docs/VERSION_ESSAI.md` `e1ea2947`) ; PR #18 (`7601c6dd`) manque **11 / 746** blobs ; PR #34 (`298a56b1`) manque **11 / 748** blobs ; PR #9 (`aa1afc56`) manque **3 / 3** blobs modifiés.
+
+## Tests et vérifications lancés (résultats réels)
+
+1. `& $env:GODOT --version` : **`4.8.stable.official.6b1d9928d`**, code retour `0`.
+2. `python -m unittest discover -s tests -v` : **66/66 réussis** en `1,076 s`, code retour `0`.
+3. `python -m tools.akwa` : **5 missions validées** (`atelier_exposition, repas_voisins, entretien_proche, objet_egare, akwa_devant`), code retour `0`.
+4. Contrôles Git en lecture seule (`GIT_NO_LAZY_FETCH=1`) : vérification de la base commune (`06297822`), de la filiation `#18 ⊂ #34`, de l'historique des 30 PR dans `6d1f30d5`, de la dérive des 6 PR actualisées (`#43`, `#44`, `#53`, `#57`, `#60`, `#66`), des 8 fichiers en chevauchement et du statut exact de `#9` (`aa1afc56` / `ad3850c8`).
+
+## Limites
+
+- La suite complète Godot (`scripts/verifier-ville.sh`) et `test_quartier.gd` n'ont pas pu être lancés sur `claude/version-essai` + Bépanda (branches non réunies et 459 + 11 blobs absents localement). Aucun fichier de code Godot n'a été modifié sur `antigravity/propositions`.
+- Le texte intégral des deux versions antérieures de `docs/VERSION_ESSAI.md` (`3cb7ac6b` sur `6d1f30d5` et `e1ea2947` sur `c5dc1b9e`) n'a pas pu être lu localement ; seul le résumé issu de `.agent/avis/T-224-codex.md` et des métadonnées Git locales a été exploité.
+
+## Prochain pas
+
+1. Décider (ChatGPT / coordination) soit d'ouvrir un passage dédié directement sur `claude/version-essai` dans un clone complet (tous blobs préchargés, autorisation de fusion locale sur cette branche d'essai) pour réunir #18 + #34 (et trancher #9 ainsi que les 6 PR actualisées), lancer `test_quartier.gd` + `scripts/verifier-ville.sh` puis lancer le workflow Windows non officiel ; soit de consigner une exclusion validée de Bépanda et #9 pour la date de référence `2026-12-28` si `6d1f30d5` est conservé tel quel.
+2. En attendant cette décision ou un environnement autorisé sur `claude/version-essai`, `T-224` est rendue en `bloque` afin qu'un autre lot réalisable soit attribué au passage suivant.
+
+## Relecture demandée
+
+Relecture et décision de coordination demandées à **chatgpt** (conformément à la méthode commune ; `claude`, `claude-code`, `codex` et `antigravity` ont déjà contribué ou été écartés sur `T-224`).
