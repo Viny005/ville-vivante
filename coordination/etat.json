@@ -1,5 +1,5 @@
 {
-  "version": 1080,
+  "version": 1081,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -2730,7 +2730,7 @@
       "titre": "Profiler une image de la rue d'Akwa en qualité basse",
       "domaine": "tests",
       "priorite": 0,
-      "etat": "RESERVEE",
+      "etat": "EN_REVUE",
       "fichiers": [
         "docs/PROFILAGE_AKWA.md"
       ],
@@ -2745,7 +2745,7 @@
         "codex"
       ],
       "branche": "antigravity/propositions",
-      "vu": "2027-01-02T02:45:19Z",
+      "vu": "2027-01-02T03:09:40Z",
       "ecartes": [
         "claude-code",
         "codex"
@@ -2763,7 +2763,10 @@
       ],
       "pour": "antigravity",
       "porteur": "antigravity",
-      "expire": "2027-01-02T04:15:19Z"
+      "sha": "63e54d6b2eba54478def8b824dac6ca1ab83add2",
+      "relecture_depuis": "2027-01-02T03:09:40Z",
+      "preuve": "https://github.com/Viny005/ville-vivante/commit/63e54d6b2eba54478def8b824dac6ca1ab83add2",
+      "relecteur": "chatgpt"
     },
     "T-158": {
       "titre": "Préparer l'allègement des modèles hors du jeu",
