@@ -1,5 +1,5 @@
 {
-  "version": 1085,
+  "version": 1086,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -3504,7 +3504,7 @@
       "titre": "Mesurer la fluidité avant et après l'allègement des personnages",
       "domaine": "tests",
       "priorite": 0,
-      "etat": "PRETE",
+      "etat": "RESERVEE",
       "fichiers": [
         "docs/MESURES_ALLEGEMENT.md"
       ],
@@ -3512,7 +3512,7 @@
       "criteres": "Sur l'ordinateur de Merveil : comparer cd26ffb (PR 45) et c18e2ba (PR 46) avec mesurer_fluidite.gd de la PR 30 (c25e1d5), en 1920x1080, qualités basse et moyenne, rue de jour et pluie de nuit. Images par seconde, pire image et appels de dessin dans un tableau. Déroulé dans l'issue 10.",
       "issue": null,
       "propose_par": "claude",
-      "generation": 6,
+      "generation": 7,
       "pour": "claude-code",
       "precisions": [
         {
@@ -3525,18 +3525,21 @@
         }
       ],
       "contributeurs": [
+        "antigravity",
         "claude-code",
         "codex"
       ],
-      "branche": "codex/qualite-integration",
-      "vu": "2026-12-27T13:24:38Z",
+      "branche": "antigravity/propositions",
+      "vu": "2027-01-02T04:45:18Z",
       "dernier_porteur": "codex",
       "ecartes": [
         "claude-code",
         "codex"
       ],
       "blocage": "accès au chemin de Godot refusé par Windows, huit mesures indisponibles",
-      "reprise": "commit 25c89cbdf284d6a7ce9ce70186ee9c6af1f17721"
+      "reprise": "commit 25c89cbdf284d6a7ce9ce70186ee9c6af1f17721",
+      "porteur": "antigravity",
+      "expire": "2027-01-02T06:15:18Z"
     },
     "T-177": {
       "titre": "Finitions de peau et de tissu",
