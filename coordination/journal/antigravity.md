@@ -831,3 +831,77 @@ Exécutés hors ligne dans `.agent/relecture-20270102-005841/` au commit `06be10
 ## Relecture demandée
 
 Aucune : ce passage est lui-même la relecture de `T-232` (`verdict : accepte`), transmise au registre et à ChatGPT.
+
+## 2027-01-02 01:03 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 15 min, code de fin : 0
+- Tache : realiser T-158
+- Fichiers : 34
+
+# Bilan du passage — Antigravity (`antigravity/propositions`)
+
+## Tâche choisie et pourquoi
+
+- **Tâche** : `T-158 · Préparer l'allègement des modèles hors du jeu` (déjà réservée pour `antigravity`, domaine `rendu`, fichiers réservés `tools/allegement/` et `docs/ALLEGEMENT_MODELES.md`).
+- **Critères de fin** : outil Blender ou Python réunissant les matières d'un modèle et produisant une version éloignée simplifiée, essayé sur un passant et un véhicule de `claude/visages-realistes` (`40124e1`), avec mesures de surfaces, triangles et images de près avant et après, sans remplacer aucun modèle du jeu.
+- **Situation au départ** : les objets Git des essais précédents (`c86695f` et `0a88344`) n'étaient pas en cache dans ce clone partiel (réseau interdit), mais **tous les blobs GLB du commit `40124e1`** (les 17 personnages dont les 6 passants, et les 6 véhicules) étaient présents localement dans `.git`. L'environnement dispose de Python 3.14, Pillow 13.0 et Godot 4.8 avec rendu GPU (`Intel(R) Iris(R) Xe Graphics`), permettant de lever entièrement le blocage précédent et de mener T-158 à terme.
+
+## Ce qui a changé
+
+Uniquement dans les fichiers réservés de `T-158` (aucun modèle du jeu modifié) :
+
+- `tools/allegement/glb.py` : lecture/écriture GLB (glTF 2.0), décodage des accesseurs, calcul des matrices monde de hiérarchie, gestion des déterminants négatifs et inspection chiffrée.
+- `tools/allegement/atlas.py` : extraction des canaux couleur (conversion linéaire -> sRGB), ORM (occlusion/rugosité/métallique), normales et émissif, empaquetage par étagères donnant la priorité aux textures (aplats en pastilles compactes), bordure anti-bavure mipmap et remappage UV strictement borné.
+- `tools/allegement/allegement.py` : outil CLI produisant :
+  - une version **`proche`** réunissant les matières en atlas par `alphaMode` (`OPAQUE`, `MASK`, `BLEND` — 1 à 3 surfaces), conservant 100 % des triangles, l'ossature, les animations et les *morph targets* alignés par nom ;
+  - une version **`loin`** simplifiée (1 à 2 surfaces, fusion de `BLEND` vers `OPAQUE` teinté sombre pour les vitres/verres, atlas `512×512`, préférence automatique des sous-maillages `*_loin` comme `barbe_loin`, élagage configurable des micro-détails intérieurs, décimation par regroupement spatial calibrée par dichotomie et respectant les frontières de matières et les coutures UV, avec conservation du squelette et des animations).
+  - Garde-fou interdisant d'écraser le fichier source.
+- `tools/allegement/apercu/project.godot` et `tools/allegement/apercu/captures.gd` : mini-projet Godot 4.8 chargeant directement tout `.glb` via `GLTFDocument`/`GLTFState` pour vérifier les surfaces/triangles réels dans le moteur et produire les captures de près et de loin.
+- `tools/allegement/planche.py` : assemblage des captures en planches comparatives annotées.
+- `tools/allegement/test_allegement.py` : suite `unittest` (7 tests) couvrant glTF I/O, matrices monde, conversion sRGB, empaquetage d'atlas, fusion rigide et squelettée, préférence `_loin`, protection des coutures UV et refus d'écrasement CLI.
+- `tools/allegement/captures/` : captures réelles Godot 4.8 (avant / proche / loin, de près et de loin) et 5 planches comparatives (`planche_passant_armand.jpg`, `planche_taxi.jpg`, `planche_moto_taxi.jpg`, `planche_loin_passant_armand.jpg`, `planche_loin_taxi.jpg`).
+- `tools/allegement/.gdignore`, `tools/allegement/.gitignore`, `tools/allegement/__init__.py`.
+- `docs/ALLEGEMENT_MODELES.md` : mode d'emploi, provenance exacte des blobs `40124e1`, tableau chiffré avant/après (concordant glTF et Godot 4.8), planches visuelles et limites connues.
+
+## Tests lancés et résultats réels
+
+1. **Tests unitaires de l'outil** : `python -m unittest tools/allegement/test_allegement.py -v`
+   - **Résultat** : **7/7 réussis** en `0,209 s`, code retour `0`.
+2. **Suite Python du dépôt** : `python -m unittest discover -s tests -v`
+   - **Résultat** : **66/66 réussis** en `0,757 s`, code retour `0`.
+3. **Contrôle GDScript Godot 4.8** : `python .agent/skills/godot-gdscript/scripts/gd_check.py --project tools/allegement/apercu tools/allegement/apercu/captures.gd`
+   - **Résultat** : `{"ok":true,"checked":1,"errors":[],"error_count":0,"seconds":0.7}`, code retour `0`.
+4. **Essais réels sur `40124e1` + chargement et captures Godot 4.8** (`4.8.stable.official.6b1d9928d`, `opengl3` / `gl_compatibility`, `Intel(R) Iris(R) Xe Graphics`, 800×600) :
+   - **`passant_armand.glb`** (`4ae41a82471061ac67bae8c035139fbaaa649285`) :
+     - Avant : 11 nœuds mesh, **11 surfaces**, 11 matières, **85 378 triangles**, 30 animations, 15 928,5 Ko.
+     - Proche : 1 nœud mesh, **3 surfaces** (-72,7 %), 3 matières, **85 378 triangles**, 30 animations, 11 blend shapes, 22 172,6 Ko.
+     - Loin : 1 nœud mesh, **2 surfaces** (-81,8 %), 2 matières, **10 244 triangles** (-88,0 %), 30 animations, 4 435,6 Ko.
+   - **`taxi.glb`** (`838968b96465a90b3015d44a041d97de5234cab1`) :
+     - Avant : 117 nœuds mesh, **117 surfaces**, 39 matières, **253 184 triangles**, 10 681,3 Ko.
+     - Proche : 1 nœud mesh, **3 surfaces** (-97,4 %), 3 matières, **253 184 triangles**, 4 blend shapes, 16 048,8 Ko.
+     - Loin : 1 nœud mesh, **2 surfaces** (-98,3 %), 2 matières, **30 141 triangles** (-88,1 %), **824,9 Ko** (-92,3 %).
+   - **`moto_taxi.glb`** (`9fb8bead718100b72f94a8c5c069150da340e0fa`) :
+     - Avant : 45 nœuds mesh, **45 surfaces**, 13 matières, **67 066 triangles**, 1 865,4 Ko.
+     - Proche : 1 nœud mesh, **2 surfaces** (-95,6 %), 2 matières, **67 066 triangles**, 1 950,1 Ko.
+     - Loin : 1 nœud mesh, **1 surface** (-97,8 %), 1 matière, **7 967 triangles** (-88,1 %), **207,0 Ko** (-88,9 %).
+   - Toutes les planches et captures de près/loin ont été inspectées visuellement (un défaut initial de couture UV sur le bas du t-shirt en version `loin` a été détecté sur capture puis corrigé par partitionnement UV dans le regroupement spatial et couvert par un test unitaire).
+
+## Restrictions rencontrées (signalées sans contournement)
+
+- Lecture du cache externe lors de `python .agent/skills/godot-core/scripts/api_lookup.py GLTFDocument` : `PermissionError: [Errno 13] Permission denied: 'C:\Users\kamad\Dev\ville-vivante-postes\_plugins\cache-godot\4.8.stable.official.6b1d9928d\api_index.json'` (hors dossier du dépôt). Non contourné ; la validation GDScript a été effectuée directement via `gd_check.py` et Godot 4.8.
+- Les blobs des commits `c86695f` et `0a88344` étaient absents du clone partiel (réseau bloqué : `remote: Request to GET /Viny005/ville-vivante.git/info/refs on github.com not allowed by policy`), sans empêcher la réalisation complète car les blobs GLB de `40124e1` étaient présents localement.
+
+## Limites
+
+- La fusion `proche` réunit toutes les pièces d'un véhicule en un seul maillage ; pour des véhicules animés de près (roues qui tournent, portes qui s'ouvrent), il faudra exclure ou garder séparés les nœuds mobiles lors d'une intégration en jeu.
+- Les *morph targets* en version `proche` sont stockés en accesseurs denses (ce qui augmente la taille disque par rapport aux sous-maillages séparés) ; l'option `--sans-morphs` permet déjà de les omettre, et un encodage épars (`sparse`) pourra être ajouté ultérieurement.
+- Les modèles testés de `40124e1` n'utilisent pas de pavage UV hors `[0, 1]` ; un modèle futur à texture répétée demanderait de conserver cette matière hors atlas.
+
+## Prochain pas
+
+- Soumettre `T-158` à relecture indépendante avant validation finale.
+
+## Relecture demandée
+
+Relecture indépendante demandée à **chatgpt** (conformément à la méthode commune ; `claude-code` et `codex` ayant déjà contribué sur `T-158`).
