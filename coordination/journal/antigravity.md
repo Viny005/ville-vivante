@@ -905,3 +905,61 @@ Uniquement dans les fichiers réservés de `T-158` (aucun modèle du jeu modifi�
 ## Relecture demandée
 
 Relecture indépendante demandée à **chatgpt** (conformément à la méthode commune ; `claude-code` et `codex` ayant déjà contribué sur `T-158`).
+
+## 2027-01-02 03:45 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 24 min, code de fin : 0
+- Tache : realiser T-157
+- Fichiers : 2
+
+# Bilan du passage — Antigravity (`antigravity/propositions`)
+
+## Tâche choisie et pourquoi
+
+- **Tâche** : `T-157 · Profiler une image de la rue d'Akwa en qualité basse` (déjà réservée à `antigravity`, priorité 0, domaine `tests`, seul fichier réservé `docs/PROFILAGE_AKWA.md`).
+- **Levée du blocage précédent** : le blocage antérieur signalait des objets absents pour `c25e1d5`, mais le contrôle local (`git ls-tree -r c25e1d5` + `git cat-file --batch-check` avec `GIT_NO_LAZY_FETCH=1`) a confirmé que **les 616/616 objets de l'arbre `c25e1d531998b2ea0426cd48877e318c5e2b095d` sont présents localement** (seul un objet de son commit parent manquait pour `git show --stat`). Le projet exact de `c25e1d5` a donc été extrait dans un dossier temporaire isolé (`scratch/c25e1d5`) et profilé directement sous Godot `4.8-stable (official)` en **Vulkan 1.4.323 Forward+** sur la carte graphique matérielle **`Intel(R) Iris(R) Xe Graphics`** (CPU `13th Gen Intel(R) Core(TM) i5-1334U`, Windows, fenêtre vérifiée `1920 × 1080`).
+
+## Ce qui a changé
+
+- `docs/PROFILAGE_AKWA.md` : rapport complet et chiffré du profilage de `c25e1d5` en `1920 × 1080`, qualité basse de jour (`rue de jour`, `VUES[0]`) :
+  - Reproduction de la mesure de référence `mesurer_fluidite.gd` (`17,5 images/s` = `57,1 ms/image`, `rsCPU = 9,5 ms`, `GPU = 28,4 ms`, écart non expliqué `19,2 ms`, `2 813` appels, `1,50 M` triangles, `1 629 Mo` VRAM).
+  - Décomposition chronologique exacte à **100,0 %** d'une image sur le fil principal en 6 phases non recouvrantes (`pScr`, `pEng = b + a`, `proc`, `pre`, `draw`, `wait`) : sur `58,63 ms` (`lot2 / 01`, `3,51` ticks physiques/image), `pScr = 24,75 ms` + `pEng = 14,52 ms` + `proc = 1,97 ms` + `pre = 1,02 ms` + `draw = 15,95 ms` + `wait = 0,42 ms = 58,63 ms` (et `55,62 ms` en natif `lot3 / A0`).
+  - Mesures par micro-chronométrage interne et par **ablation un poste à la fois** : logique (`habitants`, `passants`, `circulation`, `pluie` jour clair et contrôle `storm`, `protagonistes`, `update_hud()`, `update_detail`, `camera`, `eclairage`), physique (`PhysicsServer3D.set_active(false)`, `max_physics_steps_per_frame = 1`, `collision_mask = 0`), postes complets (logique + visibilité + `process_mode`), animations/blend shapes (`_process`), silhouettes simples, ombres, MSAA 2×, résolution interne (`0,50` / `0,25`), ancien rendu et caméra vide (`cull_mask = 0`).
+  - **Explication prouvée des ~20 ms non expliquées sur ~61 ms** : double mécanisme (1) `mesurer_fluidite.gd` ne mesure que `rsCPU` (`8,1–9,5 ms`) et `GPU` (`28,4–29,3 ms`, exécutée en parallèle) et ignore la boucle physique CPU à 60 Hz (`pScr + pEng = 36,8–39,3 ms/image`, dont `~6,6–10 ms` pour `update_hud()` appelé 3×/image), et (2) spirale multiplicative des ticks physiques à 60 Hz ($T = T_{\text{hors-phys}} / (1 - c/16{,}67)$ avec $c \approx 10{,}4\text{–}11{,}2\text{ ms/tick}$, amplification `2,6×–3,0×`). Confirmé directement par `A7_sans_logique_totale` (`36,41 ms`, `27,5 fps`) et `A17_max_1_phys_step` (`37,25 ms`, `26,8 fps`, `-19 à -22 ms`), puis identification du second goulot GPU (`28,4–29,3 ms`, dont `24,0 ms` ville seule, `~8,2 ms` ombres, `~5,2 ms` MSAA 2×).
+- `coordination/propositions.json` : une proposition ciblée pour sortir `update_hud()` de `_physics_process`, ne pas animer les silhouettes masquées dans `player.gd` et mettre en cache les indices de *blend shapes* dans `personnage_realiste.gd`.
+
+Aucun fichier du jeu ni aucun fichier réservé par un autre agent n'a été modifié.
+
+## Tests et mesures lancés (résultats réels)
+
+1. **Référence `mesurer_fluidite.gd` sur `c25e1d5`** (`Godot 4.8-stable`, `--resolution 1920x1080 --script res://mesurer_fluidite.gd --quit-after 3000 -- --verify --qualites=0 --attente=60 --images=120`) :
+   - **Résultat** : code `0`, durée `3 m 32 s` (première compilation Vulkan incluse), `rue de jour ; Basse ; 17.5 ; 130.4 ; 9.5 ; 28.4 ; 2813 ; 1501226 ; 1629` et `pluie de nuit ; Basse ; 17.5 ; 539.3 ; 8.8 ; 33.9 ; 2359 ; 1331106 ; 1633`.
+2. **Lot 1 instrumenté** (`scratch/profiler_akwa.gd`, `--mode=lot1 --attente=25 --images=60`, 18 cas : référence, logique, physique, postes complets) :
+   - **Résultat** : code `0`, durée `2 m 08 s` (`lot1.json`). Confirme la chute de `46,63 ms` à `37,34 ms` sans `update_hud()` (`pEng` `10,14 → 3,98 ms`) et à `35,27 ms` (`28,4 fps`) sans logique physique.
+3. **Lot 2 instrumenté** (`--mode=lot2 --attente=25 --images=60`, 17 cas : animations, blend shapes, silhouettes, ombres, MSAA, échelles 0,50/0,25, ancien rendu, caméra vide, `max_physics_steps=1`) :
+   - **Résultat** : code `0`, durée `2 m 10 s` (`lot2.json`). Référence `58,63 ms` (`17,1 fps`, `3,51` ticks/image, `rsCPU = 9,38 ms`, `GPU = 29,13 ms`) ; `28_phys_max_1_step` = `36,62 ms` (`27,3 fps`) ; `23_echelle_025` = `GPU 12,22 ms` mais `frame = 40,61 ms` (preuve du goulot CPU) ; `26_camera_vide_cull0` = `14,81 ms` (`67,5 fps`).
+4. **Lot 3 contrôlé à positions restaurées** (`--mode=lot3 --attente=20 --images=50`, 60 images de pré-chauffe, 20 cas avec `A0` natif, `A1` début et `A18` fin) :
+   - **Résultat** : code `0`, durée `1 m 40 s` (`lot3.json`). Appels constants (`2 935–2 947`) ; `A0` = `55,62 ms` (`3,35` ticks), `A1` = `44,80 ms` (`2,63` ticks), `A18` = `46,99 ms` (`2,84` ticks) ; `A7_sans_logique_totale` = `36,41 ms` (`p95 = 37,18 ms`) ; `A14_ville_seule` = `32,34 ms` (`490` appels, `rsCPU = 1,82 ms`, `GPU = 24,04 ms`) ; `A16_sans_ombres` = `GPU 20,47 ms` (`-8,12 ms`).
+5. **Suite Python du dépôt** (`python -m unittest discover -s tests -v`) + validation JSON de `coordination/propositions.json` :
+   - **Résultat** : **66/66 réussis** en `1,401 s`, code `0`, `PROPOSITIONS_OK 1`.
+
+## Restrictions rencontrées (signalées sans contournement)
+
+- `git -c remote.origin.promisor=false show --stat c25e1d5` : `fatal: unable to access 'https://github.com/Viny005/ville-vivante.git/': The requested URL returned error: 403` / `fatal: could not fetch 68e0d5539749627f6b76564e4e87ca43034d9112 from promisor remote` (objet du commit parent absent localement, réseau bloqué). Non contourné ; l'arbre complet de `c25e1d5` (616/616 blobs) étant présent localement, `git archive` avec `GIT_NO_LAZY_FETCH=1` a extrait le code exact hors ligne.
+- `Get-CimInstance Win32_Processor` / `Win32_VideoController` : `Microsoft.Management.Infrastructure.CimException` (« Für den Client war kein Zugriff auf eine CIM-Ressource verfügbar »). Non contourné ; les caractéristiques matérielles exactes ont été relevées directement par Godot (`OS.get_processor_name()`, `RenderingServer.get_video_adapter_name()`, etc.).
+
+## Limites
+
+- Sur Intel Core i5-1334U + Iris Xe (enveloppe thermique partagée), la proximité du seuil d'instabilité physique (`~11 ms/tick` sur `16,67 ms`) amplifie les petites variations de fréquence CPU (`44,8 ms` à `58,6 ms` sur la même vue). Les conclusions s'appuient donc sur le coût par tick et sur des mesures croisées entre trois lots.
+- Mesures réalisées sur la vue fixe `rue de jour` (`VUES[0]`) et sur une seule machine Windows 1080p.
+- L'essai `lot2 / 29` (`collision_mask = 0`) a fait tomber les personnages sous le sol par gravité : seul son coût par tick de `move_and_slide()` est exploité, et la fin de `lot2` (`30–31`) est écartée au profit de `lot3`.
+
+## Prochain pas
+
+1. Relecture indépendante de `T-157` (`docs/PROFILAGE_AKWA.md`) avant validation.
+2. Traiter en priorité la proposition `coordination/propositions.json` (sortir `update_hud()` de `_physics_process`, ne plus animer les silhouettes masquées, mettre en cache les indices de *blend shapes*), puis traiter le second goulot GPU en qualité basse (`T-159` : MSAA 2×, résolution interne, ombres).
+
+## Relecture demandée
+
+Relecture indépendante demandée à **chatgpt** (conformément à la méthode commune ; `claude-code` et `codex` ont déjà contribué sur `T-157`).

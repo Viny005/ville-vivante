@@ -1,21 +1,12 @@
 [
   {
-    "titre": "Contrôle automatique du graphe de dépendances GDScript",
+    "titre": "Sortir update_hud de la boucle physique et couper la spirale CPU à 60 Hz",
     "domaine": "architecture",
     "fichiers": [
-      "tools/verifier_dependances_gd.py",
-      "tests/test_verifier_dependances_gd.py",
-      "docs/CONTROLE_DEPENDANCES.md"
+      "prototypes/ville_3d/world.gd",
+      "prototypes/ville_3d/player.gd",
+      "prototypes/ville_3d/personnage_realiste.gd"
     ],
-    "criteres": "Analyse extends/preload/load de prototypes/ville_3d, détecte les cycles et les dépendances règles vers rendu hors exceptions documentées, suite Python réussie"
-  },
-  {
-    "titre": "Test de parcours joueur de bout en bout sur Akwa",
-    "domaine": "tests",
-    "fichiers": [
-      "prototypes/ville_3d/test_parcours_joueur.gd",
-      "docs/PARCOURS_JOUEUR_TESTS.md"
-    ],
-    "criteres": "Parcours Godot 4.8 headless (-- --verify) couvrant déplacement, cycle jour/pluie/nuit, salutation, mission complète, changement de protagoniste et réglages F2 en mémoire, 0 SCRIPT ERROR et 0 fuite d'orphelins"
+    "criteres": "update_hud() appelé au plus une fois par image dans _process avec garde de changement de texte, silhouette procédurale non animée quand hips.visible == false, indices de blend shapes mis en cache dans personnage_realiste.gd ; coût par tick physique réduit mesuré sur GPU 1080p qualité basse sans régression de la suite Godot"
   }
 ]
