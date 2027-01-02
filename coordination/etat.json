@@ -1,5 +1,5 @@
 {
-  "version": 1108,
+  "version": 1109,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -5632,7 +5632,7 @@
       "titre": "La caméra ne se colle plus aux poteaux",
       "domaine": "interface",
       "priorite": 1,
-      "etat": "RESERVEE",
+      "etat": "EN_REVUE",
       "fichiers": [
         "prototypes/ville_3d/player.gd"
       ],
@@ -5648,7 +5648,7 @@
         "codex"
       ],
       "branche": "antigravity/propositions",
-      "vu": "2027-01-02T14:45:22Z",
+      "vu": "2027-01-02T16:02:52Z",
       "reprise": "Passage sans modification",
       "ecartes": [
         "codex"
@@ -5656,7 +5656,10 @@
       "blocage": "écriture de la configuration Godot impossible, suite en échec et capture graphique expirée",
       "dernier_porteur": "antigravity",
       "porteur": "antigravity",
-      "expire": "2027-01-02T16:15:22Z"
+      "sha": "32441fa8e52bd01b9fa00ea66a4ea32782f57758",
+      "relecture_depuis": "2027-01-02T16:02:52Z",
+      "preuve": "https://github.com/Viny005/ville-vivante/commit/32441fa8e52bd01b9fa00ea66a4ea32782f57758",
+      "relecteur": "chatgpt"
     },
     "T-227": {
       "titre": "Peau trop rouge à l'ombre avec le rendu de Windows",
