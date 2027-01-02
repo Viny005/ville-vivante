@@ -1,0 +1,124 @@
+{
+  "ok": true,
+  "erreurs": [],
+  "decor_surfaces_couleur": {
+    "avant": 467,
+    "apres": 276
+  },
+  "decor_surfaces_ombre": {
+    "avant": 450,
+    "apres": 41
+  },
+  "parcours_20_vues": {
+    "Basse": {
+      "appels_avant": 2707.2,
+      "appels_apres": 2350.4,
+      "gain_appels_pct": 13.2,
+      "rs_cpu_avant_ms": 12.94,
+      "rs_cpu_apres_ms": 9.88,
+      "gpu_avant_ms": 28.2,
+      "gpu_apres_ms": 26.4
+    },
+    "Moyenne": {
+      "appels_avant": 4018.4,
+      "appels_apres": 3312.4,
+      "gain_appels_pct": 17.6,
+      "rs_cpu_avant_ms": 12.82,
+      "rs_cpu_apres_ms": 12.14,
+      "gpu_avant_ms": 39.46,
+      "gpu_apres_ms": 39.9
+    }
+  },
+  "temoins_bruit_rendu": {
+    "Basse": {
+      "largeur": 1280,
+      "hauteur": 720,
+      "mae_255": 1.2684,
+      "rmse_255": 2.651,
+      "psnr_db": 39.66,
+      "max_diff": 115,
+      "pct_gt_5": 4.939,
+      "pct_gt_15": 0.492
+    },
+    "Moyenne": {
+      "largeur": 1280,
+      "hauteur": 720,
+      "mae_255": 9.86,
+      "rmse_255": 14.0789,
+      "psnr_db": 25.16,
+      "max_diff": 247,
+      "pct_gt_5": 67.545,
+      "pct_gt_15": 22.386
+    }
+  },
+  "fidelite_visuelle": {
+    "Basse/trottoir_droit_jour": {
+      "largeur": 1280,
+      "hauteur": 720,
+      "mae_255": 1.8001,
+      "rmse_255": 4.1124,
+      "psnr_db": 35.85,
+      "max_diff": 138,
+      "pct_gt_5": 9.341,
+      "pct_gt_15": 1.331
+    },
+    "Basse/trottoir_droit_nuit": {
+      "largeur": 1280,
+      "hauteur": 720,
+      "mae_255": 1.6728,
+      "rmse_255": 4.8811,
+      "psnr_db": 34.36,
+      "max_diff": 204,
+      "pct_gt_5": 9.13,
+      "pct_gt_15": 1.858
+    },
+    "Basse/trottoir_gauche_jour": {
+      "largeur": 1280,
+      "hauteur": 720,
+      "mae_255": 3.7287,
+      "rmse_255": 8.0242,
+      "psnr_db": 30.04,
+      "max_diff": 168,
+      "pct_gt_5": 22.72,
+      "pct_gt_15": 6.684
+    },
+    "Moyenne/trottoir_droit_jour": {
+      "largeur": 1280,
+      "hauteur": 720,
+      "mae_255": 23.4214,
+      "rmse_255": 34.2158,
+      "psnr_db": 17.45,
+      "max_diff": 243,
+      "pct_gt_5": 79.241,
+      "pct_gt_15": 49.604
+    },
+    "Moyenne/trottoir_droit_nuit": {
+      "largeur": 1280,
+      "hauteur": 720,
+      "mae_255": 19.99,
+      "rmse_255": 25.694,
+      "psnr_db": 19.93,
+      "max_diff": 255,
+      "pct_gt_5": 85.613,
+      "pct_gt_15": 61.131
+    },
+    "Moyenne/trottoir_gauche_jour": {
+      "largeur": 1280,
+      "hauteur": 720,
+      "mae_255": 12.3427,
+      "rmse_255": 18.662,
+      "psnr_db": 22.71,
+      "max_diff": 230,
+      "pct_gt_5": 57.084,
+      "pct_gt_15": 32.348
+    }
+  },
+  "planches": [
+    "planche_basse_trottoir_droit_jour.jpg",
+    "planche_basse_trottoir_droit_nuit.jpg",
+    "planche_basse_trottoir_gauche_jour.jpg",
+    "planche_moyenne_trottoir_droit_jour.jpg",
+    "planche_moyenne_trottoir_droit_nuit.jpg",
+    "planche_moyenne_trottoir_gauche_jour.jpg"
+  ]
+}

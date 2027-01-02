@@ -1,0 +1,1776 @@
+{
+	"comparaison_vues": {
+		"apres": {
+			"Basse": {
+				"trottoir_droit_jour": {
+					"appels": 2226,
+					"appels_moy": 2226.0,
+					"capture": "apres_basse_trottoir_droit_jour.png",
+					"frame_ms": 35.62,
+					"gpu_ms": 27.04,
+					"objets": 2451,
+					"rs_cpu_ms": 7.58,
+					"triangles": 1051546,
+					"vram_mo": 1674.5
+				},
+				"trottoir_droit_nuit": {
+					"appels": 2225,
+					"appels_moy": 2225.0,
+					"capture": "apres_basse_trottoir_droit_nuit.png",
+					"frame_ms": 36.52,
+					"gpu_ms": 27.52,
+					"objets": 2450,
+					"rs_cpu_ms": 10.08,
+					"triangles": 1049734,
+					"vram_mo": 1674.5
+				},
+				"trottoir_gauche_jour": {
+					"appels": 2018,
+					"appels_moy": 2018.0,
+					"capture": "apres_basse_trottoir_gauche_jour.png",
+					"frame_ms": 34.6,
+					"gpu_ms": 25.88,
+					"objets": 2243,
+					"rs_cpu_ms": 9.74,
+					"triangles": 1064796,
+					"vram_mo": 1674.5
+				}
+			},
+			"Moyenne": {
+				"trottoir_droit_jour": {
+					"appels": 3404,
+					"appels_moy": 3404.0,
+					"capture": "apres_moyenne_trottoir_droit_jour.png",
+					"frame_ms": 49.3,
+					"gpu_ms": 40.86,
+					"objets": 3651,
+					"rs_cpu_ms": 13.12,
+					"triangles": 1803066,
+					"vram_mo": 2055.3
+				},
+				"trottoir_droit_nuit": {
+					"appels": 3399,
+					"appels_moy": 3399.0,
+					"capture": "apres_moyenne_trottoir_droit_nuit.png",
+					"frame_ms": 50.02,
+					"gpu_ms": 41.54,
+					"objets": 3646,
+					"rs_cpu_ms": 13.2,
+					"triangles": 1798400,
+					"vram_mo": 2055.3
+				},
+				"trottoir_gauche_jour": {
+					"appels": 2858,
+					"appels_moy": 2858.0,
+					"capture": "apres_moyenne_trottoir_gauche_jour.png",
+					"frame_ms": 48.1,
+					"gpu_ms": 39.52,
+					"objets": 3083,
+					"rs_cpu_ms": 11.58,
+					"triangles": 1709002,
+					"vram_mo": 2055.3
+				}
+			}
+		},
+		"avant": {
+			"Basse": {
+				"trottoir_droit_jour": {
+					"appels": 2527,
+					"appels_moy": 2527.0,
+					"capture": "avant_basse_trottoir_droit_jour.png",
+					"frame_ms": 35.1,
+					"gpu_ms": 26.46,
+					"objets": 2858,
+					"rs_cpu_ms": 11.0,
+					"triangles": 1276660,
+					"vram_mo": 1658.9
+				},
+				"trottoir_droit_nuit": {
+					"appels": 2507,
+					"appels_moy": 2507.0,
+					"capture": "avant_basse_trottoir_droit_nuit.png",
+					"frame_ms": 35.98,
+					"gpu_ms": 27.34,
+					"objets": 2856,
+					"rs_cpu_ms": 10.94,
+					"triangles": 1274824,
+					"vram_mo": 1658.9
+				},
+				"trottoir_gauche_jour": {
+					"appels": 2383,
+					"appels_moy": 2383.0,
+					"capture": "avant_basse_trottoir_gauche_jour.png",
+					"frame_ms": 39.46,
+					"gpu_ms": 29.86,
+					"objets": 2726,
+					"rs_cpu_ms": 8.36,
+					"triangles": 1259026,
+					"vram_mo": 1658.9
+				}
+			},
+			"Moyenne": {
+				"trottoir_droit_jour": {
+					"appels": 4027,
+					"appels_moy": 4027.0,
+					"capture": "avant_moyenne_trottoir_droit_jour.png",
+					"frame_ms": 48.84,
+					"gpu_ms": 40.42,
+					"objets": 4409,
+					"rs_cpu_ms": 15.1,
+					"triangles": 2182862,
+					"vram_mo": 2039.8
+				},
+				"trottoir_droit_nuit": {
+					"appels": 3982,
+					"appels_moy": 3982.0,
+					"capture": "avant_moyenne_trottoir_droit_nuit.png",
+					"frame_ms": 50.2,
+					"gpu_ms": 41.54,
+					"objets": 4404,
+					"rs_cpu_ms": 14.3,
+					"triangles": 2178196,
+					"vram_mo": 2039.8
+				},
+				"trottoir_gauche_jour": {
+					"appels": 3605,
+					"appels_moy": 3605.0,
+					"capture": "avant_moyenne_trottoir_gauche_jour.png",
+					"frame_ms": 47.72,
+					"gpu_ms": 39.1,
+					"objets": 3984,
+					"rs_cpu_ms": 12.08,
+					"triangles": 2069036,
+					"vram_mo": 2039.8
+				}
+			}
+		}
+	},
+	"decor_seul_apres": {
+		"Basse": {
+			"appels": 350,
+			"appels_moy": 350.0,
+			"frame_ms": 33.18,
+			"gpu_ms": 24.68,
+			"objets": 575,
+			"rs_cpu_ms": 2.48,
+			"triangles": 358216,
+			"vram_mo": 1674.5
+		},
+		"Moyenne": {
+			"appels": 406,
+			"appels_moy": 406.0,
+			"frame_ms": 46.02,
+			"gpu_ms": 37.6,
+			"objets": 631,
+			"rs_cpu_ms": 3.8,
+			"triangles": 569116,
+			"vram_mo": 2055.3
+		}
+	},
+	"duree_totale_s": 106.6,
+	"environnement": {
+		"api": "1.4.323",
+		"cpu": "13th Gen Intel(R) Core(TM) i5-1334U",
+		"godot": "4.8-stable (official)",
+		"gpu": "Intel(R) Iris(R) Xe Graphics",
+		"headless": false,
+		"rendu": "forward_plus",
+		"resolution": "1280x720"
+	},
+	"etapes_allegement": {
+		"opt1_ombres_decor": {
+			"details": {
+				"multimesh_sans_ombre": 23,
+				"palmiers_fond_sans_ombre": 12,
+				"segments_cables_grilles_sans_ombre": 44
+			},
+			"moyenne_jour": {
+				"appels": 3952,
+				"appels_moy": 3952.0,
+				"frame_ms": 47.8,
+				"gpu_ms": 39.2,
+				"objets": 4334,
+				"rs_cpu_ms": 14.88,
+				"triangles": 2155142,
+				"vram_mo": 2039.8
+			}
+		},
+		"opt2_fusion_lots_city": {
+			"details": {
+				"fond_fusionnes": 7,
+				"lots_supprimes": 10,
+				"sable_fusionnes": 3,
+				"usure_fusionnes": 3
+			},
+			"moyenne_jour": {
+				"appels": 3944,
+				"appels_moy": 3944.0,
+				"frame_ms": 47.36,
+				"gpu_ms": 38.96,
+				"objets": 4326,
+				"rs_cpu_ms": 14.08,
+				"triangles": 2155190,
+				"vram_mo": 2039.8
+			}
+		},
+		"opt3_facades_et_ombres": {
+			"details": {
+				"enseignes_sans_ombre": 17,
+				"immeubles_traites": 18,
+				"maillages_ombre_crees": 18,
+				"surfaces_couleur_apres": 218,
+				"surfaces_couleur_avant": 362
+			},
+			"moyenne_jour": {
+				"appels": 3426,
+				"appels_moy": 3426.0,
+				"frame_ms": 47.8,
+				"gpu_ms": 39.22,
+				"objets": 3697,
+				"rs_cpu_ms": 14.78,
+				"triangles": 2141176,
+				"vram_mo": 2049.6
+			}
+		},
+		"opt4_arbres_multimesh": {
+			"details": {
+				"arbres_noeuds_avant": 25,
+				"multimesh_arbres_apres": 6
+			},
+			"moyenne_jour": {
+				"appels": 3404,
+				"appels_moy": 3404.0,
+				"frame_ms": 49.36,
+				"gpu_ms": 40.88,
+				"objets": 3651,
+				"rs_cpu_ms": 12.92,
+				"triangles": 1803066,
+				"vram_mo": 2055.3
+			}
+		}
+	},
+	"inventaire_apres": {
+		"arbres": {
+			"instances": 25,
+			"noeuds_visibles": 6,
+			"surfaces_couleur": 12,
+			"surfaces_ombre": 8,
+			"triangles_couleur": 477280,
+			"triangles_ombre": 295264
+		},
+		"cables": {
+			"instances": 227,
+			"noeuds_visibles": 15,
+			"surfaces_couleur": 15,
+			"surfaces_ombre": 13,
+			"triangles_couleur": 2724,
+			"triangles_ombre": 2028
+		},
+		"etals": {
+			"instances": 0,
+			"noeuds_visibles": 0,
+			"surfaces_couleur": 0,
+			"surfaces_ombre": 0,
+			"triangles_couleur": 0,
+			"triangles_ombre": 0
+		},
+		"facades": {
+			"instances": 121,
+			"noeuds_visibles": 57,
+			"surfaces_couleur": 239,
+			"surfaces_ombre": 18,
+			"triangles_couleur": 129036,
+			"triangles_ombre": 118868
+		},
+		"pietons": {
+			"instances": 775,
+			"noeuds_visibles": 775,
+			"surfaces_couleur": 775,
+			"surfaces_ombre": 775,
+			"triangles_couleur": 1258712,
+			"triangles_ombre": 1258712
+		},
+		"sol": {
+			"instances": 485,
+			"noeuds_visibles": 10,
+			"surfaces_couleur": 10,
+			"surfaces_ombre": 2,
+			"triangles_couleur": 5820,
+			"triangles_ombre": 312
+		},
+		"total": {
+			"instances": 2231,
+			"noeuds_visibles": 1461,
+			"surfaces_couleur": 1649,
+			"surfaces_ombre": 1398,
+			"triangles_couleur": 3160200,
+			"triangles_ombre": 2961780
+		},
+		"vehicules": {
+			"instances": 598,
+			"noeuds_visibles": 598,
+			"surfaces_couleur": 598,
+			"surfaces_ombre": 582,
+			"triangles_couleur": 1286628,
+			"triangles_ombre": 1286596
+		}
+	},
+	"inventaire_avant": {
+		"arbres": {
+			"instances": 25,
+			"noeuds_visibles": 25,
+			"surfaces_couleur": 50,
+			"surfaces_ombre": 50,
+			"triangles_couleur": 477280,
+			"triangles_ombre": 477280
+		},
+		"cables": {
+			"instances": 227,
+			"noeuds_visibles": 14,
+			"surfaces_couleur": 14,
+			"surfaces_ombre": 14,
+			"triangles_couleur": 2724,
+			"triangles_ombre": 2724
+		},
+		"etals": {
+			"instances": 0,
+			"noeuds_visibles": 0,
+			"surfaces_couleur": 0,
+			"surfaces_ombre": 0,
+			"triangles_couleur": 0,
+			"triangles_ombre": 0
+		},
+		"facades": {
+			"instances": 103,
+			"noeuds_visibles": 45,
+			"surfaces_couleur": 389,
+			"surfaces_ombre": 372,
+			"triangles_couleur": 129036,
+			"triangles_ombre": 129002
+		},
+		"pietons": {
+			"instances": 775,
+			"noeuds_visibles": 775,
+			"surfaces_couleur": 775,
+			"surfaces_ombre": 775,
+			"triangles_couleur": 1258712,
+			"triangles_ombre": 1258712
+		},
+		"sol": {
+			"instances": 485,
+			"noeuds_visibles": 14,
+			"surfaces_couleur": 14,
+			"surfaces_ombre": 14,
+			"triangles_couleur": 5820,
+			"triangles_ombre": 5820
+		},
+		"total": {
+			"instances": 2213,
+			"noeuds_visibles": 1471,
+			"surfaces_couleur": 1840,
+			"surfaces_ombre": 1807,
+			"triangles_couleur": 3160200,
+			"triangles_ombre": 3160134
+		},
+		"vehicules": {
+			"instances": 598,
+			"noeuds_visibles": 598,
+			"surfaces_couleur": 598,
+			"surfaces_ombre": 582,
+			"triangles_couleur": 1286628,
+			"triangles_ombre": 1286596
+		}
+	},
+	"mesures_par_groupe": {
+		"Basse": {
+			"trottoir_droit_jour": {
+				"decor_seul": {
+					"appels": 651,
+					"appels_moy": 651.0,
+					"frame_ms": 33.16,
+					"gpu_ms": 24.48,
+					"objets": 982,
+					"rs_cpu_ms": 3.68,
+					"triangles": 583330,
+					"vram_mo": 1658.9
+				},
+				"decor_seul_sans_ombres": {
+					"appels": 351,
+					"appels_moy": 351.0,
+					"frame_ms": 27.0,
+					"gpu_ms": 18.42,
+					"objets": 659,
+					"rs_cpu_ms": 2.68,
+					"triangles": 313028,
+					"vram_mo": 1658.3
+				},
+				"reference": {
+					"appels": 2527,
+					"appels_moy": 2527.0,
+					"frame_ms": 34.82,
+					"gpu_ms": 26.42,
+					"objets": 2858,
+					"rs_cpu_ms": 11.88,
+					"triangles": 1276660,
+					"vram_mo": 1658.9
+				},
+				"sans_arbres": {
+					"appels": 2497,
+					"appels_moy": 2497.0,
+					"frame_ms": 33.54,
+					"gpu_ms": 24.92,
+					"objets": 2812,
+					"rs_cpu_ms": 10.88,
+					"triangles": 908718,
+					"vram_mo": 1658.9
+				},
+				"sans_cables": {
+					"appels": 2491,
+					"appels_moy": 2491.0,
+					"frame_ms": 34.86,
+					"gpu_ms": 26.22,
+					"objets": 2822,
+					"rs_cpu_ms": 10.44,
+					"triangles": 1268812,
+					"vram_mo": 1658.9
+				},
+				"sans_etals": {
+					"appels": 2527,
+					"appels_moy": 2527.0,
+					"frame_ms": 34.88,
+					"gpu_ms": 26.34,
+					"objets": 2858,
+					"rs_cpu_ms": 10.5,
+					"triangles": 1276660,
+					"vram_mo": 1658.9
+				},
+				"sans_facades": {
+					"appels": 2081,
+					"appels_moy": 2081.0,
+					"frame_ms": 28.72,
+					"gpu_ms": 20.38,
+					"objets": 2322,
+					"rs_cpu_ms": 8.58,
+					"triangles": 1094776,
+					"vram_mo": 1658.9
+				},
+				"sans_ombres": {
+					"appels": 1867,
+					"appels_moy": 1867.0,
+					"frame_ms": 29.08,
+					"gpu_ms": 20.4,
+					"objets": 2175,
+					"rs_cpu_ms": 7.78,
+					"triangles": 806856,
+					"vram_mo": 1658.3
+				},
+				"sans_pietons": {
+					"appels": 1568,
+					"appels_moy": 1568.0,
+					"frame_ms": 33.58,
+					"gpu_ms": 25.14,
+					"objets": 1899,
+					"rs_cpu_ms": 6.92,
+					"triangles": 866922,
+					"vram_mo": 1658.9
+				},
+				"sans_sol": {
+					"appels": 2485,
+					"appels_moy": 2485.0,
+					"frame_ms": 31.44,
+					"gpu_ms": 22.84,
+					"objets": 2816,
+					"rs_cpu_ms": 10.02,
+					"triangles": 1259200,
+					"vram_mo": 1658.9
+				},
+				"sans_vehicules": {
+					"appels": 1610,
+					"appels_moy": 1610.0,
+					"frame_ms": 34.16,
+					"gpu_ms": 25.66,
+					"objets": 1941,
+					"rs_cpu_ms": 7.28,
+					"triangles": 993068,
+					"vram_mo": 1658.9
+				}
+			},
+			"trottoir_droit_nuit": {
+				"decor_seul": {
+					"appels": 631,
+					"appels_moy": 631.0,
+					"frame_ms": 33.48,
+					"gpu_ms": 25.04,
+					"objets": 980,
+					"rs_cpu_ms": 2.94,
+					"triangles": 581494,
+					"vram_mo": 1658.9
+				},
+				"decor_seul_sans_ombres": {
+					"appels": 354,
+					"appels_moy": 354.0,
+					"frame_ms": 27.18,
+					"gpu_ms": 18.72,
+					"objets": 658,
+					"rs_cpu_ms": 2.62,
+					"triangles": 311216,
+					"vram_mo": 1658.3
+				},
+				"reference": {
+					"appels": 2507,
+					"appels_moy": 2507.0,
+					"frame_ms": 35.66,
+					"gpu_ms": 27.24,
+					"objets": 2856,
+					"rs_cpu_ms": 9.44,
+					"triangles": 1274824,
+					"vram_mo": 1658.9
+				},
+				"sans_arbres": {
+					"appels": 2473,
+					"appels_moy": 2473.0,
+					"frame_ms": 34.32,
+					"gpu_ms": 25.96,
+					"objets": 2810,
+					"rs_cpu_ms": 11.7,
+					"triangles": 906882,
+					"vram_mo": 1658.9
+				},
+				"sans_cables": {
+					"appels": 2471,
+					"appels_moy": 2471.0,
+					"frame_ms": 35.9,
+					"gpu_ms": 27.26,
+					"objets": 2820,
+					"rs_cpu_ms": 10.86,
+					"triangles": 1266976,
+					"vram_mo": 1658.9
+				},
+				"sans_etals": {
+					"appels": 2507,
+					"appels_moy": 2507.0,
+					"frame_ms": 35.76,
+					"gpu_ms": 27.26,
+					"objets": 2856,
+					"rs_cpu_ms": 11.18,
+					"triangles": 1274824,
+					"vram_mo": 1658.9
+				},
+				"sans_facades": {
+					"appels": 2084,
+					"appels_moy": 2084.0,
+					"frame_ms": 29.54,
+					"gpu_ms": 21.06,
+					"objets": 2321,
+					"rs_cpu_ms": 9.32,
+					"triangles": 1092964,
+					"vram_mo": 1658.9
+				},
+				"sans_ombres": {
+					"appels": 1870,
+					"appels_moy": 1870.0,
+					"frame_ms": 29.02,
+					"gpu_ms": 20.48,
+					"objets": 2174,
+					"rs_cpu_ms": 9.1,
+					"triangles": 805044,
+					"vram_mo": 1658.3
+				},
+				"sans_pietons": {
+					"appels": 1548,
+					"appels_moy": 1548.0,
+					"frame_ms": 34.52,
+					"gpu_ms": 25.92,
+					"objets": 1897,
+					"rs_cpu_ms": 6.96,
+					"triangles": 865086,
+					"vram_mo": 1658.9
+				},
+				"sans_sol": {
+					"appels": 2465,
+					"appels_moy": 2465.0,
+					"frame_ms": 32.06,
+					"gpu_ms": 23.58,
+					"objets": 2814,
+					"rs_cpu_ms": 10.44,
+					"triangles": 1257364,
+					"vram_mo": 1658.9
+				},
+				"sans_vehicules": {
+					"appels": 1590,
+					"appels_moy": 1590.0,
+					"frame_ms": 34.96,
+					"gpu_ms": 26.36,
+					"objets": 1939,
+					"rs_cpu_ms": 7.68,
+					"triangles": 991232,
+					"vram_mo": 1658.9
+				}
+			}
+		},
+		"Moyenne": {
+			"trottoir_droit_jour": {
+				"decor_seul": {
+					"appels": 1029,
+					"appels_moy": 1029.0,
+					"frame_ms": 45.6,
+					"gpu_ms": 37.18,
+					"objets": 1389,
+					"rs_cpu_ms": 4.34,
+					"triangles": 948912,
+					"vram_mo": 2039.8
+				},
+				"decor_seul_sans_ombres": {
+					"appels": 351,
+					"appels_moy": 351.0,
+					"frame_ms": 35.72,
+					"gpu_ms": 27.14,
+					"objets": 659,
+					"rs_cpu_ms": 2.86,
+					"triangles": 313028,
+					"vram_mo": 2039.2
+				},
+				"reference": {
+					"appels": 4027,
+					"appels_moy": 4027.0,
+					"frame_ms": 49.52,
+					"gpu_ms": 40.7,
+					"objets": 4409,
+					"rs_cpu_ms": 14.9,
+					"triangles": 2182862,
+					"vram_mo": 2039.8
+				},
+				"sans_arbres": {
+					"appels": 3979,
+					"appels_moy": 3979.0,
+					"frame_ms": 46.4,
+					"gpu_ms": 37.94,
+					"objets": 4337,
+					"rs_cpu_ms": 14.5,
+					"triangles": 1575712,
+					"vram_mo": 2039.8
+				},
+				"sans_cables": {
+					"appels": 3963,
+					"appels_moy": 3963.0,
+					"frame_ms": 48.86,
+					"gpu_ms": 40.1,
+					"objets": 4345,
+					"rs_cpu_ms": 13.88,
+					"triangles": 2169566,
+					"vram_mo": 2039.8
+				},
+				"sans_etals": {
+					"appels": 4027,
+					"appels_moy": 4027.0,
+					"frame_ms": 49.14,
+					"gpu_ms": 40.58,
+					"objets": 4409,
+					"rs_cpu_ms": 13.52,
+					"triangles": 2182862,
+					"vram_mo": 2039.8
+				},
+				"sans_facades": {
+					"appels": 3277,
+					"appels_moy": 3277.0,
+					"frame_ms": 40.64,
+					"gpu_ms": 32.04,
+					"objets": 3548,
+					"rs_cpu_ms": 11.44,
+					"triangles": 1891692,
+					"vram_mo": 2039.8
+				},
+				"sans_ombres": {
+					"appels": 1867,
+					"appels_moy": 1867.0,
+					"frame_ms": 37.88,
+					"gpu_ms": 29.34,
+					"objets": 2175,
+					"rs_cpu_ms": 7.7,
+					"triangles": 806856,
+					"vram_mo": 2039.2
+				},
+				"sans_pietons": {
+					"appels": 2334,
+					"appels_moy": 2334.0,
+					"frame_ms": 47.04,
+					"gpu_ms": 38.4,
+					"objets": 2716,
+					"rs_cpu_ms": 8.5,
+					"triangles": 1400778,
+					"vram_mo": 2039.8
+				},
+				"sans_sol": {
+					"appels": 3957,
+					"appels_moy": 3957.0,
+					"frame_ms": 43.48,
+					"gpu_ms": 34.88,
+					"objets": 4339,
+					"rs_cpu_ms": 13.44,
+					"triangles": 2153762,
+					"vram_mo": 2039.8
+				},
+				"sans_vehicules": {
+					"appels": 2722,
+					"appels_moy": 2722.0,
+					"frame_ms": 47.82,
+					"gpu_ms": 39.34,
+					"objets": 3082,
+					"rs_cpu_ms": 9.96,
+					"triangles": 1730996,
+					"vram_mo": 2039.8
+				}
+			},
+			"trottoir_droit_nuit": {
+				"decor_seul": {
+					"appels": 988,
+					"appels_moy": 988.0,
+					"frame_ms": 46.26,
+					"gpu_ms": 37.72,
+					"objets": 1388,
+					"rs_cpu_ms": 4.58,
+					"triangles": 947100,
+					"vram_mo": 2039.8
+				},
+				"decor_seul_sans_ombres": {
+					"appels": 354,
+					"appels_moy": 354.0,
+					"frame_ms": 36.24,
+					"gpu_ms": 27.66,
+					"objets": 658,
+					"rs_cpu_ms": 3.18,
+					"triangles": 311216,
+					"vram_mo": 2039.2
+				},
+				"reference": {
+					"appels": 3982,
+					"appels_moy": 3982.0,
+					"frame_ms": 49.72,
+					"gpu_ms": 41.42,
+					"objets": 4404,
+					"rs_cpu_ms": 13.78,
+					"triangles": 2178196,
+					"vram_mo": 2039.8
+				},
+				"sans_arbres": {
+					"appels": 3930,
+					"appels_moy": 3930.0,
+					"frame_ms": 47.0,
+					"gpu_ms": 38.48,
+					"objets": 4332,
+					"rs_cpu_ms": 12.32,
+					"triangles": 1571046,
+					"vram_mo": 2039.8
+				},
+				"sans_cables": {
+					"appels": 3918,
+					"appels_moy": 3918.0,
+					"frame_ms": 49.44,
+					"gpu_ms": 40.84,
+					"objets": 4340,
+					"rs_cpu_ms": 14.84,
+					"triangles": 2164900,
+					"vram_mo": 2039.8
+				},
+				"sans_etals": {
+					"appels": 3982,
+					"appels_moy": 3982.0,
+					"frame_ms": 49.98,
+					"gpu_ms": 41.22,
+					"objets": 4404,
+					"rs_cpu_ms": 14.52,
+					"triangles": 2178196,
+					"vram_mo": 2039.8
+				},
+				"sans_facades": {
+					"appels": 3276,
+					"appels_moy": 3276.0,
+					"frame_ms": 41.22,
+					"gpu_ms": 32.64,
+					"objets": 3543,
+					"rs_cpu_ms": 13.42,
+					"triangles": 1887026,
+					"vram_mo": 2039.8
+				},
+				"sans_ombres": {
+					"appels": 1870,
+					"appels_moy": 1870.0,
+					"frame_ms": 38.18,
+					"gpu_ms": 29.74,
+					"objets": 2174,
+					"rs_cpu_ms": 10.32,
+					"triangles": 805044,
+					"vram_mo": 2039.2
+				},
+				"sans_pietons": {
+					"appels": 2293,
+					"appels_moy": 2293.0,
+					"frame_ms": 47.34,
+					"gpu_ms": 38.98,
+					"objets": 2715,
+					"rs_cpu_ms": 9.56,
+					"triangles": 1398966,
+					"vram_mo": 2039.8
+				},
+				"sans_sol": {
+					"appels": 3912,
+					"appels_moy": 3912.0,
+					"frame_ms": 44.56,
+					"gpu_ms": 35.94,
+					"objets": 4334,
+					"rs_cpu_ms": 13.66,
+					"triangles": 2149096,
+					"vram_mo": 2039.8
+				},
+				"sans_vehicules": {
+					"appels": 2677,
+					"appels_moy": 2677.0,
+					"frame_ms": 48.44,
+					"gpu_ms": 39.84,
+					"objets": 3077,
+					"rs_cpu_ms": 10.04,
+					"triangles": 1726330,
+					"vram_mo": 2039.8
+				}
+			}
+		}
+	},
+	"parcours_20_vues": {
+		"Basse": {
+			"apres": {
+				"appels_max": 3430,
+				"appels_min": 1513,
+				"appels_moy": 2350.4,
+				"gpu_moy_ms": 26.4,
+				"nombre_vues": 20,
+				"rs_cpu_moy_ms": 9.88,
+				"triangles_max": 1450182,
+				"triangles_moy": 1108878,
+				"vues": [
+					{
+						"appels": 3430,
+						"appels_moy": 3430.0,
+						"frame_ms": 36.06,
+						"gpu_ms": 27.3,
+						"id": "droit_00",
+						"objets": 3667,
+						"rs_cpu_ms": 6.88,
+						"triangles": 1450182,
+						"vram_mo": 1674.5
+					},
+					{
+						"appels": 2749,
+						"appels_moy": 2749.0,
+						"frame_ms": 35.26,
+						"gpu_ms": 26.74,
+						"id": "gauche_00",
+						"objets": 2974,
+						"rs_cpu_ms": 12.24,
+						"triangles": 1158766,
+						"vram_mo": 1674.5
+					},
+					{
+						"appels": 2378,
+						"appels_moy": 2378.0,
+						"frame_ms": 35.64,
+						"gpu_ms": 27.24,
+						"id": "droit_01",
+						"objets": 2603,
+						"rs_cpu_ms": 10.84,
+						"triangles": 1081928,
+						"vram_mo": 1674.5
+					},
+					{
+						"appels": 2621,
+						"appels_moy": 2621.0,
+						"frame_ms": 34.76,
+						"gpu_ms": 26.1,
+						"id": "gauche_01",
+						"objets": 2846,
+						"rs_cpu_ms": 11.92,
+						"triangles": 1143100,
+						"vram_mo": 1674.5
+					},
+					{
+						"appels": 1970,
+						"appels_moy": 1970.0,
+						"frame_ms": 34.94,
+						"gpu_ms": 26.42,
+						"id": "droit_02",
+						"objets": 2195,
+						"rs_cpu_ms": 9.18,
+						"triangles": 1023210,
+						"vram_mo": 1674.5
+					},
+					{
+						"appels": 2228,
+						"appels_moy": 2228.0,
+						"frame_ms": 34.28,
+						"gpu_ms": 25.74,
+						"id": "gauche_02",
+						"objets": 2453,
+						"rs_cpu_ms": 10.64,
+						"triangles": 1039994,
+						"vram_mo": 1674.5
+					},
+					{
+						"appels": 1939,
+						"appels_moy": 1939.0,
+						"frame_ms": 34.68,
+						"gpu_ms": 26.14,
+						"id": "droit_03",
+						"objets": 2164,
+						"rs_cpu_ms": 7.88,
+						"triangles": 1020126,
+						"vram_mo": 1674.5
+					},
+					{
+						"appels": 2229,
+						"appels_moy": 2229.0,
+						"frame_ms": 34.78,
+						"gpu_ms": 26.28,
+						"id": "gauche_03",
+						"objets": 2454,
+						"rs_cpu_ms": 10.3,
+						"triangles": 1156526,
+						"vram_mo": 1674.5
+					},
+					{
+						"appels": 1513,
+						"appels_moy": 1513.0,
+						"frame_ms": 33.88,
+						"gpu_ms": 25.34,
+						"id": "droit_04",
+						"objets": 1738,
+						"rs_cpu_ms": 7.66,
+						"triangles": 842070,
+						"vram_mo": 1674.5
+					},
+					{
+						"appels": 1956,
+						"appels_moy": 1956.0,
+						"frame_ms": 34.74,
+						"gpu_ms": 26.3,
+						"id": "gauche_04",
+						"objets": 2182,
+						"rs_cpu_ms": 8.86,
+						"triangles": 1054964,
+						"vram_mo": 1674.5
+					},
+					{
+						"appels": 1954,
+						"appels_moy": 1954.0,
+						"frame_ms": 34.52,
+						"gpu_ms": 25.68,
+						"id": "droit_05",
+						"objets": 2179,
+						"rs_cpu_ms": 9.56,
+						"triangles": 1033891,
+						"vram_mo": 1674.5
+					},
+					{
+						"appels": 1688,
+						"appels_moy": 1688.0,
+						"frame_ms": 34.08,
+						"gpu_ms": 25.64,
+						"id": "gauche_05",
+						"objets": 1913,
+						"rs_cpu_ms": 8.5,
+						"triangles": 985862,
+						"vram_mo": 1674.5
+					},
+					{
+						"appels": 2151,
+						"appels_moy": 2151.0,
+						"frame_ms": 34.68,
+						"gpu_ms": 26.0,
+						"id": "droit_06",
+						"objets": 2376,
+						"rs_cpu_ms": 10.8,
+						"triangles": 1025140,
+						"vram_mo": 1674.5
+					},
+					{
+						"appels": 1976,
+						"appels_moy": 1976.0,
+						"frame_ms": 35.22,
+						"gpu_ms": 25.04,
+						"id": "gauche_06",
+						"objets": 2201,
+						"rs_cpu_ms": 8.28,
+						"triangles": 956898,
+						"vram_mo": 1674.5
+					},
+					{
+						"appels": 2655,
+						"appels_moy": 2655.0,
+						"frame_ms": 35.36,
+						"gpu_ms": 27.02,
+						"id": "droit_07",
+						"objets": 2880,
+						"rs_cpu_ms": 10.86,
+						"triangles": 1238276,
+						"vram_mo": 1674.5
+					},
+					{
+						"appels": 2431,
+						"appels_moy": 2431.0,
+						"frame_ms": 35.46,
+						"gpu_ms": 26.98,
+						"id": "gauche_07",
+						"objets": 2665,
+						"rs_cpu_ms": 6.74,
+						"triangles": 1208449,
+						"vram_mo": 1674.5
+					},
+					{
+						"appels": 2623,
+						"appels_moy": 2623.0,
+						"frame_ms": 35.68,
+						"gpu_ms": 27.22,
+						"id": "droit_08",
+						"objets": 2848,
+						"rs_cpu_ms": 11.76,
+						"triangles": 1136648,
+						"vram_mo": 1674.5
+					},
+					{
+						"appels": 2651,
+						"appels_moy": 2651.0,
+						"frame_ms": 35.16,
+						"gpu_ms": 26.96,
+						"id": "gauche_08",
+						"objets": 2876,
+						"rs_cpu_ms": 10.82,
+						"triangles": 1170114,
+						"vram_mo": 1674.5
+					},
+					{
+						"appels": 2692,
+						"appels_moy": 2692.0,
+						"frame_ms": 36.04,
+						"gpu_ms": 27.46,
+						"id": "droit_09",
+						"objets": 2917,
+						"rs_cpu_ms": 11.6,
+						"triangles": 1118434,
+						"vram_mo": 1674.5
+					},
+					{
+						"appels": 3174,
+						"appels_moy": 3174.0,
+						"frame_ms": 35.12,
+						"gpu_ms": 26.34,
+						"id": "gauche_09",
+						"objets": 3414,
+						"rs_cpu_ms": 12.48,
+						"triangles": 1332990,
+						"vram_mo": 1674.5
+					}
+				]
+			},
+			"avant": {
+				"appels_max": 3731,
+				"appels_min": 1851,
+				"appels_moy": 2707.2,
+				"gpu_moy_ms": 28.2,
+				"nombre_vues": 20,
+				"rs_cpu_moy_ms": 12.94,
+				"triangles_max": 1644400,
+				"triangles_moy": 1298838,
+				"vues": [
+					{
+						"appels": 3731,
+						"appels_moy": 3731.0,
+						"frame_ms": 35.18,
+						"gpu_ms": 26.54,
+						"id": "droit_00",
+						"objets": 4045,
+						"rs_cpu_ms": 7.32,
+						"triangles": 1644400,
+						"vram_mo": 1658.9
+					},
+					{
+						"appels": 3137,
+						"appels_moy": 3137.0,
+						"frame_ms": 35.72,
+						"gpu_ms": 26.74,
+						"id": "gauche_00",
+						"objets": 3404,
+						"rs_cpu_ms": 13.6,
+						"triangles": 1392584,
+						"vram_mo": 1658.9
+					},
+					{
+						"appels": 2746,
+						"appels_moy": 2746.0,
+						"frame_ms": 34.6,
+						"gpu_ms": 26.1,
+						"id": "droit_01",
+						"objets": 3031,
+						"rs_cpu_ms": 12.46,
+						"triangles": 1269002,
+						"vram_mo": 1658.9
+					},
+					{
+						"appels": 2983,
+						"appels_moy": 2983.0,
+						"frame_ms": 34.5,
+						"gpu_ms": 25.96,
+						"id": "gauche_01",
+						"objets": 3252,
+						"rs_cpu_ms": 12.58,
+						"triangles": 1317702,
+						"vram_mo": 1658.9
+					},
+					{
+						"appels": 2409,
+						"appels_moy": 2409.0,
+						"frame_ms": 33.98,
+						"gpu_ms": 25.76,
+						"id": "droit_02",
+						"objets": 2667,
+						"rs_cpu_ms": 12.12,
+						"triangles": 1217468,
+						"vram_mo": 1658.9
+					},
+					{
+						"appels": 2583,
+						"appels_moy": 2583.0,
+						"frame_ms": 35.02,
+						"gpu_ms": 26.2,
+						"id": "gauche_02",
+						"objets": 2850,
+						"rs_cpu_ms": 10.66,
+						"triangles": 1264786,
+						"vram_mo": 1658.9
+					},
+					{
+						"appels": 2360,
+						"appels_moy": 2360.0,
+						"frame_ms": 34.46,
+						"gpu_ms": 25.98,
+						"id": "droit_03",
+						"objets": 2622,
+						"rs_cpu_ms": 8.82,
+						"triangles": 1220764,
+						"vram_mo": 1658.9
+					},
+					{
+						"appels": 2473,
+						"appels_moy": 2473.0,
+						"frame_ms": 34.66,
+						"gpu_ms": 26.1,
+						"id": "gauche_03",
+						"objets": 2759,
+						"rs_cpu_ms": 10.64,
+						"triangles": 1288210,
+						"vram_mo": 1658.9
+					},
+					{
+						"appels": 1851,
+						"appels_moy": 1851.0,
+						"frame_ms": 33.58,
+						"gpu_ms": 25.04,
+						"id": "droit_04",
+						"objets": 2110,
+						"rs_cpu_ms": 7.48,
+						"triangles": 982816,
+						"vram_mo": 1658.9
+					},
+					{
+						"appels": 2275,
+						"appels_moy": 2275.0,
+						"frame_ms": 34.52,
+						"gpu_ms": 26.12,
+						"id": "gauche_04",
+						"objets": 2540,
+						"rs_cpu_ms": 11.04,
+						"triangles": 1210768,
+						"vram_mo": 1658.9
+					},
+					{
+						"appels": 2256,
+						"appels_moy": 2256.0,
+						"frame_ms": 34.34,
+						"gpu_ms": 25.64,
+						"id": "droit_05",
+						"objets": 2537,
+						"rs_cpu_ms": 12.88,
+						"triangles": 1151715,
+						"vram_mo": 1658.9
+					},
+					{
+						"appels": 2068,
+						"appels_moy": 2068.0,
+						"frame_ms": 34.56,
+						"gpu_ms": 25.96,
+						"id": "gauche_05",
+						"objets": 2349,
+						"rs_cpu_ms": 4.54,
+						"triangles": 1241646,
+						"vram_mo": 1658.9
+					},
+					{
+						"appels": 2450,
+						"appels_moy": 2450.0,
+						"frame_ms": 34.24,
+						"gpu_ms": 25.62,
+						"id": "droit_06",
+						"objets": 2753,
+						"rs_cpu_ms": 10.02,
+						"triangles": 1240086,
+						"vram_mo": 1658.9
+					},
+					{
+						"appels": 2394,
+						"appels_moy": 2394.0,
+						"frame_ms": 34.8,
+						"gpu_ms": 25.8,
+						"id": "gauche_06",
+						"objets": 2713,
+						"rs_cpu_ms": 10.7,
+						"triangles": 1165236,
+						"vram_mo": 1658.9
+					},
+					{
+						"appels": 2992,
+						"appels_moy": 2992.0,
+						"frame_ms": 105.88,
+						"gpu_ms": 26.66,
+						"id": "droit_07",
+						"objets": 3299,
+						"rs_cpu_ms": 11.74,
+						"triangles": 1422034,
+						"vram_mo": 1658.9
+					},
+					{
+						"appels": 2870,
+						"appels_moy": 2870.0,
+						"frame_ms": 60.12,
+						"gpu_ms": 47.54,
+						"id": "gauche_07",
+						"objets": 3180,
+						"rs_cpu_ms": 11.14,
+						"triangles": 1475923,
+						"vram_mo": 1658.9
+					},
+					{
+						"appels": 2955,
+						"appels_moy": 2955.0,
+						"frame_ms": 61.0,
+						"gpu_ms": 46.3,
+						"id": "droit_08",
+						"objets": 3287,
+						"rs_cpu_ms": 56.56,
+						"triangles": 1311930,
+						"vram_mo": 1658.9
+					},
+					{
+						"appels": 3063,
+						"appels_moy": 3063.0,
+						"frame_ms": 35.0,
+						"gpu_ms": 26.34,
+						"id": "gauche_08",
+						"objets": 3340,
+						"rs_cpu_ms": 7.96,
+						"triangles": 1334808,
+						"vram_mo": 1658.9
+					},
+					{
+						"appels": 3039,
+						"appels_moy": 3039.0,
+						"frame_ms": 36.1,
+						"gpu_ms": 27.62,
+						"id": "droit_09",
+						"objets": 3353,
+						"rs_cpu_ms": 13.76,
+						"triangles": 1331920,
+						"vram_mo": 1658.9
+					},
+					{
+						"appels": 3509,
+						"appels_moy": 3509.0,
+						"frame_ms": 34.34,
+						"gpu_ms": 25.86,
+						"id": "gauche_09",
+						"objets": 3830,
+						"rs_cpu_ms": 12.8,
+						"triangles": 1492964,
+						"vram_mo": 1658.9
+					}
+				]
+			}
+		},
+		"Moyenne": {
+			"apres": {
+				"appels_max": 4771,
+				"appels_min": 2077,
+				"appels_moy": 3312.4,
+				"gpu_moy_ms": 39.9,
+				"nombre_vues": 20,
+				"rs_cpu_moy_ms": 12.14,
+				"triangles_max": 2201648,
+				"triangles_moy": 1755873,
+				"vues": [
+					{
+						"appels": 4709,
+						"appels_moy": 4709.0,
+						"frame_ms": 29.46,
+						"gpu_ms": 40.5,
+						"id": "droit_00",
+						"objets": 4938,
+						"rs_cpu_ms": 9.78,
+						"triangles": 2158379,
+						"vram_mo": 2055.3
+					},
+					{
+						"appels": 3488,
+						"appels_moy": 3488.0,
+						"frame_ms": 47.84,
+						"gpu_ms": 39.32,
+						"id": "gauche_00",
+						"objets": 3729,
+						"rs_cpu_ms": 13.56,
+						"triangles": 1677657,
+						"vram_mo": 2055.3
+					},
+					{
+						"appels": 3325,
+						"appels_moy": 3325.0,
+						"frame_ms": 48.96,
+						"gpu_ms": 40.42,
+						"id": "droit_01",
+						"objets": 3550,
+						"rs_cpu_ms": 12.76,
+						"triangles": 1706056,
+						"vram_mo": 2055.3
+					},
+					{
+						"appels": 3711,
+						"appels_moy": 3711.0,
+						"frame_ms": 47.96,
+						"gpu_ms": 39.34,
+						"id": "gauche_01",
+						"objets": 3936,
+						"rs_cpu_ms": 13.78,
+						"triangles": 1855795,
+						"vram_mo": 2055.3
+					},
+					{
+						"appels": 2654,
+						"appels_moy": 2654.0,
+						"frame_ms": 48.26,
+						"gpu_ms": 40.0,
+						"id": "droit_02",
+						"objets": 2879,
+						"rs_cpu_ms": 8.28,
+						"triangles": 1579375,
+						"vram_mo": 2055.3
+					},
+					{
+						"appels": 3427,
+						"appels_moy": 3427.0,
+						"frame_ms": 47.4,
+						"gpu_ms": 39.04,
+						"id": "gauche_02",
+						"objets": 3674,
+						"rs_cpu_ms": 13.12,
+						"triangles": 1814322,
+						"vram_mo": 2055.3
+					},
+					{
+						"appels": 2598,
+						"appels_moy": 2598.0,
+						"frame_ms": 48.24,
+						"gpu_ms": 39.94,
+						"id": "droit_03",
+						"objets": 2823,
+						"rs_cpu_ms": 11.04,
+						"triangles": 1583835,
+						"vram_mo": 2055.3
+					},
+					{
+						"appels": 3293,
+						"appels_moy": 3293.0,
+						"frame_ms": 49.72,
+						"gpu_ms": 41.24,
+						"id": "gauche_03",
+						"objets": 3533,
+						"rs_cpu_ms": 12.48,
+						"triangles": 1862770,
+						"vram_mo": 2055.3
+					},
+					{
+						"appels": 2077,
+						"appels_moy": 2077.0,
+						"frame_ms": 47.08,
+						"gpu_ms": 38.4,
+						"id": "droit_04",
+						"objets": 2302,
+						"rs_cpu_ms": 9.1,
+						"triangles": 1308933,
+						"vram_mo": 2055.3
+					},
+					{
+						"appels": 2987,
+						"appels_moy": 2987.0,
+						"frame_ms": 48.76,
+						"gpu_ms": 40.18,
+						"id": "gauche_04",
+						"objets": 3212,
+						"rs_cpu_ms": 13.2,
+						"triangles": 1729367,
+						"vram_mo": 2055.3
+					},
+					{
+						"appels": 2942,
+						"appels_moy": 2942.0,
+						"frame_ms": 48.5,
+						"gpu_ms": 39.64,
+						"id": "droit_05",
+						"objets": 3167,
+						"rs_cpu_ms": 10.46,
+						"triangles": 1669684,
+						"vram_mo": 2055.3
+					},
+					{
+						"appels": 2420,
+						"appels_moy": 2420.0,
+						"frame_ms": 48.82,
+						"gpu_ms": 40.22,
+						"id": "gauche_05",
+						"objets": 2645,
+						"rs_cpu_ms": 9.28,
+						"triangles": 1577996,
+						"vram_mo": 2055.3
+					},
+					{
+						"appels": 3419,
+						"appels_moy": 3419.0,
+						"frame_ms": 48.48,
+						"gpu_ms": 39.84,
+						"id": "droit_06",
+						"objets": 3659,
+						"rs_cpu_ms": 13.12,
+						"triangles": 1837412,
+						"vram_mo": 2055.3
+					},
+					{
+						"appels": 2671,
+						"appels_moy": 2671.0,
+						"frame_ms": 46.62,
+						"gpu_ms": 38.32,
+						"id": "gauche_06",
+						"objets": 2896,
+						"rs_cpu_ms": 11.2,
+						"triangles": 1501507,
+						"vram_mo": 2055.3
+					},
+					{
+						"appels": 3858,
+						"appels_moy": 3858.0,
+						"frame_ms": 49.8,
+						"gpu_ms": 41.12,
+						"id": "droit_07",
+						"objets": 4104,
+						"rs_cpu_ms": 13.9,
+						"triangles": 2056197,
+						"vram_mo": 2055.3
+					},
+					{
+						"appels": 3171,
+						"appels_moy": 3171.0,
+						"frame_ms": 49.3,
+						"gpu_ms": 40.62,
+						"id": "gauche_07",
+						"objets": 3398,
+						"rs_cpu_ms": 12.7,
+						"triangles": 1752458,
+						"vram_mo": 2055.3
+					},
+					{
+						"appels": 3577,
+						"appels_moy": 3577.0,
+						"frame_ms": 48.92,
+						"gpu_ms": 40.58,
+						"id": "droit_08",
+						"objets": 3802,
+						"rs_cpu_ms": 15.28,
+						"triangles": 1745537,
+						"vram_mo": 2055.3
+					},
+					{
+						"appels": 3672,
+						"appels_moy": 3672.0,
+						"frame_ms": 48.18,
+						"gpu_ms": 39.52,
+						"id": "gauche_08",
+						"objets": 3911,
+						"rs_cpu_ms": 10.54,
+						"triangles": 1837694,
+						"vram_mo": 2055.3
+					},
+					{
+						"appels": 3479,
+						"appels_moy": 3479.0,
+						"frame_ms": 49.72,
+						"gpu_ms": 41.06,
+						"id": "droit_09",
+						"objets": 3707,
+						"rs_cpu_ms": 16.0,
+						"triangles": 1660831,
+						"vram_mo": 2055.3
+					},
+					{
+						"appels": 4771,
+						"appels_moy": 4771.0,
+						"frame_ms": 47.02,
+						"gpu_ms": 38.76,
+						"id": "gauche_09",
+						"objets": 5021,
+						"rs_cpu_ms": 13.36,
+						"triangles": 2201648,
+						"vram_mo": 2055.3
+					}
+				]
+			},
+			"avant": {
+				"appels_max": 5483,
+				"appels_min": 2763,
+				"appels_moy": 4018.4,
+				"gpu_moy_ms": 39.46,
+				"nombre_vues": 20,
+				"rs_cpu_moy_ms": 12.82,
+				"triangles_max": 2530334,
+				"triangles_moy": 2090816,
+				"vues": [
+					{
+						"appels": 5389,
+						"appels_moy": 5389.0,
+						"frame_ms": 29.7,
+						"gpu_ms": 40.52,
+						"id": "droit_00",
+						"objets": 5728,
+						"rs_cpu_ms": 10.4,
+						"triangles": 2517989,
+						"vram_mo": 2039.8
+					},
+					{
+						"appels": 4285,
+						"appels_moy": 4285.0,
+						"frame_ms": 46.98,
+						"gpu_ms": 38.66,
+						"id": "gauche_00",
+						"objets": 4610,
+						"rs_cpu_ms": 16.62,
+						"triangles": 1992613,
+						"vram_mo": 2039.8
+					},
+					{
+						"appels": 4031,
+						"appels_moy": 4031.0,
+						"frame_ms": 48.26,
+						"gpu_ms": 39.6,
+						"id": "droit_01",
+						"objets": 4371,
+						"rs_cpu_ms": 14.44,
+						"triangles": 2066034,
+						"vram_mo": 2039.8
+					},
+					{
+						"appels": 4457,
+						"appels_moy": 4457.0,
+						"frame_ms": 47.36,
+						"gpu_ms": 38.9,
+						"id": "gauche_01",
+						"objets": 4754,
+						"rs_cpu_ms": 16.12,
+						"triangles": 2130003,
+						"vram_mo": 2039.8
+					},
+					{
+						"appels": 3402,
+						"appels_moy": 3402.0,
+						"frame_ms": 47.74,
+						"gpu_ms": 39.08,
+						"id": "droit_02",
+						"objets": 3736,
+						"rs_cpu_ms": 10.94,
+						"triangles": 1938839,
+						"vram_mo": 2039.8
+					},
+					{
+						"appels": 4143,
+						"appels_moy": 4143.0,
+						"frame_ms": 47.66,
+						"gpu_ms": 39.18,
+						"id": "gauche_02",
+						"objets": 4461,
+						"rs_cpu_ms": 12.32,
+						"triangles": 2194736,
+						"vram_mo": 2039.8
+					},
+					{
+						"appels": 3328,
+						"appels_moy": 3328.0,
+						"frame_ms": 48.3,
+						"gpu_ms": 39.68,
+						"id": "droit_03",
+						"objets": 3602,
+						"rs_cpu_ms": 11.02,
+						"triangles": 1937251,
+						"vram_mo": 2039.8
+					},
+					{
+						"appels": 3849,
+						"appels_moy": 3849.0,
+						"frame_ms": 48.34,
+						"gpu_ms": 40.0,
+						"id": "gauche_03",
+						"objets": 4158,
+						"rs_cpu_ms": 12.62,
+						"triangles": 2125330,
+						"vram_mo": 2039.8
+					},
+					{
+						"appels": 2763,
+						"appels_moy": 2763.0,
+						"frame_ms": 47.3,
+						"gpu_ms": 38.6,
+						"id": "droit_04",
+						"objets": 3013,
+						"rs_cpu_ms": 11.48,
+						"triangles": 1609437,
+						"vram_mo": 2039.8
+					},
+					{
+						"appels": 3584,
+						"appels_moy": 3584.0,
+						"frame_ms": 47.72,
+						"gpu_ms": 39.26,
+						"id": "gauche_04",
+						"objets": 3863,
+						"rs_cpu_ms": 11.44,
+						"triangles": 1996263,
+						"vram_mo": 2039.8
+					},
+					{
+						"appels": 3521,
+						"appels_moy": 3521.0,
+						"frame_ms": 47.96,
+						"gpu_ms": 39.48,
+						"id": "droit_05",
+						"objets": 3838,
+						"rs_cpu_ms": 11.04,
+						"triangles": 1967556,
+						"vram_mo": 2039.8
+					},
+					{
+						"appels": 3130,
+						"appels_moy": 3130.0,
+						"frame_ms": 48.78,
+						"gpu_ms": 40.28,
+						"id": "gauche_05",
+						"objets": 3442,
+						"rs_cpu_ms": 9.86,
+						"triangles": 1998076,
+						"vram_mo": 2039.8
+					},
+					{
+						"appels": 4048,
+						"appels_moy": 4048.0,
+						"frame_ms": 48.06,
+						"gpu_ms": 39.38,
+						"id": "droit_06",
+						"objets": 4401,
+						"rs_cpu_ms": 14.68,
+						"triangles": 2235530,
+						"vram_mo": 2039.8
+					},
+					{
+						"appels": 3422,
+						"appels_moy": 3422.0,
+						"frame_ms": 47.8,
+						"gpu_ms": 39.0,
+						"id": "gauche_06",
+						"objets": 3797,
+						"rs_cpu_ms": 9.26,
+						"triangles": 1869515,
+						"vram_mo": 2039.8
+					},
+					{
+						"appels": 4562,
+						"appels_moy": 4562.0,
+						"frame_ms": 48.78,
+						"gpu_ms": 40.52,
+						"id": "droit_07",
+						"objets": 4935,
+						"rs_cpu_ms": 15.02,
+						"triangles": 2379067,
+						"vram_mo": 2039.8
+					},
+					{
+						"appels": 3961,
+						"appels_moy": 3961.0,
+						"frame_ms": 49.32,
+						"gpu_ms": 40.68,
+						"id": "gauche_07",
+						"objets": 4340,
+						"rs_cpu_ms": 11.22,
+						"triangles": 2150056,
+						"vram_mo": 2039.8
+					},
+					{
+						"appels": 4291,
+						"appels_moy": 4291.0,
+						"frame_ms": 47.72,
+						"gpu_ms": 39.1,
+						"id": "droit_08",
+						"objets": 4650,
+						"rs_cpu_ms": 14.68,
+						"triangles": 1941081,
+						"vram_mo": 2039.8
+					},
+					{
+						"appels": 4484,
+						"appels_moy": 4484.0,
+						"frame_ms": 47.3,
+						"gpu_ms": 39.84,
+						"id": "gauche_08",
+						"objets": 4818,
+						"rs_cpu_ms": 15.94,
+						"triangles": 2221284,
+						"vram_mo": 2039.8
+					},
+					{
+						"appels": 4236,
+						"appels_moy": 4236.0,
+						"frame_ms": 48.58,
+						"gpu_ms": 39.74,
+						"id": "droit_09",
+						"objets": 4600,
+						"rs_cpu_ms": 12.58,
+						"triangles": 2015323,
+						"vram_mo": 2039.8
+					},
+					{
+						"appels": 5483,
+						"appels_moy": 5483.0,
+						"frame_ms": 46.2,
+						"gpu_ms": 37.76,
+						"id": "gauche_09",
+						"objets": 5889,
+						"rs_cpu_ms": 14.86,
+						"triangles": 2530334,
+						"vram_mo": 2039.8
+					}
+				]
+			}
+		}
+	},
+	"temoins": {
+		"Basse": "temoin_basse_trottoir_droit_jour.png",
+		"Moyenne": "temoin_moyenne_trottoir_droit_jour.png"
+	}
+}

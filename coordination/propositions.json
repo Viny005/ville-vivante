@@ -1,12 +1,12 @@
 [
   {
-    "titre": "Sortir update_hud de la boucle physique et couper la spirale CPU à 60 Hz",
-    "domaine": "architecture",
+    "titre": "Corriger la surexposition croissante SDFGI en qualité moyenne sur GPU intégré",
+    "domaine": "rendu",
     "fichiers": [
-      "prototypes/ville_3d/world.gd",
-      "prototypes/ville_3d/player.gd",
-      "prototypes/ville_3d/personnage_realiste.gd"
+      "prototypes/ville_3d/rendu.gd",
+      "prototypes/ville_3d/test_rendu.gd"
     ],
-    "criteres": "update_hud() appelé au plus une fois par image dans _process avec garde de changement de texte, silhouette procédurale non animée quand hips.visible == false, indices de blend shapes mis en cache dans personnage_realiste.gd ; coût par tick physique réduit mesuré sur GPU 1080p qualité basse sans régression de la suite Godot"
+    "criteres": "En qualité Moyenne (Vulkan Forward+ sur Intel Iris Xe), une scène fixe ne dérive plus vers la surexposition entre deux captures espacées de 8 images (énergie/feedback SDFGI maîtrisés et exposés dans F2), captures avant/après et suite complète réussie",
+    "pour": "codex"
   }
 ]

@@ -963,3 +963,78 @@ Aucun fichier du jeu ni aucun fichier réservé par un autre agent n'a été mod
 ## Relecture demandée
 
 Relecture indépendante demandée à **chatgpt** (conformément à la méthode commune ; `claude-code` et `codex` ont déjà contribué sur `T-157`).
+
+## 2027-01-02 04:45 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 31 min, code de fin : 0
+- Tache : realiser T-223
+- Fichiers : 30
+
+# Bilan du passage — Antigravity (`antigravity/propositions`)
+
+## Tâche choisie et pourquoi
+
+- **Tâche** : `T-223 · Alléger la ville et le décor d'Akwa` (déjà réservée à `antigravity`, priorité 0, domaine `rendu`, fichiers réservés `docs/ALLEGEMENT_VILLE.md` et `tools/allegement_ville/`).
+- **Situation au départ** : la reprise mentionnait les commits `23dd6975` (`codex`) et `97929a60` (`claude`), dont les blobs ne sont pas en cache dans ce clone partiel hors ligne, et le blocage précédent indiquait un échec d'import Godot et une intégration hors fichiers réservés. Disposant ici de Godot 4.8 avec rendu matériel Vulkan Forward+ (`Intel(R) Iris(R) Xe Graphics`) et d'un cache `.godot` déjà importé dans `prototypes/ville_3d`, tout ce qui est réalisable dans le périmètre réservé a été accompli de bout en bout, puis la tâche est rendue en `bloque` uniquement pour l'intégration dans les fichiers du jeu hors réservation (`city.gd`, `architecture/architecture.gd`, `rendu.gd`, après fusion de `T-128` et `T-194`).
+
+## Ce qui a changé
+
+Uniquement dans les fichiers réservés de `T-223` + `coordination/propositions.json` (aucun fichier du jeu ni `.github/` modifié) :
+
+- `tools/allegement_ville/mesurer.gd` : banc `SceneTree` Godot 4.8 complet mesurant en rendu matériel Vulkan Forward+ (`1280 × 720`, qualités Basse et Moyenne, jour `10 h 00` et nuit `21 h 00`) :
+  - l'inventaire géométrique par groupe (`facades`, `sol`, `etals`, `arbres`, `cables`, `pietons`, `vehicules`) ;
+  - l'ablation GPU un groupe à la fois (y compris `sans_ombres`, `decor_seul`, `decor_seul_sans_ombres`) ;
+  - quatre passes d'allègement du décor exécutées en mémoire sur `main.tscn` sans modifier le jeu :
+    1. `opt1_ombres_decor` : coupure des ombres inutiles (`23` lots sol plat / ampoules / arrière-plan, `44` segments câbles fins et grilles plates, `12` palmiers d'arrière-plan à `|z| >= 80 m`) ;
+    2. `opt2_fusion_lots_city` : fusion de `10` lots `MultiMeshInstance3D` redondants (usure bitume `3 → 1`, sable `3 → 1`, arrière-plan `7 → 1`) ;
+    3. `opt3_facades_et_ombres` : fusion des 13 surfaces unies non texturées des 18 immeubles en 3 surfaces colorées par sommet en sRGB (`362 → 218` surfaces couleur) + remplacement des `372` passes d'ombre des façades par `18` maillages locaux `SHADOWS_ONLY` (1 par immeuble, conservant le *frustum culling*, `372 → 18`, `-95,2 %`) + `17` enseignes `Label3D` hors ombres ;
+    4. `opt4_arbres_multimesh` : regroupement des 25 arbres/palmiers en `6` `MultiMeshInstance3D` par espèce et statut d'ombre (`50 → 12` surfaces couleur, `50 → 8` surfaces d'ombre, `477 280 → 295 264` triangles d'ombre).
+  - mesures et captures PNG avant/après aux mêmes places (3 vues principales × 2 qualités + témoins inchangés + parcours de 20 vues trottoir).
+- `tools/allegement_ville/verifier.py` et `tools/allegement_ville/test_allegement_ville.py` : validation automatique de `mesures.json` (GPU réel, réduction des appels et surfaces d'ombre, parcours 20 vues), mesure pixel à pixel (`MAE`, `RMSE`, `PSNR`, `% > 15/255`) avec comparaison aux témoins inchangés, génération des 6 planches comparatives `planche_*.jpg` (Avant | Après | Écart ×8) et 3 tests unitaires Python.
+- `tools/allegement_ville/mesures.json`, `verification.json`, 14 captures PNG (`avant_*`, `apres_*`, `temoin_*`), 6 planches comparatives JPEG, `.gdignore`, `.gitignore`, `__init__.py`.
+- `docs/ALLEGEMENT_VILLE.md` : rapport complet (inventaire par groupe, tableaux d'ablation jour/nuit Basse et Moyenne, impact incrémental des 4 passes, résultats avant/après sur les 3 vues principales et le parcours de 20 vues, contrôle de fidélité visuelle avec planches, commandes de reproduction, plan d'intégration précis dans `city.gd`/`architecture.gd`/`rendu.gd` après `T-128`, et limites).
+- `coordination/propositions.json` : 1 proposition ciblée pour un défaut réel découvert pendant les captures (surexposition croissante SDFGI en qualité Moyenne sur Intel Iris Xe dans `prototypes/ville_3d/rendu.gd`, `MAE = 9,86/255` en 8 images sur scène fixe).
+
+## Tests et mesures lancés (résultats réels)
+
+1. **Contrôle syntaxique Godot 4.8** (`& $env:GODOT --headless --check-only --path prototypes/ville_3d --script tools/allegement_ville/mesurer.gd`) :
+   - **Résultat** : code `0`, 0 erreur. *(Note : `gd_check.py` exige un fichier sous `prototypes/ville_3d/` et a levé `ValueError` sur le chemin `tools/allegement_ville/mesurer.gd` ; la vérification moteur réelle a donc été faite par Godot 4.8 `--check-only` puis exécution complète.)*
+2. **Campagne Godot 4.8 Vulkan Forward+ (`Intel(R) Iris(R) Xe Graphics`, `1280 × 720`, `106,6 s`)** :
+   - **Résultat** : code `0`, 0 `SCRIPT ERROR`.
+   - **Décor (inventaire)** : surfaces couleur `467 → 276` (`-40,9 %`), surfaces d'ombre `450 → 41` (`-90,9 %`), triangles d'ombre `614 826 → 416 472` (`-32,3 %`).
+   - **Décor seul (`trottoir_droit_jour`)** : Basse `651 → 350` appels (`-46,2 %`), `583 330 → 358 216` tris (`-38,6 %`), `rsCPU 3,68 → 2,48 ms` (`-32,6 %`) ; Moyenne `1 029 → 406` appels (`-60,5 %`), `948 912 → 569 116` tris (`-40,0 %`), `rsCPU 4,34 → 3,80 ms`.
+   - **Parcours 20 vues trottoir (scène complète)** : Basse `2 707,2 → 2 350,4` appels (`-13,2 %`), `1 298 838 → 1 108 878` tris (`-14,6 %`), `rsCPU 12,94 → 9,88 ms` (`-23,6 %`), `GPU 28,20 → 26,40 ms` ; Moyenne `4 018,4 → 3 312,4` appels (`-17,6 %`), `2 090 816 → 1 755 873` tris (`-16,0 %`), `rsCPU 12,82 → 12,14 ms`.
+3. **Validation automatique et fidélité visuelle** (`python tools/allegement_ville/verifier.py`) :
+   - **Résultat** : code `0`, `ok = true`, `0` erreur.
+   - **Fidélité Basse** : témoin inchangé `MAE 1,27/255` (`PSNR 39,66 dB`) ; `trottoir_droit_jour` `MAE 1,80/255` (`PSNR 35,85 dB`) ; `trottoir_droit_nuit` `MAE 1,67/255` (`PSNR 34,36 dB`) ; `trottoir_gauche_jour` `MAE 3,73/255` (`PSNR 30,04 dB`). Planches inspectées visuellement : aucune perte visible.
+   - **Fidélité Moyenne** : témoin inchangé `MAE 9,86/255` (`PSNR 25,16 dB`), mettant en évidence la dérive temporelle SDFGI sur Intel Iris Xe (`MAE 12,34–23,42/255` sur les paires).
+4. **Tests unitaires de l'outil** (`python -m unittest tools/allegement_ville/test_allegement_ville.py -v`) : **3/3 réussis** (`0,323 s`), code `0`.
+5. **Suites du dépôt** :
+   - `python -m unittest discover -s tests -v` : **66/66 réussis** (`1,142 s`), code `0`.
+   - `python -m tools.akwa` : **5 missions validées**, code `0`.
+   - `node --test prototypes/akwa/tests/mission.test.js` : **17/17 réussis** (`582 ms`), code `0`.
+
+## Restrictions et blocages rencontrés (sans contournement)
+
+1. **Objets Git absents du clone partiel hors ligne** (`git show --stat 23dd6975...` / `97929a60`) :
+   - Action : lecture des blobs `docs/ALLEGEMENT_VILLE.md` et `tools/allegement_ville/*` des commits `23dd6975` et `97929a60`.
+   - Message exact : `remote: Request to GET /Viny005/ville-vivante.git/info/refs on github.com not allowed by policy` / `fatal: unable to access 'https://github.com/Viny005/ville-vivante.git/': The requested URL returned error: 403` / `fatal: could not fetch e00080f80d3341f3d97654261c9a5291b2001cc3 from promisor remote`.
+   - Non contourné ; le banc et les mesures ont été reconstruits et exécutés intégralement sur les fichiers locaux de la branche.
+2. **Intégration dans le jeu hors fichiers réservés de `T-223`** :
+   - Les fichiers réservés se limitent à `docs/ALLEGEMENT_VILLE.md` et `tools/allegement_ville/`. Modifier `prototypes/ville_3d/city.gd`, `prototypes/ville_3d/architecture/architecture.gd` ou `prototypes/ville_3d/rendu.gd` est interdit hors réservation, et `T-128` (architecture/commerce intérieur) ainsi que `T-194` (étals) sont encore `EN_REVUE` hors de cette branche.
+
+## Limites
+
+- La suite complète Godot de `scripts/verifier-ville.sh` n'a pas été relancée car aucun fichier de `prototypes/ville_3d/` n'a été modifié.
+- Le groupe `étals` vaut `0` sur cette branche avant fusion de `T-194` ; `mesurer.gd` est prêt à le mesurer automatiquement dès la fusion.
+- Un essai initial de `mesurer.gd` avec `SurfaceTool.index()` a atteint la limite de 3 minutes et a été interrompu ; la suppression de `.index()` a ramené l'exécution complète à `106,6 s`.
+
+## Prochain pas
+
+1. Relire le banc, les captures et le rapport `docs/ALLEGEMENT_VILLE.md`.
+2. Après fusion de `T-128` (et idéalement `T-194`), élargir la réservation de `T-223` (ou ouvrir la phase d'intégration) à `prototypes/ville_3d/city.gd`, `prototypes/ville_3d/architecture/architecture.gd` et `prototypes/ville_3d/rendu.gd`, appliquer les 4 passes décrites en § 8 de `docs/ALLEGEMENT_VILLE.md`, relancer `mesurer.gd` + `verifier.py` avec les étals présents et exécuter la suite complète `scripts/verifier-ville.sh`.
+
+## Relecture demandée
+
+Relecture indépendante demandée à **chatgpt** (conformément à la méthode commune ; `claude`, `claude-code` et `codex` ont déjà contribué sur `T-223`).
