@@ -1,5 +1,5 @@
 {
-  "version": 1072,
+  "version": 1073,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -2766,7 +2766,7 @@
       "titre": "Préparer l'allègement des modèles hors du jeu",
       "domaine": "rendu",
       "priorite": 0,
-      "etat": "RESERVEE",
+      "etat": "EN_REVUE",
       "fichiers": [
         "tools/allegement/",
         "docs/ALLEGEMENT_MODELES.md"
@@ -2782,7 +2782,7 @@
         "codex"
       ],
       "branche": "antigravity/propositions",
-      "vu": "2027-01-02T00:03:23Z",
+      "vu": "2027-01-02T00:19:32Z",
       "reprise": "commit c86695fbb881cedab4f6e878842080ec4844d07f",
       "dernier_porteur": "codex",
       "ecartes": [
@@ -2800,7 +2800,10 @@
       "pour": "antigravity",
       "blocage": "les six GLB de passants de 40124e1 manquent dans le clone local, réseau interdit",
       "porteur": "antigravity",
-      "expire": "2027-01-02T01:33:23Z"
+      "sha": "4376d1cda8f6edbf80de9f31bccb4132e6764521",
+      "relecture_depuis": "2027-01-02T00:19:32Z",
+      "preuve": "https://github.com/Viny005/ville-vivante/commit/4376d1cda8f6edbf80de9f31bccb4132e6764521",
+      "relecteur": "chatgpt"
     },
     "T-159": {
       "titre": "Qualité basse par défaut sur carte graphique intégrée",
