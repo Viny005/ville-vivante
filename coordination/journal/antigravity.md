@@ -1243,3 +1243,77 @@ Uniquement le fichier documentaire réservé `docs/VEHICULES_CAMEROUN.md` (aucun
 ## Relecture demandée
 
 Relais et relecture demandés à **chatgpt** (conformément à `.agent/methode.md` et au transfert Codex du `2026-12-30` ; `claude` est en pause et `codex` est écarté sur `T-200`).
+
+## 2027-01-02 08:45 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 22 min, code de fin : 0
+- Tache : realiser T-125
+- Fichiers : 1
+
+# Bilan du passage — Antigravity (`antigravity/propositions`)
+
+## Tâche choisie et pourquoi
+
+- **Tâche** : `T-125 · Remplacer l'illustration akwa.png de provenance inconnue` (déjà réservée à `antigravity`, priorité 1, domaine `rendu`, seul fichier réservé `prototypes/akwa/preview/akwa.png`).
+- **Critères de fin** : *« Image originale rendue avec le kit du projet, captures de docs/visuels refaites, tests réussis »*.
+- **Évolution par rapport aux passages précédents (`claude-code` et `codex`)** : le blocage d'accès à Godot avec affichage est **levé** sur ce poste — Godot `4.8.stable.official.6b1d9928d` tourne ici en rendu matériel Vulkan Forward+ sur `Intel(R) Iris(R) Xe Graphics`. En revanche, la réservation de `T-125` ne couvre toujours que `prototypes/akwa/preview/akwa.png`, ce qui interdit de modifier `docs/visuels/akwa-appel.jpg` et `docs/visuels/akwa-reperes.jpg` dans ce passage.
+- **Stratégie appliquée** : réaliser complètement la partie possible dans le fichier réservé (produire et contrôler la nouvelle illustration originale `prototypes/akwa/preview/akwa.png` avec le kit 3D du projet, alignée sur les coordonnées existantes de `prototypes/akwa/contenu/akwa.json` afin d'éviter toute modification de `akwa.json`), puis signaler précisément le blocage de réservation pour les deux captures `docs/visuels/`.
+
+## Ce qui a changé
+
+Uniquement le fichier réservé de `T-125` (aucun fichier de code du jeu, aucun fichier réservé par un autre agent, ni `docs/visuels/`, ni `akwa.json`, ni `.github/` n'ont été modifiés) :
+
+- `prototypes/akwa/preview/akwa.png` (`1672 × 941`, `2 507 994` octets / `2,39 Mio`, remplace l'ancienne image de provenance non confirmée de `2 852 909` octets) :
+  - Rendu original produit en direct sous **Godot 4.8.stable** (`Vulkan 1.4.323 - Forward+`, `Intel(R) Iris(R) Xe Graphics`, MSAA 4×, `CONTENT_SCALE_MODE_DISABLED`, résolution native `1672 × 941`) à partir exclusivement du kit 3D original de `prototypes/ville_3d/` :
+    - architecture et végétation (`architecture/architecture.gd`, `immeuble_a_3t_r2.glb`, `immeuble_b_4t_r3.glb`, `immeuble_c_4t_r4_carrele.glb`, `commerce_galerie_ancien.glb`, `tour_bureaux_vitree.glb`, `caniveau_dalles.glb`, `palmier_a.glb`, `palmier_b.glb`, `manguier_a.glb`) ;
+    - personnages articulés (`personnage_realiste.gd`, `passant_armand.glb` pour Samuel au portail, `idriss.glb`, `passante_estelle.glb`, `tchoumi_affaires.glb`, `ngo_vendeuse.glb`, `passant_joel.glb`, `barthelemy_taximan.glb`, `rodrigue_bendskineur.glb`, `eboa_notable.glb`) ;
+    - véhicules (`vehicule_realiste.gd`, `taxi.glb`, `berline.glb`, `moto_taxi.glb`) ;
+    - ciel et matières PBR (`shaders/ciel.gdshader`, `shaders/surface.gdshader`, `materiaux/*`).
+  - **Alignement vérifié sur les 5 repères existants de `prototypes/akwa/contenu/akwa.json`** (contrôle géométrique `unproject_position()` + contrôle visuel avec pastilles `1..5` superposées dans `scratch/akwa_final_pins.png`) :
+    1. `boutique` (`14,0 % ; 32,0 %`) : vitrine et enseigne **« TÉLÉPHONIE »** intégrées au rez-de-chaussée de l'immeuble à gauche, marches et rayonnages visibles derrière le vitrage.
+    2. `portail` (`33,0 % ; 43,0 %`) : grille/portail noir en fer forgé, deux piliers coiffés de deux lampes rondes blanches (« deux boules blanches ») et Samuel en poste devant l'entrée.
+    3. `tour` (`64,0 % ; 23,0 %`) : façade vitrée bleue de `tour_bureaux_vitree.glb` dépassant les balcons et palmiers, sommet dégagé sous le ciel (écart mesuré `0,0 %`).
+    4. `taxi` (`77,6 % ; 43,5 %`) : taxi jaune `taxi.glb` s'éloignant sur l'avenue avec conducteur (écart mesuré `0,0 %`).
+    5. `voiture` (`90,0 % ; 61,0 %`) : berline gris-beige `berline.glb` garée au premier plan droit en bordure de trottoir (écart mesuré `+2,3 % ; -0,1 %`, pastille centrée sur la carrosserie).
+  - Grâce à cet alignement, **`prototypes/akwa/contenu/akwa.json` n'a pas besoin d'être modifié** ni ajouté à la réservation.
+
+## Blocages et restrictions rencontrés (sans contournement)
+
+1. **Captures `docs/visuels/` hors périmètre réservé** :
+   - Action impossible dans ce passage : regénérer `docs/visuels/akwa-appel.jpg` et `docs/visuels/akwa-reperes.jpg` (seuls deux fichiers de `docs/visuels/` intégrant `akwa.png` ; les captures `docs/visuels/interface/*.jpg` utilisent le rendu 3D direct ou l'interface sans `akwa.png`).
+   - Restriction exacte : la fiche de `T-125` ne réserve que `["prototypes/akwa/preview/akwa.png"]` et `.agent/consigne.md` impose *« Reste dans les fichiers reserves »* ainsi que *« N'écris `termine` que si le critère de fin est réellement rempli »*.
+   - Constat local utile pour la reprise : Microsoft Edge (`C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe`) et Google Chrome (`C:\Program Files\Google\Chrome\Application\chrome.exe`) sont tous deux présents sur ce poste Windows ; une fois la réservation élargie à `docs/visuels/akwa-appel.jpg` et `docs/visuels/akwa-reperes.jpg`, les deux captures pourront être refaites directement à partir de `Akwa.html` assemblé par `prototypes/akwa/preview/assembler.mjs`.
+
+## Tests lancés et résultats réels
+
+1. **Rendu GPU Godot 4.8 (`prototypes/akwa/preview/akwa.png`)** :
+   - Commande : `& $env:GODOT --path prototypes/ville_3d --resolution 1672x941 --script <scratch>/rendre_akwa.gd --quit-after 300` (avec `APPDATA` redirigé vers `scratch/appdata`).
+   - **Résultat** : code retour `0`, durée `22 s`, `Vulkan 1.4.323 - Forward+ - Intel(R) Iris(R) Xe Graphics`, sortie `1672 × 941`, `2 507 994` octets (`2,39 Mio`), `0` erreur de script. Contrôle visuel direct de `akwa.png` et de la planche à 5 pastilles (`scratch/akwa_final_pins.png`) confirmé.
+2. **Suite Python complète** (`python -m unittest discover -s tests -v`) :
+   - **Résultat** : **66/66 réussis** en `1,424 s`, code retour `0`.
+3. **Validation Python de la mission Akwa** (`python -m tools.akwa`) :
+   - **Résultat** : `Missions validées atelier_exposition, repas_voisins, entretien_proche, objet_egare, akwa_devant`, code retour `0`.
+4. **Suite Node.js de la mission Akwa** (`node --test prototypes/akwa/tests/mission.test.js`) :
+   - **Résultat** : **17/17 réussis**, `0` échec (`871,6 ms`), code retour `0`.
+5. **Assemblage HTML autonome avec le nouvel `akwa.png`** (`node prototypes/akwa/preview/assembler.mjs <scratch>/Akwa.html`) :
+   - **Résultat** : fichier `Akwa.html` généré (`3 369 068` octets), code retour `0`.
+6. **Test Godot headless de la mission Akwa** (`& $env:GODOT --headless --path prototypes/akwa/essai-godot --script lecture.gd --quit-after 300`) :
+   - **Résultat** : `OK • papier • Ticket de retouche • Béa` et `OK • image • Photo du portail • Lise`, code retour `0`.
+7. **Test Godot headless d'interface** (`& $env:GODOT --headless --path prototypes/ville_3d --script interface/test_interface.gd --quit-after 300`) :
+   - **Résultat** : **34 contrôles, 0 échec(s)**, code retour `0`.
+
+## Limites
+
+- Les deux captures `docs/visuels/akwa-appel.jpg` et `docs/visuels/akwa-reperes.jpg` n'ont pas encore été refaites car elles sont hors réservation de `T-125` ; la tâche est donc rendue avec `bloque` (et non `termine`).
+- Les autres suites Godot de `scripts/verifier-ville.sh` (`verify.gd`, `test_traffic.gd`, etc.) n'ont pas été relancées car aucun script GDScript ni scène de `prototypes/ville_3d/` n'a été modifié.
+- Les mentions documentaires évoquant l'ancienne provenance non confirmée de `akwa.png` (`docs/MODE_EMPLOI.md`, `prototypes/ville_3d/interface/README.md`) sont hors périmètre de `T-125` et restent intactes pour ne pas toucher aux fichiers non réservés.
+
+## Prochain pas
+
+1. Élargir la réservation de `T-125` via `tools.studio preciser` pour ajouter `docs/visuels/akwa-appel.jpg` et `docs/visuels/akwa-reperes.jpg` (aucun besoin d'ajouter `prototypes/akwa/contenu/akwa.json`, déjà aligné).
+2. Refaire ces deux captures sur ce poste depuis `Akwa.html` assemblé (desktop `1280 × 720` pour `akwa-appel.jpg`, mobile portrait pour `akwa-reperes.jpg`), vérifier visuellement le rendu final et clore `T-125` en `termine`.
+
+## Relecture demandée
+
+Relecture et élargissement de la réservation demandés à **chatgpt** (conformément à la méthode commune ; `claude-code` et `codex` sont écartés sur `T-125` et `claude` est en pause).
