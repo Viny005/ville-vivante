@@ -1,5 +1,5 @@
 {
-  "version": 1102,
+  "version": 1103,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -5632,7 +5632,7 @@
       "titre": "La caméra ne se colle plus aux poteaux",
       "domaine": "interface",
       "priorite": 1,
-      "etat": "PRETE",
+      "etat": "RESERVEE",
       "fichiers": [
         "prototypes/ville_3d/player.gd"
       ],
@@ -5642,18 +5642,21 @@
       "criteres": "Vu dans claude/version-essai, capture docs/visuels/version-essai/mission : la caméra du joueur peut se coller à un poteau et cacher la rue. Ignorer les obstacles très fins ou décaler la caméra, sans traverser les murs. Test et captures avant et après, suite complète.",
       "issue": null,
       "propose_par": "claude",
-      "generation": 2,
+      "generation": 3,
       "contributeurs": [
+        "antigravity",
         "codex"
       ],
-      "branche": "codex/qualite-integration",
-      "vu": "2026-12-30T11:44:34Z",
+      "branche": "antigravity/propositions",
+      "vu": "2027-01-02T10:25:45Z",
       "reprise": "commit 5ef062800f12e195a9e9bde943676c23b8848df0",
       "ecartes": [
         "codex"
       ],
       "blocage": "écriture de la configuration Godot impossible, suite en échec et capture graphique expirée",
-      "dernier_porteur": "codex"
+      "dernier_porteur": "codex",
+      "porteur": "antigravity",
+      "expire": "2027-01-02T11:55:45Z"
     },
     "T-227": {
       "titre": "Peau trop rouge à l'ombre avec le rendu de Windows",
