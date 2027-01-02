@@ -25,6 +25,16 @@ La page « Graphismes » contient 17 réglages : qualité, résolution interne, 
 
 Pour en ajouter un, écrire une ligne dans `CHAMPS` ou `OPTIONS` de `rendu.gd` : la valeur par défaut, la validation, la sauvegarde et le champ de l'atelier en découlent. Un ancien fichier de configuration est complété sans perte.
 
+### Qualité au premier lancement selon la carte graphique
+
+`reglages/rendu.gd` choisit automatiquement la qualité **basse (`0`)** au **premier lancement seulement** (quand `user://ville_vivante_config.json` n'existe pas encore, hors `--verify`) lorsque la carte graphique active est une carte intégrée :
+
+- En rendu Forward+ / Vulkan / D3D12 / Metal, le type renvoyé par `RenderingServer.get_video_adapter_type()` fait foi (`RenderingDevice.DEVICE_TYPE_INTEGRATED_GPU` → intégrée ; `DISCRETE_GPU`, `VIRTUAL_GPU` et `CPU` → non intégrée).
+- En repli (`DEVICE_TYPE_OTHER`, par exemple en rendu Compatibility / OpenGL hors `--headless`), le nom de l'adaptateur distingue les cartes intégrées courantes (Intel Iris/UHD/HD/Arc intégrée, AMD Radeon Graphics/Vega/680M/780M, Apple M, Adreno, Mali) des cartes dédiées (GeForce RTX/GTX, Radeon RX/Pro, Intel Arc A/B) et des moteurs logiciels (`llvmpipe`, `lavapipe`, `SwiftShader`, `Microsoft Basic Render Driver`).
+- En mode `--headless` ou `--verify`, la règle ne modifie pas la qualité par défaut (`1`, moyenne) pour garder des tests reproductibles.
+- **Choix du joueur dans F2 toujours gardé** : dès que le joueur enregistre ses réglages dans F2 (`user://ville_vivante_config.json` créé), y compris s'il choisit « Moyenne (`1`) », « Élevée (`2`) » ou « Ultra (`3`) » sur une carte intégrée, les lancements suivants conservent sa valeur sans la réécraser.
+- **Test sans carte graphique** : `ReglagesRendu.verifier()` dans `prototypes/ville_3d/reglages/rendu.gd` contrôle la détection et la règle de premier lancement de façon pure, sans carte graphique ni écriture sur disque.
+
 ## Matières
 
 `materiaux/generer.py` fabrique sept matières originales de 1024 pixels (bitume, béton, enduit, métal peint, tôle, terre, écorce), un rameau et une carte de taches. Aucune photo ni ressource tierce. Même graine, mêmes images. La tôle n'est pas encore employée dans la rue.
@@ -41,5 +51,5 @@ Pour passer à des photos libres (Poly Haven, ambientCG), remplacer les fichiers
 
 ## Limites
 
-- Images par seconde non mesurées : aucune carte graphique ici. La vue de rue demande environ 3 100 appels de dessin, comme avant. Commencer en qualité « moyenne » et mesurer sur la machine cible.
+- Images par seconde non mesurées dans `rendu.gd` lui-même : voir `docs/PROTOCOLE_PERFORMANCES.md` et `docs/PROFILAGE_AKWA.md`. Au premier lancement sans fichier F2, une carte intégrée démarre en qualité « basse » (`0`), et une carte dédiée en qualité « moyenne » (`1`).
 - Les textures sont procédurales. Des photographies de vraies rues de Douala apporteraient davantage de vérité.

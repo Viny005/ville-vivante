@@ -1317,3 +1317,89 @@ Uniquement le fichier réservé de `T-125` (aucun fichier de code du jeu, aucun 
 ## Relecture demandée
 
 Relecture et élargissement de la réservation demandés à **chatgpt** (conformément à la méthode commune ; `claude-code` et `codex` sont écartés sur `T-125` et `claude` est en pause).
+
+## 2027-01-02 09:45 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 25 min, code de fin : 0
+- Tache : realiser T-159
+- Fichiers : 4
+
+# Bilan du passage — Antigravity (`antigravity/propositions`)
+
+## Tâche choisie et pourquoi
+
+- **Tâche** : `T-159 · Qualité basse par défaut sur carte graphique intégrée` (déjà réservée à `antigravity`, transférée depuis `claude-code` après `codex`).
+- **Motif** : les commits précédents (`b6c5b5a` de `codex` et `9ffac93` de `claude-code`) n'avaient pas pu finaliser la validation complète sous Godot 4.8 (et leurs blobs ne sont pas présents dans ce clone partiel hors réseau). L'implémentation complète, la documentation, le test sans carte graphique, la validation sur vraie carte intégrée Intel Iris Xe et la suite complète `scripts/verifier-ville.sh` ont été exécutés dans ce passage en restant strictement dans les 3 fichiers réservés.
+
+## Ce qui a changé
+
+Uniquement les 3 fichiers réservés par `T-159` (+ `coordination/propositions.json` et fichiers de fin de passage `.agent/`) :
+
+- `prototypes/ville_3d/reglages/rendu.gd` (créé) :
+  - Script pur `extends RefCounted` (sans `Node3D`, sans `CLE`/`schema()` afin de ne pas dupliquer la page F2 « Graphismes »).
+  - `est_carte_integree(type_carte, nom_carte, pilote_affichage)` : priorité au type matériel `RenderingDevice.DeviceType` (`DEVICE_TYPE_INTEGRATED_GPU` → intégrée ; `DISCRETE_GPU`, `VIRTUAL_GPU`, `CPU` → non intégrée ; `headless` → toujours non intégrée) ; en repli `DEVICE_TYPE_OTHER` (ex. OpenGL / Compatibility), filtrage logiciel puis cartes dédiées (`geforce`, `rtx`, `gtx`, `quadro`, `tesla`, `radeon rx`/`pro`, `arc a`/`b`), puis cartes intégrées connues (`iris`, `uhd graphics`, `hd graphics`, `intel arc graphics`, `radeon graphics`, `vega`, `610m..890m`, `apple m`, `adreno`, `mali`).
+  - `carte_integree_active()`, `premier_lancement(chemin_config)`, `doit_appliquer_premier_lancement(mode_test, chemin_config)`, `qualite_depart(qualite_actuelle, est_premier_lancement, integree)` et `appliquer_premier_lancement(valeurs, est_premier_lancement, integree)`.
+  - `verifier()` : suite autonome sans carte graphique ni écriture disque couvrant **37 contrôles** (tous les types `RenderingDevice`, mode `headless`, 7 noms intégrés et 9 noms dédiés/logiciels/vide en repli `OTHER`, premier lancement vs lancements suivants pour chaque choix F2 `0..3`, non-mutation des autres champs graphiques, présence de fichier et garde `--verify`).
+- `prototypes/ville_3d/rendu.gd` :
+  - Précharge `res://reglages/rendu.gd` (`const Reglages`) sans créer de boucle d'import avec `game_config.gd`.
+  - Expose les relais statiques `carte_integree(...)` et `qualite_premier_lancement(...)`.
+  - Ajoute `_appliquer_qualite_premier_lancement()` appelée dans `installer(monde)` juste avant `regler(reglages)` : hors `--verify` et uniquement si `user://ville_vivante_config.json` n'existe pas encore, applique la qualité basse (`0`) sur carte intégrée à `reglages.qualite` **et** synchronise `world.configuration.data.graphics.qualite` afin que l'atelier F2 affiche immédiatement `0` sans marqueur de modification non enregistrée. Dès qu'un fichier F2 existe, la valeur choisie par le joueur (même `1`, Moyenne) est toujours conservée.
+- `docs/RENDU_REALISTE.md` :
+  - Documente la règle de qualité au premier lancement selon la carte graphique, la priorité du type `RenderingDevice` et le repli par nom, la conservation du choix F2, le comportement en `--headless`/`--verify`, et l'existence de `ReglagesRendu.verifier()`.
+- `coordination/propositions.json` :
+  - Propose une petite tâche de suivi pour appeler `ReglagesRendu.verifier()` depuis `prototypes/ville_3d/test_rendu.gd` (fichier non réservé dans `T-159`).
+
+## Tests lancés et résultats réels
+
+Godot `4.8.stable.official.6b1d9928d` sous Windows (`APPDATA` isolé dans `scratch/` pour `user://`) :
+
+1. **Contrôle de compilation GDScript (`gd_check.py`)** :
+   - `python .agent/skills/godot-gdscript/scripts/gd_check.py --no-import --project prototypes/ville_3d prototypes/ville_3d/rendu.gd prototypes/ville_3d/reglages/rendu.gd`
+   - **Résultat** : `{"ok":true,"checked":2,"errors":[],"error_count":0,"seconds":3.3}` (exit `0`).
+2. **Test de la règle sans carte graphique (headless)** :
+   - Script de vérification hors dépôt (`scratch/test_t159_headless.gd`) en `--headless` :
+   - `Reglages.verifier()` : **37 réussis / 0 échecs**.
+   - Relais `Rendu.*` + cycle `Config.save_file`/`load_file` sur fichier `user://` temporaire (qualité `1` conservée sur carte intégrée simulée dès que le profil existe, puis suppression) : **17/17 réussis / 0 échec** (`HEADLESS_EXIT=0`, 0 `SCRIPT ERROR`).
+3. **Validation réelle sur carte graphique intégrée (`Intel(R) Iris(R) Xe Graphics`, Vulkan 1.4.323 Forward+, `DEVICE_TYPE_INTEGRATED_GPU = 1`)** :
+   - Script de vérification hors dépôt (`scratch/test_t159_gpu.gd`) avec `APPDATA` isolé, 4 lancements consécutifs de `main.tscn` :
+     - Phase 1 (premier lancement sans fichier F2) : **10 réussis / 0 échecs** (`qualite == 0`, SDFGI/SSR/brume volumétrique coupés, F2 affiche `0` sans modification en attente, enregistrement F2 `qualite = 1` écrit `ville_vivante_config.json` et réactive SDFGI immédiatement).
+     - Phase 2 (2e lancement sur la même Iris Xe) : **5 réussis / 0 échecs** (`qualite == 1` conservée, passage à `qualite = 2` dans F2 enregistré).
+     - Phase 3 (3e lancement sur la même Iris Xe) : **1 réussi / 0 échec** (`qualite == 2` conservée).
+     - Phase 4 (`--verify` sans fichier F2 sur Iris Xe) : **2 réussis / 0 échecs** (reste déterministe à `qualite = 1`).
+4. **Suite complète (`scripts/verifier-ville.sh`)** — tous les tests exécutés individuellement, exit `0`, **0 `SCRIPT ERROR` / `ERROR:`** :
+   - `python -m unittest discover -s tests -v` : **66/66 OK** (`1,181 s`).
+   - `python -m tools.akwa` : **5 missions validées**.
+   - `node --test prototypes/akwa/tests/mission.test.js` : **17/17 pass**.
+   - `prototypes/ville_3d/verify.gd -- --verify` : **28 réussis / 0 échecs**.
+   - `prototypes/ville_3d/test_pedestrians.gd` : **25 réussis / 0 échecs**.
+   - `prototypes/ville_3d/test_city_conditions.gd` : **11 réussis / 0 échecs**.
+   - `prototypes/ville_3d/test_traffic.gd` : **PASS** (`0` erreur).
+   - `prototypes/ville_3d/test_incidents.gd` : **32 réussis / 0 échecs**.
+   - `prototypes/ville_3d/test_encounters.gd -- --verify` : **45 réussis / 0 échecs**.
+   - `prototypes/ville_3d/test_config.gd -- --verify` : **23 réussis / 0 échecs**.
+   - `prototypes/ville_3d/test_weather.gd -- --verify` : **29 réussis / 0 échecs**.
+   - `prototypes/ville_3d/test_rendu.gd -- --verify` : **21 réussis / 0 échecs**.
+   - `prototypes/banc_rendu/test_banc.gd` : **10 réussis / 0 échecs**.
+   - `prototypes/ville_3d/test_architecture.gd -- --verify` : **21 réussis / 0 échecs**.
+   - `prototypes/ville_3d/test_realisme.gd -- --verify` : **45 réussis / 0 échecs**.
+   - `prototypes/ville_3d/residents/test_residents.gd -- --verify` : **72 réussis / 0 échecs**.
+   - `prototypes/ville_3d/residents/test_tarifs.gd` : **24 réussis / 0 échecs**.
+   - `prototypes/ville_3d/test_atelier.gd -- --verify` : **59 réussis / 0 échecs**.
+   - `prototypes/ville_3d/interface/test_interface.gd` : **34 contrôles / 0 échec**.
+
+## Limites et signalements d'environnement
+
+- **Bac à sable (signalement exact)** : `python .agent/skills/godot-core/scripts/api_lookup.py RenderingServer.get_video_adapter_type` a échoué avec `PermissionError: [Errno 13] Permission denied: 'C:\\Users\\kamad\\Dev\\ville-vivante-postes\\_plugins\\cache-godot\\4.8.stable.official.6b1d9928d\\api_index.json'` (chemin hors dossier du dépôt). Non contourné : l'API Godot 4.8 a été vérifiée directement via le binaire Godot dans le dossier du projet.
+- **Clone partiel hors réseau** : les blobs des commits antérieurs `9ffac93` (`claude-code`) et `b6c5b5a` (`codex`) ne sont pas présents en local ; le code a été réécrit proprement sur la base de `antigravity/propositions` (`6b97610`), avec un diff minimal dans `rendu.gd` pour rester compatible lors de la fusion avec `developpement/regles-missions` (qui contient `T-152`).
+- **`test_rendu.gd` non réservé dans `T-159`** : conformément à la réservation stricte des fichiers, `prototypes/ville_3d/test_rendu.gd` n'a pas été modifié ; la suite de 37 contrôles sans carte graphique vit dans `ReglagesRendu.verifier()` (`prototypes/ville_3d/reglages/rendu.gd`) et son branchement automatique dans `test_rendu.gd` est proposé dans `coordination/propositions.json`.
+- **Matériel GPU testé** : test réel effectué sur `Intel(R) Iris(R) Xe Graphics` (Windows Vulkan Forward+) ; les cartes dédiées et le rendu OpenGL (`DEVICE_TYPE_OTHER`) sont couverts par les tests unitaires sans GPU de `ReglagesRendu.verifier()`.
+
+## Prochain pas
+
+- Relecture indépendante de `T-159` puis intégration sur `developpement/regles-missions`.
+- Ensuite, traiter la proposition de suivi pour brancher `ReglagesRendu.verifier()` dans `prototypes/ville_3d/test_rendu.gd`.
+
+## Relecture demandée
+
+Relecture demandée à **chatgpt** (point d'entrée relecture selon la méthode commune ; **codex** peut également relire la logique de test sans GPU).

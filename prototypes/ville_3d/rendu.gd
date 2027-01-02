@@ -4,6 +4,7 @@ extends Node3D
 ## (material_override) ou on les masque. Retirer ce nœud rend l'ancien aspect.
 ## La météo reste décidée par weather.gd et l'heure par world.gd.
 
+const Reglages = preload("res://reglages/rendu.gd")
 const QUALITES := ["Basse","Moyenne","Élevée","Ultra"]
 ## Réglages modifiables dans l'atelier F2. La validation, les valeurs par défaut
 ## et le formulaire se construisent tous depuis cette table : ajouter une ligne
@@ -90,6 +91,31 @@ static func normaliser(candidat: Dictionary) -> Dictionary:
 static func forward_plus() -> bool:
     return RenderingServer.get_current_rendering_method()=="forward_plus"
 
+static func carte_integree(type_carte: int = -1, nom_carte: String = "", pilote_affichage: String = "") -> bool:
+    if type_carte<0:
+        return Reglages.carte_integree_active()
+    return Reglages.est_carte_integree(type_carte,nom_carte,pilote_affichage)
+
+static func qualite_premier_lancement(qualite_actuelle: int, est_premier_lancement: bool, integree: bool) -> int:
+    return Reglages.qualite_depart(qualite_actuelle,est_premier_lancement,integree)
+
+## Applique la qualité basse sur carte intégrée au premier lancement seulement,
+## avant tout enregistrement F2 et hors mode --verify.
+func _appliquer_qualite_premier_lancement() -> void:
+    if world==null:
+        return
+    var chemin_config := Reglages.CHEMIN_CONFIG
+    var config: Variant = world.get("configuration")
+    if config!=null and "FILE" in config:
+        chemin_config = str(config.FILE)
+    if not Reglages.doit_appliquer_premier_lancement(bool(world.get("test_mode")),chemin_config):
+        return
+    var adapte := Reglages.appliquer_premier_lancement(reglages,true,Reglages.carte_integree_active())
+    if int(adapte.qualite)!=int(reglages.qualite):
+        reglages = adapte
+        if config!=null and config.data is Dictionary and config.data.get("graphics") is Dictionary:
+            config.data.graphics.qualite = int(adapte.qualite)
+
 ## À appeler une fois, après la construction de la ville et de la caméra.
 func installer(monde: Node3D) -> void:
     world = monde
@@ -105,6 +131,7 @@ func installer(monde: Node3D) -> void:
     _habiller()
     _planter()
     _regler_flaques()
+    _appliquer_qualite_premier_lancement()
     regler(reglages)
 
 # --- Matières -----------------------------------------------------------------

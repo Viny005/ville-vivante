@@ -1,12 +1,11 @@
 [
   {
-    "titre": "Corriger la surexposition croissante SDFGI en qualité moyenne sur GPU intégré",
-    "domaine": "rendu",
+    "titre": "Brancher ReglagesRendu.verifier() dans test_rendu.gd",
+    "domaine": "tests",
     "fichiers": [
-      "prototypes/ville_3d/rendu.gd",
       "prototypes/ville_3d/test_rendu.gd"
     ],
-    "criteres": "En qualité Moyenne (Vulkan Forward+ sur Intel Iris Xe), une scène fixe ne dérive plus vers la surexposition entre deux captures espacées de 8 images (énergie/feedback SDFGI maîtrisés et exposés dans F2), captures avant/après et suite complète réussie",
+    "criteres": "test_rendu.gd appelle ReglagesRendu.verifier() et vérifie un profil F2 temporaire avec qualite=1 conservée sur carte intégrée simulée ; suite complète réussie",
     "pour": "codex"
   }
 ]
