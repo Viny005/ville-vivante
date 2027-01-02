@@ -1,9 +1,9 @@
 [
   {
-    "titre": "Tester la détection des carrefours dans l’export des rues d’Akwa",
+    "titre": "Vérifier que l’export de Douala conserve chaque itinéraire et ses étapes",
     "domaine": "tests",
-    "fichiers": ["tests/test_carrefours_akwa.py"],
-    "criteres": "Après intégration de T-212, tester extraire avec des données synthétiques hors ligne. Deux noms distincts au même sommet donnent un seul carrefour aux coordonnées attendues, avec les noms triés sans doublon. Deux tronçons de même nom, une voie sans nom et un croisement sans sommet commun ne créent aucun carrefour supplémentaire. Inverser les voies doit conserver la liste ordonnée de deux carrefours. Faire réussir python -m unittest discover -s tests -p test_carrefours_akwa.py sans modifier l’exporteur.",
+    "fichiers": ["tests/test_export_itineraires.py"],
+    "criteres": "Après intégration de T-212, lancer tools/extraction_lieux.py hors ligne avec sys.executable et lire sa sortie JSON en UTF-8. Comparer carte.itineraires à prototypes/ville_3d/interface/carte/carte.json sans figer les trajets actuels. Exiger une source non vide, les mêmes identifiants, les distances en mètres et les étapes dans leur ordre d’origine. Vérifier sur des copies en mémoire que supprimer un trajet, changer une distance ou permuter deux étapes distinctes fait échouer la comparaison. Faire réussir python -m unittest discover -s tests -p test_export_itineraires.py.",
     "pour": "codex"
   }
 ]
