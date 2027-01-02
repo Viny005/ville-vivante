@@ -1403,3 +1403,96 @@ Godot `4.8.stable.official.6b1d9928d` sous Windows (`APPDATA` isolé dans `scrat
 ## Relecture demandée
 
 Relecture demandée à **chatgpt** (point d'entrée relecture selon la méthode commune ; **codex** peut également relire la logique de test sans GPU).
+
+## 2027-01-02 11:26 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 36 min, code de fin : 0
+- Tache : realiser T-226
+- Fichiers : 2
+
+# Bilan du passage — Antigravity (`antigravity/propositions`)
+
+## Tâche choisie et pourquoi
+
+- **Tâche** : `T-226 · La caméra ne se colle plus aux poteaux` (déjà réservée à `antigravity`, priorité 1, domaine `interface`, seul fichier réservé `prototypes/ville_3d/player.gd`).
+- **Contexte** : le passage précédent (`codex`, commit `5ef062800f12e195a9e9bde943676c23b8848df0`, dont le blob est absent de ce clone partiel hors ligne) s'était bloqué sur l'écriture de la configuration Godot, l'échec de la suite et l'expiration de la capture graphique. Sur ce poste, Godot `4.8.stable.official.6b1d9928d` tourne en headless et en rendu matériel Vulkan Forward+ (`Intel(R) Iris(R) Xe Graphics`) avec `APPDATA` isolé dans `scratch/`, ce qui permet de reproduire le défaut, de le corriger dans le seul fichier réservé, de produire des captures GPU avant/après et de passer la suite complète.
+
+## Ce qui a changé
+
+Uniquement le fichier réservé `prototypes/ville_3d/player.gd` (+ `coordination/propositions.json` et les fichiers de fin de passage `.agent/`). Aucun fichier non réservé (`world.gd`, `city.gd`, `verify.gd`, `docs/visuels/`, `.github/`) n'a été touché :
+
+- **`prototypes/ville_3d/player.gd`** :
+  - **Activation ciblée sans surcoût sur les passants** : setter sur `active` et `_ready()` via `_synchroniser_suivi_camera()`. `_physics_process` et `_process` ne sont activés **que** sur l'unique protagoniste joué (enfant direct de `world`, où `camera` et `camera_offset` existent), et restent désactivés sur tous les piétons, habitants et protagonistes inactifs.
+  - **Classement forme par forme des obstacles fins (`classer_dimensions_obstacle()`, `est_obstacle_fin()`)** : inspecte la forme exacte touchée (`CollisionObject3D.shape_find_owner`, `shape_owner_get_shape`, `shape_owner_get_transform`, supportant `BoxShape3D`, `CylinderShape3D`, `CapsuleShape3D`, `SphereShape3D`, `ConvexPolygonShape3D` avec rotation/échelle monde). Un obstacle est classé fin uniquement si ses deux emprises horizontales monde sont `<= 0,60 m` et sa hauteur `>= 0,45 m` :
+    - reconnus comme fins : lampadaires (`0,16 × 6,5 × 0,16 m`), poteaux électriques (`0,24 × 8,34 × 0,24 m`), troncs d'arbres et palmiers (`0,32 m`), corbeilles ;
+    - traités strictement comme murs/solides : façades d'immeubles, murs de clôture, grille/portail fin mais large (`0,18 × 2,1 × 7,8 m`), piliers de portail (`0,80 × 0,80 m`), socles bas (`h = 0,34 m`), bancs, sol, véhicules et maillages concaves.
+  - **Traversée de rayon sûre sur `StaticBody3D` partagé (`_tracer_rayon_camera()`, `_distance_sortie_boite()`)** : dans `city.gd`, tous les murs et poteaux partagent le même `StaticBody3D` (`CollisionsVille`, même `RID`). Au lieu d'exclure `hit.rid` (ce qui ferait traverser les murs), le rayon avance exactement jusqu'à `2 cm` derrière la face de sortie de la forme fine touchée avec `hit_from_inside = true` afin de toujours détecter un mur situé immédiatement derrière un poteau.
+  - **Détection des poteaux collés/frôlés + décalage vers le côté libre (`calculer_position_camera()`, `_candidat_camera_libre()`)** :
+    - détecte à la fois les poteaux coupant le rayon central, les poteaux dans une sphère de `0,50 m` autour de la caméra (cas critique où le rayon central passe à `5 cm` du poteau mais où le mât remplit l'objectif), et les rayons de flanc ;
+    - teste des décalages latéraux croissants (`0,55`, `0,80`, `1,05`, `1,35 m`) d'abord du côté libre préféré (avec hystérésis `0,25 m` via `_cote_evitement` pour éviter toute oscillation au franchissement de l'axe), puis du côté opposé si un mur bloque le premier côté, puis un léger décalage vers le haut (`+0,45 m`) en dernier recours ;
+    - chaque candidat exige un rayon central libre, un couloir parallèle de flanc (`±0,24 m`) sans poteau pour ne pas masquer les épaules du personnage, zéro mur dans une sphère de `0,18 m` et zéro poteau dans une sphère de `0,50 m`.
+  - **Garde caméra externe (`ajuster_camera_depuis_parent()`)** : n'intervient que lorsque `world.camera` est la caméra courante du viewport, que l'atelier F2 est fermé et que `camera.global_position` se trouve sur le rayon attendu par `world.update_camera()` (ou à la dernière position gérée), évitant tout conflit avec une caméra conduite, mode photo ou caméra de test fixe. Respecte dynamiquement tous les réglages F2 existants (`camera_distance`, `camera_hauteur`, `camera_epaule`, `champ`).
+  - **Contrôle autonome intégré (`verifier_regles_poteaux()`)** : vérifie 12 cas de classement (poteaux/troncs vs socle, pilier, grille large, mur, façade, sol, véhicule).
+- **`coordination/propositions.json`** : proposition ciblée pour brancher `Person.verifier_regles_poteaux()` et les contrôles caméra/poteaux d'Akwa directement dans `prototypes/ville_3d/verify.gd` (hors réservation `T-226`).
+
+## Tests et captures lancés (résultats réels)
+
+Godot `4.8.stable.official.6b1d9928d` sous Windows (`APPDATA` isolé dans `scratch/` pour `user://`) :
+
+1. **Contrôle de compilation GDScript (`gd_check.py`)** :
+   - `python .agent/skills/godot-gdscript/scripts/gd_check.py --no-import --project prototypes/ville_3d prototypes/ville_3d/player.gd`
+   - **Résultat** : `{"ok":true,"checked":1,"errors":[],"error_count":0,"seconds":1.4}`, code retour `0`.
+2. **Captures GPU Vulkan Forward+ avant/après sur la scène réelle d'Akwa (`main.tscn`, `1280 × 720`, `Intel(R) Iris(R) Xe Graphics`)** :
+   - Script `scratch/capture_t226.gd` exécuté sur `player.gd` d'origine (`--phase=avant`, exit `0`) puis après correction (`--phase=apres`, exit `0`), les 10 PNG inspectés visuellement :
+     - **`lampadaire_collision`** (joueur `(4.88, 0.12, 2.30)`, lampadaire `(4.97, 3.50)`) :
+       - Avant (`t226_avant_lampadaire_collision.png`) : caméra écrasée à `0,975 m` (`(4.957, 1.863, 3.214)`) juste derrière la nuque du personnage.
+       - Après (`t226_apres_lampadaire_collision.png`) : caméra décalée à `(6.550, 2.916, 6.114)` (`dist = 4,388 m`), personnage et rue entièrement dégagés.
+     - **`lampadaire_colle`** (joueur `(4.78, 0.12, -0.25)`, caméra désirée à `5 cm` du lampadaire `(4.97, 3.50)`) :
+       - Avant (`t226_avant_lampadaire_colle.png`) : caméra collée au poteau `(5.100, 2.916, 3.564)`, large barre métallique masquant toute la partie gauche/centrale de la rue.
+       - Après (`t226_apres_lampadaire_colle.png`) : caméra décalée de `+0,55 m` à `(5.650, 2.916, 3.564)` (`0,68 m` du centre du poteau), vue complètement dégagée sur le personnage et l'avenue.
+     - **`poteau_electrique`** (joueur `(4.92, 0.12, 46.50)`, poteau `(5.05, 48.0)`) :
+       - Avant (`t226_avant_poteau_electrique.png`) : caméra écrasée à `1,253 m` (`(5.018, 1.957, 47.674)`).
+       - Après (`t226_apres_poteau_electrique.png`) : caméra dégagée à `(6.290, 2.916, 50.314)` (`dist = 4,282 m`), personnage et rue dégagés.
+     - **`mur_immeuble`** (témoin façade à `x = 9,55`) :
+       - Avant et après identiques au millimètre (`(9.343857, 2.200558, -0.154717)`, `dist = 1,968 m`), aucune traversée de mur.
+     - **`portail_large`** (témoin grille fine mais large `0,18 × 2,1 × 7,8 m` à `x = 9,8`) :
+       - Avant et après identiques au millimètre (`(9.495891, 1.862842, 15.37915)`, `dist = 1,537 m`), aucune traversée de la grille.
+3. **Suite dédiée T-226 (`scratch/test_t226_camera.gd`, Godot 4.8 headless)** :
+   - **Résultat** : **`BILAN T226 21 réussis / 0 échecs`**, code retour `0`, `0` `SCRIPT ERROR` / `ERROR:`.
+   - Couvre : 12 règles pures, poteau box, poteau tourné 45°, cylindre fin vs pilier cylindrique épais, frôlement à 5 cm, bascule vers le côté opposé quand un mur bloque le côté préféré, poteau devant mur perpendiculaire (jamais derrière le mur), grille large traitée comme mur, couloir étroit entre deux murs, hystérésis anti-oscillation, zéro traitement sur les piétons/habitants/protagonistes inactifs, scènes réelles Akwa (lampadaires, poteau électrique, arbre près façade, mur d'immeuble, portail large), garde caméra externe fixe et changement de protagoniste (`C`).
+4. **Suite complète (`scripts/verifier-ville.sh`)** — tous les contrôles exécutés, code retour `0`, **0 `SCRIPT ERROR` / `ERROR:`** :
+   - `python -m unittest discover -s tests -v` : **66/66 OK** (`1,272 s`).
+   - `python -m tools.akwa` : **5 missions validées**.
+   - `node --test prototypes/akwa/tests/mission.test.js` : **17/17 pass** (`580,3 ms`).
+   - `prototypes/ville_3d/verify.gd -- --verify` : **28 réussis / 0 échecs**.
+   - `prototypes/ville_3d/test_pedestrians.gd` : **25 réussis / 0 échecs**.
+   - `prototypes/ville_3d/test_city_conditions.gd` : **11 réussis / 0 échecs**.
+   - `prototypes/ville_3d/test_traffic.gd` : **PASS** (`0` erreur).
+   - `prototypes/ville_3d/test_incidents.gd` : **32 réussis / 0 échecs**.
+   - `prototypes/ville_3d/test_encounters.gd -- --verify` : **45 réussis / 0 échecs**.
+   - `prototypes/ville_3d/test_config.gd -- --verify` : **23 réussis / 0 échecs**.
+   - `prototypes/ville_3d/test_weather.gd -- --verify` : **29 réussis / 0 échecs**.
+   - `prototypes/ville_3d/test_rendu.gd -- --verify` : **21 réussis / 0 échecs**.
+   - `prototypes/banc_rendu/test_banc.gd` : **10 réussis / 0 échecs**.
+   - `prototypes/ville_3d/test_architecture.gd -- --verify` : **21 réussis / 0 échecs**.
+   - `prototypes/ville_3d/test_realisme.gd -- --verify` : **45 réussis / 0 échecs**.
+   - `prototypes/ville_3d/residents/test_residents.gd -- --verify` : **72 réussis / 0 échecs**.
+   - `prototypes/ville_3d/residents/test_tarifs.gd` : **24 réussis / 0 échecs**.
+   - `prototypes/ville_3d/test_atelier.gd -- --verify` : **59 réussis / 0 échecs**.
+   - `prototypes/ville_3d/interface/test_interface.gd` : **34 contrôles / 0 échec**.
+
+## Limites
+
+- **Réservation stricte de `T-226`** : seul `prototypes/ville_3d/player.gd` étant réservé, le script de test complet (`scratch/test_t226_camera.gd`) et les 10 captures PNG avant/après (`scratch/t226_{avant,apres}_*.png`) sont conservés dans le dossier scratch local et ne sont pas déposés dans `verify.gd` ni `docs/visuels/`. Les règles pures (`Person.verifier_regles_poteaux()`) et la fonction de calcul (`Person.calculer_position_camera()`) sont directement exposées dans `player.gd` et leur branchement dans `verify.gd` est proposé dans `coordination/propositions.json`.
+- **Clone partiel hors ligne** : le blob du commit précédent `5ef062800f12e195a9e9bde943676c23b8848df0` (`codex`) n'était pas en cache local ; la correction a été conçue et vérifiée directement sur la base locale de `antigravity/propositions`.
+- **Collision `ConcavePolygonShape3D`** : par sécurité contre la traversée des murs, un maillage concave non primitif est toujours considéré comme solide (jamais contourné comme poteau fin).
+
+## Prochain pas
+
+1. Relire `prototypes/ville_3d/player.gd` et valider `T-226`.
+2. Traiter ensuite la proposition dans `coordination/propositions.json` pour appeler les contrôles caméra/poteaux depuis `prototypes/ville_3d/verify.gd` (et, si souhaité lors d'une intégration ultérieure de `world.gd`, appeler directement `actor().ajuster_camera_depuis_parent()` en fin de `world.update_camera()`).
+
+## Relecture demandée
+
+Relecture indépendante demandée à **chatgpt** (point d'entrée relecture selon `.agent/methode.md` ; `codex` est écarté sur `T-226` et `claude` est en pause).

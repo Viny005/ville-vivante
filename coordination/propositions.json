@@ -1,11 +1,11 @@
 [
   {
-    "titre": "Brancher ReglagesRendu.verifier() dans test_rendu.gd",
+    "titre": "Brancher les tests d'évitement caméra/poteaux dans verify.gd",
     "domaine": "tests",
     "fichiers": [
-      "prototypes/ville_3d/test_rendu.gd"
+      "prototypes/ville_3d/verify.gd"
     ],
-    "criteres": "test_rendu.gd appelle ReglagesRendu.verifier() et vérifie un profil F2 temporaire avec qualite=1 conservée sur carte intégrée simulée ; suite complète réussie",
+    "criteres": "verify.gd appelle Person.verifier_regles_poteaux() et vérifie l'évitement des lampadaires/poteaux électriques d'Akwa ainsi que le blocage strict devant les façades et le portail ; suite complète réussie",
     "pour": "codex"
   }
 ]

@@ -13,7 +13,13 @@ var geste_continu := &"Repos"
 var _geste_bref := &""
 var _geste_reste := 0.0
 var identity := ""
-var active := false
+var active := false:
+    set(valeur):
+        active = valeur
+        _synchroniser_suivi_camera()
+var _cote_evitement := 0
+var _camera_geree := false
+var _derniere_camera_pos := Vector3.ZERO
 var marche := 3.2   ## m/s, réglages F2 pour les protagonistes
 var course := 5.6
 var direction := 0.0
@@ -34,6 +40,35 @@ var phase := 0.0
 var phone: Node3D
 var _materials: Dictionary = {}
 const HIP_HEIGHT := .91
+const CAMERA_H_CIBLE := 1.53
+const CAMERA_H_REGARD := 0.12
+const CAMERA_MARGE_MUR := 0.22
+const CAMERA_RAYON_MUR := 0.18
+const CAMERA_RAYON_POTEAU := 0.50
+const CAMERA_FLANC_RAYON := 0.30
+const CAMERA_FLANC_CANDIDAT := 0.24
+const POTEAU_LARGEUR_MAX := 0.60
+const POTEAU_HAUTEUR_MIN := 0.45
+const CAMERA_DECALAGES := [0.55, 0.80, 1.05, 1.35]
+const CAMERA_SAUTS_MAX := 6
+
+func _ready() -> void:
+    _synchroniser_suivi_camera()
+
+func _synchroniser_suivi_camera() -> void:
+    var parent := get_parent()
+    var suivre := active and parent != null and "camera" in parent and "camera_offset" in parent
+    set_physics_process(suivre)
+    set_process(suivre)
+    if not suivre:
+        _cote_evitement = 0
+        _camera_geree = false
+
+func _physics_process(_delta: float) -> void:
+    ajuster_camera_depuis_parent()
+
+func _process(_delta: float) -> void:
+    ajuster_camera_depuis_parent()
 
 func configure(display_name: String, shirt: Color, pants: Color, skin: Color) -> void:
     identity = display_name
@@ -457,3 +492,323 @@ func drive(input: Vector2, camera_yaw: float, running: bool, delta: float, phone
         realiste.rotation.y = figure.rotation.y
         realiste.suivre(pace,_geste_bref if _geste_reste>0.0 else geste_continu,
             not condition.can_run(),condition.state()==Condition.State.NEEDS_HELP,using_phone)
+
+## Indique si des dimensions monde correspondent à un obstacle fin vertical
+## (lampadaire, poteau électrique, tronc) et non à un mur, un portail ou le sol.
+static func classer_dimensions_obstacle(taille_monde: Vector3) -> bool:
+    return taille_monde.x <= POTEAU_LARGEUR_MAX \
+        and taille_monde.z <= POTEAU_LARGEUR_MAX \
+        and taille_monde.y >= POTEAU_HAUTEUR_MIN
+
+## Retourne la géométrie d'un obstacle fin touché par un rayon ou une sphère,
+## ou un dictionnaire vide s'il s'agit d'un mur, d'une façade, d'un véhicule ou du sol.
+static func est_obstacle_fin(collider: Object, shape_idx: int) -> Dictionary:
+    if not (collider is CollisionObject3D) or shape_idx < 0:
+        return {}
+    var corps := collider as CollisionObject3D
+    var owner_id := corps.shape_find_owner(shape_idx)
+    if owner_id < 0:
+        return {}
+    var local_idx := -1
+    var count := corps.shape_owner_get_shape_count(owner_id)
+    for k in count:
+        if corps.shape_owner_get_shape_index(owner_id, k) == shape_idx:
+            local_idx = k
+            break
+    if local_idx < 0:
+        return {}
+    var forme := corps.shape_owner_get_shape(owner_id, local_idx)
+    if forme == null:
+        return {}
+    var repere := corps.global_transform * corps.shape_owner_get_transform(owner_id)
+    var demi := Vector3.ZERO
+    var centre_local := Vector3.ZERO
+    if forme is BoxShape3D:
+        demi = (forme as BoxShape3D).size * 0.5
+    elif forme is CylinderShape3D:
+        var cyl := forme as CylinderShape3D
+        demi = Vector3(cyl.radius, cyl.height * 0.5, cyl.radius)
+    elif forme is CapsuleShape3D:
+        var cap := forme as CapsuleShape3D
+        demi = Vector3(cap.radius, cap.height * 0.5, cap.radius)
+    elif forme is SphereShape3D:
+        var sph := forme as SphereShape3D
+        demi = Vector3(sph.radius, sph.radius, sph.radius)
+    elif forme is ConvexPolygonShape3D:
+        var pts := (forme as ConvexPolygonShape3D).points
+        if pts.is_empty():
+            return {}
+        var mn := pts[0]
+        var mx := pts[0]
+        for p in pts:
+            mn = mn.min(p)
+            mx = mx.max(p)
+        demi = (mx - mn) * 0.5
+        centre_local = (mn + mx) * 0.5
+    else:
+        return {}
+    var b := repere.basis
+    var ext_x := absf(b.x.x) * demi.x + absf(b.y.x) * demi.y + absf(b.z.x) * demi.z
+    var ext_y := absf(b.x.y) * demi.x + absf(b.y.y) * demi.y + absf(b.z.y) * demi.z
+    var ext_z := absf(b.x.z) * demi.x + absf(b.y.z) * demi.y + absf(b.z.z) * demi.z
+    var taille_monde := Vector3(ext_x, ext_y, ext_z) * 2.0
+    if not classer_dimensions_obstacle(taille_monde):
+        return {}
+    var repere_centre := Transform3D(repere.basis, repere * centre_local)
+    return {
+        "centre": repere_centre.origin,
+        "demi_boite": demi,
+        "repere": repere_centre,
+        "taille": taille_monde,
+        "rayon": maxf(ext_x, ext_z),
+    }
+
+static func _distance_sortie_boite(point: Vector3, dir: Vector3, infos: Dictionary) -> float:
+    var repere: Transform3D = infos["repere"]
+    var demi: Vector3 = infos["demi_boite"]
+    var inv := repere.affine_inverse()
+    var p_loc := inv * point
+    var d_loc := inv.basis * dir
+    var t_min := INF
+    for k in 3:
+        var dk := d_loc[k]
+        if absf(dk) > 1e-5:
+            var bord := demi[k] if dk > 0.0 else -demi[k]
+            var t := (bord - p_loc[k]) / dk
+            if t >= 0.0:
+                t_min = minf(t_min, t)
+    if not is_finite(t_min):
+        return 0.10
+    return clampf(t_min, 0.02, 1.20)
+
+static func _tracer_rayon_camera(
+    espace: PhysicsDirectSpaceState3D,
+    depart: Vector3,
+    arrivee: Vector3,
+    exclusions: Array[RID]
+) -> Dictionary:
+    var delta := arrivee - depart
+    var dist_totale := delta.length()
+    if dist_totale < 1e-4:
+        return {"mur": {}, "poteaux": []}
+    var dir := delta / dist_totale
+    var curseur := depart
+    var parcouru := 0.0
+    var poteaux: Array[Dictionary] = []
+    var dedans := false
+    for _etape in CAMERA_SAUTS_MAX:
+        var q := PhysicsRayQueryParameters3D.create(curseur, arrivee, 1, exclusions)
+        q.hit_from_inside = dedans
+        var hit := espace.intersect_ray(q)
+        if hit.is_empty():
+            return {"mur": {}, "poteaux": poteaux}
+        var infos := est_obstacle_fin(hit.get("collider"), int(hit.get("shape", -1)))
+        if infos.is_empty():
+            return {"mur": hit, "poteaux": poteaux}
+        poteaux.append({"hit": hit, "infos": infos})
+        var sortie := _distance_sortie_boite(hit.position, dir, infos)
+        var pas := curseur.distance_to(hit.position) + sortie + 0.02
+        parcouru += pas
+        if parcouru >= dist_totale - 0.01:
+            return {"mur": {}, "poteaux": poteaux}
+        curseur = depart + dir * parcouru
+        dedans = true
+    var q_fin := PhysicsRayQueryParameters3D.create(curseur, arrivee, 1, exclusions)
+    q_fin.hit_from_inside = true
+    var hit_fin := espace.intersect_ray(q_fin)
+    if not hit_fin.is_empty() and est_obstacle_fin(hit_fin.get("collider"), int(hit_fin.get("shape", -1))).is_empty():
+        return {"mur": hit_fin, "poteaux": poteaux}
+    return {"mur": {}, "poteaux": poteaux}
+
+static func _obstacles_dans_sphere(
+    espace: PhysicsDirectSpaceState3D,
+    pos: Vector3,
+    rayon: float,
+    exclusions: Array[RID]
+) -> Dictionary:
+    var q := PhysicsShapeQueryParameters3D.new()
+    var sph := SphereShape3D.new()
+    sph.radius = rayon
+    q.shape = sph
+    q.transform = Transform3D(Basis.IDENTITY, pos)
+    q.collision_mask = 1
+    q.exclude = exclusions
+    var hits := espace.intersect_shape(q, 16)
+    var murs := 0
+    var poteaux: Array[Dictionary] = []
+    for h in hits:
+        var infos := est_obstacle_fin(h.get("collider"), int(h.get("shape", -1)))
+        if infos.is_empty():
+            murs += 1
+        else:
+            poteaux.append(infos)
+    return {"murs": murs, "poteaux": poteaux}
+
+static func _candidat_camera_libre(
+    espace: PhysicsDirectSpaceState3D,
+    centre: Vector3,
+    cand: Vector3,
+    droite_h: Vector3,
+    exclusions: Array[RID]
+) -> bool:
+    var q := PhysicsRayQueryParameters3D.create(centre, cand, 1, exclusions)
+    if not espace.intersect_ray(q).is_empty():
+        return false
+    for signe: float in [-1.0, 1.0]:
+        var dec_flanc: Vector3 = droite_h * (signe * CAMERA_FLANC_CANDIDAT)
+        var q_flanc := PhysicsRayQueryParameters3D.create(centre + dec_flanc, cand + dec_flanc, 1, exclusions)
+        var h_flanc := espace.intersect_ray(q_flanc)
+        if not h_flanc.is_empty() and not est_obstacle_fin(h_flanc.get("collider"), int(h_flanc.get("shape", -1))).is_empty():
+            return false
+    var pres_mur := _obstacles_dans_sphere(espace, cand, CAMERA_RAYON_MUR, exclusions)
+    if int(pres_mur["murs"]) > 0:
+        return false
+    var pres_poteau := _obstacles_dans_sphere(espace, cand, CAMERA_RAYON_POTEAU, exclusions)
+    return (pres_poteau["poteaux"] as Array).is_empty()
+
+static func _distance_au_segment(point: Vector3, a: Vector3, b: Vector3) -> float:
+    var ab := b - a
+    var len_sq := ab.length_squared()
+    if len_sq < 1e-6:
+        return point.distance_to(a)
+    var t := clampf((point - a).dot(ab) / len_sq, 0.0, 1.0)
+    return point.distance_to(a + ab * t)
+
+## Calcule une position de caméra qui évite de se coller aux poteaux fins
+## en décalant vers le côté libre, tout en respectant strictement les murs.
+static func calculer_position_camera(
+    espace: PhysicsDirectSpaceState3D,
+    centre: Vector3,
+    desiree: Vector3,
+    droite: Vector3,
+    exclusions: Array[RID],
+    cote_prefere: int = 0
+) -> Dictionary:
+    var droite_h := Vector3(droite.x, 0.0, droite.z)
+    droite_h = droite_h.normalized() if droite_h.length_squared() > 1e-6 else Vector3.RIGHT
+    var trace := _tracer_rayon_camera(espace, centre, desiree, exclusions)
+    var mur_hit: Dictionary = trace["mur"]
+    var base_cible := desiree
+    var mur_touche := not mur_hit.is_empty()
+    if mur_touche:
+        var mur_pos: Vector3 = mur_hit["position"]
+        var retour := centre - mur_pos
+        base_cible = mur_pos + retour.normalized() * CAMERA_MARGE_MUR if retour.length_squared() > 1e-6 else centre
+    var poteaux_detectes: Array[Dictionary] = []
+    for item in trace["poteaux"] as Array:
+        poteaux_detectes.append(item["infos"] as Dictionary)
+    var proches := _obstacles_dans_sphere(espace, base_cible, CAMERA_RAYON_POTEAU, exclusions)
+    for infos in proches["poteaux"] as Array:
+        poteaux_detectes.append(infos as Dictionary)
+    for signe: float in [-1.0, 1.0]:
+        var q_flanc := PhysicsRayQueryParameters3D.create(centre, base_cible + droite_h * (signe * CAMERA_FLANC_RAYON), 1, exclusions)
+        var h_flanc := espace.intersect_ray(q_flanc)
+        if not h_flanc.is_empty():
+            var infos_flanc := est_obstacle_fin(h_flanc.get("collider"), int(h_flanc.get("shape", -1)))
+            if not infos_flanc.is_empty():
+                poteaux_detectes.append(infos_flanc)
+    if poteaux_detectes.is_empty():
+        return {"position": base_cible, "cote": 0, "poteau_evite": false, "mur_touche": mur_touche}
+    var pole_ref: Dictionary = poteaux_detectes[0]
+    var dist_min := INF
+    for p in poteaux_detectes:
+        var pc: Vector3 = p["centre"]
+        var d2 := Vector2(base_cible.x - pc.x, base_cible.z - pc.z).length_squared()
+        if d2 < dist_min:
+            dist_min = d2
+            pole_ref = p
+    var pc_ref: Vector3 = pole_ref["centre"]
+    var ecart := (base_cible - pc_ref).dot(droite_h)
+    var cote := cote_prefere
+    if cote == 0 or absf(ecart) >= 0.25:
+        cote = 1 if ecart >= -0.02 else -1
+    for ordre in [cote, -cote]:
+        for dec in CAMERA_DECALAGES:
+            var cand := base_cible + droite_h * (float(ordre) * float(dec))
+            if _candidat_camera_libre(espace, centre, cand, droite_h, exclusions):
+                return {"position": cand, "cote": ordre, "poteau_evite": true, "mur_touche": mur_touche}
+    var cand_haut := base_cible + Vector3.UP * 0.45
+    if _candidat_camera_libre(espace, centre, cand_haut, droite_h, exclusions):
+        return {"position": cand_haut, "cote": 0, "poteau_evite": true, "mur_touche": mur_touche}
+    var secours := _obstacles_dans_sphere(espace, base_cible, CAMERA_MARGE_MUR, exclusions)
+    if int(secours["murs"]) == 0 and (secours["poteaux"] as Array).is_empty():
+        return {"position": base_cible, "cote": 0, "poteau_evite": true, "mur_touche": mur_touche}
+    var poteaux_rayon: Array = trace["poteaux"]
+    if not poteaux_rayon.is_empty():
+        var premier_hit: Dictionary = poteaux_rayon[0]["hit"]
+        var pos_hit: Vector3 = premier_hit["position"]
+        var recul := centre - pos_hit
+        var replie := pos_hit + recul.normalized() * CAMERA_MARGE_MUR if recul.length_squared() > 1e-6 else centre
+        return {"position": replie, "cote": 0, "poteau_evite": false, "mur_touche": mur_touche}
+    return {"position": base_cible, "cote": 0, "poteau_evite": false, "mur_touche": mur_touche}
+
+## Ajuste la caméra portée par world.gd après update_camera(), sans interférer
+## avec une caméra externe (conduite, mode photo ou caméra de test fixe).
+func ajuster_camera_depuis_parent() -> void:
+    if not active or not is_inside_tree():
+        return
+    var parent := get_parent()
+    if parent == null or not ("camera" in parent and "camera_offset" in parent and "heading" in parent and "pitch" in parent):
+        return
+    var cam := parent.get("camera") as Camera3D
+    if cam == null or not is_instance_valid(cam):
+        return
+    var vp := get_viewport()
+    if vp != null and vp.get_camera_3d() != cam:
+        return
+    var ed: Variant = parent.get("config_editor")
+    if ed is Control and (ed as Control).visible:
+        return
+    var centre := global_position + Vector3(0.0, CAMERA_H_CIBLE, 0.0)
+    var heading_val := float(parent.get("heading"))
+    var pitch_val := float(parent.get("pitch"))
+    var cam_off: Vector3 = parent.get("camera_offset")
+    var desiree := centre + Basis.from_euler(Vector3(pitch_val, heading_val, 0.0)) * cam_off
+    var cam_pos := cam.global_position
+    var sur_rayon := _distance_au_segment(cam_pos, centre, desiree) <= 0.35
+    var deja_placee := _camera_geree and cam_pos.distance_to(_derniere_camera_pos) <= 0.05
+    if not sur_rayon and not deja_placee:
+        _camera_geree = false
+        return
+    var monde_3d := get_world_3d()
+    if monde_3d == null:
+        return
+    var droite := Basis.from_euler(Vector3(0.0, heading_val, 0.0)).x
+    var res := calculer_position_camera(monde_3d.direct_space_state, centre, desiree, droite, [get_rid()], _cote_evitement)
+    var nouvelle_pos: Vector3 = res["position"]
+    _cote_evitement = int(res["cote"])
+    _derniere_camera_pos = nouvelle_pos
+    _camera_geree = true
+    cam.global_position = nouvelle_pos
+    var cible_regard := centre + Vector3(0.0, CAMERA_H_REGARD, 0.0)
+    var delta_regard := cible_regard - nouvelle_pos
+    if delta_regard.length_squared() > 0.0004 and absf(delta_regard.normalized().dot(Vector3.UP)) < 0.995:
+        cam.look_at(cible_regard, Vector3.UP)
+
+## Contrôle rapide autonome des règles de classement poteaux fins / murs.
+static func verifier_regles_poteaux() -> Dictionary:
+    var cas := [
+        ["lampadaire 0.16x6.5x0.16", Vector3(0.16, 6.5, 0.16), true],
+        ["poteau electrique 0.24x8.34x0.24", Vector3(0.24, 8.34, 0.24), true],
+        ["tronc arbre 0.32x3.2x0.32", Vector3(0.32, 3.2, 0.32), true],
+        ["tronc palmier 0.32x4.9x0.33", Vector3(0.32, 4.9, 0.33), true],
+        ["corbeille 0.55x0.92x0.50", Vector3(0.55, 0.92, 0.50), true],
+        ["socle lampadaire bas 0.48x0.34x0.48", Vector3(0.48, 0.34, 0.48), false],
+        ["pilier portail 0.80x2.5x0.80", Vector3(0.80, 2.5, 0.80), false],
+        ["grille portail fine mais large 0.18x2.1x7.8", Vector3(0.18, 2.1, 7.8), false],
+        ["mur cloture 0.70x2.32x4.9", Vector3(0.70, 2.32, 4.9), false],
+        ["facade immeuble 10.1x16x15", Vector3(10.1, 16.0, 15.0), false],
+        ["sol 70x1x180", Vector3(70.0, 1.0, 180.0), false],
+        ["vehicule 1.8x1.5x4.2", Vector3(1.8, 1.5, 4.2), false],
+    ]
+    var reussis := 0
+    var echecs := 0
+    var details: Array[String] = []
+    for c in cas:
+        var obtenu := classer_dimensions_obstacle(c[1] as Vector3)
+        if obtenu == bool(c[2]):
+            reussis += 1
+        else:
+            echecs += 1
+            details.append("echec %s : attendu=%s obtenu=%s" % [str(c[0]), str(c[2]), str(obtenu)])
+    return {"reussis": reussis, "echecs": echecs, "details": details}
