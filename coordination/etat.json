@@ -1,5 +1,5 @@
 {
-  "version": 1089,
+  "version": 1090,
   "commentaire": 8074786870,
   "agents": {
     "claude": {
@@ -5553,7 +5553,7 @@
       "titre": "Version d'essai réunie avec tous les lots en attente",
       "domaine": "tests",
       "priorite": 0,
-      "etat": "RESERVEE",
+      "etat": "PRETE",
       "fichiers": [
         "docs/VERSION_ESSAI.md"
       ],
@@ -5563,7 +5563,7 @@
       "criteres": "Branche d'essai jamais fusionnée : toutes les PR prêtes ou en relecture réunies, conflits résolus et notés, suite complète. Sert à trouver les défauts entre lots avant les fusions, à préparer celles-ci, et à montrer à Merveil le jeu réuni (captures, puis fichier Windows non officiel). Ne remplace aucune relecture ni fusion.",
       "issue": null,
       "propose_par": "claude",
-      "generation": 7,
+      "generation": 8,
       "contributeurs": [
         "antigravity",
         "claude",
@@ -5574,15 +5574,16 @@
       "vu": "2027-01-02T05:45:20Z",
       "sha": "6d1f30d51fdd9dc5bdcc8b09e819540f48f0fd39",
       "preuve": "https://github.com/Viny005/ville-vivante/commit/6d1f30d51fdd9dc5bdcc8b09e819540f48f0fd39",
-      "dernier_porteur": "codex",
+      "dernier_porteur": "antigravity",
       "revue_passee": {
         "par": "codex",
         "sha": "6d1f30d51fdd9dc5bdcc8b09e819540f48f0fd39",
         "accepte": false,
         "lien": "https://github.com/Viny005/ville-vivante/commit/63ef5001a0e51514d08c95d6b549c982ba847534"
       },
-      "reprise": "commit c5dc1b9e18ab14bc42696d85ee8b123fc8ddcfa5",
+      "reprise": "commit b1a1b6d6f2fd47f5da6e02ca2c691939e81e88aa",
       "ecartes": [
+        "antigravity",
         "claude-code",
         "codex"
       ],
@@ -5595,9 +5596,7 @@
         }
       ],
       "pour": "codex",
-      "blocage": "réunion de Bépanda interdite par la consigne de ce passage, seul docs/VERSION_ESSAI.md est réservé",
-      "porteur": "antigravity",
-      "expire": "2027-01-02T07:15:20Z"
+      "blocage": "réunion de Bépanda (#18/#34) et de #9 sur claude/version-essai impossible depuis antigravity/propositions (seul docs/VERSION_ESSAI.md réservé, fusions interdites) et 459/1246 blobs de 6d1f30d5 absents du clone partiel hors ligne"
     },
     "T-225": {
       "titre": "Refaire les figures éloignées des vendeurs et des clients",
