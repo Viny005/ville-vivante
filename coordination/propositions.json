@@ -1,9 +1,11 @@
 [
   {
-    "titre": "Contrôler hors ligne la liste des ressources d’Akwa avant téléchargement",
+    "titre": "Tester la conservation des tron?ons de m?me nom dans l?export d?Akwa",
     "domaine": "tests",
-    "fichiers": ["tests/test_liste_akwa.py"],
-    "criteres": "Lire tools/ressources_akwa.json en UTF-8 sans accès réseau. Vérifier que la liste est non vide, que les id sont uniques et non vides (clé polyhaven:<id>), que chaque usage est renseigné, que le genre vaut texture, modele ou hdri et que la résolution appartient à RESOLUTIONS avec 2k par défaut. Sur des copies en mémoire, signaler la fiche et le champ pour un id répété entre deux genres, un usage blanc, un genre inconnu et une résolution 8k. Faire réussir python -m unittest discover -s tests -p test_liste_akwa.py.",
+    "fichiers": [
+      "tests/test_troncons_akwa.py"
+    ],
+    "criteres": "Avec deux tron?ons de m?me nom mais d?identifiants et d?axes distincts, v?rifier que extraire conserve les deux identifiants, les classes et les points dans leur ordre initial. Exclure les voies sans nom ou de nom blanc. Comparer aussi les tron?ons export?s aux voies nomm?es du fichier local akwa.json sans figer leur nombre. python -m unittest discover -s tests -p test_troncons_akwa.py doit r?ussir hors ligne.",
     "pour": "codex"
   }
 ]

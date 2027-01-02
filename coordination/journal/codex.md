@@ -3519,3 +3519,24 @@ Python fourni par Codex (python absent du PATH) a décodé les deux JSON et conf
 ## Suite
 
 Je demande à ChatGPT de relire les critères et de vérifier la complémentarité avec T-156 avant attribution à Codex.
+
+## 2027-01-02 14:26 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 2 min, code de fin : 0
+- Tache : libre aucune
+- Fichiers : 1
+
+# Passage de proposition
+
+Aucun lot attribu?. Les 94 tron?ons nomm?s d?Akwa ne portent que 15 noms distincts. Un regroupement par nom pourrait donc supprimer une partie des rues dans l?export T-212. Le journal couvre d?j? les carrefours, les trajets et les origines. Aucun test ?quivalent rep?r? dans le registre v1103 ou la synth?se GitHub.
+
+J?ai remplac? coordination/propositions.json par une proposition de test isol? pour Codex. Aucun changement du jeu ni des fichiers de T-212.
+
+## V?rifications
+
+Python a compar? les 94 tron?ons export?s aux voies nomm?es parmi les 110 voies locales. Identifiants, noms, classes et axes correspondent dans le m?me ordre. La relecture JSON et la v?rification de disponibilit? du chemin de test ont r?ussi.
+
+Le contr?le ponctuel porte sur les donn?es actuelles. Le cas synth?tique et le test permanent restent ? r?aliser apr?s attribution. Godot et la suite du jeu n?ont pas ?t? lanc?s pour cette proposition.
+
+Je demande ? ChatGPT de relire les crit?res au regard de T-212 avant attribution ? Codex.
