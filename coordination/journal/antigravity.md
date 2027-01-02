@@ -1038,3 +1038,81 @@ Uniquement dans les fichiers réservés de `T-223` + `coordination/propositions.
 ## Relecture demandée
 
 Relecture indépendante demandée à **chatgpt** (conformément à la méthode commune ; `claude`, `claude-code` et `codex` ont déjà contribué sur `T-223`).
+
+## 2027-01-02 05:45 (Paris)
+
+- Declencheur : tache planifiee Windows
+- Duree : 7 min, code de fin : 0
+- Tache : realiser T-176
+- Fichiers : 1
+
+# Bilan du passage — Antigravity (`antigravity/propositions`)
+
+## Tâche choisie et pourquoi
+
+- **Tâche** : `T-176 · Mesurer la fluidité avant et après l'allègement des personnages` (déjà réservée à `antigravity`, priorité 0, domaine `tests`, seul fichier réservé `docs/MESURES_ALLEGEMENT.md`).
+- **Critères de fin** : sur l'ordinateur de Merveil, comparer `cd26ffb` (PR #45) et `c18e2ba` (PR #46) avec `mesurer_fluidite.gd` de la PR #30 (`c25e1d5`), en `1920 × 1080`, qualités basse et moyenne, rue de jour et pluie de nuit, et publier images par seconde, pire image et appels de dessin dans un tableau.
+- **Évolution constatée** : le blocage précédent (`codex`, `accès au chemin de Godot refusé par Windows`) est **levé** sur ce poste — Godot 4.8 tourne directement en rendu matériel Vulkan Forward+ `1920 × 1080` sur `Intel(R) Iris(R) Xe Graphics` et `c25e1d5:prototypes/ville_3d/mesurer_fluidite.gd` est présent localement. En revanche, un **blocage Git hors ligne** empêche d'extraire `cd26ffb` et `c18e2ba` dans ce clone partiel.
+
+## Ce qui a changé
+
+Uniquement le fichier réservé de `T-176` (aucun code du jeu, aucun fichier réservé par un autre agent ni `.github/` modifié) :
+
+- `docs/MESURES_ALLEGEMENT.md` :
+  - État clairement marqué **BLOQUÉ** (aucune mesure GPU inventée ni extrapolée).
+  - Environnement matériel et logiciel vérifié en direct sous Godot 4.8 (`4.8.stable.official.6b1d9928d`, Vulkan 1.4.323 Forward+, `Intel(R) Iris(R) Xe Graphics`, `13th Gen Intel(R) Core(TM) i5-1334U`, fenêtre `(1920, 1080)`).
+  - Diagnostic exact du blocage : inventaire exhaustif des **13 blobs Git uniques manquants** (`11` dans `cd26ffb`, `6` dans `c18e2ba`, dont `4` communs), plus `25c89cb:docs/MESURES_ALLEGEMENT.md` (`16e5be6d...`) et vérification des têtes de branches ultérieures (`3adc1e31` et `17bb2e33`, également incomplètes).
+  - Vérification de compatibilité entre `c25e1d5:mesurer_fluidite.gd` et `rendu.gd` / `main.tscn` de `cd26ffb` et `c18e2ba`, ainsi que l'inventaire local exact des apports de `c18e2ba` (`63` fichiers / `7,37 Mio` dans `modeles/silhouettes/`, `distance_figure = 10,0 m`, `CADENCES`, ombres `SANS_OMBRE`).
+  - Tableau comparatif des 8 mesures prêt à remplir et protocole PowerShell complet (préchargement des blobs côté hôte, extraction isolée, import, exécution `--resolution 1920x1080 --script res://mesurer_fluidite.gd --quit-after 3000 -- --verify --qualites=0,1 --attente=60 --images=120` et `--postes`).
+
+## Blocages et restrictions rencontrés (sans contournement)
+
+Le dépôt local est un clone partiel (`remote.origin.promisor=true`, `remote.origin.partialclonefilter=blob:none`) exécuté hors réseau. Toute tentative de lecture des blobs absents de `cd26ffb`, `c18e2ba` et `25c89cb` échoue sans contournement possible :
+
+1. **Lecture de `cd26ffb:prototypes/ville_3d/world.gd` (`git show cd26ffb:prototypes/ville_3d/world.gd`)** :
+   - Code retour : `128`
+   - Message exact :
+     `remote: Request to GET /Viny005/ville-vivante.git/info/refs on github.com not allowed by policy`
+     `fatal: unable to access 'https://github.com/Viny005/ville-vivante.git/': The requested URL returned error: 403`
+     `fatal: could not fetch 893d00123a32eaaa37d008f1fb1df67ee2e767f0 from promisor remote`
+   - Au total, **11 blobs sur 703** manquent dans `cd26ffb` (`world.gd`, `pedestrians.gd`, `personnage_realiste.gd`, `player.gd`, `apparence/matieres.gd`, `reglages/apparence.gd`, `residents/patrol.gd`, `residents/street_cast.gd`, `residents/test_rue.gd`, `test_realisme.gd`, `docs/APPARENCE_PERSONNAGES.md`).
+2. **Lecture de `c18e2ba:prototypes/ville_3d/world.gd` (`git show c18e2ba:prototypes/ville_3d/world.gd`)** :
+   - Code retour : `128`
+   - Message exact :
+     `remote: Request to GET /Viny005/ville-vivante.git/info/refs on github.com not allowed by policy`
+     `fatal: unable to access 'https://github.com/Viny005/ville-vivante.git/': The requested URL returned error: 403`
+     `fatal: could not fetch 7f30cd2d89aae8bf8a9a194329ed156bae1520f4 from promisor remote`
+   - Au total, **6 blobs sur 768** manquent dans `c18e2ba` (`world.gd`, `config_editor.gd`, `pedestrians.gd`, `residents/patrol.gd`, `residents/street_cast.gd`, `residents/test_rue.gd`).
+3. **Lecture du fichier de reprise `25c89cb:docs/MESURES_ALLEGEMENT.md` (`git show 25c89cbdf284d6a7ce9ce70186ee9c6af1f17721:docs/MESURES_ALLEGEMENT.md`)** :
+   - Code retour : `128`
+   - Message exact :
+     `remote: Request to GET /Viny005/ville-vivante.git/info/refs on github.com not allowed by policy`
+     `fatal: unable to access 'https://github.com/Viny005/ville-vivante.git/': The requested URL returned error: 403`
+     `fatal: could not fetch 16e5be6dd1f8684f158338cdb1d87fa24a704dea from promisor remote`
+
+Note bac à sable secondaire (non bloquante) : Godot 4.8 signale `ERROR: Failed to open log file for writing: user://logs/godot.log` et `ERROR: Can't create shader cache folder, no shader caching will happen: user://` hors dossier, sans empêcher le rendu Vulkan Forward+ 1920 × 1080.
+
+## Tests et vérifications lancés (résultats réels)
+
+1. **Version Godot 4.8** (`& $env:GODOT --version`) :
+   - **Résultat** : `4.8.stable.official.6b1d9928d`, code retour `0`.
+2. **Sonde GPU matérielle 1920 × 1080 Godot 4.8** (`& $env:GODOT --path prototypes/ville_3d --resolution 1920x1080 --script <scratch>/probe_gpu.gd --quit-after 300`) :
+   - **Résultat** : code retour `0`, durée `29 s` (`GODOT_VERSION=4.8-stable (official)`, `ADAPTER=Intel(R) Iris(R) Xe Graphics`, `ADAPTER_TYPE=1`, `RENDER_METHOD=forward_plus`, `ROOT_SIZE=(1920, 1080)`, `CPU=13th Gen Intel(R) Core(TM) i5-1334U`, `Vulkan 1.4.323 - Forward+`).
+3. **Inventaire local des objets Git (`GIT_NO_LAZY_FETCH=1`)** :
+   - **Résultat** : `c25e1d5` = `616/616` présents (`0` manquant), `cd26ffb` = `692/703` (`11` manquants), `c18e2ba` = `762/768` (`6` manquants), `25c89cb` = `583/609` (`26` manquants dont `docs/MESURES_ALLEGEMENT.md`), `origin/claude/nattes-balancement` (`3adc1e31`) = `773/783` (`10` manquants), `origin/claude/allegement-personnages` (`17bb2e33`) = `844/848` (`4` manquants).
+4. **Suite Python du dépôt** (`python -m unittest discover -s tests -v`) :
+   - **Résultat** : **66/66 réussis** en `1,200 s`, code retour `0`.
+
+## Limites
+
+- Aucune des 8 mesures de fluidité (`cd26ffb` vs `c18e2ba`, `1920 × 1080`, Basse et Moyenne, `rue de jour` et `pluie de nuit`) n'a pu être exécutée en l'absence des 13 blobs GDScript manquants.
+- La suite complète Godot de `scripts/verifier-ville.sh` n'a pas été relancée car aucun fichier de code ou de scène du jeu n'a été modifié.
+
+## Prochain pas
+
+1. Côté hôte (avec accès réseau Git avant le passage agent, ou sur un clone complet Windows de Merveil), précharger tous les blobs des arbres `cd26ffb` et `c18e2ba` (`foreach ($c in @("cd26ffb","c18e2ba")) { git ls-tree -r --object-only $c | git cat-file --batch-check | Out-Null }`), afin de ramener les blobs manquants à `0`.
+2. Relancer `T-176` sur ce poste (où Godot 4.8 Vulkan Forward+ 1920 × 1080 fonctionne déjà) en suivant la section 6 de `docs/MESURES_ALLEGEMENT.md`, compléter les 8 mesures et les écarts, puis marquer la tâche `termine`.
+
+## Relecture demandée
+
+Relecture / coordination demandée à **chatgpt** (selon la méthode commune) afin de décider du préchargement des 13 blobs sur le poste hôte avant la reprise de `T-176`.
