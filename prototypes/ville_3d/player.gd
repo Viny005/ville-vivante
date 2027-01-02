@@ -50,6 +50,8 @@ const CAMERA_FLANC_CANDIDAT := 0.24
 const POTEAU_LARGEUR_MAX := 0.60
 const POTEAU_HAUTEUR_MIN := 0.45
 const CAMERA_DECALAGES := [0.55, 0.80, 1.05, 1.35]
+const CAMERA_RETRAITS := [0.60, 1.00, 1.45]
+const CAMERA_DIST_MIN := 0.85
 const CAMERA_SAUTS_MAX := 6
 
 func _ready() -> void:
@@ -58,6 +60,8 @@ func _ready() -> void:
 func _synchroniser_suivi_camera() -> void:
     var parent := get_parent()
     var suivre := active and parent != null and "camera" in parent and "camera_offset" in parent
+    process_physics_priority = 10 if suivre else 0
+    process_priority = 10 if suivre else 0
     set_physics_process(suivre)
     set_process(suivre)
     if not suivre:
@@ -604,6 +608,10 @@ static func _tracer_rayon_camera(
             return {"mur": {}, "poteaux": poteaux}
         var infos := est_obstacle_fin(hit.get("collider"), int(hit.get("shape", -1)))
         if infos.is_empty():
+            if dedans and (hit.get("normal", Vector3.UP) as Vector3).length_squared() < 1e-4 and not poteaux.is_empty():
+                var mur_sur := hit.duplicate()
+                mur_sur["position"] = poteaux[-1]["hit"]["position"]
+                return {"mur": mur_sur, "poteaux": poteaux}
             return {"mur": hit, "poteaux": poteaux}
         poteaux.append({"hit": hit, "infos": infos})
         var sortie := _distance_sortie_boite(hit.position, dir, infos)
@@ -617,6 +625,10 @@ static func _tracer_rayon_camera(
     q_fin.hit_from_inside = true
     var hit_fin := espace.intersect_ray(q_fin)
     if not hit_fin.is_empty() and est_obstacle_fin(hit_fin.get("collider"), int(hit_fin.get("shape", -1))).is_empty():
+        if (hit_fin.get("normal", Vector3.UP) as Vector3).length_squared() < 1e-4 and not poteaux.is_empty():
+            var mur_fin := hit_fin.duplicate()
+            mur_fin["position"] = poteaux[-1]["hit"]["position"]
+            return {"mur": mur_fin, "poteaux": poteaux}
         return {"mur": hit_fin, "poteaux": poteaux}
     return {"mur": {}, "poteaux": poteaux}
 
@@ -730,6 +742,17 @@ static func calculer_position_camera(
     var cand_haut := base_cible + Vector3.UP * 0.45
     if _candidat_camera_libre(espace, centre, cand_haut, droite_h, exclusions):
         return {"position": cand_haut, "cote": 0, "poteau_evite": true, "mur_touche": mur_touche}
+    var vers_centre := centre - base_cible
+    var dist_base := vers_centre.length()
+    if dist_base > CAMERA_DIST_MIN + 0.15:
+        var dir_retrait := vers_centre / dist_base
+        for retrait in CAMERA_RETRAITS:
+            var dist_retrait := float(retrait)
+            if dist_base - dist_retrait < CAMERA_DIST_MIN:
+                continue
+            var cand_retrait := base_cible + dir_retrait * dist_retrait
+            if _candidat_camera_libre(espace, centre, cand_retrait, droite_h, exclusions):
+                return {"position": cand_retrait, "cote": 0, "poteau_evite": true, "mur_touche": mur_touche}
     var secours := _obstacles_dans_sphere(espace, base_cible, CAMERA_MARGE_MUR, exclusions)
     if int(secours["murs"]) == 0 and (secours["poteaux"] as Array).is_empty():
         return {"position": base_cible, "cote": 0, "poteau_evite": true, "mur_touche": mur_touche}
